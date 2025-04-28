@@ -1,9 +1,7 @@
 import { CounterForm } from '@/components/CounterForm';
-import { CurrentCount } from '@/components/CurrentCount';
 import { useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import { Suspense } from 'react';
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
@@ -28,9 +26,6 @@ export default function Counter() {
       <CounterForm />
 
       <div className="mt-3">
-        <Suspense fallback={<p>{t('loading_counter')}</p>}>
-          <CurrentCount />
-        </Suspense>
       </div>
 
       <div className="mt-5 text-center text-sm">

@@ -1,0 +1,54 @@
+'use client';
+import type { FC } from 'react';
+import type { UserProps } from './user';
+import { LogOut, User as UserIcon } from 'lucide-react';
+import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../shadcn-ui/dropdown-menu';
+import User from './user';
+
+type UserDropdownProps = {
+  userProps: UserProps;
+};
+
+const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        style={{
+          outline: 'none',
+        }}
+      >
+        <div className="select-none">
+          <User
+            classWapper="[&>div]:max-w-[180px] max-430:[&>div]:hidden flex-shrink-0"
+            {...userProps}
+          />
+        </div>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-[200px]">
+        <DropdownMenuGroup>
+          <DropdownMenuItem className="cursor-pointer" asChild>
+            <Link href="">
+              <UserIcon />
+              <span>Thông tin tài khoản</span>
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="cursor-pointer data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
+          >
+            <LogOut />
+            <span>Đăng xuất</span>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
+
+export default UserDropdown;
