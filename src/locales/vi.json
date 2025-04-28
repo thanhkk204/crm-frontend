@@ -1,0 +1,75 @@
+{
+  "RootLayout": {
+    "home_link": "Trang chủ",
+    "about_link": "Giới thiệu",
+    "counter_link": "Bộ đếm",
+    "portfolio_link": "Danh mục",
+    "sign_in_link": "Đăng nhập",
+    "sign_up_link": "Đăng ký"
+  },
+  "BaseTemplate": {
+    "description": "Mã khởi đầu cho dự án Nextjs Boilerplate với Tailwind CSS",
+    "made_with": "Được tạo bởi <author></author>."
+  },
+  "Index": {
+    "meta_title": "Giới thiệu Next.js Boilerplate",
+    "meta_description": "Next js Boilerplate là mã khởi đầu hoàn hảo cho dự án của bạn. Xây dựng ứng dụng React với framework Next.js.",
+    "sponsors_title": "Nhà tài trợ"
+  },
+  "Counter": {
+    "meta_title": "Bộ đếm",
+    "meta_description": "Ví dụ về thao tác với cơ sở dữ liệu",
+    "loading_counter": "Đang tải bộ đếm...",
+    "security_powered_by": "Bảo mật, phát hiện bot và giới hạn tốc độ được hỗ trợ bởi"
+  },
+  "CounterForm": {
+    "presentation": "Bộ đếm được lưu trong cơ sở dữ liệu và tăng theo giá trị bạn nhập.",
+    "label_increment": "Tăng thêm",
+    "button_increment": "Tăng"
+  },
+  "CurrentCount": {
+    "count": "Số đếm: {count}"
+  },
+  "About": {
+    "meta_title": "Giới thiệu",
+    "meta_description": "Mô tả trang giới thiệu",
+    "about_paragraph": "Chào mừng đến với trang Giới thiệu của chúng tôi! Chúng tôi là một đội ngũ đầy đam mê, tận tâm trong việc tạo ra những phần mềm tuyệt vời.",
+    "translation_powered_by": "Dịch thuật được hỗ trợ bởi"
+  },
+  "Portfolio": {
+    "meta_title": "Danh mục",
+    "meta_description": "Chào mừng bạn đến với trang danh mục!",
+    "presentation": "Chào mừng bạn đến với trang danh mục của tôi! Tại đây, bạn sẽ thấy một bộ sưu tập được chọn lọc kỹ lưỡng các tác phẩm và thành tựu của tôi. Thông qua danh mục này, tôi mong muốn thể hiện chuyên môn, sự sáng tạo và giá trị mà tôi có thể mang đến cho dự án của bạn.",
+    "portfolio_name": "Danh mục {name}",
+    "error_reporting_powered_by": "Báo lỗi được hỗ trợ bởi",
+    "coverage_powered_by": "Kiểm tra độ bao phủ mã được hỗ trợ bởi"
+  },
+  "PortfolioSlug": {
+    "meta_title": "Danh mục {slug}",
+    "meta_description": "Mô tả danh mục {slug}",
+    "header": "Danh mục {slug}",
+    "content": "Đã tạo một bộ tài liệu quảng bá và các yếu tố nhận diện thương hiệu cho một sự kiện doanh nghiệp. Thiết kế một chủ đề trực quan thống nhất bao gồm logo, poster, banner và tài sản kỹ thuật số. Kết hợp bản sắc thương hiệu của khách hàng với một phong cách hiện đại và sáng tạo. Nhận được phản hồi tích cực từ người tham dự sự kiện, góp phần vào thành công của sự kiện với mức độ tương tác cao hơn và tăng cường nhận diện thương hiệu.",
+    "code_review_powered_by": "Đánh giá mã được hỗ trợ bởi"
+  },
+  "SignIn": {
+    "meta_title": "Đăng nhập",
+    "meta_description": "Đăng nhập vào tài khoản của bạn một cách dễ dàng với quy trình thân thiện người dùng."
+  },
+  "SignUp": {
+    "meta_title": "Đăng ký",
+    "meta_description": "Tạo tài khoản dễ dàng với quy trình đăng ký trực quan."
+  },
+  "Dashboard": {
+    "meta_title": "Bảng điều khiển",
+    "hello_message": "Xin chào {email}!",
+    "alternative_message": "Muốn xây dựng SaaS của bạn nhanh hơn với cùng một stack? Hãy thử <url></url>."
+  },
+  "UserProfile": {
+    "meta_title": "Hồ sơ người dùng"
+  },
+  "DashboardLayout": {
+    "dashboard_link": "Bảng điều khiển",
+    "user_profile_link": "Quản lý tài khoản",
+    "sign_out": "Đăng xuất"
+  }
+}
