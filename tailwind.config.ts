@@ -69,6 +69,8 @@ const config: Config = {
       },
       boxShadow: {
         header: '0px 2px 3.7px 0px rgba(184, 184, 184, 0.25)',
+        dashboard: '0px 0px 17.49px 5.17px #CACACA40',
+        dashboard2: '0px 0px 11.2px -3px #00000040',
       },
       borderRadius: {
         lg: 'var(--radius)',

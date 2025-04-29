@@ -1,130 +1,122 @@
-import { Sponsors } from '@/components/Sponsors';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+/* eslint-disable react/no-array-index-key */
+import BoxDashboardApprovedOrNot from '@/components/dashboard/box-dashboard-approved-or-not';
+import BoxDashboardChannel from '@/components/dashboard/box-dashboard-channel';
+import BoxDashboardLead from '@/components/dashboard/box-dashboard-lead';
+import BoxDashboardProgress from '@/components/dashboard/box-dashboard-progress';
+import BoxDashboardProgressCare from '@/components/dashboard/box-dashboard-progress-care';
+import BoxDashboardReportCustomer from '@/components/dashboard/box-dashboard-report-customer';
+import ChartLineBranch from '@/components/dashboard/chart-line-branch';
+import { Button } from '@/components/shadcn-ui/button';
+import { Paper, PaperHeading, PaperItem } from '@/components/ui/paper';
+import { imagePath } from '@/configs/image-path';
+import { numberMoneyVND } from '@/utils/functions';
+import Image from 'next/image';
 
-type IIndexProps = {
-  params: Promise<{ locale: string }>;
-};
+const arrLead = ['Số lead', 'Tỷ lệ chốt sale', 'Thời gian chốt sales', 'KH đánh giá', 'Số lead chuyển đổi dùng thử', 'Số lead chuyển đôi mua hàng', 'Tỷ lệ phản hồi', 'Tỷ lệ hài lòng', 'Giá trị đơn hàng trung bình', 'Khách hàng đã ký HĐ sắp đến hạn'];
 
-export async function generateMetadata(props: IIndexProps) {
-  const { locale } = await props.params;
-  const t = await getTranslations({
-    locale,
-    namespace: 'Index',
-  });
-
-  return {
-    title: t('meta_title'),
-    description: t('meta_description'),
-  };
-}
-
-export default async function Index(props: IIndexProps) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-  const t = await getTranslations({
-    locale,
-    namespace: 'Index',
-  });
-
+export default async function Dashboard() {
   return (
-    <>
-      <p>
-        {`Follow `}
-        <a
-          className="text-blue-700 hover:border-b-2 hover:border-blue-700"
-          href="https://twitter.com/ixartz"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          @Ixartz on Twitter
-        </a>
-        {` for updates and more information about the boilerplate.`}
-      </p>
-      <h2 className="mt-5 text-2xl font-bold">
-        Boilerplate Code for Your Next.js Project with Tailwind CSS
-      </h2>
-      <p className="text-base">
-        Next.js Boilerplate is a developer-friendly starter code for Next.js projects, built with Tailwind CSS and TypeScript.
-        {' '}
-        <span role="img" aria-label="zap">
-          ⚡️
-        </span>
-        {' '}
-        Designed with developer experience in mind, it includes:
-      </p>
-      <ul className="mt-3 text-base">
-        <li>🚀 Next.js with App Router support</li>
-        <li>🔥 TypeScript for type checking</li>
-        <li>💎 Tailwind CSS integration</li>
-        <li>
-          🔒 Authentication with
-          {' '}
-          <a
-            className="font-bold text-blue-700 hover:border-b-2 hover:border-blue-700"
-            href="https://clerk.com?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=nextjs-boilerplate"
-          >
-            Clerk
-          </a>
-          {' '}
-          (includes passwordless, social, and multi-factor auth)
-        </li>
-        <li>📦 ORM with DrizzleORM (PostgreSQL, SQLite, MySQL support)</li>
-        <li>
-          🌐 Multi-language support (i18n) with next-intl and
-          {' '}
-          <a
-            className="font-bold text-blue-700 hover:border-b-2 hover:border-blue-700"
-            href="https://l.crowdin.com/next-js"
-          >
-            Crowdin
-          </a>
-        </li>
-        <li>🔴 Form handling (React Hook Form) and validation (Zod)</li>
-        <li>📏 Linting and formatting (ESLint, Prettier)</li>
-        <li>🦊 Git hooks and commit linting (Husky, Commitlint)</li>
-        <li>🦺 Testing suite (Vitest, React Testing Library, Playwright)</li>
-        <li>🎉 Storybook for UI development</li>
-        <li>
-          🐰 AI-powered code reviews with
-          {' '}
-          <a
-            className="font-bold text-blue-700 hover:border-b-2 hover:border-blue-700"
-            href="https://www.coderabbit.ai?utm_source=next_js_starter&utm_medium=github&utm_campaign=next_js_starter_oss_2025"
-          >
-            CodeRabbit
-          </a>
-        </li>
-        <li>
-          🚨 Error monitoring (
-          <a
-            className="font-bold text-blue-700 hover:border-b-2 hover:border-blue-700"
-            href="https://sentry.io/for/nextjs/?utm_source=github&amp;utm_medium=paid-community&amp;utm_campaign=general-fy25q1-nextjs&amp;utm_content=github-banner-nextjsboilerplate-logo"
-          >
-            Sentry
-          </a>
-          ) and logging (Pino.js)
-        </li>
-        <li>🖥️ Monitoring as Code (Checkly)</li>
-        <li>
-          🔐 Security and bot protection (
-          <a
-            className="font-bold text-blue-700 hover:border-b-2 hover:border-blue-700"
-            href="https://launch.arcjet.com/Q6eLbRE"
-          >
-            Arcjet
-          </a>
-          )
-        </li>
-        <li>🤖 SEO optimization (metadata, JSON-LD, Open Graph tags)</li>
-        <li>⚙️ Development tools (VSCode config, bundler analyzer, changelog generation)</li>
-      </ul>
-      <p className="text-base">
-        Our sponsors&apos; exceptional support has made this project possible.
-        Their services integrate seamlessly with the boilerplate, and we
-        recommend trying them out.
-      </p>
-      <h2 className="mt-5 text-2xl font-bold">{t('sponsors_title')}</h2>
-      <Sponsors />
-    </>
+    <div className="space-y-5">
+      <Paper className="space-y-9">
+        <PaperHeading title="Mục tiêu doanh số" className="items-start">
+          <div className="flex flex-col gap-1 items-end">
+            <Button>Xem KPI chi tiết toàn công ty</Button>
+            <span className="text-semi-transparent text-gray-400 text-sm">(Còn 9 ngày)</span>
+          </div>
+        </PaperHeading>
+
+        <div className="grid grid-cols-3 gap-3">
+          {Array.from({ length: 3 }).fill('')?.map((_, index) => {
+            return <BoxDashboardProgress key={index} title="Doanh số toàn hệ thống hôm nay (18/04/2025)" valueProgress={40} money={10000000} titleSub="So với ngày Hôm qua" />;
+          })}
+        </div>
+
+        <PaperHeading title="Doanh số chi nhánh" />
+        <div className="grid grid-cols-4 gap-3">
+          {Array.from({ length: 4 }).fill('')?.map((_, index) => {
+            return <BoxDashboardApprovedOrNot key={index} />;
+          })}
+        </div>
+        <PaperHeading title="Doanh số phòng ban" />
+        <div className="grid grid-cols-4 gap-3">
+          {Array.from({ length: 4 }).fill('')?.map((_, index) => {
+            return <BoxDashboardApprovedOrNot key={index} />;
+          })}
+        </div>
+      </Paper>
+
+      <Paper className="space-y-9">
+        <PaperHeading title="Thống kê lead công ty" />
+
+        <div className="grid grid-cols-4 gap-5">
+          {arrLead?.map((item, index) => {
+            const value = Math.floor(Math.random() * 100) + 2;
+            return <BoxDashboardLead title={item} key={index} value={value} />;
+          })}
+        </div>
+      </Paper>
+
+      <Paper className="space-y-9">
+        <PaperHeading title="Tiến độ chăm" />
+
+        <div className="grid grid-cols-2 gap-5">
+          {Array.from({ length: 2 }).fill('')?.map((_, index) => {
+            return <BoxDashboardProgressCare title="Tổng số khách hàng được chăm trong tuần" key={index} />;
+          })}
+        </div>
+      </Paper>
+
+      <Paper className="space-y-9">
+        <PaperHeading title="Thống kê khách hàng" />
+
+        <div className="grid grid-cols-3 gap-10">
+          {Array.from({ length: 5 }).fill('')?.map((_, index) => {
+            return <BoxDashboardReportCustomer title="Tổng số khách hàng được chăm trong tuần" key={index} />;
+          })}
+        </div>
+      </Paper>
+
+      <Paper className="flex gap-4">
+        <PaperItem className="flex-1 space-y-4 flex flex-col">
+          <PaperHeading className="[&>h2]:text-base" title="Biểu đồ DOANH THU THEO CHI NHÁNH (PHÒNG BAN)" />
+
+          <ChartLineBranch />
+        </PaperItem>
+
+        <PaperItem className="w-96">
+          <PaperHeading className="[&>h2]:text-base" title="TOP DANH THU THEO ĐỘI NHÓM" />
+
+          <div className="mt-5 flex flex-col gap-2 items-center bg-white">
+            <Image className="mix-blend-multiply bg-white" src={imagePath.top1} alt="top1" width={200} height={150} />
+            <h3
+              className="text-2xl font-bold uppercase mt-3 bg-clip-text text-transparent"
+              style={{
+                backgroundImage: 'linear-gradient(90deg, #FFDA9C 0%, #8C5020 100%)',
+              }}
+            >
+              Đội nhóm A
+            </h3>
+            <span className="text-green-500 font-medium text-base">
+              DOANH SỐ:
+              {' '}
+              {numberMoneyVND(100000000)}
+              {' '}
+              đ
+            </span>
+            <span className="text-sm font-medium">(Chi nhánh 1 - Phòng ban 1)</span>
+          </div>
+        </PaperItem>
+      </Paper>
+
+      <Paper className="space-y-9">
+        <PaperHeading title="Hiệu quả kênh Marketing" />
+
+        <div className="grid grid-cols-3 border-l-[2px] border-t-[2px] border-[1px] rounded-md [&>*]:border-r-[1px] [&>*]:border-b-[1px] [&>*]:border-collapse">
+          {Array.from({ length: 9 }).fill('')?.map((_, index) => {
+            return <BoxDashboardChannel title="Tổng số khách hàng được chăm trong tuần" key={index} />;
+          })}
+        </div>
+      </Paper>
+    </div>
   );
-};
+}

@@ -1,16 +1,16 @@
 import type { ILocaleSupport } from '@/types/default';
-import { countryGB, countryVN } from '../public/images';
+import { imagePath } from './image-path';
 
 export const locales: ILocaleSupport[] = [
   {
     locale: 'vi',
-    logo: countryVN,
+    logo: imagePath.countryVN,
     title: 'Tiếng việt',
   },
 
   {
     locale: 'en',
-    logo: countryGB,
+    logo: imagePath.countryGB,
     title: 'Tiếng anh',
   },
 ];

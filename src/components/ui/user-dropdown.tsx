@@ -8,6 +8,8 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../shadcn-ui/dropdown-menu';
 import User from './user';
@@ -33,6 +35,13 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[200px]">
         <DropdownMenuGroup>
+          <DropdownMenuLabel>
+            <User
+              classWapper="[&>div]:max-w-[180px] max-430:[&>div]:hidden flex-shrink-0"
+              {...userProps}
+            />
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
           <DropdownMenuItem className="cursor-pointer" asChild>
             <Link href="">
               <UserIcon />

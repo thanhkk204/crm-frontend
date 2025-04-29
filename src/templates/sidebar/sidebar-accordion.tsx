@@ -44,8 +44,8 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
           className={cn(
             '!pl-5 !pr-3 !py-2 !rounded-md flex items-center hover:no-underline',
             active
-              ? 'text-charcoal-blue bg-semi-transparent'
-              : 'hover:text-charcoal-blue hover:bg-semi-transparent text-charcoal-gray',
+              ? 'text-white bg-primary'
+              : 'hover:text-white hover:bg-primary text-charcoal-gray',
           )}
         >
           <SidebarItem

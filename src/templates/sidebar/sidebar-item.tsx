@@ -24,7 +24,7 @@ const SidebarItem: FC<SidebarItemProps> = ({
   hiddenText,
 }) => {
   const t = useTranslations();
-  const classNameItem = 'flex items-center gap-2 px-5 py-3';
+  const classNameItem = 'flex items-center gap-2 !pl-5';
   const className = cn(
     'rounded-md text-charcoal-gray select-none',
     {
@@ -40,7 +40,7 @@ const SidebarItem: FC<SidebarItemProps> = ({
   return (
     <>
       {path && (
-        <HoverItem className={className} active={active}>
+        <HoverItem className={className} active={active} hover="primary">
           <LinkLanguage
             href={path}
             className={cn(classNameItem, hiddenText && 'justify-center')}
@@ -55,7 +55,7 @@ const SidebarItem: FC<SidebarItemProps> = ({
         </HoverItem>
       )}
       {!path && (
-        <HoverItem className={className} active={active}>
+        <HoverItem className={className} active={active} hover="primary">
           {Icon && <Icon size={20} className="shrink-0" />}
           {!hiddenText && (
             <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
