@@ -1,10 +1,27 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import type { FC, HTMLProps } from 'react';
+import type { VariantProps } from 'class-variance-authority';
+import type { FC, HTMLProps, MouseEventHandler } from 'react';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
+import { useCallback } from 'react';
+
+const hoverColorVariants = cva('cursor-pointer rounded-full p-2 transition-all duration-300', {
+  variants: {
+    hover: {
+      primary: 'hover:text-white hover:bg-primary data-[active]:bg-primary',
+      semi: 'hover:text-charcoal-blue hover:bg-semi-transparent data-[active]:bg-semi-transparent',
+    },
+  },
+  defaultVariants: {
+    hover: 'semi',
+  },
+});
 
 type HoverItemProps = {
   active?: boolean;
-} & HTMLProps<HTMLDivElement>;
+} & HTMLProps<HTMLDivElement> & VariantProps<typeof hoverColorVariants>;
 
 const HoverItem: FC<HoverItemProps> = ({
   children,
@@ -12,21 +29,23 @@ const HoverItem: FC<HoverItemProps> = ({
   onClick,
   className,
   active,
+  hover,
   ...props
 }) => {
+  const handleClick: MouseEventHandler<HTMLDivElement> = useCallback((e) => {
+    if (disabled) {
+      return;
+    }
+    onClick?.(e);
+  }, [disabled, onClick]);
+
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
+
     <div
-      className={cn(
-        'cursor-pointer rounded-full p-2 transition-colors duration-300',
-        !disabled
-          ? active
-            ? 'bg-semi-transparent'
-            : 'hover:text-charcoal-blue hover:bg-semi-transparent'
-          : undefined,
-        className,
-      )}
-      onClick={!disabled ? onClick : undefined}
+      data-disabled={disabled}
+      data-active={active}
+      className={cn(hoverColorVariants({ className, hover }), disabled && 'pointer-events-none')}
+      onClick={handleClick}
       {...props}
     >
       {children}

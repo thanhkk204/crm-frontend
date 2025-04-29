@@ -1,0 +1,11 @@
+import { joinPathImage } from '@/utils/join-image';
+
+export const imagePath = {
+  countryVN: joinPathImage('country', 'VN.svg'),
+  countryGB: joinPathImage('country', 'GB.svg'),
+  logo: joinPathImage('logo', 'logo.png'),
+  top1: joinPathImage('rank', 'top-1.png'),
+  top1Small: joinPathImage('rank', 'top1-small.png'),
+  top2Small: joinPathImage('rank', 'top2-small.png'),
+  top3Small: joinPathImage('rank', 'top3-small.png'),
+};

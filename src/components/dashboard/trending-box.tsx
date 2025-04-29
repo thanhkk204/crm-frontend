@@ -1,0 +1,33 @@
+import type { FC, ReactNode } from 'react';
+import { cn } from '@/utils/cn';
+import { TrendingDown, TrendingUp } from 'lucide-react';
+import { Badge } from '../shadcn-ui/badge';
+
+type TrendingBoxProps = {
+  isUp?: boolean;
+  title?: string;
+  value?: ReactNode;
+  isReset?: boolean;
+};
+
+const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset }) => {
+  return (
+    <div className="flex items-center gap-1">
+      {title && <span className="text-sm">{title}</span>}
+      <Badge
+        className={cn({
+          'text-destructive': !isUp && isReset,
+          'text-green-500': isUp && isReset,
+        })}
+        variant={isReset ? 'outline' : isUp ? 'success' : 'destructive'}
+        isReset={isReset}
+      >
+        {!isUp && <TrendingDown size={18} className="mr-1" />}
+        {isUp && <TrendingUp size={18} className="mr-1" />}
+        {value}
+      </Badge>
+    </div>
+  );
+};
+
+export default TrendingBox;

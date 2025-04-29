@@ -1,4 +1,5 @@
 import ChangeLanguage from '@/components/ui/change-language';
+import Logo from '@/components/ui/logo';
 import UserDropdown from '@/components/ui/user-dropdown';
 
 const Header = () => {
@@ -10,12 +11,11 @@ const Header = () => {
         <div className="flex items-center gap-2">
           {/* {isMobile && <SidebarMobile />}
         <LogoNavbar /> */}
+          <Logo width={180} height={50} />
         </div>
         <div className="flex items-center justify-end gap-9 relative">
-
           <div className=" flex items-center gap-5">
             <ChangeLanguage />
-
             <UserDropdown userProps={{ name: 'Nguyễn Đình A', src: 'https://github.com/shadcn.png' }} />
           </div>
         </div>

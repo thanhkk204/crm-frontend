@@ -21,7 +21,7 @@ const Sidebar = () => {
   // );
 
   return (
-    <div className="sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2">
+    <div className="max-lg:fixed lg:sticky h-[calc(100dvh-56px)] w-[280px] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2">
       <ScrollArea className="h-[calc(100%_-_16px)] px-2">
         <div className="space-y-1">
           {configSidebar?.map((side, index) => {
