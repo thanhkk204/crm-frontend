@@ -2,13 +2,14 @@
 'use client';
 import DashboardCEO from '@/components/dashboard/dashboard-ceo';
 import DashboardSaleLeader from '@/components/dashboard/dashboard-sale-leader';
+import DashboardSaleMen from '@/components/dashboard/dashboard-sale-men';
 import { cn } from '@/utils/cn';
 import { useCallback, useState } from 'react';
 
-const tabList = ['ceo', 'leader'];
+const tabList = ['ceo', 'leader', 'salemen'];
 
 export default function Dashboard() {
-  const [tab, setTab] = useState('ceo');
+  const [tab, setTab] = useState('salemen');
 
   const handleTab = useCallback((current: string) => {
     setTab(current);
@@ -28,6 +29,7 @@ export default function Dashboard() {
 
       {tab === 'ceo' && <DashboardCEO />}
       {tab === 'leader' && <DashboardSaleLeader />}
+      {tab === 'salemen' && <DashboardSaleMen />}
     </div>
   );
 }

@@ -8,16 +8,19 @@ type TrendingBoxProps = {
   title?: string;
   value?: ReactNode;
   isReset?: boolean;
+  isBgNumber?: boolean;
 };
 
-const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset }) => {
+const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset, isBgNumber }) => {
+  const isOther = isReset || isBgNumber;
   return (
     <div className="flex items-center gap-1">
       {title && <span className="text-sm">{title}</span>}
       <Badge
         className={cn({
-          'text-destructive': !isUp && isReset,
-          'text-green-500': isUp && isReset,
+          'text-destructive': !isUp && isOther,
+          'text-green-500': isUp && isOther,
+          'bg-white': isBgNumber,
         })}
         variant={isReset ? 'outline' : isUp ? 'success' : 'destructive'}
         isReset={isReset}
