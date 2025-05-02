@@ -87,8 +87,8 @@ const DashboardCEO = () => {
         <PaperItem className="w-96">
           <PaperHeading className="[&>h2]:text-base" title="TOP DANH THU THEO ĐỘI NHÓM" />
 
-          <div className="mt-5 flex flex-col gap-2 items-center bg-white">
-            <Image className="mix-blend-multiply bg-white" src={imagePath.top1} alt="top1" width={200} height={150} />
+          <div className="mt-5 flex flex-col gap-2 items-center">
+            <Image src={imagePath.top1} alt="top1" width={200} height={150} />
             <h3
               className="text-2xl font-bold uppercase mt-3 bg-clip-text text-transparent"
               style={{
