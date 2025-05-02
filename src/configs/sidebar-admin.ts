@@ -3,120 +3,120 @@ import { routerPath } from './router-path';
 
 const configSidebar: ISidebar[] = [
   {
-    title: 'Dashboard',
+    title: 'pages.overview',
     icon: 'UsersRound',
   },
 
   {
-    title: 'Khách hàng',
+    title: 'pages.customers',
     icon: 'CalendarCheck',
     children: [
       {
-        title: 'Danh sách khách hàng',
+        title: 'pages.customer_list',
         path: routerPath.scheduleEmail,
       },
 
       {
-        title: 'Khách hàng chưa mua',
+        title: 'pages.customers_not_purchased',
         path: routerPath.historySendEmail,
       },
 
       {
-        title: 'Khách hàng đã mua',
+        title: 'pages.customers_purchased',
         path: routerPath.historySendEmail,
       },
 
       {
-        title: 'Chăm sóc khách hàng',
+        title: 'pages.customer_care',
         path: routerPath.historySendEmail,
       },
     ],
   },
 
   {
-    title: 'Hoạt động bán hàng',
+    title: 'pages.sales_activities',
     icon: 'LayoutTemplate',
     children: [
       {
-        title: 'Call center',
+        title: 'pages.call_center',
         path: routerPath.templateEmail,
       },
 
       {
-        title: 'Chiến dịch bán hàng',
+        title: 'pages.sales_campaigns',
         path: routerPath.templateEmail,
       },
 
       {
-        title: 'Quản lý chat đa kênh - Inbox',
+        title: 'pages.multi_channel_chat_management',
         path: routerPath.templateEmail,
       },
 
       {
-        title: 'Zalo Marketing',
+        title: 'pages.zalo_marketing',
         path: routerPath.templateEmail,
       },
 
       {
-        title: 'Email Marketing',
+        title: 'pages.email_marketing',
         path: routerPath.templateEmail,
       },
 
       {
-        title: 'Landing',
+        title: 'pages.landing',
         path: routerPath.templateEmail,
       },
     ],
   },
 
   {
-    title: 'Công việc',
+    title: 'pages.tasks',
     icon: 'ChartNoAxesCombined',
     children: [
       {
-        title: 'Quản lý hiệu suất đội ngũ',
+        title: 'pages.team_performance_management',
       },
 
       {
-        title: 'Quản lý KPI',
+        title: 'pages.kpi_management',
       },
 
       {
-        title: 'Quản lý công việc',
+        title: 'pages.task_management',
       },
 
       {
-        title: 'Tài liệu',
+        title: 'pages.documents',
       },
 
       {
-        title: 'Bán hàng',
+        title: 'pages.sales',
       },
     ],
   },
 
   {
-    title: 'Báo cáo',
+    title: 'pages.reports',
     icon: 'ChartNoAxesCombined',
     children: [
       {
-        title: 'BC Khách hàng',
+        title: 'pages.customer_report',
       },
 
       {
-        title: 'BC Hoạt động bán hàng',
+        title: 'pages.sales_activity_report',
       },
 
       {
-        title: 'BC CSKH',
+        title: 'pages.customer_care_report',
       },
 
       {
-        title: 'BC Bán hàng',
+        title: 'pages.sales_report',
       },
 
       {
-        title: 'BC công việc',
+        title: 'pages.task_report',
       },
     ],
   },

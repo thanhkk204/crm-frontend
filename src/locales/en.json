@@ -71,5 +71,32 @@
     "dashboard_link": "Dashboard",
     "user_profile_link": "Manage your account",
     "sign_out": "Sign out"
+  },
+  "pages": {
+    "overview": "Overview",
+    "customers": "Customers",
+    "customer_list": "Customer list",
+    "customers_not_purchased": "Customers not purchased",
+    "customers_purchased": "Customers purchased",
+    "customer_care": "Customer care",
+    "sales_activities": "Sales activities",
+    "call_center": "Call center",
+    "sales_campaigns": "Sales campaigns",
+    "multi_channel_chat_management": "Multi-channel chat management - Inbox",
+    "zalo_marketing": "Zalo Marketing",
+    "email_marketing": "Email Marketing",
+    "landing": "Landing",
+    "tasks": "Tasks",
+    "team_performance_management": "Team performance management",
+    "kpi_management": "KPI management",
+    "task_management": "Task management",
+    "documents": "Documents",
+    "sales": "Sales",
+    "reports": "Reports",
+    "customer_report": "Customer report",
+    "sales_activity_report": "Sales activity report",
+    "customer_care_report": "Customer care report",
+    "sales_report": "Sales report",
+    "task_report": "Task report"
   }
 }
