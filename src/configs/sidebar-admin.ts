@@ -4,12 +4,12 @@ import { routerPath } from './router-path';
 const configSidebar: ISidebar[] = [
   {
     title: 'pages.overview',
-    icon: 'UsersRound',
+    icon: 'DashboardIcon',
   },
 
   {
     title: 'pages.customers',
-    icon: 'CalendarCheck',
+    icon: 'CustomersIcon',
     children: [
       {
         title: 'pages.customer_list',
@@ -35,7 +35,7 @@ const configSidebar: ISidebar[] = [
 
   {
     title: 'pages.sales_activities',
-    icon: 'LayoutTemplate',
+    icon: 'ActivitiesIcon',
     children: [
       {
         title: 'pages.call_center',
@@ -71,7 +71,7 @@ const configSidebar: ISidebar[] = [
 
   {
     title: 'pages.tasks',
-    icon: 'ChartNoAxesCombined',
+    icon: 'HelphoneIcon',
     children: [
       {
         title: 'pages.team_performance_management',
@@ -97,7 +97,7 @@ const configSidebar: ISidebar[] = [
 
   {
     title: 'pages.reports',
-    icon: 'ChartNoAxesCombined',
+    icon: 'ReportIcon',
     children: [
       {
         title: 'pages.customer_report',
@@ -119,6 +119,11 @@ const configSidebar: ISidebar[] = [
         title: 'pages.task_report',
       },
     ],
+  },
+
+  {
+    title: 'pages.settings',
+    icon: 'SettingIcon',
   },
 ];
 

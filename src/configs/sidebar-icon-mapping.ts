@@ -1,15 +1,10 @@
-import {
-  CalendarCheck,
-  ChartNoAxesCombined,
-  LayoutTemplate,
-  ShieldHalf,
-  UsersRound,
-} from 'lucide-react';
+import { ActivitiesIcon, CustomersIcon, DashboardIcon, HelphoneIcon, ReportIcon, SettingIcon } from '@/components/icons';
 
 export const SidebarIconMapping = {
-  UsersRound,
-  CalendarCheck,
-  LayoutTemplate,
-  ChartNoAxesCombined,
-  ShieldHalf,
+  DashboardIcon,
+  CustomersIcon,
+  ActivitiesIcon,
+  HelphoneIcon,
+  ReportIcon,
+  SettingIcon,
 };
