@@ -1,27 +1,38 @@
+import type { FC, ReactNode } from 'react';
 import { numberMoneyVND } from '@/utils/functions';
-import { UsersRound } from 'lucide-react';
 import { PaperItem } from '../ui/paper';
 import IncrementDecrementBox from './increment-decrement-box';
 
-const BoxDashboardApprovedOrNot = () => {
+type BoxDashboardApprovedOrNotProps = {
+  Icon?: ReactNode;
+  branchTitle?: string;
+  total?: number;
+  approved?: number;
+  notApprovedYet?: number;
+};
+
+const BoxDashboardApprovedOrNot: FC<BoxDashboardApprovedOrNotProps> = ({ Icon, branchTitle, approved = 0, notApprovedYet = 0, total = 0 }) => {
   return (
     <PaperItem className="shadow-dashboard2 p-5">
       <div className="flex gap-1 justify-between items-center">
-        <div className="flex items-center justify-center gap-1 text-sm">
-          <UsersRound size={18} />
-          <h3 className="font-medium flex">
-            Chi nhánh 1
-          </h3>
+        <div className="flex items-center justify-center gap-1 text-base">
+          {Icon}
+          {branchTitle && (
+            <h3 className="font-medium flex">
+              {branchTitle}
+            </h3>
+          )}
+
         </div>
         <IncrementDecrementBox content={200} isUp />
       </div>
 
-      <div className="text-3xl md:text-xl mt-2">
+      <div className="md:text-xl mt-1">
         <p className="text-base font-medium">
           Tổng:
           {' '}
           <span className="text-green-500">
-            {numberMoneyVND(100000000)}
+            {numberMoneyVND(total)}
           </span>
         </p>
 
@@ -29,7 +40,7 @@ const BoxDashboardApprovedOrNot = () => {
           Đã duyệt:
           {' '}
           <span className="text-red-500">
-            {numberMoneyVND(100000000)}
+            {numberMoneyVND(approved)}
           </span>
         </p>
 
@@ -37,7 +48,7 @@ const BoxDashboardApprovedOrNot = () => {
           Chưa duyệt:
           {' '}
           <span>
-            {numberMoneyVND(100000000)}
+            {numberMoneyVND(notApprovedYet)}
           </span>
         </p>
       </div>
