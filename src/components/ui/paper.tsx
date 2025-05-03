@@ -16,7 +16,7 @@ type PaperHeadingPorps = HTMLAttributes<HTMLDivElement> & {
 
 const PaperHeading: FC<PaperHeadingPorps> = ({ className, children, title, as: Tag = 'h2', classNameChildren }) => {
   return (
-    <div className={cn('flex items-center justify-between gap-2', className)}>
+    <div className={cn('flex items-center justify-between gap-2 flex-wrap', className)}>
       {title && <Tag className="text-xl font-medium text-black">{title}</Tag>}
       {children && <div className={cn(classNameChildren)}>{children}</div>}
 
@@ -38,7 +38,7 @@ PaperItem.displayName = 'PaperItem';
 
 const PaperIconWapper: FC<HTMLAttributes<HTMLDivElement>> = ({ className, children, ...props }) => {
   return (
-    <div className={cn('flex items-center justify-center bg-[#F3F6F8] rounded-full size-14', className)} {...props}>
+    <div className={cn('flex items-center justify-center bg-[#F3F6F8] rounded-full size-14 flex-shrink-0', className)} {...props}>
       {children}
     </div>
   );

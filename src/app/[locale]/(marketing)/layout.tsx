@@ -14,9 +14,7 @@ export default async function Layout(props: {
 
   return (
     <BaseTemplate sidebarInit={value === 'true'}>
-      <div className="py-7 pr-5">
-        {props.children}
-      </div>
+      {props.children}
     </BaseTemplate>
   );
 }

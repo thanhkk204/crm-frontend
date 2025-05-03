@@ -28,7 +28,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
       >
         <div className="select-none">
           <User
-            classWapper="[&>div]:max-w-[180px] max-430:[&>div]:hidden flex-shrink-0"
+            classWapper="[&>div]:max-w-[180px] max-530:[&>div]:hidden flex-shrink-0"
             {...userProps}
           />
         </div>
