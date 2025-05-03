@@ -1,14 +1,19 @@
+/* eslint-disable jsx-a11y/interactive-supports-focus */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
+import { ArrowLeftSidebar } from '@/components/icons';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import configSidebar from '@/configs/sidebar-admin';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
-// import { removeLanguagePathName } from '@/utils/join-url';
-// import { usePathname } from 'next/navigation';
+import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
+import { cn } from '@/utils/cn';
 import { Fragment } from 'react';
 import SidebarAccordion from './sidebar-accordion';
+import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
+  const { handleToggle, isCollapsed } = useSidebarToggle();
   // const pathName = usePathname();
   // const arrayListSidebar = useMemo(() => renderListSidebar(), []);
   // const currentActiveSidebar = useMemo(
@@ -21,38 +26,53 @@ const Sidebar = () => {
   // );
 
   return (
-    <div className="max-lg:fixed lg:sticky h-[calc(100dvh-56px)] w-[280px] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2">
-      <ScrollArea className="h-[calc(100%_-_16px)] px-2">
-        <div className="space-y-1">
-          {configSidebar?.map((side, index) => {
-            const icon = side?.icon
-              ? SidebarIconMapping[side?.icon]
-              : undefined;
-            const newPath = side?.path;
-            const isChildren = side?.children && side?.children?.length > 0;
-            return (
-              <Fragment key={side.title}>
-                {!isChildren && (
-                  <SidebarItem
-                    title={side?.title}
-                    path={newPath}
-                    icon={icon}
-                  />
-                )}
+    <>
+      <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2', isCollapsed && 'max-lg:-left-[200%]')}>
+        <ScrollArea className="h-[calc(100%_-_16px)] px-2">
+          <div className="space-y-1">
+            {configSidebar?.map((side, index) => {
+              const icon = side?.icon
+                ? SidebarIconMapping[side?.icon]
+                : undefined;
+              const newPath = side?.path;
+              const isChildren = side?.children && side?.children?.length > 0;
+              return (
+                <Fragment key={side.title}>
 
-                {isChildren && (
-                  <SidebarAccordion
-                    side={side}
-                    index={index}
-                  />
-                )}
-              </Fragment>
-            );
-          })}
+                  {!isCollapsed && (
+                    <>
+                      {!isChildren && (
+                        <SidebarItem
+                          title={side?.title}
+                          path={newPath}
+                          icon={icon}
+                          hiddenText={isCollapsed}
+                        />
+                      )}
 
-        </div>
-      </ScrollArea>
-    </div>
+                      {isChildren && (
+                        <SidebarAccordion
+                          side={side}
+                          index={index}
+                        />
+                      )}
+
+                    </>
+                  )}
+
+                  {isCollapsed && (
+                    <SidebarCollapsed isChildren={isChildren} side={side} index={index} />
+                  )}
+                </Fragment>
+              );
+            })}
+
+          </div>
+        </ScrollArea>
+        <ArrowLeftSidebar className={cn(isCollapsed ? 'rotate-180' : '', 'max-lg:hidden')} onClick={handleToggle} />
+      </div>
+      <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
+    </>
   );
 };
 

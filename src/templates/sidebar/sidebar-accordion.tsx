@@ -42,10 +42,10 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
       >
         <AccordionTrigger
           className={cn(
-            '!pl-5 !pr-3 !py-2 !rounded-md flex items-center hover:no-underline',
+            '!pl-5 !pr-3 !py-2 !rounded-md flex items-center hover:no-underline [&>svg]:cursor-pointer',
             active
-              ? 'text-white bg-primary'
-              : 'hover:text-white hover:bg-primary text-charcoal-gray',
+              ? 'text-white bg-primary [&>svg]:text-white'
+              : 'hover:text-white hover:bg-primary text-primary [&>svg]:text-current',
           )}
         >
           <SidebarItem
@@ -64,6 +64,12 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
                   href={child?.path ?? '/'}
                   title={child?.title}
                   active={activeChild}
+                  className={cn(
+                    'relative before:-translate-y-1/2 before:-left-2 before:rounded-bl-2xl before:absolute before:w-[21px] before:border-l-2 before:border-b-[2px] before:border-[#dbdbdb]',
+                    'before:h-[50%]',
+                    'after:absolute after:border-l-2 after:-left-2 after:top-0',
+                    indexChild !== (side?.children?.length ?? 0) - 1 && 'after:h-full',
+                  )}
                 />
               );
             })}

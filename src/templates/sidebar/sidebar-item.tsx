@@ -24,14 +24,15 @@ const SidebarItem: FC<SidebarItemProps> = ({
   hiddenText,
 }) => {
   const t = useTranslations();
-  const classNameItem = 'flex items-center gap-2 !pl-5';
+  const classNameItem = 'flex items-center gap-2';
   const className = cn(
-    'rounded-md text-charcoal-gray select-none',
+    'rounded-md text-primary select-none',
     {
       'text-black': active,
       [classNameItem]: !path,
       '!p-0': path,
       'justify-center': hiddenText,
+      '!pl-5': !hiddenText,
     },
     classWapper,
   );

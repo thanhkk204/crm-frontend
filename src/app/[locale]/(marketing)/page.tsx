@@ -9,14 +9,14 @@ import { useCallback, useState } from 'react';
 const tabList = ['ceo', 'leader', 'salemen'];
 
 export default function Dashboard() {
-  const [tab, setTab] = useState('salemen');
+  const [tab, setTab] = useState('ceo');
 
   const handleTab = useCallback((current: string) => {
     setTab(current);
   }, []);
 
   return (
-    <div>
+    <div className="w-full">
       <div className="flex items-center justify-end mb-5 w-full">
         <div className="flex items-center justify-center gap-2 [&>*]:px-4 [&>*]:py-2 [&>*]:cursor-pointer [&>*]:rounded-sm [&>*]:shadow-dashboard2">
           {tabList?.map((item) => {
