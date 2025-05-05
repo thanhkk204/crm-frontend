@@ -77,7 +77,7 @@ const DashboardSaleLeader = () => {
 
         <div className="grid md:grid-cols-2 xl:grid-cols-3 border-l-[2px] border-t-[2px] border-[1px] rounded-md [&>*]:border-r-[1px] [&>*]:border-b-[1px] [&>*]:border-collapse">
           {Array.from({ length: 9 }).fill('')?.map((_, index) => {
-            return <BoxDashboardChannel title="Tổng số khách hàng được chăm trong tuần" key={index} />;
+            return <BoxDashboardChannel key={index} />;
           })}
         </div>
       </Paper>

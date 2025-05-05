@@ -24,7 +24,7 @@ const BoxDashboardApprovedOrNot: FC<BoxDashboardApprovedOrNotProps> = ({ Icon, b
           )}
 
         </div>
-        <IncrementDecrementBox content={200} isUp />
+        <IncrementDecrementBox content={200} />
       </div>
 
       <div className="md:text-xl mt-1">

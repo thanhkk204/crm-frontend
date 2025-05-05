@@ -8,4 +8,9 @@ export const imagePath = {
   top1Small: joinPathImage('rank', 'top1-small.png'),
   top2Small: joinPathImage('rank', 'top2-small.png'),
   top3Small: joinPathImage('rank', 'top3-small.png'),
+
+  fb: joinPathImage('platform', 'fb.png'),
+  yt: joinPathImage('platform', 'yt.png'),
+  tk: joinPathImage('platform', 'tk.png'),
+  zl: joinPathImage('platform', 'zl.png'),
 };

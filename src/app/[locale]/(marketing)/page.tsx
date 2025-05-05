@@ -1,19 +1,42 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import DashboardCEO from '@/components/dashboard/dashboard-ceo';
+import OverviewCEOCustomer from '@/components/dashboard/ceo/overview-ceo-customer';
 import DashboardSaleLeader from '@/components/dashboard/dashboard-sale-leader';
-import DashboardSaleMen from '@/components/dashboard/dashboard-sale-men';
+import OverviewSalemen from '@/components/dashboard/salemen/overview-sale-men';
+import OverviewSalemenCare from '@/components/dashboard/salemen/overview-sale-men-care';
+import OverviewSalemenEmployee from '@/components/dashboard/salemen/overview-sale-men-employee';
+import OverviewSalemenPersonal from '@/components/dashboard/salemen/overview-sale-men-personal';
 import { cn } from '@/utils/cn';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 const tabList = ['ceo', 'leader', 'salemen'];
 
+const tabListSaleMem = {
+  salemenCare: OverviewSalemenCare,
+  salemenEmployee: OverviewSalemenEmployee,
+  salemenPersonal: OverviewSalemenPersonal,
+};
+
 export default function Dashboard() {
-  const [tab, setTab] = useState('ceo');
+  const [tab, setTab] = useState('salemen');
+  const [page, setPage] = useState<string>('');
+
+  const handleSetPage = useCallback((page: string) => {
+    setPage(page);
+  }, []);
+
+  const currentPage = useMemo(() => {
+    const Component = (tabListSaleMem as any)?.[page];
+    if (!Component) {
+      return;
+    }
+    return <Component handleSetPage={handleSetPage} />;
+  }, [page, handleSetPage]);
 
   const handleTab = useCallback((current: string) => {
     setTab(current);
-  }, []);
+    handleSetPage('');
+  }, [handleSetPage]);
 
   return (
     <div className="w-full">
@@ -27,9 +50,11 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {tab === 'ceo' && <DashboardCEO />}
-      {tab === 'leader' && <DashboardSaleLeader />}
-      {tab === 'salemen' && <DashboardSaleMen />}
+      {tab === 'ceo' && !page && <OverviewCEOCustomer />}
+      {tab === 'leader' && !page && <DashboardSaleLeader />}
+      {tab === 'salemen' && !page && <OverviewSalemen handleSetPage={handleSetPage} />}
+
+      {currentPage}
     </div>
   );
 }

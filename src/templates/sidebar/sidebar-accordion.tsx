@@ -65,7 +65,7 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
                   title={child?.title}
                   active={activeChild}
                   className={cn(
-                    'relative before:-translate-y-1/2 before:-left-2 before:rounded-bl-2xl before:absolute before:w-[21px] before:border-l-2 before:border-b-[2px] before:border-[#dbdbdb]',
+                    'relative before:-translate-y-1/2 before:-left-2 before:rounded-bl-[10px] before:absolute before:w-[18px] before:border-l-2 before:border-b-[2px] before:border-[#dbdbdb]',
                     'before:h-[50%]',
                     'after:absolute after:border-l-2 after:-left-2 after:top-0',
                     indexChild !== (side?.children?.length ?? 0) - 1 && 'after:h-full',

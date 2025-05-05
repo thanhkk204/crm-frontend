@@ -69,7 +69,7 @@ const Sidebar = () => {
 
           </div>
         </ScrollArea>
-        <ArrowLeftSidebar className={cn(isCollapsed ? 'rotate-180' : '', 'max-lg:hidden')} onClick={handleToggle} />
+        <ArrowLeftSidebar className={cn(!isCollapsed && '-rotate-[', 'max-lg:hidden')} onClick={handleToggle} />
       </div>
       <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
     </>
