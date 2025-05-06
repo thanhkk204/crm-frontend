@@ -5,6 +5,7 @@ const configSidebar: ISidebar[] = [
   {
     title: 'pages.overview',
     icon: 'DashboardIcon',
+    path: '/',
   },
 
   {

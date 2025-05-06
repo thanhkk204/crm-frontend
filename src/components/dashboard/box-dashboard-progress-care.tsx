@@ -14,7 +14,7 @@ const BoxDashboardProgressCare: FC<BoxDashboardProgressCareProps> = ({ title }) 
       <div>
         <h3 className="font-medium">{title}</h3>
         <span className="text-xl font-medium block">{numberMoneyVND(1000000)}</span>
-        <TrendingBox isReset value="0%" title="So với tuần trước" isUp />
+        <TrendingBox isReset value="0" title="So với tuần trước" isUp />
       </div>
 
       <div className="flex-1 flex items-end justify-end">

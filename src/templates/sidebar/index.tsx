@@ -7,23 +7,27 @@ import configSidebar from '@/configs/sidebar-admin';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
-import { Fragment } from 'react';
+import { removeLanguagePathName } from '@/utils/join-url';
+import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
+import { usePathname } from 'next/navigation';
+import { Fragment, useMemo } from 'react';
 import SidebarAccordion from './sidebar-accordion';
 import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
-  // const pathName = usePathname();
-  // const arrayListSidebar = useMemo(() => renderListSidebar(), []);
-  // const currentActiveSidebar = useMemo(
-  //   () =>
-  //     findConfigSildeBar({
-  //       slidebarArray: arrayListSidebar,
-  //       newPathName: removeLanguagePathName(pathName),
-  //     }),
-  //   [arrayListSidebar, pathName],
-  // );
+  const pathName = usePathname();
+  const arrayListSidebar = useMemo(() => renderListSidebar(), []);
+
+  const currentActiveSidebar = useMemo(
+    () =>
+      findConfigSildeBar({
+        slidebarArray: arrayListSidebar,
+        newPathName: removeLanguagePathName(pathName) || '/',
+      }),
+    [arrayListSidebar, pathName],
+  );
 
   return (
     <>
@@ -36,6 +40,7 @@ const Sidebar = () => {
                 : undefined;
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
+              const activeParent = currentActiveSidebar?.position?.[0] === index;
               return (
                 <Fragment key={side.title}>
 
@@ -47,6 +52,7 @@ const Sidebar = () => {
                           path={newPath}
                           icon={icon}
                           hiddenText={isCollapsed}
+                          active={activeParent}
                         />
                       )}
 
@@ -54,6 +60,8 @@ const Sidebar = () => {
                         <SidebarAccordion
                           side={side}
                           index={index}
+                          active={activeParent}
+                          position={currentActiveSidebar?.position}
                         />
                       )}
 
@@ -61,7 +69,7 @@ const Sidebar = () => {
                   )}
 
                   {isCollapsed && (
-                    <SidebarCollapsed isChildren={isChildren} side={side} index={index} />
+                    <SidebarCollapsed isChildren={isChildren} side={side} index={index} position={currentActiveSidebar?.position} active={activeParent} />
                   )}
                 </Fragment>
               );
@@ -69,7 +77,7 @@ const Sidebar = () => {
 
           </div>
         </ScrollArea>
-        <ArrowLeftSidebar className={cn(isCollapsed ? 'rotate-180' : '', 'max-lg:hidden')} onClick={handleToggle} />
+        <ArrowLeftSidebar className={cn(!isCollapsed && '-rotate-[', 'max-lg:hidden')} onClick={handleToggle} />
       </div>
       <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
     </>

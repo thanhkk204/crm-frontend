@@ -20,7 +20,7 @@ const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset, isBgNu
         className={cn({
           'text-destructive': !isUp && isOther,
           'text-green-500': isUp && isOther,
-          'bg-white': isBgNumber,
+          'bg-white hover:bg-white': isBgNumber,
         })}
         variant={isReset ? 'outline' : isUp ? 'success' : 'destructive'}
         isReset={isReset}
@@ -28,6 +28,7 @@ const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset, isBgNu
         {!isUp && <TrendingDown size={18} className="mr-1" />}
         {isUp && <TrendingUp size={18} className="mr-1" />}
         {value}
+        %
       </Badge>
     </div>
   );

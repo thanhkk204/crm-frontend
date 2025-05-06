@@ -1,7 +1,9 @@
 import ChangeLanguage from '@/components/ui/change-language';
+import HoverItem from '@/components/ui/hover-item';
 import Logo from '@/components/ui/logo';
 import NavToggle from '@/components/ui/nav-toggle';
 import UserDropdown from '@/components/ui/user-dropdown';
+import { HiOutlineBell } from 'react-icons/hi';
 
 const Header = () => {
   return (
@@ -14,8 +16,11 @@ const Header = () => {
           <Logo width={180} height={50} />
         </div>
         <div className="flex items-center justify-end gap-9 relative">
-          <div className=" flex items-center gap-5">
+          <div className="flex items-center gap-3">
             <ChangeLanguage />
+            <HoverItem className="size-9 flex items-center justify-center">
+              <HiOutlineBell size={25} className="flex-shrink-0" />
+            </HoverItem>
             <UserDropdown userProps={{ name: 'Nguyễn Đình A', src: 'https://github.com/shadcn.png' }} />
           </div>
         </div>

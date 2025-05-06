@@ -5,9 +5,11 @@ import type {
 } from 'react';
 import type { SortColumn } from 'react-data-grid';
 import type { IPaginationText, IReactTableGridCustom } from './types';
+import { rankTopSTT } from '@/configs/rank-stt';
 import { cn } from '@/utils/cn';
 import { get, orderBy } from 'lodash-es';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 import {
   memo,
   useCallback,
@@ -43,6 +45,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   paginationText,
   // listPageSize = [50, 100, 200, 500],
   fetching,
+  rankSTT,
   ...spread
 }: IReactTableGridCustom<T, SR, K>): JSX.Element => {
   const t = useTranslations();
@@ -96,13 +99,22 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
         name: 'STT',
         width: 80,
         minWidth: 80,
-        cellClass: 'text-center',
+        cellClass: 'text-center flex items-center justify-center',
         headerCellClass: 'text-center',
-        renderCell: ({ rowIdx }) => STT({ page, limit }, rowIdx),
+        renderCell: ({ rowIdx }) => {
+          const stt = STT({ page, limit }, rowIdx);
+          if (rankSTT) {
+            if (stt <= 3) {
+              const currentSrc = rankTopSTT[stt - 1] ?? '';
+              return <Image src={currentSrc} alt={`rank-${stt}`} width={32} height={32} />;
+            }
+          }
+          return stt;
+        },
       });
     }
     return columnsCustom;
-  }, [hiddenSTT, isSelectRow, page, limit, columnTranslation]);
+  }, [hiddenSTT, isSelectRow, page, limit, columnTranslation, rankSTT]);
 
   const customRowKeyGetter = useMemo(() => {
     return (row: NoInfer<T>): K => {
@@ -164,6 +176,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           }}
           className="fill-grid before:w-full"
           defaultColumnOptions={{
+            minWidth: 150,
             renderCell: ({ column, row }) => {
               const value = get(row, column.key);
               return [null, undefined, ''].includes(value) ? '-' : value;

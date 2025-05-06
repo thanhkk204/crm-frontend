@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { configDashboardCeoProgress } from './dashboard';
 
 export function createRandomProduct() {
   return {
@@ -15,4 +16,20 @@ export function createRandomProduct() {
 
 export const dataFakeProduct = faker.helpers.multiple(createRandomProduct, {
   count: 5,
+});
+
+const typeIncrement = ['increase', 'reduce'];
+
+export const dataFakeDashboardProgress = configDashboardCeoProgress.map((item) => {
+  return {
+    ...item,
+    valueProgress: faker.number.int({ min: 0, max: 100 }),
+    money: faker.number.int({ max: 99999999999 }),
+    ratio: faker.number.int({ min: 0, max: 100 }),
+    incrementDecrementConfig: {
+      content: faker.number.int({ max: 99999999999 }),
+      type: typeIncrement?.[faker?.number.int({ min: 0, max: 2 })],
+    },
+    isUpTreding: faker.number.int({ min: 0, max: 1 }) === 1,
+  };
 });

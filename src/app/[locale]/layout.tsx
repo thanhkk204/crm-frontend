@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
+import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
-import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import '@/styles/global.css';
@@ -56,14 +56,11 @@ export default async function RootLayout(props: {
   return (
     <html lang={locale}>
       <body suppressHydrationWarning className="bg-[#F5F5F5]">
-        <NextIntlClientProvider
-          locale={locale}
-          messages={messages}
-        >
+        <NextIntlClientCustomProvider locale={locale} messages={messages}>
           <PostHogProvider>
             {props.children}
           </PostHogProvider>
-        </NextIntlClientProvider>
+        </NextIntlClientCustomProvider>
       </body>
     </html>
   );
