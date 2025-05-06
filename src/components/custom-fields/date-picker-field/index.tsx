@@ -51,6 +51,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
   defaultMonth,
   contentFooter,
   classContent,
+  classWapper,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const isPlaceholder = !(selected || selectedForm || selectedTo);
@@ -102,6 +103,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
       labelProps={labelProps}
       required={required}
       msgError={msgError}
+      classWapper={classWapper}
     >
       <div className={cn('grid gap-2 w-full')}>
         <Popover open={isOpen} onOpenChange={setIsOpen}>

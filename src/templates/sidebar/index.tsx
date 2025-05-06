@@ -7,7 +7,6 @@ import configSidebar from '@/configs/sidebar-admin';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
-import { removeLanguagePathName } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
 import { Fragment, useMemo } from 'react';
@@ -24,7 +23,7 @@ const Sidebar = () => {
     () =>
       findConfigSildeBar({
         slidebarArray: arrayListSidebar,
-        newPathName: removeLanguagePathName(pathName) || '/',
+        newPathName: pathName,
       }),
     [arrayListSidebar, pathName],
   );

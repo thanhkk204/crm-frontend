@@ -52,6 +52,7 @@ const PageUseCustomForm = () => {
           selected={formik?.values?.date}
           label="Thời gian"
           placeholder="Chọn thời gian"
+          numberOfMonths={2}
           onSelect={(date) => {
             formik.setFieldValue('date', date);
           }}
