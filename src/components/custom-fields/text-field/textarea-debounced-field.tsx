@@ -21,6 +21,7 @@ const TextareaDebouncedField: FC<TextareaDebouncedFieldProps> = ({
   required,
   msgError,
   ref,
+  classWapper,
   ...props
 }) => {
   const newValue = useMemo(
@@ -58,6 +59,7 @@ const TextareaDebouncedField: FC<TextareaDebouncedFieldProps> = ({
       name={name}
       formik={formik}
       msgError={msgError}
+      classWapper={classWapper}
     >
       <div className="relative">
         <TextAreaField
