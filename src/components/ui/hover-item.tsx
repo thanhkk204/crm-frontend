@@ -10,8 +10,8 @@ import { useCallback } from 'react';
 const hoverColorVariants = cva('cursor-pointer rounded-full p-2 transition-all duration-300', {
   variants: {
     hover: {
-      primary: 'hover:text-white hover:bg-primary data-[active]:bg-primary',
-      semi: 'hover:text-charcoal-blue hover:bg-semi-transparent data-[active]:bg-semi-transparent',
+      primary: 'hover:text-white hover:bg-primary data-[active="true"]:bg-primary',
+      semi: 'hover:text-charcoal-blue hover:bg-semi-transparent data-[active="true"]:bg-semi-transparent',
     },
   },
   defaultVariants: {

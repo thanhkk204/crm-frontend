@@ -12,8 +12,8 @@ import {
 } from '@/components/shadcn-ui/popover';
 import { cn } from '@/utils/cn';
 import { format } from 'date-fns';
-import { Calendar as CalendarIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { PiCalendarDots } from 'react-icons/pi';
 import WapperField from '../wapper-field';
 
 export type DatePickerFieldProps = {
@@ -40,7 +40,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
   labelProps,
   required,
   msgError,
-  mode,
+  mode = 'single',
   numberOfMonths = 1,
   placeholder,
   selectedForm,
@@ -115,7 +115,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
                 isPlaceholder && 'text-muted-foreground',
               )}
             >
-              <CalendarIcon />
+              <PiCalendarDots />
               {valueButton}
             </Button>
           </PopoverTrigger>

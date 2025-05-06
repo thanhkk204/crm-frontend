@@ -2,6 +2,7 @@
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { DatePickerField } from '@/components/custom-fields/date-picker-field';
+import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
@@ -11,12 +12,30 @@ import { Paper } from '@/components/ui/paper';
 import { optionStatus } from '@/configs/options/default';
 import { useFormik } from 'formik';
 
+type IFormTest = {
+  hello: {
+    chuan: string;
+  };
+  date?: Date;
+  password?: string;
+  checkbox?: boolean;
+  checkboxValue?: string;
+  switch?: boolean;
+  SwitchValue?: number;
+  textArea?: string;
+  input?: string;
+};
+
 const PageUseCustomForm = () => {
-  const formik = useFormik({
+  const formik = useFormik<IFormTest>({
     initialValues: {
       hello: {
         chuan: '',
       },
+      textArea: '',
+      password: '',
+      input: '',
+      switch: false,
     },
     onSubmit: (values) => {
       console.warn('🚀 ~ About ~ values:', values);
@@ -25,15 +44,31 @@ const PageUseCustomForm = () => {
   return (
     <Paper>
       <form onSubmit={formik.handleSubmit} className="space-y-5">
-        <InputField formik={formik} label="Test input" placeholder="Nhập" name="hello.chuan" />
+        <InputField formik={formik} label="Test input" placeholder="Nhập" name="input" />
         <SelectScrollBaseOption formik={formik} name="Test select" label="Chọn" required placeholder="Chọn" options={optionStatus} />
-        <TextAreaField formik={formik} label="Test text area" placeholder="Nhập" name="hello.chuan-area" />
+        <TextAreaField formik={formik} label="Test text area" placeholder="Nhập" name="textArea" />
         <InputPasswordField formik={formik} name="password" placeholder="Nhập mật khẩu" label="Test mật khẩu" />
-        <DatePickerField label="Thời gian" placeholder="Chọn thời gian" />
+        <DatePickerField
+          selected={formik?.values?.date}
+          label="Thời gian"
+          placeholder="Chọn thời gian"
+          onSelect={(date) => {
+            formik.setFieldValue('date', date);
+          }}
+        />
+        <DatePickerV2Field
+          selected={formik?.values?.date}
+          label="Thời gian"
+          placeholder="Chọn thời gian"
+          onSelect={(date) => {
+            formik.setFieldValue('date', date);
+          }}
+        />
 
-        <CheckboxField name="test" label="Chọn checkbox" formik={formik} />
+        <CheckboxField value={true} name="checkbox" label="Chọn checkbox" formik={formik} />
+        <CheckboxField value="Oke" name="checkboxValue" label="Chọn checkbox values" formik={formik} />
 
-        <SwitchField name="test22" label="Chọn Switch" formik={formik} />
+        <SwitchField name="switch" label="Chọn Switch" formik={formik} />
         <Button type="submit">Kiểm tra</Button>
       </form>
     </Paper>

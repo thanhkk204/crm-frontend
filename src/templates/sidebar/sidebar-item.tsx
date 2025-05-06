@@ -26,14 +26,13 @@ const SidebarItem: FC<SidebarItemProps> = ({
   const t = useTranslations();
   const classNameItem = 'flex items-center gap-2';
   const className = cn(
-    'rounded-md text-primary select-none',
+    'rounded-md select-none',
     {
-      'text-black': active,
       [classNameItem]: !path,
-      '!p-0': path,
       'justify-center': hiddenText,
       '!pl-5': !hiddenText,
     },
+    active ? 'text-white' : 'text-primary',
     classWapper,
   );
   const Icon = icon;
