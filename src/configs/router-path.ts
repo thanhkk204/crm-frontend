@@ -12,4 +12,7 @@ export const routerPath = {
   create_template: '/template-email/create-template',
   scheduleEmail: '/schedule-email',
   historySendEmail: '/schedule-email/history-email',
+
+  home: '/',
+  customers: '/customers',
 };

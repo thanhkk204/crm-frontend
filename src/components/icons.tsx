@@ -60,3 +60,22 @@ export const SettingIcon = ({ size, ...props }: IDefaultIcon) => {
 export const ArrowLeftSidebar = ({ size, className, ...props }: IDefaultIcon) => {
   return <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 512 512" className={cn('absolute right-0 size-10 top-6 text-primary cursor-pointer z-10 translate-x-1/2 bg-white rounded-full select-none transition-all duration-200 -rotate-180', className)} height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm43.4 289.1c7.5 7.5 7.5 19.8 0 27.3-3.8 3.8-8.7 5.6-13.6 5.6s-9.9-1.9-13.7-5.7l-94-94.3c-6.9-7.6-6.7-19.3.6-26.6l95.4-95.7c7.5-7.5 19.7-7.6 27.3 0 7.5 7.5 7.6 19.7 0 27.3l-81.9 81 79.9 81.1z"></path></svg>;
 };
+
+export const GiftIcon = ({ size, className, ...props }: IDefaultIcon) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 20 20" fill="none" {...props}>
+      <g clip-path="url(#clip0_8_484)">
+        <path d="M17.5364 17.4779V9.13232H2.46289V17.4779C2.46289 18.2669 3.10249 18.9065 3.89146 18.9065H16.1079C16.8969 18.9065 17.5364 18.2669 17.5364 17.4779Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 18.9062V9.12939" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M18.7684 6.84556V7.70386C18.7684 8.49284 18.1288 9.13244 17.3398 9.13244H2.66002C1.87104 9.13244 1.23145 8.49284 1.23145 7.70386V6.84556C1.23145 6.05659 1.87104 5.41699 2.66002 5.41699H17.3398C18.1288 5.41699 18.7684 6.05659 18.7684 6.84556Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9.99992 5.41667C9.99992 4.16667 8.54159 1.25 6.35409 1.25C2.79537 1.25 4.09172 5.41667 5.79502 5.41667" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 5.41667C10 4.16667 11.4583 1.25 13.6458 1.25C17.2046 1.25 15.9081 5.41667 14.2049 5.41667" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <defs>
+        <clipPath id="clip0_8_484">
+          <rect width={size} height={size} fill="currentColor" />
+        </clipPath>
+      </defs>
+    </svg>
+  );
+};

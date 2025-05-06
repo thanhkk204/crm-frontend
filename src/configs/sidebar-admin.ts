@@ -5,7 +5,7 @@ const configSidebar: ISidebar[] = [
   {
     title: 'pages.overview',
     icon: 'DashboardIcon',
-    path: '/',
+    path: routerPath.home,
   },
 
   {
@@ -14,7 +14,7 @@ const configSidebar: ISidebar[] = [
     children: [
       {
         title: 'pages.customer_list',
-        path: routerPath.scheduleEmail,
+        path: routerPath.customers,
       },
 
       {
