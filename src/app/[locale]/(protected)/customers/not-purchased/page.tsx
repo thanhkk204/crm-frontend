@@ -11,6 +11,7 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Paper } from '@/components/ui/paper';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { columnTableCustomers } from '@/configs/columns/customers';
+import { dataFakeCustomer } from '@/configs/fake-data';
 import { useCallback, useState } from 'react';
 import { PiUpload } from 'react-icons/pi';
 import { RiUserAddLine } from 'react-icons/ri';
@@ -24,14 +25,14 @@ const NotPurchasedCustomer = () => {
     setCurrentTab(active);
   }, []);
 
-  const { newShowhideColumns } = useShowHideColumn({
+  const { newShowhideColumns, hiddenColumns, changeHiddenColumn, columnsTable } = useShowHideColumn({
     columns: columnTableCustomers(),
     nameLocal: 'test',
   });
 
   return (
     <div className="space-y-5">
-      <Paper>
+      <Paper className="p-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 [&>*]:w-52">
             <SelectField options={[]} placeholder="Nhóm khách hàng" />
@@ -55,7 +56,7 @@ const NotPurchasedCustomer = () => {
               Thêm mới
             </Button>
             <div className="flex items-center gap-2">
-              <ButtonActionShowHideColumns columns={newShowhideColumns} />
+              <ButtonActionShowHideColumns columns={newShowhideColumns} hiddenColumns={hiddenColumns} changeHiddenColumn={changeHiddenColumn} />
               <ButtonActionFilter />
               <Button size="icon"><GiftIcon className="text-white" size={22} /></Button>
             </div>
@@ -68,7 +69,7 @@ const NotPurchasedCustomer = () => {
             return <TabItem key={item?.active} active={item?.active === currentTab} onClick={() => handleActiveTab(item?.active)}>{item?.title}</TabItem>;
           })}
         </Tabs>
-        <ReactTableGridCustom columns={columnTableCustomers()} data={[] as any} />
+        <ReactTableGridCustom enableVirtualization columns={columnsTable} data={dataFakeCustomer} total={dataFakeCustomer?.length} page={1} limit={50} />
       </Paper>
     </div>
   );

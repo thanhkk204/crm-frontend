@@ -12,3 +12,15 @@ export const hiddenColumns = <T,>({ hidden, ...columns }: IHiddenColumns<T>): TC
   }
   return [columns];
 };
+
+export const renderGroupHeaderColumns = <T,>(arrDate: any[], arrChild: any[]): TColumnsTable<T> => {
+  return arrDate?.map((column) => {
+    return {
+      name: column,
+      headerCellClass: 'text-center',
+      children: arrChild?.map((item) => {
+        return { key: `${item}${column}`, name: item, headerCellClass: 'text-center' };
+      }),
+    };
+  });
+};
