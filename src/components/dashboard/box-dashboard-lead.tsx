@@ -1,3 +1,5 @@
+'use client';
+
 import type { FC, ReactNode } from 'react';
 import { User } from 'lucide-react';
 import { PaperIconWapper } from '../ui/paper';

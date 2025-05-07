@@ -13,4 +13,6 @@ export const imagePath = {
   yt: joinPathImage('platform', 'yt.png'),
   tk: joinPathImage('platform', 'tk.png'),
   zl: joinPathImage('platform', 'zl.png'),
+
+  reloadIcon: joinPathImage('icon', 'reload-icon.svg'),
 };
