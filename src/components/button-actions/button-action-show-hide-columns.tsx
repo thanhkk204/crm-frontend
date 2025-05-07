@@ -15,7 +15,7 @@ type ButtonActionShowHideColumnsProps = {
 const ButtonActionShowHideColumns: FC<ButtonActionShowHideColumnsProps> = ({ children, columns, ...props }) => {
   return (
     <Popover>
-      <PopoverTrigger>
+      <PopoverTrigger asChild>
         <Button size="icon" {...props}>
           {children || <FiEye />}
         </Button>

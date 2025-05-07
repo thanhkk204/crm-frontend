@@ -132,3 +132,7 @@
 .tiptap .ProseMirror .ProseMirror-fucused {
   outline: none !important;
 }
+
+.padding_block_start--none {
+  padding-block-start: 0 !important;
+}
