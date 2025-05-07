@@ -4,53 +4,63 @@ import { renderGroupHeaderColumns } from './default';
 export const columnTableCustomers = (): TColumnsTable<any> => {
   return [
     {
-      name: 'Địa chỉ',
+      name: 'Khách hàng',
       key: 'name',
+      sortable: true,
     },
 
     {
       name: 'Địa chỉ',
       key: 'Địa chỉ',
+      sortable: true,
     },
 
     {
       name: 'Điện Thoại',
       key: 'Điện Thoại',
+      sortable: true,
     },
 
     {
       name: 'Email',
       key: 'Email',
+      sortable: true,
     },
 
     {
       name: 'Người phụ trách',
       key: 'Người phụ trách',
+      sortable: true,
     },
 
     {
       name: 'SĐT Người Phụ Trách',
       key: 'SĐT Người Phụ Trách',
+      sortable: true,
     },
 
     {
       name: 'Email Người Phụ Trách',
       key: 'Email Người Phụ Trách',
+      sortable: true,
     },
 
     {
       name: 'Nhóm khách hàng',
       key: 'Nhóm khách hàng',
+      sortable: true,
     },
 
     {
       name: 'Nguồn khách hàng',
       key: 'Nguồn khách hàng',
+      sortable: true,
     },
 
     {
       name: 'Thời gian',
       key: 'Thời gian',
+      sortable: true,
     },
   ];
 };
@@ -130,6 +140,40 @@ export const columnsTableStopService = (): TColumnsTable<any> => {
     {
       name: 'Thao tác',
       key: 'Thao tác',
+    },
+  ];
+};
+
+export const columnsTableCustomerTypePurchased = (): TColumnsTable<any> => {
+  return [
+    {
+      key: 'Khách hàng',
+      name: 'Khách hàng',
+    },
+    {
+      key: 'Mã chăm sóc',
+      name: 'Mã chăm sóc',
+    },
+    {
+      key: 'Tổng giá trị đã mua',
+      name: 'Tổng giá trị đã mua',
+    },
+    {
+      key: 'Note',
+      name: 'Note',
+    },
+    {
+      key: 'Xếp hạng khách hàng',
+      name: 'Xếp hạng khách hàng',
+    },
+    {
+      key: 'Loại sản phẩm mua nhiều nhất',
+      name: 'Loại sản phẩm mua nhiều nhất',
+    },
+
+    {
+      key: 'Thời gian',
+      name: 'Thời gian',
     },
   ];
 };

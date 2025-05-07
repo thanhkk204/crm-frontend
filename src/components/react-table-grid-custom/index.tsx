@@ -20,11 +20,14 @@ import {
 import { DataGrid, SelectColumn } from 'react-data-grid';
 import Logo from '../ui/logo';
 import Pagination from '../ui/pagination';
+import ComboboxTable from './components/combobox-table';
 import { LoadingIcon } from './components/icons';
 import RenderSortStatus from './components/render-sort-status';
 import { calculatorTotalPage, STT } from './helpers';
 import { useTranslationTable } from './hooks';
 import './css/react-table-grid-custom.css';
+
+const listPageSizeDefault = [50, 100, 200, 500];
 
 const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   classNamePaginationTable,
@@ -43,7 +46,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   selectedRows,
   hiddenPaginationText,
   paginationText,
-  // listPageSize = [50, 100, 200, 500],
+  listPageSize = listPageSizeDefault,
   fetching,
   rankSTT,
   ...spread
@@ -216,7 +219,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
                   : '...'}
             </div>
           )}
-          {/* <ComboboxTable
+          <ComboboxTable
             options={listPageSize}
             value={limit}
             onChangeSelected={(limit) => {
@@ -226,7 +229,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
                 page: 1,
               }));
             }}
-          /> */}
+          />
           {!!maxPage && (
             <Pagination
               page={page ?? 1}

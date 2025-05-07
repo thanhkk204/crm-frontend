@@ -8,7 +8,7 @@ import { GiftIcon } from '@/components/icons';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Paper, PaperHeading } from '@/components/ui/paper';
-import { columnsTableGenBehavior, columnsTableGenBill, columnsTableGenSales, columnsTableStopService } from '@/configs/columns/customers';
+import { columnsTableCustomerTypePurchased, columnsTableGenBehavior, columnsTableGenBill, columnsTableGenSales, columnsTableStopService } from '@/configs/columns/customers';
 import { cn } from '@/utils/cn';
 import { useState } from 'react';
 import { PiUpload } from 'react-icons/pi';
@@ -90,8 +90,8 @@ const PurchasedPage = () => {
               </div>
 
               <div>
-                <PaperHeading title="Phân hạng doanh thu" hiddenBorder />
-                <ReactTableGridCustom columns={columnsTableGenSales()} data={[] as any} hiddenSTT />
+                <PaperHeading title="Phân hạng doanh thu" />
+                <ReactTableGridCustom columns={columnsTableCustomerTypePurchased()} data={[] as any} />
               </div>
             </>
           )
@@ -112,7 +112,7 @@ const PurchasedPage = () => {
 
               <div>
                 <PaperHeading title="Danh sách khách hàng theo phân loại bill" hiddenBorder />
-                <ReactTableGridCustom columns={columnsTableGenBill()} data={[] as any} hiddenSTT />
+                <ReactTableGridCustom columns={columnsTableCustomerTypePurchased()} data={[] as any} />
               </div>
             </>
           )
@@ -133,7 +133,7 @@ const PurchasedPage = () => {
 
               <div>
                 <PaperHeading title="Danh sách khách hàng theo phân loại HÀNH VI" hiddenBorder />
-                <ReactTableGridCustom columns={columnsTableGenBehavior()} data={[] as any} hiddenSTT />
+                <ReactTableGridCustom columns={columnsTableCustomerTypePurchased()} data={[] as any} />
               </div>
             </>
           )
