@@ -42,6 +42,10 @@ const config: Config = {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
         },
+        'tertiary': {
+          DEFAULT: '#001E8C2E',
+          foreground: 'hsl(var(--tertiary-foreground))',
+        },
         'muted': {
           DEFAULT: 'hsl(var(--muted))',
           foreground: 'hsl(var(--muted-foreground))',
