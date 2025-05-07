@@ -33,3 +33,39 @@ export const dataFakeDashboardProgress = configDashboardCeoProgress.map((item) =
     isUpTreding: faker.number.int({ min: 0, max: 1 }) === 1,
   };
 });
+
+export function createRandomCustomerCare() {
+  return {
+    id: faker.string.uuid(),
+    name: faker.person.fullName(),
+    careCode: faker.string.alphanumeric(10),
+    totalValue: faker.number.int({ min: 10000, max: 99999999 }),
+    purchaseCount: faker.number.int({ min: 1, max: 100 }),
+    productQuantity: faker.number.int({ min: 1, max: 500 }),
+    averageValue: faker.number.float({ min: 100, max: 10000, fractionDigits: 2 }),
+    mostPurchasedProduct: faker.commerce.productName(),
+    customerRank: faker.helpers.arrayElement(['Gold', 'Silver', 'Bronze']),
+  };
+}
+
+export const dataFakeCustomerCare = faker.helpers.multiple(createRandomCustomerCare, {
+  count: 20,
+});
+
+export function createRandomCustomerCareTicket() {
+  return {
+    id: faker.string.uuid(),
+    lastTransaction: 1,
+    productOrServiceName: faker.commerce.productName(),
+    purchaseCycle: 1,
+    nextPurchasePrediction: 1,
+    lastCareDate: 1,
+    responseLevel: faker.helpers.arrayElement(['High', 'Medium', 'Low']),
+    specialNotes: faker.lorem.sentence(),
+    additionalProductRecommendations: faker.lorem.sentence(),
+  };
+}
+
+export const dataFakeCustomerCareTicket = faker.helpers.multiple(createRandomCustomerCareTicket, {
+  count: 20,
+});

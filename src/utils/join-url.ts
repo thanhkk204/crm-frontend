@@ -41,3 +41,15 @@ export const getLanguagePathName = (pathName: string | null) => {
 export const joinTags = (...tags: string[]) => {
   return tags.join(',');
 };
+
+export const formatReplaceKey = (key: string, ...arg: string[]) => {
+  let i = 0;
+  return key.replace(/_/g, (match) => {
+    const value = arg?.[i];
+    i++;
+    if (value !== undefined) {
+      return value;
+    }
+    return match; // trường hợp không khớp với các mẫu
+  });
+};
