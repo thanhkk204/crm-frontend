@@ -23,6 +23,7 @@ const InputDebouncedField: FC<InputDebouncedFieldProps> = ({
   required,
   msgError,
   ref,
+  classWapper,
   ...props
 }) => {
   const newValue = useMemo(
@@ -60,6 +61,7 @@ const InputDebouncedField: FC<InputDebouncedFieldProps> = ({
       name={name}
       formik={formik}
       msgError={msgError}
+      classWapper={classWapper}
     >
       <div className="relative">
         {startContent}

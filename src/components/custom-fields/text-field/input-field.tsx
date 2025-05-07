@@ -13,7 +13,7 @@ export type InputFieldProps = {
 } & IFormDefault<any> & ComponentProps<'input'> & FieldWapperOmit;
 
 const InputField = (
-  { ref, label, required, labelProps, msgError, formik, name, value, startContent, endContent, className, ...props }: InputFieldProps & { ref?: React.RefObject<HTMLInputElement | null> },
+  { ref, label, required, labelProps, msgError, formik, name, value, startContent, endContent, className, classWapper, ...props }: InputFieldProps & { ref?: React.RefObject<HTMLInputElement | null> },
 ) => {
   const newValue = useMemo(
     () => (formik && name ? get(formik?.values, name) : value),
@@ -29,6 +29,7 @@ const InputField = (
       name={name}
       formik={formik}
       msgError={msgError}
+      classWapper={classWapper}
     >
       <div className="relative">
         {startContent}

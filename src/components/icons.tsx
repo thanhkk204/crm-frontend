@@ -64,7 +64,7 @@ export const ArrowLeftSidebar = ({ size, className, ...props }: IDefaultIcon) =>
 export const GiftIcon = ({ size, className, ...props }: IDefaultIcon) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 20 20" fill="none" {...props}>
-      <g clip-path="url(#clip0_8_484)">
+      <g clipPath="url(#clip0_8_484)">
         <path d="M17.5364 17.4779V9.13232H2.46289V17.4779C2.46289 18.2669 3.10249 18.9065 3.89146 18.9065H16.1079C16.8969 18.9065 17.5364 18.2669 17.5364 17.4779Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M10 18.9062V9.12939" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M18.7684 6.84556V7.70386C18.7684 8.49284 18.1288 9.13244 17.3398 9.13244H2.66002C1.87104 9.13244 1.23145 8.49284 1.23145 7.70386V6.84556C1.23145 6.05659 1.87104 5.41699 2.66002 5.41699H17.3398C18.1288 5.41699 18.7684 6.05659 18.7684 6.84556Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />

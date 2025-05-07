@@ -10,7 +10,7 @@ import WapperField from '../wapper-field';
 export type TextAreaFieldProps = { } & ComponentProps<'textarea'> & IFormDefault<any> & FieldWapperOmit;
 
 const TextAreaField = (
-  { ref, label, required, labelProps, msgError, formik, name, value, className, ...props }: TextAreaFieldProps & { ref?: React.RefObject<HTMLTextAreaElement | null> },
+  { ref, label, required, labelProps, msgError, formik, name, value, className, classWapper, ...props }: TextAreaFieldProps & { ref?: React.RefObject<HTMLTextAreaElement | null> },
 ) => {
   const values = useMemo(
     () => (formik && name ? get(formik?.values, name) : value),
@@ -26,6 +26,7 @@ const TextAreaField = (
       name={name}
       formik={formik}
       msgError={msgError}
+      classWapper={classWapper}
     >
       <Textarea
         id={name}

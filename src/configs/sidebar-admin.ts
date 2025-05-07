@@ -19,17 +19,17 @@ const configSidebar: ISidebar[] = [
 
       {
         title: 'pages.customers_not_purchased',
-        path: routerPath.historySendEmail,
+        path: routerPath.notPurchasedCustomer,
       },
 
       {
         title: 'pages.customers_purchased',
-        path: routerPath.historySendEmail,
+        path: routerPath.purchasedCustomer,
       },
 
       {
         title: 'pages.customer_care',
-        path: routerPath.historySendEmail,
+        path: routerPath.customerCare,
       },
     ],
   },
