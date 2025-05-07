@@ -1,18 +1,17 @@
 import type { ButtonProps } from '@/components/shadcn-ui/button';
-import type { FC } from 'react';
 import type { Column } from 'react-data-grid';
-import type { TColumnsTable } from '../react-table-grid-custom/types';
+import type { useShowHideColumnReturn } from '../react-table-grid-custom/types';
 import { Button } from '@/components/shadcn-ui/button';
 import { PopoverTrigger } from '@radix-ui/react-popover';
 import { FiEye } from 'react-icons/fi';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import { Popover, PopoverContent } from '../shadcn-ui/popover';
 
-type ButtonActionShowHideColumnsProps = {
-  columns?: TColumnsTable<any, unknown>;
-} & ButtonProps;
+type ButtonActionShowHideColumnsProps<T> = {
+  columns?: useShowHideColumnReturn<T, unknown>['newShowhideColumns'];
+} & ButtonProps & Partial<Pick<useShowHideColumnReturn<T, unknown>, 'hiddenColumns' | 'changeHiddenColumn'>>;
 
-const ButtonActionShowHideColumns: FC<ButtonActionShowHideColumnsProps> = ({ children, columns, ...props }) => {
+const ButtonActionShowHideColumns = <T,>({ children, columns, hiddenColumns, changeHiddenColumn, ...props }: ButtonActionShowHideColumnsProps<T>) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -26,7 +25,20 @@ const ButtonActionShowHideColumns: FC<ButtonActionShowHideColumnsProps> = ({ chi
           <div className="space-y-3">
             {columns?.map((field) => {
               const currentField = field as Column<any>;
-              return <CheckboxField key={currentField?.key} label={currentField?.name as string} />;
+              const key = currentField?.key;
+              const isActive = !hiddenColumns?.includes(key);
+              return (
+                <CheckboxField
+                  key={key}
+                  name={key}
+                  label={currentField?.name as string}
+                  checked={isActive}
+                  onClick={() => changeHiddenColumn?.(key)}
+                  labelProps={{
+                    htmlFor: key,
+                  }}
+                />
+              );
             })}
           </div>
         </div>

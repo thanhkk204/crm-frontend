@@ -1,66 +1,71 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
+import { Badge } from '@/components/shadcn-ui/badge';
+import { formatDate } from '@/utils/date';
 import { renderGroupHeaderColumns } from './default';
 
 export const columnTableCustomers = (): TColumnsTable<any> => {
   return [
     {
       name: 'Khách hàng',
-      key: 'name',
+      key: 'fullName',
       sortable: true,
     },
 
     {
       name: 'Địa chỉ',
-      key: 'Địa chỉ',
+      key: 'address',
       sortable: true,
     },
 
     {
       name: 'Điện Thoại',
-      key: 'Điện Thoại',
+      key: 'phoneNumber',
       sortable: true,
     },
 
     {
       name: 'Email',
-      key: 'Email',
+      key: 'email',
       sortable: true,
     },
 
     {
       name: 'Người phụ trách',
-      key: 'Người phụ trách',
+      key: 'supportName',
       sortable: true,
     },
 
     {
       name: 'SĐT Người Phụ Trách',
-      key: 'SĐT Người Phụ Trách',
+      key: 'supportPhone',
       sortable: true,
     },
 
     {
       name: 'Email Người Phụ Trách',
-      key: 'Email Người Phụ Trách',
+      key: 'supportEmail',
       sortable: true,
     },
 
     {
       name: 'Nhóm khách hàng',
-      key: 'Nhóm khách hàng',
-      sortable: true,
+      key: 'wwww',
+      renderCell: ({ row: { type } }) => {
+        return <Badge style={{ backgroundColor: type?.color }}>{type?.text}</Badge>;
+      },
     },
 
     {
       name: 'Nguồn khách hàng',
-      key: 'Nguồn khách hàng',
+      key: 'source',
       sortable: true,
     },
 
     {
       name: 'Thời gian',
-      key: 'Thời gian',
+      key: 'date',
       sortable: true,
+      renderCell: ({ row: { date } }) => formatDate(date),
     },
   ];
 };

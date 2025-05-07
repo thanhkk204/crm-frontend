@@ -1,7 +1,7 @@
 'use client';
 import type { Event } from 'react-big-calendar';
 import { addDays, format, getDay, parse, startOfWeek } from 'date-fns';
-import * as viLocale from 'date-fns/locale/vi'; // ✅ import đúng chuẩn
+import * as viLocale from 'date-fns/locale/vi';
 import { Calendar, dateFnsLocalizer } from 'react-big-calendar';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 

@@ -42,7 +42,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   onChange,
   setConfigPagination,
   columns,
-  rowKeyGetter = 'uuid',
+  rowKeyGetter = 'id',
   selectedRows,
   hiddenPaginationText,
   paginationText,
@@ -101,7 +101,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
         key: 'index',
         name: 'STT',
         width: 80,
-        minWidth: 80,
+        maxWidth: 80,
         cellClass: 'text-center flex items-center justify-center',
         headerCellClass: 'text-center',
         renderCell: ({ rowIdx }) => {
