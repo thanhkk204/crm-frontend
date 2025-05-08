@@ -53,14 +53,23 @@ export const findConfigSildeBar = <T extends ISidebarActice>({
   }
 
   const cleanPath = newPathName.split('?')[0]?.replace(/\/$/, '');
-
-  if (!cleanPath) {
+  if (cleanPath === undefined) {
     return undefined;
   }
 
-  const matchedItems = slidebarArray.filter(item =>
-    item?.path && cleanPath.startsWith(item.path.replace(/\/$/, '')),
-  );
+  const matchedItems = slidebarArray.filter((item) => {
+    if (!item?.path) {
+      return false;
+    }
+
+    // Trường hợp đặc biệt cho "/"
+    if (item.path === '/') {
+      return cleanPath === '' || cleanPath === '/';
+    }
+
+    const normalizedItemPath = item.path.replace(/\/$/, '');
+    return cleanPath.startsWith(normalizedItemPath);
+  });
 
   if (matchedItems.length === 0) {
     return undefined;
