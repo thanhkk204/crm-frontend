@@ -33,13 +33,46 @@ export const renderListSidebar = (): ISidebarActice[] => {
   }, [] as ISidebarActice[]);
 };
 
+// export const findConfigSildeBar = <T extends ISidebarActice>({
+//   slidebarArray,
+//   newPathName,
+// }: findSidebarParams<T>): T | undefined => {
+//   return slidebarArray.find((item) => {
+//     const matchUrl = (newPathName ?? '').match(/^(.*?\/edit-[^/]+)\/.*$/);
+//     const newUrl = matchUrl ? matchUrl?.[1] : newPathName;
+//     return item?.path === newUrl;
+//   });
+// };
+
 export const findConfigSildeBar = <T extends ISidebarActice>({
   slidebarArray,
   newPathName,
 }: findSidebarParams<T>): T | undefined => {
-  return slidebarArray.find((item) => {
-    const matchUrl = (newPathName ?? '').match(/^(.*?\/edit-[^/]+)\/.*$/);
-    const newUrl = matchUrl ? matchUrl?.[1] : newPathName;
-    return item?.path === newUrl;
+  if (!newPathName || typeof newPathName !== 'string' || !Array.isArray(slidebarArray)) {
+    return undefined;
+  }
+
+  const cleanPath = newPathName.split('?')[0]?.replace(/\/$/, '');
+
+  if (!cleanPath) {
+    return undefined;
+  }
+
+  const matchedItems = slidebarArray.filter(item =>
+    item?.path && cleanPath.startsWith(item.path.replace(/\/$/, '')),
+  );
+
+  if (matchedItems.length === 0) {
+    return undefined;
+  }
+
+  return matchedItems.reduce((prev, current) => {
+    if (!prev?.path) {
+      return current;
+    }
+    if (!current?.path) {
+      return prev;
+    }
+    return current.path.length > prev.path.length ? current : prev;
   });
 };

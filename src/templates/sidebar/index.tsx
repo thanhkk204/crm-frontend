@@ -18,7 +18,6 @@ const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
-
   const currentActiveSidebar = useMemo(
     () =>
       findConfigSildeBar({
@@ -40,6 +39,7 @@ const Sidebar = () => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
+
               return (
                 <Fragment key={side.title}>
 

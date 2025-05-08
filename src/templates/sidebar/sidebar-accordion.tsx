@@ -27,7 +27,6 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
   position,
 }) => {
   const icon = side?.icon ? SidebarIconMapping[side?.icon] : undefined;
-
   return (
     <Accordion
       type="single"
@@ -58,7 +57,8 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
           <div className="pl-7 text-charcoal-gray w-full">
             {side?.children?.map((child, indexChild) => {
               const activeChild = active ? position?.[1] === indexChild : false;
-              return (
+              const isHidden = child?.isHidden ?? false;
+              return !isHidden && (
                 <SidebarItemChild
                   key={child?.path}
                   href={child?.path ?? '/'}
