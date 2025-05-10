@@ -5,8 +5,9 @@
 import type { ISetPage } from '@/types/dashboard';
 import type { FC } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
+import CalendarView from '@/components/ui/calendar-view';
 import { Paper, PaperHeading, PaperIconWapper } from '@/components/ui/paper';
-import ScheduleDate from '@/components/ui/schedule-date';
+import { addDays } from 'date-fns';
 import { CalendarDays, House, NotebookPen, NotebookText, Users } from 'lucide-react';
 import BoxDashboardLead from '../box-dashboard-lead';
 import LineChartOverview from '../line-chart-overview';
@@ -14,6 +15,14 @@ import LineChartOverview from '../line-chart-overview';
 const arrLead = ['Số lead', 'Số lead chuyển đổi dùng thử', 'Số lead cần cs trong ngày', 'Tỷ lệ chốt sale', 'Số lead chuyển đôi mua hàng', 'Số lead đã cs trong ngày'];
 
 const OverviewSalemen: FC<ISetPage> = ({ handleSetPage }) => {
+  const events = [{
+    id: 1,
+    start: new Date(),
+    end: addDays(new Date(), 1),
+    title: 'Khách hàng A',
+    eventColor: 'bg-[#fbddd9]',
+  }];
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
       <Paper className="space-y-4 max-lg:col-span-1 max-xl:col-span-2">
@@ -29,7 +38,7 @@ const OverviewSalemen: FC<ISetPage> = ({ handleSetPage }) => {
           <Button size="sm" onClick={() => handleSetPage?.('salemenEmployee')}>Xem chi tiết</Button>
         </PaperHeading>
 
-        <ScheduleDate />
+        <CalendarView events={events as any} wrapperClass="h-[400px]" />
       </Paper>
 
       <Paper className="flex-1">
