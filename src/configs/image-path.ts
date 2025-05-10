@@ -15,4 +15,6 @@ export const imagePath = {
   zl: joinPathImage('platform', 'zl.png'),
 
   reloadIcon: joinPathImage('icon', 'reload-icon.svg'),
+  whitewave: joinPathImage('sign-in', 'whitewave.svg'),
+  signinBg: joinPathImage('sign-in', 'background.png'),
 };

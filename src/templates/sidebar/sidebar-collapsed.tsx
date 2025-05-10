@@ -33,14 +33,17 @@ const SidebarCollapsed: FC<SidebarCollapsedProps> = ({
           {isChildren && (
             <div className="shadow bg-card rounded-sm w-fit flex flex-col">
               {side?.children?.map((child, indexChild) => {
+                const isHidden = child?.isHidden ?? false;
                 const activeChild = active ? position?.[1] === indexChild : false;
                 return (
-                  <SidebarItemChild
-                    key={indexChild}
-                    href={child?.path ?? '/'}
-                    title={child?.title}
-                    active={activeChild}
-                  />
+                  !isHidden && (
+                    <SidebarItemChild
+                      key={indexChild}
+                      href={child?.path ?? '/'}
+                      title={child?.title}
+                      active={activeChild}
+                    />
+                  )
                 );
               })}
             </div>

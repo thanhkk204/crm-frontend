@@ -30,6 +30,13 @@ const configSidebar: ISidebar[] = [
       {
         title: 'pages.customer_care',
         path: routerPath.customerCare,
+        children: [
+          {
+            title: 'pages.customer_care_ticket',
+            path: routerPath.customerCareTicket,
+            isHidden: true,
+          },
+        ],
       },
     ],
   },

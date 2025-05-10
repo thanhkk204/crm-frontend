@@ -18,7 +18,6 @@ const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
-
   const currentActiveSidebar = useMemo(
     () =>
       findConfigSildeBar({
@@ -27,7 +26,6 @@ const Sidebar = () => {
       }),
     [arrayListSidebar, pathName],
   );
-
   return (
     <>
       <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2', isCollapsed && 'max-lg:-left-[200%]')}>
@@ -40,6 +38,7 @@ const Sidebar = () => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
+
               return (
                 <Fragment key={side.title}>
 
@@ -76,7 +75,7 @@ const Sidebar = () => {
 
           </div>
         </ScrollArea>
-        <ArrowLeftSidebar className={cn(!isCollapsed && '-rotate-[', 'max-lg:hidden')} onClick={handleToggle} />
+        <ArrowLeftSidebar className={cn(!isCollapsed && 'rotate-0', 'max-lg:hidden')} onClick={handleToggle} />
       </div>
       <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
     </>

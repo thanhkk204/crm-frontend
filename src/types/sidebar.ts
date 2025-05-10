@@ -9,6 +9,8 @@ export type ISidebar<Key = KeySidebarMapping> = {
   icon?: Key;
   children?: Omit<ISidebar<Key>, 'icon' | 'isHeader' | 'permissions'>[];
   // permissions?: IPermissionsObj[];
+  isHidden?: boolean;
+  isDisabled?: boolean;
 };
 
 // & Partial<Pick<IPermissionsObj, "action" | "subject">>;

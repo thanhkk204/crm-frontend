@@ -1,29 +1,19 @@
-import { getI18nPath } from '@/utils/helpers';
-import { SignIn } from '@clerk/nextjs';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import AuthPage from '@/components/auth/auth';
 
-type ISignInPageProps = {
-  params: Promise<{ locale: string }>;
+export const metadata = {
+  title: 'Đăng nhập',
+  description: 'Đăng nhập vào tài khoản của bạn',
 };
 
-export async function generateMetadata(props: ISignInPageProps) {
-  const { locale } = await props.params;
-  const t = await getTranslations({
-    locale,
-    namespace: 'SignIn',
-  });
-
-  return {
-    title: t('meta_title'),
-    description: t('meta_description'),
+const SignInPage = ({
+  params,
+}: {
+  params: {
+    locale: string;
   };
-}
-
-export default async function SignInPage(props: ISignInPageProps) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-
-  return (
-    <SignIn path={getI18nPath('/sign-in', locale)} />
+}) => {
+  return (<AuthPage params={Promise.resolve(params)} type="signin" />
   );
 };
+
+export default SignInPage;
