@@ -107,7 +107,6 @@
     "@types/node": "^22.14.1",
     "@types/pg": "^8.11.12",
     "@types/react": "^19.1.1",
-    "@types/react-big-calendar": "^1.16.1",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^3.1.1",
     "@vitest/expect": "^3.1.1",

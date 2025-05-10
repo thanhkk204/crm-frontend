@@ -1,6 +1,5 @@
 /* eslint-disable react/no-array-index-key */
 import { Paper, PaperHeading, PaperIconWapper } from '@/components/ui/paper';
-import ScheduleDate from '@/components/ui/schedule-date';
 import { imagePath } from '@/configs/image-path';
 import { numberMoneyVND } from '@/utils/functions';
 import { CalendarDays, House, NotebookPen, NotebookText, Users } from 'lucide-react';
@@ -19,8 +18,6 @@ const OverviewCEO = () => {
 
       <Paper className="space-y-3">
         <PaperHeading Icon={CalendarDays} title="Lịch làm việc hôm nay (4 công việc)" />
-
-        <ScheduleDate />
       </Paper>
 
       <div className="space-y-5 flex flex-col">
