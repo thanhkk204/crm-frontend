@@ -5,14 +5,8 @@ export const metadata = {
   description: 'Đăng nhập vào tài khoản của bạn',
 };
 
-const SignInPage = ({
-  params,
-}: {
-  params: {
-    locale: string;
-  };
-}) => {
-  return (<AuthPage params={Promise.resolve(params)} type="signin" />
+const SignInPage = () => {
+  return (<AuthPage type="signin" />
   );
 };
 

@@ -2,7 +2,6 @@
 export type AuthType = 'signin' | 'signup' | 'forgot-password' | 'reset-password';
 
 export type AuthPageProps = {
-  params: Promise<{ locale: string }>;
   type: AuthType;
   searchParams?: Record<string, string | string[] | undefined>;
 };
