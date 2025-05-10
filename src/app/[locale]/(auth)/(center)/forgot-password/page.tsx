@@ -5,14 +5,10 @@ export const metadata = {
   description: 'Khôi phục mật khẩu của bạn',
 };
 
-const ForgotPasswordPage = ({
-  params,
-}: {
-  params: {
-    locale: string;
-  };
-}) => {
-  return (<AuthPage params={Promise.resolve(params)} type="forgot-password" />);
+const ForgotPasswordPage = () => {
+  // Instead of wrapping params in Promise.resolve,
+  // adjust the component to match the expected props type
+  return (<AuthPage type="forgot-password" />);
 };
 
 export default ForgotPasswordPage;
