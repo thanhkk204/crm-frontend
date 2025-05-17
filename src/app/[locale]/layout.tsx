@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
+import ApolloWrapperProvider from '@/contexts/apollo-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -56,11 +57,14 @@ export default async function RootLayout(props: {
   return (
     <html lang={locale}>
       <body suppressHydrationWarning className="bg-[#F5F5F5]">
-        <NextIntlClientCustomProvider locale={locale} messages={messages}>
-          <PostHogProvider>
-            {props.children}
-          </PostHogProvider>
-        </NextIntlClientCustomProvider>
+        <ApolloWrapperProvider>
+          <NextIntlClientCustomProvider locale={locale} messages={messages}>
+            <PostHogProvider>
+              {props.children}
+            </PostHogProvider>
+          </NextIntlClientCustomProvider>
+        </ApolloWrapperProvider>
+
       </body>
     </html>
   );

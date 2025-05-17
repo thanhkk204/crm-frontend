@@ -1,5 +1,5 @@
 {
-  "name": "next-js-boilerplate",
+  "name": "crm-frontend",
   "version": "3.66.2",
   "author": "Ixartz (https://github.com/ixartz)",
   "engines": {
@@ -25,9 +25,11 @@
     "serve-storybook": "run-s storybook:*",
     "test-storybook:ci": "start-server-and-test serve-storybook http://127.0.0.1:6006 test-storybook",
     "prepare": "husky",
-    "deploy:prod": "next build && pm2 startOrRestart ecosystem.config.js --env production"
+    "deploy:prod": "next build && pm2 startOrRestart ecosystem.config.js --env production",
+    "codegen": "graphql-codegen --config codegen.ts"
   },
   "dependencies": {
+    "@apollo/client": "^3.13.8",
     "@arcjet/next": "^1.0.0-beta.5",
     "@clerk/localizations": "^3.13.9",
     "@clerk/nextjs": "^6.14.3",
@@ -91,6 +93,12 @@
     "@commitlint/cz-commitlint": "^19.8.0",
     "@eslint-react/eslint-plugin": "^1.45.2",
     "@faker-js/faker": "^9.6.0",
+    "@graphql-codegen/cli": "5.0.6",
+    "@graphql-codegen/client-preset": "4.8.1",
+    "@graphql-codegen/introspection": "4.0.3",
+    "@graphql-codegen/typescript": "^4.1.6",
+    "@graphql-codegen/typescript-operations": "^4.6.1",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.2",
     "@next/bundle-analyzer": "^15.3.0",
     "@next/eslint-plugin-next": "^15.3.0",
     "@percy/cli": "1.30.9",
@@ -123,6 +131,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "eslint-plugin-testing-library": "^7.1.1",
+    "graphql": "^16.11.0",
     "http-server": "^14.1.1",
     "husky": "^9.1.7",
     "jsdom": "^26.0.0",
@@ -136,6 +145,7 @@
     "storybook": "^8.6.12",
     "tailwindcss": "^3.4.17",
     "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^5.8.3",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.1.1",

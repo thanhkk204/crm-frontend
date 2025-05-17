@@ -41,6 +41,8 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+/src/generated
+
 # local env files
 .env*.local
 
