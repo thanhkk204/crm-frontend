@@ -1,3 +1,4 @@
+'use client';
 import type { FC, PropsWithChildren } from 'react';
 import client from '@/configs/apollo-client';
 import { ApolloProvider } from '@apollo/client';

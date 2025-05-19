@@ -64,7 +64,6 @@ export default async function RootLayout(props: {
             </PostHogProvider>
           </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>
-
       </body>
     </html>
   );

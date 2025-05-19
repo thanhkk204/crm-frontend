@@ -1,9 +1,9 @@
 import type { CodegenConfig } from '@graphql-codegen/cli';
 
 const config: CodegenConfig = {
-  overwrite: true,
-  schema: 'http://localhost:3000/graphql',
-  documents: 'src/**/graphql/**/**/*.ts',
+  schema: `${process.env.API_URL ?? 'http://localhost:3000'
+  }/graphql`,
+  documents: ['src/**/graphql/**/**/*.ts'],
   generates: {
     './src/generated/graphql.tsx': {
       plugins: [

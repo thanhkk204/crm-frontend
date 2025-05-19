@@ -76,8 +76,7 @@ const OverviewSalemen: FC<ISetPage> = ({ handleSetPage }) => {
         </PaperHeading>
         <div className="mt-5 grid grid-cols-2 gap-5">
           {arrLead?.map((item, index) => {
-            const value = Math.floor(Math.random() * 100) + 2;
-            return <BoxDashboardLead title={item} key={index} value={value} />;
+            return <BoxDashboardLead title={item} key={index} value={index + 1} />;
           })}
         </div>
       </Paper>
