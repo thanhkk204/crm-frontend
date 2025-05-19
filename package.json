@@ -26,7 +26,8 @@
     "test-storybook:ci": "start-server-and-test serve-storybook http://127.0.0.1:6006 test-storybook",
     "prepare": "husky",
     "deploy:prod": "next build && pm2 startOrRestart ecosystem.config.js --env production",
-    "codegen": "graphql-codegen --config codegen.ts"
+    "codegen": "graphql-codegen --config codegen.ts",
+    "codegen:metadata": "graphql-codegen --config codegen-metadata.ts"
   },
   "dependencies": {
     "@apollo/client": "^3.13.8",
