@@ -14,9 +14,10 @@ import { WhiteWave } from '@/components/whitewave/whitewave';
 // Configuration imports
 import { imagePath } from '@/configs/image-path';
 
+import { useGetLoginTokenFromCredentialsMutation } from '@/generated/graphql';
 import { signInValidationScheme } from '@/validations/SignInValidation';
-import { useFormik } from 'formik';
 
+import { useFormik } from 'formik';
 import React, { useState } from 'react';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
@@ -24,13 +25,25 @@ import { toFormikValidationSchema } from 'zod-formik-adapter';
 const INPUT_FIELD_CLASS = 'w-full rounded-lg border border-gray-300 p-3.5 pr-10 text-base outline-none transition-colors focus:border-blue-500 h-auto';
 
 export default function AuthPage({ type = 'signin' }: AuthPageProps) {
+  const [signUp] = useGetLoginTokenFromCredentialsMutation();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   // Handle signin form
   const handleSignIn = async (
-    // values: SignInFormValues
+    { username, password }: SignInFormValues,
   ) => {
     try {
+      signUp({
+        variables: {
+          email: username,
+          password,
+        },
+        onCompleted(data, clientOptions) {
+          const token = data?.getLoginTokenFromCredentials?.loginToken?.token;
+          console.warn('🚀 ~ onCompleted ~ data:', token);
+          console.warn('🚀 ~ onCompleted ~ clientOptions:', clientOptions);
+        },
+      });
       setIsSubmitting(true);
       // Authentication logic would go here
     } catch (error) {
