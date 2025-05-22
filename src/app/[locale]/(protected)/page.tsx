@@ -6,8 +6,9 @@ import OverviewSalemen from '@/components/dashboard/salemen/overview-sale-men';
 import OverviewSalemenCare from '@/components/dashboard/salemen/overview-sale-men-care';
 import OverviewSalemenEmployee from '@/components/dashboard/salemen/overview-sale-men-employee';
 import OverviewSalemenPersonal from '@/components/dashboard/salemen/overview-sale-men-personal';
+import { useAuth } from '@/providers/auth-provider';
 import { cn } from '@/utils/cn';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 const tabList = ['ceo', 'leader', 'salemen'];
 
@@ -20,6 +21,14 @@ const tabListSaleMem = {
 export default function Dashboard() {
   const [tab, setTab] = useState('salemen');
   const [page, setPage] = useState<string>('');
+  const { user, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && !user) {
+      // Handle case when user is not authenticated
+      console.warn('User not authenticated');
+    }
+  }, [user, isLoading]);
 
   const handleSetPage = useCallback((page: string) => {
     setPage(page);
@@ -37,6 +46,10 @@ export default function Dashboard() {
     setTab(current);
     handleSetPage('');
   }, [handleSetPage]);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="w-full">

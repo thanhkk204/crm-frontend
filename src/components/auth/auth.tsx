@@ -9,10 +9,12 @@ import { SocialLoginButtons } from '@/components/auth/social-login';
 import { LoginButton } from '@/components/button-actions/button-login';
 // Configuration imports
 
-import { useGetLoginTokenFromCredentialsMutation } from '@/generated/graphql';
+import { useGetAuthTokensFromLoginTokenMutation, useGetLoginTokenFromCredentialsMutation } from '@/generated/graphql';
 
+import { useAuth } from '@/providers/auth-provider';
 import { signInValidationScheme } from '@/validations/SignInValidation';
 import { useFormik } from 'formik';
+import { useRouter } from 'next/navigation';
 import React from 'react';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
@@ -20,24 +22,47 @@ import { toFormikValidationSchema } from 'zod-formik-adapter';
 export const INPUT_FIELD_CLASS = 'w-full rounded-lg border border-gray-300 p-3.5 pr-10 text-base outline-none transition-colors focus:border-blue-500 h-auto';
 
 export default function AuthPage() {
-  const [signUp] = useGetLoginTokenFromCredentialsMutation();
+  const [getLoginToken] = useGetLoginTokenFromCredentialsMutation();
+  const [getAuthTokens] = useGetAuthTokensFromLoginTokenMutation();
+  const { login } = useAuth();
+  const router = useRouter();
+
   // Handle signin form
   const handleSignIn = async (
     { username, password }: SignInFormValues,
   ) => {
     try {
-      signUp({
+      const loginTokenResult = await getLoginToken({
         variables: {
           email: username,
           password,
         },
-        onCompleted(data, clientOptions) {
-          const token = data?.getLoginTokenFromCredentials?.loginToken?.token;
-          console.warn('🚀 ~ onCompleted ~ data:', token);
-          console.warn('🚀 ~ onCompleted ~ clientOptions:', clientOptions);
+      });
+
+      const loginToken = loginTokenResult.data?.getLoginTokenFromCredentials?.loginToken?.token;
+
+      if (!loginToken) {
+        throw new Error('Failed to get login token');
+      }
+
+      const authTokensResult = await getAuthTokens({
+        variables: {
+          loginToken,
         },
       });
-      // Authentication logic would go here
+
+      const accessToken = authTokensResult.data?.getAuthTokensFromLoginToken?.tokens?.accessToken?.token;
+      const refreshToken = authTokensResult.data?.getAuthTokensFromLoginToken?.tokens?.refreshToken?.token;
+
+      if (!accessToken || !refreshToken) {
+        throw new Error('Failed to get auth tokens');
+      }
+
+      // Store tokens using auth provider
+      login(accessToken, refreshToken);
+
+      // Redirect to home page
+      router.push('/');
     } catch (error) {
       console.error('Sign in error:', error);
       // Error handling would go here
