@@ -5,7 +5,7 @@ import type {
   PropsWithChildren,
 } from 'react';
 import { SIDEBAR_SIZE_COLLAPSED, SIDEBAR_SIZE_EXPANDED } from '@/constants/app';
-import { setCookieSidebarToggle } from '@/utils/cookie/sidebar-toggle.helper';
+import { setCookieSidebarToggle } from '@/utils/cookie/sidebar-toggle';
 import {
   createContext,
   use,

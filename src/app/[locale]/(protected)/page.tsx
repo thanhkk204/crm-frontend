@@ -6,7 +6,7 @@ import OverviewSalemen from '@/components/dashboard/salemen/overview-sale-men';
 import OverviewSalemenCare from '@/components/dashboard/salemen/overview-sale-men-care';
 import OverviewSalemenEmployee from '@/components/dashboard/salemen/overview-sale-men-employee';
 import OverviewSalemenPersonal from '@/components/dashboard/salemen/overview-sale-men-personal';
-import { useAuth } from '@/providers/auth-provider';
+import { useAuth } from '@/contexts/auth-provider';
 import { cn } from '@/utils/cn';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 

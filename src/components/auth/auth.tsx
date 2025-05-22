@@ -9,12 +9,11 @@ import { SocialLoginButtons } from '@/components/auth/social-login';
 import { LoginButton } from '@/components/button-actions/button-login';
 // Configuration imports
 
-import { useGetAuthTokensFromLoginTokenMutation, useGetLoginTokenFromCredentialsMutation } from '@/generated/graphql';
+import { useAuth } from '@/contexts/auth-provider';
 
-import { useAuth } from '@/providers/auth-provider';
+import { useGetAuthTokensFromLoginTokenMutation, useGetLoginTokenFromCredentialsMutation } from '@/generated/graphql';
 import { signInValidationScheme } from '@/validations/SignInValidation';
 import { useFormik } from 'formik';
-import { useRouter } from 'next/navigation';
 import React from 'react';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
@@ -25,7 +24,6 @@ export default function AuthPage() {
   const [getLoginToken] = useGetLoginTokenFromCredentialsMutation();
   const [getAuthTokens] = useGetAuthTokensFromLoginTokenMutation();
   const { login } = useAuth();
-  const router = useRouter();
 
   // Handle signin form
   const handleSignIn = async (
@@ -51,18 +49,8 @@ export default function AuthPage() {
         },
       });
 
-      const accessToken = authTokensResult.data?.getAuthTokensFromLoginToken?.tokens?.accessToken?.token;
-      const refreshToken = authTokensResult.data?.getAuthTokensFromLoginToken?.tokens?.refreshToken?.token;
-
-      if (!accessToken || !refreshToken) {
-        throw new Error('Failed to get auth tokens');
-      }
-
       // Store tokens using auth provider
-      login(accessToken, refreshToken);
-
-      // Redirect to home page
-      router.push('/');
+      login(authTokensResult.data);
     } catch (error) {
       console.error('Sign in error:', error);
       // Error handling would go here

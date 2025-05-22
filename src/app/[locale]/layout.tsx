@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
+import { Toaster } from '@/components/shadcn-ui/sonner';
 import ApolloWrapperProvider from '@/contexts/apollo-provider';
+import { AuthProvider } from '@/contexts/auth-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -57,13 +59,19 @@ export default async function RootLayout(props: {
   return (
     <html lang={locale}>
       <body suppressHydrationWarning className="bg-[#F5F5F5]">
+        {/* <RecoilRootProvider> */}
         <ApolloWrapperProvider>
-          <NextIntlClientCustomProvider locale={locale} messages={messages}>
-            <PostHogProvider>
-              {props.children}
-            </PostHogProvider>
-          </NextIntlClientCustomProvider>
+          <AuthProvider>
+            <NextIntlClientCustomProvider locale={locale} messages={messages}>
+              <PostHogProvider>
+                {props.children}
+              </PostHogProvider>
+            </NextIntlClientCustomProvider>
+          </AuthProvider>
         </ApolloWrapperProvider>
+        {/* </RecoilRootProvider> */}
+
+        <Toaster duration={1000} richColors position="bottom-right" />
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ import HoverItem from '@/components/ui/hover-item';
 import Logo from '@/components/ui/logo';
 import NavToggle from '@/components/ui/nav-toggle';
 import UserDropdown from '@/components/ui/user-dropdown';
-import { useAuth } from '@/providers/auth-provider';
+import { useAuth } from '@/contexts/auth-provider';
 import { HiOutlineBell } from 'react-icons/hi';
 
 const Header = () => {

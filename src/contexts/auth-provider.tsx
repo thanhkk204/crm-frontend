@@ -1,29 +1,30 @@
+/* eslint-disable react-hooks-extra/no-direct-set-state-in-use-effect */
 'use client';
 
-import type { User } from '@/generated/graphql';
+import type { GetAuthTokensFromLoginTokenMutation, User } from '@/generated/graphql';
+import type { PropsWithChildren } from 'react';
 import { routerPath } from '@/configs/router-path';
 import { useGetCurrentUserQuery } from '@/generated/graphql';
-import Cookies from 'js-cookie';
+import { getAccessToken, removeAuthToken, setAuthToken } from '@/utils/cookie/auth';
 import { useRouter } from 'next/navigation';
-import { createContext, use, useEffect, useState } from 'react';
+import { createContext, use, useCallback, useEffect, useMemo, useState } from 'react';
 
 type AuthContextType = {
   user: User | null;
   isLoading: boolean;
-  isAuthenticated: boolean;
-  login: (accessToken: string, refreshToken: string) => void;
+  login: (data?: GetAuthTokensFromLoginTokenMutation | null) => void;
   logout: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export function AuthProvider({ children }: PropsWithChildren) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   const { data: userData, loading: userLoading } = useGetCurrentUserQuery({
-    skip: !Cookies.get('accessToken'),
+    skip: !getAccessToken(),
   });
 
   useEffect(() => {
@@ -33,42 +34,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(userLoading);
   }, [userData, userLoading]);
 
-  const login = (accessToken: string, refreshToken: string) => {
-    // Store tokens in cookies
-    Cookies.set('accessToken', accessToken, {
-      expires: 7, // 7 days
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-    });
-    Cookies.set('refreshToken', refreshToken, {
-      expires: 30, // 30 days
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-    });
-  };
+  const login = useCallback((data?: GetAuthTokensFromLoginTokenMutation | null) => {
+    router.push(routerPath.home);
+    setAuthToken(data);
+  }, [router]);
 
-  const logout = () => {
-    Cookies.remove('accessToken');
-    Cookies.remove('refreshToken');
+  const logout = useCallback(() => {
+    removeAuthToken();
     setUser(null);
     router.push(routerPath.signIn);
-  };
+  }, [router]);
+
+  const values = useMemo(() => {
+    return {
+      user,
+      isLoading,
+      login,
+      logout,
+    };
+  }, [user, isLoading, logout, login]);
 
   return (
     <AuthContext
-      value={{
-        user,
-        isLoading,
-        isAuthenticated: !!user,
-        login,
-        logout,
-      }}
+      value={values}
     >
       {children}
     </AuthContext>
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = use(AuthContext);
   if (context === undefined) {

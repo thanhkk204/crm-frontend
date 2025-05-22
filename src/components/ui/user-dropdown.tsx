@@ -1,7 +1,7 @@
 'use client';
 import type { FC } from 'react';
 import type { UserProps } from './user';
-import { useAuth } from '@/providers/auth-provider';
+import { useAuth } from '@/contexts/auth-provider';
 import { LogOut, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import {
