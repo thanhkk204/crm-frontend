@@ -1,4 +1,4 @@
-import AuthPage from '@/components/auth/auth';
+import { ForgotPasswordForm } from '@/components/auth/forgot-password-form';
 
 export const metadata = {
   title: 'Quên mật khẩu',
@@ -8,7 +8,7 @@ export const metadata = {
 const ForgotPasswordPage = () => {
   // Instead of wrapping params in Promise.resolve,
   // adjust the component to match the expected props type
-  return (<AuthPage type="forgot-password" />);
+  return (<ForgotPasswordForm />);
 };
 
 export default ForgotPasswordPage;
