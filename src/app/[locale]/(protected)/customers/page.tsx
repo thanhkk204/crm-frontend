@@ -1,4 +1,5 @@
 'use client';
+import type { PersonEdge } from '@/generated/graphql';
 import ButtonActionFilter from '@/components/button-actions/button-action-filter';
 import ButtonActionShowHideColumns from '@/components/button-actions/button-action-show-hide-columns';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
@@ -9,11 +10,25 @@ import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Paper } from '@/components/ui/paper';
 import { columnTableCustomers } from '@/configs/columns/customers';
-import { dataFakeCustomer } from '@/configs/fake-data';
+import { OrderByDirection, useFindManyPeopleQuery } from '@/generated/graphql';
 import { PiUpload } from 'react-icons/pi';
 import { RiUserAddLine } from 'react-icons/ri';
 
 const CustomersPage = () => {
+  const { data } = useFindManyPeopleQuery({
+    variables: {
+      filter: {},
+      orderBy: [
+        {
+          position: OrderByDirection.AscNullsFirst,
+        },
+      ],
+    },
+  });
+
+  const customers = data?.people?.edges?.map((edge: PersonEdge) => edge.node) || [];
+  const totalCount = data?.people?.totalCount || 0;
+
   return (
     <Paper>
       <div className="flex items-center justify-between gap-4 mb-5">
@@ -45,7 +60,13 @@ const CustomersPage = () => {
           </div>
         </div>
       </div>
-      <ReactTableGridCustom columns={columnTableCustomers()} data={dataFakeCustomer} total={dataFakeCustomer?.length} page={1} limit={50} />
+      <ReactTableGridCustom
+        columns={columnTableCustomers()}
+        data={customers}
+        total={totalCount}
+        page={1}
+        limit={50}
+      />
     </Paper>
   );
 };

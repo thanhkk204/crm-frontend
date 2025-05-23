@@ -1,30 +1,37 @@
 import { GRAPHQL_ENDPOINT } from '@/constants/graphql';
 import { ApolloClient, ApolloLink, HttpLink, InMemoryCache } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
+import Cookies from 'js-cookie';
 
-// Bước 1: Tạo link HTTP tới server GraphQL
+// Create HTTP link to GraphQL server
 const httpLink = new HttpLink({
-  uri: GRAPHQL_ENDPOINT, // URL GraphQL của bạn
+  uri: GRAPHQL_ENDPOINT,
+  credentials: 'include', // This ensures cookies are sent with requests
 });
 
-// // Bước 2: Tạo link để chèn token vào mỗi request
+// Create auth link to add token to requests
 const authLink = setContext((_, { headers }) => {
-  // Lấy token từ localStorage (chỉ chạy ở client)
-  const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+  // Get token from cookies
+  const token = Cookies.get('accessToken');
 
-  // Trả về headers có chèn Authorization
+  // Return headers with Authorization if token exists
   return {
     headers: {
       ...headers,
-      Authorization: token ? `Bearer ${token}` : '',
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
   };
 });
 
-// Bước 3: Tạo Apollo Client kết hợp cả authLink và httpLink
+// Create Apollo Client combining authLink and httpLink
 const client = new ApolloClient({
-  link: ApolloLink.from([authLink, httpLink]), // authLink chạy trước, rồi mới gửi http
+  link: ApolloLink.from([authLink, httpLink]), // authLink runs first, then http
   cache: new InMemoryCache(),
+  defaultOptions: {
+    watchQuery: {
+      fetchPolicy: 'cache-and-network',
+    },
+  },
 });
 
 export default client;

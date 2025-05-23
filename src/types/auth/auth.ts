@@ -1,11 +1,6 @@
 // Auth page types
 export type AuthType = 'signin' | 'signup' | 'forgot-password' | 'reset-password';
 
-export type AuthPageProps = {
-  type: AuthType;
-  searchParams?: Record<string, string | string[] | undefined>;
-};
-
 // Form value types
 export type SignInFormValues = {
   username: string;

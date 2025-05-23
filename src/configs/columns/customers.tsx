@@ -11,51 +11,96 @@ export const columnTableCustomers = (): TColumnsTable<any> => {
   return [
     {
       name: 'Khách hàng',
-      key: 'fullName',
+      key: 'name',
       sortable: true,
+      renderCell: ({ row }) => {
+        const name = row.name;
+        if (!name) {
+          return '';
+        }
+        return `${name.firstName} ${name.lastName || ''}`;
+      },
     },
 
     {
       name: 'Địa chỉ',
-      key: 'address',
+      key: 'city',
       sortable: true,
     },
 
     {
       name: 'Điện Thoại',
-      key: 'phoneNumber',
+      key: 'phones',
       sortable: true,
+      renderCell: ({ row }) => {
+        const phones = row.phones;
+        if (!phones) {
+          return '';
+        }
+        return phones.primaryPhoneNumber || '';
+      },
     },
 
     {
       name: 'Email',
-      key: 'email',
+      key: 'emails',
       sortable: true,
+      renderCell: ({ row }) => {
+        const emails = row.emails;
+        if (!emails) {
+          return '';
+        }
+        return emails.primaryEmail || '';
+      },
     },
 
     {
       name: 'Người phụ trách',
-      key: 'supportName',
+      key: 'createdBy',
       sortable: true,
+      renderCell: ({ row }) => {
+        const createdBy = row.createdBy;
+        if (!createdBy) {
+          return '';
+        }
+        return createdBy.name || '';
+      },
     },
 
     {
       name: 'SĐT Người Phụ Trách',
-      key: 'supportPhone',
+      key: 'createdBy.context.phone',
       sortable: true,
+      renderCell: ({ row }) => {
+        const createdBy = row.createdBy;
+        if (!createdBy) {
+          return '';
+        }
+        return createdBy.context?.phone || '';
+      },
     },
 
     {
       name: 'Email Người Phụ Trách',
-      key: 'supportEmail',
+      key: 'createdBy.context.email',
       sortable: true,
+      renderCell: ({ row }) => {
+        const createdBy = row.createdBy;
+        if (!createdBy) {
+          return '';
+        }
+        return createdBy.context?.email || '';
+      },
     },
 
     {
       name: 'Nhóm khách hàng',
-      key: 'wwww',
-      renderCell: ({ row: { type } }) => {
-        return <Badge style={{ backgroundColor: type?.color }}>{type?.text}</Badge>;
+      key: 'type',
+      renderCell: ({ row }) => {
+        if (!row.type) {
+          return null;
+        }
+        return <Badge style={{ backgroundColor: row.type.color }}>{row.type.name}</Badge>;
       },
     },
 
@@ -67,9 +112,9 @@ export const columnTableCustomers = (): TColumnsTable<any> => {
 
     {
       name: 'Thời gian',
-      key: 'date',
+      key: 'createdAt',
       sortable: true,
-      renderCell: ({ row: { date } }) => formatDate(date),
+      renderCell: ({ row }) => row.createdAt ? formatDate(new Date(row.createdAt)) : '',
     },
   ];
 };
