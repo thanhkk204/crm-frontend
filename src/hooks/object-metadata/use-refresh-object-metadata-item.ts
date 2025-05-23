@@ -1,6 +1,6 @@
 import type { ObjectMetadataItemsQuery } from '@/generated-metadata/graphql';
 import client from '@/configs/apollo-client-metadata';
-import { FIND_MANY_OBJECT_METADATA_ITEMS } from '@/services/graphql/object-metadata/queries/queries';
+import { FIND_MANY_OBJECT_METADATA_ITEMS } from '@/services/graphql/object-metadata/queries/find-many-object-metadata-items';
 // import { isDeeplyEqual } from '~/utils/isDeeplyEqual';
 
 type FetchPolicy = 'network-only' | 'cache-first';
