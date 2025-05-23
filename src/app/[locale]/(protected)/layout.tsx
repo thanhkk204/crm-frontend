@@ -1,20 +1,21 @@
-import { SIDEBAR_TOGGLE } from '@/constants/app';
+import { AuthProvider } from '@/contexts/auth-provider';
+import { fetchCurrentUser } from '@/services/server/fetch-current-user';
 import { BaseTemplate } from '@/templates/base-template';
-import { setRequestLocale } from 'next-intl/server';
-import { cookies } from 'next/headers';
+import { getSidebarToggleServer } from '@/utils/server/cookie-sidebar';
 
 export default async function Layout(props: {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-  const cookiesAwait = await cookies();
-  const value = cookiesAwait.get(SIDEBAR_TOGGLE)?.value;
+  const current = await fetchCurrentUser();
+  const value = await getSidebarToggleServer();
 
   return (
-    <BaseTemplate sidebarInit={value === 'true'}>
-      {props.children}
-    </BaseTemplate>
+    <AuthProvider user={current}>
+      <BaseTemplate sidebarInit={value}>
+        {props.children}
+      </BaseTemplate>
+    </AuthProvider>
+
   );
 }

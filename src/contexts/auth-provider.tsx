@@ -1,58 +1,35 @@
-/* eslint-disable react-hooks-extra/no-direct-set-state-in-use-effect */
 'use client';
 
-import type { GetAuthTokensFromLoginTokenMutation, User } from '@/generated/graphql';
+import type { ICurrentUser } from '@/types/graphql/users/current-user';
 import type { PropsWithChildren } from 'react';
-import { routerPath } from '@/configs/router-path';
-import { useGetCurrentUserQuery } from '@/generated/graphql';
-import { getAccessToken, removeAuthToken, setAuthToken } from '@/utils/cookie/auth';
-import { useRouter } from 'next/navigation';
-import { createContext, use, useCallback, useEffect, useMemo, useState } from 'react';
+import { createContext, use, useMemo } from 'react';
 
 type AuthContextType = {
-  user: User | null;
-  isLoading: boolean;
-  login: (data?: GetAuthTokensFromLoginTokenMutation | null) => void;
-  logout: () => void;
+  user?: ICurrentUser | null;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: PropsWithChildren) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const router = useRouter();
+type AuthProviderProps = {
+  user?: ICurrentUser;
+} & PropsWithChildren;
 
-  const { data: userData, loading: userLoading } = useGetCurrentUserQuery({
-    skip: !getAccessToken(),
-  });
+export function AuthProvider({ children, user }: AuthProviderProps) {
+  // const login = useCallback((data?: GetAuthTokensFromLoginTokenMutation | null) => {
+  //   router.push(routerPath.home);
+  //   setAuthToken(data);
+  // }, [router]);
 
-  useEffect(() => {
-    if (userData?.currentUser) {
-      setUser(userData.currentUser as User);
-    }
-    setIsLoading(userLoading);
-  }, [userData, userLoading]);
-
-  const login = useCallback((data?: GetAuthTokensFromLoginTokenMutation | null) => {
-    router.push(routerPath.home);
-    setAuthToken(data);
-  }, [router]);
-
-  const logout = useCallback(() => {
-    removeAuthToken();
-    setUser(null);
-    router.push(routerPath.signIn);
-  }, [router]);
+  // const logout = useCallback(() => {
+  //   removeAuthToken();
+  //   router.push(routerPath.signIn);
+  // }, [router]);
 
   const values = useMemo(() => {
     return {
       user,
-      isLoading,
-      login,
-      logout,
     };
-  }, [user, isLoading, logout, login]);
+  }, [user]);
 
   return (
     <AuthContext

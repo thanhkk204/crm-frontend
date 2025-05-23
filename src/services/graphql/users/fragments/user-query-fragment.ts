@@ -1,7 +1,10 @@
 import { gql } from '@apollo/client';
+import { ROLE_FRAGMENT } from '../../roles/fragments/role-fragment';
+import { WORKSPACE_MEMBER_QUERY_FRAGMENT } from '../../workspace-member/graphql/fragments/workspace-member-queryFragment';
 
 export const USER_QUERY_FRAGMENT = gql`
-  fragment UserQueryFragment on User {
+  ${ROLE_FRAGMENT}
+ fragment UserQueryFragment on User {
     id
     firstName
     lastName
@@ -10,7 +13,12 @@ export const USER_QUERY_FRAGMENT = gql`
     canImpersonate
     supportUserHash
     onboardingStatus
-
+    workspaceMember {
+      ...WorkspaceMemberQueryFragment
+    }
+    workspaceMembers {
+      ...WorkspaceMemberQueryFragment
+    }
     currentUserWorkspace {
       settingsPermissions
       objectRecordsPermissions
@@ -62,6 +70,9 @@ export const USER_QUERY_FRAGMENT = gql`
         status
       }
       workspaceMembersCount
+      defaultRole {
+        ...RoleFragment
+      }
     }
     workspaces {
       workspace {
@@ -78,4 +89,6 @@ export const USER_QUERY_FRAGMENT = gql`
     }
     userVars
   }
+    
+  ${WORKSPACE_MEMBER_QUERY_FRAGMENT}
 `;

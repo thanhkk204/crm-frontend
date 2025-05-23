@@ -48,7 +48,10 @@ export async function handleRequest(req: NextRequest): Promise<void | Response> 
       changeOrigin: true,
       selfHandleResponse: false,
       autoRewrite: false,
-      // không cần pathRewrite vì bạn đã build lại pathname thủ công
+      // pathRewrite: {
+      //   '^/api/uploaded-files': '/v1/uploaded-files',
+      //   '^/api/storage': '/storage',
+      // },
     });
 
     proxy(nodeReq as any, nodeRes, () => {});

@@ -2,11 +2,9 @@ import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
 import { Toaster } from '@/components/shadcn-ui/sonner';
 import ApolloWrapperProvider from '@/contexts/apollo-provider';
-import { AuthProvider } from '@/contexts/auth-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
-import { getMessages, setRequestLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { getMessages } from 'next-intl/server';
 import '@/styles/global.css';
 
 export const metadata: Metadata = {
@@ -43,13 +41,6 @@ export default async function RootLayout(props: {
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await props.params;
-
-  if (!routing.locales.includes(locale)) {
-    notFound();
-  }
-
-  setRequestLocale(locale);
-
   // Using internationalization in Client Components
   const messages = await getMessages();
 
@@ -59,17 +50,13 @@ export default async function RootLayout(props: {
   return (
     <html lang={locale}>
       <body suppressHydrationWarning className="bg-[#F5F5F5]">
-        {/* <RecoilRootProvider> */}
         <ApolloWrapperProvider>
-          <AuthProvider>
-            <NextIntlClientCustomProvider locale={locale} messages={messages}>
-              <PostHogProvider>
-                {props.children}
-              </PostHogProvider>
-            </NextIntlClientCustomProvider>
-          </AuthProvider>
+          <NextIntlClientCustomProvider locale={locale} messages={messages}>
+            <PostHogProvider>
+              {props.children}
+            </PostHogProvider>
+          </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>
-        {/* </RecoilRootProvider> */}
 
         <Toaster duration={1000} richColors position="bottom-right" />
       </body>
