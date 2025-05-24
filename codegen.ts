@@ -7,7 +7,7 @@ const config: CodegenConfig = {
   schema: {
     [joinPathParent(process.env.API_URL ?? '', GRAPHQL_ENDPOINT)]: {
       headers: {
-        Authorization: `Bearer ${process.env.TOKEN_GRAPHPL}`,
+        Authorization: `Bearer ${process.env.TOKEN_GRAPHQL}`,
       },
     },
   },

@@ -6,7 +6,6 @@ export const Env = createEnv({
     ARCJET_KEY: z.string().startsWith('ajkey_').optional(),
     LOGTAIL_SOURCE_TOKEN: z.string().optional(),
     API_URL: z.string().min(1),
-    TOKEN_GRAPHPL: z.string().optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().optional(),
@@ -25,6 +24,5 @@ export const Env = createEnv({
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
     API_URL: process.env.API_URL,
-    TOKEN_GRAPHPL: process.env.TOKEN_GRAPHPL,
   },
 });
