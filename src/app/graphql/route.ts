@@ -2,8 +2,10 @@ import { handleRequest } from '@/helpers/handle-request';
 
 export const runtime = 'nodejs';
 
-export const GET = handleRequest;
-export const POST = handleRequest;
-export const PUT = handleRequest;
-export const PATCH = handleRequest;
-export const DELETE = handleRequest;
+const handler = await handleRequest();
+
+export const GET = handler;
+export const POST = handler;
+export const PUT = handler;
+export const PATCH = handler;
+export const DELETE = handler;
