@@ -1,4 +1,4 @@
-import ObjectMetadataComponent from './(components)/object-metadata-component';
+import ObjectMetadataComponent from '../(components)/object-metadata-component';
 
 const ObjPage = () => {
   return (<ObjectMetadataComponent />);

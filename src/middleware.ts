@@ -2,7 +2,13 @@ import type { NextRequest } from 'next/server';
 import arcjet from '@/libs/Arcjet';
 import { detectBot } from '@arcjet/next';
 import createMiddleware from 'next-intl/middleware';
+import { arrAuthPath } from './constants/public-path';
+import { getAccessTokenMiddleware } from './helpers/middleware';
 import { routing } from './libs/i18nNavigation';
+import { getLanguagePathName, removeLanguagePathName } from './utils/join-url';
+import { isTokenExpired } from './utils/server/decode-token';
+import { handlerRefreshToken } from './utils/server/handle-middleware';
+import { redirectHomeMiddleware, redirectLoginMiddleware } from './utils/server/redirect-middleware';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -35,12 +41,35 @@ export default async function middleware(
       if (decision.reason.isBot()) {
         throw new Error('No bots allowed');
       }
-
       throw new Error('Access denied');
     }
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+  const token = getAccessTokenMiddleware(request);
+  const { pathname } = request.nextUrl;
+  const locale = getLanguagePathName(pathname);
+  const newPathName = removeLanguagePathName(pathname);
+  const isAuthRoute = arrAuthPath?.includes(newPathName);
+  const isExpired = isTokenExpired(token);
+  if (!isExpired && isAuthRoute) {
+    return redirectHomeMiddleware({ locale, request });
+  }
+
+  if (!token && !isAuthRoute) {
+    return redirectLoginMiddleware({ locale, request });
+  }
+
+  if (isExpired) {
+    return await handlerRefreshToken({
+      locale,
+      request,
+      response,
+      isPageLogin: isAuthRoute,
+    });
+  }
+
+  return response;
 }
 
 export const config = {

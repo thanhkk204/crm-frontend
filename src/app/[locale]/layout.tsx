@@ -1,3 +1,4 @@
+import type { IPayloadParamsProps } from '@/types/default';
 import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
 import { Toaster } from '@/components/shadcn-ui/sonner';
@@ -36,11 +37,8 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
-export default async function RootLayout(props: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await props.params;
+export default async function RootLayout({ params, children }: IPayloadParamsProps) {
+  const { locale } = await params;
   // Using internationalization in Client Components
   const messages = await getMessages();
 
@@ -53,7 +51,7 @@ export default async function RootLayout(props: {
         <ApolloWrapperProvider>
           <NextIntlClientCustomProvider locale={locale} messages={messages}>
             <PostHogProvider>
-              {props.children}
+              {children}
             </PostHogProvider>
           </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>

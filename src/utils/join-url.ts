@@ -1,4 +1,6 @@
 // Không sử dụng import alias trong file này có thể chạy codegen lỗi
+import { AppConfig } from './app-config';
+
 export const joinUrl = (dir?: string, BASE_URL: string = '/', link = '/') => {
   const maxlength = BASE_URL.length;
   const str = BASE_URL.substring(maxlength - 1, maxlength);
@@ -29,14 +31,16 @@ export const joinPathParent = (...arg: string[]) => {
   return isReplace ? str.replace(/^\/+/, '') : str;
 };
 
-export const removeLanguagePathName = (pathName: string | null) => {
-  const paths = (pathName ?? '').split('/')?.slice(2);
-  paths.unshift('');
-  return paths.join('/');
+export const getLanguagePathName = (pathName: string | null) => {
+  const locale = (pathName ?? '').split('/')?.[1] ?? '';
+  return AppConfig.locales.includes(locale) ? locale : AppConfig.defaultLocale;
 };
 
-export const getLanguagePathName = (pathName: string | null) => {
-  return (pathName ?? '').split('/')?.[1];
+export const removeLanguagePathName = (pathName: string | null, locale?: string) => {
+  const genLocale = locale || getLanguagePathName(pathName);
+  const paths = (pathName ?? '').split('/')?.slice(genLocale === AppConfig.defaultLocale ? 1 : 2);
+  paths.unshift('');
+  return paths.join('/');
 };
 
 export const joinTags = (...tags: string[]) => {

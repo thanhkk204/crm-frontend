@@ -4,4 +4,6 @@ import { joinPathParent } from '@/utils/join-url';
 export const dynamicPaths = {
   customersTicket: joinPathParent(routerPath.customerCareTicket, '_', routerPath.overview),
   groupOverview: joinPathParent(routerPath.groupSubscribers, '_', routerPath.overview),
+
+  objects: joinPathParent(routerPath.objects, '_'),
 };

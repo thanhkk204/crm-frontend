@@ -3,10 +3,13 @@
 'use client';
 import { ArrowLeftSidebar } from '@/components/icons';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
+import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
+import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
 import { Fragment, useMemo } from 'react';
@@ -16,6 +19,7 @@ import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
+  const { objectItems } = useObjectItemsProvider();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
   const currentActiveSidebar = useMemo(
@@ -72,6 +76,27 @@ const Sidebar = () => {
                 </Fragment>
               );
             })}
+
+            {(objectItems?.length) > 0 && (
+              <>
+                {objectItems?.map((obj) => {
+                  const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.node?.namePlural));
+                  const icon = obj?.node?.icon
+                    ? SidebarIconMapping[obj?.node?.icon as keyof typeof SidebarIconMapping]
+                    : undefined;
+                  return (
+                    <SidebarItem
+                      key={obj?.node?.id}
+                      title={obj?.node?.labelPlural}
+                      path={path}
+                      icon={icon}
+                      hiddenText={isCollapsed}
+                      // active={activeParent}
+                    />
+                  );
+                })}
+              </>
+            )}
 
           </div>
         </ScrollArea>

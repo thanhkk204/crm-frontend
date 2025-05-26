@@ -32,9 +32,11 @@ export const ApolloOnError = () => onError(({ graphQLErrors, networkError }) => 
       if (err.extensions?.code === 'UNAUTHENTICATED') {
         // Có thể redirect hoặc xoá token
         console.warn('User is unauthenticated');
-        toast.error('Đăng nhập thất bại');
         // localStorage.removeItem('token');
         // window.location.href = '/login';
+      }
+      if (typeof window !== 'undefined') {
+        toast.error(err.message);
       }
     }
   }

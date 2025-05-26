@@ -1,12 +1,10 @@
+import type { PropsWithChildren } from 'react';
 import { DecorativeElements } from '@/components/auth/decorative-elements';
 import Logo from '@/components/ui/logo';
 import { WhiteWave } from '@/components/whitewave/whitewave';
 import { imagePath } from '@/configs/image-path';
 
-export default async function AuthLayout(props: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function AuthLayout({ children }: PropsWithChildren) {
   return (
     <div className="flex min-h-screen items-center justify-center">
       <div
@@ -15,7 +13,7 @@ export default async function AuthLayout(props: {
       >
         <div className="flex flex-col px-24 py-12 bg-white rounded-xl shadow-xl w-[600px] items-center relative overflow-hidden z-10">
           <Logo width={288} height={81} className="mb-11" />
-          {props.children}
+          {children}
           <DecorativeElements />
         </div>
         <WhiteWave />

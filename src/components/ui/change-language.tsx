@@ -19,7 +19,6 @@ import HoverItem from './hover-item';
 const ChangeLanguage = () => {
   const locale = useLocale();
   const pathName = usePathname();
-
   const newPathName = removeLanguagePathName(pathName);
 
   const currentLanguage = useMemo(

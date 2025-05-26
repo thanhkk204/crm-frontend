@@ -19,6 +19,7 @@ export const routerPath = {
   purchasedCustomer: '/customers/purchased',
   customerCare: '/customers/care',
   customerCareTicket: '/customers/care/ticket',
+  objects: '/objects',
 
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',

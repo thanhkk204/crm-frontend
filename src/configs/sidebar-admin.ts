@@ -41,98 +41,98 @@ const configSidebar: ISidebar[] = [
     ],
   },
 
-  {
-    title: 'pages.sales_activities',
-    icon: 'ActivitiesIcon',
-    children: [
-      {
-        title: 'pages.call_center',
-        path: routerPath.templateEmail,
-      },
+  // {
+  //   title: 'pages.sales_activities',
+  //   icon: 'ActivitiesIcon',
+  //   children: [
+  //     {
+  //       title: 'pages.call_center',
+  //       path: routerPath.templateEmail,
+  //     },
 
-      {
-        title: 'pages.sales_campaigns',
-        path: routerPath.templateEmail,
-      },
+  //     {
+  //       title: 'pages.sales_campaigns',
+  //       path: routerPath.templateEmail,
+  //     },
 
-      {
-        title: 'pages.multi_channel_chat_management',
-        path: routerPath.templateEmail,
-      },
+  //     {
+  //       title: 'pages.multi_channel_chat_management',
+  //       path: routerPath.templateEmail,
+  //     },
 
-      {
-        title: 'pages.zalo_marketing',
-        path: routerPath.templateEmail,
-      },
+  //     {
+  //       title: 'pages.zalo_marketing',
+  //       path: routerPath.templateEmail,
+  //     },
 
-      {
-        title: 'pages.email_marketing',
-        path: routerPath.templateEmail,
-      },
+  //     {
+  //       title: 'pages.email_marketing',
+  //       path: routerPath.templateEmail,
+  //     },
 
-      {
-        title: 'pages.landing',
-        path: routerPath.templateEmail,
-      },
-    ],
-  },
+  //     {
+  //       title: 'pages.landing',
+  //       path: routerPath.templateEmail,
+  //     },
+  //   ],
+  // },
 
-  {
-    title: 'pages.tasks',
-    icon: 'HelphoneIcon',
-    children: [
-      {
-        title: 'pages.team_performance_management',
-      },
+  // {
+  //   title: 'pages.tasks',
+  //   icon: 'HelphoneIcon',
+  //   children: [
+  //     {
+  //       title: 'pages.team_performance_management',
+  //     },
 
-      {
-        title: 'pages.kpi_management',
-      },
+  //     {
+  //       title: 'pages.kpi_management',
+  //     },
 
-      {
-        title: 'pages.task_management',
-      },
+  //     {
+  //       title: 'pages.task_management',
+  //     },
 
-      {
-        title: 'pages.documents',
-      },
+  //     {
+  //       title: 'pages.documents',
+  //     },
 
-      {
-        title: 'pages.sales',
-      },
-    ],
-  },
+  //     {
+  //       title: 'pages.sales',
+  //     },
+  //   ],
+  // },
 
-  {
-    title: 'pages.reports',
-    icon: 'ReportIcon',
-    children: [
-      {
-        title: 'pages.customer_report',
-      },
+  // {
+  //   title: 'pages.reports',
+  //   icon: 'ReportIcon',
+  //   children: [
+  //     {
+  //       title: 'pages.customer_report',
+  //     },
 
-      {
-        title: 'pages.sales_activity_report',
-      },
+  //     {
+  //       title: 'pages.sales_activity_report',
+  //     },
 
-      {
-        title: 'pages.customer_care_report',
-      },
+  //     {
+  //       title: 'pages.customer_care_report',
+  //     },
 
-      {
-        title: 'pages.sales_report',
-      },
+  //     {
+  //       title: 'pages.sales_report',
+  //     },
 
-      {
-        title: 'pages.task_report',
-      },
-    ],
-  },
+  //     {
+  //       title: 'pages.task_report',
+  //     },
+  //   ],
+  // },
 
-  {
-    title: 'pages.settings',
-    icon: 'SettingIcon',
-  },
+  // {
+  //   title: 'pages.settings',
+  //   icon: 'SettingIcon',
+  // },
 ];
 
 export default configSidebar;
