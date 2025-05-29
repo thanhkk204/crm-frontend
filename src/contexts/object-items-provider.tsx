@@ -40,7 +40,6 @@ const ObjectItemsProvider: FC<ObjectItemsProviderProps> = ({ children, objectIte
   const values = useMemo(() => {
     return { objectItems: objectMetadataItemsForNavigationItems };
   }, [objectMetadataItemsForNavigationItems]);
-
   return <ObjectItemsProviderContext value={values}>{children}</ObjectItemsProviderContext>;
 };
 

@@ -84,6 +84,7 @@ const Sidebar = () => {
                   const icon = obj?.node?.icon
                     ? SidebarIconMapping[obj?.node?.icon as keyof typeof SidebarIconMapping]
                     : undefined;
+                  const isActive = pathName === path;
                   return (
                     <SidebarItem
                       key={obj?.node?.id}
@@ -91,7 +92,7 @@ const Sidebar = () => {
                       path={path}
                       icon={icon}
                       hiddenText={isCollapsed}
-                      // active={activeParent}
+                      active={isActive}
                     />
                   );
                 })}

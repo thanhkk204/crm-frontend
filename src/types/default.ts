@@ -10,9 +10,9 @@ export type IDefaultIcon = RefAttributes<SVGSVGElement> & SVGProps<SVGSVGElement
   size?: number;
 };
 
-export type IPayloadParamsProps<T extends object = object, P extends object = object> = {
+export type IPayloadParamsProps<T extends object = object, P extends object = object, WithChildren extends boolean = false> = {
   params: Promise<{ locale: string } & P>;
-} & T & PropsWithChildren;
+} & T & (WithChildren extends true ? PropsWithChildren : object);
 
 export type IRedirectUrl = {
   path: string;
