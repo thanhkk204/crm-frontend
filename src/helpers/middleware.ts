@@ -26,7 +26,7 @@ export const setRefreshTokenMiddleware = (token: string, respone: NextResponse) 
 
 export const setTokensMiddleware = (auth: AuthTokenPair, respone: NextResponse) => {
   setAccessTokenMiddleware(auth.accessToken.token, respone);
-  setAccessTokenMiddleware(auth.refreshToken.token, respone);
+  setRefreshTokenMiddleware(auth.refreshToken.token, respone);
 };
 
 export const removeTokenMiddleware = (respone: NextResponse) => {

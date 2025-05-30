@@ -1,4 +1,3 @@
-import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectMetadataItemIdentifier } from '@/types/graphql/object-metadata/object-metadata-item-identifier';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { OnFindManyRecordsCompleted } from '@/types/graphql/record/OnFindManyRecordsCompleted';
@@ -6,7 +5,7 @@ import type { RecordGqlOperationFindManyResult } from '@/types/graphql/record/Re
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
 import type { RecordGqlOperationVariables } from '@/types/graphql/record/RecordGqlOperationVariables';
 import type { WatchQueryFetchPolicy } from '@apollo/client';
-import { useObjectMetadataItems } from '@/hooks/object-metadata/use-object-metadata-Items';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useFindManyRecordsQuery } from '@/hooks/object-record/use-find-many-records-query';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
 import { useQuery } from '@apollo/client';
@@ -34,12 +33,10 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
   cursorFilter,
   withSoftDeleted = false,
 }: UseFindManyRecordsParams<T>) => {
-  const { objectMetadataItems } = useObjectMetadataItems();
-  const objectMetadataItem = objectMetadataItems?.find(
-    (item) => {
-      return item.namePlural === objectNameSingular || item.nameSingular === objectNameSingular;
-    },
-  ) as ObjectMetadataItem;
+  const { handleFindObjItems } = useObjectItemsProvider();
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  );
   const { findManyRecordsQuery } = useFindManyRecordsQuery({
     objectNameSingular,
     recordGqlFields,

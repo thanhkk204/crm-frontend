@@ -9,9 +9,9 @@ import { joinFullName, joinImageApi } from '@/utils/functions';
 import { HiOutlineBell } from 'react-icons/hi';
 
 const Header = () => {
-  const { user } = useAuth();
+  const { user, workspaceMember } = useAuth();
   const name = joinFullName(user) ?? '';
-  const avatar = joinImageApi(user?.workspaceMember?.avatarUrl ?? '');
+  const avatar = joinImageApi(workspaceMember?.avatarUrl ?? '');
   return (
     <header
       className="sticky top-0 z-20 right-0 left-0 h-14 bg-white shadow-header"

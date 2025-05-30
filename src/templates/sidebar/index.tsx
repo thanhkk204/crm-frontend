@@ -6,8 +6,8 @@ import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
-import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
+import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites';
 import { cn } from '@/utils/cn';
 import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
@@ -19,7 +19,7 @@ import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
-  const { objectItems } = useObjectItemsProvider();
+  const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
   const currentActiveSidebar = useMemo(
@@ -77,23 +77,40 @@ const Sidebar = () => {
               );
             })}
 
-            {(objectItems?.length) > 0 && (
+            {(workspaceFavoritesObjectMetadataItems?.length) > 0 && (
               <>
-                {objectItems?.map((obj) => {
-                  const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.node?.namePlural));
-                  const icon = obj?.node?.icon
-                    ? SidebarIconMapping[obj?.node?.icon as keyof typeof SidebarIconMapping]
+                {workspaceFavoritesObjectMetadataItems?.map((obj, index) => {
+                  const labelPlural = obj?.labelPlural;
+                  const strIcon = obj?.icon as keyof typeof SidebarIconMapping;
+                  const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.namePlural));
+                  const icon = strIcon
+                    ? SidebarIconMapping[strIcon]
                     : undefined;
                   const isActive = pathName === path;
                   return (
-                    <SidebarItem
-                      key={obj?.node?.id}
-                      title={obj?.node?.labelPlural}
-                      path={path}
-                      icon={icon}
-                      hiddenText={isCollapsed}
-                      active={isActive}
-                    />
+                    <Fragment key={obj?.id}>
+                      {!isCollapsed && (
+                        <SidebarItem
+                          title={labelPlural}
+                          path={path}
+                          icon={icon}
+                          hiddenText={isCollapsed}
+                          active={isActive}
+                        />
+                      )}
+
+                      {isCollapsed && (
+                        <SidebarCollapsed
+                          side={{
+                            title: labelPlural,
+                            path,
+                            icon: strIcon,
+                          }}
+                          index={index}
+                          position={currentActiveSidebar?.position}
+                        />
+                      )}
+                    </Fragment>
                   );
                 })}
               </>

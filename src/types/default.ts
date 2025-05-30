@@ -1,5 +1,7 @@
 import type { PropsWithChildren, RefAttributes, SVGProps } from 'react';
 
+export type AvatarType = 'squared' | 'rounded' | 'icon';
+
 export type ILocaleSupport = {
   title: string;
   logo: string;

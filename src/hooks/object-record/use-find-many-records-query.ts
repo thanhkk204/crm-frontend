@@ -1,7 +1,7 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
 import type { QueryCursorDirection } from '@/utils/generateFindManyRecordsQuery';
-import { useObjectMetadataItems } from '@/hooks/object-metadata/use-object-metadata-Items';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { generateFindManyRecordsQuery } from '@/utils/generateFindManyRecordsQuery';
 
 export const useFindManyRecordsQuery = ({
@@ -15,16 +15,12 @@ export const useFindManyRecordsQuery = ({
   computeReferences?: boolean;
   cursorDirection?: QueryCursorDirection;
 }) => {
-  const { objectMetadataItems } = useObjectMetadataItems();
-
-  const objectMetadataItem = objectMetadataItems?.find(
-    item => item.namePlural === objectNameSingular,
-  ) as ObjectMetadataItem;
+  const { objectItems, handleFindObjItems } = useObjectItemsProvider();
 
   const findManyRecordsQuery = generateFindManyRecordsQuery({
     objectNameSingular,
-    objectMetadataItem,
-    objectMetadataItems,
+    objectMetadataItem: handleFindObjItems(objectNameSingular) as ObjectMetadataItem,
+    objectMetadataItems: objectItems,
     recordGqlFields,
     computeReferences,
     cursorDirection,

@@ -1,11 +1,10 @@
 'use client';
 
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlEdge } from '@/types/graphql/record/RecordGqlEdge';
 import type { RecordGqlNode } from '@/types/graphql/record/RecordGqlNode';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import { useObjectMetadataItems } from '@/hooks/object-metadata/use-object-metadata-Items';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 
 type ObjectMetadataComponentProps = {
@@ -13,10 +12,10 @@ type ObjectMetadataComponentProps = {
 };
 
 export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataComponentProps) {
-  const { objectMetadataItems } = useObjectMetadataItems();
-  const objectMetadataItem = objectMetadataItems?.find(
-    item => item.namePlural === namePlural,
-  ) as ObjectMetadataItem;
+  const { handleFindObjItems } = useObjectItemsProvider();
+  const objectMetadataItem = handleFindObjItems(
+    namePlural,
+  );
 
   const { data, loading, error } = useFindManyRecords({
     objectNameSingular: namePlural,
@@ -231,19 +230,22 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
     }));
 
   return (
-    <div className="p-4">
+    <>
       <h2 className="text-xl font-bold mb-4">
         {objectMetadataItem.labelPlural || 'Records'}
       </h2>
-      {/* Use the ReactTableGridCustom component */}
-      <ReactTableGridCustom
-        columns={columns}
-        data={records}
-        // You might need to get total and pagination info from the useFindManyRecords hook if available
-        total={records.length} // Assuming total is the number of records fetched for now
-        page={1} // Assuming first page for now
-        limit={records.length} // Assuming all fetched records are displayed on one page
-      />
-    </div>
+      <div className="bg-white">
+        {/* Use the ReactTableGridCustom component */}
+        <ReactTableGridCustom
+          columns={columns}
+          data={records}
+          // You might need to get total and pagination info from the useFindManyRecords hook if available
+          total={records.length} // Assuming total is the number of records fetched for now
+          page={1} // Assuming first page for now
+          limit={records.length} // Assuming all fetched records are displayed on one page
+        />
+      </div>
+
+    </>
   );
 }

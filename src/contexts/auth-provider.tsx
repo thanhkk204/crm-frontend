@@ -1,11 +1,17 @@
 'use client';
 
-import type { ICurrentUser } from '@/types/graphql/users/current-user';
+import type { ICurrentUser, ICurrentUserWorkspace, ICurrentWorkspace, IWorkspaceMember, IWorkspaces } from '@/types/graphql/users/current-user';
 import type { PropsWithChildren } from 'react';
+import { WorkspaceActivationStatus } from '@/generated/graphql';
 import { createContext, use, useMemo } from 'react';
 
 type AuthContextType = {
   user?: ICurrentUser | null;
+  currentWorkspace?: ICurrentWorkspace;
+  currentUserWorkspace?: ICurrentUserWorkspace;
+  workspaceMember?: IWorkspaceMember;
+  workspaces?: IWorkspaces;
+  isWorkspaceActive?: boolean;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -15,19 +21,14 @@ type AuthProviderProps = {
 } & PropsWithChildren;
 
 export function AuthProvider({ children, user }: AuthProviderProps) {
-  // const login = useCallback((data?: GetAuthTokensFromLoginTokenMutation | null) => {
-  //   router.push(routerPath.home);
-  //   setAuthToken(data);
-  // }, [router]);
-
-  // const logout = useCallback(() => {
-  //   removeAuthToken();
-  //   router.push(routerPath.signIn);
-  // }, [router]);
-
-  const values = useMemo(() => {
+  const values = useMemo((): AuthContextType => {
     return {
       user,
+      currentWorkspace: user?.currentWorkspace,
+      currentUserWorkspace: user?.currentUserWorkspace,
+      workspaceMember: user?.workspaceMember,
+      workspaces: user?.workspaces,
+      isWorkspaceActive: user?.currentWorkspace?.activationStatus === WorkspaceActivationStatus.ACTIVE,
     };
   }, [user]);
 
