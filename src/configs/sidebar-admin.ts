@@ -129,10 +129,10 @@ const configSidebar: ISidebar[] = [
   //   ],
   // },
 
-  // {
-  //   title: 'pages.settings',
-  //   icon: 'SettingIcon',
-  // },
+  {
+    title: 'pages.settings',
+    icon: 'SettingIcon',
+  },
 ];
 
 export default configSidebar;
