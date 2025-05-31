@@ -10,7 +10,7 @@ const configSidebar: ISidebar[] = [
 
   {
     title: 'pages.customers',
-    icon: 'CustomersIcon',
+    icon: 'IconUsers',
     children: [
       {
         title: 'pages.customer_list',
@@ -129,10 +129,57 @@ const configSidebar: ISidebar[] = [
   //   ],
   // },
 
-  // {
-  //   title: 'pages.settings',
-  //   icon: 'SettingIcon',
-  // },
+  {
+    title: 'pages.settings',
+    icon: 'IconSettings',
+    children: [
+      {
+        title: 'Profile',
+        path: routerPath.settingsProfile,
+      },
+
+      {
+        title: 'Experience',
+        path: routerPath.settingsExperience,
+      },
+
+      {
+        title: 'Accounts',
+      },
+
+      {
+        title: 'General',
+      },
+
+      {
+        title: 'Members',
+      },
+
+      {
+        title: 'Roles',
+      },
+
+      {
+        title: 'Data model',
+      },
+
+      {
+        title: 'Integrations',
+      },
+
+      {
+        title: 'Admin Panel',
+      },
+
+      {
+        title: 'Lab',
+      },
+
+      {
+        title: 'Releases',
+      },
+    ],
+  },
 ];
 
 export default configSidebar;

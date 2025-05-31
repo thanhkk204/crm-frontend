@@ -21,6 +21,9 @@ export const routerPath = {
   customerCareTicket: '/customers/care/ticket',
   objects: '/objects',
 
+  settingsProfile: 'settings/profile',
+  settingsExperience: 'settings/experience',
+
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',
 };
