@@ -6,4 +6,5 @@ export const dynamicPaths = {
   groupOverview: joinPathParent(routerPath.groupSubscribers, '_', routerPath.overview),
 
   objects: joinPathParent(routerPath.objects, '_'),
+  roles: joinPathParent(routerPath.settingsRoles, '_'),
 };

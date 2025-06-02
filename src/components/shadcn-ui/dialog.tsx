@@ -57,9 +57,10 @@ const dialogContentVariants = cva(
 
 type DialogContentProps = {
   isLoading?: boolean;
+  hiddentClose?: boolean;
 } & React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & VariantProps<typeof dialogContentVariants>;
 
-const DialogContent = ({ ref, className, children, isLoading, size, ...props }: DialogContentProps & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Content> | null> }) => {
+const DialogContent = ({ ref, className, children, isLoading, size, hiddentClose, ...props }: DialogContentProps & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Content> | null> }) => {
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -73,20 +74,23 @@ const DialogContent = ({ ref, className, children, isLoading, size, ...props }: 
         {...props}
       >
         {children}
-        <DialogPrimitive.Close
-          asChild
-          className="absolute z-[11] right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
-        >
-          <Button
-            type="button"
-            size="icon"
-            className="rounded-full"
-            variant="ghost"
+
+        {!hiddentClose && (
+          <DialogPrimitive.Close
+            asChild
+            className="absolute z-[11] right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
           >
-            <X className="h-5 w-5" />
-            <span className="sr-only">Close</span>
-          </Button>
-        </DialogPrimitive.Close>
+            <Button
+              type="button"
+              size="icon"
+              className="rounded-full"
+              variant="ghost"
+            >
+              <X className="h-5 w-5" />
+              <span className="sr-only">Close</span>
+            </Button>
+          </DialogPrimitive.Close>
+        )}
 
         {isLoading && (
           <div className="absolute inset-0 bg-gray-200/60 sm:rounded-lg flex items-center justify-center z-10">

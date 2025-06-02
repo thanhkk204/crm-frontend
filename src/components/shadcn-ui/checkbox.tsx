@@ -81,7 +81,7 @@ const Checkbox = ({ ref, className, checked, isIndeterminate, ...props }: Checkb
       'before:content-[\'\'] before:absolute before:inset-0 before:border-solid before:border-2 before:box-border before:border-default before:rounded-md before:transition-colors',
       'hover:before:bg-zinc-100',
       'after:rounded-md after:bg-primary after:text-primary-foreground after:content-[\'\'] after:absolute after:inset-0 after:origin-center after:transition-transform-opacity after:!ease-linear after:!duration-200',
-      checked
+      checked || isIndeterminate
         ? 'after:scale-100 after:opacity-100'
         : 'after:scale-50 after:opacity-0',
       className,

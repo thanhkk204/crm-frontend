@@ -20,3 +20,8 @@ export type IRedirectUrl = {
   path: string;
   baseUrl: string;
 };
+
+export type IModalDefaultProps = {
+  open: boolean;
+  onClose?: () => void;
+};

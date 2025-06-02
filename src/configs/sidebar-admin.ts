@@ -149,14 +149,17 @@ const configSidebar: ISidebar[] = [
 
       {
         title: 'General',
+        path: routerPath.settingsWorkspace,
       },
 
       {
         title: 'Members',
+        path: routerPath.settingsWorkspaceMembers,
       },
 
       {
         title: 'Roles',
+        path: routerPath.settingsRoles,
       },
 
       {

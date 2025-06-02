@@ -23,6 +23,9 @@ export const routerPath = {
 
   settingsProfile: 'settings/profile',
   settingsExperience: 'settings/experience',
+  settingsWorkspace: 'settings/workspace',
+  settingsWorkspaceMembers: 'settings/workspace-members',
+  settingsRoles: 'settings/roles',
 
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',

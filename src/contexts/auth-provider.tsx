@@ -12,6 +12,7 @@ type AuthContextType = {
   workspaceMember?: IWorkspaceMember;
   workspaces?: IWorkspaces;
   isWorkspaceActive?: boolean;
+  workspaceMembers?: IWorkspaceMember[];
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -29,6 +30,7 @@ export function AuthProvider({ children, user }: AuthProviderProps) {
       workspaceMember: user?.workspaceMember,
       workspaces: user?.workspaces,
       isWorkspaceActive: user?.currentWorkspace?.activationStatus === WorkspaceActivationStatus.ACTIVE,
+      workspaceMembers: user?.workspaceMembers || [],
     };
   }, [user]);
 

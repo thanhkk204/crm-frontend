@@ -1,4 +1,4 @@
-import type { ICurrentUser } from '@/types/graphql/users/current-user';
+import type { IWorkspaceMember } from '@/types/graphql/users/current-user';
 import { joinPathParent } from './join-url';
 
 export const numberMoneyVND = (num: string | number) => {
@@ -12,8 +12,8 @@ export const numberMoneyVND = (num: string | number) => {
   return t;
 };
 
-export const joinFullName = (user?: ICurrentUser | null) => {
-  return `${user?.firstName?.trim() ?? ''} ${user?.lastName?.trim() ?? ''}`?.trim() || user?.email;
+export const joinFullName = (user?: Partial<IWorkspaceMember> | null) => {
+  return (`${user?.name?.firstName?.trim() ?? ''} ${user?.name?.lastName?.trim() ?? ''}`?.trim() || user?.userEmail) || '';
 };
 
 export const joinImageApi = (src?: string) => {
