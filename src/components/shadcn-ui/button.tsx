@@ -25,6 +25,9 @@ const buttonVariants = cva(
         green: 'bg-green-600 text-primary-foreground shadow-sm hover:bg-green-600/90',
         gray: 'bg-gray-600 text-primary-foreground shadow-sm hover:bg-gray-600/90',
       },
+      styleBtn: {
+        'outline-destructive': 'border-destructive text-destructive hover:text-destructive hover:bg-destructive/10',
+      },
       size: {
         default: 'h-9 px-4 py-2',
         sm: 'h-8 rounded-md px-3 text-xs',
@@ -43,11 +46,11 @@ export type ButtonProps = {
   asChild?: boolean;
 } & React.ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants>;
 
-const Button = ({ ref, className, variant, size, asChild = false, ...props }: ButtonProps & { ref?: React.RefObject<HTMLButtonElement | null> }) => {
+const Button = ({ ref, className, variant, size, asChild = false, styleBtn, ...props }: ButtonProps & { ref?: React.RefObject<HTMLButtonElement | null> }) => {
   const Comp = asChild ? Slot : 'button';
   return (
     <Comp
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, styleBtn, className }))}
       ref={ref}
       {...props}
     />

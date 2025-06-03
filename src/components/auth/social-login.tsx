@@ -32,11 +32,11 @@ export const SocialLoginButtons: React.FC = () => (
     <FormDivider />
     <div className="flex items-center justify-center gap-4">
       <SocialLoginButton
-        icon={<FcGoogle className="w-5 h-5" />}
+        icon={<FcGoogle className="!size-6" />}
         aria-label="Login with Google"
       />
       <SocialLoginButton
-        icon={<FaFacebook className="w-5 h-5 text-blue-600" />}
+        icon={<FaFacebook className="!size-6 text-blue-600" />}
         aria-label="Login with Facebook"
       />
     </div>

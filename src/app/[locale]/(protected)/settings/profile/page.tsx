@@ -6,7 +6,6 @@ import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
 import { useAuth } from '@/contexts/auth-provider';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
-import { joinImageApi } from '@/utils/functions';
 import { useFormik } from 'formik';
 
 const PageProfile = () => {
@@ -27,7 +26,9 @@ const PageProfile = () => {
   return (
     <>
       <HeadingForm title="Picture">
-        <ImageUploadField thumbnailUrl={joinImageApi(workspaceMember?.avatarUrl ?? '')} />
+        <ImageUploadField
+          thumbnailUrl={workspaceMember?.avatarUrl ?? ''}
+        />
       </HeadingForm>
 
       <HeadingForm title="Name" description="Your name as it will be displayed" classNameContent="grid grid-cols-2 gap-5">
@@ -44,7 +45,7 @@ const PageProfile = () => {
       </HeadingForm>
 
       <HeadingForm title="Danger zone" description="Delete account and all the associated data">
-        <Button onClick={onOpen} variant="outline" className="border-red-500 text-red-500 hover:text-red-500 hover:bg-red-500/10">Delete account</Button>
+        <Button onClick={onOpen} variant="outline" styleBtn="outline-destructive">Delete account</Button>
       </HeadingForm>
 
       <ModalActionDelete textButton="Delete account" title="Account Deletion" description="This action cannot be undone. This will permanently delete your entire account." open={isOpen} onClose={onClose} />

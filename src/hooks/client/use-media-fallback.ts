@@ -3,7 +3,7 @@ import type {
   IUseMediaFallback,
   IUseMediaFallbackReturn,
 } from '@/types/hooks';
-import { joinPathParent } from '@/utils/join-url';
+import { joinImageApi } from '@/utils/functions';
 import { useCallback, useMemo, useState } from 'react';
 
 export const useMediaFallback = ({
@@ -19,7 +19,7 @@ export const useMediaFallback = ({
     if (isLocal || !(typeof src === 'string')) {
       return src;
     }
-    return joinPathParent('api', src);
+    return joinImageApi(src);
   }, [src, isLocal, fallbackSrc, err]);
 
   const handleErrorUrl = useCallback(() => {

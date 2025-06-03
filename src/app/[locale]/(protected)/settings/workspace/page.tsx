@@ -24,7 +24,7 @@ const PageWorkspace = () => {
   return (
     <form onSubmit={formik.handleSubmit} className="space-y-8">
       <HeadingForm title="Picture">
-        <ImageUploadField thumbnailUrl={currentWorkspace?.logo ?? ''} />
+        <ImageUploadField isLocal thumbnailUrl={currentWorkspace?.logo ?? ''} />
       </HeadingForm>
 
       <HeadingForm title="Name" description="Name of your workspace">
@@ -36,7 +36,7 @@ const PageWorkspace = () => {
       </HeadingForm>
 
       <HeadingForm title="Danger zone" description="Delete your whole workspace">
-        <Button onClick={onOpen} variant="outline" className="border-red-500 text-red-500 hover:text-red-500 hover:bg-red-500/10">Delete workspace</Button>
+        <Button onClick={onOpen} variant="outline" styleBtn="outline-destructive">Delete workspace</Button>
       </HeadingForm>
 
       <ModalActionDelete textButton="Delete workspace" title="Workspace Deletion" description="This action cannot be undone. This will permanently delete your entire workspace." open={isOpen} onClose={onClose} />

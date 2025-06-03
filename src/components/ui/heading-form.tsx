@@ -12,7 +12,7 @@ const HeadingForm: FC<HeadingFormProps> = ({ children, className, classNameConte
   return (
     <div className={cn('space-y-5', className)}>
       <div className="flex flex-col gap-1">
-        {title && <h2 className="text-sm font-semibold text-[#333]">{title}</h2>}
+        {title && <h2 className="text-sm font-semibold text-deep-smoke-gray">{title}</h2>}
         {description && <p className="text-sm text-gray-500">{description}</p>}
       </div>
 

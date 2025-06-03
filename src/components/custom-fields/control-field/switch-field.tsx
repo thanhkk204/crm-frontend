@@ -20,7 +20,7 @@ const SwitchField: FC<SwitchFieldProps> = ({
   labelProps,
   position = 'right',
   classNameRoot,
-  classNameWapper,
+  classWapper,
   value,
   ...props
 }) => {
@@ -52,7 +52,7 @@ const SwitchField: FC<SwitchFieldProps> = ({
   return (
     <WapperControl
       classNameRoot={classNameRoot}
-      classNameWapper={classNameWapper}
+      classNameWapper={classWapper}
       formik={formik}
       name={name}
       label={label}

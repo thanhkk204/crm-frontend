@@ -4,10 +4,11 @@ import User from '@/components/ui/user';
 import { joinFullName, joinImageApi } from '@/utils/functions';
 
 export const settingsWorkspaceMembersColumns: TColumnsTable<IWorkspaceMember> = [
+
   { name: 'Name', key: 'name', renderCell: ({ row: { name, avatarUrl } }: any) => (
     <User
       name={joinFullName({
-        ...(name ?? {}),
+        name,
       })}
       src={joinImageApi(avatarUrl)}
     />

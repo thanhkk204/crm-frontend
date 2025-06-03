@@ -1,6 +1,7 @@
 'use client';
 import type { ImageProps } from 'next/image';
 import type { FC } from 'react';
+import { imagePath } from '@/configs/image-path';
 import { useMediaFallback } from '@/hooks/client/use-media-fallback';
 import Image from 'next/image';
 
@@ -13,7 +14,7 @@ const ImageCustom: FC<ImageCustomProps> = ({
   alt,
   src,
   isLocal,
-  fallbackSrc = '',
+  fallbackSrc = imagePath.logo,
   ...props
 }) => {
   const { url, handleErrorUrl } = useMediaFallback({

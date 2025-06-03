@@ -1,5 +1,6 @@
 'use client';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
+import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
@@ -7,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui
 import HeadingForm from '@/components/ui/heading-form';
 import { columnTablePermissions, columnTablePermissionsSettings, columnTableRolesAssignment } from '@/configs/columns/roles';
 import { useGetRolesQuery } from '@/generated/graphql';
-import { IconLockOpen, IconPlus, IconSearch, IconSettings, IconUserPin, IconUserPlus } from '@tabler/icons-react';
+import { IconLockOpen, IconPlus, IconSettings, IconUserPin, IconUserPlus } from '@tabler/icons-react';
 import { use, useMemo, useState } from 'react';
 
 const permissions = [
@@ -91,7 +92,7 @@ const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
 
         <TabsContent value="assignment">
           <HeadingForm title="Assigned members" description="This role is assigned to these workspace members." classNameContent="space-y-5">
-            <InputField placeholder="Search a team member..." className="pl-8" startContent={<IconSearch size={18} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />} />
+            <InputFilter placeholder="Search a team member..." />
 
             <ReactTableGridCustom hiddenSTT hiddenPagination columns={columnTableRolesAssignment} data={currentRole?.workspaceMembers ?? []} total={currentRole?.workspaceMembers?.length} />
 

@@ -1,11 +1,11 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
+import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { ArrowLeftSidebar } from '@/components/icons';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
-import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites';
 import { cn } from '@/utils/cn';
@@ -32,13 +32,10 @@ const Sidebar = () => {
   );
   return (
     <>
-      <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2', isCollapsed && 'max-lg:-left-[200%]')}>
+      <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2 max-lg:w-60 max-lg:transition-all max-lg:duration-200', isCollapsed && 'max-lg:-left-[200%]')}>
         <ScrollArea className="h-[calc(100%_-_16px)] px-2">
           <div className="space-y-1">
             {configSidebar?.map((side, index) => {
-              const icon = side?.icon
-                ? SidebarIconMapping[side?.icon]
-                : undefined;
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
@@ -52,7 +49,7 @@ const Sidebar = () => {
                         <SidebarItem
                           title={side?.title}
                           path={newPath}
-                          icon={icon}
+                          icon={side?.icon}
                           hiddenText={isCollapsed}
                           active={activeParent}
                         />
@@ -83,9 +80,6 @@ const Sidebar = () => {
                   const labelPlural = obj?.labelPlural;
                   const strIcon = obj?.icon as keyof typeof SidebarIconMapping;
                   const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.namePlural));
-                  const icon = strIcon
-                    ? SidebarIconMapping[strIcon]
-                    : undefined;
                   const isActive = pathName === path;
                   return (
                     <Fragment key={obj?.id}>
@@ -93,7 +87,7 @@ const Sidebar = () => {
                         <SidebarItem
                           title={labelPlural}
                           path={path}
-                          icon={icon}
+                          icon={strIcon}
                           hiddenText={isCollapsed}
                           active={isActive}
                         />

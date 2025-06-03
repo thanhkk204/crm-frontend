@@ -3,7 +3,6 @@
 import type { FC } from 'react';
 import type { SidebarAccordionProps } from './sidebar-accordion';
 import Tooltip from '@/components/ui/tooltip';
-import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import SidebarItem from './sidebar-item';
 import SidebarItemChild from './sidebar-item-child';
 
@@ -18,7 +17,6 @@ const SidebarCollapsed: FC<SidebarCollapsedProps> = ({
   active,
   position,
 }) => {
-  const icon = side?.icon ? SidebarIconMapping[side?.icon] : undefined;
   return (
     <Tooltip
       delayDuration={0}
@@ -54,7 +52,7 @@ const SidebarCollapsed: FC<SidebarCollapsedProps> = ({
       <div className="w-full">
         <SidebarItem
           path={!isChildren ? side?.path : undefined}
-          icon={icon}
+          icon={side?.icon}
           hiddenText
           active={active}
         />

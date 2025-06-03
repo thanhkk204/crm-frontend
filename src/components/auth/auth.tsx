@@ -11,7 +11,7 @@ import React from 'react';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 // Constants
-export const INPUT_FIELD_CLASS = 'w-full rounded-lg border border-gray-300 p-3.5 pr-10 text-base outline-none transition-colors focus:border-blue-500 h-auto';
+export const INPUT_FIELD_CLASS = 'w-full rounded-lg border border-gray-300 p-2.5 pr-10 text-base outline-none transition-colors focus:border-blue-500 h-auto';
 
 export default function AuthPage() {
   const { login, loading } = useLogin();

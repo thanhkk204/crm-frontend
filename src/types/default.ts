@@ -1,3 +1,4 @@
+import type { SelectFieldProps } from '@/components/custom-fields/select-field';
 import type { PropsWithChildren, RefAttributes, SVGProps } from 'react';
 
 export type AvatarType = 'squared' | 'rounded' | 'icon';
@@ -25,3 +26,8 @@ export type IModalDefaultProps = {
   open: boolean;
   onClose?: () => void;
 };
+
+export type SelectScrollBaseProps<T extends boolean> = {
+  enabled?: boolean;
+  initData?: any[] | any;
+} & Omit<SelectFieldProps<T>, 'options'>;

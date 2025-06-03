@@ -40,7 +40,7 @@ const InputField = (
           onChange={formik?.handleChange?.(name)}
           onBlur={formik?.handleBlur}
           {...props}
-          className={cn(className, 'shadow-md')}
+          className={cn(className)}
           ref={ref}
         />
         {endContent}

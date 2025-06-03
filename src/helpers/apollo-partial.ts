@@ -14,10 +14,12 @@ export const ApolloHttpLinkInit = (uri: string, options?: Omit<HttpOptions, 'uri
 export const ApolloHttpSetContext = (tokenAuth?: string, initHeaders?: HeadersInit) => setContext((graphql, { headers }) => {
   // Lấy token từ localStorage (chỉ chạy ở client)
   const token = IGNORE_TOKEN?.includes(graphql?.operationName ?? '') ? '' : tokenAuth;
+  const isFormData = graphql?.variables && Object.hasOwn(graphql?.variables, 'file');
 
   // Trả về headers có chèn Authorization
   return {
     headers: {
+      ...(isFormData && { 'Content-Type': 'multipart/form-data' }),
       ...headers,
       ...(initHeaders ?? {}),
       ...(token ? { Authorization: token ? `Bearer ${token}` : '' } : {}),

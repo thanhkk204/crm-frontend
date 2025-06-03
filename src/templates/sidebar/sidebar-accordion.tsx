@@ -7,7 +7,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/shadcn-ui/accordion';
-import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { cn } from '@/utils/cn';
 import { memo } from 'react';
 import SidebarItem from './sidebar-item';
@@ -26,7 +25,6 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
   active,
   position,
 }) => {
-  const icon = side?.icon ? SidebarIconMapping[side?.icon] : undefined;
   return (
     <Accordion
       type="single"
@@ -49,7 +47,7 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
         >
           <SidebarItem
             title={side?.title}
-            icon={icon}
+            icon={side?.icon}
             classWapper="!px-0 !py-0 !bg-transparent !text-inherit w-full"
           />
         </AccordionTrigger>
