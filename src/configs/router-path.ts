@@ -31,6 +31,8 @@ export const routerPath = {
   settingsLab: 'settings/lab',
   settingsObjects: 'settings/objects',
   settingsAdminPanel: 'settings/admin-panel',
+  settingsAccountEmails: 'settings/accounts/emails',
+  settingsAccountCalendars: 'settings/accounts/calendars',
 
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',

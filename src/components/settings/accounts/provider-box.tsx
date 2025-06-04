@@ -1,4 +1,4 @@
-import { Badge } from '@/components/shadcn-ui/badge';
+import BadgeStatus from '@/components/ui/badge-status';
 import HoverItem from '@/components/ui/hover-item';
 import { ProviderIcons } from '@/configs/provider';
 import { IconDotsVertical, IconPlus } from '@tabler/icons-react';
@@ -12,8 +12,8 @@ const ProviderBox = () => {
           <Icon size={16} />
           <span className="text-sm font-medium text-[#666666]">tim@apple.dev</span>
         </div>
-        <div className="flex items-center gap-1">
-          <Badge className="bg-[#ffe3d3] text-[#743b1b] before:bg-current before:block before:size-1 before:rounded-full flex items-center gap-1 !rounded-full">Not synced</Badge>
+        <div className="flex items-center gap-1 pr-2">
+          <BadgeStatus color="brown">Not synced</BadgeStatus>
           <HoverItem className="w-fit p-1 !rounded-md">
             <IconDotsVertical size={15} />
           </HoverItem>

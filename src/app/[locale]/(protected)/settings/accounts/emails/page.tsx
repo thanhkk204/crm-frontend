@@ -9,13 +9,13 @@ const Emails = () => {
     <>
       <HeadingForm title="Visibility" description="Define what will be visible to other users in your workspace">
         <SelectorListWrapper>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Everything" description="Subject, body and attachments will be shared with your team.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Everything" description="Subject, body and attachments will be shared with your team.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Subject and metadata" description="Subject and metadata will be shared with your team.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Subject and metadata" description="Subject and metadata will be shared with your team.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Metadata" description="Timestamp and participants will be shared with your team.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Metadata" description="Timestamp and participants will be shared with your team.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
         </SelectorListWrapper>
@@ -27,22 +27,22 @@ const Emails = () => {
         classNameContent="space-y-5"
       >
         <SelectorListWrapper>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Sent and Received" description="People I’ve sent emails to and received emails from.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Sent and Received" description="People I’ve sent emails to and received emails from.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Sent" description="People I’ve sent emails to">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Sent" description="People I’ve sent emails to">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="None" description="Don’t auto-create contacts.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="None" description="Don’t auto-create contacts.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
         </SelectorListWrapper>
 
         <SelectorListWrapper>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconBriefcase className="-rotate-[4deg]" size={16} color="rgb(153, 153, 153)" />} title="Exclude non-professional emails" description="Don’t create contacts from/to Gmail, Outlook emails">
+          <SelectorDefaultBox icon={<IconBriefcase className="-rotate-[4deg]" size={16} color="rgb(153, 153, 153)" />} title="Exclude non-professional emails" description="Don’t create contacts from/to Gmail, Outlook emails">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUsers size={16} color="rgb(153, 153, 153)" />} title="Exclude group emails" description="Don’t sync emails from team@ support@ noreply@...">
+          <SelectorDefaultBox icon={<IconUsers size={16} color="rgb(153, 153, 153)" />} title="Exclude group emails" description="Don’t sync emails from team@ support@ noreply@...">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
         </SelectorListWrapper>

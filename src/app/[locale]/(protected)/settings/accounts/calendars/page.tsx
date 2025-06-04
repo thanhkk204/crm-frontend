@@ -9,10 +9,10 @@ const Calendars = () => {
     <>
       <HeadingForm title="Visibility" description="Define what will be visible to other users in your workspace">
         <SelectorListWrapper>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Everything" description="The whole event details will be shared with your team.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Everything" description="The whole event details will be shared with your team.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
-          <SelectorDefaultBox selectorWrapperProps={{ className: 'border-0 rounded-none' }} icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Subject and metadata" description="Only date & participants will be shared with your team.">
+          <SelectorDefaultBox icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />} title="Subject and metadata" description="Only date & participants will be shared with your team.">
             <SwitchField classWapper="ml-auto" />
           </SelectorDefaultBox>
         </SelectorListWrapper>

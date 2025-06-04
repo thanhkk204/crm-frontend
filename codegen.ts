@@ -11,7 +11,7 @@ const config: CodegenConfig = {
       },
     },
   },
-  documents: ['src/**/graphql/**/**/*.ts', '!src/**/graphql/object-metadata/**/*.ts'],
+  documents: ['src/**/graphql/**/**/*.ts', '!src/**/graphql/object-metadata/**/*.ts', '!src/**/graphql/databases/**/*.ts'],
   generates: {
     './src/generated/graphql.tsx': {
       plugins: [

@@ -3,6 +3,8 @@ import ProviderBox from '@/components/settings/accounts/provider-box';
 import SelectorAccountsBox from '@/components/settings/accounts/selector-accounts-box';
 import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
+import LinkLanguage from '@/components/ui/link-language';
+import { routerPath } from '@/configs/router-path';
 import { IconCalendarEvent, IconMailCog } from '@tabler/icons-react';
 
 const AccountsPage = () => {
@@ -21,8 +23,12 @@ const AccountsPage = () => {
       </HeadingForm>
 
       <HeadingForm title="Settings" description="Configure your emails and calendar settings." classNameContent="grid grid-cols-2 gap-4">
-        <SelectorAccountsBox title="Emails" description="Set email visibility, manage your blocklist and more." icon={IconMailCog} />
-        <SelectorAccountsBox title="Calendar" description="Configure and customize your calendar preferences." icon={IconCalendarEvent} />
+        <LinkLanguage href={routerPath.settingsAccountEmails}>
+          <SelectorAccountsBox title="Emails" description="Set email visibility, manage your blocklist and more." icon={IconMailCog} />
+        </LinkLanguage>
+        <LinkLanguage href={routerPath.settingsAccountCalendars}>
+          <SelectorAccountsBox title="Calendar" description="Configure and customize your calendar preferences." icon={IconCalendarEvent} />
+        </LinkLanguage>
       </HeadingForm>
     </>
   );

@@ -12,7 +12,7 @@ export const SelectorWrapper: FC<ISelectorWrapperProps> = ({ children, className
 };
 
 export const SelectorListWrapper: FC<ISelectorDefaultProps> = ({ children, className, ...props }) => {
-  return <div className={cn('border rounded-md bg-[#fcfcfc] [&>:not(:first-child)]:!border-t overflow-hidden', className)} {...props}>{children}</div>;
+  return <div className={cn('border rounded-md bg-luminous-white [&>*]:border-0 [&>*]:rounded-none [&>:not(:first-child)]:!border-t overflow-hidden', className)} {...props}>{children}</div>;
 };
 
 export const SelectorWrapperIcon: FC<ISelectorDefaultProps> = ({ children, className, ...props }) => {

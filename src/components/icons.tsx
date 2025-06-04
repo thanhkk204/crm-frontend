@@ -61,7 +61,7 @@ export const ArrowLeftSidebar = ({ size, className, ...props }: IDefaultIcon) =>
   return <svg stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 512 512" className={cn('absolute right-0 size-10 top-6 text-primary cursor-pointer z-10 translate-x-1/2 bg-white rounded-full select-none transition-all duration-200 -rotate-180', className)} height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" {...props}><path d="M256 48C141.1 48 48 141.1 48 256s93.1 208 208 208 208-93.1 208-208S370.9 48 256 48zm43.4 289.1c7.5 7.5 7.5 19.8 0 27.3-3.8 3.8-8.7 5.6-13.6 5.6s-9.9-1.9-13.7-5.7l-94-94.3c-6.9-7.6-6.7-19.3.6-26.6l95.4-95.7c7.5-7.5 19.7-7.6 27.3 0 7.5 7.5 7.6 19.7 0 27.3l-81.9 81 79.9 81.1z"></path></svg>;
 };
 
-export const GiftIcon = ({ size, className, ...props }: IDefaultIcon) => {
+export const GiftIcon = ({ size, ...props }: IDefaultIcon) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 20 20" fill="none" {...props}>
       <g clipPath="url(#clip0_8_484)">
@@ -80,7 +80,7 @@ export const GiftIcon = ({ size, className, ...props }: IDefaultIcon) => {
   );
 };
 
-export const IconGoogle = ({ size = 14, className, ...props }: IDefaultIcon) => {
+export const IconGoogle = ({ size = 14, ...props }: IDefaultIcon) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} fill="none" viewBox="0 0 14 14" {...props}>
       <g clipPath="url(#a)">
@@ -98,13 +98,33 @@ export const IconGoogle = ({ size = 14, className, ...props }: IDefaultIcon) => 
   );
 };
 
-export const IconMicrosoft = ({ size = 14, className, ...props }: IDefaultIcon) => {
+export const IconMicrosoft = ({ size = 14, ...props }: IDefaultIcon) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 16 16" fill="none" {...props}>
       <path fill="#F35325" d="M1 1h6.5v6.5H1V1z" />
       <path fill="#81BC06" d="M8.5 1H15v6.5H8.5V1z" />
       <path fill="#05A6F0" d="M1 8.5h6.5V15H1V8.5z" />
       <path fill="#FFBA08" d="M8.5 8.5H15V15H8.5V8.5z" />
+    </svg>
+  );
+};
+
+export const IconSync = ({ size, ...props }: IDefaultIcon) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 126 23" width={size} height={size} {...props}>
+      <path stroke="#000" strokeDasharray="4.71 4.71" strokeLinecap="round" strokeWidth="1.768" d="M125 11H1" />
+      <g filter="url(#a)">
+        <circle cx="63" cy="11" r="10.667" fill="#fff" style={{ mixBlendMode: 'normal' }} />
+        <circle cx="63" cy="11" r="10.203" stroke="#000" strokeWidth=".928" />
+      </g>
+      <path fill="#000" d="M60.38 8.425a3.758 3.758 0 0 1 5.223-.022l-.955.935a.54.54 0 0 0-.12.597c.085.205.29.337.514.337h2.968a.55.55 0 0 0 .557-.547V6.811a.546.546 0 0 0-.343-.506.565.565 0 0 0-.608.119l-.964.947c-2.032-1.97-5.304-1.963-7.323.023a5.06 5.06 0 0 0-1.225 1.908.725.725 0 0 0 .453.929.746.746 0 0 0 .946-.444 3.6 3.6 0 0 1 .876-1.362Zm-2.944 3.85v2.915c0 .221.135.422.344.506a.565.565 0 0 0 .607-.118l.965-.948c2.031 1.97 5.303 1.963 7.323-.023a5.077 5.077 0 0 0 1.227-1.905.725.725 0 0 0-.453-.93.746.746 0 0 0-.946.445 3.598 3.598 0 0 1-.876 1.361 3.758 3.758 0 0 1-5.225.023l.953-.938a.54.54 0 0 0 .12-.597.556.556 0 0 0-.514-.337h-2.968a.55.55 0 0 0-.556.547Z" />
+      <defs>
+        <filter id="a" width="22.261" height="22.261" x="51.406" y=".333" colorInterpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+          <feOffset dx="-.93" dy=".928" />
+          <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" />
+          <feBlend in="SourceGraphic" result="shape" />
+        </filter>
+      </defs>
     </svg>
   );
 };
