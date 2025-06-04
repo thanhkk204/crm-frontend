@@ -8,6 +8,7 @@ import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites';
+import { useSortedObjectMetadataItems } from '@/hooks/object-metadata/use-sorted-object-metadata-items';
 import { cn } from '@/utils/cn';
 import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
@@ -20,6 +21,7 @@ import SidebarItem from './sidebar-item';
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
   const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
+  const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
   const currentActiveSidebar = useMemo(
@@ -74,9 +76,9 @@ const Sidebar = () => {
               );
             })}
 
-            {(workspaceFavoritesObjectMetadataItems?.length) > 0 && (
+            {(objectMetadataItemsForNavigationItems?.length) > 0 && (
               <>
-                {workspaceFavoritesObjectMetadataItems?.map((obj, index) => {
+                {objectMetadataItemsForNavigationItems?.map((obj, index) => {
                   const labelPlural = obj?.labelPlural;
                   const strIcon = obj?.icon as keyof typeof SidebarIconMapping;
                   const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.namePlural));
