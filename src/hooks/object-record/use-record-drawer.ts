@@ -69,10 +69,6 @@ export const useRecordDrawer = ({
         await onSave(updatedData, isAddingNew);
       }
 
-      console.warn('Saving updated record data:', updatedData);
-      console.warn('Row ID:', selectedRecordData?.id);
-      console.warn('Is adding new:', isAddingNew);
-
       closeDrawer();
     } catch (error) {
       console.error('Error saving record:', error);

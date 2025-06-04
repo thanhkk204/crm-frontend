@@ -13,6 +13,7 @@ import { useRecordDrawer } from '@/hooks/object-record/use-record-drawer';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { useMutation } from '@apollo/client';
 import { Plus, X } from 'lucide-react';
+import { useState } from 'react';
 
 type ObjectMetadataComponentProps = {
   namePlural: string;
@@ -26,6 +27,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
     columns,
     loading,
     error,
+    refetch,
   } = useObjectMetadataComponent({ namePlural });
 
   // Hook for updating records
@@ -46,6 +48,10 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
     objectMetadataItem: objectMetadataItem!,
   });
 
+  // Loading states
+  const [isCreating, setIsCreating] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
   const {
     isDrawerOpen,
     selectedRecordData,
@@ -62,22 +68,30 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
         return;
       }
 
+      // Set saving state to true
+      setIsSaving(true);
+
       // Filter out null and undefined values before updating
       const filteredData = sanitizeRecordInput({ objectMetadataItem, recordInput: updatedData });
 
       try {
         // Luôn xử lý như update, không phụ thuộc vào isAddingNew
         if (selectedRecordData?.id) {
-          const result = await mutateUpdateRecord({
+          await mutateUpdateRecord({
             variables: {
               idToUpdate: selectedRecordData.id,
               input: filteredData,
             },
           });
-          console.warn('Record updated successfully:', result);
+
+          // Refetch data after successful update
+          await refetch();
         }
       } catch (error) {
         console.error('Error updating record:', error);
+      } finally {
+        // Reset saving state
+        setIsSaving(false);
       }
     },
   });
@@ -88,12 +102,15 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
       return;
     }
 
+    // Set creating state to true
+    setIsCreating(true);
+
     // Tạo empty record với ID
     const emptyRecord = createEmptyRecord();
 
     try {
       // Gọi mutation create với chỉ ID
-      const result = await mutateCreateRecord({
+      mutateCreateRecord({
         variables: {
           input: {
             id: emptyRecord.id,
@@ -101,13 +118,17 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
         },
       });
 
-      console.warn('Empty record created successfully:', result);
+      // Refetch data to update the list with the new empty record
+      await refetch();
 
       // Sau khi tạo thành công, mở drawer để người dùng điền thông tin
       openDrawerForCreate(emptyRecord);
     } catch (error) {
       console.error('Error creating empty record:', error);
       // Có thể thêm xử lý thông báo lỗi ở đây
+    } finally {
+      // Reset creating state
+      setIsCreating(false);
     }
   };
 
@@ -157,10 +178,17 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
         <button
           type="button"
           onClick={handleAddNew}
-          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+          disabled={isCreating}
+          className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          <Plus className="h-4 w-4 mr-2" />
-          Thêm record
+          {isCreating && (
+            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+          )}
+          {!isCreating && <Plus className="h-4 w-4 mr-2" />}
+          {isCreating ? 'Đang tạo...' : 'Thêm record'}
         </button>
       </div>
 
@@ -200,6 +228,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
                       objectMetadataItem={objectMetadataItem}
                       recordData={selectedRecordData}
                       onSave={handleSave}
+                      loading={isSaving}
                     />
                   )
                 : (

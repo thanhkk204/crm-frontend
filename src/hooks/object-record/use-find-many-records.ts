@@ -65,7 +65,7 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
     or: [{ deletedAt: { is: 'NULL' } }, { deletedAt: { is: 'NOT_NULL' } }],
   };
 
-  const { data, loading, error } = useQuery<RecordGqlOperationFindManyResult>(findManyRecordsQuery, {
+  const { data, loading, error, refetch } = useQuery<RecordGqlOperationFindManyResult>(findManyRecordsQuery, {
     skip: skip || (!objectMetadataItem && objectNameSingular !== CoreObjectNameSingular.View),
     variables: {
       filter: withSoftDeleted
@@ -97,7 +97,6 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
 
   const pageInfo = data?.[objectMetadataItem?.namePlural || CoreObjectNameSingular.View]?.pageInfo;
   const totalCount = data?.[objectMetadataItem?.namePlural || CoreObjectNameSingular.View]?.totalCount;
-
   return {
     objectMetadataItem,
     // records,
@@ -105,6 +104,7 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
     loading,
     error,
     data,
+    refetch,
     // fetchMoreRecords,
     // queryStateIdentifier: queryIdentifier,
     // hasNextPage,

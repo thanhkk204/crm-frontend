@@ -18,6 +18,7 @@ type UseObjectMetadataComponentReturn = {
   columns: TColumnsTable<RecordGqlEdge>;
   loading: boolean;
   error: any;
+  refetch: () => Promise<any>;
 };
 
 /**
@@ -28,8 +29,7 @@ export const useObjectMetadataComponent = ({
 }: UseObjectMetadataComponentProps): UseObjectMetadataComponentReturn => {
   const { handleFindObjItems } = useObjectItemsProvider();
   const objectMetadataItem = handleFindObjItems(namePlural) as ObjectMetadataItem;
-
-  const { data, loading, error } = useFindManyRecords({
+  const { data, loading, error, refetch } = useFindManyRecords({
     objectNameSingular: namePlural,
   });
 
@@ -52,12 +52,12 @@ export const useObjectMetadataComponent = ({
           }),
       };
     }) || [];
-
   return {
     objectMetadataItem,
     records,
     columns,
     loading,
     error,
+    refetch,
   };
 };
