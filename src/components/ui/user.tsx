@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
-import Avatar from './avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '../shadcn-ui/avatar';
 
 export type UserProps = {
   src: string;
@@ -19,12 +19,10 @@ const User: FC<UserProps> = ({
 }) => {
   return (
     <div className={cn('cursor-pointer flex items-center gap-2', classWapper)}>
-      {/* <Avatar className="!size-8">
+      <Avatar className="!size-8">
         <AvatarImage src={src} />
         <AvatarFallback>CN</AvatarFallback>
-      </Avatar> */}
-
-      <Avatar src={src} />
+      </Avatar>
 
       <div className="inline-flex flex-col items-start truncate">
         <h4 className="text-sm font-semibold leading-4 truncate">{name}</h4>

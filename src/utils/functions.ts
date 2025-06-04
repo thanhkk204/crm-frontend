@@ -19,3 +19,10 @@ export const joinFullName = (user?: Partial<IWorkspaceMember> | null) => {
 export const joinImageApi = (src?: string) => {
   return src ? joinPathParent('files', src ?? '') : '';
 };
+
+export const getInitials = (name?: string) => {
+  if (!name) {
+    return '';
+  }
+  return name[0];
+};

@@ -1,5 +1,6 @@
 import type { HttpOptions } from '@apollo/client';
 import { IGNORE_TOKEN } from '@/constants/auth';
+import { getAccessToken } from '@/utils/cookie/auth';
 import { HttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { onError } from '@apollo/client/link/error';
@@ -11,18 +12,28 @@ export const ApolloHttpLinkInit = (uri: string, options?: Omit<HttpOptions, 'uri
   ...options,
 });
 
-export const ApolloHttpSetContext = (tokenAuth?: string, initHeaders?: HeadersInit) => setContext((graphql, { headers }) => {
-  // Lấy token từ localStorage (chỉ chạy ở client)
-  const token = IGNORE_TOKEN?.includes(graphql?.operationName ?? '') ? '' : tokenAuth;
-  const isFormData = graphql?.variables && Object.hasOwn(graphql?.variables, 'file');
+export const ApolloHttpSetContext = (serverToken?: string, initHeaders?: HeadersInit) => setContext((graphql, { headers }) => {
+  // Kiểm tra xem có phải operation cần bỏ qua token không
+  if (IGNORE_TOKEN?.includes(graphql?.operationName ?? '')) {
+    return { headers };
+  }
+
+  // Lấy token dựa trên môi trường
+  let token: string | undefined;
+  if (typeof window === 'undefined') {
+    // Server-side: sử dụng token được truyền vào
+    token = serverToken;
+  } else {
+    // Client-side: lấy token từ cookie
+    token = getAccessToken();
+  }
 
   // Trả về headers có chèn Authorization
   return {
     headers: {
-      ...(isFormData && { 'Content-Type': 'multipart/form-data' }),
       ...headers,
       ...(initHeaders ?? {}),
-      ...(token ? { Authorization: token ? `Bearer ${token}` : '' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
   };
 });

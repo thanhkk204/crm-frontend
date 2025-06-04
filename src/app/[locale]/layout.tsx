@@ -4,7 +4,6 @@ import { PostHogProvider } from '@/components/analytics/PostHogProvider';
 import { Toaster } from '@/components/shadcn-ui/sonner';
 import ApolloWrapperProvider from '@/contexts/apollo-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
-import RecoilRootProvider from '@/contexts/recoil-root-provider';
 import { routing } from '@/libs/i18nNavigation';
 import { getMessages } from 'next-intl/server';
 import '@/styles/global.css';
@@ -51,11 +50,9 @@ export default async function RootLayout({ params, children }: IPayloadParamsPro
       <body suppressHydrationWarning className="bg-[#F5F5F5]">
         <ApolloWrapperProvider>
           <NextIntlClientCustomProvider locale={locale} messages={messages}>
-            <RecoilRootProvider>
-              <PostHogProvider>
-                {children}
-              </PostHogProvider>
-            </RecoilRootProvider>
+            <PostHogProvider>
+              {children}
+            </PostHogProvider>
           </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>
 

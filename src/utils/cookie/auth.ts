@@ -46,14 +46,23 @@ export const setAuthToken = (object?: GetAuthTokensFromLoginTokenMutation | null
     return;
   }
   const data = object?.getAuthTokensFromLoginToken?.tokens;
+
+  // Set access token với thời gian hết hạn là 60 ngày
+  const accessTokenExpiresIn = new Date();
+  accessTokenExpiresIn.setDate(accessTokenExpiresIn.getDate() + 60);
+
   setAccessToken({
     data: data?.accessToken?.token,
-    expiresIn: new Date(data?.accessToken?.expiresAt),
+    expiresIn: accessTokenExpiresIn,
   });
+
+  // Set refresh token với thời gian hết hạn là 60 ngày
+  const refreshTokenExpiresIn = new Date();
+  refreshTokenExpiresIn.setDate(refreshTokenExpiresIn.getDate() + 60);
 
   setRefreshToken({
     data: data?.refreshToken?.token,
-    expiresIn: new Date(data?.refreshToken?.expiresAt),
+    expiresIn: refreshTokenExpiresIn,
   });
 };
 
