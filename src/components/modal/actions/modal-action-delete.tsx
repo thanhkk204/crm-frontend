@@ -9,9 +9,11 @@ type ModalActionDeleteProps = {
   title?: string;
   description?: string;
   textButton?: string;
+  onConfirm?: () => void;
+  onClose?: () => void;
 } & IModalDefaultProps;
 
-const ModalActionDelete: FC<ModalActionDeleteProps> = ({ open, onClose, description, textButton, title }) => {
+const ModalActionDelete: FC<ModalActionDeleteProps> = ({ open, onClose, description, textButton, title, onConfirm }) => {
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent size="sm" hiddentClose>
@@ -22,8 +24,8 @@ const ModalActionDelete: FC<ModalActionDeleteProps> = ({ open, onClose, descript
 
         <DialogBody className="[&>div>*]:space-y-2">
           <InputField placeholder="tim@apple.dev" />
-          <Button variant="outline" className="w-full">Cancel</Button>
-          <Button variant="outline" disabled className="border-red-500 text-red-500 hover:text-red-500 hover:bg-red-500/10 w-full">{textButton}</Button>
+          <Button variant="outline" className="w-full" onClick={onClose}>Cancel</Button>
+          <Button variant="outline" disabled className="border-red-500 text-red-500 hover:text-red-500 hover:bg-red-500/10 w-full" onClick={onConfirm}>{textButton}</Button>
         </DialogBody>
       </DialogContent>
     </Dialog>
