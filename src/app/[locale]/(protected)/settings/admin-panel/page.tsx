@@ -7,7 +7,7 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import BadgeStatus from '@/components/ui/badge-status';
 import HeadingForm from '@/components/ui/heading-form';
-import { SelectorListWrapper, SelectorWrapper } from '@/components/ui/selector';
+import { SelectorListWrapper, SelectorWithIcon, SelectorWrapper } from '@/components/ui/selector';
 import { adminPanelColumns } from '@/configs/columns/settings';
 import { AdminPanelHealthServiceStatus, HealthIndicatorId, useGetConfigVariablesGroupedQuery, useGetSystemHealthStatusQuery, useGetVersionInfoQuery } from '@/generated/graphql';
 import { IconAppWindow, IconChevronRight, IconCircleDot, IconDatabase, IconSearch, IconServer2, IconStatusChange, IconTool, IconUserCircle } from '@tabler/icons-react';
@@ -23,7 +23,7 @@ const HealthStatusIcons: { [k in HealthIndicatorId]: FunctionComponent<IconProps
 
 const AdminPanel = () => {
   const [tab, setTab] = useState<string>('general');
-  const { data: dataVersion } = useGetVersionInfoQuery({ skip: !(tab === 'general') }); // This query is not used in the component, but it can be used to fetch version info if needed.
+  const { data: dataVersion, loading: loadingVersion } = useGetVersionInfoQuery({ skip: !(tab === 'general') }); // This query is not used in the component, but it can be used to fetch version info if needed.
   const { data: dataConfigVariables, loading } = useGetConfigVariablesGroupedQuery({ skip: !(tab === 'env') });
   const newColumnsAdminPanel = useMemo(() => adminPanelColumns(), []);
   const { data } = useGetSystemHealthStatusQuery({ skip: !(tab === 'health') });
@@ -43,24 +43,14 @@ const AdminPanel = () => {
             description="Version of the application"
           >
             <SelectorWrapper className="flex-col items-start gap-1">
-              <div className="flex items-center gap-4">
-                <div className="text-medium-gray flex items-center gap-2 text-sm">
-                  <IconCircleDot size={16} />
-                  <span>Current version</span>
-                </div>
-                <div>
-                  <span className="text-sm text-deep-smoke-gray">{dataVersion?.versionInfo?.currentVersion || 'Unknown'}</span>
-                </div>
+              <div className="grid grid-cols-[3fr,8fr] gap-4 w-full">
+                <SelectorWithIcon title="Current version" icon={<IconCircleDot size={16} />} />
+                <span className="text-sm text-deep-smoke-gray block w-full">{!loadingVersion ? (dataVersion?.versionInfo?.currentVersion || 'Unknown') : 'Loading...'}</span>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="text-medium-gray flex items-center gap-2 text-sm">
-                  <IconStatusChange size={16} />
-                  <span>Latest version</span>
-                </div>
-                <div>
-                  <span className="text-sm text-deep-smoke-gray">{dataVersion?.versionInfo?.latestVersion}</span>
-                </div>
+              <div className="grid grid-cols-[3fr,8fr] gap-4 w-full">
+                <SelectorWithIcon title="Latest version" icon={<IconStatusChange size={16} />} />
+                <span className="text-sm text-deep-smoke-gray block w-full">{!loadingVersion ? dataVersion?.versionInfo?.latestVersion : 'Loading...'}</span>
               </div>
             </SelectorWrapper>
           </HeadingForm>

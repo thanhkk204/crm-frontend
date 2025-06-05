@@ -1,15 +1,14 @@
 import type { HttpOptions } from '@apollo/client';
 import { IGNORE_TOKEN } from '@/constants/auth';
 import { getAccessToken } from '@/utils/cookie/auth';
-import { HttpLink } from '@apollo/client';
 import { setContext } from '@apollo/client/link/context';
 import { onError } from '@apollo/client/link/error';
+import createUploadLink from 'apollo-upload-client/createUploadLink.mjs';
 import { toast } from 'sonner';
 
-export const ApolloHttpLinkInit = (uri: string, options?: Omit<HttpOptions, 'uri'>) => new HttpLink({
-  uri, // URL GraphQL của bạn
-  credentials: 'include', // This ensures cookies are sent with requests
-  ...options,
+export const ApolloHttpLinkInit = (uri: string, options?: Omit<HttpOptions, 'uri'>) => createUploadLink({
+  uri,
+  ...(options ?? {}),
 });
 
 export const ApolloHttpSetContext = (serverToken?: string, initHeaders?: HeadersInit) => setContext((graphql, { headers }) => {
@@ -28,6 +27,7 @@ export const ApolloHttpSetContext = (serverToken?: string, initHeaders?: Headers
     token = getAccessToken();
   }
 
+  //
   // Trả về headers có chèn Authorization
   return {
     headers: {

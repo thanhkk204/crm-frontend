@@ -83,6 +83,8 @@ const config: Config = {
         'medium-gray': '#999999',
         'soft-powder-pink': '#fed8d8',
         'deep-burgundy-red': '#712727',
+        'deep-navy-blue': '#18356d',
+        'sky-blue': '#d1dffb',
       },
       padding: {
         1.5: '.375rem',

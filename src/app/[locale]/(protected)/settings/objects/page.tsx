@@ -1,5 +1,28 @@
+'use client';
+import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
+import ReactTableGridCustom from '@/components/react-table-grid-custom';
+import HeadingForm from '@/components/ui/heading-form';
+import { SelectorWrapper } from '@/components/ui/selector';
+import { columnTableObjects } from '@/configs/columns/object';
+import { useFilteredObjectMetadataItems } from '@/hooks/object-metadata/use-filtered-object-metadata-items';
+import { useMemo } from 'react';
+
 const ObjectsPage = () => {
-  return (<div></div>);
+  const { alphaSortedActiveObjectMetadataItems } = useFilteredObjectMetadataItems();
+  const newColumnTableObjects = useMemo(() => columnTableObjects(), []);
+  return (
+    <>
+      <HeadingForm title="Data model">
+        <SelectorWrapper className="h-40"></SelectorWrapper>
+      </HeadingForm>
+
+      <HeadingForm title="Existing objects" classNameContent="space-y-5">
+        <InputFilter placeholder="Search for an object..." />
+
+        <ReactTableGridCustom hiddenSTT hiddenPagination columns={newColumnTableObjects} data={alphaSortedActiveObjectMetadataItems} total={alphaSortedActiveObjectMetadataItems?.length} />
+      </HeadingForm>
+    </>
+  );
 };
 
 export default ObjectsPage;

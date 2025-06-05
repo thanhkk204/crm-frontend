@@ -1,4 +1,4 @@
-import type { FC, HTMLProps, JSX, PropsWithChildren } from 'react';
+import type { FC, HTMLProps, JSX, PropsWithChildren, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
 export type ISelectorDefaultProps = HTMLProps<HTMLDivElement>;
@@ -36,5 +36,18 @@ export const SelectorTitle: FC<ISelectorTitleProps> = ({ children, as: Tag = 'h4
 export const SelectorDescription: FC<ISelectorTitleProps> = ({ children, as: Tag = 'span', className, ...props }) => {
   return (
     <Tag className={cn('text-sm text-gray-400', className)} {...props}>{children}</Tag>
+  );
+};
+
+type SelectorWithIconProps = {
+  icon?: ReactNode;
+} & ISelectorDefaultProps;
+
+export const SelectorWithIcon: FC<SelectorWithIconProps> = ({ title, icon, className, ...props }) => {
+  return (
+    <div className={cn('text-medium-gray flex items-center gap-2 text-sm', className)} {...props}>
+      {icon}
+      <span>{title}</span>
+    </div>
   );
 };

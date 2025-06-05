@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import type { FC, HTMLAttributes } from 'react';
 import type { AppearanceItemProps } from './appearance-item';
 import { cn } from '@/utils/cn';
 import { IconCheck } from '@tabler/icons-react';
@@ -6,16 +6,15 @@ import AppearanceItem from './appearance-item';
 
 type AppearanceProps = {
   color?: AppearanceItemProps['color'] | 'system';
-  className?: string;
   isChecked?: boolean;
   text?: string;
-} & Omit<AppearanceItemProps, 'color' | 'className'>;
+} & Omit<AppearanceItemProps, 'color' | 'className'> & Pick<HTMLAttributes<HTMLDivElement>, 'onClick' | 'className'>;
 
-const Appearance: FC<AppearanceProps> = ({ color = 'light', className, isChecked, text }) => {
+const Appearance: FC<AppearanceProps> = ({ color = 'light', className, isChecked, text, ...props }) => {
   const isSystemColor = color === 'system';
 
   return (
-    <div className={cn(className, 'w-fit')}>
+    <div className={cn(className, 'w-fit')} {...props}>
       <div className={cn('relative', isSystemColor && 'flex group')}>
         {isSystemColor
           ? (
