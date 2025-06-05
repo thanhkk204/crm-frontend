@@ -4,6 +4,7 @@
 import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { ArrowLeftSidebar } from '@/components/icons';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
+import { Switch } from '@/components/shadcn-ui/switch';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
@@ -13,7 +14,7 @@ import { cn } from '@/utils/cn';
 import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
-import { Fragment, useMemo } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import SidebarAccordion from './sidebar-accordion';
 import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
@@ -21,9 +22,26 @@ import SidebarItem from './sidebar-item';
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
   const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
+  const [isShowAdvanced, setIsShowAdvanced] = useState(false);
   const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
+
+  // Filter sidebar items based on isAdvanced property
+  const filteredConfigSidebar = useMemo(() => {
+    return configSidebar.map((sidebarItem) => {
+      if (!sidebarItem.children) {
+        return sidebarItem;
+      }
+      return {
+        ...sidebarItem,
+        children: sidebarItem.children.filter((child) => {
+          return !child.isAdvanced || (child.isAdvanced && isShowAdvanced);
+        }),
+      };
+    });
+  }, [isShowAdvanced]);
+
   const currentActiveSidebar = useMemo(
     () =>
       findConfigSildeBar({
@@ -32,19 +50,19 @@ const Sidebar = () => {
       }),
     [arrayListSidebar, pathName],
   );
+
   return (
     <>
       <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2 max-lg:w-60 max-lg:transition-all max-lg:duration-200', isCollapsed && 'max-lg:-left-[200%]')}>
         <ScrollArea className="h-[calc(100%_-_16px)] px-2">
           <div className="space-y-1">
-            {configSidebar?.map((side, index) => {
+            {filteredConfigSidebar?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
 
               return (
                 <Fragment key={side.title}>
-
                   {!isCollapsed && (
                     <>
                       {!isChildren && (
@@ -65,7 +83,6 @@ const Sidebar = () => {
                           position={currentActiveSidebar?.position}
                         />
                       )}
-
                     </>
                   )}
 
@@ -111,10 +128,23 @@ const Sidebar = () => {
                 })}
               </>
             )}
-
           </div>
         </ScrollArea>
+
         <ArrowLeftSidebar className={cn(!isCollapsed && 'rotate-0', 'max-lg:hidden')} onClick={handleToggle} />
+        {!isCollapsed && (
+          <div className="flex items-center justify-between px-4 py-3 text-sm text-gray-500 bg-gray-100 rounded-md">
+            <p>Advanced</p>
+            <Switch
+              checked={isShowAdvanced}
+              onCheckedChange={() => {
+                const newValue = !isShowAdvanced;
+                setIsShowAdvanced(newValue);
+                console.warn('Advanced mode toggled:', newValue);
+              }}
+            />
+          </div>
+        )}
       </div>
       <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
     </>
