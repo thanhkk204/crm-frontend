@@ -1,5 +1,6 @@
+'use client';
 import type { TimeFormat } from '@/types/localization';
-import { isDefined } from './isDefined';
+import { isDefined } from '../isDefined';
 
 export const detectTimeFormat = (): keyof typeof TimeFormat => {
   const isHour12 = Intl.DateTimeFormat(navigator.language, {

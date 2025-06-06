@@ -1,3 +1,4 @@
+'use client';
 import type { DateFormat } from '@/types/localization';
 
 export const detectDateFormat = (): keyof typeof DateFormat => {

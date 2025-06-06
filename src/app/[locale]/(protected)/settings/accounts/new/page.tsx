@@ -11,7 +11,7 @@ const AccountsNewPage = () => {
             </div>
           </div>
 
-          <div className="p-4 border-t bg-[#fcfcfc]">
+          <div className="p-4 border-t bg-luminous-white">
           </div>
         </div>
       </HeadingForm>

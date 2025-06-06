@@ -31,3 +31,8 @@ export type SelectScrollBaseProps<T extends boolean> = {
   enabled?: boolean;
   initData?: any[] | any;
 } & Omit<SelectFieldProps<T>, 'options'>;
+
+export type uploadPayload<T> = {
+  idToUpdate: string;
+  input: T;
+};

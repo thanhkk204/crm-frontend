@@ -1,3 +1,4 @@
+export * from './accounts';
 export * from './multiple-objects';
 export * from './object-metadata';
 export * from './object-record';

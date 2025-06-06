@@ -6,66 +6,33 @@ import ModalActionDelete from '@/components/modal/actions/modal-action-delete';
 import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
 import { useAuth } from '@/contexts/auth-provider';
-import { useUploadProfilePictureMutation } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
+import { useEmailPasswordResetLink } from '@/services/client/member/use-email-password-reset-link';
 import { useMutationMember } from '@/services/client/member/use-mutation-member';
-import { useFormik } from 'formik';
-import { useRouter } from 'next/navigation';
+import { useUploadProfile } from '@/services/client/member/use-upload-profile';
 import { useCallback } from 'react';
 
 const PageProfile = () => {
   const { workspaceMember } = useAuth();
-  const router = useRouter();
   const { isOpen, onClose, onOpen } = useDisclosure();
-  const [uploadPicture, { loading: isUploading }]
-    = useUploadProfilePictureMutation();
-  const [mutateUpdateRecord] = useMutationMember();
+  const { handleUploadPicture, loading } = useUploadProfile(workspaceMember?.id);
+  const { handleEmailPasswordResetLink, loading: isLoadingEmailPassword } = useEmailPasswordResetLink();
+  const { handleUpdateMember } = useMutationMember(true);
+  const firstName = workspaceMember?.name?.firstName ?? '';
+  const lastName = workspaceMember?.name?.lastName ?? '';
+  const userEmail = workspaceMember?.userEmail ?? '';
 
-  const formik = useFormik({
-    initialValues: {
-      firstName: workspaceMember?.name?.firstName ?? '',
-      lastName: workspaceMember?.name?.lastName ?? '',
-      userEmail: workspaceMember?.userEmail ?? '',
-    },
-    onSubmit: (values) => {
-      console.warn(values);
-    },
-  });
-
-  const handleUploadPicture = useCallback(async (file?: File) => {
-    if (isUploading) {
-      return;
-    }
-
-    const result = await uploadPicture({
-      variables: {
-        file,
-      },
-    });
-
-    const avatarUrl = result?.data?.uploadProfilePicture.split('?')[0] ?? '';
-
-    await mutateUpdateRecord({
-      variables: {
-        idToUpdate: workspaceMember?.id,
-        input: {
-          avatarUrl,
-        },
-      },
-    });
-
-    router.refresh();
-  }, [mutateUpdateRecord, router, isUploading, workspaceMember?.id, uploadPicture]);
+  const handleMember = useCallback(async (name: string, search?: string) => {
+    await handleUpdateMember(workspaceMember?.id, { name: { [name]: search } });
+  }, [workspaceMember?.id, handleUpdateMember]);
 
   return (
     <>
       <HeadingForm title="Picture">
         <ImageUploadField
-          disabled={isUploading}
+          disabled={loading}
           thumbnailUrl={workspaceMember?.avatarUrl ?? ''}
-          changeFile={async ({ fileList }) => {
-            handleUploadPicture(fileList?.[0]?.originFileObj);
-          }}
+          changeFile={async ({ fileList }) => handleUploadPicture(fileList?.[0]?.originFileObj)}
         />
       </HeadingForm>
 
@@ -73,17 +40,27 @@ const PageProfile = () => {
         <InputDebouncedField
           label="First Name"
           name="firstName"
-          formik={formik}
+          placeholder={firstName}
+          value={firstName}
+          onValueChange={value => handleMember('firstName', value)}
+          timer={1000}
         />
-        <InputDebouncedField label="Last Name" name="lastName" formik={formik} />
+        <InputDebouncedField
+          label="Last Name"
+          name="lastName"
+          placeholder={lastName}
+          value={lastName}
+          onValueChange={value => handleMember('lastName', value)}
+          timer={1000}
+        />
       </HeadingForm>
 
       <HeadingForm title="Email" description="The email associated to your account">
-        <InputField readOnly disabled name="userEmail" formik={formik} />
+        <InputField readOnly disabled name="userEmail" placeholder={userEmail} value={userEmail} />
       </HeadingForm>
 
       <HeadingForm title="Change Password" description="Receive an email containing password update link">
-        <Button variant="outline">Change Password</Button>
+        <Button variant="outline" disabled={isLoadingEmailPassword} onClick={() => handleEmailPasswordResetLink()}>Change Password</Button>
       </HeadingForm>
 
       <HeadingForm title="Danger zone" description="Delete account and all the associated data">

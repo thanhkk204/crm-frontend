@@ -1,136 +1,41 @@
 'use client';
-import { SelectField } from '@/components/custom-fields/select-field';
+import { SelectScrollDateFormat } from '@/components/selects-scroll/select-scroll-date-format';
+import { SelectScrollLanguage } from '@/components/selects-scroll/select-scroll-language';
+import { SelectScrollTimeFormat } from '@/components/selects-scroll/select-scroll-time-format';
+import { SelectScrollTimezone } from '@/components/selects-scroll/select-scroll-timezone';
 import Appearance from '@/components/settings/appearance/appearance';
 import HeadingForm from '@/components/ui/heading-form';
+import { themeAppearance } from '@/configs/appearance';
 import { useAuth } from '@/contexts/auth-provider';
-import { WorkspaceMemberDateFormatEnum } from '@/generated/graphql';
-import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
-import { CoreObjectNameSingular } from '@/types/graphql';
-import { DateFormat } from '@/types/localization';
-import { detectDateFormat } from '@/utils/detect-date-format';
-import { detectTimeZone } from '@/utils/detect-timezone';
-import { useMutation } from '@apollo/client';
-import { formatInTimeZone } from 'date-fns-tz';
-import { useRouter } from 'next/navigation';
+import { useMutationMember } from '@/services/client/member/use-mutation-member';
 import { useCallback } from 'react';
 
-const themeAppearance = [
-  {
-    value: 'Light',
-    text: 'Light',
-  },
-
-  {
-    value: 'Dark',
-    text: 'Dark',
-  },
-
-  {
-    value: 'System',
-    text: 'System settings',
-  },
-];
-
 const PageExperience = () => {
-  const router = useRouter();
   const { workspaceMember } = useAuth();
-  const { updateOneRecordMutation } = useUpdateOneRecordMutation({
-    objectNameSingular: CoreObjectNameSingular.WorkspaceMember,
-  });
-  const [mutateUpdateRecord, { loading }] = useMutation(updateOneRecordMutation);
-  const systemTimeZone = detectTimeZone();
-  const timeZone = workspaceMember?.timeZone ?? '';
-  const dateFormat
-    = workspaceMember?.dateFormat === WorkspaceMemberDateFormatEnum.SYSTEM
-      ? DateFormat.SYSTEM
-      : workspaceMember?.dateFormat;
+  const { handleUpdateMember } = useMutationMember();
 
-  const usedTimeZone = timeZone === 'system' ? systemTimeZone : timeZone;
-
-  const systemDateFormat = DateFormat[detectDateFormat()];
-
-  const systemDateFormatLabel = formatInTimeZone(
-    Date.now(),
-    usedTimeZone,
-    systemDateFormat,
-  );
-
-  const handleChangeTheme = useCallback(async (theme?: string) => {
-    if (loading) {
-      return;
-    }
-    await mutateUpdateRecord({
-      variables: {
-        idToUpdate: workspaceMember?.id,
-        input: {
-          colorScheme: theme,
-        },
-      },
-    });
-
-    router.refresh();
-  }, [workspaceMember?.id, mutateUpdateRecord, loading, router]);
+  const handleMember = useCallback(async (name: string, value?: string) => {
+    await handleUpdateMember(workspaceMember?.id, { [name]: value });
+  }, [workspaceMember?.id, handleUpdateMember]);
 
   return (
     <>
       <HeadingForm title="Appearance" classNameContent="flex gap-5">
         {themeAppearance?.map((item) => {
-          return <Appearance key={item?.value} color={item?.value?.toLocaleLowerCase() as any} isChecked={item?.value === workspaceMember?.colorScheme} text={item?.text} onClick={() => handleChangeTheme(item?.value)} />;
+          return <Appearance key={item?.value} color={item?.value?.toLocaleLowerCase() as any} isChecked={item?.value === workspaceMember?.colorScheme} text={item?.text} onClick={() => handleMember('colorScheme', item?.value)} />;
         })}
       </HeadingForm>
 
       <HeadingForm title="Date and time" description="Configure how dates are displayed across the app" classNameContent="grid grid-cols-1 gap-5">
+        <SelectScrollTimezone selected={workspaceMember?.timeZone ?? ''} onChangeSelected={selected => handleMember('timeZone', selected as string)} />
 
-        <SelectField
-          options={[]}
-          label="Time zone"
-        />
+        <SelectScrollDateFormat timeZone={workspaceMember?.timeZone ?? ''} selected={workspaceMember?.dateFormat ?? ''} onChangeSelected={selected => handleMember('dateFormat', selected as string)} />
 
-        <SelectField
-          selected={dateFormat as any}
-          options={[
-            {
-              label: `System settings - ${systemDateFormatLabel}`,
-              value: DateFormat.SYSTEM,
-            },
-            {
-              label: `${formatInTimeZone(
-                Date.now(),
-                usedTimeZone,
-                DateFormat.MONTH_FIRST,
-              )}`,
-              value: DateFormat.MONTH_FIRST,
-            },
-            {
-              label: `${formatInTimeZone(
-                Date.now(),
-                usedTimeZone,
-                DateFormat.DAY_FIRST,
-              )}`,
-              value: DateFormat.DAY_FIRST,
-            },
-            {
-              label: `${formatInTimeZone(
-                Date.now(),
-                usedTimeZone,
-                DateFormat.YEAR_FIRST,
-              )}`,
-              value: DateFormat.YEAR_FIRST,
-            },
-          ]}
-          label="Date format"
-        />
-
-        <SelectField
-          options={[]}
-          label="Time format"
-        />
+        <SelectScrollTimeFormat timeZone={workspaceMember?.timeZone ?? ''} selected={workspaceMember?.timeFormat ?? ''} onChangeSelected={selected => handleMember('timeFormat', selected as string)} />
       </HeadingForm>
 
       <HeadingForm title="Language" description="Select your preferred language">
-        <SelectField
-          options={[]}
-        />
+        <SelectScrollLanguage selected={workspaceMember?.locale ?? ''} onChangeSelected={selected => handleMember('locale', selected as string)} />
       </HeadingForm>
     </>
   );

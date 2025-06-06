@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 export const useInputDebounced = ({
   onValueChange,
   value,
+  timer = 500,
 }: useInputDebouncedPayload) => {
   const [inputValue, setInputValue] = useState<string>('');
   // Tạo hàm debounce bằng useMemo để không bị re-create khi render
@@ -15,9 +16,9 @@ export const useInputDebounced = ({
       onValueChange
         ? debounce((value: string) => {
             onValueChange(value?.trim());
-          }, 500)
+          }, timer)
         : null,
-    [onValueChange],
+    [onValueChange, timer],
   );
 
   const handleChange = useCallback(
