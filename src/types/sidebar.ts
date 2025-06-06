@@ -11,6 +11,7 @@ export type ISidebar<Key = KeySidebarMapping> = {
   // permissions?: IPermissionsObj[];
   isHidden?: boolean;
   isDisabled?: boolean;
+  isAdvanced?: boolean;
 };
 
 // & Partial<Pick<IPermissionsObj, "action" | "subject">>;

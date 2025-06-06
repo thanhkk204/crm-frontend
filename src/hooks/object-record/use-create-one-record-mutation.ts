@@ -2,12 +2,12 @@ import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
+import { capitalize } from '@/utils/capitalize';
 import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordGqlFields';
 import { getCreateOneRecordMutationResponseField } from '@/utils/get-create-one-record-mutation-response-field';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import gql from 'graphql-tag';
-import { capitalize } from 'lodash-es';
 
 export const useCreateOneRecordMutation = ({
   objectNameSingular,

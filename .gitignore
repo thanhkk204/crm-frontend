@@ -55,3 +55,4 @@ local
 
 # vercel
 .vercel
+.env

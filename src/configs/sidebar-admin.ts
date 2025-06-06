@@ -94,6 +94,24 @@ const configSidebar: ISidebar[] = [
         title: 'Lab',
         path: routerPath.settingsLab,
       },
+
+      {
+        title: 'Security',
+        path: routerPath.settingsSecurity,
+        isAdvanced: true,
+      },
+
+      {
+        title: 'API',
+        path: routerPath.settingsAPIs,
+        isAdvanced: true,
+      },
+
+      {
+        title: 'Webhooks',
+        path: routerPath.settingWebhooks,
+        isAdvanced: true,
+      },
     ],
   },
 ];
