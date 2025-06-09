@@ -9,6 +9,7 @@ import { useMemo } from 'react';
 
 const ObjectsPage = () => {
   const { alphaSortedActiveObjectMetadataItems } = useFilteredObjectMetadataItems();
+
   const newColumnTableObjects = useMemo(() => columnTableObjects(), []);
   return (
     <>

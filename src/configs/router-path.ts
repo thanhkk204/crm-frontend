@@ -37,7 +37,8 @@ export const routerPath = {
   settingsAPIs: '/settings/api-keys',
   createApiKey: '/settings/api-keys/create-key',
   apiKeyDetail: '/settings/api-keys',
-  settingWebhooks: 'settings/webhooks',
+  settingWebhooks: '/settings/webhooks',
+  createWebhook: '/settings/webhooks/create',
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',
 };
