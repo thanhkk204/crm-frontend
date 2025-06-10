@@ -6,11 +6,11 @@ type StatusObjectProps = {
   isCustom?: boolean;
 } & PropsWithChildren;
 
-const StatusObject: FC<StatusObjectProps> = ({ isActive, isCustom }) => {
+const StatusObject: FC<StatusObjectProps> = ({ isCustom }) => {
   return (
-    <Badge className="shadow-none" variant={isCustom ? 'lightSkin' : isActive ? 'navyBlue' : undefined}>
+    <Badge className="shadow-none" variant={isCustom ? 'lightSkin' : 'navyBlue'}>
       {
-        isCustom ? 'Custom' : isActive && 'Standard'
+        isCustom ? 'Custom' : 'Standard'
       }
     </Badge>
   );

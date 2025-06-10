@@ -1,3 +1,5 @@
+export * from './composite-field-type';
+export * from './non-composite-field-type';
 export * from './object-record';
 export * from './object-record-identifier';
 export * from './on-find-many-records-completed';
@@ -12,3 +14,10 @@ export * from './record-gql-operation-order-by';
 export * from './record-gql-operation-signature';
 export * from './record-gql-operation-signature-factory';
 export * from './record-gql-operation-variables';
+export * from './settings-excluded-field-type';
+export * from './settings-field-type';
+export * from './settings-field-type-category-type';
+export * from './settings-non-composite-field-type';
+export * from './settings-object-detail-table-item';
+export * from './settings-object-indexes-table-item';
+export * from './settings-object-table-item';

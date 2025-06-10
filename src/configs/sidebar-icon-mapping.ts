@@ -1,5 +1,6 @@
 import { ActivitiesIcon, CustomersIcon, DashboardIcon, HelphoneIcon, ReportIcon, SettingIcon } from '@/components/icons';
 import {
+  IconAdCircle,
   IconAlertCircle,
   IconAlertTriangle,
   IconApi,
@@ -31,13 +32,16 @@ import {
   IconBrandGoogle,
   IconBrandGraphql,
   IconBrandLinkedin,
+  IconBrandVisa,
   IconBrandX,
   IconBriefcase,
   IconBrowserMaximize,
   IconBuildingSkyscraper,
   IconCalendar,
+  IconCalendarClock,
   IconCalendarDue,
   IconCalendarEvent,
+  IconCalendarMinus,
   IconCalendarTime,
   IconCalendarX,
   IconCat,
@@ -620,4 +624,8 @@ export const SidebarIconMapping = {
   IconX,
   IconCat,
   IconRulerMeasure,
+  IconAdCircle,
+  IconCalendarMinus,
+  IconCalendarClock,
+  IconBrandVisa,
 };

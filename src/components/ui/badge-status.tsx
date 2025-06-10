@@ -13,6 +13,7 @@ const badgeStatusVariants = cva(
         green: 'bg-serene-pastel-green text-deep-emerald-green hover:bg-serene-pastel-green',
         brown: 'bg-light-skin-tone text-terracotta-brown hover:bg-light-skin-tone',
         red: 'bg-soft-powder-pink text-deep-burgundy-red hover:bg-soft-powder-pink',
+        gray: 'bg-morning-mist-gray text-muted-metallic-gray hover:bg-morning-mist-gray',
       },
     },
     defaultVariants: {

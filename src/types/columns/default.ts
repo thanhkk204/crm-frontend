@@ -7,3 +7,10 @@ export type ITableColumnAction<T> = {
 export type IHiddenColumns<T> = Column<T, unknown> & {
   hidden?: boolean;
 };
+
+export type IHandleFunc<T = string> = (value: T) => void;
+
+export type IConfigTableDefault<T = string> = {
+  handleDelete?: IHandleFunc;
+  handleForm?: IHandleFunc<T>;
+};

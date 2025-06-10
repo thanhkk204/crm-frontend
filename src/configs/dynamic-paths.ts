@@ -9,4 +9,7 @@ export const dynamicPaths = {
   roles: joinPathParent(routerPath.settingsRoles, '_'),
   settingsIntegrations: joinPathParent(routerPath.settingsIntegrations, '_'),
   settingsIntegrationsNew: joinPathParent(routerPath.settingsIntegrations, '_', 'new'),
+
+  settingObjects: joinPathParent(routerPath.settingsObjects, '_'),
+  settingObjectsField: joinPathParent(routerPath.settingsObjects, '_', '_'),
 };
