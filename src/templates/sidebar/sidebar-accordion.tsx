@@ -62,6 +62,7 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
                   href={child?.path ?? '/'}
                   title={child?.title}
                   active={activeChild}
+                  isAdvanced={child?.isAdvanced}
                   className={cn(
                     'relative before:-translate-y-1/2 before:-left-2 before:rounded-bl-[10px] before:absolute before:w-[18px] before:border-l-2 before:border-b-[2px] before:border-[#dbdbdb]',
                     'before:h-[50%]',

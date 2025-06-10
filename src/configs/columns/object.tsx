@@ -4,7 +4,7 @@ import StatusObject from '@/components/settings/objects/status-object';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon } from '@/components/ui/selector';
 
-export const columnTableObjects = (): TColumnsTable<ObjectMetadataItem> => {
+export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>): TColumnsTable<ObjectMetadataItem> => {
   return [
     {
       key: 'name',
@@ -21,7 +21,6 @@ export const columnTableObjects = (): TColumnsTable<ObjectMetadataItem> => {
         return <StatusObject isActive={isActive} isCustom={isCustom} />;
       },
     },
-
     {
       key: 'fields',
       name: 'Fields',
@@ -33,8 +32,8 @@ export const columnTableObjects = (): TColumnsTable<ObjectMetadataItem> => {
     {
       key: 'instances',
       name: 'Instances',
-      renderCell: () => {
-        return <>hhs</>;
+      renderCell: ({ row: { namePlural } }) => {
+        return totalCountByObjectMetadataItemNamePlural?.[namePlural] ?? 0;
       },
     },
   ];
