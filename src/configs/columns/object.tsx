@@ -16,7 +16,7 @@ export const columnTableObjects = (): TColumnsTable<ObjectMetadataItem> => {
       key: 'name',
       name: 'Name',
       renderCell: ({ row: { icon, labelPlural } }) => {
-        return <SelectorWithIcon className="text-deep-smoke-gray" icon={<IconMapping icon={icon as any} size={18} />} title={labelPlural} />;
+        return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={18} />} title={labelPlural} />;
       },
     },
 
@@ -52,7 +52,7 @@ export const columnTableObjectFields = ({ activateMetadataField, deactivateMetad
       name: 'Name',
       key: 'name',
       renderCell: ({ row: { icon, label } }) => {
-        return <SelectorWithIcon className="text-deep-smoke-gray" icon={<IconMapping icon={icon as any} size={16} />} title={label} />;
+        return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={16} />} title={label} />;
       },
     },
 

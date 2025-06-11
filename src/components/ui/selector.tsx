@@ -29,7 +29,7 @@ export type ISelectorTitleProps = {
 
 export const SelectorTitle: FC<ISelectorTitleProps> = ({ children, as: Tag = 'h4', className, ...props }) => {
   return (
-    <Tag className={cn('text-sm font-medium text-deep-smoke-gray', className)} {...props}>{children}</Tag>
+    <Tag className={cn('text-sm font-medium text-333333', className)} {...props}>{children}</Tag>
   );
 };
 
@@ -45,7 +45,7 @@ type SelectorWithIconProps = {
 
 export const SelectorWithIcon: FC<SelectorWithIconProps> = ({ title, icon, className, ...props }) => {
   return (
-    <div className={cn('text-medium-gray flex items-center gap-2 text-sm', className)} {...props}>
+    <div className={cn('text-999999 flex items-center gap-2 text-sm', className)} {...props}>
       {icon}
       <span>{title}</span>
     </div>

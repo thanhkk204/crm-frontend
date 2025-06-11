@@ -28,7 +28,7 @@ const DatabasePage = () => {
             <IconSync className="w-[124px]" height={24} />
             <Image src={imagePath.twenty} alt="air" width={64} height={64} className="p-2" />
           </div>
-          <p className="text-sm text-medium-gray font-medium">Import your tables as remote objects</p>
+          <p className="text-sm text-999999 font-medium">Import your tables as remote objects</p>
         </div>
       </HeadingForm>
 

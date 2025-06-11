@@ -83,7 +83,7 @@ const ObjectNamePlural = () => {
                     <StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />
                   </div>
                   <SelectorWrapper className="p-2 bg-white">
-                    <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-deep-smoke-gray hover:bg-silver-gray/90 px-2">
+                    <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 px-2">
                       <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={objectMetadataItem?.labelSingular?.[0]} />
                       {objectMetadataItem?.labelSingular}
                     </Button>

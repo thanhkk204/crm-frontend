@@ -73,13 +73,14 @@ export type CheckboxProps = {
   'checked'
 >;
 
-const Checkbox = ({ ref, className, checked, isIndeterminate, ...props }: CheckboxProps & { ref?: React.RefObject<React.ComponentRef<typeof CheckboxPrimitive.Root> | null> }) => (
+const Checkbox = ({ ref, className, checked, isIndeterminate, disabled, ...props }: CheckboxProps & { ref?: React.RefObject<React.ComponentRef<typeof CheckboxPrimitive.Root> | null> }) => (
   <CheckboxPrimitive.Root
     ref={ref}
+    disabled={disabled}
     className={cn(
       'relative group inline-flex items-center justify-center flex-shrink-0 overflow-hidden motion-reduce:transition-none outline-none transition-transform w-5 h-5 rounded-md text-primary-foreground',
       'before:content-[\'\'] before:absolute before:inset-0 before:border-solid before:border-2 before:box-border before:border-default before:rounded-md before:transition-colors',
-      'hover:before:bg-zinc-100',
+      !disabled && 'hover:before:bg-zinc-100',
       'after:rounded-md after:bg-primary after:text-primary-foreground after:content-[\'\'] after:absolute after:inset-0 after:origin-center after:transition-transform-opacity after:!ease-linear after:!duration-200',
       checked || isIndeterminate
         ? 'after:scale-100 after:opacity-100'

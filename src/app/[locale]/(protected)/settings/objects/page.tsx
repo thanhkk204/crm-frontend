@@ -34,6 +34,7 @@ const ObjectsPage = () => {
           columns={newColumnTableObjects}
           data={alphaSortedActiveObjectMetadataItems}
           total={alphaSortedActiveObjectMetadataItems?.length}
+          rowClass={() => 'cursor-pointer'}
         />
       </HeadingForm>
     </>

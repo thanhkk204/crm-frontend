@@ -19,7 +19,7 @@ const IntegrationsPage = () => {
             description={(
               setting?.hyperlink
               && (
-                <Link className="flex items-center gap-1 text-deep-smoke-gray" href={setting?.hyperlink} target="_blank" rel="noopener noreferrer">
+                <Link className="flex items-center gap-1 text-333333" href={setting?.hyperlink} target="_blank" rel="noopener noreferrer">
                   {setting?.hyperlinkText}
                   <span>→</span>
                 </Link>

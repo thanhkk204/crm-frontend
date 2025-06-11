@@ -45,12 +45,12 @@ const AdminPanel = () => {
             <SelectorWrapper className="flex-col items-start gap-1">
               <div className="grid grid-cols-[3fr,8fr] gap-4 w-full">
                 <SelectorWithIcon title="Current version" icon={<IconCircleDot size={16} />} />
-                <span className="text-sm text-deep-smoke-gray block w-full">{!loadingVersion ? (dataVersion?.versionInfo?.currentVersion || 'Unknown') : 'Loading...'}</span>
+                <span className="text-sm text-333333 block w-full">{!loadingVersion ? (dataVersion?.versionInfo?.currentVersion || 'Unknown') : 'Loading...'}</span>
               </div>
 
               <div className="grid grid-cols-[3fr,8fr] gap-4 w-full">
                 <SelectorWithIcon title="Latest version" icon={<IconStatusChange size={16} />} />
-                <span className="text-sm text-deep-smoke-gray block w-full">{!loadingVersion ? dataVersion?.versionInfo?.latestVersion : 'Loading...'}</span>
+                <span className="text-sm text-333333 block w-full">{!loadingVersion ? dataVersion?.versionInfo?.latestVersion : 'Loading...'}</span>
               </div>
             </SelectorWrapper>
           </HeadingForm>

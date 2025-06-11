@@ -35,11 +35,11 @@ export const columnTableInviteByEmail = (
       renderCell: ({ row: { id } }) => {
         return (
           <div className="flex items-center justify-center gap-1 w-full">
-            <HoverItem className="text-medium-gray rounded" disabled={loadingSendInvition} onClick={() => handleResendWorkspaceInvitation?.(id)}>
+            <HoverItem className="text-999999 rounded" disabled={loadingSendInvition} onClick={() => handleResendWorkspaceInvitation?.(id)}>
               <IconReload size={16} />
             </HoverItem>
 
-            <HoverItem className="text-medium-gray rounded" disabled={loadingDeleteWorkspace} onClick={() => handleDeleteWorkspaceInvitation?.(id)}>
+            <HoverItem className="text-999999 rounded" disabled={loadingDeleteWorkspace} onClick={() => handleDeleteWorkspaceInvitation?.(id)}>
               <IconTrash size={16} />
             </HoverItem>
           </div>
@@ -73,7 +73,7 @@ export const columnTableWorkspaceMembers = (): TColumnsTable<IWorkspaceMember> =
       key: 'actions',
       renderCell: () => {
         return (
-          <HoverItem className="text-medium-gray rounded w-fit">
+          <HoverItem className="text-999999 rounded w-fit">
             <IconTrash size={16} />
           </HoverItem>
         );

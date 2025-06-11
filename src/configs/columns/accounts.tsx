@@ -28,7 +28,7 @@ export const columnTableBlockListAccounts = ({ handleDeleteBlockList, loadingBlo
       width: 30,
       maxWidth: 30,
       renderCell: ({ row: { node: { id } } }) => {
-        return <div className="flex items-center justify-center"><HoverItem className={cn('rounded p-1 text-deep-smoke-gray', loadingBlocklist && 'pointer-events-none opacity-50')} onClick={() => handleDeleteBlockList(id)}><IconX size={20} /></HoverItem></div>;
+        return <div className="flex items-center justify-center"><HoverItem className={cn('rounded p-1 text-333333', loadingBlocklist && 'pointer-events-none opacity-50')} onClick={() => handleDeleteBlockList(id)}><IconX size={20} /></HoverItem></div>;
       },
     },
   ];

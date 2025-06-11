@@ -46,9 +46,9 @@ const WapperControl: FC<WapperControlProps> = ({
       >
         {label && (
           <Label
-            {...labelProps}
-            className={cn('cursor-pointer', labelProps?.className)}
             htmlFor={name}
+            {...labelProps}
+            className={cn(name && 'cursor-pointer', labelProps?.className)}
           >
             {t(`${label}` as any)}
           </Label>
