@@ -28,6 +28,7 @@ const SidebarCollapsed: FC<SidebarCollapsedProps> = ({
       content={(
         <div className="space-y-1 w-fit">
           <SidebarItemChild title={side?.title} />
+          {' '}
           {isChildren && (
             <div className="shadow bg-card rounded-sm w-fit flex flex-col">
               {side?.children?.map((child, indexChild) => {
@@ -40,6 +41,7 @@ const SidebarCollapsed: FC<SidebarCollapsedProps> = ({
                       href={child?.path ?? '/'}
                       title={child?.title}
                       active={activeChild}
+                      isAdvanced={child?.isAdvanced}
                     />
                   )
                 );

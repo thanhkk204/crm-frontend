@@ -5,17 +5,40 @@ import HeadingForm from '@/components/ui/heading-form';
 import { SelectorWrapper } from '@/components/ui/selector';
 import { columnTableObjects } from '@/configs/columns/object';
 import { dynamicPaths } from '@/configs/dynamic-paths';
+import { useCombinedGetTotalCount } from '@/hooks/multiple-objects/use-combined-get-total-count';
 import { useFilteredObjectMetadataItems } from '@/hooks/object-metadata/use-filtered-object-metadata-items';
 import { formatReplaceKey } from '@/utils/join-url';
 import { useRouter } from 'next/navigation';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 const ObjectsPage = () => {
-  const { alphaSortedActiveObjectMetadataItems } = useFilteredObjectMetadataItems();
   const router = useRouter();
+  const [searchValue, setSearchValue] = useState('');
 
-  const newColumnTableObjects = useMemo(() => columnTableObjects(), []);
+  const { alphaSortedActiveObjectMetadataItems, inactiveObjectMetadataItems, activeObjectMetadataItems } = useFilteredObjectMetadataItems();
+  const { totalCountByObjectMetadataItemNamePlural } = useCombinedGetTotalCount({
+    objectMetadataItems: [
+      ...activeObjectMetadataItems,
+      ...inactiveObjectMetadataItems,
+    ],
+  });
 
+  // Filter objects based on search value
+  const filteredObjectMetadataItems = useMemo(() => {
+    if (!searchValue.trim()) {
+      return alphaSortedActiveObjectMetadataItems;
+    }
+
+    const lowerSearchValue = searchValue.toLowerCase();
+    return alphaSortedActiveObjectMetadataItems.filter(item =>
+      item.labelPlural?.toLowerCase().includes(lowerSearchValue)
+      || item.labelSingular?.toLowerCase().includes(lowerSearchValue)
+      || item.namePlural?.toLowerCase().includes(lowerSearchValue)
+      || item.nameSingular?.toLowerCase().includes(lowerSearchValue),
+    );
+  }, [alphaSortedActiveObjectMetadataItems, searchValue]);
+
+  const newColumnTableObjects = useMemo(() => columnTableObjects(totalCountByObjectMetadataItemNamePlural || {}), [totalCountByObjectMetadataItemNamePlural]);
   return (
     <>
       <HeadingForm title="Data model">
@@ -23,7 +46,10 @@ const ObjectsPage = () => {
       </HeadingForm>
 
       <HeadingForm title="Existing objects" classNameContent="space-y-5">
-        <InputFilter placeholder="Search for an object..." />
+        <InputFilter
+          placeholder="Search for an object..."
+          onChangeValue={setSearchValue}
+        />
 
         <ReactTableGridCustom
           onCellClick={({ row: { namePlural } }) => {
@@ -31,10 +57,10 @@ const ObjectsPage = () => {
           }}
           hiddenSTT
           hiddenPagination
-          columns={newColumnTableObjects}
-          data={alphaSortedActiveObjectMetadataItems}
-          total={alphaSortedActiveObjectMetadataItems?.length}
           rowClass={() => 'cursor-pointer'}
+          columns={newColumnTableObjects}
+          data={filteredObjectMetadataItems}
+          total={filteredObjectMetadataItems?.length}
         />
       </HeadingForm>
     </>

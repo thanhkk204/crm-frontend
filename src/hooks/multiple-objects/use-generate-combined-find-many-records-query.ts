@@ -1,11 +1,11 @@
 import type { RecordGqlOperationSignature } from '@/types/graphql';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
+import { capitalize } from '@/utils/capitalize';
 import { generateDepthOneRecordGqlFields } from '@/utils/graphql/generate-depth-one-record-gql-fields';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import { getCombinedFindManyRecordsQueryFilteringPart } from '@/utils/multiple-objects/get-combined-find-many-records-query-filtering-part';
 import { gql } from '@apollo/client';
 import { isNonEmptyArray, isUndefined } from '@sniptt/guards';
-import { capitalize } from 'lodash-es';
 
 export const useGenerateCombinedFindManyRecordsQuery = ({
   operationSignatures,
@@ -13,7 +13,6 @@ export const useGenerateCombinedFindManyRecordsQuery = ({
   operationSignatures: RecordGqlOperationSignature[];
 }) => {
   const { objectItems: objectMetadataItems } = useObjectItemsProvider();
-
   if (!isNonEmptyArray(operationSignatures)) {
     return null;
   }

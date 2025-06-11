@@ -16,6 +16,7 @@ type SidebarItemProps = {
   classWapper?: string;
   hiddenHover?: boolean;
   hiddenText?: boolean;
+  isAdvanced?: boolean;
 };
 
 const SidebarItem: FC<SidebarItemProps> = ({
@@ -25,6 +26,7 @@ const SidebarItem: FC<SidebarItemProps> = ({
   active,
   classWapper,
   hiddenText,
+  isAdvanced,
 }) => {
   const t = useTranslations();
   const classNameItem = 'flex items-center gap-2';
@@ -45,6 +47,7 @@ const SidebarItem: FC<SidebarItemProps> = ({
 
   return (
     <>
+      {' '}
       {path && (
         <HoverItem className={className} active={active} hover="primary">
           <LinkLanguage
@@ -53,9 +56,14 @@ const SidebarItem: FC<SidebarItemProps> = ({
           >
             {Icon}
             {!hiddenText && (
-              <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
-                {t(title as any)}
-              </span>
+              <div className="flex items-center justify-between w-full">
+                <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
+                  {t(title as any)}
+                </span>
+                {isAdvanced && (
+                  <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
+                )}
+              </div>
             )}
           </LinkLanguage>
         </HoverItem>
@@ -64,9 +72,14 @@ const SidebarItem: FC<SidebarItemProps> = ({
         <HoverItem className={className} active={active} hover="primary">
           {Icon}
           {!hiddenText && (
-            <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
-              {t(title as any)}
-            </span>
+            <div className="flex items-center justify-between w-full">
+              <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
+                {t(title as any)}
+              </span>
+              {isAdvanced && (
+                <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
+              )}
+            </div>
           )}
         </HoverItem>
       )}
