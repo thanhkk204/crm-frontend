@@ -115,7 +115,7 @@ const SelectMenuList = <T extends boolean = false>({
           className={cn(
             'px-2 py-1.5',
             filterOptions?.length > 0 ? 'block' : 'hidden',
-            !hiddenInput ? 'h-[170px]' : 'h-[200px]',
+            !hiddenInput ? '[&>div]:max-h-[170px]' : '[&>div]:max-h-[200px]',
           )}
           onScrollEnd={handleScrollPagination}
         >

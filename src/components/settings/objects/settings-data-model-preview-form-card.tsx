@@ -14,7 +14,6 @@ const SettingsDataModelPreviewFormCard: FC<SettingsDataModelPreviewFormCardProps
   preview,
   className,
   form,
-  classNameForm,
   classNamePreview,
 }) => {
   return (
@@ -27,12 +26,7 @@ const SettingsDataModelPreviewFormCard: FC<SettingsDataModelPreviewFormCardProps
           </SelectorWrapper>
         )}
       </SelectorWrapper>
-      {form && (
-        <SelectorWrapper resetFlex className={cn(classNameForm)}>
-          {form}
-        </SelectorWrapper>
-      )}
-
+      {form}
     </SelectorListWrapper>
   );
 };

@@ -74,7 +74,7 @@ const config: Config = {
         '333333': '#333333',
         'deep-army-green': 'rgb(179, 179, 179)',
         'slate-gray': 'rgb(153, 153, 153)',
-        'steel-gray': '#666666',
+        '666666': '#666666',
         'serene-pastel-green': '#ddfcd8',
         'deep-emerald-green': '#2a5822',
         'light-skin-tone': '#ffe3d3',

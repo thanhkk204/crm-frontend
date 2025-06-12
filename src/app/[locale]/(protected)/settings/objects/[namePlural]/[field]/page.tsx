@@ -21,7 +21,7 @@ const FieldObject = () => {
         <SelectorWrapperIcon className="size-8 border">
           <Icon24Hours size={18} />
         </SelectorWrapperIcon>
-        <InputField placeholder="Employees" className="h-8" classWapper="flex-1" value={fieldMetadataItem?.name ?? ''} />
+        <InputField placeholder="Employees" className="h-8" classWapper="flex-1" value={fieldMetadataItem?.name ?? ''} onChange={() => {}} />
       </HeadingForm>
       <HeadingForm title="Values" description="The values of this field">
         <SettingsDataModelFieldSettingsFormCard fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem} />
@@ -62,7 +62,7 @@ const FieldObject = () => {
         </SelectorListWrapper> */}
       </HeadingForm>
       <HeadingForm title="Description" description="The description of this field">
-        <TextAreaField placeholder="Write a description" rows={3} value={fieldMetadataItem?.description ?? ''} />
+        <TextAreaField placeholder="Write a description" rows={3} value={fieldMetadataItem?.description ?? ''} onChange={() => {}} />
       </HeadingForm>
       <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
         <Button variant="outline" styleBtn="outline-destructive" size="sm">

@@ -4,13 +4,14 @@ import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import StatusObject from '@/components/settings/objects/status-object';
+import SettingsDataModelFieldPreviewCard from '@/components/settings/objects/settings-data-model-field-preview-card';
+import SettingsDataModelPreviewFormCard from '@/components/settings/objects/settings-data-model-preview-form-card';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import AvatarPlaceholder from '@/components/ui/avatar-placeholder';
 import HeadingForm from '@/components/ui/heading-form';
 import IconMapping from '@/components/ui/icon-mapping';
-import { SelectorListWrapper, SelectorWithIcon, SelectorWrapper, SelectorWrapperIcon } from '@/components/ui/selector';
+import { SelectorWrapperIcon } from '@/components/ui/selector';
 import { columnTableObjectFields } from '@/configs/columns/object';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { useFieldMetadataItem } from '@/hooks/object-metadata/use-field-metadata-item';
@@ -72,30 +73,23 @@ const ObjectNamePlural = () => {
           </HeadingForm>
 
           <HeadingForm title="Options" description="Choose the fields that will identify your records" classNameContent="space-y-5">
-            <SelectorListWrapper>
-              <SelectorWrapper resetFlex>
-                <h2 className="text-sm font-medium text-[#cccccc] mb-3">Preview</h2>
-
-                <SelectorWrapper className="p-2 space-y-2" resetFlex>
-                  <div className="flex justify-between items-center gap-1">
-                    <SelectorWithIcon icon={<IconMapping icon={objectMetadataItem?.icon as any} size={18} />} title={objectMetadataItem?.labelSingular} />
-
-                    <StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />
-                  </div>
-                  <SelectorWrapper className="p-2 bg-white">
-                    <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 px-2">
-                      <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={objectMetadataItem?.labelSingular?.[0]} />
-                      {objectMetadataItem?.labelSingular}
-                    </Button>
-                  </SelectorWrapper>
-                </SelectorWrapper>
-              </SelectorWrapper>
-
-              <SelectorWrapper className="p-3 grid grid-cols-2 gap-3">
-                <SelectField options={[]} name="ss" label="Record label" disabled />
-                <SelectField options={[]} name="ss" label="Record image" disabled />
-              </SelectorWrapper>
-            </SelectorListWrapper>
+            <SettingsDataModelPreviewFormCard
+              classNameForm="grid grid-cols-2 gap-4"
+              preview={(
+                <SettingsDataModelFieldPreviewCard objectMetadataItem={objectMetadataItem}>
+                  <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 px-2">
+                    <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={objectMetadataItem?.labelSingular?.[0]} />
+                    {objectMetadataItem?.labelSingular}
+                  </Button>
+                </SettingsDataModelFieldPreviewCard>
+              )}
+              form={(
+                <>
+                  <SelectField options={[]} name="ss" label="Record label" disabled />
+                  <SelectField options={[]} name="ss" label="Record image" disabled />
+                </>
+              )}
+            />
           </HeadingForm>
 
           <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
