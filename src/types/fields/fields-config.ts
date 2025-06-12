@@ -1,0 +1,54 @@
+import type React from 'react';
+
+export type FieldOption = {
+  label: string;
+  value: string;
+  color?: string;
+};
+
+export type FieldConfig = {
+  icon: string;
+  label: string;
+  name: string;
+  description: string;
+  syncLabelWithName: boolean;
+  // Common properties
+  defaultValue?: any;
+  required?: boolean;
+  placeholder?: string;
+  // Text specific
+  minLength?: number;
+  maxLength?: number;
+  // Number specific
+  min?: number;
+  max?: number;
+  step?: number;
+  precision?: number;
+  // Currency specific
+  currency?: string;
+  // Date specific
+  format?: string;
+  // Select specific
+  options?: FieldOption[];
+  allowMultiple?: boolean;
+  // Relation specific
+  relatedObject?: string;
+  displayField?: string;
+  relationType?: 'has_many' | 'belongs_to_one';
+  // Address specific
+  includeCountry?: boolean;
+  includeState?: boolean;
+  includeCity?: boolean;
+  includeZip?: boolean;
+  // Phone specific
+  allowMultiplePhones?: boolean;
+  defaultCountryCode?: string;
+};
+
+export type FieldType = {
+  id: string;
+  name: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+  category: 'Basic' | 'Advanced' | 'Composite' | 'Complex' | 'Relation';
+};
