@@ -82,7 +82,7 @@ export const columnTableObjectFields = ({ activateMetadataField, deactivateMetad
           <div className="flex items-center gap-3">
             {Icon
               && (
-                <SelectorWrapperIcon className="text-steel-gray size-5">
+                <SelectorWrapperIcon className="text-666666 size-5">
                   <Icon size={16} color="#5e90f2" fill="#d1dffb" />
                 </SelectorWrapperIcon>
               )}

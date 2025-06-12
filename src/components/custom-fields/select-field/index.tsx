@@ -127,7 +127,7 @@ export const SelectField = <T extends boolean = false>({
         <PopoverContent
           className={cn(
             'min-w-[200px] p-0',
-            isActiveValue ? 'h-[255px]' : 'h-[215px]',
+            // isActiveValue ? 'h-[255px]' : 'h-[215px]',
             classNameContent,
           )}
           onWheel={e => e.stopPropagation()}
