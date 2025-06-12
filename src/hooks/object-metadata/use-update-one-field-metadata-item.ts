@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 export const useUpdateOneFieldMetadataItem = () => {
   const router = useRouter();
 
-  const [mutate] = useMutation<
+  const [mutate, { loading }] = useMutation<
     UpdateOneFieldMetadataItemMutation,
     UpdateOneFieldMetadataItemMutationVariables
   >(UPDATE_ONE_FIELD_METADATA_ITEM, {
@@ -33,7 +33,7 @@ export const useUpdateOneFieldMetadataItem = () => {
       | 'isLabelSyncedWithName'
     >;
   }) => {
-    console.warn('🚀 ~ useUpdateOneFieldMetadataItem ~ objectMetadataId:', objectMetadataId);
+    console.warn('🚀 ~ useUpdateOneFieldMetadataItem ~     objectMetadataId,:', objectMetadataId);
     const result = await mutate({
       variables: {
         idToUpdate: fieldMetadataIdToUpdate,
@@ -46,5 +46,6 @@ export const useUpdateOneFieldMetadataItem = () => {
 
   return {
     updateOneFieldMetadataItem,
+    loading,
   };
 };

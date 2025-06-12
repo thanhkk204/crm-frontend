@@ -1,41 +1,22 @@
 'use client';
-import { SelectField } from '@/components/custom-fields/select-field';
-import { InputField } from '@/components/custom-fields/text-field/input-field';
-import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
-import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
-import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import SettingsDataModelFieldPreviewCard from '@/components/settings/objects/settings-data-model-field-preview-card';
-import SettingsDataModelPreviewFormCard from '@/components/settings/objects/settings-data-model-preview-form-card';
-import { Button } from '@/components/shadcn-ui/button';
+import StatusObject from '@/components/settings/objects/status-object';
+import TabObjectFields from '@/components/settings/objects/tabs/tab-object-fields';
+import TabObjectSetting from '@/components/settings/objects/tabs/tab-object-settings';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
-import AvatarPlaceholder from '@/components/ui/avatar-placeholder';
 import HeadingForm from '@/components/ui/heading-form';
-import IconMapping from '@/components/ui/icon-mapping';
-import { SelectorWrapperIcon } from '@/components/ui/selector';
-import { columnTableObjectFields } from '@/configs/columns/object';
-import { dynamicPaths } from '@/configs/dynamic-paths';
-import { useFieldMetadataItem } from '@/hooks/object-metadata/use-field-metadata-item';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
-import { formatReplaceKey } from '@/utils/join-url';
-import { useParams, useRouter } from 'next/navigation';
-import { useMemo } from 'react';
+import { useParams } from 'next/navigation';
 
 const ObjectNamePlural = () => {
-  const router = useRouter();
   const { namePlural } = useParams<{ namePlural: string }>();
   const { objectMetadataItem } = useObjectMetadataComponent({ namePlural });
-  const { activateMetadataField, deactivateMetadataField } = useFieldMetadataItem();
-  const newFields = useMemo(() => objectMetadataItem?.fields?.filter(item => !item?.isSystem), [objectMetadataItem?.fields]);
-
-  const newColumnTableNamePlural = useMemo(() =>
-    columnTableObjectFields({ activateMetadataField, deactivateMetadataField, currentMetadata: objectMetadataItem }), [activateMetadataField, deactivateMetadataField, objectMetadataItem]);
 
   return (
     <HeadingForm
       className="[&>:first-child]:flex [&>:first-child]:flex-row [&>:first-child]:items-center [&>:first-child]:gap-2"
       classNameHeading="text-xl"
       title={objectMetadataItem?.labelPlural}
-      // description={<StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />}
+      endContentHeading={<StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />}
     >
       <Tabs defaultValue="fields">
         <TabsList>
@@ -44,57 +25,11 @@ const ObjectNamePlural = () => {
         </TabsList>
 
         <TabsContent value="fields">
-          <HeadingForm title="Fields" description="Customise the fields available in the Company views." classNameContent="space-y-5">
-            <InputFilter name="search" placeholder="Search a field..." />
-
-            <ReactTableGridCustom
-              hiddenSTT
-              hiddenPagination
-              columns={newColumnTableNamePlural}
-              data={newFields ?? []}
-              total={newFields?.length}
-              onCellClick={({ row: { name } }) => {
-                router.push(formatReplaceKey(dynamicPaths.settingObjectsField, objectMetadataItem?.namePlural ?? '', name));
-              }}
-            />
-          </HeadingForm>
+          <TabObjectFields objectMetadataItem={objectMetadataItem} />
         </TabsContent>
 
         <TabsContent value="settings" className="space-y-5">
-          <HeadingForm title="About" description="Name in both singular (e.g., 'Invoice') and plural (e.g., 'Invoices') forms." classNameContent="space-y-5">
-            <div className="grid grid-cols-[2rem_1fr_1fr] gap-2">
-              <SelectorWrapperIcon className="h-8 flex-shrink-0 w-full">
-                <IconMapping size={16} icon={objectMetadataItem?.icon as any} />
-              </SelectorWrapperIcon>
-              <InputField name="ss" value={objectMetadataItem?.labelSingular ?? ''} placeholder="Singular" className="h-8" />
-              <InputField name="ss" value={objectMetadataItem?.labelPlural ?? ''} placeholder="Plural" className="h-8" />
-              <TextAreaField name="ss" value={objectMetadataItem?.description ?? ''} placeholder="Write a description" classWapper="col-span-3" />
-            </div>
-          </HeadingForm>
-
-          <HeadingForm title="Options" description="Choose the fields that will identify your records" classNameContent="space-y-5">
-            <SettingsDataModelPreviewFormCard
-              classNameForm="grid grid-cols-2 gap-4"
-              preview={(
-                <SettingsDataModelFieldPreviewCard objectMetadataItem={objectMetadataItem}>
-                  <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 px-2">
-                    <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={objectMetadataItem?.labelSingular?.[0]} />
-                    {objectMetadataItem?.labelSingular}
-                  </Button>
-                </SettingsDataModelFieldPreviewCard>
-              )}
-              form={(
-                <>
-                  <SelectField options={[]} name="ss" label="Record label" disabled />
-                  <SelectField options={[]} name="ss" label="Record image" disabled />
-                </>
-              )}
-            />
-          </HeadingForm>
-
-          <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
-            <Button variant="outline" styleBtn="outline-destructive" size="sm">Deactivate</Button>
-          </HeadingForm>
+          <TabObjectSetting objectMetadataItem={objectMetadataItem} />
         </TabsContent>
       </Tabs>
     </HeadingForm>

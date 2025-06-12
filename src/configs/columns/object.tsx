@@ -16,6 +16,7 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
       key: 'name',
       name: 'Name',
       renderCell: ({ row: { icon, labelPlural } }) => {
+        console.warn('🚀 ~ columnTableObjects ~ icon:', icon, labelPlural);
         return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={18} />} title={labelPlural} />;
       },
     },

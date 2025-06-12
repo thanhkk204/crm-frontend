@@ -6,7 +6,7 @@ import type {
 } from '@/generated-metadata/graphql';
 
 export type FieldMetadataItemOption = {
-  color: any;
+  // color: any;
   id: string;
   label: string;
   position: number;

@@ -1,13 +1,13 @@
 import type { IDefaultIcon } from '@/types/default';
-import type { FC } from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { useMemo } from 'react';
 
 type IconMappingProps = {
   icon?: keyof typeof SidebarIconMapping;
-} & Omit<IDefaultIcon, 'ref'>;
+} & Omit<IDefaultIcon, 'ref'> & PropsWithChildren;
 
-const IconMapping: FC<IconMappingProps> = ({ icon, ...props }) => {
+const IconMapping: FC<IconMappingProps> = ({ icon, children, ...props }) => {
   const Icon = useMemo(() => {
     return icon ? SidebarIconMapping[icon as keyof typeof SidebarIconMapping] : undefined;
   }, [icon]);
@@ -16,6 +16,7 @@ const IconMapping: FC<IconMappingProps> = ({ icon, ...props }) => {
       {
         Icon && <Icon {...props} />
       }
+      {!Icon && children}
     </>
   );
 };

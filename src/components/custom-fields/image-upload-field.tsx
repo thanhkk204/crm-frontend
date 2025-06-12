@@ -68,7 +68,7 @@ const ImageUploadField: FC<ImageUploadFieldProps> = ({
 
   return (
     <div className="flex gap-4">
-      <label htmlFor={id} className={cn('rounded-sm overflow-hidden size-[66px] bg-faded-black border-silver-gray border cursor-pointer flex-shrink-0 text-subtle-silver-gray', !thumbnailUrl && 'flex items-center justify-center hover:bg-misty-black transition-colors duration-200')}>
+      <label htmlFor={id} className={cn('rounded-sm overflow-hidden size-[66px] bg-0000000a border-silver-gray border cursor-pointer flex-shrink-0 text-subtle-silver-gray', !thumbnailUrl && 'flex items-center justify-center hover:bg-00000014 transition-colors duration-200')}>
         {thumbnailUrl ? <ImageCustom isLocal={isLocal} src={thumbnailUrl ?? ''} quality={100} priority alt="thumbnail" width={66} height={66} /> : <IconPhotoUp /> }
       </label>
       <div className="space-y-3">
