@@ -15,28 +15,29 @@ const ObjectsPage = () => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState('');
 
-  const { alphaSortedActiveObjectMetadataItems, inactiveObjectMetadataItems, activeObjectMetadataItems } = useFilteredObjectMetadataItems();
+  const { inactiveObjectMetadataItems, activeObjectMetadataItems } = useFilteredObjectMetadataItems();
+  const objectMetadataItems = useMemo(() => [
+    ...activeObjectMetadataItems,
+    ...inactiveObjectMetadataItems,
+  ], [activeObjectMetadataItems, inactiveObjectMetadataItems]);
   const { totalCountByObjectMetadataItemNamePlural } = useCombinedGetTotalCount({
-    objectMetadataItems: [
-      ...activeObjectMetadataItems,
-      ...inactiveObjectMetadataItems,
-    ],
+    objectMetadataItems,
   });
 
   // Filter objects based on search value
   const filteredObjectMetadataItems = useMemo(() => {
     if (!searchValue.trim()) {
-      return alphaSortedActiveObjectMetadataItems;
+      return objectMetadataItems;
     }
 
     const lowerSearchValue = searchValue.toLowerCase();
-    return alphaSortedActiveObjectMetadataItems.filter(item =>
+    return objectMetadataItems.filter(item =>
       item.labelPlural?.toLowerCase().includes(lowerSearchValue)
       || item.labelSingular?.toLowerCase().includes(lowerSearchValue)
       || item.namePlural?.toLowerCase().includes(lowerSearchValue)
       || item.nameSingular?.toLowerCase().includes(lowerSearchValue),
     );
-  }, [alphaSortedActiveObjectMetadataItems, searchValue]);
+  }, [objectMetadataItems, searchValue]);
 
   const newColumnTableObjects = useMemo(() => columnTableObjects(totalCountByObjectMetadataItemNamePlural || {}), [totalCountByObjectMetadataItemNamePlural]);
   return (

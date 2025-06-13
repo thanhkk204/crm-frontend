@@ -43,6 +43,14 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
         return totalCountByObjectMetadataItemNamePlural?.[namePlural] ?? 0;
       },
     },
+
+    {
+      name: 'Status',
+      key: 'status',
+      renderCell: ({ row: { isActive } }) => {
+        return <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>{isActive ? 'Active' : 'Inactive'}</BadgeStatus>;
+      },
+    },
   ];
 };
 

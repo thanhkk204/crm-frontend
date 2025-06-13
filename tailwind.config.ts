@@ -79,7 +79,7 @@ const config: Config = {
         'deep-emerald-green': '#2a5822',
         'light-skin-tone': '#ffe3d3',
         'terracotta-brown': '#743b1b',
-        'moonbeam-gray': '#d6d6d6',
+        'd6d6d6': '#d6d6d6',
         '999999': '#999999',
         'soft-powder-pink': '#fed8d8',
         'deep-burgundy-red': '#712727',
