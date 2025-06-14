@@ -1,6 +1,7 @@
 import { ActivitiesIcon, CustomersIcon, DashboardIcon, HelphoneIcon, ReportIcon, SettingIcon } from '@/components/icons';
 import {
   IconAB2,
+  IconABOff,
   IconActivityHeartbeat,
   IconAdCircle,
   IconAlertCircle,
@@ -632,4 +633,5 @@ export const SidebarIconMapping = {
   IconBrandVisa,
   IconActivityHeartbeat,
   IconAB2,
+  IconABOff,
 };

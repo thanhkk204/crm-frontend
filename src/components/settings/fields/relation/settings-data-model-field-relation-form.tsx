@@ -10,6 +10,7 @@ import { fieldMetadataItemSchema } from '@/validations/field-metadata-item-schem
 import { IconUser } from '@tabler/icons-react';
 import { z } from 'zod';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const settingsDataModelFieldRelationFormSchema = z.object({
   relation: z.object({
     field: fieldMetadataItemSchema()

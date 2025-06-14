@@ -1,6 +1,7 @@
 import type { FieldMetadataItem } from '@/types/graphql';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { TEXT_DATA_MODEL_SELECT_OPTIONS } from '@/constants/text-data-model-select-options';
+import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { IconTextWrap } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { z } from 'zod';
@@ -32,9 +33,8 @@ export const SettingsDataModelFieldTextForm = ({
   disabled,
   fieldMetadataItem,
 }: SettingsDataModelFieldTextFormProps) => {
-  console.warn('🚀 ~ disabled:', disabled);
   console.warn('🚀 ~ fieldMetadataItem:', fieldMetadataItem);
-
+  const { formik } = useFormFieldsProvider();
   const OPTIONS = useMemo(() => {
     return TEXT_DATA_MODEL_SELECT_OPTIONS.map(option => ({
       ...option,
@@ -49,12 +49,14 @@ export const SettingsDataModelFieldTextForm = ({
       description="Display text on multiple lines"
     >
       <SelectField
+        disabled={disabled}
         selected={0}
         classWapper="w-[150px]"
         options={OPTIONS}
-        name="curreny"
+        name="settings.displayedMaxRows"
         placeholder="Select"
         hiddenInput
+        formik={formik}
       />
     </SelectorDefaultBox>
 

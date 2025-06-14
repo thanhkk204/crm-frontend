@@ -5,7 +5,6 @@ import { FieldMetadataType } from '@/generated/graphql';
 import { createContext, use, useMemo } from 'react';
 
 type FieldObjectSettingProviderProps = PropsWithChildren & {
-  recordId: string;
   isLabelIdentifier: boolean;
   fieldDefinition: {
     type: FieldMetadataType;
@@ -13,7 +12,6 @@ type FieldObjectSettingProviderProps = PropsWithChildren & {
     fieldMetadataId: string;
     label: string;
     metadata: {
-      fieldName: string;
       objectMetadataNameSingular: string;
       relationObjectMetadataNameSingular: string;
       options?: FieldMetadataItemOption[];
@@ -28,14 +26,12 @@ export type FieldObjectSettingProviderValue = Omit<FieldObjectSettingProviderPro
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const FieldContext = createContext<FieldObjectSettingProviderValue>({
-  recordId: '',
   fieldDefinition: {
     defaultValue: {},
     fieldMetadataId: '',
     iconName: 'FieldIcon',
     label: '',
     metadata: {
-      fieldName: '',
       objectMetadataNameSingular: '',
       relationObjectMetadataNameSingular: '',
       settings: {},

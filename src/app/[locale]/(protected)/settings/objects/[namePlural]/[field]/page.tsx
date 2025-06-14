@@ -6,7 +6,9 @@ import SettingsDataModelFieldSettingsFormCard from '@/components/settings/object
 import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
 import IconsPopover from '@/components/ui/icons-popover';
+import FormFieldsProvider from '@/contexts/form-fields-provider';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
+import { isLabelIdentifierField } from '@/helpers/object-metadata/is-label-identifier-field';
 import { useUpdateOneFieldMetadataItem } from '@/hooks/object-metadata/use-update-one-field-metadata-item';
 import { IconArchive } from '@tabler/icons-react';
 import { useFormik } from 'formik';
@@ -40,6 +42,11 @@ const FieldObject = () => {
     },
   });
 
+  const isLabelIdentifier = isLabelIdentifierField({
+    fieldMetadataItem: { id: fieldMetadataItem?.id ?? '', name: fieldMetadataItem?.name ?? '' },
+    objectMetadataItem: { labelIdentifierFieldMetadataId: currentObjItem?.labelIdentifierFieldMetadataId ?? '' },
+  });
+
   useEffect(() => {
     if (fieldMetadataItem) {
       formik?.setValues({
@@ -68,17 +75,22 @@ const FieldObject = () => {
           <InputField name="label" placeholder="Employees" className="h-8" classWapper="flex-1" formik={formik} />
         </HeadingForm>
         <HeadingForm title="Values" description="The values of this field">
-          <SettingsDataModelFieldSettingsFormCard fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem} />
+          <FormFieldsProvider formik={formik}>
+            <SettingsDataModelFieldSettingsFormCard fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem} />
+          </FormFieldsProvider>
         </HeadingForm>
         <HeadingForm title="Description" description="The description of this field">
           <TextAreaField placeholder="Write a description" rows={3} name="description" formik={formik} />
         </HeadingForm>
-        <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
-          <Button type="button" variant="outline" styleBtn="outline-destructive" size="sm" disabled={loading}>
-            <IconArchive size={16} />
-            Deactivate
-          </Button>
-        </HeadingForm>
+        {!isLabelIdentifier && (
+          <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
+            <Button type="button" variant="outline" styleBtn="outline-destructive" size="sm" disabled={loading}>
+              <IconArchive size={16} />
+              Deactivate
+            </Button>
+          </HeadingForm>
+        )}
+
       </HeadingForm>
     </form>
   );

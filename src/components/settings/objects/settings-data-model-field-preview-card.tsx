@@ -31,10 +31,6 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
     skip: isLabelIdentifier,
   });
 
-  const fieldName
-    = fieldMetadataItem?.name || `${fieldMetadataItem?.type}-new-field`;
-  const recordId
-    = `${objectMetadataItem?.nameSingular}-${fieldName}-preview`;
   return (
     <>
       <div className="flex justify-between items-start gap-1">
@@ -47,11 +43,10 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
         <StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />
 
       </div>
-      <SelectorWrapper className="p-2 bg-white">
+      <SelectorWrapper className="p-2 bg-white items-start">
         {children || (
           <>
             <FieldObjectSettingProvider
-              recordId={recordId}
               isLabelIdentifier={isLabelIdentifier}
               fieldDefinition={{
                 fieldMetadataId: fieldMetadataItem?.id ?? '',
@@ -59,7 +54,6 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
                 iconName: 'FieldIcon',
                 label: fieldMetadataItem?.label ?? '',
                 metadata: {
-                  fieldName,
                   objectMetadataNameSingular: objectMetadataItem?.nameSingular ?? '',
                   relationObjectMetadataNameSingular: relationObjectMetadataItem?.nameSingular ?? '',
                   settings: fieldMetadataItem?.settings,
@@ -69,7 +63,11 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
               }}
               isReadOnly={false}
             >
-              <SelectorWithIcon className="gap-1" icon={<IconMapping icon={fieldMetadataItem?.icon as any} size={18} />} title={`${fieldMetadataItem?.label}:`} />
+              <SelectorWithIcon
+                className="gap-1 [&>span]:whitespace-nowrap"
+                icon={<IconMapping icon={fieldMetadataItem?.icon as any} size={16} />}
+                title={`${fieldMetadataItem?.label}:`}
+              />
               <SettingsDataModelFieldPreviewForm fieldMetadataItem={fieldMetadataItem} />
             </FieldObjectSettingProvider>
           </>
