@@ -5,22 +5,19 @@ import SettingsDataModelFieldPreviewCard from '../../objects/settings-data-model
 import SettingsDataModelPreviewFormCard from '../../objects/settings-data-model-preview-form-card';
 import { SettingsDataModelFieldTextForm } from './settings-data-model-field-text-form';
 
-const SettingsDataModelFieldTextSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem }) => {
-  const { formik } = useFormFieldsProvider();
+const SettingsDataModelFieldTextSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ objectMetadataItem }) => {
+  const { fieldMetadataItem } = useFormFieldsProvider();
+
   return (
     <SettingsDataModelPreviewFormCard
       preview={(
         <SettingsDataModelFieldPreviewCard
-          fieldMetadataItem={
-            { ...(fieldMetadataItem ?? {}), settings: formik?.values?.settings ?? fieldMetadataItem?.settings } as any
-          }
+          fieldMetadataItem={fieldMetadataItem}
           objectMetadataItem={objectMetadataItem}
         />
       )}
       form={(
-        <SettingsDataModelFieldTextForm
-          fieldMetadataItem={fieldMetadataItem}
-        />
+        <SettingsDataModelFieldTextForm />
       )}
     />
   );

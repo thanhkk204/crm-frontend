@@ -6,6 +6,7 @@ import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import HeadingForm from '@/components/ui/heading-form';
 import { columnTableObjectFields } from '@/configs/columns/object';
 import { dynamicPaths } from '@/configs/dynamic-paths';
+import { routerPath } from '@/configs/router-path';
 import { useFieldMetadataItem } from '@/hooks/object-metadata/use-field-metadata-item';
 import { formatReplaceKey } from '@/utils/join-url';
 import { useRouter } from 'next/navigation';
@@ -33,8 +34,13 @@ const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
         columns={newColumnTableNamePlural}
         data={newFields ?? []}
         total={newFields?.length}
-        onCellClick={({ row: { name } }) => {
-          !isProgress && router.push(formatReplaceKey(dynamicPaths.settingObjectsField, objectMetadataItem?.namePlural ?? '', name));
+        onCellClick={({ row: { name, relationDefinition }, column: { key } }) => {
+          let url = formatReplaceKey(dynamicPaths.settingObjectsField, objectMetadataItem?.namePlural ?? '', name);
+          const namePlural = relationDefinition?.targetObjectMetadata?.namePlural;
+          if (key === 'data_type' && namePlural) {
+            url = formatReplaceKey(routerPath.settingsObjects);
+          }
+          !isProgress && router.push(url);
         }}
       />
     </HeadingForm>

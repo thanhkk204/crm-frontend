@@ -1,11 +1,8 @@
-import type { FieldMetadataItem } from '@/types/graphql';
-import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
-import { SelectorWithIcon } from '@/components/ui/selector';
-import { NUMBER_DATA_MODEL_SELECT_OPTIONS } from '@/constants/number-data-model-select-options';
+import SelectScrollDataModelNumber from '@/components/selects-scroll/select-scroll-data-model-number';
+import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { numberFieldDefaultValueSchema } from '@/validations/number-field-default-value-schema';
 import { IconDecimal, IconEye } from '@tabler/icons-react';
-import { useMemo } from 'react';
 import { z } from 'zod';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
@@ -18,26 +15,8 @@ export type SettingsDataModelFieldNumberFormValues = z.infer<
   typeof settingsDataModelFieldNumberFormSchema
 >;
 
-type SettingsDataModelFieldNumberFormProps = {
-  disabled?: boolean;
-  fieldMetadataItem?: Pick<
-    FieldMetadataItem,
-    'icon' | 'label' | 'type' | 'defaultValue' | 'settings'
-  >;
-};
-
-export const SettingsDataModelFieldNumberForm = ({
-  disabled,
-  fieldMetadataItem,
-}: SettingsDataModelFieldNumberFormProps) => {
-  console.warn('🚀 ~ disabled:', disabled);
-  console.warn('🚀 ~ fieldMetadataItem:', fieldMetadataItem);
-  const OPTIONS = useMemo(() => {
-    return NUMBER_DATA_MODEL_SELECT_OPTIONS.map(option => ({
-      ...option,
-      label: option.label,
-    }));
-  }, []);
+export const SettingsDataModelFieldNumberForm = () => {
+  const { formik } = useFormFieldsProvider();
   return (
     <>
       <SelectorDefaultBox
@@ -45,17 +24,9 @@ export const SettingsDataModelFieldNumberForm = ({
         title="Number type"
         description="Display as a plain number or a percentage"
       >
-        <SelectField
-          selected="number"
+        <SelectScrollDataModelNumber
           classWapper="w-[150px]"
-          options={OPTIONS}
-          name="curreny"
-          placeholder="Select"
-          hiddenInput
-          renderValue={(item) => {
-            const Icon = (item as any)?.Icon;
-            return <SelectorWithIcon className="text-333333" title={item?.label} icon={<>{Icon && <Icon size={16} />}</>} />;
-          }}
+          formik={formik}
         />
       </SelectorDefaultBox>
 
@@ -64,7 +35,7 @@ export const SettingsDataModelFieldNumberForm = ({
         title="Number of decimals"
         description="Choose the format used to display date value"
       >
-        <InputField placeholder="0" classWapper="w-[150px]" type="number" min={0} />
+        <InputField formik={formik} name="settings.decimals" placeholder="0" classWapper="w-[150px]" type="number" min={0} />
       </SelectorDefaultBox>
     </>
   );

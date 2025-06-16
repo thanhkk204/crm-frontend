@@ -1,10 +1,11 @@
-import type { FieldMetadataItem } from '@/types/graphql';
 import type { settingsDataModelFieldCurrencyFormSchema } from '@/validations/settings-data-model-field-currency-form-schema';
 import type { z } from 'zod';
 import { SelectField } from '@/components/custom-fields/select-field';
-import { SelectorWithIcon } from '@/components/ui/selector';
+import RenderWithIcon from '@/components/custom-fields/select-field/render-with-icon';
 import { SETTINGS_FIELD_CURRENCY_CODES } from '@/constants/settings-field-currency-codes';
+import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
+import { stripSimpleQuotesFromString } from '@/utils/string/stripSimpleQuotesFromString';
 import { IconCurrencyDollar } from '@tabler/icons-react';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
@@ -14,7 +15,6 @@ export type SettingsDataModelFieldCurrencyFormValues = z.infer<
 
 type SettingsDataModelFieldCurrencyFormProps = {
   disabled?: boolean;
-  fieldMetadataItem?: Pick<FieldMetadataItem, 'defaultValue'>;
 };
 
 const OPTIONS = Object.entries(SETTINGS_FIELD_CURRENCY_CODES).map(
@@ -25,8 +25,8 @@ const OPTIONS = Object.entries(SETTINGS_FIELD_CURRENCY_CODES).map(
   }),
 );
 
-export const SettingsDataModelFieldCurrencyForm = (obj: SettingsDataModelFieldCurrencyFormProps) => {
-  console.warn('🚀 ~ SettingsDataModelFieldCurrencyForm ~ obj:', obj);
+export const SettingsDataModelFieldCurrencyForm = ({ disabled }: SettingsDataModelFieldCurrencyFormProps) => {
+  const { formik } = useFormFieldsProvider();
   return (
     <SelectorDefaultBox
       icon={<IconCurrencyDollar size={19} className="text-666666" />}
@@ -34,14 +34,16 @@ export const SettingsDataModelFieldCurrencyForm = (obj: SettingsDataModelFieldCu
       description="Choose the default currency that will apply"
     >
       <SelectField
-        selected="'VND'"
+        disabled={disabled}
+        selected={stripSimpleQuotesFromString(formik?.values?.defaultValue?.currencyCode)}
         classWapper="w-[150px]"
         options={OPTIONS}
-        name="curreny"
+        name="defaultValue.currencyCode"
         placeholder="Select"
-        renderValue={(item) => {
-          const Icon = (item as any)?.Icon;
-          return <SelectorWithIcon className="text-333333" title={item?.label} icon={<>{Icon && <Icon size={16} />}</>} />;
+        renderValue={RenderWithIcon as any}
+        renderItem={RenderWithIcon}
+        onChangeSelected={(selected) => {
+          formik?.setFieldValue('defaultValue.currencyCode', applySimpleQuotesToString(selected as string));
         }}
       />
     </SelectorDefaultBox>

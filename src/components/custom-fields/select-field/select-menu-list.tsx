@@ -39,6 +39,7 @@ export type SelectMenuListProps<T extends boolean = false> = {
   | 'values'
   | 'onChangeSelected'
   | 'isMulti'
+  | 'renderItem'
 >;
 
 const SelectMenuList = <T extends boolean = false>({
@@ -59,6 +60,7 @@ const SelectMenuList = <T extends boolean = false>({
   disabledKeys,
   setSearch,
   classNameCommandItem,
+  renderItem,
 }: SelectMenuListProps<T>) => {
   const t = useTranslations();
 
@@ -129,34 +131,11 @@ const SelectMenuList = <T extends boolean = false>({
                 onChangeSelected={changeValue}
                 disabledKeys={disabledKeys}
                 classNameCommandItem={classNameCommandItem as any}
+                renderItem={renderItem}
               />
             );
           })}
         </ScrollArea>
-        {/* <Virtualized
-          classNameWapper={cn(
-            "px-2 py-1.5",
-            filterOptions?.length > 0 ? "block" : "hidden"
-          )}
-          heightContainer={170}
-          itemSize={32}
-          count={filterOptions?.length}
-          onScroll={handleScrollPagination}
-        >
-          {({ index }) => {
-            const option = filterOptions?.[index];
-            return (
-              <SelectOption
-                option={option}
-                isMulti={isMulti}
-                values={values}
-                onChangeSelected={changeValue}
-                disabledKeys={disabledKeys}
-                classNameCommandItem={classNameCommandItem as any}
-              />
-            );
-          }}
-        </Virtualized> */}
         {isActiveValue && !hiddenClearable && (
           <>
             <CommandSeparator />

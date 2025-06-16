@@ -18,6 +18,7 @@ export const useUpdateOneFieldMetadataItem = () => {
     objectMetadataId,
     fieldMetadataIdToUpdate,
     updatePayload,
+    onCompleted,
   }: {
     objectMetadataId: string;
     fieldMetadataIdToUpdate: UpdateOneFieldMetadataItemMutationVariables['idToUpdate'];
@@ -32,6 +33,7 @@ export const useUpdateOneFieldMetadataItem = () => {
       | 'options'
       | 'isLabelSyncedWithName'
     >;
+    onCompleted?: () => void;
   }) => {
     console.warn('🚀 ~ useUpdateOneFieldMetadataItem ~     objectMetadataId,:', objectMetadataId);
     const result = await mutate({
@@ -39,6 +41,7 @@ export const useUpdateOneFieldMetadataItem = () => {
         idToUpdate: fieldMetadataIdToUpdate,
         updatePayload,
       },
+      onCompleted,
     });
     router.refresh();
     return result;

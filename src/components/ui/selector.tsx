@@ -47,7 +47,7 @@ export const SelectorWithIcon: FC<SelectorWithIconProps> = ({ title, icon, class
   return (
     <div className={cn('text-999999 flex items-center gap-2 text-sm', className)} {...props}>
       {icon}
-      <span>{title}</span>
+      <span className="truncate">{title}</span>
     </div>
   );
 };

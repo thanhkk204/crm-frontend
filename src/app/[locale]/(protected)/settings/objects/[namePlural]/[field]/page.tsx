@@ -6,27 +6,33 @@ import SettingsDataModelFieldSettingsFormCard from '@/components/settings/object
 import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
 import IconsPopover from '@/components/ui/icons-popover';
+import { dynamicPaths } from '@/configs/dynamic-paths';
 import FormFieldsProvider from '@/contexts/form-fields-provider';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { isLabelIdentifierField } from '@/helpers/object-metadata/is-label-identifier-field';
 import { useUpdateOneFieldMetadataItem } from '@/hooks/object-metadata/use-update-one-field-metadata-item';
+import { getObjectDefaultValue } from '@/utils/fields/get-default-value';
+import { formatReplaceKey } from '@/utils/join-url';
 import { IconArchive } from '@tabler/icons-react';
 import { useFormik } from 'formik';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
 
 const FieldObject = () => {
+  const router = useRouter();
   const { namePlural, field } = useParams<{ namePlural: string; field: string }>();
   const { handleFindObjItems } = useObjectItemsProvider();
   const currentObjItem = handleFindObjItems(namePlural ?? '');
   const fieldMetadataItem = useMemo(() => currentObjItem?.fields?.find(item => item?.name === field), [currentObjItem?.fields, field]);
   const { updateOneFieldMetadataItem, loading } = useUpdateOneFieldMetadataItem();
+  const valuesFields = useMemo(() => getObjectDefaultValue(fieldMetadataItem) ?? {}, [fieldMetadataItem]);
 
   const formik = useFormik({
     initialValues: {
       description: '',
       icon: '',
       label: '',
+      ...valuesFields,
     },
     onSubmit: (values) => {
       if (!fieldMetadataItem?.id || loading) {
@@ -37,6 +43,9 @@ const FieldObject = () => {
         objectMetadataId: currentObjItem?.id,
         updatePayload: {
           ...values,
+        },
+        onCompleted: () => {
+          router.push(formatReplaceKey(dynamicPaths.settingObjects, namePlural));
         },
       });
     },
@@ -53,10 +62,11 @@ const FieldObject = () => {
         description: fieldMetadataItem?.description ?? '',
         icon: fieldMetadataItem?.icon ?? '',
         label: fieldMetadataItem?.label ?? '',
+        ...valuesFields,
       });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fieldMetadataItem]);
+  }, [fieldMetadataItem, valuesFields]);
 
   return (
     <form onSubmit={formik.handleSubmit}>
@@ -75,7 +85,7 @@ const FieldObject = () => {
           <InputField name="label" placeholder="Employees" className="h-8" classWapper="flex-1" formik={formik} />
         </HeadingForm>
         <HeadingForm title="Values" description="The values of this field">
-          <FormFieldsProvider formik={formik}>
+          <FormFieldsProvider formik={formik} fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem}>
             <SettingsDataModelFieldSettingsFormCard fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem} />
           </FormFieldsProvider>
         </HeadingForm>

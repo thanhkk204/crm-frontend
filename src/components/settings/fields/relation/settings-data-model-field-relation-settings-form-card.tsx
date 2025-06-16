@@ -44,7 +44,13 @@ const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldS
         </div>
       )}
 
-      form={<SettingsDataModelFieldRelationForm />}
+      form={(
+        <SettingsDataModelFieldRelationForm
+          objectMetadataItem={currentObjectMetadata}
+          fieldMetadataItem={currentField}
+          type={type}
+        />
+      )}
     />
   );
 };
