@@ -1,8 +1,8 @@
 'use client';
 
 import type { FieldConfig } from '@/types/fields/fields-config';
+import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { Badge } from '@/components/shadcn-ui/badge';
-import { Calendar } from '@/components/shadcn-ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
@@ -33,19 +33,40 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             <Input placeholder={config.placeholder || 'Enter text'} defaultValue={config.defaultValue} />
             {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
           </div>
-        );
+        ); case 'NUMBER': {
+        const formatNumberValue = (value: number) => {
+          const decimals = config.precision || 0;
+          if (config.numberType === 'percentage') {
+            return `${value.toFixed(decimals)}%`;
+          }
+          return value.toFixed(decimals);
+        };
 
-      case 'NUMBER':
         return (
           <div className="space-y-2">
             <Label>
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
-            <Input type="number" placeholder="Enter number" min={config.min} max={config.max} step={config.step} />
+            <div className="relative">
+              <Input
+                type="number"
+                placeholder={config.numberType === 'percentage' ? 'Enter percentage' : 'Enter number'}
+                defaultValue="2000"
+                className="pr-8"
+              />
+              {config.numberType === 'percentage' && (
+                <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">%</span>
+              )}
+            </div>
+            {' '}
+            <div className="text-xs text-muted-foreground">
+              {`Preview: ${formatNumberValue(2000)}`}
+            </div>
             {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
           </div>
         );
+      }
 
       case 'BOOLEAN':
         return (
@@ -57,23 +78,66 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
                 {isRequired && <span className="text-destructive ml-1">*</span>}
               </Label>
             </div>
+            {' '}
             {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
           </div>
-        );
-
-      case 'DATE':
-      case 'DATE_TIME':
+        ); case 'DATE':
+      case 'DATETIME':
+      case 'date':
+      case 'datetime':
         return (
-          <div className="space-y-2">
+          <div className="space-y-4">
             <Label>
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
-            <div className="relative">
-              <Input placeholder={config.format || 'MM/DD/YYYY'} className="pr-10" />
-              <Calendar className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <DatePickerV2Field
+              placeholder={fieldType?.toLowerCase().includes('datetime') ? 'Select date and time' : 'Select date'}
+              selected={new Date()}
+              hiddenTime={fieldType?.toLowerCase() === 'date'}
+              classWapper="w-full"
+            />
+
+            {/* Display Format Section */}
+            <div className="space-y-3 pt-2 border-t">
+              <div className="flex items-center gap-2">
+                <div className="text-sm font-medium">Display Format</div>
+                <div className="text-xs text-muted-foreground">Enter in Unicode format</div>
+              </div>
+
+              <Select defaultValue="Custom">
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Relative">Relative</SelectItem>
+                  <SelectItem value="Default">Default</SelectItem>
+                  <SelectItem value="Custom">Custom</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <div className="space-y-2">
+                {' '}
+                <Input
+                  placeholder="Format e.g. d-MMM-y (qqq'y')"
+                  defaultValue={config.format || 'MM/DD/YYYY'}
+                  className="font-mono text-sm"
+                />
+                <div className="text-xs text-muted-foreground">
+                  Preview:
+                  {' '}
+                  {new Date().toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </div>
+              </div>
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+
+            {config.description && (
+              <p className="text-xs text-muted-foreground">{config.description}</p>
+            )}
           </div>
         );
 
@@ -88,9 +152,10 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               <SelectTrigger>
                 <SelectValue placeholder="Select an option" />
               </SelectTrigger>
+              {' '}
               <SelectContent>
-                {(config.options || []).map((option, index) => (
-                  <SelectItem key={index} value={option.value}>
+                {(config.options || []).map(option => (
+                  <SelectItem key={option.value || option.label} value={option.value}>
                     {option.label}
                   </SelectItem>
                 ))}
@@ -112,9 +177,10 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
+            {' '}
             <div className="min-h-[40px] border rounded-md p-2 flex flex-wrap gap-1">
-              {(config.options || []).slice(0, 2).map((option, index) => (
-                <Badge key={index} variant="secondary" className="text-xs">
+              {(config.options || []).slice(0, 2).map(option => (
+                <Badge key={option.value || option.label} variant="secondary" className="text-xs">
                   {option.label}
                 </Badge>
               ))}

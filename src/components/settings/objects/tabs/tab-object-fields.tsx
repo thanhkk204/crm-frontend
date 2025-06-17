@@ -3,13 +3,14 @@ import type { ObjectMetadataItem } from '@/types/graphql';
 import type { FC } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
+import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
 import { columnTableObjectFields } from '@/configs/columns/object';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { routerPath } from '@/configs/router-path';
 import { useFieldMetadataItem } from '@/hooks/object-metadata/use-field-metadata-item';
 import { formatReplaceKey } from '@/utils/join-url';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 
 type TabObjectFieldsProps = {
@@ -18,6 +19,7 @@ type TabObjectFieldsProps = {
 
 const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const { activateMetadataField, deactivateMetadataField, isProgress } = useFieldMetadataItem();
   const newFields = useMemo(() => objectMetadataItem?.fields?.filter(item => !item?.isSystem), [objectMetadataItem?.fields]);
 
@@ -43,6 +45,14 @@ const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
           !isProgress && router.push(url);
         }}
       />
+      <Button
+        className="mt-3"
+        onClick={() => {
+          router.push(`${pathname}${routerPath.createFieldObject}`);
+        }}
+      >
+        + Add field
+      </Button>
     </HeadingForm>
   );
 };

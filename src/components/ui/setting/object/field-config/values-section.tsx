@@ -1,6 +1,6 @@
 'use client';
 
-import type { FieldConfig, FieldOption } from '@/types/fields/fields-config';
+import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
@@ -9,7 +9,7 @@ import { Label } from '@/components/shadcn-ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
 import { Switch } from '@/components/shadcn-ui/switch';
 import { isNaN } from 'lodash-es';
-import { FaDatabase, FaPlus, FaTwitter } from 'react-icons/fa6';
+import { FaDatabase, FaPlus, FaStar, FaTrash } from 'react-icons/fa6';
 
 type ValuesSectionProps = {
   config: FieldConfig;
@@ -21,30 +21,59 @@ type ValuesSectionProps = {
 export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSectionProps) {
   const addOption = () => {
     const options = config.options || [];
+    let nextIndex = 1;
+    while (options.some(opt => opt.value === `OPTION_${nextIndex}`)) {
+      nextIndex++;
+    }
+    const newOption = { label: '', value: `OPTION_${nextIndex}` };
     setConfig({
       ...config,
-      options: [...options, { label: '', value: '' }],
+      options: [...options, newOption],
     });
   };
 
-  const removeOption = (index: number) => {
-    const options = config.options || [];
-    setConfig({
-      ...config,
-      options: options.filter((_, i) => i !== index),
-    });
+  const handleOptionChange = (index: number, newLabel: string) => {
+    const newOptions = [...(config.options || [])];
+    const option = newOptions[index];
+    if (option) {
+      newOptions[index] = {
+        ...option,
+        label: newLabel,
+        value: option.value || `OPTION_${index}`,
+      };
+      // If this option was the default value, update the default value to match the new value
+      if (config.defaultValue === option.value) {
+        setConfig({
+          ...config,
+          options: newOptions,
+          defaultValue: option.value,
+        });
+      } else {
+        setConfig({ ...config, options: newOptions });
+      }
+    }
   };
 
-  const updateOption = (index: number, field: keyof FieldOption, value: string) => {
-    const options = config.options || [];
-    const newOptions = [...options];
-    newOptions[index] = {
-      label: newOptions[index]?.label || '',
-      value: newOptions[index]?.value || '',
-      ...newOptions[index],
-      [field]: value,
-    };
-    setConfig({ ...config, options: newOptions });
+  const handleRemoveOption = (index: number) => {
+    const option = config.options?.[index];
+    const newOptions = [...(config.options || [])];
+    newOptions.splice(index, 1);
+    // If the removed option was the default value, clear the default value
+    if (config.defaultValue === option?.value) {
+      setConfig({ ...config, options: newOptions, defaultValue: undefined });
+    } else {
+      setConfig({ ...config, options: newOptions });
+    }
+  };
+
+  const handleSetDefaultValue = (optionValue: string) => {
+    if (config.defaultValue === optionValue) {
+      // Remove default value
+      setConfig({ ...config, defaultValue: undefined });
+    } else {
+      // Set as default value using the option's value
+      setConfig({ ...config, defaultValue: optionValue });
+    }
   };
 
   const handleNumberInput = (field: keyof FieldConfig, value: string) => {
@@ -53,104 +82,66 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
       setConfig({ ...config, [field]: numValue });
     }
   };
-
   const renderFieldSpecificConfig = () => {
     switch (fieldType) {
+      case 'BOOLEAN':
+      case 'boolean':
+        return (
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="defaultValue">Default Value</Label>
+              <p className="text-sm text-muted-foreground">Select the default value for this boolean field</p>
+              <Select
+                value={config.defaultValue?.toString() || 'false'}
+                onValueChange={value => setConfig({ ...config, defaultValue: value === 'true' })}
+              >
+                <SelectTrigger className={errors.defaultValue ? 'border-destructive' : ''}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="true">True</SelectItem>
+                  <SelectItem value="false">False</SelectItem>
+                </SelectContent>
+              </Select>
+              {errors.defaultValue && <p className="text-sm text-destructive">{errors.defaultValue}</p>}
+            </div>
+          </div>
+        );
+
       case 'TEXT':
         return (
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="placeholder">Placeholder</Label>
-                <Input
-                  id="placeholder"
-                  value={config.placeholder || ''}
-                  onChange={e => setConfig({ ...config, placeholder: e.target.value })}
-                  placeholder="Enter placeholder text"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="defaultValue">Default Value</Label>
-                <Input
-                  id="defaultValue"
-                  value={config.defaultValue || ''}
-                  onChange={e => setConfig({ ...config, defaultValue: e.target.value })}
-                  placeholder="Enter default value"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="minLength">Min Length</Label>
-                <Input
-                  id="minLength"
-                  type="number"
-                  min="0"
-                  value={config.minLength || ''}
-                  onChange={e => handleNumberInput('minLength', e.target.value)}
-                  placeholder="0"
-                  className={errors.minLength ? 'border-destructive' : ''}
-                />
-                {errors.minLength && <p className="text-sm text-destructive">{errors.minLength}</p>}
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="maxLength">Max Length</Label>
-                <Input
-                  id="maxLength"
-                  type="number"
-                  min="1"
-                  value={config.maxLength || ''}
-                  onChange={e => handleNumberInput('maxLength', e.target.value)}
-                  placeholder="255"
-                  className={errors.maxLength ? 'border-destructive' : ''}
-                />
-                {errors.maxLength && <p className="text-sm text-destructive">{errors.maxLength}</p>}
-              </div>
-            </div>
+            <p className="text-sm text-muted-foreground">
+              No additional configuration needed for text fields.
+            </p>
           </div>
         );
 
       case 'NUMBER':
         return (
           <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="min">Minimum</Label>
-                <Input
-                  id="min"
-                  type="number"
-                  value={config.min || ''}
-                  onChange={e => handleNumberInput('min', e.target.value)}
-                  placeholder="0"
-                  className={errors.min ? 'border-destructive' : ''}
-                />
-                {errors.min && <p className="text-sm text-destructive">{errors.min}</p>}
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="max">Maximum</Label>
-                <Input
-                  id="max"
-                  type="number"
-                  value={config.max || ''}
-                  onChange={e => handleNumberInput('max', e.target.value)}
-                  placeholder="100"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="step">Step</Label>
-                <Input
-                  id="step"
-                  type="number"
-                  min="0"
-                  step="any"
-                  value={config.step || ''}
-                  onChange={e => handleNumberInput('step', e.target.value)}
-                  placeholder="1"
-                />
-              </div>
-            </div>
+            {/* Number type selector */}
             <div className="space-y-2">
-              <Label htmlFor="precision">Decimal Places</Label>
+              <Label htmlFor="numberType">Number type</Label>
+              <p className="text-sm text-muted-foreground">Display as a plain number or a percentage</p>
+              <Select
+                value={config.numberType || 'number'}
+                onValueChange={value => setConfig({ ...config, numberType: value as 'number' | 'percentage' })}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="number">Number</SelectItem>
+                  <SelectItem value="percentage">Percentage</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Number of decimals */}
+            <div className="space-y-2">
+              <Label htmlFor="precision">Number of decimals</Label>
+              <p className="text-sm text-muted-foreground">E.g. 1000 for 0 decimal</p>
               <Select
                 value={config.precision?.toString() || '0'}
                 onValueChange={value => setConfig({ ...config, precision: Number.parseInt(value) })}
@@ -159,11 +150,12 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="0">0 (Integer)</SelectItem>
+                  <SelectItem value="0">0</SelectItem>
                   <SelectItem value="1">1</SelectItem>
                   <SelectItem value="2">2</SelectItem>
                   <SelectItem value="3">3</SelectItem>
                   <SelectItem value="4">4</SelectItem>
+                  <SelectItem value="5">5</SelectItem>
                 </SelectContent>
               </Select>
               {errors.precision && <p className="text-sm text-destructive">{errors.precision}</p>}
@@ -225,6 +217,8 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
 
       case 'DATE':
       case 'DATE_TIME':
+      case 'date':
+      case 'datetime':
         return (
           <div className="space-y-4">
             <div className="space-y-2">
@@ -244,6 +238,23 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
                 </SelectContent>
               </Select>
             </div>
+            {(fieldType === 'DATE_TIME' || fieldType === 'datetime') && (
+              <div className="space-y-2">
+                <Label htmlFor="timeFormat">Time Format</Label>
+                <Select
+                  value={config.timeFormat || '24h'}
+                  onValueChange={value => setConfig({ ...config, timeFormat: value })}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="12h">12-hour (AM/PM)</SelectItem>
+                    <SelectItem value="24h">24-hour</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
           </div>
         );
 
@@ -260,30 +271,38 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
             </div>
 
             {errors.options && <p className="text-sm text-destructive">{errors.options}</p>}
-
             <div className="space-y-2 max-h-60 overflow-y-auto">
               {(config.options || []).map((option, index) => (
-                <div key={index} className="flex items-center gap-2">
+                <div key={option.value || `option-${index}`} className="flex items-center gap-2">
                   <Input
                     placeholder="Option label"
                     value={option.label}
-                    onChange={e => updateOption(index, 'label', e.target.value)}
-                    className="flex-1"
-                  />
-                  <Input
-                    placeholder="Option value"
-                    value={option.value}
-                    onChange={e => updateOption(index, 'value', e.target.value)}
+                    onChange={e => handleOptionChange(index, e.target.value)}
                     className="flex-1"
                   />
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant={config.defaultValue === option.value ? 'default' : 'ghost'}
                     size="sm"
-                    onClick={() => removeOption(index)}
+                    onClick={() => handleSetDefaultValue(option.value)}
                     className="shrink-0"
                   >
-                    <FaTwitter className="h-4 w-4" />
+                    {config.defaultValue === option.value
+                      ? (
+                          <FaStar className="h-4 w-4" />
+                        )
+                      : (
+                          <FaStar className="h-4 w-4 text-muted-foreground" />
+                        )}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleRemoveOption(index)}
+                    className="shrink-0"
+                  >
+                    <FaTrash className="h-4 w-4" />
                   </Button>
                 </div>
               ))}
@@ -293,6 +312,17 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
               <p className="text-sm text-muted-foreground text-center py-4">
                 No options added yet. Click "Add Option" to get started.
               </p>
+            )}
+
+            {config.defaultValue && (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <FaStar className="h-4 w-4" />
+                <span>
+                  Default value:
+                  {' '}
+                  {config.options?.find(opt => opt.value === config.defaultValue)?.label}
+                </span>
+              </div>
             )}
           </div>
         );
@@ -508,21 +538,11 @@ export function ValuesSection({ config, setConfig, fieldType, errors }: ValuesSe
         );
     }
   };
-
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-medium">Values</h3>
-        <div className="flex items-center space-x-2">
-          <Switch
-            id="required"
-            checked={config.required || false}
-            onCheckedChange={checked => setConfig({ ...config, required: checked })}
-          />
-          <Label htmlFor="required" className="text-sm">
-            Required
-          </Label>
-        </div>
+        <p className="text-sm text-muted-foreground">The values of this field</p>
       </div>
 
       {renderFieldSpecificConfig()}
