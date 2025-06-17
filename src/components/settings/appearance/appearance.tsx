@@ -37,7 +37,7 @@ const Appearance: FC<AppearanceProps> = ({ color = 'light', className, isChecked
 
       </div>
 
-      <span className="text-xs mt-2 text-[#666666] block font-medium">{text}</span>
+      <span className="text-xs mt-2 text-666666 block font-medium">{text}</span>
     </div>
   );
 };

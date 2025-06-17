@@ -28,7 +28,7 @@ export const CurrencyDisplay = ({ currencyValue }: CurrencyDisplayProps) => {
     <EllipsisDisplay>
       {isDefined(CurrencyIcon) && amountToDisplay !== null && (
         <>
-          <CurrencyIcon />
+          <CurrencyIcon size={16} />
           {' '}
         </>
       )}

@@ -37,7 +37,7 @@ const DatabasePage = () => {
           <LinkLanguage href={formatReplaceKey(dynamicPaths?.settingsIntegrationsNew, database)}>
             <HoverItem className="rounded flex items-center gap-2">
               <IconPlus size={16} />
-              <span className="text-sm text-[#666666]">Add accounts</span>
+              <span className="text-sm text-666666">Add accounts</span>
             </HoverItem>
           </LinkLanguage>
 

@@ -26,7 +26,6 @@ const PageWorkspace = () => {
     <>
       <HeadingForm title="Picture">
         <ImageUploadField
-          isLocal={currentWorkspace?.logo?.startsWith('http')}
           disabled={loading}
           changeFile={async ({ fileList }) => handleUploadPicture(fileList?.[0]?.originFileObj)}
           thumbnailUrl={currentWorkspace?.logo ?? ''}

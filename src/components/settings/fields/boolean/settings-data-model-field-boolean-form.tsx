@@ -1,7 +1,7 @@
-import type { FieldMetadataItem } from '@/types/graphql';
 import { SelectField } from '@/components/custom-fields/select-field';
-import { SelectorWithIcon } from '@/components/ui/selector';
+import RenderWithIcon from '@/components/custom-fields/select-field/render-with-icon';
 import { BOOLEAN_DATA_MODEL_SELECT_OPTIONS } from '@/constants/boolean-data-model-select-options';
+import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { IconCheck } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { z } from 'zod';
@@ -16,14 +16,8 @@ export type SettingsDataModelFieldBooleanFormValues = z.infer<
   typeof settingsDataModelFieldBooleanFormSchema
 >;
 
-type SettingsDataModelFieldBooleanFormProps = {
-  fieldMetadataItem?: Pick<FieldMetadataItem, 'defaultValue'>;
-};
-
-export const SettingsDataModelFieldBooleanForm = ({
-  fieldMetadataItem,
-}: SettingsDataModelFieldBooleanFormProps) => {
-  console.warn('🚀 ~ fieldMetadataItem:', fieldMetadataItem);
+export const SettingsDataModelFieldBooleanForm = () => {
+  const { formik } = useFormFieldsProvider();
   const options = useMemo(() => BOOLEAN_DATA_MODEL_SELECT_OPTIONS.map(option => ({
     ...option,
     label: option.label,
@@ -35,16 +29,15 @@ export const SettingsDataModelFieldBooleanForm = ({
       description="Select the default value for this boolean field"
     >
       <SelectField
+        formik={formik}
         hiddenInput
-        selected={true}
         classWapper="w-[150px]"
         options={options}
-        name="curreny"
+        name="defaultValue"
+        hiddenClearable
         placeholder="Select"
-        renderValue={(item) => {
-          const Icon = (item as any)?.Icon;
-          return <SelectorWithIcon className="text-333333" title={item?.label} icon={<>{Icon && <Icon size={16} />}</>} />;
-        }}
+        renderValue={RenderWithIcon as any}
+        renderItem={RenderWithIcon}
       />
     </SelectorDefaultBox>
   );

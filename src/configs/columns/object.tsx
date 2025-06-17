@@ -8,6 +8,7 @@ import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon, SelectorWrapperIcon } from '@/components/ui/selector';
 import { SETTINGS_FIELD_TYPE_CONFIGS } from '@/constants/settings-field-type-configs';
+import { cn } from '@/utils/cn';
 import { IconArchive, IconArchiveOff, IconDotsVertical, IconEye } from '@tabler/icons-react';
 
 export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>): TColumnsTable<ObjectMetadataItem> => {
@@ -16,6 +17,7 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
       key: 'name',
       name: 'Name',
       renderCell: ({ row: { icon, labelPlural } }) => {
+        console.warn('🚀 ~ columnTableObjects ~ icon:', icon, labelPlural);
         return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={18} />} title={labelPlural} />;
       },
     },
@@ -40,6 +42,14 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
       name: 'Instances',
       renderCell: ({ row: { namePlural } }) => {
         return totalCountByObjectMetadataItemNamePlural?.[namePlural] ?? 0;
+      },
+    },
+
+    {
+      name: 'Status',
+      key: 'status',
+      renderCell: ({ row: { isActive } }) => {
+        return <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>{isActive ? 'Active' : 'Inactive'}</BadgeStatus>;
       },
     },
   ];
@@ -74,7 +84,8 @@ export const columnTableObjectFields = ({ activateMetadataField, deactivateMetad
     {
       name: 'Data type',
       key: 'data_type',
-      renderCell: ({ row: { type } }) => {
+      renderCell: ({ row: { type, relationDefinition } }) => {
+        const targetObjectMetadata = relationDefinition?.targetObjectMetadata;
         const current = SETTINGS_FIELD_TYPE_CONFIGS?.[type as keyof typeof SETTINGS_FIELD_TYPE_CONFIGS];
         const Icon = current?.Icon;
 
@@ -86,7 +97,7 @@ export const columnTableObjectFields = ({ activateMetadataField, deactivateMetad
                   <Icon size={16} color="#5e90f2" fill="#d1dffb" />
                 </SelectorWrapperIcon>
               )}
-            <span className="text-sm">{current?.label}</span>
+            <span className={cn('text-sm', targetObjectMetadata?.namePlural && 'capitalize underline cursor-pointer')}>{targetObjectMetadata?.namePlural || current?.label}</span>
           </div>
         );
       },

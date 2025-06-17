@@ -86,7 +86,7 @@ const AdminPanel = () => {
               {data?.getSystemHealthStatus?.services?.map((service) => {
                 const Icon = HealthStatusIcons[service?.id as HealthIndicatorId];
                 return (
-                  <SelectorWrapper key={service?.id} className="p-2 pl-3 hover:bg-faded-black transition-colors duration-300 hover:cursor-pointer">
+                  <SelectorWrapper key={service?.id} className="p-2 pl-3 hover:bg-0000000a transition-colors duration-300 hover:cursor-pointer">
                     <div className="flex items-center gap-2 flex-1">
                       {Icon && <Icon size={16} className="flex-shrink-0" />}
                       <span className="flex-1">{service?.label}</span>

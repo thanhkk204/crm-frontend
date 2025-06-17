@@ -12,9 +12,10 @@ import { useUpdateOneFieldMetadataItem } from './use-update-one-field-metadata-i
 export const useFieldMetadataItem = () => {
   const router = useRouter();
   const { createOneFieldMetadataItem } = useCreateOneFieldMetadataItem();
-  const { updateOneFieldMetadataItem } = useUpdateOneFieldMetadataItem();
+  const { updateOneFieldMetadataItem, loading } = useUpdateOneFieldMetadataItem();
   const { deleteOneFieldMetadataItem } = useDeleteOneFieldMetadataItem();
   const { deleteOneRelationMetadataItem } = useDeleteOneRelationMetadataItem();
+  const isProgress = loading;
 
   const createMetadataField = (
     input: Pick<
@@ -81,5 +82,6 @@ export const useFieldMetadataItem = () => {
     createMetadataField,
     deactivateMetadataField,
     deleteMetadataField,
+    isProgress,
   };
 };

@@ -1,5 +1,6 @@
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type { FC } from 'react';
+import { FieldMetadataType } from '@/generated/graphql';
 import { isFieldAddress } from '@/utils/fields/guards/is-field-address';
 import { isFieldBoolean } from '@/utils/fields/guards/is-field-boolean';
 import { isFieldCurrency } from '@/utils/fields/guards/is-field-currency';
@@ -33,8 +34,32 @@ export type SettingsDataModelFieldSettingsFormCardProps = {
   objectMetadataItem?: ObjectMetadataItem;
 };
 
+const previewableTypes = [
+  FieldMetadataType.ARRAY,
+  FieldMetadataType.ADDRESS,
+  FieldMetadataType.BOOLEAN,
+  FieldMetadataType.CURRENCY,
+  FieldMetadataType.DATE,
+  FieldMetadataType.DATE_TIME,
+  FieldMetadataType.EMAILS,
+  FieldMetadataType.FULL_NAME,
+  FieldMetadataType.LINKS,
+  FieldMetadataType.MULTI_SELECT,
+  FieldMetadataType.NUMBER,
+  FieldMetadataType.PHONES,
+  FieldMetadataType.RATING,
+  FieldMetadataType.RAW_JSON,
+  FieldMetadataType.RELATION,
+  FieldMetadataType.SELECT,
+  FieldMetadataType.TEXT,
+];
+
 const SettingsDataModelFieldSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem }) => {
   const type = fieldMetadataItem?.type as any;
+
+  if (!previewableTypes.includes(type)) {
+    return null;
+  }
 
   if (isFieldBoolean({ type })) {
     return (
@@ -129,7 +154,6 @@ const SettingsDataModelFieldSettingsFormCard: FC<SettingsDataModelFieldSettingsF
           objectMetadataItem={objectMetadataItem}
         />
       )}
-      form={<div>Hello</div>}
     />
   );
 };

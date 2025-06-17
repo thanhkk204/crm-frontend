@@ -28,4 +28,6 @@ export const imagePath = {
   tally: joinPathImage('integrations', 'tally-logo.png'),
   twenty: joinPathImage('integrations', 'twenty-logo.svg'),
   windmill: joinPathImage('integrations', 'windmill-logo.png'),
+  oneToMany: joinPathImage('integrations', 'OneToMany.svg'),
+  OneToOne: joinPathImage('integrations', 'OneToOne.svg'),
 };

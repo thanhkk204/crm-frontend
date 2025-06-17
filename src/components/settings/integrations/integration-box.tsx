@@ -30,7 +30,7 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({ images, title, href, type, te
   return (
     <SelectorWrapper className="flex items-center justify-between gap-5 p-3">
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 text-moonbeam-gray">
+        <div className="flex items-center gap-2 text-d6d6d6">
           {newImages?.map((image, idx) => {
             return (
               // eslint-disable-next-line react/no-array-index-key
@@ -55,7 +55,7 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({ images, title, href, type, te
           </Button>
         )}
         {type === 'Active' && <BadgeStatus>Active</BadgeStatus>}
-        {type === 'Soon' && <Badge className="!rounded-full bg-faded-black hover:bg-faded-black text-subtle-silver-gray select-none">Soon</Badge>}
+        {type === 'Soon' && <Badge className="!rounded-full bg-0000000a hover:bg-0000000a text-subtle-silver-gray select-none">Soon</Badge>}
       </div>
     </SelectorWrapper>
   );
