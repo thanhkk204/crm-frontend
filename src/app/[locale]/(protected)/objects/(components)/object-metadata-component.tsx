@@ -1,8 +1,12 @@
 'use client';
 
 import type { RecordGqlEdge } from '@/types/graphql/record/RecordGqlEdge';
+import FilterObject from '@/components/filter/object/filter-object';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
+import { LoadingIcon } from '@/components/react-table-grid-custom/components/icons';
+import { Button } from '@/components/shadcn-ui/button';
 import { CustomDrawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerOverlay, DrawerTitle } from '@/components/ui/custom-drawer';
+import IconMapping from '@/components/ui/icon-mapping';
 import FieldsCard from '@/components/ui/record-display/FieldsCard';
 import { RecordDataProvider } from '@/contexts/RecordDataContext';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
@@ -172,25 +176,24 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
     <div className="p-4">
       {/* Header with Add button */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold">
+        <h2 className="text-xl font-bold flex items-center gap-2">
+          <IconMapping icon={objectMetadataItem?.icon as any} />
           {objectMetadataItem.labelPlural || 'Records'}
         </h2>
-        <button
+        <Button
           type="button"
           onClick={handleAddNew}
           disabled={isCreating}
+          size="sm"
           className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          {isCreating && (
-            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-            </svg>
-          )}
+          {isCreating && (<LoadingIcon className="animate-spin h-4 w-4 mr-2" />)}
           {!isCreating && <Plus className="h-4 w-4 mr-2" />}
           {isCreating ? 'Đang tạo...' : 'Thêm record'}
-        </button>
+        </Button>
       </div>
+
+      <FilterObject objectMetadataItem={objectMetadataItem} />
 
       {/* Drawer for record editing/creation */}
       <CustomDrawer open={isDrawerOpen} onOpenChange={closeDrawer} position="right">
@@ -244,6 +247,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
       {/* Data Table */}
       <RecordDataProvider data={records}>
         <ReactTableGridCustom
+          classNameWapperTable="bg-white rounded-none py-1"
           columns={columns}
           data={records}
           onCellClick={handleCellClick}

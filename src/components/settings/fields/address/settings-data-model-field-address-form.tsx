@@ -25,7 +25,6 @@ export const SettingsDataModelFieldAddressForm = ({
   disabled,
 }: SettingsDataModelFieldAddressFormProps) => {
   const { formik } = useFormFieldsProvider();
-  console.warn('🚀 ~ disabled:', disabled);
   return (
     <SelectorDefaultBox
       icon={<IconMap size={19} className="text-666666 -rotate-3" />}
@@ -33,6 +32,7 @@ export const SettingsDataModelFieldAddressForm = ({
       description="The default country for new addresses"
     >
       <SelectScrollCountry
+        disabled={disabled}
         selected={stripSimpleQuotesFromString(formik?.values?.defaultValue?.addressCountry)}
         classWapper="w-[150px]"
         name="defaultValue.addressCountry"

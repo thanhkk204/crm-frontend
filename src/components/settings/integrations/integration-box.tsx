@@ -55,7 +55,7 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({ images, title, href, type, te
           </Button>
         )}
         {type === 'Active' && <BadgeStatus>Active</BadgeStatus>}
-        {type === 'Soon' && <Badge className="!rounded-full bg-0000000a hover:bg-0000000a text-subtle-silver-gray select-none">Soon</Badge>}
+        {type === 'Soon' && <Badge className="!rounded-full bg-0000000a hover:bg-0000000a text-b3b3b3 select-none">Soon</Badge>}
       </div>
     </SelectorWrapper>
   );

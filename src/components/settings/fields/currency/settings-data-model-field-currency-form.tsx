@@ -5,7 +5,6 @@ import RenderWithIcon from '@/components/custom-fields/select-field/render-with-
 import { SETTINGS_FIELD_CURRENCY_CODES } from '@/constants/settings-field-currency-codes';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
-import { stripSimpleQuotesFromString } from '@/utils/string/stripSimpleQuotesFromString';
 import { IconCurrencyDollar } from '@tabler/icons-react';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
@@ -35,7 +34,7 @@ export const SettingsDataModelFieldCurrencyForm = ({ disabled }: SettingsDataMod
     >
       <SelectField
         disabled={disabled}
-        selected={stripSimpleQuotesFromString(formik?.values?.defaultValue?.currencyCode)}
+        selected={formik?.values?.defaultValue?.currencyCode}
         classWapper="w-[150px]"
         options={OPTIONS}
         name="defaultValue.currencyCode"
@@ -43,7 +42,7 @@ export const SettingsDataModelFieldCurrencyForm = ({ disabled }: SettingsDataMod
         renderValue={RenderWithIcon as any}
         renderItem={RenderWithIcon}
         onChangeSelected={(selected) => {
-          formik?.setFieldValue('defaultValue.currencyCode', applySimpleQuotesToString(selected as string));
+          formik?.setFieldValue('defaultValue.currencyCode', selected as string);
         }}
       />
     </SelectorDefaultBox>

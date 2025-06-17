@@ -67,7 +67,7 @@ const config: Config = {
           5: 'hsl(var(--chart-5))',
         },
         '0000000a': '#0000000a',
-        'subtle-silver-gray': '#b3b3b3',
+        'b3b3b3': '#b3b3b3',
         '00000014': '#00000014',
         'silver-gray': '#ebebeb',
         'luminous-white': '#fcfcfc',
