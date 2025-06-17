@@ -5,9 +5,11 @@ export const MultiSelectFieldDisplay = () => {
   const { fieldDefinition: { defaultValue, metadata } } = useFieldObjectSettingProvider();
 
   const selectedOptions = defaultValue
-    ? metadata.options?.filter((option: any) =>
-      defaultValue.includes(option.value),
-    )
+    ? defaultValue?.filter((option: any) => {
+      return !!metadata?.options?.find((otp) => {
+        return otp?.value === option;
+      });
+    })
     : [];
 
   if (!selectedOptions) {

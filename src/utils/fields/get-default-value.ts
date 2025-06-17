@@ -3,9 +3,17 @@ import type { FieldMetadataItem } from '@/types/graphql';
 import type { FormikProps } from 'formik';
 import { defaultFields } from '@/configs/default-fields';
 
-export const getObjectDefaultValue = (fieldMetadataItem?: FieldMetadataItem, values?: FormikProps<any>['values']): object | undefined => {
+export const getInitDefaultValue = (fieldMetadataItem?: FieldMetadataItem) => {
   const type = fieldMetadataItem?.type as IKeyField;
   const initDefaultValue = defaultFields?.[type];
+  if (!initDefaultValue) {
+    return undefined;
+  }
+  return initDefaultValue;
+};
+
+export const getObjectDefaultValue = (fieldMetadataItem?: FieldMetadataItem, values?: FormikProps<any>['values']): object | undefined => {
+  const initDefaultValue = getInitDefaultValue(fieldMetadataItem);
   if (initDefaultValue) {
     const fieldsObj = Object?.keys(initDefaultValue).reduce((total, key) => {
       const currentValue = initDefaultValue?.[key as keyof IDefaultFieldItem];

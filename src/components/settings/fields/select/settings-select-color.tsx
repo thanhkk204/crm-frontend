@@ -3,23 +3,16 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import HoverItem from '@/components/ui/hover-item';
 import { SelectorWithIcon } from '@/components/ui/selector';
-import { TAG_LIGHT } from '@/constants/tag-light';
 import { MAIN_COLORS } from '@/types/record-fields/FieldMetadata';
+import { getBackgroundAndColor } from '@/utils/fields/get-background-color';
 import { IconCheck } from '@tabler/icons-react';
-
-const getBackgroudAndColor = (color?: string) => {
-  return {
-    backgroundColor: TAG_LIGHT.background[color as keyof typeof TAG_LIGHT.background] as string,
-    textColor: TAG_LIGHT.text[color as keyof typeof TAG_LIGHT.text] as string,
-  };
-};
 
 type SettingsSelectColorProps = {
   color?: string;
 };
 
 const SettingsSelectColor: FC<SettingsSelectColorProps> = ({ color }) => {
-  const { backgroundColor: bgActive, textColor: textActive } = getBackgroudAndColor(color);
+  const { backgroundColor: bgActive, textColor: textActive } = getBackgroundAndColor(color);
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -32,7 +25,7 @@ const SettingsSelectColor: FC<SettingsSelectColorProps> = ({ color }) => {
       <PopoverContent align="start" className="w-52 p-1" alignOffset={-10}>
         <ScrollArea className="max-h-56">
           {Object.keys(MAIN_COLORS).map((item) => {
-            const { backgroundColor, textColor } = getBackgroudAndColor(item);
+            const { backgroundColor, textColor } = getBackgroundAndColor(item);
             const isActive = item === color;
             return (
               <HoverItem key={item} className="text-666666 rounded-sm p-[6px] flex items-center gap-3">

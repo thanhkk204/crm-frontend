@@ -9,7 +9,7 @@ import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon, SelectorWrapperIcon } from '@/components/ui/selector';
 import { SETTINGS_FIELD_TYPE_CONFIGS } from '@/constants/settings-field-type-configs';
 import { cn } from '@/utils/cn';
-import { IconArchive, IconArchiveOff, IconDotsVertical, IconEye } from '@tabler/icons-react';
+import { IconArchive, IconArchiveOff, IconDotsVertical } from '@tabler/icons-react';
 
 export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>): TColumnsTable<ObjectMetadataItem> => {
   return [
@@ -17,8 +17,13 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
       key: 'name',
       name: 'Name',
       renderCell: ({ row: { icon, labelPlural } }) => {
-        console.warn('🚀 ~ columnTableObjects ~ icon:', icon, labelPlural);
-        return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={18} />} title={labelPlural} />;
+        return (
+          <SelectorWithIcon
+            className="text-333333"
+            icon={<IconMapping icon={icon as any} size={18} />}
+            title={labelPlural}
+          />
+        );
       },
     },
 
@@ -97,7 +102,11 @@ export const columnTableObjectFields = ({ activateMetadataField, deactivateMetad
                   <Icon size={16} color="#5e90f2" fill="#d1dffb" />
                 </SelectorWrapperIcon>
               )}
-            <span className={cn('text-sm', targetObjectMetadata?.namePlural && 'capitalize underline cursor-pointer')}>{targetObjectMetadata?.namePlural || current?.label}</span>
+            <span
+              className={cn('text-sm', targetObjectMetadata?.namePlural && 'capitalize underline cursor-pointer')}
+            >
+              {targetObjectMetadata?.namePlural || current?.label}
+            </span>
           </div>
         );
       },
@@ -120,33 +129,17 @@ export const columnTableObjectFields = ({ activateMetadataField, deactivateMetad
               </div>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                <IconEye size={16} />
-                View
-              </DropdownMenuItem>
-
-              <DropdownMenuItem onClick={async () => {
-                if (isActive) {
-                  await deactivateMetadataField?.(id, currentMetadata?.id ?? '');
-                } else {
-                  await activateMetadataField?.(id, currentMetadata?.id ?? '');
-                }
-              }}
+              <DropdownMenuItem
+                onClick={async () => {
+                  if (isActive) {
+                    await deactivateMetadataField?.(id, currentMetadata?.id ?? '');
+                  } else {
+                    await activateMetadataField?.(id, currentMetadata?.id ?? '');
+                  }
+                }}
               >
-                {isActive
-                  ? (
-                      <>
-                        <IconArchive size={16} />
-                        Deactivate
-                      </>
-                    )
-                  : (
-                      <>
-                        <IconArchiveOff size={16} />
-                        Activate
-                      </>
-                    )}
-
+                {isActive ? <IconArchive size={16} /> : <IconArchiveOff size={16} />}
+                {isActive ? 'Deactivate' : 'Activate'}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

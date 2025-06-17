@@ -58,6 +58,7 @@ export const defaultFields: IDefaultFields = {
         value: computeOptionValueFromLabel('Option 1'),
       },
     ],
+    defaultValue: null,
   },
 
   [FieldMetadataType.MULTI_SELECT]: {
@@ -70,6 +71,7 @@ export const defaultFields: IDefaultFields = {
         value: computeOptionValueFromLabel('Option 1'),
       },
     ],
+    defaultValue: null,
   },
 
   [FieldMetadataType.CURRENCY]: {
