@@ -22,7 +22,7 @@ export function validateFieldConfig(config: FieldConfig, fieldType: string): Val
     }
 
     // Check for valid field name format
-    if (!/^[a-z]\w*$/i.test(config.name)) {
+    if (!/^[a-z]\w*$/i.test(config.name) || config.name.includes(' ')) {
       errors.name = 'Field name must start with a letter and contain only letters, numbers, and underscores';
     }
   }
@@ -65,12 +65,7 @@ export function validateFieldConfig(config: FieldConfig, fieldType: string): Val
       break;
 
     case 'TEXT':
-      if (config.minLength !== undefined && config.maxLength !== undefined && config.minLength > config.maxLength) {
-        errors.minLength = 'Minimum length cannot be greater than maximum length';
-      }
-      if (config.maxLength !== undefined && config.maxLength < 1) {
-        errors.maxLength = 'Maximum length must be at least 1';
-      }
+      // No additional validation needed for text fields
       break;
 
     case 'CURRENCY':
@@ -79,7 +74,6 @@ export function validateFieldConfig(config: FieldConfig, fieldType: string): Val
       }
       break;
   }
-
   return errors;
 }
 
@@ -87,6 +81,9 @@ export function generateFieldName(label: string): string {
   return label
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, '')
-    .replace(/\s+/g, '_')
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .map((word, index) => index === 0 ? word : word.charAt(0).toUpperCase() + word.slice(1))
+    .join('')
     .substring(0, FIELD_NAME_MAXIMUM_LENGTH);
 }

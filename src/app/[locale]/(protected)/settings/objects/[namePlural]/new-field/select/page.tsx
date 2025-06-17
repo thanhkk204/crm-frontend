@@ -4,6 +4,7 @@ import type { FieldType } from '@/types/fields/fields-config';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
+import { routerPath } from '@/configs/router-path';
 import { EXCLUDED_TYPES, FIELD_TYPES } from '@/types/fields/fields-type';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -41,7 +42,7 @@ export default function SelectFieldTypePage() {
       console.error('Object name is missing');
       return;
     }
-    router.push(`/settings/objects/${namePlural}/new-field/configure?fieldType=${fieldType}`);
+    router.push(`${routerPath.settingObjects}/${namePlural}${routerPath.configureFieldObject}?fieldType=${fieldType}`);
   };
   if (!namePlural) {
     return (

@@ -20,6 +20,7 @@ export type FieldConfig = {
   minLength?: number;
   maxLength?: number;
   // Number specific
+  numberType?: 'number' | 'percentage';
   min?: number;
   max?: number;
   step?: number;
@@ -28,6 +29,7 @@ export type FieldConfig = {
   currency?: string;
   // Date specific
   format?: string;
+  timeFormat?: string;
   // Select specific
   options?: FieldOption[];
   allowMultiple?: boolean;

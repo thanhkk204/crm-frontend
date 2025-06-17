@@ -42,4 +42,7 @@ export const routerPath = {
   webhookDetail: '/settings/webhooks',
   signIn: '/sign-in',
   forgotPassword: '/forgot-password',
+  createFieldObject: '/new-field/select',
+  configureFieldObject: '/new-field/configure',
+  settingObjects: '/settings/objects',
 };

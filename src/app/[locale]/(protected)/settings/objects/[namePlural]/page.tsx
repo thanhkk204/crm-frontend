@@ -14,14 +14,16 @@ import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWrapperIcon } from '@/components/ui/selector';
 import { columnTableObjectFields } from '@/configs/columns/object';
 import { dynamicPaths } from '@/configs/dynamic-paths';
+import { routerPath } from '@/configs/router-path';
 import { useFieldMetadataItem } from '@/hooks/object-metadata/use-field-metadata-item';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
 import { formatReplaceKey } from '@/utils/join-url';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 
 const ObjectNamePlural = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const { namePlural } = useParams<{ namePlural: string }>();
   const { objectMetadataItem } = useObjectMetadataComponent({ namePlural });
   const { activateMetadataField, deactivateMetadataField } = useFieldMetadataItem();
@@ -58,6 +60,14 @@ const ObjectNamePlural = () => {
               }}
             />
           </HeadingForm>
+          <Button
+            className="mt-3"
+            onClick={() => {
+              router.push(`${pathname}${routerPath.createFieldObject}`);
+            }}
+          >
+            + Add field
+          </Button>
         </TabsContent>
 
         <TabsContent value="settings" className="space-y-5">

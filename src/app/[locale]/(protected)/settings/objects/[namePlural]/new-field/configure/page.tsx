@@ -1,23 +1,22 @@
 'use client';
 
-import type { FieldConfig } from '@/types/fields/fields-config';
-import type { ValidationErrors } from '@/utils/validations/validation';
-import { ArrowLeftSidebar } from '@/components/icons';
-import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { DescriptionSection } from '@/components/ui/setting/object/field-config/description-section';
+import { FieldConfigHeader } from '@/components/ui/setting/object/field-config/field-config-header';
 import { IconAndNameSection } from '@/components/ui/setting/object/field-config/icon-and-name-section';
 import { PreviewSection } from '@/components/ui/setting/object/field-config/preview-section';
 import { ValuesSection } from '@/components/ui/setting/object/field-config/values-section';
+import { routerPath } from '@/configs/router-path';
+import { useCreateOneFieldMetadataItem } from '@/hooks/object-metadata/use-create-one-field-metadata-item';
+import { useFieldConfiguration } from '@/hooks/object-metadata/use-field-configuration';
+import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
 import { FIELD_TYPES } from '@/types/fields/fields-type';
-import { validateFieldConfig } from '@/utils/validations/validation';
 import { AlertDialog, AlertDialogDescription } from '@radix-ui/react-alert-dialog';
 import { Separator } from '@radix-ui/react-dropdown-menu';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { FaEye } from 'react-icons/fa6';
-import { FiAlertCircle, FiSave } from 'react-icons/fi';
+import { useEffect } from 'react';
+import { FiAlertCircle } from 'react-icons/fi';
 import { toast } from 'sonner';
 
 export default function ConfigureFieldPage() {
@@ -29,97 +28,47 @@ export default function ConfigureFieldPage() {
     ? params.namePlural[0]
     : params.namePlural || '';
 
-  const [config, setConfig] = useState<FieldConfig>({
-    icon: 'Database',
-    label: '',
-    name: '',
-    description: '',
-    syncLabelWithName: true,
-    required: false,
-    // Set default values for relation
-    relationType: 'has_many',
-    displayField: 'name',
-    // Set default values for address
-    includeCountry: true,
-    includeState: true,
-    includeCity: true,
-    includeZip: true,
-    // Set default values for other fields
-    currency: 'USD',
-    format: 'MM/DD/YYYY',
-    precision: 0,
-    defaultCountryCode: 'US',
-  });
+  const { objectMetadataItem, refetch } = useObjectMetadataComponent({ namePlural: namePlural || '' });
+  const { createOneFieldMetadataItem } = useCreateOneFieldMetadataItem();
+  const {
+    config,
+    setConfig,
+    isLoading,
+    errors,
+    hasAttemptedSave,
+    validateAndSave,
+  } = useFieldConfiguration(fieldType, objectMetadataItem?.id);
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState<ValidationErrors>({});
-  const [hasAttemptedSave, setHasAttemptedSave] = useState(false);
-
-  // Get field type info
-  const fieldTypeInfo = FIELD_TYPES.find(ft => ft.id === fieldType);
   useEffect(() => {
     if (!fieldType || !namePlural) {
-      router.push(`/settings/objects/${namePlural || 'unknown'}/new-field/select`);
+      router.push(`${routerPath.settingObjects}/${namePlural || 'unknown'}${routerPath.createFieldObject}`);
     }
   }, [fieldType, namePlural, router]);
 
-  // Real-time validation after first save attempt
-  useEffect(() => {
-    if (hasAttemptedSave && fieldType) {
-      const validationErrors = validateFieldConfig(config, fieldType);
-      setErrors(validationErrors);
-    }
-  }, [config, fieldType, hasAttemptedSave]);
-
   const handleSave = async () => {
-    setHasAttemptedSave(true);
-
-    if (!fieldType) {
-      toast.error('Field type is missing');
-      return;
-    }
-
-    const validationErrors = validateFieldConfig(config, fieldType);
-    setErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length > 0) {
-      toast.error('Please fix the validation errors before saving');
-      return;
-    }
-
-    setIsLoading(true);
-
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await validateAndSave(async (fieldInput) => {
+        await createOneFieldMetadataItem(fieldInput);
+        toast.success(`${config.label} field has been added to your ${namePlural} object.`);
 
-      // Simulate duplicate field name check (5% chance for demo)
-      const isDuplicate = Math.random() < 0.05;
-      if (isDuplicate) {
-        setErrors({ name: 'A field with this name already exists. Please choose a different name.' });
-        toast.error('A field with this name already exists. Please choose a different name.');
-        return;
-      }
-
-      // Simulate network error (2% chance for demo)
-      const hasNetworkError = Math.random() < 0.02;
-      if (hasNetworkError) {
-        throw new Error('Network error');
-      }
-      toast.success(`${config.label} field has been added to your ${namePlural} object.`);
-
-      // Navigate back to object settings
-      router.push(`/settings/objects/${namePlural}`);
+        // Wait for the mutation to complete and cache to update
+        await new Promise(resolve => setTimeout(resolve, 100));
+        await refetch();
+        // Navigate back to the fields list
+        router.push(`${routerPath.settingObjects}/${namePlural}`);
+      });
     } catch (error) {
-      console.error('Error creating field:', error);
-      toast.error('There was an error creating your field. Please try again.');
-    } finally {
-      setIsLoading(false);
+      console.error('Error saving field:', error);
+      toast.error('Failed to create field');
     }
   };
+
   const handleBack = () => {
-    router.push(`/settings/objects/${namePlural}/new-field/select`);
+    router.push(`${routerPath.settingObjects}/${namePlural}${routerPath.createFieldObject}`);
   };
+
+  const fieldTypeInfo = FIELD_TYPES.find(ft => ft.id === fieldType);
+
   if (!fieldType || !namePlural) {
     return (
       <div className="container mx-auto p-6 max-w-7xl">
@@ -154,33 +103,12 @@ export default function ConfigureFieldPage() {
 
   return (
     <div className="container mx-auto p-6 max-w-7xl">
-      <div className="mb-6">
-        <Button variant="ghost" onClick={handleBack} className="mb-4">
-          <ArrowLeftSidebar className="h-4 w-4 mr-2" />
-          Back to field types
-        </Button>
-
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold mb-2">2. Configure field</h1>
-            <div className="flex items-center gap-2">
-              <span className="text-muted-foreground">Field type:</span>
-              <Badge variant="secondary">{fieldTypeInfo.name}</Badge>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" disabled>
-              <FaEye className="h-4 w-4 mr-2" />
-              Preview
-            </Button>
-            <Button onClick={handleSave} disabled={isLoading}>
-              <FiSave className="h-4 w-4 mr-2" />
-              {isLoading ? 'Saving...' : 'Save Field'}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <FieldConfigHeader
+        fieldTypeName={fieldTypeInfo.name}
+        isLoading={isLoading}
+        onBack={handleBack}
+        onSave={handleSave}
+      />
 
       {hasErrors && hasAttemptedSave && (
         <AlertDialog>
@@ -197,13 +125,9 @@ export default function ConfigureFieldPage() {
             </CardHeader>
             <CardContent className="space-y-6">
               <IconAndNameSection config={config} setConfig={setConfig} fieldType={fieldType} errors={errors} />
-
               <Separator />
-
               <DescriptionSection config={config} setConfig={setConfig} />
-
               <Separator />
-
               <ValuesSection config={config} setConfig={setConfig} fieldType={fieldType} errors={errors} />
             </CardContent>
           </Card>
