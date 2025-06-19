@@ -19,6 +19,7 @@ type UseObjectMetadataComponentReturn = {
   loading: boolean;
   error: any;
   refetch: () => Promise<any>;
+  totalCount: number;
 };
 
 /**
@@ -32,8 +33,9 @@ export const useObjectMetadataComponent = ({
   const { data, loading, error, refetch } = useFindManyRecords({
     objectNameSingular: namePlural,
   });
-
-  const records = data?.[objectMetadataItem?.namePlural]?.edges || [];
+  const currentData = data?.[objectMetadataItem?.namePlural];
+  const records = currentData?.edges || [];
+  const totalCount = currentData?.totalCount ?? 0;
 
   // Generate columns for the table
   const columns: TColumnsTable<RecordGqlEdge> = objectMetadataItem?.fields
@@ -59,5 +61,6 @@ export const useObjectMetadataComponent = ({
     loading,
     error,
     refetch,
+    totalCount,
   };
 };

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-type SelectScrollStatusDefaultProps<T extends boolean> = {
+export type SelectScrollStatusDefaultProps<T extends boolean> = {
   options?: string[];
 } & Omit<SelectFieldProps<T>, 'options'>;
 

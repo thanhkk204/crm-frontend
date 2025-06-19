@@ -1,44 +1,37 @@
+import type { ApplyRecordFilterValue } from '@/types/fields/apply-record-filter';
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC, MouseEvent } from 'react';
-import type { ObjectFilterDropdownFilterSelectProps } from './object-filter-dropdown-filter-select';
 import { DropdownMenuItem, DropdownMenuLabel } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
 import HoverItem from '@/components/ui/hover-item';
-import { SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS } from '@/constants/settings-composite-field-type-configs';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
 import { getFilterableFieldTypeLabel } from '@/utils/fields/get-filterable-field-type-label';
+import { getSettingCompositeFieldTypeConfig } from '@/utils/fields/get-setting-composite-field-type-config';
 import { IconChevronLeft } from '@tabler/icons-react';
 import { useCallback, useMemo } from 'react';
 
-export type ObjectFilterDropdownFilterSelectCompositeFieldSubMenuProps = {
-  handleBackSubmenu?: () => void;
-  currentField?: FieldMetadataItem;
-} & Pick<ObjectFilterDropdownFilterSelectProps, 'handleClick'>;
+export type ObjectFilterDropdownFilterSelectCompositeFieldSubMenuProps = Pick<ApplyRecordFilterValue, 'handleClick' | 'handleClearFilter'> & {
+  field?: FieldMetadataItem;
+};
 
 const ObjectFilterDropdownFilterSelectCompositeFieldSubMenu: FC<ObjectFilterDropdownFilterSelectCompositeFieldSubMenuProps> = ({
-  handleBackSubmenu,
-  currentField,
   handleClick,
+  handleClearFilter,
+  field,
 }) => {
-  const label = getFilterableFieldTypeLabel(currentField?.type as any);
-
-  const options = useMemo(() => SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS[
-    currentField?.type as keyof typeof SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS
-  ]?.filterableSubFields
-    ?.sort((a, b) => a.localeCompare(b)), [currentField]);
+  const type = field?.type as any;
+  const label = type ? getFilterableFieldTypeLabel(type as any) : '';
+  const options = useMemo(() => getSettingCompositeFieldTypeConfig(type), [type]);
 
   const handleClickItem = useCallback((e?: MouseEvent<HTMLDivElement, globalThis.MouseEvent>, option?: string) => {
-    if (!currentField) {
-      return;
-    }
-    handleClick?.({ e, field: currentField, shouldShowSubMenu: false, nameSub: option });
-  }, [handleClick, currentField]);
+    handleClick?.({ e, shouldShowSubMenu: false, subFieldName: option, field });
+  }, [handleClick, field]);
 
   return (
     <>
       <DropdownMenuLabel className="p-1 border-b">
         <div className="flex items-center gap-2 h-7">
-          <HoverItem className="rounded p-1 text-999999" onClick={handleBackSubmenu}>
+          <HoverItem className="rounded p-1 text-999999" onClick={handleClearFilter}>
             <IconChevronLeft size={16} />
           </HoverItem>
           <span className="select-none">{label}</span>
@@ -59,7 +52,7 @@ const ObjectFilterDropdownFilterSelectCompositeFieldSubMenu: FC<ObjectFilterDrop
 
         {options?.map((option) => {
           const current = getCompositeSubFieldLabel(
-            currentField?.type as any,
+            type,
             option,
           );
           return (
@@ -72,7 +65,7 @@ const ObjectFilterDropdownFilterSelectCompositeFieldSubMenu: FC<ObjectFilterDrop
               <FilterDropdownMenuItem
                 key={current}
                 label={current}
-                icon={currentField?.icon as any}
+                icon={field?.icon as any}
               />
             </DropdownMenuItem>
           );

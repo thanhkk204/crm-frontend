@@ -32,6 +32,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
     loading,
     error,
     refetch,
+    totalCount,
   } = useObjectMetadataComponent({ namePlural });
 
   // Hook for updating records
@@ -193,7 +194,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
         </Button>
       </div>
 
-      <FilterObject objectMetadataItem={objectMetadataItem} />
+      <FilterObject objectMetadataItem={objectMetadataItem} totalCount={totalCount} />
 
       {/* Drawer for record editing/creation */}
       <CustomDrawer open={isDrawerOpen} onOpenChange={closeDrawer} position="right">

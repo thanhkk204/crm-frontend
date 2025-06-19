@@ -1,22 +1,16 @@
 /* eslint-disable jsx-a11y/no-autofocus */
+import type { ApplyRecordFilterValue } from '@/types/fields/apply-record-filter';
 import type { FieldMetadataItem } from '@/types/graphql';
-import type { FC, MouseEvent } from 'react';
+import type { FC } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import { DropdownMenuItem, DropdownMenuLabel } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
 import { isCompositeField } from '@/utils/fields/is-composite-field';
 import { useMemo, useState } from 'react';
 
-export type PlayloadHandleClickObjFilter = {
-  field: FieldMetadataItem;
-  shouldShowSubMenu?: boolean;
-  e?: MouseEvent<HTMLDivElement, globalThis.MouseEvent>;
-  nameSub?: string;
-};
-
 export type ObjectFilterDropdownFilterSelectProps = {
   fields?: FieldMetadataItem[];
-  handleClick?: (obj: PlayloadHandleClickObjFilter) => void;
+  handleClick?: ApplyRecordFilterValue['handleClick'];
 };
 
 const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps> = ({ fields, handleClick }) => {

@@ -1,63 +1,50 @@
 'use client';
 
+import type { ApplyFilterPayload } from '@/contexts/apply-record-filter-provider';
 import type { ObjectMetadataItem } from '@/types/graphql';
-import { Badge } from '@/components/shadcn-ui/badge';
 import { FilterDropdownButton } from '@/components/ui/filter-dropdown';
-import HoverItem from '@/components/ui/hover-item';
-import { IconChevronDown, IconFilter, IconList, IconPlus, IconX } from '@tabler/icons-react';
-import { useMemo } from 'react';
+import ApplyOneRecordFilterProvider from '@/contexts/apply-one-record-filter-provider';
+import ApplyRecordFilterProvider from '@/contexts/apply-record-filter-provider';
+import { IconChevronDown, IconList } from '@tabler/icons-react';
+import { useMemo, useState } from 'react';
 import MultipleFiltersDropdownContent from '../multiple-filters-dropdown-content';
+import ObjectFilterViews from './object-filter-views';
 
-const FilterObject = ({ objectMetadataItem }: { objectMetadataItem: ObjectMetadataItem }) => {
+const FilterObject = ({ objectMetadataItem, totalCount }: { objectMetadataItem: ObjectMetadataItem; totalCount?: number }) => {
+  const [applyRecordFilter, setApplyRecordFilter] = useState<ApplyFilterPayload>();
   const newFields = useMemo(() => objectMetadataItem?.fields?.filter(field => !field?.isSystem && !field?.relationDefinition), [objectMetadataItem]);
 
   return (
-    <div className="bg-white rounded-tl-xl rounded-tr-xl border border-b-0">
-      <div className="flex items-center justify-between gap-5 h-10">
-        <FilterDropdownButton>
-          <IconList size={16} />
-          All
-          <div className="flex items-center gap-1 text-b3b3b3">
-            · 15
-            <IconChevronDown size={16} />
+    <ApplyRecordFilterProvider
+      applyRecordFilter={applyRecordFilter}
+      setApplyRecordFilter={setApplyRecordFilter}
+    >
+      <div className="bg-white rounded-tl-xl rounded-tr-xl border border-b-0">
+        <div className="flex items-center justify-between gap-5 h-10 px-1">
+          <FilterDropdownButton>
+            <IconList size={16} />
+            All
+            <div className="flex items-center gap-1 text-b3b3b3">
+              ·
+              {' '}
+              {totalCount ?? 0}
+              <IconChevronDown size={16} />
+            </div>
+          </FilterDropdownButton>
+
+          <div className="flex items-center gap-1">
+            <ApplyOneRecordFilterProvider>
+              <MultipleFiltersDropdownContent fields={newFields}>Filter</MultipleFiltersDropdownContent>
+            </ApplyOneRecordFilterProvider>
+            <MultipleFiltersDropdownContent fields={newFields}>Sort</MultipleFiltersDropdownContent>
+            <FilterDropdownButton>Options</FilterDropdownButton>
           </div>
-        </FilterDropdownButton>
-
-        <div className="flex items-center gap-1">
-          <MultipleFiltersDropdownContent fields={newFields}>Filter</MultipleFiltersDropdownContent>
-          <MultipleFiltersDropdownContent fields={newFields}>Sort</MultipleFiltersDropdownContent>
-          <FilterDropdownButton>Options</FilterDropdownButton>
         </div>
+
+        <ObjectFilterViews />
       </div>
+    </ApplyRecordFilterProvider>
 
-      <div className="border-t pl-2 p-1 flex items-center justify-between gap-1">
-        <div className="flex items-center gap-1 flex-wrap">
-          <Badge
-            className="h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2"
-            variant="outline"
-          >
-            <IconFilter size={14} />
-            <span className="text-sm">1 advanced rule</span>
-            <HoverItem className="p-[2px] rounded flex items-center justify-center hover:bg-[#e2ecfd] !text-current"><IconX size={14} /></HoverItem>
-          </Badge>
-
-          <FilterDropdownButton className="!rounded h-[26px]">
-            <IconPlus size={16} />
-            Add filter
-          </FilterDropdownButton>
-        </div>
-
-        <div className="flex items-center justify-end gap-1">
-          <FilterDropdownButton className="!rounded h-[26px] text-sm">
-            Reset
-          </FilterDropdownButton>
-
-          <FilterDropdownButton className="!rounded h-[26px] !text-[#1961ed] hover:bg-[#f5f9fd] border-[#edf2fe] text-sm" variant="outline">
-            Save as new view
-          </FilterDropdownButton>
-        </div>
-      </div>
-    </div>
   );
 };
 
