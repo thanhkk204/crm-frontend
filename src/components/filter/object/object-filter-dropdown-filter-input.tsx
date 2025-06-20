@@ -13,7 +13,6 @@ import { isFieldSelect } from '@/utils/fields/guards/is-field-select';
 import { isFilterOnActorSourceSubField } from '@/utils/multiple-objects/is-filter-on-actor-source-subfield';
 import ObjectFilterDropdownBooleanSelect from './select-types/object-filter-dropdown-boolean-select';
 import ObjectFilterDropdownDateInput from './select-types/object-filter-dropdown-date-input';
-import ObjectFilterDropdownNumberInput from './select-types/object-filter-dropdown-number-input';
 import ObjectFilterDropdownOptionSelect from './select-types/object-filter-dropdown-option-select';
 import ObjectFilterDropdownRatingInput from './select-types/object-filter-dropdown-rating-input';
 import ObjectFilterDropdownRecordSelect from './select-types/object-filter-dropdown-record-select';
@@ -53,7 +52,7 @@ const ObjectFilterDropdownFilterInput = () => {
             <ObjectFilterDropdownTextInput />
           )}
           {NUMBER_FILTER_TYPES.includes(type) && (
-            <ObjectFilterDropdownNumberInput />
+            <ObjectFilterDropdownTextInput />
           )}
           {isFieldRating({ type }) && <ObjectFilterDropdownRatingInput />}
           {DATE_FILTER_TYPES.includes(type) && (

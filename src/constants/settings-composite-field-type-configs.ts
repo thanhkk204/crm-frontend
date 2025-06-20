@@ -1,9 +1,11 @@
-import type { FieldActorValue, FieldAddressValue, FieldCurrencyValue, FieldEmailsValue, FieldFullNameValue, FieldLinksValue, FieldPhonesValue, FieldRichTextV2Value } from '@/types/fieldDataTypes';
+import type { FieldAddressValue, FieldCurrencyValue, FieldEmailsValue, FieldFullNameValue, FieldLinksValue, FieldPhonesValue, FieldRichTextV2Value } from '@/types/fieldDataTypes';
 import type { CompositeFieldType } from '@/types/graphql';
+import type { FieldActorValue } from '@/utils/compute-optimistic-create-record-base-record-input';
 import type { SettingsFieldTypeConfig } from './settings-non-composite-field-type-configs';
 import { IconIllustrationCurrency, IconIllustrationLink, IconIllustrationMail, IconIllustrationMap, IconIllustrationPhone, IconIllustrationSetting, IconIllustrationText, IconIllustrationUser } from '@/components/icons';
 import { FieldMetadataType } from '@/generated/graphql';
 import { CurrencyCode } from '@/types/record-fields/CurrencyCode';
+import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';
 
 export type SettingsCompositeFieldTypeConfig<T> = SettingsFieldTypeConfig<T> & {
   subFields: (keyof T)[];
@@ -148,16 +150,19 @@ export const SETTINGS_COMPOSITE_FIELD_TYPE_CONFIGS = {
     label: 'Actor',
     Icon: IconIllustrationSetting,
     category: 'Basic',
-    subFields: ['name'],
-    filterableSubFields: ['name'],
+    subFields: ['source'],
+    filterableSubFields: ['source'],
     labelBySubField: {
+      source: 'Source',
       name: 'Name',
       workspaceMemberId: 'Workspace Member ID',
-      workspaceMember: '',
+      context: 'Context',
     },
     exampleValue: {
+      source: 'IMPORT',
       name: 'name',
       workspaceMemberId: 'id',
+      context: { provider: ConnectedAccountProvider.GOOGLE },
     },
   } as const satisfies SettingsCompositeFieldTypeConfig<FieldActorValue>,
   [FieldMetadataType.RICH_TEXT_V2]: {
