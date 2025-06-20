@@ -32,6 +32,7 @@ export type SettingsDataModelFieldSettingsFormCardProps = {
   Partial<Omit<FieldMetadataItem, 'icon' | 'label' | 'type'>>;
 
   objectMetadataItem?: ObjectMetadataItem;
+  onFormChange?: (values: any) => void;
 };
 
 const previewableTypes = [

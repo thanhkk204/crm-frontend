@@ -10,7 +10,7 @@ import SettingsDataModelFieldPreviewCard from '../../objects/settings-data-model
 import SettingsDataModelPreviewFormCard from '../../objects/settings-data-model-preview-form-card';
 import { SettingsDataModelFieldRelationForm } from './settings-data-model-field-relation-form';
 
-const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem }) => {
+const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem, onFormChange }) => {
   const { findObjectMetadataItemById } = useFilteredObjectMetadataItems();
   const currentObjectMetadata = findObjectMetadataItemById(fieldMetadataItem?.relationDefinition?.targetObjectMetadata?.id);
   const currentField = currentObjectMetadata?.fields?.find(item => item?.id === fieldMetadataItem?.relationDefinition?.targetFieldMetadata?.id);
@@ -46,9 +46,9 @@ const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldS
 
       form={(
         <SettingsDataModelFieldRelationForm
-          objectMetadataItem={currentObjectMetadata}
-          fieldMetadataItem={currentField}
-          type={type}
+          objectMetadataItem={objectMetadataItem}
+          fieldMetadataItem={fieldMetadataItem}
+          onFormChange={onFormChange}
         />
       )}
     />

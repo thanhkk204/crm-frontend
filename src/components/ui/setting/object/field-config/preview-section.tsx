@@ -2,6 +2,7 @@
 
 import type { FieldConfig } from '@/types/fields/fields-config';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
+import { SelectScrollCountry } from '@/components/selects-scroll/select-scroll-country';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
@@ -9,6 +10,7 @@ import { Label } from '@/components/shadcn-ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
 import { Switch } from '@/components/shadcn-ui/switch';
 import { Textarea } from '@/components/shadcn-ui/textarea';
+import { format, formatDistanceToNowStrict } from 'date-fns';
 import { FaStar } from 'react-icons/fa6';
 import { FiMail } from 'react-icons/fi';
 
@@ -84,7 +86,33 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
         ); case 'DATE':
       case 'DATETIME':
       case 'date':
-      case 'datetime':
+      case 'datetime': {
+        const now = new Date();
+        const displayFormat = config.settings?.displayFormat || 'DEFAULT';
+        const customFormat = config.settings?.customFormat;
+
+        const getFormattedDate = (date: Date) => {
+          if (displayFormat === 'RELATIVE') {
+            return formatDistanceToNowStrict(date, { addSuffix: true });
+          } else if (displayFormat === 'CUSTOM' && customFormat) {
+            try {
+              return format(date, customFormat);
+            } catch (_e) {
+              console.error('Error formatting date:', _e);
+              return 'Invalid Format';
+            }
+          } else {
+            // Default format
+            return date.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+              hour: fieldType?.toLowerCase().includes('datetime') ? 'numeric' : undefined,
+              minute: fieldType?.toLowerCase().includes('datetime') ? 'numeric' : undefined,
+            });
+          }
+        };
+
         return (
           <div className="space-y-4">
             <Label>
@@ -93,7 +121,7 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             </Label>
             <DatePickerV2Field
               placeholder={fieldType?.toLowerCase().includes('datetime') ? 'Select date and time' : 'Select date'}
-              selected={new Date()}
+              selected={now}
               hiddenTime={fieldType?.toLowerCase() === 'date'}
               classWapper="w-full"
             />
@@ -102,35 +130,10 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             <div className="space-y-3 pt-2 border-t">
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium">Display Format</div>
-                <div className="text-xs text-muted-foreground">Enter in Unicode format</div>
-              </div>
-
-              <Select defaultValue="Custom">
-                <SelectTrigger className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Relative">Relative</SelectItem>
-                  <SelectItem value="Default">Default</SelectItem>
-                  <SelectItem value="Custom">Custom</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <div className="space-y-2">
-                {' '}
-                <Input
-                  placeholder="Format e.g. d-MMM-y (qqq'y')"
-                  defaultValue={config.format || 'MM/DD/YYYY'}
-                  className="font-mono text-sm"
-                />
                 <div className="text-xs text-muted-foreground">
                   Preview:
                   {' '}
-                  {new Date().toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
+                  {getFormattedDate(now)}
                 </div>
               </div>
             </div>
@@ -140,6 +143,7 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             )}
           </div>
         );
+      }
 
       case 'SELECT':
         return (
@@ -252,46 +256,32 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
-            <div className="space-y-2">
-              <Input placeholder="Street Address" />
-              <div className="grid grid-cols-2 gap-2">
-                {config.includeCity !== false && <Input placeholder="City" />}
-                {config.includeState !== false && <Input placeholder="State" />}
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {config.includeZip !== false && <Input placeholder="ZIP Code" />}
-                {config.includeCountry !== false && <Input placeholder="Country" />}
-              </div>
-            </div>
+            <Input placeholder="Address Field: 456 Oak Street, Springfield" />
             {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
           </div>
         );
 
       case 'PHONES':
         return (
-          <div className="space-y-2">
+          <div className="space-y-4">
             <Label>
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
-            <div className="flex gap-2">
-              <Select defaultValue={config.defaultCountryCode || 'US'}>
-                <SelectTrigger className="w-20">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="US">🇺🇸</SelectItem>
-                  <SelectItem value="VN">🇻🇳</SelectItem>
-                  <SelectItem value="GB">🇬🇧</SelectItem>
-                  <SelectItem value="DE">🇩🇪</SelectItem>
-                  <SelectItem value="FR">🇫🇷</SelectItem>
-                </SelectContent>
-              </Select>
-              <Input placeholder="Phone number" className="flex-1" />
+            <div className="space-y-3">
+              <div className="flex gap-2">
+                <div className="w-[120px]">
+                  <SelectScrollCountry
+                    selected={config.defaultCountryCode}
+                    name="preview-country-code"
+                    placeholder="Code"
+                    classWapper="w-full"
+                    disabled
+                  />
+                </div>
+                <Input placeholder="Phone number" className="flex-1" />
+              </div>
             </div>
-            {config.allowMultiplePhones && (
-              <p className="text-xs text-muted-foreground">Multiple phone numbers allowed</p>
-            )}
             {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
           </div>
         );

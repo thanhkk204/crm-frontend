@@ -7,6 +7,7 @@ export type ValidationErrors = {
 export const FIELD_NAME_MAXIMUM_LENGTH = 50;
 
 export function validateFieldConfig(config: FieldConfig, fieldType: string): ValidationErrors {
+  console.warn('validateFieldConfig - config:', config);
   const errors: ValidationErrors = {};
 
   // Common validation
@@ -50,9 +51,10 @@ export function validateFieldConfig(config: FieldConfig, fieldType: string): Val
       break;
 
     case 'RELATION':
-      if (!config.relatedObject) {
-        errors.relatedObject = 'Related object is required';
-      }
+      // Bỏ validate ở đây vì chúng ta sẽ xử lý RELATION theo luồng riêng
+      // RELATION không sử dụng relatedObject đơn giản mà dùng cấu trúc phức tạp hơn
+      // với fromObjectMetadataId và toObjectMetadataId
+      console.warn('RELATION field type detected - skipping validation for relatedObject');
       break;
 
     case 'NUMBER':
