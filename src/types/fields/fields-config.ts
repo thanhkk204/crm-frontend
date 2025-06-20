@@ -12,10 +12,19 @@ export type FieldConfig = {
   name: string;
   description: string;
   syncLabelWithName: boolean;
+  isLabelSyncedWithName?: boolean; // Added
+  isCustom?: boolean; // Added
+  isActive?: boolean; // Added
+  isNullable?: boolean; // Added
   // Common properties
   defaultValue?: any;
   required?: boolean;
   placeholder?: string;
+  settings?: {
+    displayedMaxRows?: number;
+    displayFormat?: 'RELATIVE' | 'DEFAULT' | 'CUSTOM';
+    customFormat?: string;
+  };
   // Text specific
   minLength?: number;
   maxLength?: number;
@@ -38,10 +47,7 @@ export type FieldConfig = {
   displayField?: string;
   relationType?: 'has_many' | 'belongs_to_one';
   // Address specific
-  includeCountry?: boolean;
-  includeState?: boolean;
-  includeCity?: boolean;
-  includeZip?: boolean;
+  defaultCountry?: string;
   // Phone specific
   allowMultiplePhones?: boolean;
   defaultCountryCode?: string;

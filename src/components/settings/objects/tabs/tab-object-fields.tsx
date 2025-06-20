@@ -20,11 +20,16 @@ type TabObjectFieldsProps = {
 const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
   const router = useRouter();
   const pathname = usePathname();
-  const { activateMetadataField, deactivateMetadataField, isProgress } = useFieldMetadataItem();
+  const { activateMetadataField, deactivateMetadataField, deleteMetadataField, isProgress } = useFieldMetadataItem();
   const newFields = useMemo(() => objectMetadataItem?.fields?.filter(item => !item?.isSystem), [objectMetadataItem?.fields]);
 
   const newColumnTableNamePlural = useMemo(() =>
-    columnTableObjectFields({ activateMetadataField, deactivateMetadataField, currentMetadata: objectMetadataItem }), [activateMetadataField, deactivateMetadataField, objectMetadataItem]);
+    columnTableObjectFields({
+      activateMetadataField,
+      deactivateMetadataField,
+      deleteMetadataField,
+      currentMetadata: objectMetadataItem,
+    }), [activateMetadataField, deactivateMetadataField, deleteMetadataField, objectMetadataItem]);
 
   return (
     <HeadingForm title="Fields" description="Customise the fields available in the Company views." classNameContent="space-y-5">

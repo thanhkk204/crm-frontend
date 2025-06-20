@@ -2,17 +2,17 @@
 
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { DescriptionSection } from '@/components/ui/setting/object/field-config/description-section';
 import { FieldConfigHeader } from '@/components/ui/setting/object/field-config/field-config-header';
 import { IconAndNameSection } from '@/components/ui/setting/object/field-config/icon-and-name-section';
-import { PreviewSection } from '@/components/ui/setting/object/field-config/preview-section';
 import { ValuesSection } from '@/components/ui/setting/object/field-config/values-section';
 import { routerPath } from '@/configs/router-path';
 import { useCreateOneFieldMetadataItem } from '@/hooks/object-metadata/use-create-one-field-metadata-item';
+import { useCreateOneRelationMetadataItem } from '@/hooks/object-metadata/use-create-one-relation-metadata-item';
 import { useFieldConfiguration } from '@/hooks/object-metadata/use-field-configuration';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
 import { FIELD_TYPES } from '@/types/fields/fields-type';
-import { AlertDialog, AlertDialogDescription } from '@radix-ui/react-alert-dialog';
 import { Separator } from '@radix-ui/react-dropdown-menu';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
@@ -30,14 +30,17 @@ export default function ConfigureFieldPage() {
 
   const { objectMetadataItem, refetch } = useObjectMetadataComponent({ namePlural: namePlural || '' });
   const { createOneFieldMetadataItem } = useCreateOneFieldMetadataItem();
+  const { createOneRelationMetadataItem } = useCreateOneRelationMetadataItem();
   const {
     config,
     setConfig,
-    isLoading,
+    isLoading: isLoadingConfig,
     errors,
-    hasAttemptedSave,
+    // hasAttemptedSave không còn cần thiết vì AlertDialog đã bị loại bỏ
     validateAndSave,
   } = useFieldConfiguration(fieldType, objectMetadataItem?.id);
+  console.warn('config', config);
+  const isLoading = isLoadingConfig;
 
   useEffect(() => {
     if (!fieldType || !namePlural) {
@@ -48,7 +51,17 @@ export default function ConfigureFieldPage() {
   const handleSave = async () => {
     try {
       await validateAndSave(async (fieldInput) => {
-        await createOneFieldMetadataItem(fieldInput);
+        // Kiểm tra nếu là trường RELATION, gọi createOneRelationMetadataItem
+        if (fieldType?.toUpperCase() === 'RELATION') {
+          console.warn('Calling createOneRelationMetadataItem with input:', fieldInput);
+          await createOneRelationMetadataItem(fieldInput);
+        } else {
+          if (fieldType?.toUpperCase() === 'BOOLEAN') {
+            fieldInput.defaultValue = Boolean(fieldInput.defaultValue);
+          }
+          // Các loại trường khác, gọi createOneFieldMetadataItem
+          await createOneFieldMetadataItem(fieldInput);
+        }
         toast.success(`${config.label} field has been added to your ${namePlural} object.`);
 
         // Wait for the mutation to complete and cache to update
@@ -68,6 +81,24 @@ export default function ConfigureFieldPage() {
   };
 
   const fieldTypeInfo = FIELD_TYPES.find(ft => ft.id === fieldType);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto p-6 max-w-7xl">
+        <div className="space-y-6">
+          <Skeleton className="h-12 w-full" />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="space-y-6">
+              <Skeleton className="h-[400px] w-full" />
+            </div>
+            <div>
+              <Skeleton className="h-[400px] w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!fieldType || !namePlural) {
     return (
@@ -99,8 +130,6 @@ export default function ConfigureFieldPage() {
     );
   }
 
-  const hasErrors = Object.keys(errors).length > 0;
-
   return (
     <div className="container mx-auto p-6 max-w-7xl">
       <FieldConfigHeader
@@ -110,31 +139,33 @@ export default function ConfigureFieldPage() {
         onSave={handleSave}
       />
 
-      {hasErrors && hasAttemptedSave && (
-        <AlertDialog>
-          <FiAlertCircle className="h-4 w-4" />
-          <AlertDialogDescription>Please fix the validation errors below before saving the field.</AlertDialogDescription>
-        </AlertDialog>
-      )}
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <div className="space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>Field Configuration</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <IconAndNameSection config={config} setConfig={setConfig} fieldType={fieldType} errors={errors} />
+              <IconAndNameSection
+                config={config}
+                setConfig={setConfig}
+                fieldType={fieldType}
+                errors={errors}
+              />
               <Separator />
-              <DescriptionSection config={config} setConfig={setConfig} />
+              <DescriptionSection
+                config={config}
+                setConfig={setConfig}
+              />
               <Separator />
-              <ValuesSection config={config} setConfig={setConfig} fieldType={fieldType} errors={errors} />
+              <ValuesSection
+                config={config}
+                setConfig={setConfig}
+                fieldType={fieldType}
+                errors={errors}
+              />
             </CardContent>
           </Card>
-        </div>
-
-        <div className="lg:sticky lg:top-6">
-          <PreviewSection config={config} fieldType={fieldType} />
         </div>
       </div>
     </div>

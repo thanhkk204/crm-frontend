@@ -1,15 +1,17 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type { IColumnTableObjectFields } from '@/types/columns';
+import type { IColumnTableObjectFields } from '@/types/columns/object';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import StatusObject from '@/components/settings/objects/status-object';
+import { Button } from '@/components/shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import BadgeStatus from '@/components/ui/badge-status';
-import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon, SelectorWrapperIcon } from '@/components/ui/selector';
+import { dynamicPaths } from '@/configs/dynamic-paths';
 import { SETTINGS_FIELD_TYPE_CONFIGS } from '@/constants/settings-field-type-configs';
 import { cn } from '@/utils/cn';
-import { IconArchive, IconArchiveOff, IconDotsVertical } from '@tabler/icons-react';
+import { formatReplaceKey } from '@/utils/join-url';
+import { IconDotsVertical, IconEye, IconPower, IconTrash } from '@tabler/icons-react';
 
 export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>): TColumnsTable<ObjectMetadataItem> => {
   return [
@@ -60,91 +62,125 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
   ];
 };
 
-export const columnTableObjectFields = ({ activateMetadataField, deactivateMetadataField, currentMetadata }: IColumnTableObjectFields): TColumnsTable<FieldMetadataItem> => {
-  return [
-    {
-      name: 'Name',
-      key: 'name',
-      renderCell: ({ row: { icon, label } }) => {
-        return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={16} />} title={label} />;
-      },
+export const columnTableObjectFields = ({
+  activateMetadataField,
+  deactivateMetadataField,
+  deleteMetadataField,
+  currentMetadata,
+}: IColumnTableObjectFields): TColumnsTable<FieldMetadataItem> => [
+  {
+    name: 'Name',
+    key: 'name',
+    renderCell: ({ row: { icon, label } }) => {
+      return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={16} />} title={label} />;
     },
-
-    {
-      name: 'Field type',
-      key: 'field_type',
-      renderCell: ({ row: { isActive, isCustom } }) => {
-        return <StatusObject isActive={isActive ?? false} isCustom={isCustom ?? false} />;
-      },
+  },
+  {
+    name: 'Field type',
+    key: 'type',
+    renderCell: ({ row }) => row.type,
+  },
+  {
+    name: 'Status',
+    key: 'isActive',
+    renderCell: ({ row: { isActive } }) => {
+      return <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>{isActive ? 'Active' : 'Inactive'}</BadgeStatus>;
     },
+  },
+  {
+    name: 'Data type',
+    key: 'data_type',
+    renderCell: ({ row: { type, relationDefinition } }) => {
+      const targetObjectMetadata = relationDefinition?.targetObjectMetadata;
+      const current = SETTINGS_FIELD_TYPE_CONFIGS?.[type as keyof typeof SETTINGS_FIELD_TYPE_CONFIGS];
+      const Icon = current?.Icon;
 
-    {
-      name: 'Status',
-      key: 'status',
-      renderCell: ({ row: { isActive } }) => {
-        return <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>{isActive ? 'Active' : 'Inactive'}</BadgeStatus>;
-      },
+      return (
+        <div className="flex items-center gap-3">
+          {Icon && (
+            <SelectorWrapperIcon className="text-666666 size-5">
+              <Icon size={16} color="#5e90f2" fill="#d1dffb" />
+            </SelectorWrapperIcon>
+          )}
+          <span className={cn('text-sm', targetObjectMetadata?.namePlural && 'capitalize underline cursor-pointer')}>
+            {targetObjectMetadata?.namePlural || current?.label}
+          </span>
+        </div>
+      );
     },
-
-    {
-      name: 'Data type',
-      key: 'data_type',
-      renderCell: ({ row: { type, relationDefinition } }) => {
-        const targetObjectMetadata = relationDefinition?.targetObjectMetadata;
-        const current = SETTINGS_FIELD_TYPE_CONFIGS?.[type as keyof typeof SETTINGS_FIELD_TYPE_CONFIGS];
-        const Icon = current?.Icon;
-
-        return (
-          <div className="flex items-center gap-3">
-            {Icon
-              && (
-                <SelectorWrapperIcon className="text-666666 size-5">
-                  <Icon size={16} color="#5e90f2" fill="#d1dffb" />
-                </SelectorWrapperIcon>
-              )}
-            <span
-              className={cn('text-sm', targetObjectMetadata?.namePlural && 'capitalize underline cursor-pointer')}
+  },
+  {
+    name: 'Actions',
+    key: 'actions',
+    renderCell: ({ row }) => (
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={e => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.stopPropagation();
+          }
+        }}
+        aria-label="Actions"
+      >
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="h-8 w-8 p-0">
+              <IconDotsVertical className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              onClick={(e) => {
+                e.stopPropagation();
+                const url = formatReplaceKey(dynamicPaths.settingObjectsField, currentMetadata?.namePlural ?? '', row.name);
+                window.location.href = url;
+              }}
             >
-              {targetObjectMetadata?.namePlural || current?.label}
-            </span>
-          </div>
-        );
-      },
-    },
-
-    {
-      key: 'actions',
-      name: '',
-      width: 50,
-      maxWidth: 50,
-      minWidth: 50,
-      renderCell: ({ row: { isActive, id } }) => {
-        return (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <div>
-                <HoverItem className="w-fit rounded p-1">
-                  <IconDotsVertical size={18} />
-                </HoverItem>
-              </div>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onClick={async () => {
-                  if (isActive) {
-                    await deactivateMetadataField?.(id, currentMetadata?.id ?? '');
-                  } else {
-                    await activateMetadataField?.(id, currentMetadata?.id ?? '');
-                  }
-                }}
-              >
-                {isActive ? <IconArchive size={16} /> : <IconArchiveOff size={16} />}
-                {isActive ? 'Deactivate' : 'Activate'}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        );
-      },
-    },
-  ];
-};
+              <IconEye className="mr-2 h-4 w-4" />
+              View
+            </DropdownMenuItem>
+            {row.isActive
+              ? (
+                  <DropdownMenuItem
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      deactivateMetadataField?.(row.id, currentMetadata?.id ?? '');
+                    }}
+                    className="text-red-600 data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
+                  >
+                    <IconPower className="mr-2 h-4 w-4" />
+                    Deactivate
+                  </DropdownMenuItem>
+                )
+              : (
+                  <>
+                    <DropdownMenuItem
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        activateMetadataField?.(row.id, currentMetadata?.id ?? '');
+                      }}
+                      className="text-green-600 data-[highlighted]:text-green-600 data-[highlighted]:bg-green-500/15"
+                    >
+                      <IconPower className="mr-2 h-4 w-4" />
+                      Activate
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteMetadataField?.(row);
+                      }}
+                      className="text-red-600 data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
+                    >
+                      <IconTrash className="mr-2 h-4 w-4" />
+                      Delete
+                    </DropdownMenuItem>
+                  </>
+                )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    ),
+  },
+];
