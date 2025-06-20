@@ -12,7 +12,7 @@ import ObjectFilterViews from './object-filter-views';
 
 const FilterObject = ({ objectMetadataItem, totalCount }: { objectMetadataItem: ObjectMetadataItem; totalCount?: number }) => {
   const [applyRecordFilter, setApplyRecordFilter] = useState<ApplyFilterPayload>();
-  const newFields = useMemo(() => objectMetadataItem?.fields?.filter(field => !field?.isSystem && !field?.relationDefinition), [objectMetadataItem]);
+  const newFields = useMemo(() => objectMetadataItem?.fields?.filter(field => !field?.isSystem), [objectMetadataItem]);
 
   return (
     <ApplyRecordFilterProvider
