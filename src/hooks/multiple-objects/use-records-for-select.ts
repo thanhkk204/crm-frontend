@@ -46,15 +46,6 @@ export const useRecordsForSelect = ({
   const orderByField = getObjectOrderByField(sortOrder);
   const selectedIdsFilter = { id: { in: selectedIds } };
 
-  const { loading: selectedRecordsLoading }
-  = useFindManyRecords({
-    filter: selectedIdsFilter,
-    orderBy: orderByField,
-    objectNameSingular,
-    skip: !selectedIds.length,
-  });
-  // const selectedRecordsData = selectedRecordsDataRaw?.[objectNameSingular];
-
   const searchFilters = filters.map(({ fieldNames, filter }) => {
     if (!isNonEmptyString(filter)) {
       return undefined;
@@ -85,12 +76,14 @@ export const useRecordsForSelect = ({
 
   const {
     loading: filteredSelectedRecordsLoading,
+    data: filteredSelectedRecordsRaw,
   } = useFindManyRecords({
     filter: makeAndFilterVariables([...searchFilters, selectedIdsFilter]),
     orderBy: orderByField,
     objectNameSingular,
     skip: !selectedIds.length,
   });
+  const filteredSelectedRecords = getValuesObj(filteredSelectedRecordsRaw);
 
   const notFilterIds = [...selectedIds, ...excludedRecordIds];
   const notFilter = notFilterIds.length
@@ -106,17 +99,12 @@ export const useRecordsForSelect = ({
   const recordsToSelectData = getValuesObj(recordsToSelectDataRaw);
 
   return {
-    // selectedRecords: selectedRecordsData?.edges?.map(mapToObjectRecordIdentifier)
-    //   .map(record => ({
-    //     ...record,
-    //     isSelected: true,
-    //   })) as SelectableItem[],
-    // filteredSelectedRecords: filteredSelectedRecordsData
-    //   .map(mapToObjectRecordIdentifier)
-    //   .map(record => ({
-    //     ...record,
-    //     isSelected: true,
-    //   })) as SelectableItem[],
+    filteredSelectedRecords: filteredSelectedRecords?.edges
+      .map(mapToObjectRecordIdentifier)
+      .map((record: any) => ({
+        ...record,
+        isSelected: true,
+      })) as SelectableItem[],
     recordsToSelect: recordsToSelectData?.edges
       .map(mapToObjectRecordIdentifier)
       .map((record: any) => ({
@@ -125,7 +113,6 @@ export const useRecordsForSelect = ({
       })) as SelectableItem[],
     loading:
       recordsToSelectLoading
-      || filteredSelectedRecordsLoading
-      || selectedRecordsLoading,
+      || filteredSelectedRecordsLoading,
   };
 };

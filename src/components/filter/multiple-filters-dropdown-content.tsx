@@ -1,4 +1,5 @@
 'use client';
+import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
 import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-filter-provider';
@@ -13,17 +14,19 @@ import ObjectFilterOperandSelectAndInput from './object/object-filter-operand-se
 
 type MultipleFiltersDropdownContentProps = {
   fields?: FieldMetadataItem[];
+  onSaveFilter?: (applyOneRecordFilter?: IApplyOneRecordFilter) => void;
 } & PropsWithChildren;
 
-const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children }) => {
+const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children, onSaveFilter }) => {
   const { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter } = useApplyOneRecordFilterProvider();
   const { isOpen, onOpenChange } = useDisclosure();
 
   const handleAnimationEnd = useCallback(() => {
     if (!isOpen) {
+      onSaveFilter?.(applyOneRecordFilter);
       handleClearFilter();
     }
-  }, [isOpen, handleClearFilter]);
+  }, [isOpen, handleClearFilter, applyOneRecordFilter, onSaveFilter]);
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={onOpenChange} modal={false}>
