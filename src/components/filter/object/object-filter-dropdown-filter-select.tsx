@@ -3,6 +3,7 @@ import type { ApplyRecordFilterValue } from '@/types/fields/apply-record-filter'
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
+import SelectScrollSortDirection from '@/components/selects-scroll/select-scoll-sort-direction';
 import { DropdownMenuItem, DropdownMenuLabel } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
 import { isCompositeField } from '@/utils/fields/is-composite-field';
@@ -11,9 +12,12 @@ import { useMemo, useState } from 'react';
 export type ObjectFilterDropdownFilterSelectProps = {
   fields?: FieldMetadataItem[];
   handleClick?: ApplyRecordFilterValue['handleClick'];
+  isSort?: boolean;
+  direction?: string;
+  onChangeSelectedDirection?: (selected: string) => void;
 };
 
-const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps> = ({ fields, handleClick }) => {
+const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps> = ({ fields, handleClick, isSort, direction, onChangeSelectedDirection }) => {
   const [search, setSearch] = useState('');
 
   const newFields = useMemo(() => {
@@ -25,6 +29,18 @@ const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps
 
   return (
     <>
+      {isSort && (
+        <DropdownMenuLabel className="p-1 border-b">
+          <SelectScrollSortDirection
+            buttonProps={{
+              className: 'rounded-none border-0 shadow-none h-7',
+            }}
+            selected={direction}
+            onChangeSelected={selected => onChangeSelectedDirection?.(selected as string)}
+          />
+        </DropdownMenuLabel>
+      )}
+
       <DropdownMenuLabel className="p-1 border-b">
         <InputFilter
           data-tabindex
@@ -40,7 +56,7 @@ const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps
       <FilterWrapperScroll>
         {
           newFields?.map((field) => {
-            const shouldShowSubMenu = isCompositeField(field.type);
+            const shouldShowSubMenu = isSort ? false : isCompositeField(field.type);
             return (
               <DropdownMenuItem
                 key={field?.id}

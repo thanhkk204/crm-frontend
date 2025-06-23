@@ -1,5 +1,6 @@
 'use client';
 
+import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { RecordGqlEdge } from '@/types/graphql/record/RecordGqlEdge';
 import FilterObject from '@/components/filter/object/filter-object';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
@@ -24,16 +25,16 @@ type ObjectMetadataComponentProps = {
 };
 
 export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataComponentProps) {
+  const [applyRecordFilter, setApplyRecordFilter] = useState<IApplyOneRecordFilter[]>([]);
   // Use custom hooks for logic separation
   const {
     objectMetadataItem,
     records,
     columns,
-    loading,
-    error,
     refetch,
     totalCount,
-  } = useObjectMetadataComponent({ namePlural });
+    loading,
+  } = useObjectMetadataComponent({ namePlural, applyRecordFilter });
 
   // Hook for updating records
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
@@ -146,32 +147,32 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
     openDrawerForEdit(recordData);
   };
 
-  // Loading state
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  // // Loading state
+  // if (loading) {
+  //   return <div>Loading...</div>;
+  // }
 
-  // Error state
-  if (error) {
-    return (
-      <div>
-        Error:
-        {' '}
-        {error.message}
-      </div>
-    );
-  }
+  // // Error state
+  // if (error) {
+  //   return (
+  //     <div>
+  //       Error:
+  //       {' '}
+  //       {error.message}
+  //     </div>
+  //   );
+  // }
 
-  // No object metadata found
-  if (!objectMetadataItem) {
-    return (
-      <div>
-        No object metadata found for
-        {' '}
-        {namePlural}
-      </div>
-    );
-  }
+  // // No object metadata found
+  // if (!objectMetadataItem) {
+  //   return (
+  //     <div>
+  //       No object metadata found for
+  //       {' '}
+  //       {namePlural}
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="p-4">
@@ -179,7 +180,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-xl font-bold flex items-center gap-2">
           <IconMapping icon={objectMetadataItem?.icon as any} />
-          {objectMetadataItem.labelPlural || 'Records'}
+          {objectMetadataItem?.labelPlural || 'Records'}
         </h2>
         <Button
           type="button"
@@ -194,7 +195,14 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
         </Button>
       </div>
 
-      <FilterObject objectMetadataItem={objectMetadataItem} totalCount={totalCount} />
+      {objectMetadataItem && (
+        <FilterObject
+          objectMetadataItem={objectMetadataItem}
+          totalCount={totalCount}
+          applyRecordFilter={applyRecordFilter}
+          setApplyRecordFilter={setApplyRecordFilter}
+        />
+      )}
 
       {/* Drawer for record editing/creation */}
       <CustomDrawer open={isDrawerOpen} onOpenChange={closeDrawer} position="right">
@@ -255,6 +263,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
           total={records.length}
           page={1}
           limit={records.length}
+          fetching={loading}
         />
       </RecordDataProvider>
     </div>

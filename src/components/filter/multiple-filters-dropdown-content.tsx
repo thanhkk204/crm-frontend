@@ -1,5 +1,4 @@
 'use client';
-import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
 import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-filter-provider';
@@ -12,24 +11,29 @@ import ObjectFilterDropdownFilterSelect from './object/object-filter-dropdown-fi
 import ObjectFilterDropdownFilterSelectCompositeFieldSubMenu from './object/object-filter-dropdown-filter-select-composite-field-submenu';
 import ObjectFilterOperandSelectAndInput from './object/object-filter-operand-select-and-input';
 
-type MultipleFiltersDropdownContentProps = {
+export type MultipleFiltersDropdownContentProps = {
   fields?: FieldMetadataItem[];
-  onSaveFilter?: (applyOneRecordFilter?: IApplyOneRecordFilter) => void;
 } & PropsWithChildren;
 
-const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children, onSaveFilter }) => {
-  const { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter } = useApplyOneRecordFilterProvider();
+const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children }) => {
+  const { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter, isSort, handleSetApplyRecordFilter, handleDefaultDirection } = useApplyOneRecordFilterProvider();
   const { isOpen, onOpenChange } = useDisclosure();
+
+  const handleOpenChange = useCallback((open: boolean) => {
+    if (open) {
+      handleDefaultDirection();
+    }
+    onOpenChange(open);
+  }, [onOpenChange, handleDefaultDirection]);
 
   const handleAnimationEnd = useCallback(() => {
     if (!isOpen) {
-      onSaveFilter?.(applyOneRecordFilter);
       handleClearFilter();
     }
-  }, [isOpen, handleClearFilter, applyOneRecordFilter, onSaveFilter]);
+  }, [isOpen, handleClearFilter]);
 
   return (
-    <DropdownMenu open={isOpen} onOpenChange={onOpenChange} modal={false}>
+    <DropdownMenu open={isOpen} onOpenChange={handleOpenChange} modal={false}>
       <DropdownMenuTrigger asChild>
         <FilterDropdownButton className={cn(isOpen && 'bg-accent')}>{children}</FilterDropdownButton>
       </DropdownMenuTrigger>
@@ -43,6 +47,11 @@ const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = 
           <ObjectFilterDropdownFilterSelect
             fields={fields}
             handleClick={handleClick}
+            isSort={isSort}
+            direction={applyOneRecordFilter?.direction}
+            onChangeSelectedDirection={(selected) => {
+              handleSetApplyRecordFilter({ direction: selected as any });
+            }}
           />
         )}
 

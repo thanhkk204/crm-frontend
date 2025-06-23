@@ -1,22 +1,47 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import type { FC } from 'react';
+import type { Dispatch, FC, SetStateAction } from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { FilterDropdownButton } from '@/components/ui/filter-dropdown';
 import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
 import { IconPlus, IconX } from '@tabler/icons-react';
+import { useCallback } from 'react';
 
-type ObjectFilterViewsProps = {
+export type ObjectFilterViewsProps = {
   applyRecordFilter?: IApplyOneRecordFilter[];
+  setApplyRecordFilter?: Dispatch<SetStateAction<IApplyOneRecordFilter[]>>;
 };
 
-const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter }) => {
+const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter, setApplyRecordFilter }) => {
+  const handleResetAll = useCallback(() => {
+    setApplyRecordFilter?.([]);
+  }, [setApplyRecordFilter]);
+
+  const handleRemoveApplyFilter = useCallback((id?: string) => {
+    setApplyRecordFilter?.(prev => prev?.filter(item => item?.id !== id));
+  }, [setApplyRecordFilter]);
+
+  const handleSortFiler = useCallback((id: string) => {
+    setApplyRecordFilter?.((prev) => {
+      const newPrev = [...prev];
+      const currentIndex = newPrev?.findIndex(item => item?.id === id);
+      if (currentIndex !== -1) {
+        const currentFilter = newPrev[currentIndex];
+        currentFilter && (newPrev[currentIndex] = {
+          ...(currentFilter || {}),
+          direction: currentFilter?.direction === 'asc' ? 'desc' : 'asc',
+        });
+      }
+      return newPrev;
+    });
+  }, [setApplyRecordFilter]);
+
   return (
     <>
       {(applyRecordFilter ?? [])?.length > 0 && (
         <div className="border-t pl-2 p-1 flex items-center justify-between gap-1">
-          <div className="flex items-center gap-1 flex-wrap">
+          <div className="flex items-center gap-1 flex-wrap overflow-x-auto">
             {applyRecordFilter?.map((item, index) => {
               const field = item?.field;
               const key = `filter-${index}-${field?.id}`;
@@ -27,23 +52,37 @@ const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter }) =>
                     subFieldName as any,
                   )
                 : '';
+              const isDirection = !!item?.direction;
+
               return (
                 <Badge
                   key={key}
-                  className="h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2"
+                  className="h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2 select-none"
                   variant="outline"
+                  onClick={() => handleSortFiler(item?.id ?? '')}
                 >
-                  <IconMapping icon={field?.icon as any} size={14} />
+                  <IconMapping
+                    icon={isDirection
+                      ? item?.direction === 'asc' ? 'IconArrowUp' : 'IconArrowDown'
+                      : field?.icon as any}
+                    size={14}
+                  />
+
                   <div className="flex items-center gap-1">
                     <span className="text-sm">
                       {field?.label}
                       {' '}
                       {newSubFieldName ? `/ ${newSubFieldName}` : undefined}
-                      :
+                      {!isDirection && ':'}
                     </span>
-                    <span>{item?.displayValue}</span>
+                    {!isDirection && <span>{item?.displayValue}</span>}
                   </div>
-                  <HoverItem className="p-[2px] rounded flex items-center justify-center hover:bg-[#e2ecfd] !text-current"><IconX size={14} /></HoverItem>
+                  <HoverItem
+                    className="p-[2px] rounded flex items-center justify-center hover:bg-[#e2ecfd] !text-current"
+                    onClick={() => handleRemoveApplyFilter(item?.id)}
+                  >
+                    <IconX size={14} />
+                  </HoverItem>
                 </Badge>
               );
             })}
@@ -55,7 +94,10 @@ const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter }) =>
           </div>
 
           <div className="flex items-center justify-end gap-1">
-            <FilterDropdownButton className="!rounded h-[26px] text-sm">
+            <FilterDropdownButton
+              className="!rounded h-[26px] text-sm"
+              onClick={handleResetAll}
+            >
               Reset
             </FilterDropdownButton>
 

@@ -18,6 +18,7 @@ const ObjectFilterDropdownTextInput = () => {
           value: value ?? '',
         });
       }}
+      timer={300}
     />
   );
 };

@@ -18,6 +18,7 @@ export enum ApplyViewFilter {
 export type IApplyViewFilter = keyof typeof ApplyViewFilter;
 
 export type IApplyOneRecordFilter = {
+  id?: string;
   field?: FieldMetadataItem;
   subFieldName?: string | null | undefined;
   value: string;
@@ -27,6 +28,7 @@ export type IApplyOneRecordFilter = {
   operand: ViewFilterOperand;
   positionInRecordFilterGroup?: number | null;
   operands?: ViewFilterOperand[];
+  direction?: 'asc' | 'desc';
 };
 
 export type ApplyRecordFilterValue = {
@@ -35,4 +37,6 @@ export type ApplyRecordFilterValue = {
   handleClearFilter: () => void;
   applyOneRecordFilter?: IApplyOneRecordFilter;
   handleSetApplyRecordFilter: (obj: Partial<IApplyOneRecordFilter>) => void;
+  isSort: boolean;
+  handleDefaultDirection: () => void;
 };

@@ -1,17 +1,17 @@
 'use client';
 
-import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { ObjectMetadataItem } from '@/types/graphql';
+import type { ObjectFilterViewsProps } from './object-filter-views';
 import { FilterDropdownButton } from '@/components/ui/filter-dropdown';
-import ApplyOneRecordFilterProvider from '@/contexts/apply-one-record-filter-provider';
+import { useAvailableFieldMetadataItemsForSort } from '@/hooks/fields/use-available-field-metadata-items-for-sort';
+import { useFilterableFieldMetadataItems } from '@/hooks/workspace/use-filterable-field-metadata-items';
 import { IconChevronDown, IconList } from '@tabler/icons-react';
-import { useMemo, useState } from 'react';
-import MultipleFiltersDropdownContent from '../multiple-filters-dropdown-content';
+import FilterApplyRecordDropdown from '../filter-apply-record-dropdown';
 import ObjectFilterViews from './object-filter-views';
 
-const FilterObject = ({ objectMetadataItem, totalCount }: { objectMetadataItem: ObjectMetadataItem; totalCount?: number }) => {
-  const [applyRecordFilter, setApplyRecordFilter] = useState<IApplyOneRecordFilter[]>([]);
-  const newFields = useMemo(() => objectMetadataItem?.fields?.filter(field => !field?.isSystem), [objectMetadataItem]);
+const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setApplyRecordFilter }: { objectMetadataItem: ObjectMetadataItem; totalCount?: number } & ObjectFilterViewsProps) => {
+  const { filterableFieldMetadataItems } = useFilterableFieldMetadataItems(objectMetadataItem?.id ?? '');
+  const sortableFieldMetadataItems = useAvailableFieldMetadataItemsForSort(objectMetadataItem?.id ?? '');
 
   return (
     <div className="bg-white rounded-tl-xl rounded-tr-xl border border-b-0">
@@ -28,24 +28,29 @@ const FilterObject = ({ objectMetadataItem, totalCount }: { objectMetadataItem: 
         </FilterDropdownButton>
 
         <div className="flex items-center gap-1">
-          <ApplyOneRecordFilterProvider>
-            <MultipleFiltersDropdownContent
-              fields={newFields}
-              onSaveFilter={(applyOneRecordFilter) => {
-                if (applyOneRecordFilter) {
-                  setApplyRecordFilter(prev => ([...prev, applyOneRecordFilter]));
-                }
-              }}
-            >
-              Filter
-            </MultipleFiltersDropdownContent>
-          </ApplyOneRecordFilterProvider>
-          <MultipleFiltersDropdownContent fields={newFields}>Sort</MultipleFiltersDropdownContent>
+          <FilterApplyRecordDropdown
+            fields={filterableFieldMetadataItems}
+            setApplyRecordFilter={setApplyRecordFilter}
+          >
+            Filter
+          </FilterApplyRecordDropdown>
+
+          <FilterApplyRecordDropdown
+            fields={sortableFieldMetadataItems}
+            setApplyRecordFilter={setApplyRecordFilter}
+            isSort
+          >
+            Sort
+          </FilterApplyRecordDropdown>
+
           <FilterDropdownButton>Options</FilterDropdownButton>
         </div>
       </div>
 
-      <ObjectFilterViews applyRecordFilter={applyRecordFilter} />
+      <ObjectFilterViews
+        applyRecordFilter={applyRecordFilter}
+        setApplyRecordFilter={setApplyRecordFilter}
+      />
     </div>
 
   );

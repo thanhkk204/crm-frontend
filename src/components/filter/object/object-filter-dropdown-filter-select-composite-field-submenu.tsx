@@ -4,9 +4,11 @@ import type { FC, MouseEvent } from 'react';
 import { DropdownMenuItem, DropdownMenuLabel } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
 import HoverItem from '@/components/ui/hover-item';
+import { isCompositeFieldTypeSubFieldsFilterable } from '@/helpers/filter/is-composite-field-type-filterable';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
 import { getFilterableFieldTypeLabel } from '@/utils/fields/get-filterable-field-type-label';
 import { getSettingCompositeFieldTypeConfig } from '@/utils/fields/get-setting-composite-field-type-config';
+import { isDefined } from '@/utils/isDefined';
 import { IconChevronLeft } from '@tabler/icons-react';
 import { useCallback, useMemo } from 'react';
 
@@ -21,6 +23,11 @@ const ObjectFilterDropdownFilterSelectCompositeFieldSubMenu: FC<ObjectFilterDrop
 }) => {
   const type = field?.type as any;
   const label = type ? getFilterableFieldTypeLabel(type as any) : '';
+  const subFieldsAreFilterable
+    = isDefined(field)
+      && isCompositeFieldTypeSubFieldsFilterable(
+        field.type,
+      );
   const options = useMemo(() => getSettingCompositeFieldTypeConfig(type), [type]);
 
   const handleClickItem = useCallback((e?: MouseEvent<HTMLDivElement, globalThis.MouseEvent>, option?: string) => {
@@ -50,7 +57,7 @@ const ObjectFilterDropdownFilterSelectCompositeFieldSubMenu: FC<ObjectFilterDrop
           />
         </DropdownMenuItem>
 
-        {options?.map((option) => {
+        {subFieldsAreFilterable && options?.map((option) => {
           const current = getCompositeSubFieldLabel(
             type,
             option,

@@ -10,11 +10,13 @@ type ObjectItemsProviderProps = {
 type IObjectItemsProviderValue = Pick<ObjectItemsProviderProps, 'objectItems'> & {
   handleFindObjItems: (nameSingular: string) => ObjectMetadataItem | undefined;
   objectItems: ObjectMetadataItem[];
+  handleFindObjItemsById: (id?: string) => ObjectMetadataItem | undefined;
 };
 
 const ObjectItemsProviderContext = createContext<IObjectItemsProviderValue>({
   objectItems: [],
   handleFindObjItems: () => undefined,
+  handleFindObjItemsById: () => undefined,
 });
 
 const ObjectItemsProvider: FC<ObjectItemsProviderProps> = ({ children, objectItems }) => {
@@ -24,9 +26,15 @@ const ObjectItemsProvider: FC<ObjectItemsProviderProps> = ({ children, objectIte
     });
   }, [objectItems]);
 
+  const handleFindObjItemsById = useCallback((id?: string) => {
+    return objectItems?.find((item) => {
+      return item?.id === id;
+    });
+  }, [objectItems]);
+
   const values = useMemo(() => {
-    return { objectItems: objectItems ?? [], handleFindObjItems };
-  }, [objectItems, handleFindObjItems]);
+    return { objectItems: objectItems ?? [], handleFindObjItems, handleFindObjItemsById };
+  }, [objectItems, handleFindObjItems, handleFindObjItemsById]);
   return <ObjectItemsProviderContext value={values}>{children}</ObjectItemsProviderContext>;
 };
 
