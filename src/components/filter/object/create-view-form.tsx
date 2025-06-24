@@ -1,10 +1,11 @@
 'use client';
 
+import type { ObjectMetadataItem } from '@/types/graphql';
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
+
 import { Label } from '@/components/shadcn-ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
-
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
@@ -17,65 +18,90 @@ import { v4 as uuidv4 } from 'uuid';
 
 type CreateViewFormProps = {
   onBack: () => void;
-}; // Import EMPTY_MUTATION
+  refetch: () => void;
+  objectMetadataItem: ObjectMetadataItem;
+};
 
-const CreateViewForm = ({ onBack }: CreateViewFormProps) => {
-  const [viewName, setViewName] = useState('All'); // State cho tên view
-  const [viewType, setViewType] = useState('table'); // 'table' or 'kanban'
-  const [kanbanFieldId, setKanbanFieldId] = useState(''); // State cho Kanban Field ID
-  const [errorMessage, setErrorMessage] = useState<string | null>(null); // State để hiển thị lỗi
+const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormProps) => {
+  const [viewName, setViewName] = useState('All');
+  const [viewType, setViewType] = useState('table');
+  const [kanbanFieldId, setKanbanFieldId] = useState('');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
 
   const { handleFindObjItems } = useObjectItemsProvider();
-  const viewObjectMetadata = handleFindObjItems(CoreObjectNameSingular.View); // Lấy objectMetadata cho View
 
-  // Gọi hook ở cấp cao nhất, sử dụng EMPTY_MUTATION nếu metadata không tồn tại
-  const { createOneRecordMutation } = useCreateOneRecordMutation({
-    objectNameSingular: viewObjectMetadata ? CoreObjectNameSingular.View : '', // Truyền tên đối tượng chỉ khi metadata tồn tại
+  const viewObjectMetadata = handleFindObjItems(CoreObjectNameSingular.View);
+  const viewFieldObjectMetadata = handleFindObjItems(CoreObjectNameSingular.ViewField);
+
+  const { createOneRecordMutation: createOneViewMutation } = useCreateOneRecordMutation({
+    objectNameSingular: viewObjectMetadata ? CoreObjectNameSingular.View : '',
   });
 
-  const [createView, { loading }] = useMutation(
-    viewObjectMetadata ? createOneRecordMutation : EMPTY_MUTATION, // Sử dụng EMPTY_MUTATION nếu metadata không tồn tại
-    {
-      onCompleted: () => {
-        onBack(); // Đóng form sau khi tạo thành công
-      },
-      onError: (err) => {
-        setErrorMessage(err.message); // Lưu thông báo lỗi
-        console.error('Error creating view:', err);
-      },
-    },
-  );
+  const { createOneRecordMutation: createOneViewFieldMutation } = useCreateOneRecordMutation({
+    objectNameSingular: viewFieldObjectMetadata ? CoreObjectNameSingular.ViewField : '',
+  });
+
+  const [createView] = useMutation(viewObjectMetadata ? createOneViewMutation : EMPTY_MUTATION);
+  const [createViewField] = useMutation(viewFieldObjectMetadata ? createOneViewFieldMutation : EMPTY_MUTATION);
 
   const handleCreateView = async () => {
-    setErrorMessage(null); // Reset lỗi trước khi gọi API
+    setErrorMessage(null);
+    setIsCreating(true);
 
-    // Kiểm tra metadata và mutation hook trước khi gọi API
-    if (!viewObjectMetadata) {
-      setErrorMessage('View object metadata not found. Cannot create view.');
-      console.error('View object metadata not found. Cannot create view.');
+    if (!viewObjectMetadata || !viewFieldObjectMetadata || createOneViewMutation === EMPTY_MUTATION || createOneViewFieldMutation === EMPTY_MUTATION) {
+      const missing = [
+        !viewObjectMetadata && 'View metadata',
+        !viewFieldObjectMetadata && 'ViewField metadata',
+        (createOneViewMutation === EMPTY_MUTATION || createOneViewFieldMutation === EMPTY_MUTATION) && 'Mutation hooks',
+      ].filter(Boolean).join(', ');
+      setErrorMessage(`${missing} not found. Cannot create view.`);
+      setIsCreating(false);
       return;
     }
 
-    if (!createView) {
-      setErrorMessage('Mutation hook not initialized.');
-      console.error('Mutation hook not initialized.');
-      return;
-    }
-
-    const input = {
-      id: uuidv4(), // Tạo UUID mới
+    const newViewId = uuidv4();
+    const viewInput = {
+      id: newViewId,
       name: viewName,
-      icon: viewType === 'table' ? 'IconTable' : 'IconLayoutKanban', // Icon dựa trên loại view
+      icon: viewType === 'table' ? 'IconTable' : 'IconLayoutKanban',
       key: null,
-      kanbanFieldMetadataId: viewType === 'kanban' ? kanbanFieldId : '', // Chỉ thêm khi là kanban
+      kanbanFieldMetadataId: viewType === 'kanban' ? kanbanFieldId : '',
       type: viewType,
-      objectMetadataId: viewObjectMetadata.id, // Lấy ID từ objectMetadata
+      objectMetadataId: objectMetadataItem.id,
     };
 
-    await createView({ variables: { input } });
+    try {
+      await createView({ variables: { input: viewInput } });
+
+      const defaultFields = objectMetadataItem.fields
+        ?.filter(field => !field.isSystem && !field.relationDefinition)
+        .slice(0, 5) ?? [];
+
+      const createViewFieldPromises = defaultFields.map((field, index) => {
+        const viewFieldInput = {
+          id: uuidv4(),
+          viewId: newViewId,
+          fieldMetadataId: field.id,
+          isVisible: true,
+          position: index,
+          size: 150,
+        };
+        return createViewField({ variables: { input: viewFieldInput } });
+      });
+
+      await Promise.all(createViewFieldPromises);
+
+      await refetch();
+      onBack();
+    } catch (err: any) {
+      setErrorMessage(err.message);
+      console.error('Error creating view:', err);
+    } finally {
+      setIsCreating(false);
+    }
   };
 
-  // Hiển thị thông báo lỗi nếu không tìm thấy metadata
   if (!viewObjectMetadata) {
     return (
       <div className="grid gap-4 p-4">
@@ -86,7 +112,6 @@ const CreateViewForm = ({ onBack }: CreateViewFormProps) => {
     );
   }
 
-  // Render form khi metadata tồn tại
   return (
     <div className="grid gap-4">
       <div className="grid grid-cols-4 items-center gap-4">
@@ -119,23 +144,20 @@ const CreateViewForm = ({ onBack }: CreateViewFormProps) => {
           </SelectContent>
         </Select>
       </div>
-      {viewType === 'kanban' && ( // Chỉ hiển thị Stages khi viewType là 'kanban'
+      {viewType === 'kanban' && (
         <div className="grid grid-cols-4 items-center gap-4">
           <Label htmlFor="kanbanField" className="text-right">
             Kanban Field
           </Label>
-          {/* Đây sẽ là Select cho Kanban Field, tạm thời là Input */}
           <Input id="kanbanField" value={kanbanFieldId} onChange={e => setKanbanFieldId(e.target.value)} className="col-span-3" placeholder="Enter Kanban Field ID" />
         </div>
       )}
-      {errorMessage && ( // Hiển thị lỗi nếu có
+      {errorMessage && (
         <p className="text-red-500 text-sm col-span-4 text-center">{errorMessage}</p>
       )}
       <div className="flex justify-end mt-4">
-        <Button type="button" onClick={handleCreateView} disabled={loading}>
-          {' '}
-          {/* Sử dụng type="button" để tránh submit form */}
-          {loading ? 'Creating...' : 'Create'}
+        <Button type="button" onClick={handleCreateView} disabled={isCreating}>
+          {isCreating ? 'Creating...' : 'Create'}
         </Button>
       </div>
     </div>
