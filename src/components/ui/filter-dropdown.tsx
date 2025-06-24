@@ -1,14 +1,18 @@
+import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { HTMLAttributes, PropsWithChildren } from 'react';
+import type { BadgeProps } from '../shadcn-ui/badge';
 import type { ButtonProps } from '../shadcn-ui/button';
 import { cn } from '@/utils/cn';
-import { Icon123, IconChevronRight } from '@tabler/icons-react';
+import { Icon123, IconChevronRight, IconX } from '@tabler/icons-react';
+import { Badge } from '../shadcn-ui/badge';
 import { Button } from '../shadcn-ui/button';
+import HoverItem from './hover-item';
 import IconMapping from './icon-mapping';
 import { SelectorWithIcon } from './selector';
 
 type ElementDefaultProps = HTMLAttributes<HTMLDivElement>;
 
-type FilterButtonProps = {} & ButtonProps & { ref?: React.RefObject<HTMLButtonElement | null> };
+export type FilterButtonProps = {} & ButtonProps & { ref?: React.RefObject<HTMLButtonElement | null> };
 
 export const FilterDropdownButton = ({ ref, children, className, ...props }: FilterButtonProps) => {
   return (<Button size="sm" variant="ghost" className={cn('h-6 gap-1 text-sm', className)} ref={ref} {...props}>{children}</Button>);
@@ -49,4 +53,47 @@ type FilterWrapperScrollProps = {
 
 export const FilterWrapperScroll = ({ className, children }: FilterWrapperScrollProps) => {
   return <div className={cn('max-h-96 p-1 overflow-x-hidden overflow-y-auto custom_scroll', className)}>{children}</div>;
+};
+
+type FilterViewButtonProps = {
+  label?: string;
+  subFieldName?: string;
+  displayValue?: string;
+  direction?: IApplyOneRecordFilter['direction'];
+  icon?: any;
+  onClose?: () => void;
+} & BadgeProps;
+
+export const FilterViewButton = ({ label, subFieldName, displayValue, direction, icon, onClose, className, ...props }: FilterViewButtonProps) => {
+  const isDirection = !!direction;
+  return (
+    <Badge
+      className={cn('h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2 select-none', className)}
+      variant="outline"
+      {...props}
+    >
+      <IconMapping
+        icon={isDirection
+          ? direction === 'asc' ? 'IconArrowUp' : 'IconArrowDown'
+          : icon}
+        size={14}
+      />
+
+      <div className="flex items-center gap-1">
+        <span className="text-sm">
+          {label}
+          {' '}
+          {subFieldName && `/ ${subFieldName}`}
+          {!isDirection && ':'}
+        </span>
+        {!isDirection && <span className="text-sm">{displayValue}</span>}
+      </div>
+      <HoverItem
+        className="p-[2px] rounded flex items-center justify-center hover:bg-[#e2ecfd] !text-current"
+        onClick={() => onClose?.()}
+      >
+        <IconX size={14} />
+      </HoverItem>
+    </Badge>
+  );
 };

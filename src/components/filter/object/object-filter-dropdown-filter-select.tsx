@@ -62,12 +62,13 @@ const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps
                 key={field?.id}
                 className="cursor-pointer"
                 tabIndex={-1}
+                onClick={e => handleClick?.({ field, e, shouldShowSubMenu })}
               >
                 <FilterDropdownMenuItem
                   icon={field?.icon as any}
                   label={field?.label}
                   isChevron={shouldShowSubMenu}
-                  onClick={e => handleClick?.({ field, e, shouldShowSubMenu })}
+
                 />
               </DropdownMenuItem>
             );

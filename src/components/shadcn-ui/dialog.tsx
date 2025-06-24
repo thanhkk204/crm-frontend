@@ -7,6 +7,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 
 import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Button } from './button';
 import { ScrollArea } from './scroll-area';
@@ -197,7 +198,7 @@ const DialogControl = ({
   onlySave,
   ...props
 }: DialogControlProps) => {
-  // const t = useTranslations();
+  const t = useTranslations();
 
   return (
     <DialogFooter className={cn('!space-x-0 gap-2', className)} {...props}>
@@ -207,17 +208,17 @@ const DialogControl = ({
         disabled={isLoading}
         onClick={handleClose}
       >
-        {/* {t('form_action.cancel')} */}
+        {t('form_action.cancel' as any)}
       </Button>
       {!hiddenSubmit && (
         <Button
           type="submit"
-          disabled={disabled}
+          disabled={isLoading}
           // isLoading={disabled !== undefined ? undefined : isLoading}
           form={formId}
           color="primary"
         >
-          {/* {t(isUpdateText ? 'form_action.update' : 'form_action.agree')} */}
+          {t(isUpdateText ? 'form_action.update' : 'form_action.agree' as any)}
         </Button>
       )}
       {onlySave && (
@@ -226,7 +227,7 @@ const DialogControl = ({
           color="primary"
           onClick={handleClose}
         >
-          {/* {t('form_action.save')} */}
+          {t('form_action.save' as any)}
         </Button>
       )}
     </DialogFooter>

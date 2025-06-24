@@ -1,6 +1,7 @@
 'use client';
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
+import type { FilterButtonProps } from '../ui/filter-dropdown';
 import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-filter-provider';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
@@ -13,9 +14,10 @@ import ObjectFilterOperandSelectAndInput from './object/object-filter-operand-se
 
 export type MultipleFiltersDropdownContentProps = {
   fields?: FieldMetadataItem[];
+  buttonProps?: FilterButtonProps;
 } & PropsWithChildren;
 
-const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children }) => {
+const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children, buttonProps }) => {
   const { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter, isSort, handleSetApplyRecordFilter, handleDefaultDirection } = useApplyOneRecordFilterProvider();
   const { isOpen, onOpenChange } = useDisclosure();
 
@@ -35,7 +37,12 @@ const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = 
   return (
     <DropdownMenu open={isOpen} onOpenChange={handleOpenChange} modal={false}>
       <DropdownMenuTrigger asChild>
-        <FilterDropdownButton className={cn(isOpen && 'bg-accent')}>{children}</FilterDropdownButton>
+        <FilterDropdownButton
+          {...buttonProps}
+          className={cn(isOpen && 'bg-accent', buttonProps?.className)}
+        >
+          {children}
+        </FilterDropdownButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         onAnimationEnd={handleAnimationEnd}

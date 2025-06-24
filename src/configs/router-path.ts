@@ -45,4 +45,5 @@ export const routerPath = {
   createFieldObject: '/new-field/select',
   configureFieldObject: '/new-field/configure',
   settingObjects: '/settings/objects',
+  facebook: '/facebook',
 };

@@ -21,11 +21,14 @@ const ApplyOneRecordFilterContext = createContext<ApplyRecordFilterValue>({
 export type ApplyOneRecordFilterProviderProps = PropsWithChildren & {
   onSaveFilter?: (applyOneRecordFilter?: IApplyOneRecordFilter) => void;
   isSort?: boolean;
+  initApplyOneRecordFilter?: IApplyOneRecordFilter;
+  initViewFilter?: IApplyViewFilter;
+  isNoReset?: boolean;
 };
 
-const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({ children, onSaveFilter, isSort }) => {
-  const [applyOneRecordFilter, setApplyOneRecordFilter] = useState<IApplyOneRecordFilter>();
-  const [viewFilter, setViewFilter] = useState<IApplyViewFilter>(ApplyViewFilter.FILTER_INPUT);
+const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({ children, onSaveFilter, isSort, initApplyOneRecordFilter, initViewFilter, isNoReset }) => {
+  const [applyOneRecordFilter, setApplyOneRecordFilter] = useState<IApplyOneRecordFilter | undefined>(initApplyOneRecordFilter);
+  const [viewFilter, setViewFilter] = useState<IApplyViewFilter>(initViewFilter ?? ApplyViewFilter.FILTER_INPUT);
 
   const isViewShowFilter = useCallback((view: IApplyViewFilter) => {
     return viewFilter === view;
@@ -86,9 +89,11 @@ const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({ c
       || (isSort && applyOneRecordFilter?.field)) {
       onSaveFilter?.(applyOneRecordFilter);
     }
-    setApplyOneRecordFilter(undefined);
-    handleSetViewFilter();
-  }, [handleSetViewFilter, isViewShowFilter, onSaveFilter, applyOneRecordFilter, isSort]);
+    if (!isNoReset) {
+      setApplyOneRecordFilter(undefined);
+      handleSetViewFilter();
+    }
+  }, [handleSetViewFilter, isViewShowFilter, onSaveFilter, applyOneRecordFilter, isSort, isNoReset]);
 
   const values = useMemo((): ApplyRecordFilterValue => {
     return { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter, handleSetApplyRecordFilter, isSort: !!isSort, handleDefaultDirection };

@@ -1,12 +1,10 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { Dispatch, FC, SetStateAction } from 'react';
-import { Badge } from '@/components/shadcn-ui/badge';
-import { FilterDropdownButton } from '@/components/ui/filter-dropdown';
-import HoverItem from '@/components/ui/hover-item';
-import IconMapping from '@/components/ui/icon-mapping';
+import { FilterDropdownButton, FilterViewButton } from '@/components/ui/filter-dropdown';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
-import { IconPlus, IconX } from '@tabler/icons-react';
-import { useCallback } from 'react';
+import { IconPlus } from '@tabler/icons-react';
+import { Fragment, useCallback } from 'react';
+import FilterApplyRecordDropdown from '../filter-apply-record-dropdown';
 
 export type ObjectFilterViewsProps = {
   applyRecordFilter?: IApplyOneRecordFilter[];
@@ -46,44 +44,39 @@ const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter, setA
               const field = item?.field;
               const key = `filter-${index}-${field?.id}`;
               const subFieldName = item?.subFieldName;
+              const isDirection = !!item?.direction;
               const newSubFieldName = subFieldName && field
                 ? getCompositeSubFieldLabel(
                     field?.type as any,
                     subFieldName as any,
                   )
                 : '';
-              const isDirection = !!item?.direction;
+              const Comp = isDirection ? Fragment : FilterApplyRecordDropdown;
 
               return (
-                <Badge
+                <Comp
                   key={key}
-                  className="h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2 select-none"
-                  variant="outline"
-                  onClick={() => handleSortFiler(item?.id ?? '')}
+                  {...(!isDirection && {
+                    initViewFilter: 'FILTER_END',
+                    initApplyOneRecordFilter: item,
+                    setApplyRecordFilter,
+                    buttonProps: {
+                      className: 'px-0',
+                    },
+                    isSort: isDirection,
+                    isNoReset: true,
+                  })}
                 >
-                  <IconMapping
-                    icon={isDirection
-                      ? item?.direction === 'asc' ? 'IconArrowUp' : 'IconArrowDown'
-                      : field?.icon as any}
-                    size={14}
+                  <FilterViewButton
+                    label={field?.label}
+                    icon={field?.icon}
+                    subFieldName={newSubFieldName}
+                    displayValue={item?.displayValue}
+                    direction={item?.direction}
+                    onClose={() => handleRemoveApplyFilter(item?.id)}
+                    onClick={() => isDirection && handleSortFiler(item?.id ?? '')}
                   />
-
-                  <div className="flex items-center gap-1">
-                    <span className="text-sm">
-                      {field?.label}
-                      {' '}
-                      {newSubFieldName ? `/ ${newSubFieldName}` : undefined}
-                      {!isDirection && ':'}
-                    </span>
-                    {!isDirection && <span>{item?.displayValue}</span>}
-                  </div>
-                  <HoverItem
-                    className="p-[2px] rounded flex items-center justify-center hover:bg-[#e2ecfd] !text-current"
-                    onClick={() => handleRemoveApplyFilter(item?.id)}
-                  >
-                    <IconX size={14} />
-                  </HoverItem>
-                </Badge>
+                </Comp>
               );
             })}
 
