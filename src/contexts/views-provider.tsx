@@ -50,6 +50,23 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useViews = () => use(ViewsContext);
+export const useViews = () => {
+  const context = use(ViewsContext);
+  const { isWorkspaceActive } = useAuth();
+  const { handleFindObjItems } = useObjectItemsProvider();
+  const findAllViewsOperationSignature = findAllViewsOperationSignatureFactory({
+    objectMetadataItem: handleFindObjItems(
+      CoreObjectNameSingular.View,
+    ),
+  });
+  const { refetch } = useFindManyRecords({
+    objectNameSingular: CoreObjectNameSingular.View,
+    filter: findAllViewsOperationSignature.variables.filter,
+    recordGqlFields: findAllViewsOperationSignature.fields,
+    skip: !isWorkspaceActive,
+  });
+
+  return { ...context, refetch };
+};
 
 export default ViewsProvider;
