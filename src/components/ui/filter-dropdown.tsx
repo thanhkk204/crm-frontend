@@ -1,9 +1,10 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import type { HTMLAttributes, PropsWithChildren } from 'react';
+import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
 import type { BadgeProps } from '../shadcn-ui/badge';
 import type { ButtonProps } from '../shadcn-ui/button';
+import type { IconMappingProps } from './icon-mapping';
 import { cn } from '@/utils/cn';
-import { Icon123, IconChevronRight, IconX } from '@tabler/icons-react';
+import { Icon123, IconChevronLeft, IconChevronRight, IconX } from '@tabler/icons-react';
 import { Badge } from '../shadcn-ui/badge';
 import { Button } from '../shadcn-ui/button';
 import HoverItem from './hover-item';
@@ -15,14 +16,13 @@ type ElementDefaultProps = HTMLAttributes<HTMLDivElement>;
 export type FilterButtonProps = {} & ButtonProps & { ref?: React.RefObject<HTMLButtonElement | null> };
 
 export const FilterDropdownButton = ({ ref, children, className, ...props }: FilterButtonProps) => {
-  return (<Button size="sm" variant="ghost" className={cn('h-6 gap-1 text-sm', className)} ref={ref} {...props}>{children}</Button>);
+  return (<Button size="sm" variant="ghost" className={cn('h-6 gap-1 text-sm select-none', className)} ref={ref} {...props}>{children}</Button>);
 };
 
 type FilterDropdownMenuItemProps = {
-  icon?: string;
   label?: string;
   isChevron?: boolean;
-} & ElementDefaultProps;
+} & ElementDefaultProps & Pick<IconMappingProps, 'icon'>;
 
 export const FilterDropdownMenuItem = ({ icon, label, isChevron, ...props }: FilterDropdownMenuItemProps) => {
   return (
@@ -95,5 +95,21 @@ export const FilterViewButton = ({ label, subFieldName, displayValue, direction,
         <IconX size={14} />
       </HoverItem>
     </Badge>
+  );
+};
+
+type FilterBackButtonHeaderProps = {
+  onBack?: () => void;
+  label?: string;
+} & HTMLAttributes<HTMLDivElement>;
+
+export const FilterBackButtonHeader: FC<FilterBackButtonHeaderProps> = ({ onBack, label, className, ...props }) => {
+  return (
+    <div className={cn('flex items-center gap-2 h-7', className)} {...props}>
+      <HoverItem className="rounded p-1 text-999999" onClick={onBack}>
+        <IconChevronLeft size={16} />
+      </HoverItem>
+      <span className="select-none">{label}</span>
+    </div>
   );
 };

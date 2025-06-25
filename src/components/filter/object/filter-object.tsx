@@ -12,6 +12,7 @@ import { useFilterableFieldMetadataItems } from '@/hooks/workspace/use-filterabl
 import { IconArrowLeft, IconChevronDown, IconLayoutKanban, IconList, IconLock, IconPlus, IconTable } from '@tabler/icons-react';
 import { useMemo, useState } from 'react';
 import FilterApplyRecordDropdown from '../filter-apply-record-dropdown';
+import FilterOptionsDropDown from '../filter-options-dropdown';
 import CreateViewForm from './create-view-form';
 import EditViewForm from './edit-view-form';
 import ObjectFilterViews from './object-filter-views';
@@ -154,7 +155,7 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
             Sort
           </FilterApplyRecordDropdown>
 
-          <FilterDropdownButton>Options</FilterDropdownButton>
+          <FilterOptionsDropDown />
         </div>
       </div>
 

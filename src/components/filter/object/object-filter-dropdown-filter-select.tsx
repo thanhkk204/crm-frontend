@@ -46,7 +46,7 @@ const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps
           data-tabindex
           tabIndex={0}
           placeholder="Search fields"
-          className="rounded-none border-0 text-333333 shadow-none py-0 px-3 h-7"
+          className="rounded-none border-0 text-333333 shadow-none py-0 px-3 h-7 placeholder-shown:text-sm"
           startContent={<></>}
           onChangeValue={value => setSearch(value)}
           autoFocus

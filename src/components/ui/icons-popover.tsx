@@ -23,6 +23,7 @@ const iconPopoverVariants = cva(
     variants: {
       size: {
         sm: 'size-6',
+        sma: 'size-7',
         base: 'size-8',
       },
     },

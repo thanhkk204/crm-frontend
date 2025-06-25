@@ -3,7 +3,7 @@ import type { FC, PropsWithChildren } from 'react';
 import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { useMemo } from 'react';
 
-type IconMappingProps = {
+export type IconMappingProps = {
   icon?: keyof typeof SidebarIconMapping;
 } & Omit<IDefaultIcon, 'ref'> & PropsWithChildren;
 

@@ -2,14 +2,12 @@ import type { ApplyRecordFilterValue } from '@/types/fields/apply-record-filter'
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC, MouseEvent } from 'react';
 import { DropdownMenuItem, DropdownMenuLabel } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
-import HoverItem from '@/components/ui/hover-item';
+import { FilterBackButtonHeader, FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
 import { isCompositeFieldTypeSubFieldsFilterable } from '@/helpers/filter/is-composite-field-type-filterable';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
 import { getFilterableFieldTypeLabel } from '@/utils/fields/get-filterable-field-type-label';
 import { getSettingCompositeFieldTypeConfig } from '@/utils/fields/get-setting-composite-field-type-config';
 import { isDefined } from '@/utils/isDefined';
-import { IconChevronLeft } from '@tabler/icons-react';
 import { useCallback, useMemo } from 'react';
 
 export type ObjectFilterDropdownFilterSelectCompositeFieldSubMenuProps = Pick<ApplyRecordFilterValue, 'handleClick' | 'handleClearFilter'> & {
@@ -37,12 +35,7 @@ const ObjectFilterDropdownFilterSelectCompositeFieldSubMenu: FC<ObjectFilterDrop
   return (
     <>
       <DropdownMenuLabel className="p-1 border-b">
-        <div className="flex items-center gap-2 h-7">
-          <HoverItem className="rounded p-1 text-999999" onClick={handleClearFilter}>
-            <IconChevronLeft size={16} />
-          </HoverItem>
-          <span className="select-none">{label}</span>
-        </div>
+        <FilterBackButtonHeader onBack={handleClearFilter} label={label} />
       </DropdownMenuLabel>
 
       <FilterWrapperScroll>
