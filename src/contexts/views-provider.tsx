@@ -4,16 +4,18 @@ import type { FC, PropsWithChildren } from 'react';
 import { findAllViewsOperationSignatureFactory } from '@/helpers/operation-signatures/find-all-views-operation-signature-factory';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import { createContext, use, useMemo } from 'react';
+import { createContext, use, useCallback, useMemo } from 'react';
 import { useAuth } from './auth-provider';
 import { useObjectItemsProvider } from './object-items-provider';
 
 export type ViewsValues = {
   views: View[];
+  handleFindViewByObjectItem: (objectId?: string) => View | undefined;
 };
 
 const ViewsContext = createContext<ViewsValues>({
   views: [],
+  handleFindViewByObjectItem: () => undefined,
 });
 
 const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
@@ -38,9 +40,13 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
     });
   }, [data]);
 
-  const values = useMemo(() => {
-    return { views: views ?? [] };
+  const handleFindViewByObjectItem = useCallback((objectId?: string) => {
+    return views?.find(view => view?.objectMetadataId === objectId);
   }, [views]);
+
+  const values = useMemo(() => {
+    return { views: views ?? [], handleFindViewByObjectItem };
+  }, [views, handleFindViewByObjectItem]);
 
   return (
     <ViewsContext value={values}>

@@ -2,6 +2,7 @@
 import type {
   TooltipContentProps,
   TooltipProviderProps,
+  TooltipProps as TooltipShadcnProps,
 } from '@radix-ui/react-tooltip';
 import type { FC, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
@@ -17,6 +18,7 @@ export type TooltipsProps = {
   contentProps?: Omit<TooltipContentProps, 'children'>;
   disabled?: boolean;
   classNameTrigger?: string;
+  tooltipProps?: Omit<TooltipShadcnProps, 'children'>;
 } & TooltipProviderProps;
 
 const Tooltip: FC<TooltipsProps> = ({
@@ -25,11 +27,12 @@ const Tooltip: FC<TooltipsProps> = ({
   contentProps,
   disabled,
   classNameTrigger,
+  tooltipProps,
   ...props
 }) => {
   return (
     <TooltipProvider {...props}>
-      <TooltipShadcn>
+      <TooltipShadcn {...tooltipProps}>
         <TooltipTrigger asChild>
           <div
             data-disabled={disabled}

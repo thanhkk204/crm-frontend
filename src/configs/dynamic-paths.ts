@@ -12,4 +12,6 @@ export const dynamicPaths = {
 
   settingObjects: joinPathParent(routerPath.settingsObjects, '_'),
   settingObjectsField: joinPathParent(routerPath.settingsObjects, '_', '_'),
+
+  objectView: joinPathParent(routerPath.objects, `_?viewId=_`),
 };

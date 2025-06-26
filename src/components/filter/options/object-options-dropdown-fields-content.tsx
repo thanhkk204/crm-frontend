@@ -3,57 +3,60 @@ import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/
 import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon } from '@/components/ui/selector';
+import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
+import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
+import { useUpdateViewField } from '@/services/client/metadata/use-update-view-field';
+import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
 
 const ObjectOptionsDropdownFieldsContent = () => {
+  const { visibleFields } = useObjectOptionsDropdownViewProvider();
+  const { handleUpdateRecord } = useUpdateViewField();
+
+  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Fields" />
+        <FilterBackButtonHeader label="Fields" onBack={handleConentChange} />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="p-1">
-        <DropdownMenuItem className="flex items-center justify-between gap-1 group cursor-grab">
-          <div className="flex items-center gap-1">
-            <IconGripVertical size={16} className="text-999999" />
-            <SelectorWithIcon icon={<IconMapping icon="IconUser" size={16} />} title="Name" />
-          </div>
-          <HoverItem className="rounded p-1  cursor-pointer">
-            <IconEyeOff
-              size={16}
-              className="opacity-0 invisible text-666666 group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
-            />
-          </HoverItem>
-        </DropdownMenuItem>
+        {visibleFields?.map((field) => {
+          return (
+            <DropdownMenuItem
+              key={field?.id}
+              className="flex items-center justify-between gap-1 group cursor-grab"
+              disabled={field?.isLabelIdentifier}
+            >
+              <div className="flex items-center gap-1">
+                <IconGripVertical size={16} className="text-999999" />
+                <SelectorWithIcon icon={<IconMapping icon={field?.icon as any} size={16} />} title={field?.label} />
+              </div>
 
-        <DropdownMenuItem className="flex items-center justify-between gap-1 group cursor-grab">
-          <div className="flex items-center gap-1">
-            <IconGripVertical size={16} className="text-999999" />
-            <SelectorWithIcon icon={<IconMapping icon="IconUser" size={16} />} title="Name" />
-          </div>
-          <HoverItem className="rounded p-1  cursor-pointer">
-            <IconEyeOff
-              size={16}
-              className="opacity-0 invisible text-666666 group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
-            />
-          </HoverItem>
-        </DropdownMenuItem>
+              {!field?.isLabelIdentifier && (
+                <HoverItem
+                  className="rounded p-1  cursor-pointer"
+                  onClick={(e) => {
+                    field?.viewFieldId && handleUpdateRecord(field?.viewFieldId, { position: field?.position, isVisible: false, size: field?.size });
+                    e.preventDefault();
+                  }}
+                >
+                  <IconEyeOff
+                    size={16}
+                    className="opacity-0 invisible text-666666 group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
+                  />
+                </HoverItem>
+              )}
 
-        <DropdownMenuItem className="flex items-center justify-between gap-1 group cursor-grab">
-          <div className="flex items-center gap-1">
-            <IconGripVertical size={16} className="text-999999" />
-            <SelectorWithIcon icon={<IconMapping icon="IconUser" size={16} />} title="Name" />
-          </div>
-          <HoverItem className="rounded p-1  cursor-pointer">
-            <IconEyeOff
-              size={16}
-              className="opacity-0 invisible text-666666 group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
-            />
-          </HoverItem>
-        </DropdownMenuItem>
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuGroup>
       <DropdownMenuSeparator className="my-0" />
-      <DropdownMenuItem className="m-1">
+      <DropdownMenuItem
+        className="m-1"
+        onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.HIDDEN_FIELDS, e)}
+      >
         <FilterDropdownMenuItem
           icon="IconEyeOff"
           label="Hidden Fields"

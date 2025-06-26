@@ -6,6 +6,7 @@ import type { ObjectFilterViewsProps } from './object-filter-views';
 import { Button } from '@/components/shadcn-ui/button'; // Import Button
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterDropdownButton } from '@/components/ui/filter-dropdown';
+import ObjectOptionsDropdownViewProvider from '@/contexts/object-options-dropdown-view-provider';
 import { useViews } from '@/contexts/views-provider';
 import { useAvailableFieldMetadataItemsForSort } from '@/hooks/fields/use-available-field-metadata-items-for-sort';
 import { useFilterableFieldMetadataItems } from '@/hooks/workspace/use-filterable-field-metadata-items';
@@ -155,7 +156,10 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
             Sort
           </FilterApplyRecordDropdown>
 
-          <FilterOptionsDropDown />
+          <ObjectOptionsDropdownViewProvider objectMetadataItem={objectMetadataItem}>
+            <FilterOptionsDropDown />
+          </ObjectOptionsDropdownViewProvider>
+
         </div>
       </div>
 

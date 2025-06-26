@@ -1,4 +1,3 @@
-import type { TAG_LIGHT } from '@/constants/tag-light';
 import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
 import { cn } from '@/utils/cn';
 import { getBackgroundAndColor } from '@/utils/fields/get-background-color';
@@ -7,7 +6,7 @@ export type TagProps = {
   preventShrink?:
   boolean;
   preventPadding?: boolean;
-  color?: keyof typeof TAG_LIGHT;
+  color?: string;
   className?: HTMLAttributes<HTMLElement>;
 } & PropsWithChildren;
 

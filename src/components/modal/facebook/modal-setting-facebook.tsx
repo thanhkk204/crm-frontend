@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 type ModalSettingFacebookProps = {} & IModalDefaultProps;
 
 const ModalSettingFacebook: FC<ModalSettingFacebookProps> = ({ open, onClose }) => {
-  const { data, loading: isLoadingSetting } = useGetFaceBookSettingQuery({ skip: open });
+  const { data, loading: isLoadingSetting } = useGetFaceBookSettingQuery({ skip: !open });
   const formId = useId();
   const [setFacebookSetting, { loading }] = useSetFaceBookSettingMutation();
   const formik = useFormik({

@@ -1,4 +1,5 @@
 export * from './use-cookie-server';
+export * from './use-copy';
 export * from './use-disclosure';
 export * from './use-init-modal';
 export * from './use-input-debounced';

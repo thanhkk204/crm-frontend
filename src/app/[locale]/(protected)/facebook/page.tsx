@@ -1,4 +1,5 @@
 'use client';
+import ButtonActionConnectFacebook from '@/components/button-actions/button-action-connect-facebook';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Paper } from '@/components/ui/paper';
@@ -16,10 +17,9 @@ const FacebookPage = () => {
         <h2 className="text-xl font-bold flex items-center gap-2">
           Facebook
         </h2>
-
         <div className="flex items-center gap-3">
           <Button onClick={onOpen}>Cài đặt</Button>
-          <Button>Kết nối tài khoản</Button>
+          <ButtonActionConnectFacebook />
         </div>
       </div>
 

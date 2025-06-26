@@ -219,6 +219,7 @@ import {
   IconMoon,
   IconMouse2,
   IconNorthStar,
+  IconNote,
   IconNoteOff,
   IconNotes,
   IconNumber9,
@@ -276,6 +277,7 @@ import {
   IconSquareKey,
   IconSquareRoundedCheck,
   IconSquareRoundedX,
+  IconStars,
   IconStatusChange,
   IconStepInto,
   IconSun,
@@ -638,4 +640,6 @@ export const SidebarIconMapping = {
   IconABOff,
   IconBrandWhatsapp,
   Icon123,
+  IconStars,
+  IconNote,
 };

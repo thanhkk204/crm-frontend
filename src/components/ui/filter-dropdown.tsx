@@ -4,7 +4,7 @@ import type { BadgeProps } from '../shadcn-ui/badge';
 import type { ButtonProps } from '../shadcn-ui/button';
 import type { IconMappingProps } from './icon-mapping';
 import { cn } from '@/utils/cn';
-import { Icon123, IconChevronLeft, IconChevronRight, IconX } from '@tabler/icons-react';
+import { Icon123, IconChevronLeft, IconX } from '@tabler/icons-react';
 import { Badge } from '../shadcn-ui/badge';
 import { Button } from '../shadcn-ui/button';
 import HoverItem from './hover-item';
@@ -22,16 +22,17 @@ export const FilterDropdownButton = ({ ref, children, className, ...props }: Fil
 type FilterDropdownMenuItemProps = {
   label?: string;
   isChevron?: boolean;
+  iconChevron?: IconMappingProps['icon'];
 } & ElementDefaultProps & Pick<IconMappingProps, 'icon'>;
 
-export const FilterDropdownMenuItem = ({ icon, label, isChevron, ...props }: FilterDropdownMenuItemProps) => {
+export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, ...props }: FilterDropdownMenuItemProps) => {
   return (
     <div
       className="cursor-pointer text-999999 flex items-center justify-between gap-3 w-full"
       {...props}
     >
       <SelectorWithIcon
-        className="flex-1"
+        className={cn('flex-1 [&>span]:flex-1', isChevron && 'w-[calc(100%-28px)]')}
         icon={(
           <IconMapping
             icon={icon as any}
@@ -42,7 +43,13 @@ export const FilterDropdownMenuItem = ({ icon, label, isChevron, ...props }: Fil
         )}
         title={label}
       />
-      {isChevron && <IconChevronRight className="text-999999" size={16} />}
+      {isChevron && (
+        <IconMapping
+          icon={iconChevron ?? 'IconChevronRight'}
+          size={16}
+          className="flex-shrink-0"
+        />
+      )}
     </div>
   );
 };

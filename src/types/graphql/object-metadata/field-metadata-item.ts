@@ -4,6 +4,7 @@ import type {
   RelationDefinition,
   RelationDefinitionType,
 } from '@/generated-metadata/graphql';
+import type { ViewField } from '@/generated/graphql';
 
 export type FieldMetadataItemOption = {
   color?: any;
@@ -37,3 +38,8 @@ export type FieldMetadataItem = Omit<
   settings?: any;
   isLabelSyncedWithName?: boolean | null;
 };
+
+export type FieldMetadataItemView = {
+  viewFieldId?: string;
+  isLabelIdentifier?: boolean;
+} & Pick<ViewField, 'viewId' | 'isVisible' | 'position' | 'size'> & FieldMetadataItem;

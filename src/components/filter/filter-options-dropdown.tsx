@@ -1,4 +1,5 @@
 'use client';
+import ObjectOptionsDropdownViewContentProvider from '@/contexts/object-options-dropdown-view-content-provider';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../shadcn-ui/dropdown-menu';
@@ -15,10 +16,12 @@ const FilterOptionsDropDown = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="min-w-52 p-0"
+        className="w-52 p-0"
         onCloseAutoFocus={e => e.preventDefault()}
       >
-        <ObjectOptionsDropdownContent />
+        <ObjectOptionsDropdownViewContentProvider>
+          <ObjectOptionsDropdownContent />
+        </ObjectOptionsDropdownViewContentProvider>
       </DropdownMenuContent>
     </DropdownMenu>
   );

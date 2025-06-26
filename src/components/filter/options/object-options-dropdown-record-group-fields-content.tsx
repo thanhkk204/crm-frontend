@@ -19,7 +19,7 @@ const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
         startContent={<></>}
       />
       <DropdownMenuSeparator className="my-0" />
-      <DropdownMenuGroup className="p-1">
+      <DropdownMenuGroup className="p-1 space-y-1">
         <HoverItem active className="rounded p-1 flex justify-between items-center cursor-pointer text-666666">
           <span className="text-sm">None</span>
           <IconCheck size={16} />
