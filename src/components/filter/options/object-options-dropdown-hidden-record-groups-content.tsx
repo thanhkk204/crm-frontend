@@ -5,15 +5,15 @@ import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/
 import HoverItem from '@/components/ui/hover-item';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
+import { useUpdateViewGroup } from '@/services/client/metadata/use-update-view-group';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { cn } from '@/utils/cn';
 import { IconEye, IconGripVertical } from '@tabler/icons-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
   const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
-  const { view, objectMetadataItem } = useObjectOptionsDropdownViewProvider();
-  const currentField = useMemo(() => (objectMetadataItem?.fields ?? [])?.find(field => field?.id === view?.kanbanFieldMetadataId), [view?.kanbanFieldMetadataId, objectMetadataItem?.fields]);
+  const { view, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
   const hiddenGroupFields = useMemo(() => {
     return (view?.viewGroups?.edges ?? [])?.reduce((total, current) => {
       const newCurrent = current?.node as ViewGroupCreateInput;
@@ -23,6 +23,14 @@ const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
       return total;
     }, [] as ViewGroupCreateInput[]);
   }, [view?.viewGroups?.edges]);
+  const { handleUpdateRecord } = useUpdateViewGroup();
+
+  useEffect(() => {
+    if (hiddenGroupFields?.length <= 0) {
+      handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS);
+    }
+  }, [hiddenGroupFields?.length, handleConentChange]);
+
   return (
     <div>
       <DropdownMenuLabel className="p-1">
@@ -32,7 +40,7 @@ const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="p-1">
         {hiddenGroupFields?.map((item) => {
-          const viewGroup = currentField?.options?.find(option => item?.fieldValue === option?.value);
+          const viewGroup = recordGroupFieldMetadata?.options?.find(option => item?.fieldValue === option?.value);
           return (
             <DropdownMenuItem
               key={item?.id}
@@ -49,6 +57,13 @@ const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
 
               <HoverItem
                 className="rounded p-1  cursor-pointer"
+                onClick={(e) => {
+                  item?.id && handleUpdateRecord(item?.id, {
+                    isVisible: true,
+                    position: item?.position ?? 0,
+                  });
+                  e.preventDefault();
+                }}
               >
                 <IconEye
                   size={16}

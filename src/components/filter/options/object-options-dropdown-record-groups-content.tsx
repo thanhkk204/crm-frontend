@@ -4,16 +4,18 @@ import { SelectDisplay } from '@/components/settings/fields/display/select-displ
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
 import HoverItem from '@/components/ui/hover-item';
+import { OptionsRecordGroup } from '@/configs/options/object-options';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
+import { useUpdateViewGroup } from '@/services/client/metadata/use-update-view-group';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { cn } from '@/utils/cn';
+import { jointLabelOption } from '@/utils/functions';
 import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
 import { useMemo } from 'react';
 
 const ObjectOptionsDropdownRecordGroupsContent = () => {
-  const { view, objectMetadataItem } = useObjectOptionsDropdownViewProvider();
-  const currentField = useMemo(() => (objectMetadataItem?.fields ?? [])?.find(field => field?.id === view?.kanbanFieldMetadataId), [view?.kanbanFieldMetadataId, objectMetadataItem?.fields]);
+  const { view, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
   const { isShowFieldHidden, visibleGroupFields } = useMemo(() => {
     return (view?.viewGroups?.edges ?? [])?.reduce((total, current) => {
       const newCurrent = current?.node as ViewGroupCreateInput;
@@ -25,7 +27,11 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
       return total;
     }, { isShowFieldHidden: false, visibleGroupFields: [] } as { isShowFieldHidden: boolean; visibleGroupFields: ViewGroupCreateInput[] });
   }, [view?.viewGroups?.edges]);
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleConentChange, objectContent, handleObjectContentChange } = useObjectOptionsDropdownViewContentProvider();
+  const isHidenEmptyGroup = objectContent?.isHidenEmptyGroup;
+  const currentSort = useMemo(() => OptionsRecordGroup?.find(obj => obj?.value === objectContent?.sort), [objectContent?.sort]);
+  const { handleUpdateRecord } = useUpdateViewGroup();
+
   return (
     <div>
       <DropdownMenuLabel className="p-1">
@@ -40,7 +46,7 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
         >
           <FilterDropdownMenuItem
             icon="IconLayoutList"
-            label="Group by · Kaban"
+            label={jointLabelOption('Group by', 'Kaban')}
             isChevron
           />
         </DropdownMenuItem>
@@ -50,59 +56,75 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
         >
           <FilterDropdownMenuItem
             icon="IconSortDescending"
-            label="Sort · Manual"
+            label={jointLabelOption('Sort', currentSort?.label)}
             isChevron
           />
         </DropdownMenuItem>
 
-        <DropdownMenuItem>
+        <DropdownMenuItem
+          onClick={e => handleObjectContentChange({
+            isHidenEmptyGroup: !isHidenEmptyGroup,
+          }, e)}
+        >
           <FilterDropdownMenuItem
             icon="IconCircleOff"
             label="Hide empty groups"
           />
-          <SwitchField />
+          <SwitchField checked={isHidenEmptyGroup} />
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator className="my-0" />
 
-      <DropdownMenuGroup>
-        <DropdownMenuLabel className="p-0 w-full">
-          <span className="text-b3b3b3 bg-[#00000005] font-semibold py-1 px-2 text-xs w-full inline-block">Visible groups</span>
-        </DropdownMenuLabel>
+      {!isHidenEmptyGroup && (
+        <>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="p-0 w-full">
+              <span className="text-b3b3b3 bg-[#00000005] font-semibold py-1 px-2 text-xs w-full inline-block">Visible groups</span>
+            </DropdownMenuLabel>
 
-        {visibleGroupFields?.map((item) => {
-          const viewGroup = currentField?.options?.find(option => item?.fieldValue === option?.value);
-          return (
-            <DropdownMenuItem
-              key={item?.id}
-              className="flex items-center justify-between gap-1 group cursor-grab"
-            >
-              <div className="flex items-center gap-1">
-                <IconGripVertical size={16} className="text-999999" />
-                <div
-                  className={cn(!viewGroup?.label && 'border rounded border-dashed')}
+            {visibleGroupFields?.map((item) => {
+              const viewGroup = recordGroupFieldMetadata?.options?.find(option => item?.fieldValue === option?.value);
+              return (
+                <DropdownMenuItem
+                  key={item?.id}
+                  className="flex items-center justify-between gap-1 group cursor-grab"
                 >
-                  <SelectDisplay color={viewGroup?.color} label={viewGroup?.label ?? 'No Value'} />
-                </div>
-              </div>
+                  <div className="flex items-center gap-1">
+                    <IconGripVertical size={16} className="text-999999" />
+                    <div
+                      className={cn(!viewGroup?.label && 'border rounded border-dashed')}
+                    >
+                      <SelectDisplay color={viewGroup?.color} label={viewGroup?.label ?? 'No Value'} />
+                    </div>
+                  </div>
 
-              <HoverItem
-                className="rounded p-1  cursor-pointer"
-              >
-                <IconEyeOff
-                  size={16}
-                  className="opacity-0 invisible text-666666 group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
-                />
-              </HoverItem>
+                  <HoverItem
+                    className="rounded p-1 cursor-pointer"
+                    onClick={(e) => {
+                      item?.id && handleUpdateRecord(item?.id, {
+                        isVisible: false,
+                        position: item?.position ?? 0,
+                      });
+                      e.preventDefault();
+                    }}
+                  >
+                    <IconEyeOff
+                      size={16}
+                      className="opacity-0 invisible text-666666 group-hover:opacity-100 group-hover:visible transition-opacity duration-200"
+                    />
+                  </HoverItem>
 
-            </DropdownMenuItem>
-          );
-        })}
-      </DropdownMenuGroup>
+                </DropdownMenuItem>
+              );
+            })}
+          </DropdownMenuGroup>
+
+          <DropdownMenuSeparator className="my-0" />
+        </>
+      )}
 
       {isShowFieldHidden && (
         <>
-          <DropdownMenuSeparator className="my-0" />
           <DropdownMenuItem
             className="m-1"
             onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.HIDDEN_RECORD_GROUPS, e)}
@@ -115,7 +137,6 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
           </DropdownMenuItem>
         </>
       )}
-
     </div>
   );
 };

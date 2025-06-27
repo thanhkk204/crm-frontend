@@ -12,8 +12,8 @@ import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
 const ObjectOptionsDropdownFieldsContent = () => {
   const { visibleFields } = useObjectOptionsDropdownViewProvider();
   const { handleUpdateRecord } = useUpdateViewField();
-
   const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+
   return (
     <div>
       <DropdownMenuLabel className="p-1">
@@ -29,8 +29,19 @@ const ObjectOptionsDropdownFieldsContent = () => {
               disabled={field?.isLabelIdentifier}
             >
               <div className="flex items-center gap-1">
-                <IconGripVertical size={16} className="text-999999" />
-                <SelectorWithIcon icon={<IconMapping icon={field?.icon as any} size={16} />} title={field?.label} />
+                <IconGripVertical
+                  size={16}
+                  className="text-999999"
+                />
+                <SelectorWithIcon
+                  icon={(
+                    <IconMapping
+                      icon={field?.icon as any}
+                      size={16}
+                    />
+                  )}
+                  title={field?.label}
+                />
               </div>
 
               {!field?.isLabelIdentifier && (

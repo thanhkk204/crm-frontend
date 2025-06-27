@@ -6,6 +6,7 @@ import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-
 import { useUpdateView } from '@/services/client/metadata/use-update-view';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { ViewOpenRecordInType } from '@/types/views';
+import { jointLabelOption } from '@/utils/functions';
 
 const layoutDropdown = [
   {
@@ -69,9 +70,7 @@ const ObjectOptionsDropdownLayoutContent = () => {
         >
           <FilterDropdownMenuItem
             icon={isSidePanel ? 'IconLayoutSidebarRight' : 'IconLayoutNavbar'}
-            label={`Open in · ${isSidePanel
-              ? `Side Panel`
-              : `Record Page`}`}
+            label={jointLabelOption('Open in', isSidePanel ? 'Side Panel' : 'Record Page')}
             isChevron
           />
         </DropdownMenuItem>
@@ -83,7 +82,7 @@ const ObjectOptionsDropdownLayoutContent = () => {
             >
               <FilterDropdownMenuItem
                 icon="IconLayoutList"
-                label="Group · Kaban"
+                label={jointLabelOption('Group', 'Kaban')}
                 isChevron
               />
             </DropdownMenuItem>

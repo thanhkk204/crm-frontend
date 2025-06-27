@@ -20,6 +20,7 @@ type ObjectOptionsDropdownViewProviderProps = {
 type ObjectOptionsDropdownViewProviderValue = {
   view?: View;
   countVisibleFields: number;
+  recordGroupFieldMetadata?: FieldMetadataItem;
 } & Pick<ObjectOptionsDropdownViewProviderProps, 'objectMetadataItem'> & ViewObjectOption;
 
 type ViewObjectOption = { visibleFields: FieldMetadataItemView[]; hiddenFields: FieldMetadataItemView[] };
@@ -28,6 +29,9 @@ const ObjectOptionsDropdownViewProvider: FC<ObjectOptionsDropdownViewProviderPro
   const { handleFindViewByObjectItem } = useViews();
   const view = useMemo(() => handleFindViewByObjectItem(objectMetadataItem?.id), [handleFindViewByObjectItem, objectMetadataItem]);
   const { filterableFieldMetadataItems } = useFilterableFieldMetadataItems(objectMetadataItem?.id ?? '');
+  const recordGroupFieldMetadata = useMemo(() => {
+    return filterableFieldMetadataItems?.find(item => item?.id === view?.kanbanFieldMetadataId, []);
+  }, [view, filterableFieldMetadataItems]);
 
   const viewFields = useMemo(() => {
     const viewFields = view?.viewFields?.edges?.map(edge => edge.node) || [];
@@ -61,8 +65,9 @@ const ObjectOptionsDropdownViewProvider: FC<ObjectOptionsDropdownViewProviderPro
       objectMetadataItem,
       ...viewFields,
       countVisibleFields: viewFields?.visibleFields?.length ?? 0,
+      recordGroupFieldMetadata,
     };
-  }, [view, objectMetadataItem, viewFields]);
+  }, [view, objectMetadataItem, viewFields, recordGroupFieldMetadata]);
   return (<ObjectOptionsDropdownViewContext value={values}>{children}</ObjectOptionsDropdownViewContext>);
 };
 

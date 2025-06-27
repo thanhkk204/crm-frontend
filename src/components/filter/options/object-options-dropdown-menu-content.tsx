@@ -6,15 +6,21 @@ import IconsPopover from '@/components/ui/icons-popover';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
+import { ViewKeyEnum } from '@/generated/graphql';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
+import { capitalize } from '@/utils/capitalize';
+import { jointLabelOption } from '@/utils/functions';
 import { getBaseUrl } from '@/utils/helpers';
+import { isDefined } from '@/utils/isDefined';
 import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { useMemo } from 'react';
 
 const ObjectOptionsDropdownMenuContent = () => {
-  const { view, countVisibleFields, objectMetadataItem } = useObjectOptionsDropdownViewProvider();
+  const { view, countVisibleFields, objectMetadataItem, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
   const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
   const urlTextView = useMemo(() => joinPathParent(getBaseUrl(), formatReplaceKey(dynamicPaths.objectView, objectMetadataItem?.namePlural ?? '', view?.id)), [objectMetadataItem, view?.id]);
+  const labelGroupField = recordGroupFieldMetadata?.label;
+  const isDefaultView = view?.key === ViewKeyEnum.INDEX;
 
   return (
     <>
@@ -31,7 +37,7 @@ const ObjectOptionsDropdownMenuContent = () => {
       <DropdownMenuItem className="m-1" onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.LAYOUT, e)}>
         <FilterDropdownMenuItem
           icon="IconTable"
-          label={`Layout · ${view?.type}`}
+          label={jointLabelOption('Layout', capitalize(view?.type ?? ''))}
           isChevron
         />
       </DropdownMenuItem>
@@ -41,16 +47,23 @@ const ObjectOptionsDropdownMenuContent = () => {
         <DropdownMenuItem onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.FIELDS, e)}>
           <FilterDropdownMenuItem
             icon="IconListDetails"
-            label={`Fields · ${countVisibleFields} shown`}
+            label={jointLabelOption('Fields', `${countVisibleFields} shown`)}
             isChevron
           />
         </DropdownMenuItem>
 
-        <DropdownMenuItem onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS, e)}>
+        <DropdownMenuItem
+          disabled={isDefaultView}
+          onClick={e => handleConentChange(isDefined(recordGroupFieldMetadata)
+            ? CONTENT_TYPE_OPTIONS.RECORD_GROUPS
+            : CONTENT_TYPE_OPTIONS.RECORD_GROUPS_FIELDS, e)}
+          className="truncate"
+        >
           <FilterDropdownMenuItem
+            className="truncate [&>div]:truncate"
             icon="IconLayoutList"
-            label="Group"
-            isChevron
+            label={jointLabelOption('Group', isDefaultView ? 'Not available on Default View' : labelGroupField)}
+            isChevron={!isDefaultView}
           />
         </DropdownMenuItem>
       </DropdownMenuGroup>

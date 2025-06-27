@@ -26,3 +26,7 @@ export const getInitials = (name?: string) => {
   }
   return name[0];
 };
+
+export const jointLabelOption = (...arg: any[]) => {
+  return arg.filter(Boolean).join(' · ');
+};

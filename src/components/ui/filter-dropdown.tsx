@@ -25,10 +25,10 @@ type FilterDropdownMenuItemProps = {
   iconChevron?: IconMappingProps['icon'];
 } & ElementDefaultProps & Pick<IconMappingProps, 'icon'>;
 
-export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, ...props }: FilterDropdownMenuItemProps) => {
+export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, className, ...props }: FilterDropdownMenuItemProps) => {
   return (
     <div
-      className="cursor-pointer text-999999 flex items-center justify-between gap-3 w-full"
+      className={cn('cursor-pointer text-999999 flex items-center justify-between gap-3 w-full', className)}
       {...props}
     >
       <SelectorWithIcon

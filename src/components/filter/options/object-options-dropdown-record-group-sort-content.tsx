@@ -1,24 +1,11 @@
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
 import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import { OptionsRecordGroup } from '@/configs/options/object-options';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 
-const OptionsRecordGroup = [{
-  icon: 'IconHandMove',
-  label: 'Manual',
-  value: 'Manual',
-}, {
-  icon: 'IconSortAZ',
-  label: 'Alphabetical',
-  value: 'Alphabetical',
-}, {
-  icon: 'IconSortZA',
-  label: 'Reverse Alphabetical',
-  value: 'Reverse Alphabetical',
-}];
-
 const ObjectOptionsDropdownRecordGroupSortContent = () => {
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleConentChange, objectContent, handleObjectContentChange } = useObjectOptionsDropdownViewContentProvider();
   return (
     <div>
       <DropdownMenuLabel className="p-1">
@@ -26,13 +13,18 @@ const ObjectOptionsDropdownRecordGroupSortContent = () => {
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="m-1">
-        {OptionsRecordGroup?.map((record, index) => {
+        {OptionsRecordGroup?.map((record) => {
+          const isActive = record?.value === objectContent?.sort;
           return (
-            <DropdownMenuItem key={record?.value}>
+            <DropdownMenuItem
+              key={record?.value}
+              className="cursor-pointer"
+              onClick={e => handleObjectContentChange({ sort: record?.value as any }, e)}
+            >
               <FilterDropdownMenuItem
                 icon={record?.icon as any}
                 label={record?.label}
-                isChevron={index === 0}
+                isChevron={isActive}
                 iconChevron="IconCheck"
               />
             </DropdownMenuItem>

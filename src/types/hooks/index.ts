@@ -5,4 +5,5 @@ export * from './use-init-modal';
 export * from './use-input-debounced';
 export * from './use-invalid-field';
 export * from './use-media-fallback';
+export * from './use-search-record-group-field';
 export * from './use-upload-field';
