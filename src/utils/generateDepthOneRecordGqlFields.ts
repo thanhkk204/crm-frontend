@@ -5,10 +5,11 @@ export type GenerateDepthOneRecordGqlFields = {
 };
 export const generateDepthOneRecordGqlFields = ({
   objectMetadataItem,
-}: GenerateDepthOneRecordGqlFields) =>
+}: GenerateDepthOneRecordGqlFields) => {
   objectMetadataItem.fields.reduce<Record<string, true>>((acc, field) => {
     return {
       ...acc,
       [field.name]: true,
     };
   }, {});
+};

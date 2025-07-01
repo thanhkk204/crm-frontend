@@ -26,7 +26,6 @@ const FavoriteProvider: FC<PropsWithChildren> = ({ children }) => {
       ),
     });
   }, [handleFindObjItems]);
-
   const { data } = useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.Favorite,
     filter: findAllFavoritesOperationSignature.variables.filter,

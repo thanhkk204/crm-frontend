@@ -8,7 +8,7 @@ import { SelectorWrapper, SelectorWrapperIcon } from '@/components/ui/selector';
 import { FIELD_NAME_MAXIMUM_LENGTH } from '@/constants/field-name-maximum-length';
 import { RELATION_TYPES } from '@/constants/relation-types';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
-import { RelationDefinitionType } from '@/generated/graphql';
+import { RelationType } from '@/generated-metadata/graphql';
 import { isObjectMetadataAvailableForRelation } from '@/helpers/object-metadata/is-object-metadata-available-for-relation';
 import { useRelationSettingsFormInitialValues } from '@/hooks/object-metadata/use-relation-settings-form-initial-values';
 import { fieldMetadataItemSchema } from '@/validations/field-metadata-item-schema';
@@ -34,8 +34,8 @@ export const settingsDataModelFieldRelationFormSchema = z.object({
     objectMetadataId: z.string().uuid(),
     type: z.enum(
       Object.keys(RELATION_TYPES) as [
-        RelationDefinitionType,
-        ...RelationDefinitionType[],
+        RelationType,
+        ...RelationType[],
       ],
     ),
   }),
@@ -54,12 +54,12 @@ type SettingsDataModelFieldRelationFormProps = {
 const RELATION_TYPE_OPTIONS = Object.entries(RELATION_TYPES)
   .filter(
     ([value]) =>
-      RelationDefinitionType.ONE_TO_ONE !== value
-      && RelationDefinitionType.MANY_TO_MANY !== value,
+      RelationType.ONE_TO_MANY !== value
+      && RelationType.MANY_TO_ONE !== value,
   )
   .map(([value, { label, Icon }]) => ({
     label,
-    value: value as RelationDefinitionType,
+    value: value as RelationType,
     Icon,
   }));
 
@@ -152,7 +152,7 @@ export const SettingsDataModelFieldRelationForm = ({
         renderValue={RenderWithIcon as any}
         onChangeSelected={(value) => {
           if (value) {
-            setSelectedRelationType(value as RelationDefinitionType);
+            setSelectedRelationType(value as RelationType);
           }
         }}
       />
@@ -176,7 +176,7 @@ export const SettingsDataModelFieldRelationForm = ({
         label={
           selectedObjectMetadataItem
             ? `Field on ${
-                selectedRelationType === RelationDefinitionType.MANY_TO_ONE
+                selectedRelationType === RelationType.MANY_TO_ONE
                   ? (selectedObjectMetadataItem.labelSingular || '')
                   : (selectedObjectMetadataItem.labelPlural || '')
               }`.trim()

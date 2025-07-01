@@ -20,7 +20,7 @@ export default function AuthPage() {
   const handleSignIn = (
     { username, password }: SignInFormValues,
   ) => {
-    login({ email: username, password });
+    login({ email: username, password, origin: window.location.origin });
   };
 
   // Handle forgot password form

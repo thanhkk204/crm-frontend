@@ -12,20 +12,20 @@ export const useGetRelationMetadata = () => {
   }: {
     fieldMetadataItem: Pick<
       FieldMetadataItem,
-          'type' | 'relationDefinition'
+          'type' | 'relation'
     >;
   }) => {
     if (fieldMetadataItem.type !== FieldMetadataType.RELATION) {
       return null;
     }
 
-    const relationDefinition = fieldMetadataItem.relationDefinition;
+    const relation = fieldMetadataItem.relation;
 
-    if (!relationDefinition) {
+    if (!relation) {
       return null;
     }
 
-    const relationObjectMetadataItem = handleFindObjItems(relationDefinition.targetObjectMetadata.nameSingular);
+    const relationObjectMetadataItem = handleFindObjItems(relation.targetObjectMetadata.nameSingular);
 
     if (!relationObjectMetadataItem) {
       return null;
@@ -33,7 +33,7 @@ export const useGetRelationMetadata = () => {
 
     const relationFieldMetadataItem
           = relationObjectMetadataItem.fields.find(
-            field => field.id === relationDefinition.targetFieldMetadata.id,
+            field => field.id === relation.targetFieldMetadata.id,
           );
 
     if (!relationFieldMetadataItem) {
@@ -43,7 +43,7 @@ export const useGetRelationMetadata = () => {
     return {
       relationFieldMetadataItem,
       relationObjectMetadataItem,
-      relationType: relationDefinition.direction,
+      relationType: relation.type,
     };
   }, [handleFindObjItems]);
 };

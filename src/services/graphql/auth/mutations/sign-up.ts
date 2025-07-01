@@ -9,8 +9,9 @@ export const SIGN_UP = gql`
     $captchaToken: String
     $workspaceId: String
     $locale: String
+    $verifyEmailNextPath: String
   ) {
-    signUp(
+    signUpInWorkspace(
       email: $email
       password: $password
       workspaceInviteHash: $workspaceInviteHash
@@ -18,6 +19,7 @@ export const SIGN_UP = gql`
       captchaToken: $captchaToken
       workspaceId: $workspaceId
       locale: $locale
+      verifyEmailNextPath: $verifyEmailNextPath
     ) {
       loginToken {
         ...AuthTokenFragment

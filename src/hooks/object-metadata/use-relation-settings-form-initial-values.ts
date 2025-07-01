@@ -1,5 +1,5 @@
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
-import { RelationDefinitionType } from '@/generated/graphql';
+import { RelationType } from '@/generated-metadata/graphql';
 import { isObjectMetadataAvailableForRelation } from '@/helpers/object-metadata/is-object-metadata-available-for-relation';
 import { useMemo } from 'react';
 import { useFilteredObjectMetadataItems } from './use-filtered-object-metadata-items';
@@ -9,7 +9,7 @@ export const useRelationSettingsFormInitialValues = ({
   fieldMetadataItem,
   objectMetadataItem,
 }: {
-  fieldMetadataItem?: Pick<FieldMetadataItem, 'type' | 'relationDefinition'>;
+  fieldMetadataItem?: Pick<FieldMetadataItem, 'type' | 'relation'>;
   objectMetadataItem?: ObjectMetadataItem;
 }) => {
   const { objectItems } = useFilteredObjectMetadataItems();
@@ -39,7 +39,7 @@ export const useRelationSettingsFormInitialValues = ({
   );
 
   const initialRelationType
-    = relationTypeFromFieldMetadata ?? RelationDefinitionType.ONE_TO_MANY;
+    = relationTypeFromFieldMetadata ?? RelationType.ONE_TO_MANY;
 
   console.warn('useRelationSettingsFormInitialValues - initialRelationObjectMetadataItem:', initialRelationObjectMetadataItem); // Log initial object
   console.warn('useRelationSettingsFormInitialValues - initialRelationType:', initialRelationType); // Log initial type

@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import type { SettingsDataModelFieldSettingsFormCardProps } from '../../objects/settings-data-model-field-settings-form-card';
 import { SelectorWrapper } from '@/components/ui/selector';
 import { RELATION_TYPES } from '@/constants/relation-types';
-import { RelationDefinitionType } from '@/generated/graphql';
+import { RelationType } from '@/generated/graphql';
 import { useFilteredObjectMetadataItems } from '@/hooks/object-metadata/use-filtered-object-metadata-items';
 import { cn } from '@/utils/cn';
 import Image from 'next/image';
@@ -12,9 +12,9 @@ import { SettingsDataModelFieldRelationForm } from './settings-data-model-field-
 
 const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem, onFormChange }) => {
   const { findObjectMetadataItemById } = useFilteredObjectMetadataItems();
-  const currentObjectMetadata = findObjectMetadataItemById(fieldMetadataItem?.relationDefinition?.targetObjectMetadata?.id);
-  const currentField = currentObjectMetadata?.fields?.find(item => item?.id === fieldMetadataItem?.relationDefinition?.targetFieldMetadata?.id);
-  const type = fieldMetadataItem?.relationDefinition?.direction ?? RelationDefinitionType.ONE_TO_MANY;
+  const currentObjectMetadata = findObjectMetadataItemById(fieldMetadataItem?.relation?.targetObjectMetadata?.id);
+  const currentField = currentObjectMetadata?.fields?.find(item => item?.id === fieldMetadataItem?.relation?.targetFieldMetadata?.id);
+  const type = fieldMetadataItem?.relation?.type ?? RelationType.ONE_TO_MANY;
   const currentRelationTypes = RELATION_TYPES?.[type];
 
   return (
@@ -29,8 +29,8 @@ const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldS
             />
           </SelectorWrapper>
           <Image
-            src={currentRelationTypes?.imageSrc}
-            alt={currentRelationTypes?.label}
+            src={currentRelationTypes?.imageSrc ?? ''}
+            alt={currentRelationTypes?.label ?? ''}
             width={60}
             height={350}
             className={cn('h-auto', currentRelationTypes?.isImageFlipped && '-scale-x-[1]')}

@@ -120,6 +120,12 @@ const configSidebar: ISidebar[] = [
       },
     ],
   },
+
+  {
+    title: 'pages.organization',
+    icon: 'IconSettings',
+    path: routerPath.organization,
+  },
 ];
 
 export default configSidebar;

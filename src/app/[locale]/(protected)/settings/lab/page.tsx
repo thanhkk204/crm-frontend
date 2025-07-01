@@ -48,7 +48,7 @@ const LabPage = () => {
 
             <div
               className="p-4 flex items-start gap-4 cursor-pointer"
-              onClick={() => handleToggle(flag.key, !flag?.value)}
+              onClick={() => handleToggle(flag.key as unknown as FeatureFlagKey, !flag?.value)}
             >
               <div className="flex-1">
                 <SelectorTitle>{flag?.metadata?.label}</SelectorTitle>

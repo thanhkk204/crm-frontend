@@ -98,6 +98,90 @@
     "customer_care_report": "Customer care report",
     "sales_report": "Sales report",
     "task_report": "Task report",
-    "settings": "Settings"
+    "settings": "Settings",
+    "purchasedCustomer": "pages.customers_purchased",
+    "customerCare": "Customer Care",
+    "customerCareTicket": "pages.customer_care_ticket",
+    "webhooks": "Webhooks",
+    "organization": "Organization"
+  },
+  "webhooks": "Webhooks",
+  "organization": {
+    "management": {
+      "title": "Organization Unit Management",
+      "create_new": "Create New",
+      "search_placeholder": "Search by name..."
+    },
+    "form": {
+      "create_title": "Create Organization Unit",
+      "create_description": "Fill in the form below to create a new organization unit.",
+      "edit_title": "Edit Organization Unit",
+      "edit_description": "Update the information for the organization unit below.",
+      "name": "Name",
+      "code": "Code",
+      "type": "Type",
+      "description": "Description",
+      "is_active": "Active",
+      "position": "Position",
+      "create_success": "Organization unit created successfully.",
+      "create_error": "Failed to create organization unit.",
+      "parent_id": "Parent Unit",
+      "email": "Email",
+      "additional_emails": "Additional Emails",
+      "add_email": "Add Email",
+      "website": "Website",
+      "established_at": "Established Date",
+      "head_count": "Head Count",
+      "budget": "Budget",
+      "phone": "Phone",
+      "phone_country_code": "Country Code",
+      "phone_calling_code": "Calling Code",
+      "additional_phones": "Additional Phones",
+      "add_phone": "Add Phone",
+      "creating": "Creating..."
+    },
+    "table": {
+      "header": {
+        "name": "Name",
+        "code": "Code",
+        "type": "Type",
+        "description": "Description",
+        "position": "Position",
+        "status": "Status",
+        "children_count": "Children Count",
+        "head_count": "Head Count",
+        "actions": "Actions",
+        "email": "Email",
+        "phone": "Phone",
+        "website": "Website"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "all": "All"
+    },
+    "type": {
+      "CORPORATION": "Corporation",
+      "COMPANY": "Company",
+      "SUBSIDIARY": "Subsidiary",
+      "BRANCH": "Branch",
+      "DEPARTMENT": "Department",
+      "TEAM": "Team",
+      "PROJECT": "Project",
+      "DIVISION": "Division",
+      "UNIT": "Unit",
+      "OFFICE": "Office",
+      "REGION": "Region",
+      "CUSTOM": "Custom"
+    },
+    "actions": {
+      "view_details": "View Details",
+      "edit": "Edit",
+      "delete": "Delete"
+    }
+  },
+  "common": {
+    "all": "All"
   }
 }

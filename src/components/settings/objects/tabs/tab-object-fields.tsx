@@ -41,9 +41,9 @@ const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
         columns={newColumnTableNamePlural}
         data={newFields ?? []}
         total={newFields?.length}
-        onCellClick={({ row: { name, relationDefinition }, column: { key } }) => {
+        onCellClick={({ row: { name, relation }, column: { key } }) => {
           let url = formatReplaceKey(dynamicPaths.settingObjectsField, objectMetadataItem?.namePlural ?? '', name);
-          const namePlural = relationDefinition?.targetObjectMetadata?.namePlural;
+          const namePlural = relation?.targetObjectMetadata?.namePlural;
           if (key === 'data_type' && namePlural) {
             url = formatReplaceKey(routerPath.settingsObjects);
           }

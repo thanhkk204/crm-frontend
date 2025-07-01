@@ -90,8 +90,8 @@ export const columnTableObjectFields = ({
   {
     name: 'Data type',
     key: 'data_type',
-    renderCell: ({ row: { type, relationDefinition } }) => {
-      const targetObjectMetadata = relationDefinition?.targetObjectMetadata;
+    renderCell: ({ row: { type, relation } }) => {
+      const targetObjectMetadata = relation?.targetObjectMetadata;
       const current = SETTINGS_FIELD_TYPE_CONFIGS?.[type as keyof typeof SETTINGS_FIELD_TYPE_CONFIGS];
       const Icon = current?.Icon;
 

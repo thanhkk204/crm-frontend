@@ -99,6 +99,91 @@
     "customer_care_report": "BC CSKH",
     "sales_report": "BC Bán hàng",
     "task_report": "BC công việc",
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "purchasedCustomer": "pages.customers_purchased",
+    "customerCare": "Chăm sóc khách hàng",
+    "customerCareTicket": "pages.customer_care_ticket",
+    "webhooks": "Webhooks",
+    "organization": "Tổ chức"
+  },
+
+  "webhooks": "Webhooks",
+  "organization": {
+    "management": {
+      "title": "Quản lý Đơn vị Tổ chức",
+      "create_new": "Tạo mới",
+      "search_placeholder": "Tìm kiếm theo tên..."
+    },
+    "form": {
+      "create_title": "Tạo Đơn vị Tổ chức",
+      "create_description": "Điền vào biểu mẫu dưới đây để tạo một đơn vị tổ chức mới.",
+      "edit_title": "Chỉnh sửa Đơn vị Tổ chức",
+      "edit_description": "Cập nhật thông tin cho đơn vị tổ chức dưới đây.",
+      "name": "Tên",
+      "code": "Mã",
+      "type": "Loại",
+      "description": "Mô tả",
+      "is_active": "Kích hoạt",
+      "position": "Vị trí",
+      "create_success": "Tạo đơn vị tổ chức thành công.",
+      "create_error": "Tạo đơn vị tổ chức thất bại.",
+      "parent_id": "Đơn vị cha",
+      "email": "Email",
+      "additional_emails": "Email bổ sung",
+      "add_email": "Thêm Email",
+      "website": "Trang web",
+      "established_at": "Ngày thành lập",
+      "head_count": "Số lượng nhân sự",
+      "budget": "Ngân sách",
+      "phone": "Số điện thoại",
+      "phone_country_code": "Mã quốc gia",
+      "phone_calling_code": "Mã vùng",
+      "additional_phones": "Số điện thoại bổ sung",
+      "add_phone": "Thêm số điện thoại",
+      "creating": "Đang tạo..."
+    },
+    "table": {
+      "header": {
+        "name": "Tên",
+        "code": "Mã",
+        "type": "Loại",
+        "description": "Mô tả",
+        "position": "Vị trí",
+        "status": "Trạng thái",
+        "children_count": "Số lượng con",
+        "head_count": "Số lượng nhân sự",
+        "actions": "Hành động",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "website": "Trang web"
+      }
+    },
+    "status": {
+      "active": "Hoạt động",
+      "inactive": "Không hoạt động",
+      "all": "Tất cả"
+    },
+    "type": {
+      "CORPORATION": "Tập đoàn",
+      "COMPANY": "Công ty",
+      "SUBSIDIARY": "Công ty con",
+      "BRANCH": "Chi nhánh",
+      "DEPARTMENT": "Phòng ban",
+      "TEAM": "Đội nhóm",
+      "PROJECT": "Dự án",
+      "DIVISION": "Bộ phận",
+      "UNIT": "Đơn vị",
+      "OFFICE": "Văn phòng",
+      "REGION": "Khu vực",
+      "CUSTOM": "Tùy chỉnh"
+    },
+    "actions": {
+      "view_details": "Xem chi tiết",
+      "edit": "Chỉnh sửa",
+      "delete": "Xóa"
+    }
+  },
+  "common": {
+    "all": "Tất cả"
   }
 }

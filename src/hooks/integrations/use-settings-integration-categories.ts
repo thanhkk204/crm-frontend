@@ -13,14 +13,14 @@ import { useIsFeatureEnabled } from '../workspace/use-is-feature-enabled';
 export const useSettingsIntegrationCategories
   = (): ISettingsIntegration[] => {
     const isAirtableIntegrationEnabled = useIsFeatureEnabled(
-      FeatureFlagKey.IsAirtableIntegrationEnabled,
+      FeatureFlagKey.IS_AIRTABLE_INTEGRATION_ENABLED,
     );
     const isPostgresqlIntegrationEnabled = useIsFeatureEnabled(
-      FeatureFlagKey.IsPostgreSQLIntegrationEnabled,
+      FeatureFlagKey.IS_POSTGRESQL_INTEGRATION_ENABLED,
     );
 
     const isStripeIntegrationEnabled = useIsFeatureEnabled(
-      FeatureFlagKey.IsStripeIntegrationEnabled,
+      FeatureFlagKey.IS_STRIPE_INTEGRATION_ENABLED,
     );
     const payloadSettingAll = useMemo(() => {
       return {

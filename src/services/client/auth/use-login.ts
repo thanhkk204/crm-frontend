@@ -17,13 +17,17 @@ export const useLogin = () => {
     }
     const getLoginTokenResult = await getLoginTokenFromCredentials(
       {
-        variables: args,
+        variables: {
+          ...args,
+          origin: window.location.origin,
+        },
       },
     );
     const loginToken = getLoginTokenResult?.data?.getLoginTokenFromCredentials?.loginToken;
     const authTokensResult = await getAuthTokensFromLoginToken({
       variables: {
         loginToken: loginToken?.token ?? '',
+        origin: window.location.origin,
       },
     });
     setAuthToken(authTokensResult?.data);

@@ -10,10 +10,12 @@ import { useObjectItemsProvider } from './object-items-provider';
 
 export type ViewsValues = {
   views: View[];
+  refetch: () => void;
 };
 
 const ViewsContext = createContext<ViewsValues>({
   views: [],
+  refetch: () => {},
 });
 
 const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
@@ -25,7 +27,7 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
     ),
   });
 
-  const { data } = useFindManyRecords({
+  const { data, refetch } = useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.View,
     filter: findAllViewsOperationSignature.variables.filter,
     recordGqlFields: findAllViewsOperationSignature.fields,
@@ -39,8 +41,8 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
   }, [data]);
 
   const values = useMemo(() => {
-    return { views: views ?? [] };
-  }, [views]);
+    return { views: views ?? [], refetch };
+  }, [views, refetch]);
 
   return (
     <ViewsContext value={values}>
@@ -52,21 +54,8 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
 // eslint-disable-next-line react-refresh/only-export-components
 export const useViews = () => {
   const context = use(ViewsContext);
-  const { isWorkspaceActive } = useAuth();
-  const { handleFindObjItems } = useObjectItemsProvider();
-  const findAllViewsOperationSignature = findAllViewsOperationSignatureFactory({
-    objectMetadataItem: handleFindObjItems(
-      CoreObjectNameSingular.View,
-    ),
-  });
-  const { refetch } = useFindManyRecords({
-    objectNameSingular: CoreObjectNameSingular.View,
-    filter: findAllViewsOperationSignature.variables.filter,
-    recordGqlFields: findAllViewsOperationSignature.fields,
-    skip: !isWorkspaceActive,
-  });
 
-  return { ...context, refetch };
+  return { ...context };
 };
 
 export default ViewsProvider;

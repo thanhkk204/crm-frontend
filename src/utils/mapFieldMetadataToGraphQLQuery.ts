@@ -1,7 +1,8 @@
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 
 import type { RecordGqlFields } from '@/types/graphql/record/RecordGqlFields';
-import { FieldMetadataType, RelationDefinitionType } from '@/generated/graphql';
+import { RelationDefinitionType } from '@/generated-metadata/graphql';
+import { FieldMetadataType } from '@/generated/graphql';
 import { isNonCompositeField } from '@/utils/isNonCompositeField';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import { isUndefined } from '@sniptt/guards';

@@ -1,6 +1,7 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
-import { FieldMetadataType, RelationDefinitionType } from '@/generated/graphql';
+import { RelationType } from '@/generated-metadata/graphql';
+import { FieldMetadataType } from '@/generated/graphql';
 import { isDefined } from '@/utils/isDefined';
 
 /**
@@ -71,8 +72,8 @@ export const sanitizeRecordInput = ({
 
         if (
           fieldMetadataItem.type === FieldMetadataType.RELATION
-          && fieldMetadataItem.relationDefinition?.direction
-          === RelationDefinitionType.MANY_TO_ONE
+          && fieldMetadataItem.relation?.type
+          === RelationType.MANY_TO_ONE
         ) {
           const relationIdFieldName = `${fieldMetadataItem.name}Id`;
           const relationIdFieldMetadataItem = objectMetadataItem.fields.find(
@@ -88,8 +89,8 @@ export const sanitizeRecordInput = ({
 
         if (
           fieldMetadataItem.type === FieldMetadataType.RELATION
-          && fieldMetadataItem.relationDefinition?.direction
-          === RelationDefinitionType.ONE_TO_MANY
+          && fieldMetadataItem.relation?.type
+          === RelationType.ONE_TO_MANY
         ) {
           return undefined;
         }

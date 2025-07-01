@@ -75,7 +75,7 @@ const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormP
       await createView({ variables: { input: viewInput } });
 
       const defaultFields = objectMetadataItem.fields
-        ?.filter(field => !field.isSystem && !field.relationDefinition)
+        ?.filter(field => !field.isSystem && !field.relation)
         .slice(0, 5) ?? [];
 
       const createViewFieldPromises = defaultFields.map((field, index) => {

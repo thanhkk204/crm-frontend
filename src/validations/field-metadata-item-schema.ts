@@ -1,5 +1,6 @@
 import type { FieldMetadataItem } from '@/types/graphql';
-import { FieldMetadataType, RelationDefinitionType } from '@/generated/graphql';
+import { RelationType } from '@/generated-metadata/graphql';
+import { FieldMetadataType } from '@/generated/graphql';
 import { z } from 'zod';
 import { camelCaseStringSchema } from './camel-case-string-schema';
 import { metadataLabelSchema } from './metadata-label-schema';
@@ -37,7 +38,7 @@ export const fieldMetadataItemSchema = (existingLabels?: string[]) => {
       .object({
         __typename: z.literal('RelationDefinition').optional(),
         relationId: z.string().uuid(),
-        direction: z.nativeEnum(RelationDefinitionType),
+        direction: z.nativeEnum(RelationType),
         sourceFieldMetadata: z.object({
           __typename: z.literal('Field').optional(),
           id: z.string().uuid(),

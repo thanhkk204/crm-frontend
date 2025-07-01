@@ -21,7 +21,7 @@ import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
-  const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
+  const { workspaceFavorites, workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
   const [isShowAdvanced, setIsShowAdvanced] = useState(false);
   const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
   const pathName = usePathname();
@@ -56,6 +56,43 @@ const Sidebar = () => {
       <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2 max-lg:w-60 max-lg:transition-all max-lg:duration-200', isCollapsed && 'max-lg:-left-[200%]')}>
         <ScrollArea className="h-[calc(100%_-_16px)] px-2">
           <div className="space-y-1">
+            {workspaceFavorites.length > 0 && (
+              <div className="mt-4">
+                <h4 className="px-2 py-1 text-xs font-semibold text-gray-400">
+                  FAVORITES
+                </h4>
+                <div className="space-y-1">
+                  {workspaceFavorites.map((fav) => {
+                    const isActive = pathName === fav.link;
+                    return (
+                      <Fragment key={fav.id}>
+                        {!isCollapsed && (
+                          <SidebarItem
+                            title={fav.labelIdentifier}
+                            path={fav.link}
+                            icon={fav.Icon as keyof typeof SidebarIconMapping}
+                            hiddenText={isCollapsed}
+                            active={isActive}
+                          />
+                        )}
+                        {isCollapsed && (
+                          <SidebarCollapsed
+                            side={{
+                              title: fav.labelIdentifier,
+                              path: fav.link,
+                              icon: fav.Icon as keyof typeof SidebarIconMapping,
+                            }}
+                            index={0}
+                            position={[]}
+                            active={isActive}
+                          />
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {filteredConfigSidebar?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
