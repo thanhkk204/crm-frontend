@@ -12,7 +12,7 @@ import { IconEye, IconGripVertical } from '@tabler/icons-react';
 import { useEffect, useMemo } from 'react';
 
 const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   const { view, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
   const hiddenGroupFields = useMemo(() => {
     return (view?.viewGroups?.edges ?? [])?.reduce((total, current) => {
@@ -27,14 +27,14 @@ const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
 
   useEffect(() => {
     if (hiddenGroupFields?.length <= 0) {
-      handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS);
+      handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS);
     }
-  }, [hiddenGroupFields?.length, handleConentChange]);
+  }, [hiddenGroupFields?.length, handleContentChange]);
 
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Hidden Fields" onBack={() => handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS)} />
+        <FilterBackButtonHeader label="Hidden Fields" onBack={() => handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS)} />
       </DropdownMenuLabel>
 
       <DropdownMenuSeparator className="my-0" />

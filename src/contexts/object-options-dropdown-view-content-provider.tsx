@@ -5,7 +5,7 @@ import { RecordGroupSort } from '@/types/filter/record-group-sort';
 import { createContext, use, useCallback, useMemo, useState } from 'react';
 
 const ObjectOptionsDropdownViewContentContext = createContext<ObjectOptionsDropdownViewContentProviderValue>({
-  handleConentChange: () => {},
+  handleContentChange: () => {},
   handleObjectContentChange: () => {},
 });
 
@@ -13,7 +13,7 @@ type ObjectOptionsDropdownViewContentProviderProps = {
 } & PropsWithChildren;
 
 type ObjectOptionsDropdownViewContentProviderValue = {
-  handleConentChange: (type?: CONTENT_TYPE_OPTIONS, e?: FormEvent<HTMLDivElement>) => void;
+  handleContentChange: (type?: CONTENT_TYPE_OPTIONS, e?: FormEvent<HTMLDivElement>) => void;
   currentContent?: CONTENT_TYPE_OPTIONS;
   handleObjectContentChange: (object?: IObjectContentPayload, e?: FormEvent<HTMLDivElement>) => void;
   objectContent?: IObjectContentPayload;
@@ -36,14 +36,14 @@ const ObjectOptionsDropdownViewContentProvider: FC<ObjectOptionsDropdownViewCont
     e?.preventDefault();
   }, [objectContent]);
 
-  const handleConentChange = useCallback((type?: CONTENT_TYPE_OPTIONS, e?: FormEvent<HTMLDivElement>) => {
+  const handleContentChange = useCallback((type?: CONTENT_TYPE_OPTIONS, e?: FormEvent<HTMLDivElement>) => {
     setCurrentContent(type);
     e?.preventDefault();
   }, []);
 
   const values = useMemo(() => {
-    return { handleConentChange, currentContent, handleObjectContentChange, objectContent };
-  }, [handleConentChange, currentContent, handleObjectContentChange, objectContent]);
+    return { handleContentChange, currentContent, handleObjectContentChange, objectContent };
+  }, [handleContentChange, currentContent, handleObjectContentChange, objectContent]);
 
   return (<ObjectOptionsDropdownViewContentContext value={values}>{children}</ObjectOptionsDropdownViewContentContext>);
 };

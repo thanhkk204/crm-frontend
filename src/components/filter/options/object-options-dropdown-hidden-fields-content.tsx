@@ -20,11 +20,11 @@ const ObjectOptionsDropdownHiddenFieldsContent = () => {
   const href = formatReplaceKey(dynamicPaths.settingObjects, objectMetadataItem?.namePlural ?? '');
   const { handleCreateRecord } = useCreateViewField();
   const { handleUpdateRecord } = useUpdateViewField();
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Hidden Fields" onClick={() => handleConentChange(CONTENT_TYPE_OPTIONS.FIELDS)} />
+        <FilterBackButtonHeader label="Hidden Fields" onClick={() => handleContentChange(CONTENT_TYPE_OPTIONS.FIELDS)} />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="p-1">

@@ -7,6 +7,7 @@ import { dynamicPaths } from '@/configs/dynamic-paths';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
 import { ViewKeyEnum } from '@/generated/graphql';
+import { useDeleteViewField } from '@/services/client/metadata/use-delete-view-field';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { capitalize } from '@/utils/capitalize';
 import { jointLabelOption } from '@/utils/functions';
@@ -17,10 +18,11 @@ import { useMemo } from 'react';
 
 const ObjectOptionsDropdownMenuContent = () => {
   const { view, countVisibleFields, objectMetadataItem, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   const urlTextView = useMemo(() => joinPathParent(getBaseUrl(), formatReplaceKey(dynamicPaths.objectView, objectMetadataItem?.namePlural ?? '', view?.id)), [objectMetadataItem, view?.id]);
   const labelGroupField = recordGroupFieldMetadata?.label;
   const isDefaultView = view?.key === ViewKeyEnum.INDEX;
+  const { handleOneRecord, loading } = useDeleteViewField();
 
   return (
     <>
@@ -34,7 +36,7 @@ const ObjectOptionsDropdownMenuContent = () => {
         />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
-      <DropdownMenuItem className="m-1" onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.LAYOUT, e)}>
+      <DropdownMenuItem className="m-1" onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT, e)}>
         <FilterDropdownMenuItem
           icon="IconTable"
           label={jointLabelOption('Layout', capitalize(view?.type ?? ''))}
@@ -44,7 +46,7 @@ const ObjectOptionsDropdownMenuContent = () => {
       <DropdownMenuSeparator className="my-0" />
 
       <DropdownMenuGroup className="p-1">
-        <DropdownMenuItem onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.FIELDS, e)}>
+        <DropdownMenuItem onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.FIELDS, e)}>
           <FilterDropdownMenuItem
             icon="IconListDetails"
             label={jointLabelOption('Fields', `${countVisibleFields} shown`)}
@@ -54,7 +56,7 @@ const ObjectOptionsDropdownMenuContent = () => {
 
         <DropdownMenuItem
           disabled={isDefaultView}
-          onClick={e => handleConentChange(isDefined(recordGroupFieldMetadata)
+          onClick={e => handleContentChange(isDefined(recordGroupFieldMetadata)
             ? CONTENT_TYPE_OPTIONS.RECORD_GROUPS
             : CONTENT_TYPE_OPTIONS.RECORD_GROUPS_FIELDS, e)}
           className="truncate"
@@ -78,7 +80,13 @@ const ObjectOptionsDropdownMenuContent = () => {
           </DropdownMenuItem>
         </CopyBox>
 
-        <DropdownMenuItem>
+        <DropdownMenuItem
+          disabled={loading || isDefaultView}
+          onClick={(e) => {
+            handleOneRecord(view?.id);
+            e.preventDefault();
+          }}
+        >
           <FilterDropdownMenuItem
             icon="IconTrash"
             label="Delete view"

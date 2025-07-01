@@ -12,12 +12,12 @@ import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
 const ObjectOptionsDropdownFieldsContent = () => {
   const { visibleFields } = useObjectOptionsDropdownViewProvider();
   const { handleUpdateRecord } = useUpdateViewField();
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
 
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Fields" onBack={handleConentChange} />
+        <FilterBackButtonHeader label="Fields" onBack={handleContentChange} />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="p-1">
@@ -66,7 +66,7 @@ const ObjectOptionsDropdownFieldsContent = () => {
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuItem
         className="m-1"
-        onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.HIDDEN_FIELDS, e)}
+        onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.HIDDEN_FIELDS, e)}
       >
         <FilterDropdownMenuItem
           icon="IconEyeOff"

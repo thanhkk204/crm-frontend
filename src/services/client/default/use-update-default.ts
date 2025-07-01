@@ -15,13 +15,14 @@ export const useUpdateDefault = <Payload>({ objectNameSingular }: IUseUpdateDefa
 
   const handleUpdateRecord = useCallback((id: string, object: Partial<Omit<Payload, 'id'>>) => {
     if (!loading) {
-      updateRecord({
+      return updateRecord({
         variables: {
           idToUpdate: id,
           input: object,
         },
       });
     }
+    return Promise.resolve(null);
   }, [updateRecord, loading]);
 
   return {

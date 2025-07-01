@@ -5,11 +5,11 @@ import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-o
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 
 const ObjectOptionsDropdownRecordGroupSortContent = () => {
-  const { handleConentChange, objectContent, handleObjectContentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange, objectContent, handleObjectContentChange } = useObjectOptionsDropdownViewContentProvider();
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Sort" onBack={() => handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS)} />
+        <FilterBackButtonHeader label="Sort" onBack={() => handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS)} />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="m-1">

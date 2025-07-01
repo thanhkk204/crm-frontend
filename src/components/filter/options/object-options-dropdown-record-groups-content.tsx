@@ -27,7 +27,7 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
       return total;
     }, { isShowFieldHidden: false, visibleGroupFields: [] } as { isShowFieldHidden: boolean; visibleGroupFields: ViewGroupCreateInput[] });
   }, [view?.viewGroups?.edges]);
-  const { handleConentChange, objectContent, handleObjectContentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange, objectContent, handleObjectContentChange } = useObjectOptionsDropdownViewContentProvider();
   const isHidenEmptyGroup = objectContent?.isHidenEmptyGroup;
   const currentSort = useMemo(() => OptionsRecordGroup?.find(obj => obj?.value === objectContent?.sort), [objectContent?.sort]);
   const { handleUpdateRecord } = useUpdateViewGroup();
@@ -35,14 +35,14 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Group" onBack={handleConentChange} />
+        <FilterBackButtonHeader label="Group" onBack={handleContentChange} />
       </DropdownMenuLabel>
 
       <DropdownMenuSeparator className="my-0" />
 
       <DropdownMenuGroup className="p-1">
         <DropdownMenuItem
-          onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS_FIELDS, e)}
+          onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS_FIELDS, e)}
         >
           <FilterDropdownMenuItem
             icon="IconLayoutList"
@@ -52,7 +52,7 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
         </DropdownMenuItem>
 
         <DropdownMenuItem
-          onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS_SORT, e)}
+          onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS_SORT, e)}
         >
           <FilterDropdownMenuItem
             icon="IconSortDescending"
@@ -75,7 +75,7 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
       </DropdownMenuGroup>
       <DropdownMenuSeparator className="my-0" />
 
-      {!isHidenEmptyGroup && (
+      {!isHidenEmptyGroup && visibleGroupFields?.length > 0 && (
         <>
           <DropdownMenuGroup>
             <DropdownMenuLabel className="p-0 w-full">
@@ -127,7 +127,7 @@ const ObjectOptionsDropdownRecordGroupsContent = () => {
         <>
           <DropdownMenuItem
             className="m-1"
-            onClick={e => handleConentChange(CONTENT_TYPE_OPTIONS.HIDDEN_RECORD_GROUPS, e)}
+            onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.HIDDEN_RECORD_GROUPS, e)}
           >
             <FilterDropdownMenuItem
               icon="IconEyeOff"

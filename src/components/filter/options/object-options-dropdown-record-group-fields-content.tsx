@@ -17,14 +17,15 @@ const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
   const { objectMetadataItem, view, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
   const [inputText, setInputText] = useState('');
   const { filteredRecordGroupFieldMetadataItems } = useSearchRecordGroupField({ input: inputText, fields: objectMetadataItem?.fields });
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
+  // const { deleteViewGroupRecords } = usePersistViewGroupRecords();
 
   return (
     <div>
       <DropdownMenuLabel className="p-1">
         <FilterBackButtonHeader
           label="Group by"
-          onBack={() => handleConentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS)}
+          onBack={() => handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS)}
         />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
@@ -49,6 +50,7 @@ const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
         )}
 
         {filteredRecordGroupFieldMetadataItems?.map((fieldMetadataItem) => {
+          const isActive = fieldMetadataItem?.id === recordGroupFieldMetadata?.id;
           return (
             <HoverItem
               key={fieldMetadataItem?.id}
@@ -64,7 +66,7 @@ const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
                 )}
                 title={fieldMetadataItem?.label}
               />
-              {!isDefined(recordGroupFieldMetadata) && <IconCheck size={16} />}
+              {isActive && <IconCheck size={16} />}
             </HoverItem>
           );
         })}

@@ -8,7 +8,7 @@ import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-vie
 import { ViewOpenRecordInType } from '@/types/views';
 
 const ObjectOptionsDropdownLayoutOpenInContent = () => {
-  const { handleConentChange } = useObjectOptionsDropdownViewContentProvider();
+  const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   const { view } = useObjectOptionsDropdownViewProvider();
   const { handleUpdateRecord } = useUpdateView();
   const isSidePanel = (view?.openRecordIn as any) === ViewOpenRecordInType.SIDE_PANEL;
@@ -23,7 +23,7 @@ const ObjectOptionsDropdownLayoutOpenInContent = () => {
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Open in" onBack={() => handleConentChange(CONTENT_TYPE_OPTIONS.LAYOUT)} />
+        <FilterBackButtonHeader label="Open in" onBack={() => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT)} />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="p-1">
