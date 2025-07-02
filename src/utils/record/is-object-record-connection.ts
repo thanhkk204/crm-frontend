@@ -4,7 +4,7 @@ import { assertUnreachable } from '../is-object-record-connection';
 
 export const isObjectRecordConnection = (
   relation: NonNullable<FieldMetadataItem['relation']>,
-  value: unknown,
+  value: any,
 ): value is RecordGqlConnection => {
   switch (relation.type) {
     case RelationType.ONE_TO_MANY: {
