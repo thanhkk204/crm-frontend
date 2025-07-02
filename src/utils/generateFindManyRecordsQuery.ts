@@ -1,9 +1,8 @@
-import type { ObjectMetadataItem } from '@/types/graphql';
-import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
-import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import { capitalize } from '@/utils/capitalize';
-import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
+import type { ObjectPermission } from '@/generated/graphql';
+import type { ObjectMetadataItem, RecordGqlOperationGqlRecordFields } from '@/types/graphql';
 import gql from 'graphql-tag';
+import { capitalize } from './capitalize';
+import { mapObjectMetadataToGraphQLQuery } from './mapObjectMetadataToGraphQLQuery';
 
 export type QueryCursorDirection = 'before' | 'after';
 
@@ -13,46 +12,44 @@ export const generateFindManyRecordsQuery = ({
   recordGqlFields,
   computeReferences,
   cursorDirection,
+  objectPermissionsByObjectMetadataId,
 }: {
-  objectNameSingular: string;
   objectMetadataItem: ObjectMetadataItem;
   objectMetadataItems: ObjectMetadataItem[];
   recordGqlFields?: RecordGqlOperationGqlRecordFields;
   computeReferences?: boolean;
   cursorDirection?: QueryCursorDirection;
-}) => {
-  const namePlural = objectMetadataItem ? objectMetadataItem.namePlural : CoreObjectNameSingular.View;
-  const nameSingular = objectMetadataItem ? objectMetadataItem.nameSingular : CoreObjectNameSingular.View;
-  return gql`
-  query FindMany${capitalize(
-    namePlural,
-  )}($filter: ${capitalize(
-    nameSingular,
-  )}FilterInput, $orderBy: [${capitalize(
-    nameSingular,
-  )}OrderByInput], $lastCursor: String, $limit: Int) {
-    ${namePlural}(filter: $filter, orderBy: $orderBy, ${
-      cursorDirection === 'before'
-        ? 'last: $limit, before: $lastCursor'
-        : 'first: $limit, after: $lastCursor'
-    } ){
-      edges {
-        node ${mapObjectMetadataToGraphQLQuery({
-          objectMetadataItems,
-          objectMetadataItem,
-          recordGqlFields,
-          computeReferences,
-        })}
-        cursor
-      }
-      pageInfo {
-        hasNextPage
-        hasPreviousPage
-        startCursor
-        endCursor
-      }
-      totalCount
+  objectPermissionsByObjectMetadataId: Record<string, ObjectPermission>;
+}) => gql`
+query FindMany${capitalize(
+  objectMetadataItem.namePlural,
+)}($filter: ${capitalize(
+  objectMetadataItem.nameSingular,
+)}FilterInput, $orderBy: [${capitalize(
+  objectMetadataItem.nameSingular,
+)}OrderByInput], $lastCursor: String, $limit: Int) {
+  ${objectMetadataItem.namePlural}(filter: $filter, orderBy: $orderBy, ${
+    cursorDirection === 'before'
+      ? 'last: $limit, before: $lastCursor'
+      : 'first: $limit, after: $lastCursor'
+  } ){
+    edges {
+      node ${mapObjectMetadataToGraphQLQuery({
+        objectMetadataItems,
+        objectMetadataItem,
+        recordGqlFields,
+        computeReferences,
+        objectPermissionsByObjectMetadataId,
+      })}
+      cursor
     }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    totalCount
   }
-  `;
-};
+}
+`;

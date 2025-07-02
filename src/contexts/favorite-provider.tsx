@@ -1,5 +1,5 @@
 'use client';
-import type { Favorite } from '@/generated/graphql';
+import type { Favorite } from '@/types/favorites';
 import type { FC, PropsWithChildren } from 'react';
 import { findAllFavoritesOperationSignatureFactory } from '@/helpers/operation-signatures/find-all-favorites-operation-signature-factory';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';

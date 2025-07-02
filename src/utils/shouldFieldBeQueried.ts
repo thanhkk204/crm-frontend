@@ -4,25 +4,33 @@ import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/R
 import { FieldMetadataType } from '@/generated/graphql';
 import { isDefined } from '@/utils/isDefined';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
+import { isFieldRelation } from './fields/guards/is-field-relation';
 
 export const shouldFieldBeQueried = ({
-  field,
+  gqlField,
+  fieldMetadata,
   recordGqlFields,
 }: {
-  field: Pick<FieldMetadataItem, 'name' | 'type'>;
+  gqlField: string;
+  fieldMetadata: Pick<FieldMetadataItem, 'name' | 'type' | 'settings'>;
   objectRecord?: ObjectRecord;
   recordGqlFields?: RecordGqlOperationGqlRecordFields;
 }): any => {
+  const isJoinColumn: boolean
+    = isFieldRelation(fieldMetadata)
+      && fieldMetadata.settings.joinColumnName === gqlField;
+
   if (
     isUndefinedOrNull(recordGqlFields)
-    && field.type !== FieldMetadataType.RELATION
+    && (fieldMetadata.type !== FieldMetadataType.RELATION || isJoinColumn)
   ) {
     return true;
   }
+
   if (
     isDefined(recordGqlFields)
-    && isDefined(recordGqlFields[field.name])
-    && recordGqlFields[field.name] !== false
+    && isDefined(recordGqlFields[gqlField])
+    && recordGqlFields[gqlField] !== false
   ) {
     return true;
   }

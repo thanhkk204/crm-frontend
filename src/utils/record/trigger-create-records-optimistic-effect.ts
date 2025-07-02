@@ -1,3 +1,4 @@
+import type { ObjectPermission } from '@/generated/graphql';
 import type { CachedObjectRecordQueryVariables, RecordGqlRefEdge } from '@/types/cache';
 import type { ObjectMetadataItem, RecordGqlNode } from '@/types/graphql';
 import type { ApolloCache, StoreObject } from '@apollo/client';
@@ -24,6 +25,7 @@ type TriggerCreateRecordsOptimisticEffectArgs = {
   objectMetadataItems: ObjectMetadataItem[];
   shouldMatchRootQueryFilter?: boolean;
   checkForRecordInCache?: boolean;
+  objectPermissionsByObjectMetadataId: Record<string, ObjectPermission>;
 };
 export const triggerCreateRecordsOptimisticEffect = ({
   cache,
@@ -32,6 +34,7 @@ export const triggerCreateRecordsOptimisticEffect = ({
   objectMetadataItems,
   shouldMatchRootQueryFilter,
   checkForRecordInCache = false,
+  objectPermissionsByObjectMetadataId,
 }: TriggerCreateRecordsOptimisticEffectArgs) => {
   const getRecordNodeFromCache = (recordId: string): RecordGqlNode | null => {
     const cachedRecord = getRecordFromCache({
@@ -39,6 +42,7 @@ export const triggerCreateRecordsOptimisticEffect = ({
       objectMetadataItem,
       objectMetadataItems,
       recordId,
+      objectPermissionsByObjectMetadataId,
     });
     return getRecordNodeFromRecord({
       objectMetadataItem,

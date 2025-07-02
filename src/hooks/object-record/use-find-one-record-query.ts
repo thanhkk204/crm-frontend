@@ -3,6 +3,7 @@ import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { capitalize } from '@/utils/capitalize';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import gql from 'graphql-tag';
+import { useObjectPermissions } from './use-object-permissions';
 
 export const useFindOneRecordQuery = ({
   objectNameSingular,
@@ -14,6 +15,7 @@ export const useFindOneRecordQuery = ({
   withSoftDeleted?: boolean;
 }) => {
   const { objectItems, handleFindObjItems } = useObjectItemsProvider();
+  const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
   const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
 
   const findOneRecordQuery = gql`
@@ -38,6 +40,7 @@ export const useFindOneRecordQuery = ({
           objectMetadataItems: objectItems,
           objectMetadataItem,
           recordGqlFields,
+          objectPermissionsByObjectMetadataId,
         })}
       },
   `;

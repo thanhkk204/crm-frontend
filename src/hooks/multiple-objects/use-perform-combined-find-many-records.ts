@@ -10,10 +10,12 @@ import { generateCombinedFindManyRecordsQueryVariables } from '@/utils/multiple-
 import { getCombinedFindManyRecordsQueryFilteringPart } from '@/utils/multiple-objects/get-combined-find-many-records-query-filtering-part';
 import { gql, useApolloClient } from '@apollo/client';
 import { isUndefined } from '@sniptt/guards';
+import { useObjectPermissions } from '../object-record/use-object-permissions';
 
 export const usePerformCombinedFindManyRecords = () => {
   const client = useApolloClient();
   const { objectItems: objectMetadataItems } = useObjectItemsProvider();
+  const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
   const generateCombinedFindManyRecordsQuery = (
     operationSignatures: RecordGqlOperationSignature[],
@@ -88,6 +90,7 @@ export const usePerformCombinedFindManyRecords = () => {
               recordGqlFields:
                 operationSignature.fields
                 ?? (generateDepthOneRecordGqlFields({ objectMetadataItem }) as RecordGqlFields | undefined),
+              objectPermissionsByObjectMetadataId,
             })}
             cursor
           }

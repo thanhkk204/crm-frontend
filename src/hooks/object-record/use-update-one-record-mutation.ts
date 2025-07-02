@@ -8,6 +8,7 @@ import { getUpdateOneRecordMutationResponseField } from '@/utils/get-update-one-
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import { gql } from '@apollo/client';
+import { useObjectPermissions } from './use-object-permissions';
 
 export const useUpdateOneRecordMutation = ({
   objectNameSingular,
@@ -18,6 +19,7 @@ export const useUpdateOneRecordMutation = ({
   recordGqlFields?: RecordGqlOperationGqlRecordFields;
   computeReferences?: boolean;
 }) => {
+  const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
   const { objectItems: objectMetadataItems, handleFindObjItems } = useObjectItemsProvider();
   const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
 
@@ -38,13 +40,14 @@ export const useUpdateOneRecordMutation = ({
   );
 
   const updateOneRecordMutation = gql`
-    mutation UpdateOne${capitalizedObjectName}($idToUpdate: ID!, $input: ${capitalizedObjectName}UpdateInput!)  {
+    mutation UpdateOne${capitalizedObjectName}($idToUpdate: UUID!, $input: ${capitalizedObjectName}UpdateInput!)  {
        ${mutationResponseField}(id: $idToUpdate, data: $input) ${mapObjectMetadataToGraphQLQuery(
           {
             objectMetadataItems,
             objectMetadataItem,
             computeReferences,
             recordGqlFields: appliedRecordGqlFields,
+            objectPermissionsByObjectMetadataId,
           },
         )}
     }

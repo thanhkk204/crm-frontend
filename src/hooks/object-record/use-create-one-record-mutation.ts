@@ -8,6 +8,7 @@ import { getCreateOneRecordMutationResponseField } from '@/utils/get-create-one-
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import gql from 'graphql-tag';
+import { useObjectPermissions } from './use-object-permissions';
 
 export const useCreateOneRecordMutation = ({
   objectNameSingular,
@@ -24,6 +25,7 @@ export const useCreateOneRecordMutation = ({
       ?? generateDepthOneRecordGqlFields({
         objectMetadataItem,
       });
+  const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
   if (isUndefinedOrNull(objectMetadataItem)) {
     return { createOneRecordMutation: EMPTY_MUTATION };
@@ -41,6 +43,7 @@ export const useCreateOneRecordMutation = ({
         objectMetadataItems,
         objectMetadataItem,
         recordGqlFields: appliedRecordGqlFields,
+        objectPermissionsByObjectMetadataId,
       })}
     }
   `;

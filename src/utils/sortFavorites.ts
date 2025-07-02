@@ -1,4 +1,5 @@
-import type { Favorite, View } from '@/generated/graphql';
+import type { View } from '@/generated/graphql';
+import type { Favorite } from '@/types/favorites';
 import type { FieldMetadataItem, ObjectMetadataItem, ObjectRecord, ObjectRecordIdentifier } from '@/types/graphql';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { getObjectMetadataNamePluralFromViewId } from '@/helpers/object-metadata/get-object-metadata-name-plural-from-view-id';

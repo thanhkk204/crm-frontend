@@ -4,6 +4,7 @@ import { getRecordFromCache } from '@/utils/cache/get-record-from-cache';
 import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordGqlFields';
 import { useApolloClient } from '@apollo/client';
 import { useCallback } from 'react';
+import { useObjectPermissions } from '../object-record/use-object-permissions';
 
 export const useGetRecordFromCache = ({
   objectNameSingular,
@@ -17,6 +18,7 @@ export const useGetRecordFromCache = ({
 
   const appliedRecordGqlFields
     = recordGqlFields ?? generateDepthOneRecordGqlFields({ objectMetadataItem });
+  const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
   const apolloClient = useApolloClient();
 
@@ -31,6 +33,7 @@ export const useGetRecordFromCache = ({
         objectMetadataItems: objectItems,
         objectMetadataItem,
         recordGqlFields: appliedRecordGqlFields,
+        objectPermissionsByObjectMetadataId,
       });
     },
     [
@@ -38,6 +41,7 @@ export const useGetRecordFromCache = ({
       objectItems,
       objectMetadataItem,
       appliedRecordGqlFields,
+      objectPermissionsByObjectMetadataId,
     ],
   );
 };

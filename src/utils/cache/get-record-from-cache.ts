@@ -1,3 +1,4 @@
+import type { ObjectPermission } from '@/generated/graphql';
 import type { ObjectMetadataItem, ObjectRecord, RecordGqlFields } from '@/types/graphql';
 import type { ApolloCache } from '@apollo/client';
 import { gql } from '@apollo/client';
@@ -14,6 +15,7 @@ export type GetRecordFromCacheArgs = {
   objectMetadataItems: ObjectMetadataItem[];
   objectMetadataItem: ObjectMetadataItem;
   recordGqlFields?: RecordGqlFields;
+  objectPermissionsByObjectMetadataId: Record<string, ObjectPermission>;
 };
 export const getRecordFromCache = <T extends ObjectRecord = ObjectRecord>({
   objectMetadataItem,
@@ -21,6 +23,7 @@ export const getRecordFromCache = <T extends ObjectRecord = ObjectRecord>({
   cache,
   recordId,
   recordGqlFields,
+  objectPermissionsByObjectMetadataId,
 }: GetRecordFromCacheArgs) => {
   if (isUndefinedOrNull(objectMetadataItem)) {
     return null;
@@ -37,6 +40,7 @@ export const getRecordFromCache = <T extends ObjectRecord = ObjectRecord>({
           objectMetadataItems,
           objectMetadataItem,
           recordGqlFields: appliedRecordGqlFields,
+          objectPermissionsByObjectMetadataId,
         },
       )}
     `;

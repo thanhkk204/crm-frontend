@@ -7,5 +7,3 @@ export type ICurrentWorkspace = ICurrentUser['currentWorkspace'];
 export type ICurrentUserWorkspace = ICurrentUser['currentUserWorkspace'];
 
 export type IWorkspaceMember = ICurrentUser['workspaceMember'];
-
-export type IWorkspaces = ICurrentUser['workspaces'];

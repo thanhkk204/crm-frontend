@@ -1,10 +1,18 @@
 import { gql } from '@apollo/client';
+import { AVAILABLE_WORKSPACE_FOR_AUTH_FRAGMENT, AVAILABLE_WORKSPACES_FOR_AUTH_FRAGMENT } from '../../auth/fragments/auth-fragments';
+import { OBJECT_PERMISSION_FRAGMENT } from '../../roles/fragments/object-permission-fragment';
 import { ROLE_FRAGMENT } from '../../roles/fragments/role-fragment';
+import { DELETED_WORKSPACE_MEMBER_QUERY_FRAGMENT } from '../../workspace-member/graphql/fragments/deleted-workspace-member-query-fragment';
 import { WORKSPACE_MEMBER_QUERY_FRAGMENT } from '../../workspace-member/graphql/fragments/workspace-member-queryFragment';
+import { WORKSPACE_URLS_FRAGMENT } from './workspace-urls-fragment';
 
 export const USER_QUERY_FRAGMENT = gql`
   ${ROLE_FRAGMENT}
- fragment UserQueryFragment on User {
+  ${OBJECT_PERMISSION_FRAGMENT}
+  ${WORKSPACE_URLS_FRAGMENT}
+  ${AVAILABLE_WORKSPACES_FOR_AUTH_FRAGMENT}
+  ${AVAILABLE_WORKSPACE_FOR_AUTH_FRAGMENT}
+  fragment UserQueryFragment on User {
     id
     firstName
     lastName
@@ -19,9 +27,15 @@ export const USER_QUERY_FRAGMENT = gql`
     workspaceMembers {
       ...WorkspaceMemberQueryFragment
     }
+    deletedWorkspaceMembers {
+      ...DeletedWorkspaceMemberQueryFragment
+    }
     currentUserWorkspace {
       settingsPermissions
       objectRecordsPermissions
+      objectPermissions {
+        ...ObjectPermissionFragment
+      }
     }
     currentWorkspace {
       id
@@ -39,8 +53,7 @@ export const USER_QUERY_FRAGMENT = gql`
       customDomain
       isCustomDomainEnabled
       workspaceUrls {
-        subdomainUrl
-        customUrl
+        ...WorkspaceUrlsFragment
       }
       featureFlags {
         key
@@ -51,9 +64,11 @@ export const USER_QUERY_FRAGMENT = gql`
         id
         status
         interval
+        metadata
         billingSubscriptionItems {
           id
           hasReachedCurrentPeriodCap
+          quantity
           billingProduct {
             name
             description
@@ -68,27 +83,19 @@ export const USER_QUERY_FRAGMENT = gql`
       billingSubscriptions {
         id
         status
+        metadata
       }
       workspaceMembersCount
       defaultRole {
         ...RoleFragment
       }
     }
-    workspaces {
-      workspace {
-        id
-        logo
-        displayName
-        subdomain
-        customDomain
-        workspaceUrls {
-          subdomainUrl
-          customUrl
-        }
-      }
+    availableWorkspaces {
+      ...AvailableWorkspacesFragment
     }
     userVars
   }
-    
+
   ${WORKSPACE_MEMBER_QUERY_FRAGMENT}
+  ${DELETED_WORKSPACE_MEMBER_QUERY_FRAGMENT}
 `;

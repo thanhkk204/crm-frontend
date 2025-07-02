@@ -1,3 +1,4 @@
+import type { ObjectMetadataItem } from '@/types/graphql';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useViews } from '@/contexts/views-provider';
 import { FieldMetadataType } from '@/generated/graphql';
@@ -9,84 +10,74 @@ import { useGetObjectRecordIdentifierByNameSingular } from '../object-metadata/u
 import { usePrefetchedFavoritesData } from './use-prefetched-favorites-data';
 
 export const useWorkspaceFavorites = () => {
-  const { handleFindObjItems, objectItems } = useObjectItemsProvider();
+  const { handleFindObjItems, objectItems: objectMetadataItems } = useObjectItemsProvider();
   const { workspaceFavorites } = usePrefetchedFavoritesData();
   const { views: prefetchViews } = useViews();
-  const favoriteObjectMetadataItem = handleFindObjItems(CoreObjectNameSingular.Favorite);
+  const favoriteObjectMetadataItem = handleFindObjItems(CoreObjectNameSingular.Favorite) as ObjectMetadataItem;
 
   const getObjectRecordIdentifierByNameSingular
     = useGetObjectRecordIdentifierByNameSingular();
 
   const favoriteRelationFieldMetadataItems = useMemo(
     () =>
-      (favoriteObjectMetadataItem?.fields ?? []).filter(
+      favoriteObjectMetadataItem.fields.filter(
         fieldMetadataItem =>
           fieldMetadataItem.type === FieldMetadataType.RELATION
           && fieldMetadataItem.name !== 'forWorkspaceMember'
           && fieldMetadataItem.name !== 'favoriteFolder',
       ),
-    [favoriteObjectMetadataItem?.fields],
+    [favoriteObjectMetadataItem.fields],
   );
 
-  const mappedViewsForSorting = useMemo(
-    () =>
-      prefetchViews.map(v => ({
-        id: v.id,
-        name: v.name,
-        objectMetadataId: v.objectMetadataId,
-        icon: v.icon ?? null,
-      })),
-    [prefetchViews],
-  );
-
-  const allSortedWorkspaceFavorites = useMemo(
+  const sortedWorkspaceFavorites = useMemo(
     () =>
       sortFavorites(
-        workspaceFavorites,
+        workspaceFavorites.filter(favorite => favorite.viewId),
         favoriteRelationFieldMetadataItems,
         getObjectRecordIdentifierByNameSingular,
         false,
-        mappedViewsForSorting,
-        objectItems,
+        prefetchViews,
+        objectMetadataItems,
       ),
     [
       workspaceFavorites,
       favoriteRelationFieldMetadataItems,
-      mappedViewsForSorting,
-      objectItems,
       getObjectRecordIdentifierByNameSingular,
+      prefetchViews,
+      objectMetadataItems,
     ],
   );
 
-  const sortedWorkspaceFavorites = useMemo(
-    () => allSortedWorkspaceFavorites.filter(favorite => favorite.viewId),
-    [allSortedWorkspaceFavorites],
-  );
+  const workspaceFavoriteIds = useMemo(() => {
+    return new Set(
+      sortedWorkspaceFavorites.map((favorite) => {
+        return favorite?.recordId;
+      }),
+    );
+  }, [sortedWorkspaceFavorites]);
 
-  const workspaceFavoriteIds = new Set(
-    sortedWorkspaceFavorites.map(favorite => (favorite as any)?.recordId),
-  );
+  const favoriteViewObjectMetadataIds = useMemo(() => {
+    return new Set(
+      prefetchViews.reduce<string[]>((acc, view) => {
+        if (workspaceFavoriteIds.has(view.id)) {
+          acc.push(view.objectMetadataId);
+        }
+        return acc;
+      }, []),
+    );
+  }, [prefetchViews, workspaceFavoriteIds]);
 
-  const favoriteViewObjectMetadataIds = new Set(
-    prefetchViews.reduce<string[]>((acc, view) => {
-      if (workspaceFavoriteIds.has(view.id)) {
-        acc.push(view.objectMetadataId);
-      }
-      return acc;
-    }, []),
-  );
+  const { activeNonSystemObjectMetadataItems }
+    = useFilteredObjectMetadataItems();
 
-  const { activeObjectMetadataItems } = useFilteredObjectMetadataItems();
-
-  const activeObjectMetadataItemsInWorkspaceFavorites
-    = activeObjectMetadataItems.filter(item =>
+  const activeNonSystemObjectMetadataItemsInWorkspaceFavorites
+    = activeNonSystemObjectMetadataItems.filter(item =>
       favoriteViewObjectMetadataIds.has(item.id),
     );
 
   return {
-    allWorkspaceFavorites: allSortedWorkspaceFavorites,
     workspaceFavorites: sortedWorkspaceFavorites,
     workspaceFavoritesObjectMetadataItems:
-      activeObjectMetadataItemsInWorkspaceFavorites,
+      activeNonSystemObjectMetadataItemsInWorkspaceFavorites,
   };
 };

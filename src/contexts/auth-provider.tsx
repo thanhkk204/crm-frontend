@@ -1,6 +1,6 @@
 'use client';
 
-import type { ICurrentUser, ICurrentUserWorkspace, ICurrentWorkspace, IWorkspaceMember, IWorkspaces } from '@/types/graphql/users/current-user';
+import type { ICurrentUser, ICurrentUserWorkspace, ICurrentWorkspace, IWorkspaceMember } from '@/types/graphql/users/current-user';
 import type { PropsWithChildren } from 'react';
 import { WorkspaceActivationStatus } from '@/generated/graphql';
 import { createContext, use, useMemo } from 'react';
@@ -10,7 +10,6 @@ type AuthContextType = {
   currentWorkspace?: ICurrentWorkspace;
   currentUserWorkspace?: ICurrentUserWorkspace;
   workspaceMember?: IWorkspaceMember;
-  workspaces?: IWorkspaces;
   isWorkspaceActive?: boolean;
   workspaceMembers?: IWorkspaceMember[];
 };
@@ -28,7 +27,6 @@ export function AuthProvider({ children, user }: AuthProviderProps) {
       currentWorkspace: user?.currentWorkspace,
       currentUserWorkspace: user?.currentUserWorkspace,
       workspaceMember: user?.workspaceMember,
-      workspaces: user?.workspaces,
       isWorkspaceActive: user?.currentWorkspace?.activationStatus === WorkspaceActivationStatus.ACTIVE,
       workspaceMembers: user?.workspaceMembers || [],
     };

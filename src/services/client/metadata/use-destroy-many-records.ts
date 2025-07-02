@@ -2,6 +2,7 @@ import type { ObjectMetadataItem, ObjectRecord } from '@/types/graphql';
 import { DEFAULT_MUTATION_BATCH_SIZE } from '@/constants/default-mutation-batch-size';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useGetRecordFromCache } from '@/hooks/cache/use-get-record-from-cache';
+import { useObjectPermissions } from '@/hooks/object-record/use-object-permissions';
 import { useRefetchAggregateQueries } from '@/hooks/object-record/use-refetch-aggregate-queries';
 import { capitalize } from '@/utils/capitalize';
 import { getDestroyManyRecordsMutationResponseField } from '@/utils/fields/get-destroy-many-records-mutation-response-field';
@@ -34,6 +35,7 @@ export const useDestroyManyRecords = ({
   const { objectItems, handleFindObjItems } = useObjectItemsProvider();
   const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
   const namePlural = objectMetadataItem?.namePlural ?? '';
+  const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
   const getRecordFromCache = useGetRecordFromCache({ objectNameSingular });
 
@@ -115,6 +117,7 @@ export const useDestroyManyRecords = ({
               objectMetadataItem,
               recordsToCreate: cachedRecords,
               objectMetadataItems: objectItems,
+              objectPermissionsByObjectMetadataId,
             });
           }
           throw error;
