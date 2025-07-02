@@ -1,6 +1,8 @@
+'use client';
 import type { FeatureFlagKey } from '@/generated/graphql';
 import { useAuth } from '@/contexts/auth-provider';
-import { useGetClientConfigQuery, useUpdateLabPublicFeatureFlagMutation } from '@/generated/graphql';
+import { useUpdateLabPublicFeatureFlagMutation } from '@/generated/graphql';
+import { useGetClientConfigQuery } from '@/hooks/client/use-get-client-config-query';
 import { isDefined } from '@/utils/isDefined';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -10,7 +12,7 @@ export const useLabPublicFeatureFlags = () => {
   const [error, setError] = useState<string | null>(null);
   const { currentWorkspace } = useAuth();
   const clientConfig = useGetClientConfigQuery();
-  const labPublicFeatureFlags = clientConfig?.data?.clientConfig?.publicFeatureFlags ?? [];
+  const labPublicFeatureFlags = (clientConfig as any)?.publicFeatureFlags ?? [];
 
   const [updateLabPublicFeatureFlag] = useUpdateLabPublicFeatureFlagMutation({
     onError: (error) => {
@@ -45,11 +47,11 @@ export const useLabPublicFeatureFlags = () => {
   };
 
   return {
-    labPublicFeatureFlags: labPublicFeatureFlags.map(flag => ({
+    labPublicFeatureFlags: labPublicFeatureFlags.map((flag: { key: string; value: boolean }) => ({
       ...flag,
       value:
         currentWorkspace?.featureFlags?.find(
-          workspaceFlag => workspaceFlag.key === flag.key,
+          workspaceFlag => workspaceFlag.key === String(flag.key),
         )?.value ?? false,
     })),
     handleLabPublicFeatureFlagUpdate,

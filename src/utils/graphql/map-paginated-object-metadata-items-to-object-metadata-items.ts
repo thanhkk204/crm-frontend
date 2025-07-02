@@ -1,19 +1,18 @@
-import type { ObjectMetadataItem, ObjectMetadataItemsQueryList } from '@/types/graphql';
+import type { IndexMetadataItem, ObjectMetadataItem, ObjectMetadataItemsQueryList } from '@/types/graphql';
 
 export const mapPaginatedObjectMetadataItemsToObjectMetadataItems = (objectItems: ObjectMetadataItemsQueryList = []) => {
-  return objectItems?.map(({ node: { fieldsList, indexMetadatas, ...item } }): ObjectMetadataItem => {
+  return objectItems?.map(({ node: { fieldsList, indexMetadataList, ...item } }): ObjectMetadataItem => {
     return {
       ...item,
       fields: fieldsList,
       labelIdentifierFieldMetadataId: item.labelIdentifierFieldMetadataId ?? '', // Ensure string
-      indexMetadatas: (indexMetadatas?.edges ?? [])?.map(({ node: { indexFieldMetadatas, ...itemMetadata } }) => {
-        return {
-          ...itemMetadata,
-          indexFieldMetadatas: (indexFieldMetadatas?.edges ?? [])?.map(({ node }) => {
-            return { ...node };
-          }),
-        };
-      }),
+      indexMetadatas: indexMetadataList.map(
+        index =>
+            ({
+              ...index,
+              indexFieldMetadatas: [],
+            }) satisfies IndexMetadataItem,
+      ),
     };
   });
 };

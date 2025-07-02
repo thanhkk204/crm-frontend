@@ -46,7 +46,7 @@ export const triggerUpdateRelationsOptimisticEffect = ({
       }
 
       const relationDefinition
-        = fieldMetadataItemOnSourceRecord.relationDefinition;
+        = fieldMetadataItemOnSourceRecord.relation;
 
       if (!relationDefinition) {
         return;

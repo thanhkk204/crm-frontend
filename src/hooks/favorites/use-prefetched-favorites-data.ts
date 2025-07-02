@@ -12,7 +12,6 @@ export const usePrefetchedFavoritesData = (): PrefetchedFavoritesData => {
   const { workspaceMember } = useAuth();
   const { prefetchFavorites } = useFavorite();
   const currentWorkspaceMemberId = workspaceMember?.id;
-
   const favorites = prefetchFavorites.filter(
     favorite => favorite.forWorkspaceMemberId === currentWorkspaceMemberId,
   );

@@ -61,7 +61,7 @@ export const sortFavorites = (
           const relationObject = (favorite as any)[relationField.name];
 
           const objectNameSingular
-            = relationField.relationDefinition?.targetObjectMetadata
+            = relationField.relation?.targetObjectMetadata
               .nameSingular ?? '';
 
           const objectRecordIdentifier

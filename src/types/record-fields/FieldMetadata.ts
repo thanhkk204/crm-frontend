@@ -1,4 +1,4 @@
-import type { RelationDefinitionType } from '@/generated/graphql';
+import type { RelationType } from '@/generated/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import type { ZodHelperLiteral } from '@/types/record-fields/ZodHelperLiteral';
@@ -167,7 +167,7 @@ export type FieldRelationMetadata = BaseFieldMetadata & {
   relationFieldMetadataId: string;
   relationObjectMetadataNamePlural: string;
   relationObjectMetadataNameSingular: string;
-  relationType?: RelationDefinitionType;
+  relationType?: RelationType;
   targetFieldMetadataName?: string;
   useEditButton?: boolean;
   settings?: null;

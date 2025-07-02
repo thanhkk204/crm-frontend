@@ -1,35 +1,23 @@
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
-import { FeatureFlagKey } from '@/generated/graphql';
-import { useCallback, useMemo } from 'react';
-import { useIsFeatureEnabled } from '../workspace/use-is-feature-enabled';
-import { isWorkflowRelatedObjectMetadata } from './is-workflow-related-object-metadata';
+import { useMemo } from 'react';
 
 export const useFilteredObjectMetadataItems = () => {
   const { objectItems } = useObjectItemsProvider();
 
-  const isWorkflowEnabled = useIsFeatureEnabled(
-    FeatureFlagKey.IsWorkflowEnabled,
-  );
-
-  const isWorkflowToBeFiltered = useCallback(
-    (nameSingular: string) => {
-      return (
-        !isWorkflowEnabled && isWorkflowRelatedObjectMetadata(nameSingular)
-      );
-    },
-    [isWorkflowEnabled],
+  const activeNonSystemObjectMetadataItems = useMemo(
+    () =>
+      objectItems.filter(
+        ({ isActive, isSystem }) => isActive && !isSystem,
+      ),
+    [objectItems],
   );
 
   const activeObjectMetadataItems = useMemo(
-    () =>
-      objectItems.filter(
-        ({ isActive, isSystem, nameSingular }) =>
-          isActive && !isSystem && !isWorkflowToBeFiltered(nameSingular),
-      ),
-    [isWorkflowToBeFiltered, objectItems],
+    () => objectItems.filter(({ isActive }) => isActive),
+    [objectItems],
   );
 
-  const alphaSortedActiveObjectMetadataItems = activeObjectMetadataItems.sort(
+  const alphaSortedActiveNonSystemObjectMetadataItems = activeObjectMetadataItems.sort(
     (a, b) => {
       if (a.nameSingular < b.nameSingular) {
         return -1;
@@ -41,7 +29,7 @@ export const useFilteredObjectMetadataItems = () => {
     },
   );
 
-  const inactiveObjectMetadataItems = objectItems.filter(
+  const inactiveNonSystemObjectMetadataItems = objectItems.filter(
     ({ isActive, isSystem }) => !isActive && !isSystem,
   );
 
@@ -62,12 +50,13 @@ export const useFilteredObjectMetadataItems = () => {
     );
 
   return {
+    activeNonSystemObjectMetadataItems,
     activeObjectMetadataItems,
     findObjectMetadataItemById,
     findObjectMetadataItemByNamePlural,
     findActiveObjectMetadataItemByNamePlural,
-    inactiveObjectMetadataItems,
+    inactiveNonSystemObjectMetadataItems,
     objectItems,
-    alphaSortedActiveObjectMetadataItems,
+    alphaSortedActiveNonSystemObjectMetadataItems,
   };
 };

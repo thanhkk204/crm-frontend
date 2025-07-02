@@ -1,14 +1,28 @@
-import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
+import type { RelationType } from '@/generated-metadata/graphql';
 
+import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlFields } from '@/types/graphql/record/RecordGqlFields';
-import { FieldMetadataType, RelationDefinitionType } from '@/generated/graphql';
 import { isNonCompositeField } from '@/utils/isNonCompositeField';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import { isUndefined } from '@sniptt/guards';
+import { isFieldActor } from './fields/guards/is-field-actor';
+import { isFieldAddress } from './fields/guards/is-field-address';
+import { isFieldCurrency } from './fields/guards/is-field-currency';
+import { isFieldEmails } from './fields/guards/is-field-emails';
+import { isFieldFullName } from './fields/guards/is-field-fullname';
+import { isFieldLinks } from './fields/guards/is-field-links';
+import { isFieldPhones } from './fields/guards/is-field-phones';
+import { isFieldRelation } from './fields/guards/is-field-relation';
+import { isFieldRelationManyToOne } from './fields/guards/is-field-relation-many-to-one';
+import { isFieldRelationOneToMany } from './fields/guards/is-field-relation-one-to-many';
+import { isFieldRichTextV2 } from './fields/guards/is-field-rich-text-v2';
 
 type MapFieldMetadataToGraphQLQueryArgs = {
   objectMetadataItems: ObjectMetadataItem[];
-  field: Pick<FieldMetadataItem, 'name' | 'type' | 'relationDefinition'>;
+  field: Pick<
+    FieldMetadataItem,
+    'name' | 'type' | 'relation' | 'settings'
+  >;
   relationRecordGqlFields?: RecordGqlFields;
   computeReferences?: boolean;
 };
@@ -20,6 +34,7 @@ export const mapFieldMetadataToGraphQLQuery = ({
   computeReferences = false,
 }: MapFieldMetadataToGraphQLQueryArgs): string => {
   const fieldType = field.type;
+  const relationType = field?.relation?.type as keyof typeof RelationType;
 
   const fieldIsNonCompositeField = isNonCompositeField(fieldType);
 
@@ -28,13 +43,13 @@ export const mapFieldMetadataToGraphQLQuery = ({
   }
 
   if (
-    fieldType === FieldMetadataType.RELATION
-    && field.relationDefinition?.direction === RelationDefinitionType.MANY_TO_ONE
+    isFieldRelation({ type: fieldType })
+    && isFieldRelationManyToOne(relationType)
   ) {
     const relationMetadataItem = objectMetadataItems.find(
       objectMetadataItem =>
         objectMetadataItem.id
-        === field.relationDefinition?.targetObjectMetadata.id,
+        === field.relation?.targetObjectMetadata.id,
     );
 
     if (isUndefined(relationMetadataItem)) {
@@ -52,13 +67,13 @@ ${mapObjectMetadataToGraphQLQuery({
   }
 
   if (
-    fieldType === FieldMetadataType.RELATION
-    && field.relationDefinition?.direction === RelationDefinitionType.ONE_TO_MANY
+    isFieldRelation({ type: fieldType })
+    && isFieldRelationOneToMany(relationType)
   ) {
     const relationMetadataItem = objectMetadataItems.find(
       objectMetadataItem =>
         objectMetadataItem.id
-        === field.relationDefinition?.targetObjectMetadata.id,
+        === field.relation?.targetObjectMetadata.id,
     );
 
     if (isUndefined(relationMetadataItem)) {
@@ -79,7 +94,7 @@ ${mapObjectMetadataToGraphQLQuery({
 }`;
   }
 
-  if (fieldType === FieldMetadataType.LINKS) {
+  if (isFieldLinks({ type: fieldType })) {
     return `${field.name}
 {
   primaryLinkUrl
@@ -88,7 +103,7 @@ ${mapObjectMetadataToGraphQLQuery({
 }`;
   }
 
-  if (fieldType === FieldMetadataType.CURRENCY) {
+  if (isFieldCurrency({ type: fieldType })) {
     return `${field.name}
 {
   amountMicros
@@ -97,7 +112,7 @@ ${mapObjectMetadataToGraphQLQuery({
     `;
   }
 
-  if (fieldType === FieldMetadataType.FULL_NAME) {
+  if (isFieldFullName({ type: fieldType })) {
     return `${field.name}
 {
   firstName
@@ -105,7 +120,7 @@ ${mapObjectMetadataToGraphQLQuery({
 }`;
   }
 
-  if (fieldType === FieldMetadataType.ADDRESS) {
+  if (isFieldAddress({ type: fieldType })) {
     return `${field.name}
 {
   addressStreet1
@@ -119,7 +134,7 @@ ${mapObjectMetadataToGraphQLQuery({
 }`;
   }
 
-  if (fieldType === FieldMetadataType.ACTOR) {
+  if (isFieldActor({ type: fieldType })) {
     return `${field.name}
 {
     source
@@ -129,7 +144,7 @@ ${mapObjectMetadataToGraphQLQuery({
 }`;
   }
 
-  if (fieldType === FieldMetadataType.EMAILS) {
+  if (isFieldEmails({ type: fieldType })) {
     return `${field.name}
 {
   primaryEmail
@@ -137,7 +152,7 @@ ${mapObjectMetadataToGraphQLQuery({
 }`;
   }
 
-  if (fieldType === FieldMetadataType.PHONES) {
+  if (isFieldPhones({ type: fieldType })) {
     return `${field.name}
     {
       primaryPhoneNumber
@@ -147,7 +162,7 @@ ${mapObjectMetadataToGraphQLQuery({
     }`;
   }
 
-  if (fieldType === FieldMetadataType.RICH_TEXT_V2) {
+  if (isFieldRichTextV2({ type: fieldType })) {
     return `${field.name}
 {
   blocknote

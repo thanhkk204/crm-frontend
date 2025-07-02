@@ -1,3 +1,5 @@
+/* eslint-disable react/no-unstable-default-props */
+/* eslint-disable react-hooks-extra/no-direct-set-state-in-use-effect */
 'use client';
 
 import type { CheckboxProps } from '@/components/shadcn-ui/checkbox';

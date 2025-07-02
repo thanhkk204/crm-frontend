@@ -5,5 +5,5 @@ export const getRelationObjectMetadataNameSingular = ({
 }: {
   field?: FieldMetadataItem;
 }): string | undefined => {
-  return field?.relationDefinition?.targetObjectMetadata.nameSingular;
+  return field?.relation?.targetObjectMetadata.nameSingular;
 };

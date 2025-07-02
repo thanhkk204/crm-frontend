@@ -1,5 +1,6 @@
 import type { FieldMetadataItem } from '@/types/graphql';
-import { FieldMetadataType, RelationDefinitionType } from '@/generated/graphql';
+import { RelationType } from '@/generated-metadata/graphql';
+import { FieldMetadataType } from '@/generated/graphql';
 
 export const getFilterFilterableFieldMetadataItems = ({
   isJsonFilterEnabled,
@@ -12,9 +13,8 @@ export const getFilterFilterableFieldMetadataItems = ({
 
     const isRelationFieldHandled = !(
       field.type === FieldMetadataType.RELATION
-      && field.relationDefinition?.direction
-      !== RelationDefinitionType.MANY_TO_ONE
-      && field.relationDefinition?.direction !== RelationDefinitionType.ONE_TO_ONE
+      && field.relation?.type
+      !== RelationType.MANY_TO_ONE
     );
 
     const isFieldTypeFilterable = [

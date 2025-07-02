@@ -30,8 +30,11 @@ const EditViewForm: FC<EditViewFormProps> = ({ view, refetch, onCancel }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setViewName(view.name ?? '');
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setViewIcon(view.icon ?? 'IconTable');
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setErrorMessage(null);
   }, [view]);
 

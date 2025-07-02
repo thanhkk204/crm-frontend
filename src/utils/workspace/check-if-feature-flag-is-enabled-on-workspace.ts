@@ -3,8 +3,8 @@ import type { CurrentWorkspace } from '@/types/graphql';
 import { isDefined } from '../isDefined';
 
 export const checkIfFeatureFlagIsEnabledOnWorkspace = (
-  featureKey: FeatureFlagKey | null | undefined,
-  workspace: CurrentWorkspace | null | undefined,
+  featureKey?: FeatureFlagKey | null,
+  workspace?: CurrentWorkspace | null,
 ) => {
   if (
     !isDefined(featureKey)

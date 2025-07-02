@@ -1,5 +1,6 @@
 'use client';
 import type { View } from '@/generated/graphql';
+import type { OperationVariables } from '@apollo/client';
 import type { FC, PropsWithChildren } from 'react';
 import { findAllViewsOperationSignatureFactory } from '@/helpers/operation-signatures/find-all-views-operation-signature-factory';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
@@ -11,11 +12,13 @@ import { useObjectItemsProvider } from './object-items-provider';
 export type ViewsValues = {
   views: View[];
   handleFindViewByObjectItem: (objectId?: string) => View | undefined;
+  refetch: (variables?: Partial<OperationVariables>) => void;
 };
 
 const ViewsContext = createContext<ViewsValues>({
   views: [],
   handleFindViewByObjectItem: () => undefined,
+  refetch: () => {},
 });
 
 const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
@@ -27,7 +30,7 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
     ),
   });
 
-  const { data } = useFindManyRecords({
+  const { data, refetch } = useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.View,
     filter: findAllViewsOperationSignature.variables.filter,
     recordGqlFields: findAllViewsOperationSignature.fields,
@@ -45,8 +48,8 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
   }, [views]);
 
   const values = useMemo(() => {
-    return { views: views ?? [], handleFindViewByObjectItem };
-  }, [views, handleFindViewByObjectItem]);
+    return { views: views ?? [], handleFindViewByObjectItem, refetch };
+  }, [views, handleFindViewByObjectItem, refetch]);
 
   return (
     <ViewsContext value={values}>
@@ -58,21 +61,8 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
 // eslint-disable-next-line react-refresh/only-export-components
 export const useViews = () => {
   const context = use(ViewsContext);
-  const { isWorkspaceActive } = useAuth();
-  const { handleFindObjItems } = useObjectItemsProvider();
-  const findAllViewsOperationSignature = findAllViewsOperationSignatureFactory({
-    objectMetadataItem: handleFindObjItems(
-      CoreObjectNameSingular.View,
-    ),
-  });
-  const { refetch } = useFindManyRecords({
-    objectNameSingular: CoreObjectNameSingular.View,
-    filter: findAllViewsOperationSignature.variables.filter,
-    recordGqlFields: findAllViewsOperationSignature.fields,
-    skip: !isWorkspaceActive,
-  });
 
-  return { ...context, refetch };
+  return { ...context };
 };
 
 export default ViewsProvider;

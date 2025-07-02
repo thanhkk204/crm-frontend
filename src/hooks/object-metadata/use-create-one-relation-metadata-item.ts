@@ -1,15 +1,12 @@
 import type {
-  CreateOneRelationMetadataItemMutation,
-  CreateOneRelationMetadataItemMutationVariables,
+  CreateOneFieldMetadataItemMutation,
+  CreateOneFieldMetadataItemMutationVariables,
 } from '@/generated-metadata/graphql';
-import type { FormatRelationMetadataInputParams } from '@/utils/object-metadata/format-relation-metadata-input';
+import type { CreateFieldInput } from '@/generated/graphql';
 import apolloClientMetadata from '@/configs/apollo-client-metadata';
-import { CREATE_ONE_RELATION_METADATA_ITEM } from '@/services/graphql/object-metadata/mutations/create-one-object-metadata-item';
+import { CREATE_ONE_FIELD_METADATA_ITEM } from '@/services/graphql/object-metadata/mutations/create-one-object-metadata-item';
 import { FIND_MANY_OBJECT_METADATA_ITEMS } from '@/services/graphql/object-metadata/queries/find-many-object-metadata-items';
-import {
-  formatRelationMetadataInput,
 
-} from '@/utils/object-metadata/format-relation-metadata-input';
 import { useMutation } from '@apollo/client';
 import { useRouter } from 'next/navigation';
 
@@ -17,9 +14,9 @@ export const useCreateOneRelationMetadataItem = () => {
   const router = useRouter();
 
   const [mutate] = useMutation<
-    CreateOneRelationMetadataItemMutation,
-    CreateOneRelationMetadataItemMutationVariables
-  >(CREATE_ONE_RELATION_METADATA_ITEM, {
+    CreateOneFieldMetadataItemMutation,
+    CreateOneFieldMetadataItemMutationVariables
+  >(CREATE_ONE_FIELD_METADATA_ITEM, {
     client: apolloClientMetadata,
     refetchQueries: [
       {
@@ -32,12 +29,12 @@ export const useCreateOneRelationMetadataItem = () => {
   });
 
   const createOneRelationMetadataItem = async (
-    input: FormatRelationMetadataInputParams,
+    input: CreateFieldInput,
   ) => {
     try {
       const result = await mutate({
         variables: {
-          input: { relationMetadata: formatRelationMetadataInput(input) },
+          input: { field: input },
         },
       });
 

@@ -3,12 +3,6 @@ import { Switch } from '@/components/shadcn-ui/switch';
 import { Link2, MoreHorizontal } from 'lucide-react';
 import React from 'react';
 
-/**
- * AuthenticationSection component for managing authentication options
- * Displays password and invite by link authentication settings
- *
- * @param props - Authentication section props (currently empty, for future extensibility)
- */
 export const AuthenticationSection = () => {
   return (
     <div className="space-y-4">

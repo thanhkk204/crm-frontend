@@ -252,6 +252,7 @@ export function DrawerClose({ children, className, asChild = false }: DrawerClos
     const child = children as React.ReactElement<any>;
     const childProps = child.props || {};
 
+    // eslint-disable-next-line react/no-clone-element
     return React.cloneElement(child, {
       ...childProps,
       className: cn(childProps.className, className),

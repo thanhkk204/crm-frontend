@@ -4,15 +4,6 @@ import React, { useCallback, useMemo } from 'react';
 import { FaPlus } from 'react-icons/fa6';
 import { DomainListItem } from './DomainListItem';
 
-/**
- * ApprovedDomainsSection component for managing approved domains
- * Displays list of domains with add functionality and loading states
- *
- * @param domains - Array of approved domains to display
- * @param loading - Whether domains are currently being loaded
- * @param onDeleteDomain - Callback function when a domain is deleted
- * @param onAddDomain - Callback function when add domain button is clicked
- */
 export const ApprovedDomainsSection: React.FC<ApprovedDomainsSectionProps> = ({
   domains,
   loading,

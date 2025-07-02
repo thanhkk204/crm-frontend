@@ -1,3 +1,4 @@
+import type { CurrentWorkspace } from '@/types/graphql';
 import { useAuth } from '@/contexts/auth-provider';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { FeatureFlagKey } from '@/generated/graphql';
@@ -13,8 +14,8 @@ export const useFilterableFieldMetadataItems = (
   const objectMetadataItem = useMemo(() => handleFindObjItemsById(objectMetadataItemId), [objectMetadataItemId, handleFindObjItemsById]);
 
   const isJsonFeatureFlagEnabled = checkIfFeatureFlagIsEnabledOnWorkspace(
-    FeatureFlagKey.IsJsonFilterEnabled,
-    currentWorkspace,
+    FeatureFlagKey.IS_JSON_FILTER_ENABLED,
+    currentWorkspace as CurrentWorkspace,
   );
 
   const filterFilterableFieldMetadataItems

@@ -6,13 +6,6 @@ import { Switch } from '@/components/shadcn-ui/switch';
 import { ChevronRight, Link2 } from 'lucide-react';
 import React, { useCallback } from 'react';
 
-/**
- * SSOSection component for managing Single Sign-On configuration
- * Displays SSO settings with toggle functionality and enterprise badge
- *
- * @param ssoActive - Whether SSO is currently active
- * @param onSSOToggle - Callback function when SSO toggle state changes
- */
 export const SSOSection: React.FC<SSOSectionProps> = ({
   ssoActive,
   onSSOToggle,

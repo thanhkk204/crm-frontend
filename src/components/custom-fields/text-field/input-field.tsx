@@ -36,7 +36,7 @@ const InputField = (
         <Input
           id={name}
           name={name}
-          value={newValue}
+          value={props.type === 'number' ? (newValue ?? '') : (newValue ?? '')}
           onChange={formik?.handleChange?.(name)}
           onBlur={formik?.handleBlur}
           {...props}

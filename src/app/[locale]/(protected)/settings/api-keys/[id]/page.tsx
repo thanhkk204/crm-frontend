@@ -54,7 +54,9 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
 
       // Only show token if it matches the current API key ID
       if (token && tokenApiKeyId === apiKeyId) {
+        // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
         setApiKeyToken(token);
+        // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
         setShowTokenSection(true);
 
         // Clear from sessionStorage after displaying

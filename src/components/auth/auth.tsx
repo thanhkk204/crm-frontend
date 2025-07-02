@@ -20,7 +20,7 @@ export default function AuthPage() {
   const handleSignIn = (
     { username, password }: SignInFormValues,
   ) => {
-    login({ email: username, password });
+    login({ email: username, password, origin: 'http://apple.localhost:3001' });
   };
 
   // Handle forgot password form

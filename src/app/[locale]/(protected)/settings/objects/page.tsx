@@ -15,11 +15,11 @@ const ObjectsPage = () => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState('');
 
-  const { inactiveObjectMetadataItems, activeObjectMetadataItems } = useFilteredObjectMetadataItems();
+  const { inactiveNonSystemObjectMetadataItems, activeNonSystemObjectMetadataItems } = useFilteredObjectMetadataItems();
   const objectMetadataItems = useMemo(() => [
-    ...activeObjectMetadataItems,
-    ...inactiveObjectMetadataItems,
-  ], [activeObjectMetadataItems, inactiveObjectMetadataItems]);
+    ...activeNonSystemObjectMetadataItems,
+    ...inactiveNonSystemObjectMetadataItems,
+  ], [activeNonSystemObjectMetadataItems, inactiveNonSystemObjectMetadataItems]);
   const { totalCountByObjectMetadataItemNamePlural } = useCombinedGetTotalCount({
     objectMetadataItems,
   });

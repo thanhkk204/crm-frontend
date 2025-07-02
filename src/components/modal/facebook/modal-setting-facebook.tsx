@@ -39,6 +39,7 @@ const ModalSettingFacebook: FC<ModalSettingFacebookProps> = ({ open, onClose }) 
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
+
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent size="xl" isLoading={isLoadingSetting}>

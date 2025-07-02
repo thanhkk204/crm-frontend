@@ -7,13 +7,6 @@ import { FiMoreVertical, FiTrash2 } from 'react-icons/fi';
 import { DomainStatus } from '../types';
 import { StatusBadge } from './StatusBadge';
 
-/**
- * DomainListItem component for displaying individual approved domain information
- * Includes domain details, status badge, and action menu
- *
- * @param domain - The domain object to display
- * @param onDelete - Callback function when delete action is triggered
- */
 export const DomainListItem: React.FC<DomainListItemProps> = ({
   domain,
   onDelete,

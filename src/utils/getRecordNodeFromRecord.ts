@@ -1,7 +1,8 @@
+import type { RelationType } from '@/generated/graphql';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { RecordGqlNode } from '@/types/graphql/record/RecordGqlNode';
-import { FieldMetadataType, RelationDefinitionType } from '@/generated/graphql';
+import { FieldMetadataType } from '@/generated/graphql';
 
 import { getNodeTypename, getObjectTypename } from '@/utils/get-node-type-name';
 import { getRecordConnectionFromRecords } from '@/utils/get-record-connection-from-record';
@@ -9,6 +10,8 @@ import { getRefName } from '@/utils/get-ref-name';
 import { isDefined } from '@/utils/isDefined';
 import { pascalCase } from '@/utils/string/pascalCase';
 import { isNull, isUndefined } from '@sniptt/guards';
+import { isFieldRelation } from './fields/guards/is-field-relation';
+import { isFieldRelationOneToMany } from './fields/guards/is-field-relation-one-to-many';
 
 export const getRecordNodeFromRecord = <T extends ObjectRecord>({
   objectMetadataItems,
@@ -51,19 +54,22 @@ export const getRecordNodeFromRecord = <T extends ObjectRecord>({
           field => field.name === fieldName,
         );
 
+        const fieldType = field?.type as FieldMetadataType;
+        const relationType = field?.relation?.type as RelationType;
+        const namePlural = field?.relation?.targetObjectMetadata.namePlural;
+        const nameSingular = field?.relation?.targetObjectMetadata.nameSingular;
+
         if (isUndefined(field)) {
           return undefined;
         }
 
         if (
-          field.type === FieldMetadataType.RELATION
-          && field.relationDefinition?.direction
-          === RelationDefinitionType.ONE_TO_MANY
+          isFieldRelation({ type: fieldType }) && isFieldRelationOneToMany(relationType)
         ) {
           const oneToManyObjectMetadataItem = objectMetadataItems.find(
             item =>
               item.namePlural
-              === field.relationDefinition?.targetObjectMetadata.namePlural,
+              === namePlural,
           );
 
           if (!oneToManyObjectMetadataItem) {
@@ -92,7 +98,7 @@ export const getRecordNodeFromRecord = <T extends ObjectRecord>({
           case FieldMetadataType.RELATION: {
             if (
               isUndefined(
-                field.relationDefinition?.targetObjectMetadata.nameSingular,
+                nameSingular,
               )
             ) {
               return undefined;
@@ -107,7 +113,7 @@ export const getRecordNodeFromRecord = <T extends ObjectRecord>({
             }
 
             const typeName = getObjectTypename(
-              field.relationDefinition?.targetObjectMetadata.nameSingular,
+              nameSingular,
             );
 
             if (computeReferences) {

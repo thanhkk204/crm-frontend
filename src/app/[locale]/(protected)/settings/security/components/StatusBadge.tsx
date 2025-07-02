@@ -5,13 +5,6 @@ import { FaClock } from 'react-icons/fa6';
 import { FiAlertCircle, FiCheckCircle } from 'react-icons/fi';
 import { DomainStatus } from '../types';
 
-/**
- * StatusBadge component for displaying domain status with appropriate styling and icons
- * Provides consistent visual representation of domain states across the application
- *
- * @param status - The status to display
- * @param className - Additional CSS classes to apply
- */
 export const StatusBadge: React.FC<StatusBadgeProps> = ({
   status,
   className = '',

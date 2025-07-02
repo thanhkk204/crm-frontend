@@ -1,10 +1,7 @@
-import type {
-  Field,
-  Object as MetadataObject,
-  RelationDefinition,
-  RelationDefinitionType,
-} from '@/generated-metadata/graphql';
-import type { ViewField } from '@/generated/graphql';
+import type { Field } from '@/generated-metadata/graphql';
+import type { RelationType, ViewField } from '@/generated/graphql';
+import type { ObjectMetadataItem } from '@/types/graphql/object-metadata/object-metadata';
+import type { FieldDateMetadataSettings } from '@/types/record-fields/FieldMetadata';
 
 export type FieldMetadataItemOption = {
   color?: any;
@@ -14,28 +11,29 @@ export type FieldMetadataItemOption = {
   value: string;
 };
 
+export type FieldMetadataItemRelation = {
+  type: RelationType;
+  sourceFieldMetadata: Pick<Field, 'id' | 'name'>;
+  targetFieldMetadata: Pick<Field, 'id' | 'name'>;
+  sourceObjectMetadata: Pick<
+    ObjectMetadataItem,
+    'id' | 'nameSingular' | 'namePlural'
+  >;
+  targetObjectMetadata: Pick<
+    ObjectMetadataItem,
+    'id' | 'nameSingular' | 'namePlural'
+  >;
+};
+
 export type FieldMetadataItem = Omit<
   Field,
-  '__typename' | 'defaultValue' | 'options' | 'relationDefinition'
+  '__typename' | 'defaultValue' | 'options' | 'relation'
 > & {
   __typename?: string;
   defaultValue?: any;
   options?: FieldMetadataItemOption[] | null;
-  relationDefinition?: {
-    relationId: RelationDefinition['relationId'];
-    direction: RelationDefinitionType;
-    sourceFieldMetadata: Pick<Field, 'id' | 'name'>;
-    sourceObjectMetadata: Pick<
-      MetadataObject,
-      'id' | 'nameSingular' | 'namePlural'
-    >;
-    targetFieldMetadata: Pick<Field, 'id' | 'name'>;
-    targetObjectMetadata: Pick<
-      MetadataObject,
-      'id' | 'nameSingular' | 'namePlural'
-    >;
-  } | null;
-  settings?: any;
+  relation?: FieldMetadataItemRelation | null;
+  settings?: FieldDateMetadataSettings;
   isLabelSyncedWithName?: boolean | null;
 };
 

@@ -1,4 +1,4 @@
-import React, { createContext, use } from 'react';
+import React, { createContext, use, useMemo } from 'react';
 
 // Define the type for the record data structure
 type RecordData = {
@@ -14,14 +14,17 @@ const RecordDataContext = createContext<RecordDataContextType>(undefined);
 // Create a provider component
 export const RecordDataProvider: React.FC<{ data: any; children: React.ReactNode }> = ({ data, children }) => {
   // Transform the data from array of edges to the desired map structure
-  const recordDataMap: RecordData = {};
-  if (Array.isArray(data)) {
-    data.forEach((item) => {
-      if (item && item.node && item.node.id) {
-        recordDataMap[item.node.id] = item.node;
-      }
-    });
-  }
+  const recordDataMap: RecordData = useMemo(() => {
+    if (Array.isArray(data)) {
+      return data?.reduce((acc, item) => {
+        if (item && item.node && item.node.id) {
+          acc[item.node.id] = item.node;
+        }
+        return acc;
+      }, {} as RecordData);
+    }
+    return {};
+  }, [data]);
 
   return (
     <RecordDataContext value={recordDataMap}>
@@ -31,6 +34,7 @@ export const RecordDataProvider: React.FC<{ data: any; children: React.ReactNode
 };
 
 // Create a custom hook to access a specific field value
+// eslint-disable-next-line react-refresh/only-export-components
 export const useRecordFieldValue = (recordId: string, fieldName: string): any | undefined => {
   const context = use(RecordDataContext);
 

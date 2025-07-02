@@ -72,7 +72,7 @@ export const useFieldMetadataItem = () => {
   const deleteMetadataField = (metadataField: FieldMetadataItem) => {
     return metadataField.type === FieldMetadataType.RELATION
       ? deleteOneRelationMetadataItem(
-          metadataField.relationDefinition?.relationId,
+          metadataField?.relation?.sourceFieldMetadata?.id,
         )
       : deleteOneFieldMetadataItem(metadataField.id);
   };

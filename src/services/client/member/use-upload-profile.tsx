@@ -18,7 +18,7 @@ export const useUploadProfile = (id?: string) => {
         file,
       },
     });
-    const avatarUrl = result?.data?.uploadProfilePicture.split('?')[0] ?? '';
+    const avatarUrl = result?.data?.uploadProfilePicture?.path;
     await handleUpdateMember(id, { avatarUrl });
   }, [handleUpdateMember, isUploading, id, uploadPicture]);
 

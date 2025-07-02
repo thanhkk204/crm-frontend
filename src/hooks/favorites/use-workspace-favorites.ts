@@ -28,23 +28,39 @@ export const useWorkspaceFavorites = () => {
     [favoriteObjectMetadataItem?.fields],
   );
 
-  const sortedWorkspaceFavorites = useMemo(
+  const mappedViewsForSorting = useMemo(
+    () =>
+      prefetchViews.map(v => ({
+        id: v.id,
+        name: v.name,
+        objectMetadataId: v.objectMetadataId,
+        icon: v.icon ?? null,
+      })),
+    [prefetchViews],
+  );
+
+  const allSortedWorkspaceFavorites = useMemo(
     () =>
       sortFavorites(
-        workspaceFavorites.filter(favorite => favorite.viewId),
+        workspaceFavorites,
         favoriteRelationFieldMetadataItems,
         getObjectRecordIdentifierByNameSingular,
         false,
-        prefetchViews,
+        mappedViewsForSorting,
         objectItems,
       ),
     [
       workspaceFavorites,
       favoriteRelationFieldMetadataItems,
-      prefetchViews,
+      mappedViewsForSorting,
       objectItems,
       getObjectRecordIdentifierByNameSingular,
     ],
+  );
+
+  const sortedWorkspaceFavorites = useMemo(
+    () => allSortedWorkspaceFavorites.filter(favorite => favorite.viewId),
+    [allSortedWorkspaceFavorites],
   );
 
   const workspaceFavoriteIds = new Set(
@@ -68,6 +84,7 @@ export const useWorkspaceFavorites = () => {
     );
 
   return {
+    allWorkspaceFavorites: allSortedWorkspaceFavorites,
     workspaceFavorites: sortedWorkspaceFavorites,
     workspaceFavoritesObjectMetadataItems:
       activeObjectMetadataItemsInWorkspaceFavorites,
