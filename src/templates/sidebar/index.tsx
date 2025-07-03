@@ -2,9 +2,9 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
-import { ArrowLeftSidebar } from '@/components/icons';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { Switch } from '@/components/shadcn-ui/switch';
+import Logo from '@/components/ui/logo';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
@@ -20,7 +20,7 @@ import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
-  const { handleToggle, isCollapsed } = useSidebarToggle();
+  const { handleToggle, isCollapsed, size } = useSidebarToggle();
   const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
   const [isShowAdvanced, setIsShowAdvanced] = useState(false);
   const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
@@ -53,7 +53,14 @@ const Sidebar = () => {
 
   return (
     <>
-      <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2 max-lg:w-60 max-lg:transition-all max-lg:duration-200', isCollapsed && 'max-lg:-left-[200%]')}>
+      <div
+        className={cn('z-[12] fixed top-0 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 pb-2 max-lg:w-60 transition-all duration-300', isCollapsed && 'max-lg:-left-[200%]')}
+        style={{ width: `${size}px` }}
+      >
+        <div className="flex items-center justify-center p-2 border-b border-gray-200 h-[60px] flex-shrink-0">
+          <Logo width={200} height={50} />
+        </div>
+
         <ScrollArea className="h-[calc(100%_-_16px)] px-2">
           <div className="space-y-1">
             {/* {workspaceFavorites.length > 0 && (
@@ -168,7 +175,7 @@ const Sidebar = () => {
           </div>
         </ScrollArea>
 
-        <ArrowLeftSidebar className={cn(!isCollapsed && 'rotate-0', 'max-lg:hidden')} onClick={handleToggle} />
+        {/* <ArrowLeftSidebar className={cn(!isCollapsed && 'rotate-0', 'max-lg:hidden')} onClick={handleToggle} /> */}
         {!isCollapsed && (
           <div className="flex items-center justify-between px-4 py-3 text-sm text-gray-500 bg-gray-100 rounded-md">
             <p>Advanced</p>
