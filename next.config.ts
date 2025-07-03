@@ -19,16 +19,7 @@ export default withSentryConfig(
       images: {
         remotePatterns: [
           {
-            hostname: 'twentyhq.github.io',
-          },
-
-          {
-            hostname: 'twenty.com',
-          },
-
-          {
-            hostname: 'localhost',
-            port: '3001',
+            hostname: '*',
           },
         ],
       },
