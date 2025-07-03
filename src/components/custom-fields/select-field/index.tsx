@@ -71,6 +71,7 @@ export const SelectField = <T extends boolean = false>({
   disabled,
   classNameCommandItem,
   classWapper,
+  renderItem,
 }: SelectFieldProps<T>) => {
   const {
     isActiveValue,
@@ -127,7 +128,7 @@ export const SelectField = <T extends boolean = false>({
         <PopoverContent
           className={cn(
             'min-w-[200px] p-0',
-            isActiveValue ? 'h-[255px]' : 'h-[215px]',
+            // isActiveValue ? 'h-[255px]' : 'h-[215px]',
             classNameContent,
           )}
           onWheel={e => e.stopPropagation()}
@@ -150,6 +151,7 @@ export const SelectField = <T extends boolean = false>({
             disabledKeys={disabledKeys}
             setSearch={setSearch}
             classNameCommandItem={classNameCommandItem}
+            renderItem={renderItem}
           />
         </PopoverContent>
       </Popover>

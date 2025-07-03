@@ -4,12 +4,14 @@ import HoverItem from '@/components/ui/hover-item';
 import Logo from '@/components/ui/logo';
 import NavToggle from '@/components/ui/nav-toggle';
 import UserDropdown from '@/components/ui/user-dropdown';
-import { useAuth } from '@/providers/auth-provider';
+import { useAuth } from '@/contexts/auth-provider';
+import { joinFullName, joinImageApi } from '@/utils/functions';
 import { HiOutlineBell } from 'react-icons/hi';
 
 const Header = () => {
-  const { user } = useAuth();
-  const name = `${user ? `${user?.firstName} ${user?.lastName}` : ''}`;
+  const { workspaceMember } = useAuth();
+  const name = joinFullName(workspaceMember) ?? '';
+  const avatar = joinImageApi(workspaceMember?.avatarUrl ?? '');
   return (
     <header
       className="sticky top-0 z-20 right-0 left-0 h-14 bg-white shadow-header"
@@ -25,7 +27,7 @@ const Header = () => {
             <HoverItem className="size-9 flex items-center justify-center">
               <HiOutlineBell size={25} className="flex-shrink-0" />
             </HoverItem>
-            <UserDropdown userProps={{ name, src: 'https://github.com/shadcn.png' }} />
+            <UserDropdown userProps={{ name, src: avatar }} />
           </div>
         </div>
       </div>

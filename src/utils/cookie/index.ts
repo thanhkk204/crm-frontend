@@ -1,7 +1,7 @@
 import type { ISetCookie } from '@/types/cookie';
 import Cookies from 'js-cookie';
 
-const secure = true;
+const secure = false;
 
 export const setCookie = ({ data, key, expiresIn }: ISetCookie) => {
   Cookies.set(key, data ?? '', {

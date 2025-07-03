@@ -17,4 +17,17 @@ export const imagePath = {
   reloadIcon: joinPathImage('icon', 'reload-icon.svg'),
   whitewave: joinPathImage('sign-in', 'whitewave.svg'),
   signinBg: joinPathImage('sign-in', 'background.png'),
+
+  airtable: joinPathImage('integrations', 'airtable-logo.png'),
+  cal: joinPathImage('integrations', 'cal-logo.png'),
+  github: joinPathImage('integrations', 'github-logo.png'),
+  mailchimp: joinPathImage('integrations', 'mailchimp-logo.png'),
+  postgresql: joinPathImage('integrations', 'postgresql-logo.png'),
+  slack: joinPathImage('integrations', 'slack-logo.png'),
+  stripe: joinPathImage('integrations', 'stripe-logo.png'),
+  tally: joinPathImage('integrations', 'tally-logo.png'),
+  twenty: joinPathImage('integrations', 'twenty-logo.svg'),
+  windmill: joinPathImage('integrations', 'windmill-logo.png'),
+  oneToMany: joinPathImage('integrations', 'OneToMany.svg'),
+  OneToOne: joinPathImage('integrations', 'OneToOne.svg'),
 };

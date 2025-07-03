@@ -1,23 +1,47 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
+import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { ArrowLeftSidebar } from '@/components/icons';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
+import { Switch } from '@/components/shadcn-ui/switch';
+import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
-import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
+import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites';
+import { useSortedObjectMetadataItems } from '@/hooks/object-metadata/use-sorted-object-metadata-items';
 import { cn } from '@/utils/cn';
+import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
-import { Fragment, useMemo } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import SidebarAccordion from './sidebar-accordion';
 import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
+  const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
+  const [isShowAdvanced, setIsShowAdvanced] = useState(false);
+  const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
+
+  // Filter sidebar items based on isAdvanced property
+  const filteredConfigSidebar = useMemo(() => {
+    return configSidebar.map((sidebarItem) => {
+      if (!sidebarItem.children) {
+        return sidebarItem;
+      }
+      return {
+        ...sidebarItem,
+        children: sidebarItem.children.filter((child) => {
+          return !child.isAdvanced || (child.isAdvanced && isShowAdvanced);
+        }),
+      };
+    });
+  }, [isShowAdvanced]);
+
   const currentActiveSidebar = useMemo(
     () =>
       findConfigSildeBar({
@@ -26,29 +50,63 @@ const Sidebar = () => {
       }),
     [arrayListSidebar, pathName],
   );
+
   return (
     <>
-      <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2', isCollapsed && 'max-lg:-left-[200%]')}>
+      <div className={cn('z-[12] max-lg:fixed lg:sticky h-[calc(100dvh-56px)] top-14 left-0 bottom-0 bg-white shadow-xl flex flex-col gap-4 py-2 max-lg:w-60 max-lg:transition-all max-lg:duration-200', isCollapsed && 'max-lg:-left-[200%]')}>
         <ScrollArea className="h-[calc(100%_-_16px)] px-2">
           <div className="space-y-1">
-            {configSidebar?.map((side, index) => {
-              const icon = side?.icon
-                ? SidebarIconMapping[side?.icon]
-                : undefined;
+            {/* {workspaceFavorites.length > 0 && (
+              <div className="mt-4">
+                <h4 className="px-2 py-1 text-xs font-semibold text-gray-400">
+                  FAVORITES
+                </h4>
+                <div className="space-y-1">
+                  {workspaceFavorites.map((fav) => {
+                    const isActive = pathName === fav.link;
+                    return (
+                      <Fragment key={fav.id}>
+                        {!isCollapsed && (
+                          <SidebarItem
+                            title={fav.labelIdentifier}
+                            path={fav.link}
+                            icon={fav.Icon as keyof typeof SidebarIconMapping}
+                            hiddenText={isCollapsed}
+                            active={isActive}
+                          />
+                        )}
+                        {isCollapsed && (
+                          <SidebarCollapsed
+                            side={{
+                              title: fav.labelIdentifier,
+                              path: fav.link,
+                              icon: fav.Icon as keyof typeof SidebarIconMapping,
+                            }}
+                            index={0}
+                            position={[]}
+                            active={isActive}
+                          />
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+            )} */}
+            {filteredConfigSidebar?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
 
               return (
                 <Fragment key={side.title}>
-
                   {!isCollapsed && (
                     <>
                       {!isChildren && (
                         <SidebarItem
                           title={side?.title}
                           path={newPath}
-                          icon={icon}
+                          icon={side?.icon}
                           hiddenText={isCollapsed}
                           active={activeParent}
                         />
@@ -62,7 +120,6 @@ const Sidebar = () => {
                           position={currentActiveSidebar?.position}
                         />
                       )}
-
                     </>
                   )}
 
@@ -73,9 +130,58 @@ const Sidebar = () => {
               );
             })}
 
+            {(objectMetadataItemsForNavigationItems?.length) > 0 && (
+              <>
+                {objectMetadataItemsForNavigationItems?.map((obj, index) => {
+                  const labelPlural = obj?.labelPlural;
+                  const strIcon = obj?.icon as keyof typeof SidebarIconMapping;
+                  const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.namePlural));
+                  const isActive = pathName === path;
+                  return (
+                    <Fragment key={obj?.id}>
+                      {!isCollapsed && (
+                        <SidebarItem
+                          title={labelPlural}
+                          path={path}
+                          icon={strIcon}
+                          hiddenText={isCollapsed}
+                          active={isActive}
+                        />
+                      )}
+
+                      {isCollapsed && (
+                        <SidebarCollapsed
+                          side={{
+                            title: labelPlural,
+                            path,
+                            icon: strIcon,
+                          }}
+                          index={index}
+                          position={currentActiveSidebar?.position}
+                        />
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </>
+            )}
           </div>
         </ScrollArea>
+
         <ArrowLeftSidebar className={cn(!isCollapsed && 'rotate-0', 'max-lg:hidden')} onClick={handleToggle} />
+        {!isCollapsed && (
+          <div className="flex items-center justify-between px-4 py-3 text-sm text-gray-500 bg-gray-100 rounded-md">
+            <p>Advanced</p>
+            <Switch
+              checked={isShowAdvanced}
+              onCheckedChange={() => {
+                const newValue = !isShowAdvanced;
+                setIsShowAdvanced(newValue);
+                console.warn('Advanced mode toggled:', newValue);
+              }}
+            />
+          </div>
+        )}
       </div>
       <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
     </>

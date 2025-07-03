@@ -1,14 +1,17 @@
 import type { CodegenConfig } from '@graphql-codegen/cli';
+import { GRAPHQL_ENDPOINT } from './src/constants/graphql';
+import { joinPathParent } from './src/utils/join-url';
+import 'dotenv/config';
 
 const config: CodegenConfig = {
   schema: {
-    [`${process.env.API_URL ?? 'http://localhost:3000'}/graphql`]: {
+    [joinPathParent(process.env.API_URL ?? '', GRAPHQL_ENDPOINT)]: {
       headers: {
-        Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMDIwMjAyMC05ZTNiLTQ2ZDQtYTU1Ni04OGI5ZGRjMmIwMzQiLCJ3b3Jrc3BhY2VJZCI6IjIwMjAyMDIwLTFjMjUtNGQwMi1iZjI1LTZhZWNjZjdlYTQxOSIsIndvcmtzcGFjZU1lbWJlcklkIjoiMjAyMDIwMjAtMDY4Ny00YzQxLWI3MDctZWQxYmZjYTk3MmE3IiwidXNlcldvcmtzcGFjZUlkIjoiMjAyMDIwMjAtOWUzYi00NmQ0LWE1NTYtODhiOWRkYzJiMDM1IiwiaWF0IjoxNzQ3OTg2ODQyLCJleHAiOjE3NDc5ODg2NDJ9.YeV6QbeGwAGjfWyVoIc7IFSsc--tFff9ZSI3K1ZcclM`,
+        Authorization: `Bearer ${process.env.TOKEN_GRAPHQL}`,
       },
     },
   },
-  documents: ['src/**/graphql/**/**/*.ts'],
+  documents: ['src/**/graphql/**/**/*.ts', '!src/**/graphql/object-metadata/**/*.ts', '!src/**/graphql/databases/**/*.ts'],
   generates: {
     './src/generated/graphql.tsx': {
       plugins: [

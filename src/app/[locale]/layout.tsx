@@ -1,10 +1,11 @@
+import type { IPayloadParamsProps } from '@/types/default';
 import type { Metadata } from 'next';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
+import { Toaster } from '@/components/shadcn-ui/sonner';
 import ApolloWrapperProvider from '@/contexts/apollo-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
-import { getMessages, setRequestLocale } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { getMessages } from 'next-intl/server';
 import '@/styles/global.css';
 
 export const metadata: Metadata = {
@@ -36,18 +37,8 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
-export default async function RootLayout(props: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await props.params;
-
-  if (!routing.locales.includes(locale)) {
-    notFound();
-  }
-
-  setRequestLocale(locale);
-
+export default async function RootLayout({ params, children }: IPayloadParamsProps<object, object, true>) {
+  const { locale } = await params;
   // Using internationalization in Client Components
   const messages = await getMessages();
 
@@ -60,10 +51,12 @@ export default async function RootLayout(props: {
         <ApolloWrapperProvider>
           <NextIntlClientCustomProvider locale={locale} messages={messages}>
             <PostHogProvider>
-              {props.children}
+              {children}
             </PostHogProvider>
           </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>
+
+        <Toaster duration={1000} richColors position="bottom-right" />
       </body>
     </html>
   );

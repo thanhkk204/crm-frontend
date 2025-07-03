@@ -1,41 +1,23 @@
-import { routing } from '@/libs/i18nNavigation';
-import { enUS, frFR } from '@clerk/localizations';
-import { ClerkProvider } from '@clerk/nextjs';
-import { setRequestLocale } from 'next-intl/server';
+import type { PropsWithChildren } from 'react';
+import { DecorativeElements } from '@/components/auth/decorative-elements';
+import Logo from '@/components/ui/logo';
+import { WhiteWave } from '@/components/whitewave/whitewave';
+import { imagePath } from '@/configs/image-path';
 
-export default async function AuthLayout(props: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-  let clerkLocale = enUS;
-  let signInUrl = '/sign-in';
-  let signUpUrl = '/sign-up';
-  let dashboardUrl = '/dashboard';
-  let afterSignOutUrl = '/';
-
-  if (locale === 'fr') {
-    clerkLocale = frFR;
-  }
-
-  if (locale !== routing.defaultLocale) {
-    signInUrl = `/${locale}${signInUrl}`;
-    signUpUrl = `/${locale}${signUpUrl}`;
-    dashboardUrl = `/${locale}${dashboardUrl}`;
-    afterSignOutUrl = `/${locale}${afterSignOutUrl}`;
-  }
-
+export default async function AuthLayout({ children }: PropsWithChildren) {
   return (
-    <ClerkProvider
-      localization={clerkLocale}
-      signInUrl={signInUrl}
-      signUpUrl={signUpUrl}
-      signInFallbackRedirectUrl={dashboardUrl}
-      signUpFallbackRedirectUrl={dashboardUrl}
-      afterSignOutUrl={afterSignOutUrl}
-    >
-      {props.children}
-    </ClerkProvider>
+    <div className="flex min-h-screen items-center justify-center">
+      <div
+        className="flex items-center justify-center h-screen w-full bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${imagePath.signinBg})` }}
+      >
+        <div className="flex flex-col px-16 py-12 bg-white rounded-xl shadow-xl w-[600px] items-center relative overflow-hidden z-10">
+          <Logo width={288} height={81} className="mb-11" />
+          {children}
+          <DecorativeElements />
+        </div>
+        <WhiteWave />
+      </div>
+    </div>
   );
 }

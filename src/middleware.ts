@@ -2,22 +2,15 @@ import type { NextRequest } from 'next/server';
 import arcjet from '@/libs/Arcjet';
 import { detectBot } from '@arcjet/next';
 import createMiddleware from 'next-intl/middleware';
-import { NextResponse } from 'next/server';
+import { arrAuthPath } from './constants/public-path';
+import { getAccessTokenMiddleware } from './helpers/middleware';
 import { routing } from './libs/i18nNavigation';
+import { getLanguagePathName, removeLanguagePathName } from './utils/join-url';
+import { isTokenExpired } from './utils/server/decode-token';
+import { handlerRefreshToken } from './utils/server/handle-middleware';
+import { redirectHomeMiddleware, redirectLoginMiddleware } from './utils/server/redirect-middleware';
 
 const intlMiddleware = createMiddleware(routing);
-
-// const isProtectedRoute = createRouteMatcher([
-//   '/dashboard(.*)',
-//   '/:locale/dashboard(.*)',
-// ]);
-
-// const isAuthPage = createRouteMatcher([
-//   '/sign-in(.*)',
-//   '/:locale/sign-in(.*)',
-//   '/sign-up(.*)',
-//   '/:locale/sign-up(.*)',
-// ]);
 
 // Improve security with Arcjet
 const aj = arcjet.withRule(
@@ -48,49 +41,41 @@ export default async function middleware(
       if (decision.reason.isBot()) {
         throw new Error('No bots allowed');
       }
-
       throw new Error('Access denied');
     }
   }
 
-  // Run Clerk middleware only when it's necessary
-  // if (
-  //   isAuthPage(request) || isProtectedRoute(request)
-  // ) {
-  //   return clerkMiddleware(async (auth, req) => {
-  //     if (isProtectedRoute(req)) {
-  //       const locale
-  //         = req.nextUrl.pathname.match(/(\/.*)\/dashboard/)?.at(1) ?? '';
-
-  //       const signInUrl = new URL(`${locale}/sign-in`, req.url);
-
-  //       await auth.protect({
-  //         // `unauthenticatedUrl` is needed to avoid error: "Unable to find `next-intl` locale because the middleware didn't run on this request"
-  //         unauthenticatedUrl: signInUrl.toString(),
-  //       });
-  //     }
-
-  //     return intlMiddleware(req);
-  //   })(request, event);
-  // }
-
-  // Extract the URL pathname from the request
-  const path = request.nextUrl.pathname;
-
-  // Allow direct access to sitemap.xml and robots.txt without i18n middleware processing
-  // This ensures these files are properly served for SEO purposes
-  // Related to GitHub issue: https://github.com/ixartz/Next-js-Boilerplate/issues/356
-  if (path === '/sitemap.xml' || path === '/robots.txt') {
-    return NextResponse.next();
+  const response = intlMiddleware(request);
+  const token = getAccessTokenMiddleware(request);
+  const { pathname } = request.nextUrl;
+  const locale = getLanguagePathName(pathname);
+  const newPathName = removeLanguagePathName(pathname);
+  const isAuthRoute = arrAuthPath?.includes(newPathName);
+  const isExpired = isTokenExpired(token);
+  if (!isExpired && isAuthRoute) {
+    return redirectHomeMiddleware({ locale, request });
   }
 
-  return intlMiddleware(request);
+  if (!token && !isAuthRoute) {
+    return redirectLoginMiddleware({ locale, request });
+  }
+
+  if (isExpired) {
+    return await handlerRefreshToken({
+      locale,
+      request,
+      response,
+      isPageLogin: isAuthRoute,
+    });
+  }
+
+  return response;
 }
 
 export const config = {
   matcher: [
     // Skip Next.js internals and all static files, unless found in search params
-    '/((?!_next|monitoring|graphql|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
+    '/((?!_next|monitoring|graphql|metadata|sitemap.xml|robots.txt|files|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
     // Always run for API routes
     '/(api|trpc)(.*)',
   ],

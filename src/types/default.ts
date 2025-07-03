@@ -1,4 +1,7 @@
-import type { RefAttributes, SVGProps } from 'react';
+import type { SelectFieldProps } from '@/components/custom-fields/select-field';
+import type { PropsWithChildren, RefAttributes, SVGProps } from 'react';
+
+export type AvatarType = 'squared' | 'rounded' | 'icon';
 
 export type ILocaleSupport = {
   title: string;
@@ -8,4 +11,28 @@ export type ILocaleSupport = {
 
 export type IDefaultIcon = RefAttributes<SVGSVGElement> & SVGProps<SVGSVGElement> & {
   size?: number;
+};
+
+export type IPayloadParamsProps<T extends object = object, P extends object = object, WithChildren extends boolean = false> = {
+  params: Promise<{ locale: string } & P>;
+} & T & (WithChildren extends true ? PropsWithChildren : object);
+
+export type IRedirectUrl = {
+  path: string;
+  baseUrl: string;
+};
+
+export type IModalDefaultProps = {
+  open: boolean;
+  onClose?: () => void;
+};
+
+export type SelectScrollBaseProps<T extends boolean> = {
+  enabled?: boolean;
+  initData?: any[] | any;
+} & Omit<SelectFieldProps<T>, 'options'>;
+
+export type uploadPayload<T> = {
+  idToUpdate: string;
+  input: T;
 };

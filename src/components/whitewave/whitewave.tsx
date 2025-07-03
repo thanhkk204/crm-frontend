@@ -22,6 +22,8 @@ export const WhiteWave: React.FC<WhiteWaveProps> = ({
             width={1440}
             height={520}
             className="w-full h-auto"
+            draggable={false}
+            priority
           />
         </div>
       )}

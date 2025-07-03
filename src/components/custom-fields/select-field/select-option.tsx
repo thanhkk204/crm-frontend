@@ -1,5 +1,6 @@
 'use client';
 import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
+import type { ReactNode } from 'react';
 import { CommandItem } from '@/components/shadcn-ui/command';
 import { cn } from '@/utils/cn';
 import { Check } from 'lucide-react';
@@ -12,6 +13,7 @@ export type SelectOptionProps<T extends boolean = false> = {
   onChangeSelected?: (values: IGetValueSelect<T>['values']) => void;
   disabledKeys?: IGetValueSelect<false>['values'][];
   classNameCommandItem?: (values: IGetValueSelect<T>['values']) => string;
+  renderItem?: (option: IOptionSelect) => ReactNode;
 };
 
 const SelectOption = <T extends boolean = false>({
@@ -21,6 +23,7 @@ const SelectOption = <T extends boolean = false>({
   onChangeSelected,
   disabledKeys,
   classNameCommandItem,
+  renderItem,
 }: SelectOptionProps<T>) => {
   const isDisabled = disabledKeys?.includes(option?.value);
   const isActive = isMulti
@@ -45,7 +48,7 @@ const SelectOption = <T extends boolean = false>({
         newValues = updatedValues as IGetValueSelect<T>['values'];
       } else {
         newValues = (
-          isActive ? '' : option.value
+          option.value
         ) as IGetValueSelect<T>['values'];
       }
       onChangeSelected?.(newValues);
@@ -61,12 +64,12 @@ const SelectOption = <T extends boolean = false>({
       value={option?.value?.toString()}
       className={classNameItem}
     >
-      <span
+      <div
         title={option.label}
         className={cn('whitespace-nowrap truncate w-[calc(100%_-_16px)]')}
       >
-        {option.label}
-      </span>
+        {renderItem ? renderItem(option) : option.label}
+      </div>
       <Check
         className={cn('ml-auto', isActive ? 'opacity-100' : 'opacity-0')}
       />

@@ -24,6 +24,7 @@ export const SignInForm: React.FC<SignInFormProps> = ({ formik, inputFieldClass 
       autoComplete="username"
       className={inputFieldClass}
       classWapper="mb-4"
+      tabIndex={0}
     />
     <InputPasswordField
       formik={formik}

@@ -24,6 +24,7 @@ const InputDebouncedField: FC<InputDebouncedFieldProps> = ({
   msgError,
   ref,
   classWapper,
+  timer,
   ...props
 }) => {
   const newValue = useMemo(
@@ -44,6 +45,7 @@ const InputDebouncedField: FC<InputDebouncedFieldProps> = ({
   const { handleChange, inputValue } = useInputDebounced({
     onValueChange: handleValueChange,
     value: newValue,
+    timer,
   });
 
   const handleChangeValue = useCallback(

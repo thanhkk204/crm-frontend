@@ -1,28 +1,27 @@
 'use client';
 
+import type { ButtonHTMLAttributes } from 'react';
+import { cn } from '@/utils/cn';
 import React from 'react';
 
-type LoginButtonProps = {
+type LoginButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   text?: string;
-  onClick?: () => void;
   className?: string;
-  children?: React.ReactNode;
   highlightPercentage?: number; // Phần trăm highlight từ 0-100
-  [key: string]: any;
 };
 
 export const LoginButton: React.FC<LoginButtonProps> = ({
-  onClick,
   className = '',
   children,
   highlightPercentage = 50, // Mặc định là 35%
+  disabled,
   ...restProps
 }) => {
   return (
     <button
-      onClick={onClick}
-      className={`relative h-12 overflow-hidden rounded-md text-white font-bold ${className} px-4`}
+      className={cn(`relative h-12 overflow-hidden rounded-md text-white font-bold px-4`, disabled && 'opacity-50 pointer-events-none', className)}
       type="button"
+      disabled={disabled}
       {...restProps}
     >
       {/* Blue background */}

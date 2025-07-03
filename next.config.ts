@@ -16,6 +16,22 @@ export default withSentryConfig(
       eslint: {
         dirs: ['.'],
       },
+      images: {
+        remotePatterns: [
+          {
+            hostname: 'twentyhq.github.io',
+          },
+
+          {
+            hostname: 'twenty.com',
+          },
+
+          {
+            hostname: 'localhost',
+            port: '3001',
+          },
+        ],
+      },
       poweredByHeader: false,
       reactStrictMode: true,
       serverExternalPackages: ['@electric-sql/pglite'],

@@ -1,6 +1,6 @@
 'use client';
 import type { TFileListProps } from '@/types/fields';
-import type { IUseUploadField, IUseUploadFieldReturn } from '@/types/hooks';
+import type { IUseUploadField, IUseUploadFieldReturn } from '@/types/hooks/use-upload-field';
 import { videoSupportExtension } from '@/configs/validate-file';
 import { randomUUID } from '@/utils/clients/functions';
 import { checkValidateFiles, sliceFile } from '@/utils/clients/validate-file';
@@ -72,7 +72,7 @@ export const useUploadField = ({
         }
 
         const id = randomUUID();
-        const typeFile = sliceFile(file?.type);
+        const typeFile = sliceFile(file?.type) || '';
 
         // Thêm file hợp lệ vào danh sách
         newFileList.push({
@@ -80,7 +80,7 @@ export const useUploadField = ({
           url: manageUrl(file),
           isDel: true,
           originFileObj: file,
-          isVideo: videoSupportExtension.includes(typeFile ?? ''),
+          isVideo: videoSupportExtension.includes(typeFile),
         });
       }
 

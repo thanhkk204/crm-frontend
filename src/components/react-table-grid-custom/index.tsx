@@ -2,6 +2,7 @@
 import type {
   JSX,
   Key,
+  MouseEventHandler,
 } from 'react';
 import type { SortColumn } from 'react-data-grid';
 import type { IPaginationText, IReactTableGridCustom } from './types';
@@ -18,11 +19,13 @@ import {
   useState,
 } from 'react';
 import { DataGrid, SelectColumn } from 'react-data-grid';
+import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import Logo from '../ui/logo';
 import Pagination from '../ui/pagination';
 import ComboboxTable from './components/combobox-table';
 import { LoadingIcon } from './components/icons';
 import RenderSortStatus from './components/render-sort-status';
+
 import { calculatorTotalPage, STT } from './helpers';
 import { useTranslationTable } from './hooks';
 import './css/react-table-grid-custom.css';
@@ -176,6 +179,20 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           columns={newColumns}
           renderers={{
             renderSortStatus: RenderSortStatus,
+            renderCheckbox: ({ checked, onChange, indeterminate, ...props }) => {
+              const handleChange: MouseEventHandler<HTMLButtonElement> = (e): void => {
+                onChange?.(!checked, (e.nativeEvent as MouseEvent).shiftKey);
+              };
+
+              return (
+                <CheckboxField
+                  checked={checked}
+                  onClick={handleChange}
+                  isIndeterminate={indeterminate}
+                  {...props}
+                />
+              );
+            },
           }}
           className="fill-grid before:w-full"
           defaultColumnOptions={{

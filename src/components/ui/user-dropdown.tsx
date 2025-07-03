@@ -1,7 +1,7 @@
 'use client';
 import type { FC } from 'react';
 import type { UserProps } from './user';
-import { useAuth } from '@/providers/auth-provider';
+import { useLogout } from '@/services/client/auth/use-logout';
 import { LogOut, User as UserIcon } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -20,11 +20,7 @@ type UserDropdownProps = {
 };
 
 const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
-  const { logout } = useAuth();
-
-  const handleLogout = () => {
-    logout();
-  };
+  const logout = useLogout();
 
   return (
     <DropdownMenu>
@@ -57,7 +53,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
           </DropdownMenuItem>
           <DropdownMenuItem
             className="cursor-pointer data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
-            onClick={handleLogout}
+            onClick={logout}
           >
             <LogOut />
             <span>Đăng xuất</span>

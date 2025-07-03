@@ -18,7 +18,7 @@ const TabItem = ({ className, children, active, ...props }: TabItemProps) => {
       className={cn('flex items-center cursor-pointer justify-center w-fit p-2 relative', 'before:transition-all before:duration-300 before:block before:absolute before:bottom-0 before:w-full before:h-[2px] before:bg-current', active ? 'text-primary' : 'before:scale-x-0 hover:before:scale-x-100 hover:text-primary')}
       {...props}
     >
-      <span className="font-medium text-current">DATA KHÁCH HÀNG MỚI</span>
+      <span className="font-medium text-current">{children}</span>
     </div>
   );
 };

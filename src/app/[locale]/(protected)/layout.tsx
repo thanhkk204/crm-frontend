@@ -1,20 +1,15 @@
-import { SIDEBAR_TOGGLE } from '@/constants/app';
+import type { PropsWithChildren } from 'react';
 import { BaseTemplate } from '@/templates/base-template';
-import { setRequestLocale } from 'next-intl/server';
-import { cookies } from 'next/headers';
+import ProtectedTemplate from '@/templates/protected-template';
+import { getSidebarToggleServer } from '@/utils/server/cookie-sidebar';
 
-export default async function Layout(props: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-  const cookiesAwait = await cookies();
-  const value = cookiesAwait.get(SIDEBAR_TOGGLE)?.value;
-
+export default async function Layout({ children }: PropsWithChildren) {
+  const value = await getSidebarToggleServer();
   return (
-    <BaseTemplate sidebarInit={value === 'true'}>
-      {props.children}
-    </BaseTemplate>
+    <ProtectedTemplate>
+      <BaseTemplate sidebarInit={value}>
+        {children}
+      </BaseTemplate>
+    </ProtectedTemplate>
   );
 }

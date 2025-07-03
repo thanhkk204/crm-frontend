@@ -35,7 +35,7 @@ const WapperField: FC<WapperFieldProps> = ({
   });
 
   return (
-    <div className={cn('flex flex-col gap-1', classWapper)}>
+    <div className={cn('flex flex-col gap-2', classWapper)}>
       {label && (
         <Label {...labelProps} htmlFor={name}>
           {t(label as any)}

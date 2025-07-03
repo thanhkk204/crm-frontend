@@ -33,7 +33,7 @@ const WapperControl: FC<WapperControlProps> = ({
   });
 
   return (
-    <div className={cn('flex flex-col gap-1', classNameRoot)}>
+    <div className={cn('flex flex-col gap-2', classNameRoot)}>
       <div
         className={cn(
           'flex items-center gap-2',
@@ -46,9 +46,9 @@ const WapperControl: FC<WapperControlProps> = ({
       >
         {label && (
           <Label
-            {...labelProps}
-            className={cn('cursor-pointer', labelProps?.className)}
             htmlFor={name}
+            {...labelProps}
+            className={cn(name && 'cursor-pointer', labelProps?.className)}
           >
             {t(`${label}` as any)}
           </Label>

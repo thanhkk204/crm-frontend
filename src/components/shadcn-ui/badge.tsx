@@ -19,6 +19,8 @@ const badgeVariants = cva(
         outline: 'text-foreground',
         success:
           'bg-green-600 text-destructive-foreground shadow bg-green-600/80',
+        navyBlue: 'bg-sky-blue text-deep-navy-blue shadow bg-sky-blue/80',
+        lightSkin: 'bg-light-skin-tone text-terracotta-brown shadow bg-light-skin-tone/80',
       },
     },
     defaultVariants: {
