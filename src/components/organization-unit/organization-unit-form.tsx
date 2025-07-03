@@ -10,17 +10,18 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import { Button } from '@/components/shadcn-ui/button';
 import HeadingForm from '@/components/ui/heading-form';
 import { routerPath } from '@/configs/router-path';
-import { CREATE_ONE_ORGANIZATION_UNIT } from '@/services/graphql/organization-unit/mutations/create-one-organization-unit';
+import { useCreateOneOrganizationUnitMutation } from '@/generated/graphql';
 import { GET_ORGANIZATION_UNITS, ORGANIZATION_UNIT_QUERY_NAME } from '@/services/graphql/organization-unit/queries/find-many-organization-units';
 import {
   organizationUnitFormSchema,
   OrganizationUnitTypeEnum,
 } from '@/validations/organization-unit-form-schema';
-import { useMutation, useQuery } from '@apollo/client';
+import { useQuery } from '@apollo/client';
 import { IconPlus, IconTrash } from '@tabler/icons-react';
 import { FieldArray, FormikProvider, useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type OrganizationUnit = {
@@ -57,12 +58,9 @@ export default function OrganizationUnitForm({ initialValues, onSubmit }: Organi
     }),
   );
 
-  const [createOrganizationUnit, { loading }] = useMutation(
-    CREATE_ONE_ORGANIZATION_UNIT,
-    {
-      refetchQueries: [ORGANIZATION_UNIT_QUERY_NAME],
-    },
-  );
+  const [createOneOrganizationUnitMutation, { loading }] = useCreateOneOrganizationUnitMutation({
+    refetchQueries: [ORGANIZATION_UNIT_QUERY_NAME],
+  });
 
   const formik = useFormik<OrganizationUnitFormValues>({
     initialValues: {
@@ -100,12 +98,16 @@ export default function OrganizationUnitForm({ initialValues, onSubmit }: Organi
             : undefined,
           parentId: values.parentId || null,
         };
-        await createOrganizationUnit({ variables: { input } });
-        console.error(t('form.create_success'));
+        delete (input as any).__typename;
+        delete (input as any).id;
+        delete (input as any).createdAt;
+        delete (input as any).updatedAt;
+        await createOneOrganizationUnitMutation({ variables: { input } });
+        toast.success(t('form.create_success'));
         formikHelpers.resetForm();
         router.push(routerPath.organization);
       } catch (error: any) {
-        console.error(error?.message || t('form.create_error'));
+        toast.error(error?.message || t('form.create_error'));
       } finally {
         formikHelpers.setSubmitting(false);
       }
