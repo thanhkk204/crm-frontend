@@ -6,6 +6,7 @@ export const isObjectRecordConnection = (
   relation: NonNullable<FieldMetadataItem['relation']>,
   value?: any,
 ): value is RecordGqlConnection => {
+  console.warn('value', value);
   switch (relation.type) {
     case RelationType.ONE_TO_MANY: {
       return true;

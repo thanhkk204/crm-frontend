@@ -42,6 +42,12 @@ const configSidebar: ISidebar[] = [
   },
 
   {
+    title: 'pages.sales_activities',
+    icon: 'ActivitiesIcon',
+    path: routerPath.salesActivities,
+  },
+
+  {
     title: 'Facebook',
     icon: 'IconFlag',
     path: routerPath.facebook,

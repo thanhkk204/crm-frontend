@@ -48,4 +48,5 @@ export const routerPath = {
   facebook: '/facebook',
   organization: '/organization',
   organizationCreate: '/organization/new',
+  salesActivities: '/sales-activities',
 };
