@@ -298,6 +298,7 @@ import {
   IconTrash,
   IconTrashOff,
   IconTrashX,
+  IconTrendingUp,
   IconTypography,
   IconUnlink,
   IconUpload,
@@ -642,4 +643,5 @@ export const SidebarIconMapping = {
   Icon123,
   IconStars,
   IconNote,
+  IconTrendingUp,
 };
