@@ -4,10 +4,67 @@ import type { useTranslations } from 'next-intl';
 import { Button } from '@/components/shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import BadgeStatus from '@/components/ui/badge-status';
+import { useDeleteOrganizationUnitMutation } from '@/generated/graphql';
 import { IconDotsVertical, IconEdit, IconEye, IconTrash } from '@tabler/icons-react';
 import Link from 'next/link';
+import React from 'react';
+import { toast } from 'sonner';
 
-export const columnTableOrganizationUnits = (t: ReturnType<typeof useTranslations>): TColumnsTable<OrganizationUnit> => {
+const OrganizationUnitActions = ({ row, t, refetch }: { row: OrganizationUnit; t: ReturnType<typeof useTranslations>; refetch: () => Promise<any> }) => {
+  const [deleteOrganizationUnitMutation] = useDeleteOrganizationUnitMutation();
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={e => e.stopPropagation()}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.stopPropagation();
+        }
+      }}
+      aria-label="Actions"
+    >
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="h-8 w-8 p-0">
+            <IconDotsVertical className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onClick={e => e.stopPropagation()}>
+            <IconEye className="mr-2 h-4 w-4" />
+            {t('actions.view_details')}
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link href={`/organization/edit/${row.id}`}>
+              <IconEdit className="mr-2 h-4 w-4" />
+              {t('actions.edit')}
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={async (e) => {
+              e.stopPropagation();
+              try {
+                await deleteOrganizationUnitMutation({ variables: { id: row.id } });
+                await refetch();
+                toast.success(t('actions.delete_success'));
+              } catch (error: any) {
+                toast.error(error?.message || t('actions.delete_error'));
+              }
+            }}
+            className="text-red-600 data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
+          >
+            <IconTrash className="mr-2 h-4 w-4" />
+            {t('actions.delete')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+};
+
+export const columnTableOrganizationUnits = (t: ReturnType<typeof useTranslations>, refetch: () => Promise<any>): TColumnsTable<OrganizationUnit> => {
   return [
     {
       key: 'name',
@@ -86,46 +143,7 @@ export const columnTableOrganizationUnits = (t: ReturnType<typeof useTranslation
       name: t('table.header.actions'),
       key: 'actions',
       width: 100,
-      renderCell: ({ row }) => (
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={e => e.stopPropagation()}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.stopPropagation();
-            }
-          }}
-          aria-label="Actions"
-        >
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-8 w-8 p-0">
-                <IconDotsVertical className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={e => e.stopPropagation()}>
-                <IconEye className="mr-2 h-4 w-4" />
-                {t('actions.view_details')}
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href={`/organization/edit/${row.id}`}>
-                  <IconEdit className="mr-2 h-4 w-4" />
-                  {t('actions.edit')}
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={e => e.stopPropagation()}
-                className="text-red-600 data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
-              >
-                <IconTrash className="mr-2 h-4 w-4" />
-                {t('actions.delete')}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      ),
+      renderCell: ({ row }) => <OrganizationUnitActions row={row} t={t} refetch={refetch} />,
     },
   ];
 };

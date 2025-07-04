@@ -31,13 +31,13 @@ const SidebarItem: FC<SidebarItemProps> = ({
   const t = useTranslations();
   const classNameItem = 'flex items-center gap-2';
   const className = cn(
-    'rounded-md select-none',
+    'rounded-md select-none border border-transparent',
     {
       [classNameItem]: !path,
       'justify-center': hiddenText,
       '!pl-5': !hiddenText,
     },
-    active ? 'text-white' : 'text-primary',
+    active ? 'text-blue-500 bg-[#eff6ff] border-blue-100 hover:text-blue-500' : 'text-gray-700 hover:text-gray-900',
     classWapper,
   );
 
@@ -45,44 +45,43 @@ const SidebarItem: FC<SidebarItemProps> = ({
     return <IconMapping icon={icon} size={20} className="shrink-0" />;
   }, [icon]);
 
+  const Content = useMemo(() => {
+    return (
+      <>
+        {Icon}
+        {!hiddenText && (
+          <div className="flex items-center justify-between w-full">
+            <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
+              {t(title as any)}
+            </span>
+            {isAdvanced && (
+              <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
+            )}
+          </div>
+        )}
+      </>
+
+    );
+  }, [title, isAdvanced, t, hiddenText, Icon]);
+
   return (
     <>
-      {' '}
-      {path && (
-        <HoverItem className={className} active={active} hover="primary">
+      <HoverItem className={className} active={active} hover={active ? 'reset' : 'semi'}>
+        {path && (
           <LinkLanguage
             href={path}
             className={cn(classNameItem, hiddenText && 'justify-center')}
           >
-            {Icon}
-            {!hiddenText && (
-              <div className="flex items-center justify-between w-full">
-                <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
-                  {t(title as any)}
-                </span>
-                {isAdvanced && (
-                  <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
-                )}
-              </div>
-            )}
+
+            {Content}
           </LinkLanguage>
-        </HoverItem>
-      )}
-      {!path && (
-        <HoverItem className={className} active={active} hover="primary">
-          {Icon}
-          {!hiddenText && (
-            <div className="flex items-center justify-between w-full">
-              <span className="text-sm font-medium truncate opacity-100 ease-in-out duration-300 transition-opacity">
-                {t(title as any)}
-              </span>
-              {isAdvanced && (
-                <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
-              )}
-            </div>
-          )}
-        </HoverItem>
-      )}
+        )}
+        {!path && (
+          <>
+            {Content}
+          </>
+        )}
+      </HoverItem>
     </>
   );
 };

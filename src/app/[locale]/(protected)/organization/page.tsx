@@ -1,35 +1,35 @@
 'use client';
-import type { OrganizationUnit, OrganizationUnitFilters } from '@/hooks/organization-unit/use-organization-units';
+import type { OrganizationUnitFilters } from '@/hooks/organization-unit/use-organization-units';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
-
 import { Paper, PaperHeading } from '@/components/ui/paper';
 import { columnTableOrganizationUnits } from '@/configs/columns/organization-unit';
 import { routerPath } from '@/configs/router-path';
-import { OrganizationUnitTypeEnum } from '@/generated/graphql';
+import { OrganizationUnitTypeEnum, useOrganizationUnitsListQuery } from '@/generated/graphql';
 import { useOrganizationUnits } from '@/hooks/organization-unit/use-organization-units';
-import { GET_ORGANIZATION_UNITS } from '@/services/graphql/organization-unit/queries/find-many-organization-units';
-import { useQuery } from '@apollo/client';
 import { IconPlus } from '@tabler/icons-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 const OrganizationUnitsPage = () => {
   const router = useRouter();
   const t = useTranslations('organization');
   const tCommon = useTranslations('common');
   const [filters, setFilters] = useState<OrganizationUnitFilters>({});
-
-  const { data: allOrgsData } = useQuery(GET_ORGANIZATION_UNITS, {
-    variables: { page: 1, limit: 1000 },
+  const [searchText, setSearchText] = useState(filters.name || '');
+  const { data: allOrgsData } = useOrganizationUnitsListQuery({
+    variables: {
+      page: 1,
+      limit: 1000,
+    },
   });
 
   const parentFilterOptions = useMemo(() => {
     const units = allOrgsData?.organizationUnitsList?.organizationUnits || [];
-    const options = units.map((unit: OrganizationUnit) => ({
+    const options = units.map(unit => ({
       label: unit.name,
       value: unit.id,
     }));
@@ -54,6 +54,7 @@ const OrganizationUnitsPage = () => {
     limit,
     setPage,
     setLimit,
+    refetch: refetchTable,
   } = useOrganizationUnits(cleanedFilters);
 
   const handleFilterChange = (key: keyof OrganizationUnitFilters, value: string | boolean | undefined) => {
@@ -74,6 +75,14 @@ const OrganizationUnitsPage = () => {
     })),
   ];
 
+  // Debounce cập nhật filters.name khi searchText thay đổi
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setFilters(prev => ({ ...prev, name: searchText }));
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [searchText]);
+
   return (
     <Paper>
       <PaperHeading
@@ -93,14 +102,16 @@ const OrganizationUnitsPage = () => {
         <div className="flex items-center gap-4 flex-wrap">
           <InputFilter
             placeholder={t('management.search_placeholder')}
-            onChangeValue={value => handleFilterChange('name', value)}
+            onChangeValue={setSearchText}
             classWapper="!w-60"
+            value={searchText}
           />
           <div className="w-48">
             <SelectField
               options={typeOptions}
               placeholder={t('form.type')}
               onChangeSelected={value => handleFilterChange('type', value as string)}
+              selected={filters.type || ''}
             />
           </div>
           <div className="w-48">
@@ -108,6 +119,7 @@ const OrganizationUnitsPage = () => {
               options={statusOptions}
               placeholder={t('table.header.status')}
               onChangeSelected={value => handleFilterChange('isActive', value as boolean)}
+              selected={filters.isActive}
             />
           </div>
           <div className="w-48">
@@ -115,13 +127,14 @@ const OrganizationUnitsPage = () => {
               options={parentFilterOptions}
               placeholder={t('form.parent_id')}
               onChangeSelected={value => handleFilterChange('parentId', value as string)}
+              selected={filters.parentId || ''}
             />
           </div>
         </div>
       </div>
 
       <ReactTableGridCustom
-        columns={columnTableOrganizationUnits(t)}
+        columns={columnTableOrganizationUnits(t, refetchTable)}
         data={organizationUnits}
         total={total}
         page={page}

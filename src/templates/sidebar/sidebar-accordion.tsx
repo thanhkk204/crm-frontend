@@ -40,9 +40,7 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
         <AccordionTrigger
           className={cn(
             '!pl-5 !pr-3 !py-2 !rounded-md flex items-center hover:no-underline [&>svg]:cursor-pointer',
-            active
-              ? 'text-white bg-primary [&>svg]:text-white'
-              : 'hover:text-white hover:bg-primary text-primary [&>svg]:text-current',
+            active ? 'text-blue-500 !bg-blue-50 border-blue-100 hover:text-blue-500' : 'text-gray-700 hover:text-gray-900',
           )}
         >
           <SidebarItem

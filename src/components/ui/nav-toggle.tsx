@@ -19,7 +19,7 @@ const NavToggle: FC<NavToggleProps> = ({ disabled }) => {
   return (
     <HoverItem
       className={cn(
-        'text-2xl select-none max-lg:block hidden',
+        'text-2xl select-none',
         disabled ? 'cursor-default' : 'cursor-pointer',
       )}
       disabled={disabled}
