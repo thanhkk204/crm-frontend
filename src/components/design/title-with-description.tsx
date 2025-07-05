@@ -4,7 +4,7 @@ import { cn } from '@/utils/cn';
 import TextDescription from './text-description';
 import TextTitle from './text-title';
 
-type TitleWithDescriptionProps = {
+export type TitleWithDescriptionProps = {
   title?: string;
   description?: string;
   classNameHeader?: string;

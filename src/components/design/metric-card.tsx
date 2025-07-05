@@ -4,9 +4,8 @@ import { cn } from '@/utils/cn';
 import { numberMoneyVND } from '@/utils/functions';
 import TrendingBox from '../dashboard/trending-box';
 import Tooltip from '../ui/tooltip';
-import IconWapper from './icon-wapper';
 import ProgressBar from './progress-bar';
-import TextTitle from './text-title';
+import TextWithIcon from './text-with-icon';
 
 export type MetricCardProps = {
   revenue?: number;
@@ -29,13 +28,17 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
   const newLastMonth = numberMoneyVND(lastMonth ?? 0);
   const currentForm = color ? formColor?.[color] : undefined;
   return (
-    <div className={cn('bg-gradient-to-br to-white p-4 rounded-lg shadow hover:shadow-lg transition-all duration-300 transform border', currentForm)}>
-      <div className="flex items-center space-x-2 mb-3">
-        <IconWapper color={color} icon={icon} rounded="lg" iconProps={{ size: 20 }}>
-          {childrenWrapper}
-        </IconWapper>
-        <TextTitle className="font-medium text-sm" headingLevel="h3">{title}</TextTitle>
-      </div>
+    <div
+      className={cn('bg-gradient-to-br to-white p-4 rounded-lg shadow hover:shadow-lg transition-all duration-300 transform border flex flex-col gap-1', currentForm)}
+    >
+      <TextWithIcon
+        color={color}
+        icon={icon}
+        rounded="lg"
+        iconProps={{ size: 20 }}
+        title={title}
+        childrenWrapper={childrenWrapper}
+      />
       <div>
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="text-[#151D48] text-[24px] font-semibold">{newRevenue}</h2>

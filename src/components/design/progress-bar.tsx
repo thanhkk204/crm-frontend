@@ -1,16 +1,23 @@
 import type { FC } from 'react';
 import type { MetricCardProps } from './metric-card';
 import { cn } from '@/utils/cn';
-import { iconWapperVariants } from './icon-wapper';
 
 type ProgressBarProps = Pick<MetricCardProps, 'color'> & {
   value?: number;
 };
 
+const colorStyle: Record<Exclude<MetricCardProps['color'], undefined>, string> = {
+  blue: 'bg-blue-500',
+  green: 'bg-green-500',
+  orange: 'bg-orange-500',
+  purple: 'bg-purple-500',
+};
+
 const ProgressBar: FC<ProgressBarProps> = ({ color, value }) => {
+  const style = color ? colorStyle[color] : '';
   return (
     <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden cursor-pointer">
-      <div className={cn('h-full rounded-full transition-all duration-300', iconWapperVariants({ color }))} style={{ width: `${value}%` }}></div>
+      <div className={cn('h-full rounded-full transition-all duration-300', style)} style={{ width: `${value}%` }}></div>
     </div>
   );
 };

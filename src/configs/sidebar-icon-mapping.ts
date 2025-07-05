@@ -31,6 +31,7 @@ import {
   IconBrackets,
   IconBracketsAngle,
   IconBracketsContain,
+  IconBrain,
   IconBrandDaysCounter,
   IconBrandGithub,
   IconBrandGoogle,
@@ -644,4 +645,5 @@ export const SidebarIconMapping = {
   IconStars,
   IconNote,
   IconTrendingUp,
+  IconBrain,
 };

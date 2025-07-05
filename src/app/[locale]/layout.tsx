@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 const nutito = Nunito({
   subsets: ['cyrillic-ext', 'cyrillic', 'latin', 'latin-ext', 'vietnamese'],
-  weight: ['400', '500', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-nutito',
 });
 

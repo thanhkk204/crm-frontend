@@ -1,4 +1,4 @@
-import { FiArrowUpRight } from 'react-icons/fi';
+import TrendingBox from '../dashboard/trending-box';
 import IconWapper from './icon-wapper';
 
 const EnhancedSummaryCards = () => {
@@ -22,12 +22,7 @@ const EnhancedSummaryCards = () => {
         <span className="text-[#151D48] text-[24px] font-semibold">{(1000000000).toLocaleString('vi-VN')}</span>
       </div>
       <div className="flex items-center space-x-1 mt-1">
-        <FiArrowUpRight className="w-3 h-3 text-green-600" />
-        <span className="text-sm font-semibold text-green-600">
-          +
-          {0}
-          %
-        </span>
+        <TrendingBox isUp value={0} />
         <span className="text-xs text-gray-500">so với kỳ trước</span>
       </div>
     </div>
