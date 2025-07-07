@@ -9,36 +9,9 @@ const configSidebar: ISidebar[] = [
   },
 
   {
-    title: 'pages.customers',
+    title: 'Chăm sóc Khách hàng',
     icon: 'IconUsers',
-    children: [
-      {
-        title: 'pages.customer_list',
-        path: routerPath.customers,
-      },
-
-      {
-        title: 'pages.customers_not_purchased',
-        path: routerPath.notPurchasedCustomer,
-      },
-
-      {
-        title: 'pages.customers_purchased',
-        path: routerPath.purchasedCustomer,
-      },
-
-      {
-        title: 'pages.customer_care',
-        path: routerPath.customerCare,
-        children: [
-          {
-            title: 'pages.customer_care_ticket',
-            path: routerPath.customerCareTicket,
-            isHidden: true,
-          },
-        ],
-      },
-    ],
+    path: routerPath.customers,
   },
 
   {
