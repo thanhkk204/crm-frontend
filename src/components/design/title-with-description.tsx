@@ -8,9 +8,10 @@ export type TitleWithDescriptionProps = {
   title?: string;
   description?: string;
   classNameHeader?: string;
+  classNameTitle?: string;
 } & HTMLAttributes<HTMLElement> & Pick<TextTitleProps, 'headingLevel'>;
 
-const TitleWithDescription = ({ title, description, classNameHeader, children, headingLevel, ...props }: TitleWithDescriptionProps) => {
+const TitleWithDescription = ({ title, description, classNameHeader, children, headingLevel, classNameTitle, ...props }: TitleWithDescriptionProps) => {
   return (
     <div {...props}>
       {(title || description) && (
@@ -18,7 +19,7 @@ const TitleWithDescription = ({ title, description, classNameHeader, children, h
           {title && (
             <TextTitle
               headingLevel={headingLevel}
-              className="text-2xl font-bold text-gray-900"
+              className={cn('text-2xl font-bold text-gray-900', classNameTitle)}
             >
               {title}
             </TextTitle>

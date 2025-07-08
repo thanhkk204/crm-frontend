@@ -15,6 +15,12 @@ const configSidebar: ISidebar[] = [
   },
 
   {
+    title: 'Quản lý công việc',
+    icon: 'IconCheckbox',
+    path: routerPath.workManagement,
+  },
+
+  {
     title: 'Facebook',
     icon: 'IconFlag',
     path: routerPath.facebook,

@@ -51,6 +51,7 @@ import {
   IconCalendarTime,
   IconCalendarX,
   IconCat,
+  IconChartArcs,
   IconChartCandle,
   IconCheck,
   IconCheckbox,
@@ -64,6 +65,7 @@ import {
   IconCirclePlus,
   IconCircleX,
   IconClick,
+  IconClock,
   IconClockHour8,
   IconClockPlay,
   IconClockShare,
@@ -319,6 +321,7 @@ import {
   IconWorld,
   IconX,
 } from '@tabler/icons-react';
+import { Bot } from 'lucide-react';
 
 export const SidebarIconMapping = {
   DashboardIcon,
@@ -646,4 +649,7 @@ export const SidebarIconMapping = {
   IconNote,
   IconTrendingUp,
   IconBrain,
+  IconChartArcs,
+  IconClock,
+  Bot,
 };

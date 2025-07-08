@@ -1,3 +1,5 @@
+import type colors from 'tailwindcss/colors';
+
 export enum ColorStyleType {
   BLUE = 'blue',
   GREEN = 'green',
@@ -7,3 +9,5 @@ export enum ColorStyleType {
   YELLOW = 'yellow',
   RED = 'red',
 }
+
+export type ColorPlayload = keyof typeof colors;

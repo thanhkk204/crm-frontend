@@ -1,3 +1,4 @@
+import type { WorkManagementRow } from './columns/work-management';
 import { faker } from '@faker-js/faker';
 import { configDashboardCeoProgress } from './dashboard';
 
@@ -106,3 +107,86 @@ export function createRandomCustomerCareTicket() {
 export const dataFakeCustomerCareTicket = faker.helpers.multiple(createRandomCustomerCareTicket, {
   count: 20,
 });
+
+export const workManagementFakeData: WorkManagementRow[] = [
+  {
+    name: {
+      title: 'Gửi hợp đồng ORD-001',
+      description: 'Gửi hợp đồng phần mềm CRM cho Công ty ABC',
+    },
+    category: { label: 'Đơn hàng', color: 'green' },
+    related: { name: 'ORD-001', type: 'Đơn hàng' },
+    assignee: { name: 'Nguyễn Văn An', team: 'Team A' },
+    deadline: { date: '10/7/2025', time: '15:00', overdue: false },
+    priority: 'Trung bình',
+    progress: 50,
+    status: { label: 'Đang làm', color: 'blue' },
+    tags: [{ label: 'Hợp đồng', color: 'blue' }],
+    createdAt: { date: '28/6/2025', time: '16:00', by: 'system' },
+    actions: {},
+  },
+  {
+    name: {
+      title: 'Follow up lead Lê Thị Mai',
+      description: 'Gọi điện follow up sau khi gửi proposal',
+    },
+    category: { label: 'Lead', color: 'blue' },
+    related: { name: 'Lê Thị Mai', type: 'Lead', phone: '0987654325' },
+    assignee: { name: 'Nguyễn Văn An', team: 'Team A' },
+    deadline: { date: '2/7/2025', time: '09:30', overdue: true },
+    priority: 'Trung bình',
+    progress: 0,
+    status: { label: 'Chưa làm', color: 'yellow' },
+    tags: [{ label: 'Follow up', color: 'blue' }, { label: 'SME', color: 'blue' }],
+    createdAt: { date: '1/7/2025', time: '11:00', by: 'Lê Văn Cường' },
+    actions: {},
+  },
+  {
+    name: {
+      title: 'Technical support cho order ORD-003',
+      description: 'Hỗ trợ setup và training cho DEF Technology',
+    },
+    category: { label: 'Đơn hàng', color: 'green' },
+    related: { name: 'ORD-003', type: 'Đơn hàng' },
+    assignee: { name: 'Đặng Văn Giang', team: '' },
+    deadline: { date: '8/7/2025', time: '10:00', overdue: true },
+    priority: 'Trung bình',
+    progress: 0,
+    status: { label: 'Chưa làm', color: 'yellow' },
+    tags: [{ label: 'Support', color: 'blue' }, { label: 'Training', color: 'blue' }],
+    createdAt: { date: '29/6/2025', time: '09:00', by: 'system' },
+    actions: {},
+  },
+  {
+    name: {
+      title: 'Tư vấn upgrade cho Startup JKL',
+      description: 'Thuyết trình các gói upgrade và add-ons',
+    },
+    category: { label: 'Khách hàng', color: 'purple' },
+    related: { name: 'Startup JKL', type: 'Khách hàng', phone: '0987654328' },
+    assignee: { name: 'Hoàng Văn Em', team: 'Team A' },
+    deadline: { date: '12/7/2025', time: '11:00', overdue: false },
+    priority: 'Trung bình',
+    progress: 0,
+    status: { label: 'Chưa làm', color: 'yellow' },
+    tags: [{ label: 'Upgrade', color: 'blue' }, { label: 'Upsell', color: 'blue' }],
+    createdAt: { date: '1/7/2025', time: '13:30', by: 'Trần Thị Bình' },
+    actions: {},
+  },
+  {
+    name: {
+      title: 'Báo giá cho Doanh nghiệp PQR',
+      description: 'Chuẩn bị báo giá chi tiết cho gói Standard',
+    },
+    category: { label: 'Lead', color: 'blue' },
+    related: { name: 'Doanh nghiệp PQR', type: 'Lead', phone: '0987654330' },
+    assignee: { name: 'Trần Thị Bình', team: 'Team B' },
+    deadline: { date: '4/7/2025', time: '12:00', overdue: false },
+    priority: 'Trung bình',
+    progress: 100,
+    status: { label: 'Hoàn tất', color: 'green' },
+    tags: [{ label: 'Báo giá', color: 'blue' }, { label: 'Standard', color: 'blue' }],
+    createdAt: { date: '28/6/2025', time: '10:00', by: 'Nguyễn Văn An' },
+    actions: {},
+  },
+];
