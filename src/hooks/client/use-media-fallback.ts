@@ -16,7 +16,7 @@ export const useMediaFallback = ({
     if (err || !src) {
       return fallbackSrc;
     }
-    if (isLocal || !(typeof src === 'string') || src?.startsWith('http')) {
+    if (isLocal || !(typeof src === 'string') || src?.startsWith('http') || src?.startsWith('https')) {
       return src;
     }
     return joinImageApi(src);

@@ -4,8 +4,8 @@ import { CORE_OBJECT_NAMES_TO_DELETE_ON_TRIGGER_RELATION_DETACH } from '@/consta
 import { FieldMetadataType } from '@/generated/graphql';
 import { isArray } from '@apollo/client/utilities';
 import { isDeeplyEqual } from '../is-deep-ly-equal';
+import { isObjectRecordConnection } from '../is-object-record-connection';
 import { isDefined } from '../isDefined';
-import { isObjectRecordConnection } from './is-object-record-connection';
 import { triggerAttachRelationOptimisticEffect } from './trigger-attach-relation-optimistic-effect';
 import { triggerDestroyRecordsOptimisticEffect } from './trigger-destroy-records-optimistic-effect';
 import { triggerDetachRelationOptimisticEffect } from './trigger-detach-relation-optimistic-effect';
@@ -91,11 +91,11 @@ export const triggerUpdateRelationsOptimisticEffect = ({
           return [];
         }
 
-        if (isObjectRecordConnection(relationDefinition, value)) {
-          return value.edges.map(({ node }) => node);
+        if (isObjectRecordConnection(relationDefinition)) {
+          return (value as RecordGqlConnection).edges.map(({ node }) => node);
         }
 
-        return [value];
+        return [value as RecordGqlNode];
       };
 
       const recordToExtractDetachFrom = isDeletion

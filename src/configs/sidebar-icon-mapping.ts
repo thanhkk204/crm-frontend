@@ -31,7 +31,9 @@ import {
   IconBrackets,
   IconBracketsAngle,
   IconBracketsContain,
+  IconBrain,
   IconBrandDaysCounter,
+  IconBrandFacebook,
   IconBrandGithub,
   IconBrandGoogle,
   IconBrandGraphql,
@@ -50,6 +52,7 @@ import {
   IconCalendarTime,
   IconCalendarX,
   IconCat,
+  IconChartArcs,
   IconChartCandle,
   IconCheck,
   IconCheckbox,
@@ -63,6 +66,7 @@ import {
   IconCirclePlus,
   IconCircleX,
   IconClick,
+  IconClock,
   IconClockHour8,
   IconClockPlay,
   IconClockShare,
@@ -224,6 +228,7 @@ import {
   IconNotes,
   IconNumber9,
   IconNumbers,
+  IconPackage,
   IconPaperclip,
   IconPassword,
   IconPencil,
@@ -298,6 +303,7 @@ import {
   IconTrash,
   IconTrashOff,
   IconTrashX,
+  IconTrendingUp,
   IconTypography,
   IconUnlink,
   IconUpload,
@@ -317,6 +323,7 @@ import {
   IconWorld,
   IconX,
 } from '@tabler/icons-react';
+import { Bot } from 'lucide-react';
 
 export const SidebarIconMapping = {
   DashboardIcon,
@@ -642,4 +649,11 @@ export const SidebarIconMapping = {
   Icon123,
   IconStars,
   IconNote,
+  IconTrendingUp,
+  IconBrain,
+  IconChartArcs,
+  IconClock,
+  Bot,
+  IconBrandFacebook,
+  IconPackage,
 };

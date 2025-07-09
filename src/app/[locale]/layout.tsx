@@ -5,7 +5,9 @@ import { Toaster } from '@/components/shadcn-ui/sonner';
 import ApolloWrapperProvider from '@/contexts/apollo-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
+import { cn } from '@/utils/cn';
 import { getMessages } from 'next-intl/server';
+import { Nunito } from 'next/font/google';
 import '@/styles/global.css';
 
 export const metadata: Metadata = {
@@ -33,6 +35,12 @@ export const metadata: Metadata = {
   ],
 };
 
+const nutito = Nunito({
+  subsets: ['cyrillic-ext', 'cyrillic', 'latin', 'latin-ext', 'vietnamese'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-nutito',
+});
+
 export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
@@ -47,7 +55,7 @@ export default async function RootLayout({ params, children }: IPayloadParamsPro
 
   return (
     <html lang={locale}>
-      <body suppressHydrationWarning className="bg-[#F5F5F5]">
+      <body suppressHydrationWarning className={cn('bg-[#f9fafc]', nutito.className)}>
         <ApolloWrapperProvider>
           <NextIntlClientCustomProvider locale={locale} messages={messages}>
             <PostHogProvider>

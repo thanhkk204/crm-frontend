@@ -11,6 +11,7 @@ const config: Config = {
     './src/app/*.{js,ts,jsx,tsx,mdx}',
     './src/templates/*.{js,ts,jsx,tsx,mdx}',
     './src/templates/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/helpers/color-style.ts',
   ],
 
   theme: {
