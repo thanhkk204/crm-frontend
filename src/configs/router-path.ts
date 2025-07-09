@@ -50,4 +50,6 @@ export const routerPath = {
   organizationCreate: '/organization/new',
   workManagement: '/work-management',
   products: '/products',
+  salesActivities: '/sales-activities',
+  orderManagement: '/order-management',
 };
