@@ -96,7 +96,10 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     const columnsCustom = [...columnTranslation];
 
     if (isSelectRow) {
-      columnsCustom.unshift(SelectColumn);
+      columnsCustom.unshift({
+        ...SelectColumn,
+        key: 'rdg-select-column-custom',
+      });
     }
 
     if (!hiddenSTT || (!hiddenSTT && page && limit)) {
