@@ -58,6 +58,7 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
+              type="button"
               onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}
               className="text-gray-400 hover:text-gray-600 p-1 rounded-full"
             >

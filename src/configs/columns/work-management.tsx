@@ -95,45 +95,88 @@ export const columnTableWorkManagement = (): TColumnsTable<WorkManagementRow> =>
         );
       },
     },
-    { key: 'deadline', name: 'THỜI HẠN', renderCell: ({ row: { deadline } }) => {
-      return (
-        <TitleWithDescription
-          title={deadline?.date}
-          description={deadline?.time}
-          classNameTitle="text-sm"
-          classNameHeader="[&>p]:text-xs"
-        />
-      );
-    } },
-    { key: 'priority', name: 'ƯU TIÊN', renderCell: ({ row: { priority } }) => {
-      return <span className="px-2 py-1 text-xs font-medium rounded-full border bg-green-100 text-green-800 border-green-200">{priority}</span>;
-    } },
-    { key: 'progress', name: 'TIẾN ĐỘ', renderCell: ({ row: { progress } }) => {
-      return (
-        <div className="flex flex-col gap-1">
-          <TextDescription>
-            Tiến độ
-            {' '}
-            {progress}
-            %
-          </TextDescription>
-          <ProgressBar value={progress} color="blue" />
-        </div>
-      );
-    } },
-    { key: 'status', name: 'TRẠNG THÁI', renderCell: ({ row: { status } }) => {
-      return <span className="px-2 py-1 text-xs font-medium rounded-full border bg-green-100 text-green-800 border-green-200">{status?.label}</span>;
-    } },
-    { key: 'tags', name: 'TAGS', renderCell: ({ row: { tags } }) => {
-      return (
-        <div className="flex items-center gap-1">
-          {tags?.map((tag) => {
-            return <span key={tag?.color} className="px-2 py-1 text-xs font-medium rounded-full border bg-green-100 text-green-800 border-green-200">{tag?.label}</span>;
-          })}
-        </div>
-      );
-    } },
-    // { key: 'createdAt', name: 'NGÀY TẠO' },
+    {
+      key: 'deadline',
+      name: 'THỜI HẠN',
+      renderCell: ({ row: { deadline } }) => {
+        return (
+          <TitleWithDescription
+            title={deadline?.date}
+            description={deadline?.time}
+            classNameTitle="text-sm"
+            classNameHeader="[&>p]:text-xs"
+          />
+        );
+      },
+    },
+    {
+      key: 'priority',
+      name: 'ƯU TIÊN',
+      renderCell: ({ row: { priority } }) => {
+        return <span className="px-2 py-1 text-xs font-medium rounded-full border bg-green-100 text-green-800 border-green-200">{priority}</span>;
+      },
+    },
+    {
+      key: 'progress',
+      name: 'TIẾN ĐỘ',
+      renderCell: ({ row: { progress } }) => {
+        return (
+          <div className="flex flex-col gap-1">
+            <TextDescription>
+              Tiến độ
+              {' '}
+              {progress}
+              %
+            </TextDescription>
+            <ProgressBar value={progress} color="blue" />
+          </div>
+        );
+      },
+    },
+    {
+      key: 'status',
+      name: 'TRẠNG THÁI',
+      renderCell: ({ row: { status } }) => {
+        return <span className="px-2 py-1 text-xs font-medium rounded-full border bg-green-100 text-green-800 border-green-200">{status?.label}</span>;
+      },
+    },
+    {
+      key: 'tags',
+      name: 'TAGS',
+      renderCell: ({ row: { tags } }) => {
+        return (
+          <div className="flex items-center gap-1">
+            {tags?.map((tag) => {
+              return (
+                <span
+                  key={tag?.label}
+                  className="px-2 py-1 text-xs font-medium rounded-full border bg-green-100 text-green-800 border-green-200"
+                >
+                  {tag?.label}
+                </span>
+              );
+            })}
+          </div>
+        );
+      },
+    },
+    {
+      key: 'createdAt',
+      name: 'NGÀY TẠO',
+      renderCell: ({ row: { createdAt } }) => {
+        return (
+          <div className="flex flex-col">
+            <TitleWithDescription
+              title={createdAt?.date}
+              description={createdAt?.time}
+              classNameTitle="text-sm"
+              classNameHeader="[&>p]:text-xs"
+            />
+            <TextDescription className="text-xs">{createdAt?.by}</TextDescription>
+          </div>
+        );
+      },
+    },
     // { key: 'actions', name: 'THAO TÁC' },
   ];
 };
