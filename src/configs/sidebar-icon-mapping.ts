@@ -33,6 +33,7 @@ import {
   IconBracketsContain,
   IconBrain,
   IconBrandDaysCounter,
+  IconBrandFacebook,
   IconBrandGithub,
   IconBrandGoogle,
   IconBrandGraphql,
@@ -227,6 +228,7 @@ import {
   IconNotes,
   IconNumber9,
   IconNumbers,
+  IconPackage,
   IconPaperclip,
   IconPassword,
   IconPencil,
@@ -652,4 +654,6 @@ export const SidebarIconMapping = {
   IconChartArcs,
   IconClock,
   Bot,
+  IconBrandFacebook,
+  IconPackage,
 };

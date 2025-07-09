@@ -22,8 +22,14 @@ const configSidebar: ISidebar[] = [
 
   {
     title: 'Facebook',
-    icon: 'IconFlag',
+    icon: 'IconBrandFacebook',
     path: routerPath.facebook,
+  },
+
+  {
+    title: 'products',
+    icon: 'IconPackage',
+    path: routerPath.products,
   },
 
   {
