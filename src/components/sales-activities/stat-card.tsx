@@ -9,27 +9,68 @@ type StatCardProps = {
   percentage: number;
   previousValue: string;
   icon: ReactNode;
-  color: string; // Add color prop
+  baseColor: 'blue' | 'green' | 'red' | 'purple' | 'gray' | 'yellow'; // New prop
   isHighlighted?: boolean;
 };
 
-const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, icon, color, isHighlighted }) => {
+const colorMap = {
+  blue: {
+    bgGradient: 'from-blue-50 to-blue-100',
+    textColor: 'text-blue-700',
+    iconColor: 'text-blue-600',
+    borderColor: 'border-blue-200',
+  },
+  green: {
+    bgGradient: 'from-green-50 to-green-100',
+    textColor: 'text-green-700',
+    iconColor: 'text-green-600',
+    borderColor: 'border-green-200',
+  },
+  red: {
+    bgGradient: 'from-red-50 to-red-100',
+    textColor: 'text-red-700',
+    iconColor: 'text-red-600',
+    borderColor: 'border-red-200',
+  },
+  purple: {
+    bgGradient: 'from-purple-50 to-purple-100',
+    textColor: 'text-purple-700',
+    iconColor: 'text-purple-600',
+    borderColor: 'border-purple-200',
+  },
+  gray: {
+    bgGradient: 'from-gray-50 to-gray-100',
+    textColor: 'text-gray-700',
+    iconColor: 'text-gray-600',
+    borderColor: 'border-gray-200',
+  },
+  yellow: {
+    bgGradient: 'from-yellow-50 to-yellow-100',
+    textColor: 'text-yellow-700',
+    iconColor: 'text-yellow-600',
+    borderColor: 'border-yellow-200',
+  },
+};
+
+const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, icon, baseColor, isHighlighted }) => {
+  const { bgGradient, textColor, iconColor, borderColor } = colorMap[baseColor];
   const percentageColor = percentage > 0 ? 'text-green-500' : 'text-red-500';
   const percentageSign = percentage > 0 ? '+' : '';
   const ArrowIcon = percentage > 0 ? BsGraphUpArrow : BsGraphDownArrow;
 
   return (
     <div
-      className={`p-4 bg-white rounded-lg shadow-sm flex-1 border hover:border-blue-500 transition-colors ${
-        isHighlighted ? 'border-blue-500' : 'border-gray-200'
-      }`}
+      className={`p-4 rounded-lg shadow-sm flex-1 border transition-colors
+        bg-gradient-to-br ${bgGradient} ${borderColor}
+        ${isHighlighted ? 'border-blue-500' : ''}
+      `}
     >
       <div className="flex justify-between items-start">
         <div>
-          <p className="text-gray-500">{title}</p>
-          <p className="text-2xl font-bold">{value}</p>
+          <p className={`${textColor}`}>{title}</p>
+          <p className={`text-2xl font-bold ${textColor}`}>{value}</p>
         </div>
-        <CardIcon icon={icon} color={color} />
+        <CardIcon icon={icon} color={iconColor} />
       </div>
       <div className="flex items-center mt-4 text-sm">
         <span className={`${percentageColor} font-semibold flex items-center gap-1`}>

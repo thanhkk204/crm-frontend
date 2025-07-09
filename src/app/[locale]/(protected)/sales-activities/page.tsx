@@ -15,7 +15,7 @@ const SalesActivities = () => {
       percentage: 50,
       previousValue: '12',
       icon: <CustomersIcon size={20} />,
-      color: 'bg-blue-100 text-blue-600',
+      baseColor: 'blue' as const,
     },
     {
       title: 'Tỷ Lệ Chuyển Đổi',
@@ -23,7 +23,7 @@ const SalesActivities = () => {
       percentage: -27,
       previousValue: '15%',
       icon: <ReportIcon size={20} />,
-      color: 'bg-green-100 text-green-600',
+      baseColor: 'green' as const,
     },
     {
       title: 'Gợi ý AI',
@@ -31,7 +31,7 @@ const SalesActivities = () => {
       percentage: 100,
       previousValue: '6',
       icon: <HelphoneIcon size={20} />,
-      color: 'bg-yellow-100 text-yellow-600',
+      baseColor: 'yellow' as const,
     },
     {
       title: 'Tổng Giá Trị Dự Kiến',
@@ -39,7 +39,7 @@ const SalesActivities = () => {
       percentage: 26,
       previousValue: '850',
       icon: <MdAttachMoney size={20} />,
-      color: 'bg-purple-100 text-purple-600',
+      baseColor: 'purple' as const,
     },
   ];
 

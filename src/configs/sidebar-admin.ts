@@ -48,6 +48,12 @@ const configSidebar: ISidebar[] = [
   },
 
   {
+    title: 'pages.order_management',
+    icon: 'ReportIcon',
+    path: routerPath.orderManagement,
+  },
+
+  {
     title: 'Facebook',
     icon: 'IconFlag',
     path: routerPath.facebook,

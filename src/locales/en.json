@@ -185,5 +185,43 @@
   },
   "common": {
     "all": "All"
+  },
+  "order_management": {
+    "product_tab": {
+      "total_products": "Total Products",
+      "product_revenue": "Product Revenue",
+      "best_selling_product": "Best Selling Product",
+      "conversion_rate": "Avg. Conversion Rate",
+      "product_performance": "Product Performance",
+      "export_report": "Export Report",
+      "product": "PRODUCT",
+      "orders": "ORDERS",
+      "sold": "SOLD",
+      "revenue": "REVENUE",
+      "conversion_rate_short": "CONVERSION RATE",
+      "actions": "ACTIONS",
+      "performance_by_version": "Performance by Version",
+      "orders_short": "orders"
+    },
+    "payment_reminder_tab": {
+      "overdue": "Overdue",
+      "due_soon": "Due Soon",
+      "reminded_multiple_times": "Reminded Multiple Times",
+      "total_reminders": "Total Reminders",
+      "bulk_actions": "Bulk Actions",
+      "send_all_reminders": "Send All Reminders",
+      "mark_as_paid": "Mark as Paid",
+      "export_overdue_list": "Export Overdue List",
+      "overdue_orders": "Overdue Orders",
+      "due_soon_orders": "Due Soon Orders",
+      "order_code": "Order Code",
+      "customer_name": "Customer Name",
+      "product": "Product",
+      "amount": "Amount",
+      "due_date": "Due Date",
+      "remaining": "Remaining",
+      "status": "Status",
+      "actions": "Actions"
+    }
   }
 }

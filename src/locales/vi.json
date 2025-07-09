@@ -99,6 +99,7 @@
     "customer_care_report": "BC CSKH",
     "sales_report": "BC Bán hàng",
     "task_report": "BC công việc",
+    "order_management": "Quản lý Đơn hàng",
     "settings": "Cài đặt",
     "purchasedCustomer": "pages.customers_purchased",
     "customerCare": "Chăm sóc khách hàng",
@@ -185,5 +186,43 @@
   },
   "common": {
     "all": "Tất cả"
+  },
+  "order_management": {
+    "product_tab": {
+      "total_products": "Tổng sản phẩm",
+      "product_revenue": "Doanh thu sản phẩm",
+      "best_selling_product": "Sản phẩm bán chạy",
+      "conversion_rate": "Tỷ lệ chuyển đổi TB",
+      "product_performance": "Hiệu suất Sản phẩm",
+      "export_report": "Xuất báo cáo",
+      "product": "SẢN PHẨM",
+      "orders": "ĐƠN HÀNG",
+      "sold": "ĐÃ BÁN",
+      "revenue": "DOANH THU",
+      "conversion_rate_short": "TỶ LỆ CHUYỂN ĐỔI",
+      "actions": "THAO TÁC",
+      "performance_by_version": "Hiệu suất theo Phiên bản",
+      "orders_short": "đơn"
+    },
+    "payment_reminder_tab": {
+      "overdue": "Quá hạn",
+      "due_soon": "Sắp đến hạn",
+      "reminded_multiple_times": "Đã nhắc nhiều lần",
+      "total_reminders": "Tổng lần nhắc",
+      "bulk_actions": "Thao tác hàng loạt",
+      "send_all_reminders": "Gửi nhắc thanh toán tất cả",
+      "mark_as_paid": "Đánh dấu đã thanh toán",
+      "export_overdue_list": "Xuất danh sách quá hạn",
+      "overdue_orders": "Đơn hàng quá hạn thanh toán",
+      "due_soon_orders": "Đơn hàng sắp đến hạn thanh toán",
+      "order_code": "Mã đơn",
+      "customer_name": "Khách hàng",
+      "product": "Sản phẩm",
+      "amount": "Tổng tiền",
+      "due_date": "Quá hạn",
+      "remaining": "Còn lại",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    }
   }
 }

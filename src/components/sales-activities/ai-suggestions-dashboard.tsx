@@ -10,17 +10,26 @@ import AIChatTab from './ai-chat-tab';
 import StatCard from './stat-card';
 import SuggestionDetailCard from './suggestion-detail-card';
 
+type StatCardData = {
+  title: string;
+  value: string;
+  percentage: number;
+  previousValue: string;
+  icon: React.ReactNode;
+  baseColor: 'blue' | 'green' | 'red' | 'purple' | 'gray' | 'yellow';
+};
+
 const AISuggestionsDashboard = () => {
   const [activeTab, setActiveTab] = useState('aiSuggestions');
 
-  const statCardsData = [
+  const statCardsData: StatCardData[] = [
     {
       title: 'Tổng gợi ý',
       value: '11',
       percentage: 0,
       previousValue: '0',
       icon: <CustomersIcon size={16} />,
-      color: 'bg-gray-100 text-gray-600',
+      baseColor: 'gray',
     },
     {
       title: 'Ưu tiên cao',
@@ -28,7 +37,7 @@ const AISuggestionsDashboard = () => {
       percentage: 0,
       previousValue: '0',
       icon: <IconIllustrationCalendarEvent size={16} />,
-      color: 'bg-red-100 text-red-600',
+      baseColor: 'red',
     },
     {
       title: 'Cơ hội',
@@ -36,7 +45,7 @@ const AISuggestionsDashboard = () => {
       percentage: 0,
       previousValue: '0',
       icon: <IconIllustrationStar size={16} />,
-      color: 'bg-green-100 text-green-600',
+      baseColor: 'green',
     },
     {
       title: 'Chưa đọc',
@@ -44,7 +53,7 @@ const AISuggestionsDashboard = () => {
       percentage: 0,
       previousValue: '0',
       icon: <ReportIcon size={16} />,
-      color: 'bg-yellow-100 text-yellow-600',
+      baseColor: 'yellow',
     },
   ];
 
@@ -100,7 +109,7 @@ const AISuggestionsDashboard = () => {
             percentage={card.percentage}
             previousValue={card.previousValue}
             icon={card.icon}
-            color={card.color}
+            baseColor={card.baseColor}
             isHighlighted={false} // Không highlight mặc định
           />
         ))}
