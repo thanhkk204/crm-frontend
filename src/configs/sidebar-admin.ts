@@ -45,6 +45,12 @@ const configSidebar: ISidebar[] = [
   },
 
   {
+    title: 'Cài đặt mới',
+    icon: 'IconSettings',
+    path: routerPath.settings,
+  },
+
+  {
     title: 'pages.settings',
     icon: 'IconSettings',
     children: [
