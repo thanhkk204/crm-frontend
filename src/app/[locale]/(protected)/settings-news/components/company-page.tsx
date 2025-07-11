@@ -2,123 +2,81 @@
 'use client';
 import type { DepartmentRow } from '@/components/core-ui/card-department';
 import type { ProductRow } from '@/components/core-ui/card-product';
+import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 import type { TeamTableRow } from '@/configs/columns/settings';
 import { CardDepartment } from '@/components/core-ui/card-department';
 import { CardProduct } from '@/components/core-ui/card-product';
+import UserCard from '@/components/core-ui/user-card';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
+import TextTitle from '@/components/design/text-title';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
+import { Card } from '@/components/shadcn-ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
-import { DashboardSection } from '@/components/tasks/dashboard-section';
+import StatisticsCard from '@/components/tasks/statistics-card';
+import BadgeStatus from '@/components/ui/badge-status';
 import { columnTableEmployee, columnTableTeam } from '@/configs/columns/settings';
-import { IconBuilding, IconCurrencyDollar, IconDownload, IconFilter, IconPackage, IconPlus, IconUsers } from '@tabler/icons-react';
+import { IconDownload, IconFilter, IconPlus } from '@tabler/icons-react';
 
-const stats = [
-  { label: 'Tổng nhân viên', value: 5, icon: <IconUsers /> },
-  { label: 'Phòng ban', value: 4, icon: <IconBuilding /> },
-  { label: 'Sản phẩm', value: 3, icon: <IconPackage /> },
-  { label: 'Tổng doanh thu', value: '192.000.000 đ', icon: <IconCurrencyDollar /> },
+const stats: StatisticsCardProps[] = [
+  { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
+  { title: 'Phòng ban', value: 4, icon: 'IconBuilding', color: 'green' },
+  { title: 'Sản phẩm', value: 3, icon: 'IconPackage', color: 'purple' },
+  { title: 'Tổng doanh thu', value: '192.000.000 đ', icon: 'IconCurrencyDollar', color: 'yellow' },
 ];
 
-const leftList = [
+export const latestEmployees = [
   {
-    left: <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm">NVA</div>,
-    center: (
-      <>
-        <div>Nguyễn Văn An</div>
-        <div className="text-xs text-gray-500">Sales Manager</div>
-      </>
-    ),
-    right: <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">Hoạt động</span>,
+    initials: 'NVA',
+    name: 'Nguyễn Văn An',
+    position: 'Sales Manager',
+    status: { label: 'Hoạt động', color: 'green' },
   },
   {
-    left: <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm">TTB</div>,
-    center: (
-      <>
-        <div>Trần Thị Bình</div>
-        <div className="text-xs text-gray-500">Sales Director</div>
-      </>
-    ),
-    right: <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">Hoạt động</span>,
+    initials: 'TTB',
+    name: 'Trần Thị Bình',
+    position: 'Sales Director',
+    status: { label: 'Hoạt động', color: 'green' },
   },
   {
-    left: <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm">LMC</div>,
-    center: (
-      <>
-        <div>Lê Minh Chánh</div>
-        <div className="text-xs text-gray-500">Marketing Specialist</div>
-      </>
-    ),
-    right: <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">Hoạt động</span>,
+    initials: 'LMC',
+    name: 'Lê Minh Chánh',
+    position: 'Marketing Specialist',
+    status: { label: 'Hoạt động', color: 'green' },
   },
   {
-    left: <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm">PTD</div>,
-    center: (
-      <>
-        <div>Phạm Thị Dung</div>
-        <div className="text-xs text-gray-500">HR Manager</div>
-      </>
-    ),
-    right: <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">Hoạt động</span>,
+    initials: 'PTD',
+    name: 'Phạm Thị Dung',
+    position: 'HR Manager',
+    status: { label: 'Hoạt động', color: 'green' },
   },
   {
-    left: <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm">HVE</div>,
-    center: (
-      <>
-        <div>Hoàng Văn Em</div>
-        <div className="text-xs text-gray-500">Junior Developer</div>
-      </>
-    ),
-    right: <span className="text-xs px-2 py-1 rounded bg-yellow-100 text-yellow-700">Thử việc</span>,
+    initials: 'HVE',
+    name: 'Hoàng Văn Em',
+    position: 'Junior Developer',
+    status: { label: 'Thử việc', color: 'yellow' },
   },
 ];
 
-const rightList = [
+export const bestSellingProducts = [
   {
-    left: (
-      <div>
-        <div>CRM Pro</div>
-        <div className="text-xs text-gray-500">Software</div>
-      </div>
-    ),
-    center: <></>,
-    right: (
-      <div className="text-right text-xs">
-        <div>45 đã bán</div>
-        <div>2.000.000 đ</div>
-      </div>
-    ),
+    name: 'CRM Pro',
+    category: 'Software',
+    sold: 45,
+    price: '2.000.000 đ',
   },
   {
-    left: (
-      <div>
-        <div>Marketing Suite</div>
-        <div className="text-xs text-gray-500">Software</div>
-      </div>
-    ),
-    center: <></>,
-    right: (
-      <div className="text-right text-xs">
-        <div>28 đã bán</div>
-        <div>1.500.000 đ</div>
-      </div>
-    ),
+    name: 'Marketing Suite',
+    category: 'Software',
+    sold: 28,
+    price: '1.500.000 đ',
   },
   {
-    left: (
-      <div>
-        <div>CRM Enterprise</div>
-        <div className="text-xs text-gray-500">Software</div>
-      </div>
-    ),
-    center: <></>,
-    right: (
-      <div className="text-right text-xs">
-        <div>12 đã bán</div>
-        <div>5.000.000 đ</div>
-      </div>
-    ),
+    name: 'CRM Enterprise',
+    category: 'Software',
+    sold: 12,
+    price: '5.000.000 đ',
   },
 ];
 
@@ -313,18 +271,77 @@ const CompanyPage = () => {
           <TabsTrigger value="product">Sản phẩm</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
-          {/* <UserCard
-            title="Thông tin công ty"
-            description="Sales Manager"
-          /> */}
+          <div className="grid grid-cols-4 gap-4 mb-6">
+            {stats.map((s, i) => {
+              const key = `${i}`;
+              return (
+                <StatisticsCard
+                  key={key}
+                  suffix=""
+                  title={s?.title}
+                  icon={s?.icon as any}
+                  value={s?.value}
+                  color={s?.color}
+                />
+              );
+            })}
+          </div>
 
-          <DashboardSection
-            stats={stats}
-            leftListTitle="Nhân viên mới nhất"
-            leftList={leftList}
-            rightListTitle="Sản phẩm bán chạy"
-            rightList={rightList}
-          />
+          <div className="grid grid-cols-2 gap-4">
+            <Card className="p-4 space-y-3">
+              <TextTitle className="font-semibold text-base">Nhân viên mới nhất</TextTitle>
+              <div className="flex flex-col gap-4">
+                {latestEmployees.map((item, idx) => {
+                  const key = `${idx}`;
+                  return (
+                    <div
+                      key={key}
+                      className="flex items-center justify-between gap-5"
+                    >
+                      <UserCard
+                        title={item?.name}
+                        description={item?.position}
+                      />
+
+                      <BadgeStatus
+                        color={item?.status?.color as any}
+                      >
+                        {item?.status?.label}
+                      </BadgeStatus>
+                    </div>
+                  );
+                })}
+              </div>
+            </Card>
+            <Card className="p-4 space-y-3">
+              <TextTitle className="font-semibold text-base">Sản phẩm bán chạy</TextTitle>
+              <div className="flex flex-col gap-4">
+                {bestSellingProducts.map((item, idx) => {
+                  const key = `${idx}`;
+                  return (
+                    <div key={key} className="flex items-center justify-between gap-5">
+                      <UserCard
+                        title={item?.name}
+                        description={item?.category}
+                        hiddenInitials
+                      />
+
+                      <div className="text-right text-xs">
+                        <div>
+                          {item?.sold}
+                          {' '}
+                          đã bán
+                        </div>
+                        <div>
+                          {item?.price}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </Card>
+          </div>
         </TabsContent>
         <TabsContent value="employee" className="space-y-5">
           <TitleWithDescription

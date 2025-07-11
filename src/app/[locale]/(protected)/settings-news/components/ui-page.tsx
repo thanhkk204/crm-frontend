@@ -1,8 +1,13 @@
 'use client';
+import UserCard from '@/components/core-ui/user-card';
+import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import ImageUploadField from '@/components/custom-fields/image-upload-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
+import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import WapperField from '@/components/custom-fields/wapper-field';
+import ProgressBar from '@/components/design/progress-bar';
+import TextDescription from '@/components/design/text-description';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { SelectScrollCurrency } from '@/components/selects-scroll/select-scroll-currency';
 import { SelectScrollDateFormat } from '@/components/selects-scroll/select-scroll-date-format';
@@ -13,7 +18,6 @@ import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { themeAppearance } from '@/configs/appearance';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@radix-ui/react-select';
 import { IconPlus } from '@tabler/icons-react';
 
 const mainColors = [
@@ -56,11 +60,13 @@ const UiPage = () => {
           <WapperField label="Chủ đề">
             <div className="flex items-center gap-4">
               {themeAppearance?.map((item) => {
+                const isActive = item?.value === themeAppearance?.[0]?.value;
                 return (
                   <Appearance
                     key={item?.value}
                     color={item?.value?.toLocaleLowerCase() as any}
                     text={item?.text}
+                    isChecked={isActive}
                   />
                 );
               })}
@@ -132,12 +138,11 @@ const UiPage = () => {
             placeholder="Chọn đơn vị tiền tệ"
           />
         </Card>
-
       </div>
-      {/* Quản lý Ngôn ngữ */}
+
       <Card className="p-6 mb-5">
         <TitleWithDescription
-          classNameTitle="text-lg"
+          classNameTitle="text-base"
           title="Quản lý Ngôn ngữ"
           description="Quản lý các ngôn ngữ được hỗ trợ trong hệ thống"
         />
@@ -149,88 +154,83 @@ const UiPage = () => {
             { code: 'CN', name: '中文', desc: 'Chinese', percent: 60, active: false },
           ].map(lang => (
             <Card key={lang.code} className="flex items-center justify-between px-4 py-3">
-              <div className="flex items-center gap-4">
-                <Badge className="w-10 h-10 text-base flex items-center justify-center rounded-full bg-gray-100 text-gray-700">{lang.code}</Badge>
-                <div>
-                  <div className="font-semibold">{lang.name}</div>
-                  <div className="text-xs text-gray-500">{lang.desc}</div>
-                </div>
-              </div>
+              <UserCard
+                rounded="sm"
+                title={lang.name}
+                description={lang.desc}
+                classNameIcon="shadow-md"
+                textIcon={lang.code}
+              />
               <div className="flex items-center gap-3 min-w-[200px]">
                 <div className="flex flex-col items-end">
-                  <span className="text-xs font-medium">
+                  <TextDescription className="text-xs">
                     {lang.percent}
                     %
-                  </span>
-                  <div className="w-24 h-2 bg-gray-200 rounded mt-1">
-                    <div
-                      className={`h-2 rounded ${lang.active ? 'bg-blue-500' : 'bg-blue-300'}`}
-                      style={{ width: `${lang.percent}%` }}
-                    />
-                  </div>
+                  </TextDescription>
+
+                  <ProgressBar
+                    value={lang.percent}
+                    color="blue"
+                    disabled={!lang.active}
+                    className="w-24"
+                  />
                 </div>
-                <Badge variant={lang.active ? 'default' : 'secondary'}>
+                <Badge
+                  className="min-w-20 justify-center"
+                  variant={lang.active ? 'default' : 'secondary'}
+                >
                   {lang.active ? 'Đang dùng' : 'Tắt'}
                 </Badge>
-                <input type="checkbox" className="switch" defaultChecked={lang.active} />
+                <SwitchField checked={lang.active} />
               </div>
             </Card>
           ))}
           <Button variant="outline" className="mt-2 w-fit gap-1">
-            <span className="text-lg">+</span>
-            {' '}
+            <IconPlus size={20} />
             Thêm ngôn ngữ mới
           </Button>
         </div>
       </Card>
 
-      {/* Cài đặt nâng cao */}
       <Card className="p-6">
         <TitleWithDescription
-          classNameTitle="text-lg"
+          classNameTitle="text-base"
           title="Cài đặt nâng cao"
           description="Các tuỳ chọn giao diện nâng cao"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <span>Thu gọn thanh bên mặc định</span>
-              <input type="checkbox" className="switch" />
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Tự động lưu</span>
-              <input type="checkbox" className="switch" defaultChecked />
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Cho phép người dùng tuỳ chỉnh</span>
-              <input type="checkbox" className="switch" defaultChecked />
-            </div>
+            <SwitchField
+              label="Thu gọn thanh bên mặc định"
+              position="left"
+              classWapper="justify-between w-full"
+            />
+
+            <SwitchField
+              label="Tự động lưu"
+              position="left"
+              classWapper="justify-between w-full"
+            />
+
+            <SwitchField
+              label="Cho phép người dùng tuỳ chỉnh"
+              position="left"
+              classWapper="justify-between w-full"
+            />
           </div>
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <span>Số dòng trên mỗi trang</span>
-              <Select defaultValue="20">
-                <SelectTrigger className="w-32">
-                  <SelectValue placeholder="Chọn số dòng" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="10">10 dòng</SelectItem>
-                  <SelectItem value="20">20 dòng</SelectItem>
-                  <SelectItem value="50">50 dòng</SelectItem>
-                  <SelectItem value="100">100 dòng</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <span className="block mb-1">CSS tuỳ chỉnh</span>
-              <textarea
-                className="input w-full min-h-[80px] border rounded p-2 text-sm"
-                placeholder="/* Nhập CSS tuỳ chỉnh của bạn */"
-              />
-              <div className="text-xs text-gray-400 mt-1">
-                Lưu ý: CSS tuỳ chỉnh có thể ảnh hưởng đến giao diện hệ thống
-              </div>
-            </div>
+            <SelectField
+              options={[]}
+              label="Số dòng trên mỗi trang"
+              placeholder="Chọn số dòng"
+            />
+          </div>
+
+          <div className="col-span-2 space-y-2">
+            <TextAreaField label="CSS tuỳ chỉnh" placeholder="/* Nhập CSS tuỳ chỉnh của bạn */" />
+            <TextDescription className="text-xs">
+              Lưu ý: CSS tuỳ chỉnh có thể ảnh hưởng đến giao diện hệ thống
+            </TextDescription>
           </div>
         </div>
       </Card>

@@ -1,23 +1,47 @@
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
+import type { IconWapperProps } from '../design/icon-wapper';
 import type { TitleWithDescriptionProps } from '../design/title-with-description';
 import { cn } from '@/utils/cn';
 import { getInitials } from '@/utils/functions';
+import IconWapper from '../design/icon-wapper';
 import TitleWithDescription from '../design/title-with-description';
 
 type UserCardProps = {
   classNameWrapper?: string;
   hiddenInitials?: boolean;
-} & TitleWithDescriptionProps;
+  limit?: number;
+  classNameIcon?: string;
+  textIcon?: ReactNode;
+} & TitleWithDescriptionProps & Pick<IconWapperProps, 'rounded' | 'color'>;
 
-const UserCard: FC<UserCardProps> = ({ classNameWrapper, classNameTitle, title, hiddenInitials, ...props }) => {
-  const newName = !hiddenInitials ? getInitials() : '';
+const UserCard: FC<UserCardProps> = ({
+  classNameWrapper,
+  classNameTitle,
+  title,
+  hiddenInitials,
+  limit = 3,
+  rounded = 'full',
+  color = 'gray',
+  classNameIcon,
+  textIcon,
+  ...props
+}) => {
+  const newName = !textIcon
+    ? !hiddenInitials
+        ? getInitials(title ?? '', limit)
+        : ''
+    : textIcon;
 
   return (
     <div className={cn('flex items-center gap-3', classNameWrapper)}>
       {newName && (
-        <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full">
-          <span className="flex h-full w-full items-center justify-center rounded-full bg-muted">{newName}</span>
-        </span>
+        <IconWapper
+          rounded={rounded}
+          color={color}
+          className={cn('size-10 text-sm font-bold flex items-center justify-center', classNameIcon)}
+        >
+          {newName}
+        </IconWapper>
       )}
       <TitleWithDescription
         classNameTitle={cn('text-base font-normal', classNameTitle)}

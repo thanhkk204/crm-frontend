@@ -20,11 +20,21 @@ export const joinImageApi = (src?: string) => {
   return src ? joinPathParent('files', src ?? '') : '';
 };
 
-export const getInitials = (name?: string) => {
+export const getInitials = (
+  name?: string,
+  limit: number = 1,
+): string => {
   if (!name) {
     return '';
   }
-  return name[0];
+  // Tách từ và loại bỏ khoảng trắng thừa
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+
+  // Lấy chữ cái đầu của mỗi từ
+  const initials = parts.map(part => (part?.[0] ?? '').toUpperCase());
+
+  // Giới hạn nếu có limit
+  return initials.slice(0, limit).join('');
 };
 
 export const jointLabelOption = (...arg: any[]) => {
