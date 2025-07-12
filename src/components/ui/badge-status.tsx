@@ -6,7 +6,7 @@ import { cva } from 'class-variance-authority';
 import { Badge } from '../shadcn-ui/badge';
 
 const badgeStatusVariants = cva(
-  'before:bg-current before:block before:size-1 before:rounded-full flex items-center gap-1 !rounded-full',
+  'flex items-center gap-1 !rounded-full',
   {
     variants: {
       color: {
@@ -14,7 +14,7 @@ const badgeStatusVariants = cva(
         brown: 'bg-light-skin-tone text-terracotta-brown hover:bg-light-skin-tone',
         red: 'bg-soft-powder-pink text-deep-burgundy-red hover:bg-soft-powder-pink',
         gray: 'bg-morning-mist-gray text-muted-metallic-gray hover:bg-morning-mist-gray',
-        yellow: 'bg-yellow-300 text-yellow-800 hover:bg-yellow-300',
+        yellow: 'bg-yellow-100 text-yellow-800 hover:bg-yellow-100',
       },
     },
     defaultVariants: {
@@ -22,11 +22,25 @@ const badgeStatusVariants = cva(
     },
   },
 );
+type BadgeStatusProps = {
+  hiddenCircle?: boolean;
+} & VariantProps<typeof badgeStatusVariants> & Omit<BadgeProps, 'variant'>;
 
-type BadgeStatusProps = {} & VariantProps<typeof badgeStatusVariants> & Omit<BadgeProps, 'variant'>;
-
-const BadgeStatus: FC<BadgeStatusProps> = ({ color, className, children, ...props }) => {
-  return (<Badge className={cn(badgeStatusVariants({ color, className }))} {...props}>{children}</Badge>);
+const BadgeStatus: FC<BadgeStatusProps> = ({
+  color,
+  className,
+  children,
+  hiddenCircle,
+  ...props
+}) => {
+  return (
+    <Badge
+      className={cn(badgeStatusVariants({ color, className }), !hiddenCircle && 'before:bg-current before:block before:size-1 before:rounded-full')}
+      {...props}
+    >
+      {children}
+    </Badge>
+  );
 };
 
 export default BadgeStatus;

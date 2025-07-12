@@ -58,6 +58,7 @@ import {
   IconChartArcs,
   IconChartBar,
   IconChartCandle,
+  IconChartLine,
   IconCheck,
   IconCheckbox,
   IconChevronDown,
@@ -675,4 +676,5 @@ export const SidebarIconMapping = {
   IconShoppingCart,
   IconUsersGroup,
   IconChartBar,
+  IconChartLine,
 };

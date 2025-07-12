@@ -3,19 +3,23 @@
 /* eslint-disable react/no-array-index-key */
 'use client';
 import type { MetricCardProps } from '@/components/design/metric-card';
+import BadgeUrgent from '@/components/core-ui/badge-urgent';
+import CircleFilled from '@/components/core-ui/circle-filled';
+import CompareButton from '@/components/core-ui/compare-button';
 import { SelectField } from '@/components/custom-fields/select-field';
 import ComparisonPanel from '@/components/design/comparison-panel';
 import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
-import IconWapper from '@/components/design/icon-wapper';
 import ImportantTasks from '@/components/design/important-tasks';
+import LeadActionPanel from '@/components/design/lead-action-panel';
 import MetricCards from '@/components/design/metric-card';
-import TextTitle from '@/components/design/text-title';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
 import UpcomingSchedule from '@/components/design/upcoming-schedule';
+import { Badge } from '@/components/shadcn-ui/badge';
+import { Card } from '@/components/shadcn-ui/card';
 import { ColorStyleType } from '@/types/color-style';
 import { cn } from '@/utils/cn';
-import { IconBrain, IconCalendar, IconChartLine, IconChevronDown, IconCircleFilled, IconMail, IconPhone, IconTarget, IconTrendingUp, IconUsers } from '@tabler/icons-react';
+import { IconBrain, IconCalendar, IconChevronDown, IconMail, IconPhone, IconTarget, IconTrendingUp, IconUsers } from '@tabler/icons-react';
 import { ChartColumn } from 'lucide-react';
 import { useState } from 'react';
 import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -249,22 +253,18 @@ export default function Dashboard() {
       description="Theo dõi hiệu suất kinh doanh của bạn"
       className="w-full space-y-6"
     >
-      <div className="flex items-center justify-between bg-white px-4 py-3 rounded-lg shadow-sm border border-gray-200">
+      <Card className="flex items-center justify-between px-4 py-3 rounded-lg shadow-sm">
         <div className="flex items-center gap-4 [&>*]:w-48">
           <SelectField options={[]} placeholder="Thời gian" />
           <SelectField options={[]} placeholder="Toàn bộ" />
         </div>
         <div className="flex gap-3">
-          <button
+          <CompareButton
             onClick={() => setShowComparison(prev => !prev)}
-            type="button"
-            className={cn('group flex items-center gap-3 bg-white border border-gray-200 rounded-xl px-2.5 py-1 shadow-sm hover:shadow-lg hover:border-emerald-300 active:shadow-md active:scale-[0.98] transition-all duration-200 hover:scale-[1.03] hover:bg-emerald-50/50', showComparison && 'border-emerald-400 bg-emerald-100/70')}
-          >
-            <div className="w-6 h-6 bg-emerald-500 rounded-lg flex items-center justify-center group-hover:bg-emerald-600 group-active:bg-emerald-700 group-hover:scale-110 group-active:scale-105 transition-all duration-200 shadow-sm group-hover:shadow-md">
-              <IconChartLine className="w-3.5 h-3.5 text-white" />
-            </div>
-            <span className="text-sm font-medium text-gray-700 group-hover:text-emerald-700 group-active:text-emerald-800 transition-colors duration-200">So sánh</span>
-          </button>
+            icon="IconChartLine"
+            title="So sánh"
+            active={showComparison}
+          />
 
           <div
             className="relative"
@@ -272,35 +272,33 @@ export default function Dashboard() {
               setShowAIInsights(prev => !prev);
             }}
           >
-            {/* Badge */}
-            <div className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-xs font-semibold px-1.5 py-0.5 rounded-md z-10 shadow-sm group-hover:bg-red-600 group-active:bg-red-700 transition-all duration-200 group-hover:shadow-md group-active:scale-95">
-              4 gợi ý
-            </div>
-
-            <button
-              type="button"
-              className={cn('group flex items-center gap-3 bg-white border border-gray-200 rounded-xl px-2.5 py-1 shadow-sm hover:shadow-lg hover:border-purple-300 active:shadow-md active:scale-[0.98] transition-all duration-200 hover:scale-[1.03] hover:bg-purple-50/50', showAIInsights && 'border-purple-400 bg-purple-100/70')}
+            <Badge
+              variant="destructive"
+              className="absolute -top-1.5 -right-1.5 z-10 px-1.5 py-0.5 pointer-events-none"
             >
-              <div
-                className={cn('w-6 h-6 bg-purple-500 rounded-lg flex items-center justify-center group-hover:bg-purple-600 group-hover:scale-110 group-active:scale-105 transition-all duration-200 shadow-sm group-hover:shadow-md', showAIInsights && 'bg-purple-700')}
-              >
-                <IconBrain className="w-3.5 h-3.5 text-white" />
-              </div>
-              <div className="flex flex-col items-start">
-                <span className={cn('text-sm font-medium text-gray-700 group-hover:text-purple-700 transition-colors duration-200', showAIInsights && 'text-purple-800')}>AI Phân tích thông minh</span>
-                <div className={cn('flex items-center gap-1 text-xs text-gray-500 group-hover:text-purple-600 transition-colors duration-200', showAIInsights && 'text-purple-700')}>
-                  <IconCircleFilled className="w-2 h-2 fill-green-500 text-green-500 group-hover:animate-pulse group-active:fill-green-600 group-active:text-green-600" />
+              4 gợi ý
+            </Badge>
+
+            <CompareButton
+              icon="IconBrain"
+              title="AI Phân tích thông minh"
+              active={showAIInsights}
+              color="purple"
+              desc={(
+                <div className={cn('flex items-center gap-1 text-xs text-current group-hover:text-purple-600 transition-colors duration-200', showAIInsights && 'text-purple-700')}>
+                  <CircleFilled />
                   <span>Live</span>
                   <span>•</span>
                   <span>25 leads • 3 quá hạn • 18.5% conversion</span>
                 </div>
-              </div>
-            </button>
+              )}
+            />
           </div>
         </div>
-      </div>
+      </Card>
+
       {showComparison && (
-        <div className="bg-white border border-gray-200 rounded-lg p-4 space-y-5">
+        <Card className="rounded-lg p-4 space-y-5">
           <div className="flex items-center gap-4 justify-between">
             <TextWithIcon
               title="So sánh hiệu suất"
@@ -321,26 +319,33 @@ export default function Dashboard() {
               );
             })}
           </div>
-
-        </div>
+        </Card>
       )}
 
       {showAIInsights && (
         <div className="mt-8 space-y-3">
-          <TextTitle className="text-lg font-bold bg-gradient-to-r from-purple-700 to-indigo-700 bg-clip-text text-transparent flex items-center gap-2">
-            <IconWapper
+
+          <div className="flex items-center gap-2">
+            <TextWithIcon
+              title="Gợi ý từ AI"
               icon="IconBrain"
-              className="p-2 bg-gradient-to-r from-purple-600 to-indigo-600"
-              rounded="lg"
+              classNameTitle="text-lg bg-gradient-to-r from-purple-700 to-indigo-700 bg-clip-text text-transparent font-semibold"
+              classNameIcon="p-2 bg-gradient-to-r from-purple-600 to-indigo-600"
               iconProps={{ className: 'w-6 h-6 text-white animate-pulse' }}
             />
-            Gợi ý từ AI
             <div className="inline-flex items-center rounded-full border px-3 py-1 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ml-3 text-xs bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border-green-300 shadow-sm">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse mr-2"></div>
               Live AI
             </div>
-          </TextTitle>
+          </div>
           <div className="space-y-3 mb-6">
+
+            <LeadActionPanel
+              title="Ưu tiên gọi 23 leads hot"
+              textBadge="🔥 KHẨN CẤP"
+              description="Dựa trên thống kê: 23 leads hot chưa liên hệ (+15% từ tuần trước). Bắt đầu với 5 leads có điểm số cao nhất."
+              estimatedTime="2-3 giờ"
+            />
             {/* Leads hot chưa liên hệ */}
             <div className="bg-white border border-red-200 hover:border-red-300 rounded-xl p-4 hover:shadow-lg transition-all duration-200 group">
               <div className="flex items-start gap-4">
@@ -355,9 +360,13 @@ export default function Dashboard() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
                     <h3 className="text-sm font-bold text-gray-900">Ưu tiên gọi 23 leads hot</h3>
-                    <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 text-xs animate-pulse">
+                    <BadgeUrgent
+                      variant="solid"
+                      color="red"
+                      isPulse
+                    >
                       🔥 KHẨN CẤP
-                    </div>
+                    </BadgeUrgent>
                   </div>
                   <p className="text-sm text-gray-600 mb-3">Dựa trên thống kê: 23 leads hot chưa liên hệ (+15% từ tuần trước). Bắt đầu với 5 leads có điểm số cao nhất.</p>
                   <div className="flex items-center gap-3 mb-3">
@@ -403,9 +412,12 @@ export default function Dashboard() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
                     <h3 className="text-sm font-bold text-gray-900">Follow-up 3 khách hàng quá hạn</h3>
-                    <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 hover:bg-primary/80 bg-orange-100 text-orange-700 border-orange-300 text-xs">
+                    <BadgeUrgent
+                      variant="outline"
+                      color="orange"
+                    >
                       ⚡ ƯU TIÊN CAO
-                    </div>
+                    </BadgeUrgent>
                   </div>
                   <p className="text-sm text-gray-600 mb-3">Trong 12 khách hàng cần follow-up, có 3 khách đã quá hạn liên hệ. Gửi email cá nhân hóa để duy trì mối quan hệ.</p>
                   <div className="flex items-center gap-3 mb-3">
