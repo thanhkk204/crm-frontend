@@ -8,12 +8,13 @@ type ImportantTasksProps = {
   deadline?: string;
   priorityText?: string;
   color?: ColorStyleType;
+  hiddenBold?: boolean;
 };
 
-const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText, color }) => {
+const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText, color, hiddenBold }) => {
   const { bg, subtext, text, border, dot, badge } = getColorStyle(color);
   return (
-    <div className={cn('border-l-4 p-3 rounded-r-lg', bg, border)}>
+    <div className={cn('p-3 rounded-r-lg', bg, !hiddenBold && border, !hiddenBold && 'border-l-4')}>
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className={cn('w-2 h-2 rounded-full', dot)}></div>

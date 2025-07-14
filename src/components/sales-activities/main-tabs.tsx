@@ -1,9 +1,15 @@
 'use client';
 
+import type { Lead } from '@/generated/graphql';
 import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
+import { useDeleteLeadMutation, useFindManyLeadQuery } from '@/generated/graphql';
+import { useInitModal } from '@/hooks/client/use-init-modal';
 import React, { useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
+import { toast } from 'sonner';
+import ModalConfirm from '../modal/confirm/modal-confirm';
+import ModalLead from '../modal/sales-activities/modal-lead';
 import AISuggestionsDashboard from './ai-suggestions-dashboard';
 import LeadsActionBar from './leads-action-bar';
 import LeadsTable from './leads-table';
@@ -12,8 +18,12 @@ import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
+  const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const [activeTab, setActiveTab] = useState('leads');
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
+  const { data: dataLead } = useFindManyLeadQuery();
+  const { handleForm: handleDelete, isOpen: isOpenDelete, onClose: onCloseDelete, values: leadId } = useInitModal<string>('');
+  const [deleteLead] = useDeleteLeadMutation();
 
   const pipelineStages = [
     { title: 'Mới', count: 3, previousCount: 1, percentage: 200, icon: <CustomersIcon size={16} />, color: 'bg-gray-100' },
@@ -57,15 +67,49 @@ const MainTabs = () => {
                 </React.Fragment>
               ))}
             </SalesPipeline>
-            <LeadsActionBar activeView={activeView} setActiveView={setActiveView} />
+            <LeadsActionBar
+              handleAddLead={() => handleForm(undefined)}
+              activeView={activeView}
+              setActiveView={setActiveView}
+            />
             <div className="mt-6">
-              {activeView === 'table' ? <LeadsTable /> : <SalesActivitiesKanban />}
+              {activeView === 'table'
+                ? (
+                    <LeadsTable
+                      data={dataLead?.leads?.edges ?? []}
+                      handleDelete={handleDelete}
+                      handleForm={handleForm}
+                    />
+                  )
+                : <SalesActivitiesKanban />}
             </div>
           </div>
         )}
         {activeTab === 'ai' && (
           <AISuggestionsDashboard />
         )}
+
+        <ModalLead
+          onClose={onClose}
+          open={isOpen}
+          lead={values}
+        />
+
+        <ModalConfirm
+          open={isOpenDelete}
+          onClose={onCloseDelete}
+          onSubmit={(stop) => {
+            deleteLead({
+              variables: {
+                deleteLeadId: leadId,
+              },
+              onCompleted: () => {
+                toast.success('Xoá lead thành công');
+                stop();
+              },
+            });
+          }}
+        />
       </div>
     </div>
   );

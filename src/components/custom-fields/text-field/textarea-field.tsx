@@ -36,7 +36,7 @@ const TextAreaField = (
         onChange={formik?.handleChange?.(name)}
         onBlur={formik?.handleBlur}
         ref={ref}
-        className={cn(className, 'shadow-md')}
+        className={cn(className, 'shadow-sm')}
         {...props}
       />
     </WapperField>

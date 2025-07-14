@@ -4,15 +4,17 @@ import { REGION_OPTIONS, SOURCE_OPTIONS, STATUS_OPTIONS } from '@/constants/sale
 import { useState } from 'react';
 import { FaFilter, FaSearch } from 'react-icons/fa';
 import { IoGridOutline, IoListOutline } from 'react-icons/io5';
+import ButtonCustom from '../core-ui/button-custom';
 import AutoAssignLeadsModal from './auto-assign-leads-modal';
 import FilterDropdown from './filter-dropdown';
 
 type LeadsActionBarProps = {
   activeView: 'table' | 'kanban';
   setActiveView: (view: 'table' | 'kanban') => void;
+  handleAddLead?: () => void;
 };
 
-const LeadsActionBar = ({ activeView, setActiveView }: LeadsActionBarProps) => {
+const LeadsActionBar = ({ activeView, setActiveView, handleAddLead }: LeadsActionBarProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
@@ -21,6 +23,7 @@ const LeadsActionBar = ({ activeView, setActiveView }: LeadsActionBarProps) => {
         <div className="flex items-center gap-2">
           <div className="flex rounded-md overflow-hidden border border-gray-200">
             <button
+              type="button"
               className={`px-4 py-2 flex items-center gap-2 ${
                 activeView === 'table' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600'
               }`}
@@ -30,6 +33,7 @@ const LeadsActionBar = ({ activeView, setActiveView }: LeadsActionBarProps) => {
               <span>Bảng</span>
             </button>
             <button
+              type="button"
               className={`px-4 py-2 flex items-center gap-2 ${
                 activeView === 'kanban' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600'
               }`}
@@ -50,22 +54,26 @@ const LeadsActionBar = ({ activeView, setActiveView }: LeadsActionBarProps) => {
           <FilterDropdown options={STATUS_OPTIONS} />
           <FilterDropdown options={REGION_OPTIONS} />
           <FilterDropdown options={SOURCE_OPTIONS} />
-          <button className="flex items-center gap-2 p-2 border border-gray-200 rounded-md bg-gray-50 text-gray-600 hover:bg-gray-100">
+          <button type="button" className="flex items-center gap-2 p-2 border border-gray-200 rounded-md bg-gray-50 text-gray-600 hover:bg-gray-100">
             <FaFilter />
             <span>Bộ lọc</span>
           </button>
         </div>
         <div className="flex items-center gap-2">
-          <button
+          <ButtonCustom
+            color="purple"
+            startIcon="Bot"
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 rounded-md bg-purple-600 text-white font-semibold hover:bg-purple-700 flex items-center gap-2"
           >
-            <IoGridOutline size={18} />
-            <span>Phân leads tự động</span>
-          </button>
-          <button className="px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 flex items-center gap-2">
-            + Thêm Lead
-          </button>
+            Phân leads tự động
+          </ButtonCustom>
+          <ButtonCustom
+            color="blue"
+            startIcon="IconPlus"
+            onClick={handleAddLead}
+          >
+            Thêm Lead
+          </ButtonCustom>
         </div>
       </div>
       <AutoAssignLeadsModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

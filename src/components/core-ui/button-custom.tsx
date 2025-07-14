@@ -19,7 +19,9 @@ const buttonCustomVariants = cva(
         solid: 'bg-current text-white',
       },
       color: {
-        red: 'text-red-500',
+        red: 'text-red-600',
+        blue: 'text-blue-600',
+        purple: 'text-purple-600',
       },
     },
     defaultVariants: {

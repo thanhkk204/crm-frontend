@@ -1,15 +1,14 @@
-import type { IconProps } from '@tabler/icons-react';
 import type { VariantProps } from 'class-variance-authority';
-import type { FC } from 'react';
+import type { FC, HTMLAttributes } from 'react';
 import { cn } from '@/utils/cn';
-import { IconCircleFilled } from '@tabler/icons-react';
 import { cva } from 'class-variance-authority';
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const circleFilledUIVariants = cva('group-active:fill-current', {
+export const circleFilledUIVariants = cva('rounded-full', {
   variants: {
     color: {
-      green: 'fill-green-500 text-green-500',
+      green: 'bg-green-500',
+      red: 'bg-red-500',
     },
     size: {
       xss: 'size-1',
@@ -27,19 +26,19 @@ export const circleFilledUIVariants = cva('group-active:fill-current', {
 
 type CircleFilledProps = {
   disableHover?: boolean;
-} & VariantProps<typeof circleFilledUIVariants> & IconProps;
+} & VariantProps<typeof circleFilledUIVariants> & HTMLAttributes<HTMLDivElement>;
 
-const CircleFilled: FC<CircleFilledProps> = ({ color, className, disableHover, ...props }) => {
+const CircleFilled: FC<CircleFilledProps> = ({ color, className, disableHover, size, ...props }) => {
   return (
-    <IconCircleFilled
-      className={cn(
-        circleFilledUIVariants({ color, className }),
-        {
-          'group-hover:animate-pulse': !disableHover,
-        },
-      )}
+    <div
+      className={
+        cn(circleFilledUIVariants({ color, className, size }), {
+          'group-hover:animate-pulse hover:animate-pulse': !disableHover,
+        })
+      }
       {...props}
-    />
+    >
+    </div>
   );
 };
 

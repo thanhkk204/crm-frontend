@@ -4,6 +4,7 @@
 'use client';
 import type { MetricCardProps } from '@/components/design/metric-card';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
+import CardUI from '@/components/core-ui/card-ui';
 import CircleFilled from '@/components/core-ui/circle-filled';
 import CompareButton from '@/components/core-ui/compare-button';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -12,10 +13,12 @@ import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
 import ImportantTasks from '@/components/design/important-tasks';
 import LeadActionPanel from '@/components/design/lead-action-panel';
 import MetricCards from '@/components/design/metric-card';
+import TextTitle from '@/components/design/text-title';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
 import UpcomingSchedule from '@/components/design/upcoming-schedule';
 import { Badge } from '@/components/shadcn-ui/badge';
+import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { ColorStyleType } from '@/types/color-style';
 import { cn } from '@/utils/cn';
@@ -599,7 +602,7 @@ export default function Dashboard() {
               icon="IconTrendingUp"
               title="Doanh thu theo tháng (năm)"
               description="Theo dõi xu hướng tăng trưởng • Cập nhật realtime"
-              classNameTitle="tracking-tight font-black text-2xl font-medium"
+              classNameTitle="tracking-tight font-black text-base font-bold"
               rounded="lg"
               classNameIcon="p-3 bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg text-white"
               iconProps={{ size: 24 }}
@@ -731,10 +734,13 @@ export default function Dashboard() {
 
         {/* Important Tasks & Schedule */}
         <div className="bg-white p-6 rounded-lg shadow">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Công việc quan trọng</h3>
-            <button type="button" className="text-blue-600 hover:text-blue-700 text-sm font-medium">Xem tất cả</button>
-          </div>
+          <TitleWithDescription
+            title="Công việc quan trọng"
+            classNameTitle="text-base"
+            className="flex items-center justify-between gap-1 mb-3"
+          >
+            <Button type="button" variant="link">Xem tất cả</Button>
+          </TitleWithDescription>
 
           <div className="space-y-3">
             {importantTasks.slice(0, 4).map((task) => {
@@ -751,7 +757,11 @@ export default function Dashboard() {
           </div>
 
           <div className="mt-6 pt-4 border-t border-gray-200">
-            <h4 className="text-md font-semibold text-gray-900 mb-3">Lịch quan trọng hôm nay</h4>
+            <TitleWithDescription
+              title="Lịch quan trọng hôm nay"
+              classNameTitle="text-base"
+              className="mb-3"
+            />
             <div className="space-y-3">
               {todaySchedule.slice(0, 4).map(schedule => (
                 <UpcomingSchedule
@@ -771,7 +781,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Conversion Funnel */}
         <div className="bg-white p-6 rounded-lg shadow">
-          <h3 className="text-lg font-semibold mb-6">Phễu chuyển đổi</h3>
+          <TextTitle className="mb-6 text-base">Phễu chuyển đổi</TextTitle>
           <div className="space-y-4">
             {conversionData.map((stage, index) => {
               const nextStage = conversionData[index + 1];
@@ -916,13 +926,14 @@ export default function Dashboard() {
         {/* Lead Sources Analysis */}
         <div className="bg-white p-6 rounded-lg shadow">
           <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center space-x-2">
-              <div className="p-2 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg">
-                {/* <User className="w-4 h-4 text-white" /> */}
-              </div>
-              <h3 className="text-lg font-semibold">Nguồn Leads & Phân tích</h3>
-            </div>
-            <button type="button" className="text-blue-600 hover:text-blue-700 text-sm font-medium">Chi tiết</button>
+            <TextWithIcon
+              icon="IconUser"
+              title="Nguồn Leads & Phân tích"
+              classNameIcon="bg-gradient-to-r from-purple-500 to-purple-600 text-white"
+              classNameTitle="text-base font-bold"
+            >
+            </TextWithIcon>
+            <Button variant="link" className="p-0">Chi tiết</Button>
           </div>
 
           {/* Lead Sources Performance */}
@@ -987,23 +998,25 @@ export default function Dashboard() {
 
           {/* Bottleneck Analysis */}
           <div className="border-t pt-4">
-            <h4 className="font-semibold text-gray-900 mb-3 flex items-center">
-              <svg className="w-4 h-4 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
-              Điểm tắc nghẽn
-            </h4>
+            <TextWithIcon
+              color="red"
+              icon="IconAlertTriangle"
+              title="Điểm tắc nghẽn"
+              className="mb-3"
+              classNameTitle="text-base font-bold"
+            />
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-200">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                  <span className="text-sm font-medium text-red-900">Thời gian phản hồi leads</span>
+              <CardUI bg="red" border="red" className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <CircleFilled size="sm" color="red" />
+                  <TextTitle className="text-red-900 text-sm font-bold">Thời gian phản hồi leads</TextTitle>
                 </div>
+
                 <div className="text-right">
-                  <div className="text-sm font-bold text-red-900">3.2 giờ</div>
-                  <div className="text-xs text-red-600">+25% so với tháng trước</div>
+                  <div className="text-sm font-bold text-yellow-900">124 leads</div>
+                  <div className="text-xs text-yellow-600">Tồn đọng 5 ngày</div>
                 </div>
-              </div>
+              </CardUI>
 
               <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
                 <div className="flex items-center space-x-2">
@@ -1047,10 +1060,13 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top Sales Performers */}
         <div className="bg-white p-6 rounded-lg shadow">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Top nhân viên kinh doanh</h3>
-            <button type="button" className="text-blue-600 hover:text-blue-700 text-sm">Xem báo cáo đầy đủ</button>
-          </div>
+          <TitleWithDescription
+            className="flex items-center justify-between gap-2 mb-3"
+            classNameTitle="text-base"
+            title="Top nhân viên kinh doanh"
+          >
+            <Button variant="link" className="p-0">Xem báo cáo đầy đủ</Button>
+          </TitleWithDescription>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -1094,10 +1110,13 @@ export default function Dashboard() {
 
         {/* Top Products */}
         <div className="bg-white p-6 rounded-lg shadow">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold">Top sản phẩm</h3>
-            <button type="button" className="text-blue-600 hover:text-blue-700 text-sm">Xem báo cáo đầy đủ</button>
-          </div>
+          <TitleWithDescription
+            className="flex items-center justify-between gap-2 mb-3"
+            classNameTitle="text-base"
+            title="Top sản phẩm"
+          >
+            <Button variant="link" className="p-0">Xem báo cáo đầy đủ</Button>
+          </TitleWithDescription>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>

@@ -29,7 +29,7 @@ const TextWithIcon: FC<TextWithIconProps> = ({
 }) => {
   return (
     <div className={cn('flex items-center gap-2', className)}>
-      {icon && (
+      {(icon || childrenWrapper) && (
         <IconWapper
           color={color}
           icon={icon}
