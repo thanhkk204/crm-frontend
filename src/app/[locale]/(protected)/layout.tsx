@@ -1,4 +1,5 @@
 import type { PropsWithChildren } from 'react';
+import { ChatbotWidget } from '@/components/chatbot/chatbot-widget';
 import ConfirmModalProvider from '@/contexts/confirm-modal-provider';
 import { BaseTemplate } from '@/templates/base-template';
 import ProtectedTemplate from '@/templates/protected-template';
@@ -11,6 +12,7 @@ export default async function Layout({ children }: PropsWithChildren) {
       <ConfirmModalProvider>
         <BaseTemplate sidebarInit={value}>
           {children}
+          <ChatbotWidget />
         </BaseTemplate>
       </ConfirmModalProvider>
     </ProtectedTemplate>

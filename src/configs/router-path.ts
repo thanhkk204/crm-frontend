@@ -53,4 +53,5 @@ export const routerPath = {
   salesActivities: '/sales-activities',
   orderManagement: '/order-management',
   settings: '/settings-news',
+  reportManagement: '/report-management',
 };

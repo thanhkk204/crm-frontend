@@ -103,7 +103,8 @@
     "customerCare": "Customer Care",
     "customerCareTicket": "pages.customer_care_ticket",
     "webhooks": "Webhooks",
-    "organization": "Organization"
+    "organization": "Organization",
+    "report_management": "Report Management"
   },
   "webhooks": "Webhooks",
   "organization": {
