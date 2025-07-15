@@ -81,7 +81,11 @@ const MainTabs = () => {
                       handleForm={handleForm}
                     />
                   )
-                : <SalesActivitiesKanban />}
+                : (
+                    <SalesActivitiesKanban
+                      leads={dataLead?.leads}
+                    />
+                  )}
             </div>
           </div>
         )}

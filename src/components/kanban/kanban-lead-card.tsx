@@ -11,6 +11,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { FaCalendarAlt, FaComment, FaDollarSign, FaEdit, FaEnvelope, FaEye, FaPhone, FaTag, FaTrash } from 'react-icons/fa';
 import { FiMoreVertical } from 'react-icons/fi';
+import ImageCustom from '../ui/image-custom';
 
 type KanbanLeadCardProps = {
   card: SalesActivityCardData;
@@ -133,7 +134,13 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
           </div>
           <div className="flex items-center">
             <span className="text-sm font-semibold mr-2">{card.assignee.name}</span>
-            <img src={card.assignee.avatar} alt={card.assignee.name} className="w-8 h-8 rounded-full" />
+            <ImageCustom
+              width={32}
+              height={32}
+              src={card.assignee.avatar ?? ''}
+              alt={card.assignee.name}
+              className="w-8 h-8 rounded-full"
+            />
           </div>
         </div>
       </div>

@@ -1,13 +1,21 @@
 'use client';
 
+import type { FindManyLeadQuery } from '@/generated/graphql';
 import type { KanbanColumn, SalesActivityCardData } from '@/types/kanban';
+import type { FC } from 'react';
 import { KANBAN_DATA } from '@/configs/kanban-data';
-import { useState } from 'react';
+import { formatLeadKanban } from '@/utils/kanban';
+import { useMemo, useState } from 'react';
 import KanbanBoard from '../kanban/kanban-board';
 import KanbanLeadCard from '../kanban/kanban-lead-card';
 
-const SalesActivitiesKanban = () => {
-  const [columns, setColumns] = useState<KanbanColumn<SalesActivityCardData>[]>(KANBAN_DATA);
+type SalesActivitiesKanbanProps = {
+  leads?: FindManyLeadQuery['leads'];
+};
+
+const SalesActivitiesKanban: FC<SalesActivitiesKanbanProps> = ({ leads }) => {
+  const data = useMemo(() => formatLeadKanban(leads), [leads]);
+  const [,setColumns] = useState<KanbanColumn<SalesActivityCardData>[]>(KANBAN_DATA);
 
   const handleColumnsChange = (newColumns: KanbanColumn<SalesActivityCardData>[]) => {
     setColumns(newColumns);
@@ -19,7 +27,7 @@ const SalesActivitiesKanban = () => {
 
   return (
     <KanbanBoard
-      columns={columns}
+      columns={data ?? []}
       onColumnsChange={handleColumnsChange}
       renderCard={renderCard}
     />

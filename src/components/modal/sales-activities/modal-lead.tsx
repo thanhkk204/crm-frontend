@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
 import type { Lead, LeadCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
@@ -6,7 +5,7 @@ import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateLeadMutation, useUpdateLeadMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
@@ -85,7 +84,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
   }, [open, lead]);
 
   return (
-    <Dialog open={open} onOpenChange={handleClose} modal={false}>
+    <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -190,16 +189,8 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
           isUpdateText={!!lead}
         />
       </DialogContent>
-      {open && (
-        // eslint-disable-next-line jsx-a11y/no-static-element-interactions
-        <div
-          onClick={onClose}
-          data-state={open ? 'open' : 'closed'}
-          className="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
-        >
-        </div>
-      )}
-    </Dialog>
+    </NonModalDialog>
+
   );
 };
 
