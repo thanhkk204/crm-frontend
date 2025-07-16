@@ -1,12 +1,11 @@
 'use client';
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { isFieldText } from '@/utils/fields/guards/is-field-text';
 import TextDisplay from '../display/text-display';
 
-const TextFieldDisplay = () => {
-  const { fieldDefinition } = useFieldObjectSettingProvider();
-
-  const displayedMaxRowsFromSettings = isFieldText(fieldDefinition)
+const TextFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  const displayedMaxRowsFromSettings = isFieldText({ type: fieldDefinition?.type as any })
     ? (fieldDefinition as any)?.metadata?.settings?.displayedMaxRows
     : undefined;
 

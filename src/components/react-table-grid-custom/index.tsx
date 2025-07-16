@@ -57,6 +57,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   const t = useTranslations();
   const [sortColumns, setSortColumns] = useState<readonly SortColumn[]>([]);
   const isSelectRow = selectedRows !== undefined;
+  const isShowEmpty = total === 0 && data?.length <= 0;
 
   const maxPage = useMemo(
     () =>
@@ -210,7 +211,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           rowHeight={45}
           {...spread}
         />
-        {total === 0 && (
+        {isShowEmpty && (
           <div className="no_result pointer-events-none mt-3 absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 select-none">
             <div className="flex flex-col justify-center items-center gap-2">
               <Logo width={250} height={60} />

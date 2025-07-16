@@ -1,8 +1,7 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { LinksDisplay } from '../display/links-display';
 
-export const LinksFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue } } = useFieldObjectSettingProvider();
-
-  return <LinksDisplay value={defaultValue} />;
+export const LinksFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  return <LinksDisplay value={fieldDefinition?.defaultValue} />;
 };

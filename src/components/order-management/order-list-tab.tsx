@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 'use client';
 import type { FC } from 'react';
 import type { Column } from 'react-data-grid';
@@ -37,7 +38,7 @@ const statusColorMap = {
 };
 
 const OrderListTab: FC = () => {
-  const [selectedRows, setSelectedRows] = useState(new Set<string>());
+  const [selectedRows, setSelectedRows] = useState(() => new Set<string>());
   const [isModalAddOpen, setIsModalAddOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('All Status');
@@ -115,6 +116,7 @@ const OrderListTab: FC = () => {
     },
   ]);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedSearch = useCallback(
     debounce((_value: string) => {
       // This is where you would typically set a state that triggers the filtering

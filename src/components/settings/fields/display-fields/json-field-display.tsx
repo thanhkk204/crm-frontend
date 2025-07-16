@@ -1,9 +1,10 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { isDefined } from '@/utils/isDefined';
 import { JsonDisplay } from '../display/json-display';
 
-export const JsonFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue } } = useFieldObjectSettingProvider();
+export const JsonFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  const defaultValue = fieldDefinition?.defaultValue;
 
   if (!isDefined(defaultValue)) {
     return <></>;

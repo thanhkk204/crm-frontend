@@ -1,8 +1,7 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { BooleanDisplay } from '../display/boolean-display';
 
-export const BooleanFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue } } = useFieldObjectSettingProvider();
-
-  return <BooleanDisplay value={defaultValue} />;
+export const BooleanFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  return <BooleanDisplay value={fieldDefinition?.defaultValue} />;
 };

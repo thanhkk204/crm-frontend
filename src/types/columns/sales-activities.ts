@@ -1,4 +1,5 @@
 import type { Lead } from '@/generated/graphql';
-import type { IConfigTableDefault } from './default';
+import type { IConfigTableDefault, ITableColumnFields } from './default';
 
-export type IColumnTableLeads = {} & IConfigTableDefault<Lead | undefined>;
+export type IColumnTableLeads = {
+} & IConfigTableDefault<Lead | undefined> & Pick<ITableColumnFields, 'fields' | 'objectMetadataItem'>;

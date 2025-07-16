@@ -5,6 +5,8 @@ import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustr
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { useDeleteLeadMutation, useFindManyLeadQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
+import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import React, { useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { toast } from 'sonner';
@@ -18,10 +20,16 @@ import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
-  const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
+  const {
+    objectMetadataItem,
+    loading,
+    records,
+  } = useObjectMetadataComponent({ namePlural: 'opportunities' });
+  const { visibleFields } = useViewFieldMetadata(objectMetadataItem);
   const [activeTab, setActiveTab] = useState('leads');
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
   const { data: dataLead } = useFindManyLeadQuery();
+  const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleDelete, isOpen: isOpenDelete, onClose: onCloseDelete, values: leadId } = useInitModal<string>('');
   const [deleteLead] = useDeleteLeadMutation();
 
@@ -76,14 +84,19 @@ const MainTabs = () => {
               {activeView === 'table'
                 ? (
                     <LeadsTable
-                      data={dataLead?.leads?.edges ?? []}
+                      data={records ?? []}
                       handleDelete={handleDelete}
                       handleForm={handleForm}
+                      fields={visibleFields}
+                      loading={loading}
+                      objectMetadataItem={objectMetadataItem}
                     />
                   )
                 : (
                     <SalesActivitiesKanban
                       leads={dataLead?.leads}
+                      handleDelete={handleDelete}
+                      handleForm={handleForm}
                     />
                   )}
             </div>

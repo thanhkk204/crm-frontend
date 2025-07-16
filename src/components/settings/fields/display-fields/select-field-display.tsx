@@ -1,10 +1,9 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { isDefined } from '@/utils/isDefined';
 import { SelectDisplay } from '../display/select-display';
 
-export const SelectFieldDisplay = () => {
-  const { fieldDefinition } = useFieldObjectSettingProvider();
-
+export const SelectFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
   const selectedOption = fieldDefinition?.metadata?.options?.find(
     option => option.value === fieldDefinition?.defaultValue,
   ) as any;

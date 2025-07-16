@@ -596,18 +596,16 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm">
-          <div className="flex items-center justify-between mb-8">
-            <TextWithIcon
-              icon="IconTrendingUp"
-              title="Doanh thu theo tháng (năm)"
-              description="Theo dõi xu hướng tăng trưởng • Cập nhật realtime"
-              classNameTitle="tracking-tight font-black text-base font-bold"
-              rounded="lg"
-              classNameIcon="p-3 bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg text-white"
-              iconProps={{ size: 24 }}
-            />
-          </div>
+        <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm mb-8">
+          <TextWithIcon
+            icon="IconTrendingUp"
+            title="Doanh thu theo tháng (năm)"
+            description="Theo dõi xu hướng tăng trưởng • Cập nhật realtime"
+            classNameTitle="tracking-tight font-black text-base font-bold"
+            rounded="lg"
+            classNameIcon="p-3 bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg text-white"
+            iconProps={{ size: 24 }}
+          />
 
           <div className="grid grid-cols-3 gap-4 mb-6">
             {Array.from({ length: 3 }).fill('')?.map((_, index) => {

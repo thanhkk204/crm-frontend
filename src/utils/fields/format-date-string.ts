@@ -1,5 +1,6 @@
 import type { DateFormat } from '@/types/localization';
 import type { FieldDateMetadataSettings } from '@/types/record-fields/FieldMetadata';
+import type { Locale } from 'date-fns';
 import { FieldDateDisplayFormat } from '@/types/record-fields/FieldMetadata';
 import { formatDateISOStringToCustomUnicodeFormat } from '../date/format-date-iso-string-to-custom-unicode-format';
 import { formatDateISOStringToDate } from '../date/format-date-iso-string-to-date';
@@ -11,11 +12,13 @@ export const formatDateString = ({
   timeZone,
   dateFormat,
   dateFieldSettings,
+  localeCatalog,
 }: {
   timeZone: string;
   dateFormat: DateFormat;
   value?: string | null;
   dateFieldSettings?: FieldDateMetadataSettings;
+  localeCatalog: Locale;
 }): string => {
   if (!isDefined(value)) {
     return '';
@@ -23,16 +26,31 @@ export const formatDateString = ({
 
   switch (dateFieldSettings?.displayFormat) {
     case FieldDateDisplayFormat.RELATIVE:
-      return formatDateISOStringToRelativeDate(value);
+      return formatDateISOStringToRelativeDate({
+        isoDate: value,
+        isDayMaximumPrecision: true,
+        localeCatalog,
+      });
     case FieldDateDisplayFormat.USER_SETTINGS:
-      return formatDateISOStringToDate(value, timeZone, dateFormat);
-    case FieldDateDisplayFormat.CUSTOM:
-      return formatDateISOStringToCustomUnicodeFormat(
-        value,
+      return formatDateISOStringToDate({
+        date: value,
         timeZone,
-        dateFieldSettings.customUnicodeDateFormat,
-      );
+        dateFormat,
+        localeCatalog,
+      });
+    case FieldDateDisplayFormat.CUSTOM:
+      return formatDateISOStringToCustomUnicodeFormat({
+        date: value,
+        timeZone,
+        dateFormat: dateFieldSettings.customUnicodeDateFormat,
+        localeCatalog,
+      });
     default:
-      return formatDateISOStringToDate(value, timeZone, dateFormat);
+      return formatDateISOStringToDate({
+        date: value,
+        timeZone,
+        dateFormat,
+        localeCatalog,
+      });
   }
 };

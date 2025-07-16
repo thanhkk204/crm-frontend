@@ -7,17 +7,19 @@ import ReactTableGridCustom from '../react-table-grid-custom';
 
 type LeadsTableProps = {
   data?: any[];
-} & Pick<IColumnTableLeads, 'handleDelete' | 'handleForm'>;
+  loading?: boolean;
+} & Pick<IColumnTableLeads, 'handleDelete' | 'handleForm' | 'fields' | 'objectMetadataItem'>;
 
-const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm }) => {
-  const newColumnTableLeads = useMemo(() => columnTableLeads({ handleDelete, handleForm }), [handleDelete, handleForm]);
+const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, fields, loading, objectMetadataItem }) => {
+  const newColumnTableLeads
+  = useMemo(() => columnTableLeads({ handleDelete, handleForm, fields, objectMetadataItem }), [handleDelete, handleForm, fields, objectMetadataItem]);
 
   return (
     <ReactTableGridCustom
       data={data}
       columns={newColumnTableLeads}
-      total={data?.length}
       hiddenPagination
+      fetching={loading}
     />
   );
 };

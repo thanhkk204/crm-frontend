@@ -2,6 +2,7 @@ import type { FindManyLeadQuery } from '@/generated/graphql';
 import type { KanbanColumn, SalesActivityCardData } from '@/types/kanban';
 import { initObjectTranslateStatusLead } from '@/configs/status-lead';
 import { unionBy } from 'lodash-es';
+import { formatDate } from './date/date';
 import { joinFullName } from './functions';
 
 export const formatLeadKanban = (leads?: FindManyLeadQuery['leads']) => {
@@ -22,11 +23,14 @@ export const formatLeadKanban = (leads?: FindManyLeadQuery['leads']) => {
           lastName: currentLead?.lastName ?? '',
         } }),
         product: '',
-        value: 0,
+        value: currentLead?.expectedValue ?? 0,
         phone: currentLead?.phone ?? '',
         email: currentLead?.emails ?? '',
-        tags: [],
-        dueDate: currentLead?.assignedAt ?? '',
+        tags: [
+          { name: 'cold', color: 'bg-blue-200 text-blue-800' },
+          { name: 'enterprise', color: 'bg-purple-200 text-purple-800' },
+        ],
+        dueDate: currentLead?.createdAt ? formatDate(currentLead?.createdAt) : '',
       });
       arrStatus.cards = unionBy(arrStatus?.cards, 'id');
       total.set(status, arrStatus);

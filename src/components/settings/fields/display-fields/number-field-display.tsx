@@ -1,10 +1,10 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { formatNumber } from '@/utils/fields/number';
 import { isDefined } from '@/utils/isDefined';
 import { NumberDisplay } from '../display/number-display';
 
-export const NumberFieldDisplay = () => {
-  const { fieldDefinition } = useFieldObjectSettingProvider();
+export const NumberFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
   const decimals = fieldDefinition?.metadata?.settings?.decimals;
   const type = fieldDefinition?.metadata?.settings?.type;
   const fieldValue = fieldDefinition?.defaultValue;

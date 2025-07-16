@@ -10,12 +10,13 @@ const buttonCustomVariants = cva(
     'text-sm font-medium',
     'transition-colors disabled:pointer-events-none disabled:opacity-50',
     'h-9 rounded-md px-3',
+    'border border-transparent',
   ]
     .join(' '),
   {
     variants: {
       variant: {
-        outline: 'border-current bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
+        outline: 'border-current hover:bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
         solid: 'bg-current text-white',
       },
       color: {

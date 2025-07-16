@@ -33,6 +33,7 @@ export const FIND_MANY_LEAD = gql`
         deletedAt
         taskId
         assigneeId
+        expectedValue
         tagLeads {
           edges {
             node {

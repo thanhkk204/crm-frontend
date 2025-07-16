@@ -15,9 +15,11 @@ import ImageCustom from '../ui/image-custom';
 
 type KanbanLeadCardProps = {
   card: SalesActivityCardData;
+  handleDelete?: () => void;
+  handleForm?: () => void;
 };
 
-const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
+const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleForm }) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: card.id,
     data: {
@@ -71,7 +73,9 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
               <FaEye className="mr-2" />
               Xem chi tiết
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => handleForm?.()}
+            >
               <FaEdit className="mr-2" />
               Chỉnh sửa
             </DropdownMenuItem>
@@ -79,7 +83,10 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
               <FaComment className="mr-2" />
               Thêm bình luận
             </DropdownMenuItem>
-            <DropdownMenuItem className="text-red-500">
+            <DropdownMenuItem
+              className="text-red-500"
+              onClick={() => handleDelete?.()}
+            >
               <FaTrash className="mr-2" />
               Xóa
             </DropdownMenuItem>

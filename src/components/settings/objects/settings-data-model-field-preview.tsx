@@ -51,26 +51,26 @@ const SettingsDataModelFieldPreviewForm: FC<SettingsDataModelFieldPreviewFormPro
   return (
     <>
       {isChipDisplay
-        ? <ChipFieldDisplay />
+        ? <ChipFieldDisplay fieldDefinition={fieldDefinition} />
         : (
             <>
-              {isFieldBoolean({ type }) && <BooleanFieldDisplay />}
-              {isFieldAddress({ type }) && <AddressFieldDisplay />}
-              {isFieldCurrency({ type }) && <CurrencyFieldDisplay />}
-              {isFieldText({ type }) && <TextFieldDisplay />}
-              {isFieldDate({ type }) && <DateFieldDisplay />}
-              {isFieldDateTime({ type }) && <DateTimeFieldDisplay />}
-              {isFieldFullName({ type }) && <FullNameFieldDisplay />}
-              {isFieldRawJson({ type }) && <JsonFieldDisplay />}
-              {isFieldNumber({ type }) && <NumberFieldDisplay />}
-              {isFieldRichText({ type }) && <RichTextFieldDisplay />}
-              {isFieldRichTextV2({ type }) && <RichTextV2FieldDisplay />}
-              {isFieldUuid({ type }) && <UuidFieldDisplay />}
-              {isFieldArray({ type }) && <ArrayFieldDisplay />}
-              {isFieldLinks({ type }) && <LinksFieldDisplay />}
-              {isFieldRating({ type }) && <RatingFieldDisplay />}
-              {isFieldSelect({ type }) && <SelectFieldDisplay />}
-              {isFieldMultiSelect({ type }) && <MultiSelectFieldDisplay />}
+              {isFieldBoolean({ type }) && <BooleanFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldAddress({ type }) && <AddressFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldCurrency({ type }) && <CurrencyFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldText({ type }) && <TextFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldDate({ type }) && <DateFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldDateTime({ type }) && <DateTimeFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldFullName({ type }) && <FullNameFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldRawJson({ type }) && <JsonFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldNumber({ type }) && <NumberFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldRichText({ type }) && <RichTextFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldRichTextV2({ type }) && <RichTextV2FieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldUuid({ type }) && <UuidFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldArray({ type }) && <ArrayFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldLinks({ type }) && <LinksFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldRating({ type }) && <RatingFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldSelect({ type }) && <SelectFieldDisplay fieldDefinition={fieldDefinition} />}
+              {isFieldMultiSelect({ type }) && <MultiSelectFieldDisplay fieldDefinition={fieldDefinition} />}
             </>
           )}
     </>

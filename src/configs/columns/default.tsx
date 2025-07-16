@@ -1,6 +1,8 @@
 'use client';
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type { IHiddenColumns, ITableColumnAction, ITableColumnSlice } from '@/types/columns';
+import type { IHiddenColumns, ITableColumnAction, ITableColumnFields, ITableColumnSlice } from '@/types/columns';
+import FieldDisplay from '@/components/settings/fields/display/field-display';
+import { isLabelIdentifierField } from '@/helpers/object-metadata/is-label-identifier-field';
 import { sliceString } from '@/utils/clients/functions';
 import { cn } from '@/utils/cn';
 import { numberMoneyVND } from '@/utils/functions';
@@ -64,4 +66,34 @@ export const tableColumnAction = <T,>({
       ...payload,
     } as IHiddenColumns<T>,
   );
+};
+
+export const tableColumnFields = <T,>({ fields = [], objectMetadataItem }: ITableColumnFields): TColumnsTable<T> => {
+  return fields?.reduce((total, current) => {
+    return [
+      ...total,
+      ...hiddenColumns<T>({
+        key: current?.name,
+        name: current?.label,
+        renderCell: ({ row: { node } }: any) => {
+          const isLabelIdentifier = isLabelIdentifierField({
+            fieldMetadataItem: {
+              id: current.id,
+              name: current.name,
+            },
+            objectMetadataItem: objectMetadataItem || { labelIdentifierFieldMetadataId: '' },
+          });
+          return (
+            <FieldDisplay
+              isLabelIdentifier={isLabelIdentifier}
+              field={current}
+              data={node}
+              // nameRelationObject={objectMetadataItem?.}
+              nameSingular={objectMetadataItem?.nameSingular ?? ''}
+            />
+          );
+        },
+      }),
+    ];
+  }, [] as TColumnsTable<T>);
 };

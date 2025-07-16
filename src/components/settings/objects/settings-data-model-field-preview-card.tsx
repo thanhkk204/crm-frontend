@@ -58,6 +58,7 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
                   relationObjectMetadataNameSingular: relationObjectMetadataItem?.nameSingular ?? '',
                   settings: fieldMetadataItem?.settings,
                   options: fieldMetadataItem?.options ?? [],
+                  fieldName: fieldMetadataItem?.name ?? '',
                 },
                 type: fieldMetadataItem?.type as any,
               }}
