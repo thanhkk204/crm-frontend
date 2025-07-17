@@ -15,6 +15,8 @@ import { isFieldMultiSelect } from '@/utils/fields/guards/is-field-multi-select'
 import { isFieldNumber } from '@/utils/fields/guards/is-field-number';
 import { isFieldRating } from '@/utils/fields/guards/is-field-rating';
 import { isFieldRawJson } from '@/utils/fields/guards/is-field-raw-json';
+import { isFieldRelationFromManyObjects } from '@/utils/fields/guards/is-field-relation-from-many-objects';
+import { isFieldRelationToOneObject } from '@/utils/fields/guards/is-field-relation-to-one-object';
 import { isFieldRichTextV2 } from '@/utils/fields/guards/is-field-rich-text-v2';
 import { isFieldRichText } from '@/utils/fields/guards/is-field-rich-text-v2-value';
 import { isFieldSelect } from '@/utils/fields/guards/is-field-select';
@@ -41,6 +43,8 @@ import { SelectFieldDisplay } from '../display-fields/select-field-display';
 import TextFieldDisplay from '../display-fields/text-field-display';
 import { UuidFieldDisplay } from '../display-fields/uuid-field-display';
 import ChipDisplay from './chip-display';
+import { RelationFromManyFieldDisplay } from './relation-from-many-field-display';
+import { RelationToOneFieldDisplay } from './relation-to-one-field-display';
 
 type FieldDisplayProps = {
   field: FieldMetadataItem;
@@ -77,6 +81,8 @@ const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, n
     };
   }, [type, currentValue, field?.id, field?.label, nameSingular, currentObjectMetadata?.nameSingular, field?.settings, field?.options, field?.name]);
 
+  const objectRelation = { type, metadata: { relationType: field?.relation?.type } as any };
+
   return (
     <>
       {currentValue
@@ -108,12 +114,15 @@ const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, n
                       {isFieldRating({ type }) && <RatingFieldDisplay fieldDefinition={fieldDefinition} />}
                       {isFieldSelect({ type }) && <SelectFieldDisplay fieldDefinition={fieldDefinition} />}
                       {isFieldMultiSelect({ type }) && <MultiSelectFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldActor({ type }) && <ActorFieldDisplay />}
+                      {isFieldActor({ type }) && <ActorFieldDisplay fieldDefinition={fieldDefinition} />}
+                      {isFieldRelationToOneObject(objectRelation) && <RelationToOneFieldDisplay fieldDefinition={fieldDefinition} />}
+                      {isFieldRelationFromManyObjects(objectRelation) && <RelationFromManyFieldDisplay fieldDefinition={fieldDefinition} />}
                     </>
                   )}
             </>
           )
         : '-'}
+
     </>
   );
 };

@@ -20,6 +20,9 @@ const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, field
       columns={newColumnTableLeads}
       hiddenPagination
       fetching={loading}
+      rowKeyGetter={(row: any) => {
+        return row?.node?.id;
+      }}
     />
   );
 };

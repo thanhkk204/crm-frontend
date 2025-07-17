@@ -3,9 +3,9 @@
 import type { Lead } from '@/generated/graphql';
 import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
-import { useDeleteLeadMutation, useFindManyLeadQuery } from '@/generated/graphql';
+import { useDeleteLeadMutation } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
+import { useRecordIndexTableQuery } from '@/hooks/object/use-record-index-table-query';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import React, { useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
@@ -20,15 +20,11 @@ import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
-  const {
-    objectMetadataItem,
-    loading,
-    records,
-  } = useObjectMetadataComponent({ namePlural: 'opportunities' });
+  const { records, loading, objectMetadataItem } = useRecordIndexTableQuery('opportunities');
   const { visibleFields } = useViewFieldMetadata(objectMetadataItem);
+
   const [activeTab, setActiveTab] = useState('leads');
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
-  const { data: dataLead } = useFindManyLeadQuery();
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleDelete, isOpen: isOpenDelete, onClose: onCloseDelete, values: leadId } = useInitModal<string>('');
   const [deleteLead] = useDeleteLeadMutation();
@@ -84,7 +80,7 @@ const MainTabs = () => {
               {activeView === 'table'
                 ? (
                     <LeadsTable
-                      data={records ?? []}
+                      data={records}
                       handleDelete={handleDelete}
                       handleForm={handleForm}
                       fields={visibleFields}
@@ -94,9 +90,10 @@ const MainTabs = () => {
                   )
                 : (
                     <SalesActivitiesKanban
-                      leads={dataLead?.leads}
+                      leads={records}
                       handleDelete={handleDelete}
                       handleForm={handleForm}
+                      objectMetadataItem={objectMetadataItem}
                     />
                   )}
             </div>

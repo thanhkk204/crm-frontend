@@ -12,11 +12,11 @@ export const getLabelIdentifierFieldValue = (
     objectNameSingular === CoreObjectNameSingular.WorkspaceMember
     || labelIdentifierFieldMetadataItem?.type === FieldMetadataType.FULL_NAME
   ) {
-    return `${record.name?.firstName ?? ''} ${record.name?.lastName ?? ''}`;
+    return `${record?.name?.firstName ?? ''} ${record?.name?.lastName ?? ''}`;
   }
 
   if (isDefined(labelIdentifierFieldMetadataItem?.name)) {
-    return record[labelIdentifierFieldMetadataItem.name];
+    return record?.[labelIdentifierFieldMetadataItem.name];
   }
 
   return '';

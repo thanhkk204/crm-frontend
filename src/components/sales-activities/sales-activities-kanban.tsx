@@ -1,47 +1,87 @@
 'use client';
-
-import type { FindManyLeadQuery, Lead } from '@/generated/graphql';
 import type { IColumnTableLeads } from '@/types/columns/sales-activities';
-import type { KanbanColumn, SalesActivityCardData } from '@/types/kanban';
+import type { ObjectMetadataItem, RecordGqlEdge } from '@/types/graphql';
+import type { DragEndEvent, DragOverEvent, DragStartEvent } from '@dnd-kit/core';
 import type { FC } from 'react';
-import { KANBAN_DATA } from '@/configs/kanban-data';
-import { formatLeadKanban } from '@/utils/kanban';
-import { useMemo, useState } from 'react';
-import KanbanBoard from '../kanban/kanban-board';
-import KanbanLeadCard from '../kanban/kanban-lead-card';
+import { useViews } from '@/contexts/views-provider';
+import { isDefined } from '@/utils/isDefined';
+import { DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { useMemo } from 'react';
+import TitleWithDescription from '../design/title-with-description';
+import { SelectDisplay } from '../settings/fields/display/select-display';
+import { Card, CardContent, CardTitle } from '../shadcn-ui/card';
 
 type SalesActivitiesKanbanProps = {
-  leads?: FindManyLeadQuery['leads'];
+  leads?: RecordGqlEdge[];
+  objectMetadataItem?: ObjectMetadataItem;
 } & Pick<IColumnTableLeads, 'handleDelete' | 'handleForm'>;
 
-const SalesActivitiesKanban: FC<SalesActivitiesKanbanProps> = ({ leads, handleDelete, handleForm }) => {
-  const data = useMemo(() => formatLeadKanban(leads), [leads]);
-  const [,setColumns] = useState<KanbanColumn<SalesActivityCardData>[]>(KANBAN_DATA);
+const SalesActivitiesKanban: FC<SalesActivitiesKanbanProps> = ({ objectMetadataItem }) => {
+  const { handleFindViewByObjectItem } = useViews();
+  const view = useMemo(() => handleFindViewByObjectItem(objectMetadataItem?.id), [handleFindViewByObjectItem, objectMetadataItem]);
+  const recordIndexKanbanFieldMetadataId = view?.kanbanFieldMetadataId;
+  const recordIndexKanbanFieldMetadataItem = objectMetadataItem?.fields?.find(
+    field => field.id === recordIndexKanbanFieldMetadataId,
+  );
 
-  const handleColumnsChange = (newColumns: KanbanColumn<SalesActivityCardData>[]) => {
-    setColumns(newColumns);
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 10,
+      },
+    }),
+  );
+
+  const handleDragStart = (event: DragStartEvent) => {
+    console.warn('🚀 ~ handleDragStart ~ event:', event);
   };
 
-  const renderCard = (cardData: SalesActivityCardData) => {
-    return (
-      <KanbanLeadCard
-        key={cardData.id}
-        card={cardData}
-        handleDelete={() => handleDelete?.(cardData?.id as string)}
-        handleForm={() => {
-          const currentCard = leads?.edges?.find(item => item?.node?.id === cardData?.id);
-          currentCard && handleForm?.(currentCard?.node as Lead);
-        }}
-      />
-    );
+  const handleDragOver = (event: DragOverEvent) => {
+    console.warn('🚀 ~ event:', event);
   };
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    console.warn('🚀 ~ handleDragEnd ~ event:', event);
+  };
+
+  if (!isDefined(recordIndexKanbanFieldMetadataItem)) {
+    return null;
+  }
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const newItems = useMemo(() => {
+    return (recordIndexKanbanFieldMetadataItem?.options ?? [])?.map(opt => opt?.id);
+  }, [recordIndexKanbanFieldMetadataItem]);
 
   return (
-    <KanbanBoard
-      columns={data ?? []}
-      onColumnsChange={handleColumnsChange}
-      renderCard={renderCard}
-    />
+    <DndContext
+      sensors={sensors}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragEnd={handleDragEnd}
+    >
+      <SortableContext strategy={verticalListSortingStrategy} items={newItems}>
+        <div className="flex gap-4">
+          {recordIndexKanbanFieldMetadataItem?.options?.map((opt) => {
+            return (
+              <Card key={opt?.id} className="min-w-[200px] max-w-[200px] p-2">
+                <CardTitle className="pb-2 border-b flex items-center gap-2">
+                  <SelectDisplay color={opt?.color} label={opt?.label} />
+                  <TitleWithDescription className="text-xs">10</TitleWithDescription>
+                </CardTitle>
+
+                <CardContent>
+                  {/* <SortableContext items={items[containerId]} strategy={verticalListSortingStrategy}>
+                    <div></div>
+                  </SortableContext> */}
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </SortableContext>
+    </DndContext>
   );
 };
 

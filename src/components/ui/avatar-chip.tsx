@@ -1,22 +1,53 @@
+import type { AvatarType } from '@/types/default';
+import type { IconProps } from '@tabler/icons-react';
 import type { FC } from 'react';
-import { Button } from '../shadcn-ui/button';
+import { cn } from '@/utils/cn';
 import AvatarPlaceholder from './avatar-placeholder';
+import HoverItem from './hover-item';
+import ImageCustom from './image-custom';
 
 type AvatarChipProps = {
   name?: string;
   placeholderColorSeed?: string;
+  avatarUrl?: string;
+  avatarType?: AvatarType;
+  LeftIcon?: FC<IconProps>;
+  isIconInverted?: boolean;
 };
 
-const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed }) => {
+const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl, avatarType, LeftIcon, isIconInverted }) => {
+  const isRounded = avatarType === 'rounded';
   return (
-    <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 p-1 capitalize">
-      <AvatarPlaceholder
-        placeholderColorSeed={placeholderColorSeed}
-        className="uppercase"
-        name={name}
-      />
+    <HoverItem
+      className={cn('bg-[#0000000a] w-fit flex items-center gap-1 px-1 py-[2px] text-333333 text-sm hover:!bg-[#0000000a] rounded-md')}
+    >
+      {!isIconInverted && (
+        <div
+          className={cn('flex items-center justify-center size-4 overflow-hidden', isRounded ? 'rounded-full' : 'rounded-sm')}
+        >
+          {avatarUrl && (
+            <ImageCustom
+              src={avatarUrl}
+              width={16}
+              height={16}
+              alt={name || 'avatar'}
+            />
+          )}
+          {!avatarUrl && (
+            <AvatarPlaceholder
+              placeholderColorSeed={placeholderColorSeed}
+              className="uppercase"
+              name={name}
+              size="xs"
+            />
+          )}
+
+          {LeftIcon && <LeftIcon size={16} />}
+        </div>
+      )}
       {name}
-    </Button>
+    </HoverItem>
+
   );
 };
 

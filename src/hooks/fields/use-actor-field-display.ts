@@ -1,7 +1,11 @@
+'use client';
 import type { WorkspaceMember } from '@/generated/graphql';
 import type { IFieldDisplay } from '@/types/fields';
 import type { FieldActorValue } from '@/utils/compute-optimistic-create-record-base-record-input';
 import { useAuth } from '@/contexts/auth-provider';
+import { joinFullName } from '@/utils/functions';
+import { isDefined } from '@/utils/isDefined';
+import { useMemo } from 'react';
 
 export type ActorFieldDisplayValue = {
   fieldValue: FieldActorValue;
@@ -9,40 +13,30 @@ export type ActorFieldDisplayValue = {
 } & Pick<WorkspaceMember, 'avatarUrl'>;
 
 export const useActorFieldDisplay = ({ fieldDefinition }: IFieldDisplay) => {
-  const { currentUserWorkspace, user } = useAuth();
-  console.warn('🚀 ~ useActorFieldDisplay ~ currentUserWorkspace:', currentUserWorkspace);
-  console.warn('🚀 ~ useActorFieldDisplay ~ user:', user);
+  const { workspaceMembers, deletedWorkspaceMembers } = useAuth();
+  const fieldValue = fieldDefinition?.defaultValue as FieldActorValue;
 
-  // const { currentWorkspaceDeletedMembers, currentWorkspaceMembers } =
-  //   useContext(AuthContext);
+  if (!isDefined(fieldDefinition)) {
+    return undefined;
+  }
 
-  const fieldName = fieldDefinition?.metadata?.fieldName;
-  console.warn('🚀 ~ useActorFieldDisplay ~ fieldName:', fieldName);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const relatedWorkspaceMember = useMemo(() => {
+    return [...(workspaceMembers ?? []), ...(deletedWorkspaceMembers ?? [])]
+      ?.find(member => member?.id === fieldValue?.workspaceMemberId);
+  }, [workspaceMembers, deletedWorkspaceMembers, fieldValue]);
 
-  // const fieldValue = useRecordFieldValue<FieldActorValue | undefined>(
-  //   recordId,
-  //   fieldName,
-  // );
-  // console.log('🚀 ~ fieldValue:', fieldValue);
-  // if (!isDefined(fieldValue)) {
-  //   return undefined;
-  // }
+  if (!isDefined(relatedWorkspaceMember)) {
+    return {
+      fieldValue,
+      name: fieldValue.name,
+    };
+  }
 
-  // const relatedWorkspaceMember = [
-  //   ...currentWorkspaceDeletedMembers,
-  //   ...currentWorkspaceMembers,
-  // ].find(
-  //   (workspaceMember) => workspaceMember.id === fieldValue.workspaceMemberId,
-  // );
-  // if (!isDefined(relatedWorkspaceMember)) {
-  //   return {
-  //     fieldValue,
-  //     name: fieldValue.name,
-  //   };
-  // }
-
-  // const { name, avatarUrl } = relatedWorkspaceMember;
+  const { name, avatarUrl } = relatedWorkspaceMember;
   return {
-    fieldValue: {},
+    fieldValue,
+    name: joinFullName({ name }),
+    avatarUrl,
   };
 };

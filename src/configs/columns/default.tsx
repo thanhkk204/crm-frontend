@@ -75,6 +75,7 @@ export const tableColumnFields = <T,>({ fields = [], objectMetadataItem }: ITabl
       ...hiddenColumns<T>({
         key: current?.name,
         name: current?.label,
+        minWidth: 200,
         renderCell: ({ row: { node } }: any) => {
           const isLabelIdentifier = isLabelIdentifierField({
             fieldMetadataItem: {
@@ -88,7 +89,6 @@ export const tableColumnFields = <T,>({ fields = [], objectMetadataItem }: ITabl
               isLabelIdentifier={isLabelIdentifier}
               field={current}
               data={node}
-              // nameRelationObject={objectMetadataItem?.}
               nameSingular={objectMetadataItem?.nameSingular ?? ''}
             />
           );
