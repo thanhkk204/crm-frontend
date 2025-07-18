@@ -21,7 +21,7 @@ import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
   const { records, loading, objectMetadataItem } = useRecordIndexTableQuery('opportunities');
-  const { visibleFields } = useViewFieldMetadata(objectMetadataItem);
+  const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
 
   const [activeTab, setActiveTab] = useState('leads');
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
@@ -60,16 +60,19 @@ const MainTabs = () => {
         {activeTab === 'leads' && (
           <div>
             <SalesPipeline>
-              {pipelineStages.map((stage, index) => (
-                <React.Fragment key={stage.title}>
-                  <PipelineStageCard {...stage} />
-                  {index < pipelineStages.length - 1 && (
-                    <div className="text-gray-400">
-                      <FaArrowRight />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
+              {pipelineStages.map((stage, index) => {
+                const indexPipeline = pipelineStages.length - 1;
+                return (
+                  <React.Fragment key={stage.title}>
+                    <PipelineStageCard {...stage} />
+                    {index < indexPipeline && (
+                      <div className="text-gray-400">
+                        <FaArrowRight />
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </SalesPipeline>
             <LeadsActionBar
               handleAddLead={() => handleForm(undefined)}
@@ -94,6 +97,8 @@ const MainTabs = () => {
                       handleDelete={handleDelete}
                       handleForm={handleForm}
                       objectMetadataItem={objectMetadataItem}
+                      view={view}
+                      visibleFields={visibleFields}
                     />
                   )}
             </div>

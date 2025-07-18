@@ -13,17 +13,18 @@ type AvatarChipProps = {
   avatarType?: AvatarType;
   LeftIcon?: FC<IconProps>;
   isIconInverted?: boolean;
+  className?: string;
 };
 
-const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl, avatarType, LeftIcon, isIconInverted }) => {
+const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl, avatarType, LeftIcon, isIconInverted, className }) => {
   const isRounded = avatarType === 'rounded';
   return (
     <HoverItem
-      className={cn('bg-[#0000000a] w-fit flex items-center gap-1 px-1 py-[2px] text-333333 text-sm hover:!bg-[#0000000a] rounded-md')}
+      className={cn('bg-[#0000000a] w-fit flex items-center gap-1 px-1 py-[2px] text-333333 text-sm hover:!bg-[#0000000a] rounded-md truncate', className)}
     >
       {!isIconInverted && (
         <div
-          className={cn('flex items-center justify-center size-4 overflow-hidden', isRounded ? 'rounded-full' : 'rounded-sm')}
+          className={cn('flex items-center justify-center size-4 overflow-hidden flex-shrink-0', isRounded ? 'rounded-full' : 'rounded-sm')}
         >
           {avatarUrl && (
             <ImageCustom
@@ -45,7 +46,7 @@ const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl
           {LeftIcon && <LeftIcon size={16} />}
         </div>
       )}
-      {name}
+      <span className="truncate block">{name}</span>
     </HoverItem>
 
   );

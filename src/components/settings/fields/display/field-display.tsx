@@ -1,6 +1,6 @@
 import type { IFieldDisplay } from '@/types/fields';
 import type { FieldMetadataItem } from '@/types/graphql';
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { isFieldActor } from '@/utils/fields/guards/is-field-actor';
 import { isFieldAddress } from '@/utils/fields/guards/is-field-address';
@@ -51,9 +51,10 @@ type FieldDisplayProps = {
   isLabelIdentifier: boolean;
   data?: any;
   nameSingular?: string;
+  emptyValue?: ReactNode;
 };
 
-const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, nameSingular }) => {
+const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, nameSingular, emptyValue = '-' }) => {
   const { handleFindObjItemsById } = useObjectItemsProvider();
   const type = field?.type;
   const currentValue = data?.[field?.name];
@@ -121,7 +122,7 @@ const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, n
                   )}
             </>
           )
-        : '-'}
+        : emptyValue}
 
     </>
   );
