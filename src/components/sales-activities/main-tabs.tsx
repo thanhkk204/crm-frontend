@@ -20,7 +20,7 @@ import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
-  const { records, loading, objectMetadataItem } = useRecordIndexTableQuery('opportunities');
+  const { records, loading, objectMetadataItem, refetch } = useRecordIndexTableQuery('opportunities');
   const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
 
   const [activeTab, setActiveTab] = useState('leads');
@@ -99,6 +99,7 @@ const MainTabs = () => {
                       objectMetadataItem={objectMetadataItem}
                       view={view}
                       visibleFields={visibleFields}
+                      reload={refetch}
                     />
                   )}
             </div>

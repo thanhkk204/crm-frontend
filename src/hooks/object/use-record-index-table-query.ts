@@ -11,7 +11,7 @@ export const useRecordIndexTableQuery = (objectNameSingular: string) => {
 
   const recordGqlFields = useRecordTableRecordGqlFields({ objectMetadataItem });
 
-  const { data: records, loading } = useFindManyRecords(
+  const { data: records, loading, refetch } = useFindManyRecords(
     {
       ...params,
       recordGqlFields,
@@ -24,5 +24,6 @@ export const useRecordIndexTableQuery = (objectNameSingular: string) => {
     loading,
     hasNextPage: currentData?.pageInfo?.hasNextPage,
     objectMetadataItem,
+    refetch,
   };
 };
