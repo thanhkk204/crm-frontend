@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 'use client';
 import type { FC } from 'react';
 import type { Column } from 'react-data-grid';
@@ -7,116 +6,109 @@ import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import { Input } from '@/components/shadcn-ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import { useFindManyOrderQuery, useUpdateOrderMutation } from '@/generated/graphql';
+import { ORDER_STATE_LABELS, OrderState, PAYMENT_METHOD_LABELS, PaymentMethod } from '@/types/order';
 import { debounce, get } from 'lodash-es';
+import { Check, Clock, Download, Eye, MessageSquare, Plus, Send } from 'lucide-react';
 import React, { useCallback, useMemo, useState } from 'react';
-import { FiMoreVertical } from 'react-icons/fi'; // Using FiMoreVertical as an alternative
-import { LuCheck, LuClock, LuDownload, LuEye, LuMessageSquare, LuPlus, LuSend } from 'react-icons/lu';
+import { FiMoreVertical } from 'react-icons/fi';
 
-// Define types for Order data
 type Order = {
   id: string;
   customerName: string;
   customerPhone: string;
   product: string;
   totalAmount: string;
-  status: 'Confirmed' | 'Processing' | 'Cancelled';
-  paymentStatus: 'Paid' | 'Unpaid';
+  status: OrderState;
+  paymentStatus: PaymentMethod;
   dueDate: string;
-  tags: ('VIP' | 'Urgent')[];
 };
 
-// Color map for status tags
-const statusColorMap = {
-  Confirmed: 'bg-blue-100 text-blue-600',
-  Processing: 'bg-yellow-100 text-yellow-600',
-  Cancelled: 'bg-gray-100 text-gray-600',
-  Paid: 'bg-green-100 text-green-600',
-  Unpaid: 'bg-orange-100 text-orange-600',
+const statusColorMap: { [key: string]: string } = {
+  [OrderState.CONFIRMED]: 'bg-blue-100 text-blue-600',
+  [OrderState.PENDING]: 'bg-yellow-100 text-yellow-600',
+  [OrderState.DRAFT]: 'bg-gray-100 text-gray-600',
+  [PaymentMethod.CASH]: 'bg-green-100 text-green-600',
+  [PaymentMethod.BANK_TRANSFER]: 'bg-green-100 text-green-600',
+  [PaymentMethod.INSTALLMENT]: 'bg-green-100 text-green-600',
+  [PaymentMethod.MOMO]: 'bg-green-100 text-green-600',
+  [PaymentMethod.CUSTOM]: 'bg-green-100 text-green-600',
   Overdue: 'bg-red-100 text-red-600',
-  VIP: 'bg-purple-100 text-purple-600',
-  Urgent: 'bg-red-100 text-red-600',
+};
+
+type OrderStatusDropdownProps = {
+  orderRow: Order;
+  refetchOrders: () => void;
+};
+
+const OrderStatusDropdown: React.FC<OrderStatusDropdownProps> = ({ orderRow, refetchOrders }) => {
+  const [updateOrder, { loading }] = useUpdateOrderMutation();
+
+  const handleChange = async (newState: OrderState) => {
+    await updateOrder({
+      variables: {
+        updateOrderId: orderRow.id,
+        data: { state: newState as any }, // Fix type error, cast to any or OrderStateEnum if available
+      },
+    });
+    refetchOrders();
+  };
+
+  return (
+    <div className="min-w-[120px]">
+      <Select value={orderRow.status} onValueChange={handleChange} disabled={loading}>
+        <SelectTrigger className={`px-2 py-1 text-xs rounded-full w-full ${statusColorMap[orderRow.status]}`}>
+          <SelectValue placeholder="Chọn trạng thái" />
+        </SelectTrigger>
+        <SelectContent>
+          {Object.values(OrderState).map(state => (
+            <SelectItem key={state} value={state}>
+              {ORDER_STATE_LABELS[state]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
 };
 
 const OrderListTab: FC = () => {
-  const [selectedRows, setSelectedRows] = useState(() => new Set<string>());
+  const [selectedRows, setSelectedRows] = useState<Set<string>>(() => new Set());
   const [isModalAddOpen, setIsModalAddOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('All Status');
   const [paymentStatusFilter, setPaymentStatusFilter] = useState<string>('Payment Status');
   const [timeFilter, setTimeFilter] = useState<string>('Time');
-  const [tagFilter, setTagFilter] = useState<string>('Tags');
 
-  const [orders] = useState<Order[]>([
-    {
-      id: 'DH20250611001',
-      customerName: 'Nguyen Van A',
-      customerPhone: '0901234567',
-      product: 'CRM Consulting Package',
-      totalAmount: '7.920.000 đ',
-      status: 'Confirmed',
-      paymentStatus: 'Paid',
-      dueDate: '11/6/2025',
-      tags: ['VIP', 'Urgent'],
-    },
-    // Add more sample data for testing filter
-    {
-      id: 'DH20250611002',
-      customerName: 'Tran Thi B',
-      customerPhone: '0987654321',
-      product: 'Warehouse Management Software',
-      totalAmount: '15.000.000 đ',
-      status: 'Processing',
-      paymentStatus: 'Unpaid',
-      dueDate: '20/6/2025',
-      tags: [],
-    },
-    {
-      id: 'DH20250611003',
-      customerName: 'Le Van C',
-      customerPhone: '0912345678',
-      product: 'Technical Support Service',
-      totalAmount: '2.500.000 đ',
-      status: 'Cancelled',
-      paymentStatus: 'Unpaid',
-      dueDate: '15/6/2025',
-      tags: ['Urgent'],
-    },
-    {
-      id: 'DH20250611004',
-      customerName: 'Pham Thi D',
-      customerPhone: '0923456789',
-      product: 'CRM Consulting Package',
-      totalAmount: '7.920.000 đ',
-      status: 'Confirmed',
-      paymentStatus: 'Unpaid',
-      dueDate: '18/6/2025',
-      tags: ['VIP'],
-    },
-    {
-      id: 'DH20250611005',
-      customerName: 'Hoang Van E',
-      customerPhone: '0934567890',
-      product: 'Warehouse Management Software',
-      totalAmount: '15.000.000 đ',
-      status: 'Processing',
-      paymentStatus: 'Paid',
-      dueDate: '25/6/2025',
-      tags: [],
-    },
-    {
-      id: 'DH20250611006',
-      customerName: 'Nguyen Thi F',
-      customerPhone: '0945678901',
-      product: 'Technical Support Service',
-      totalAmount: '2.500.000 đ',
-      status: 'Confirmed',
-      paymentStatus: 'Paid',
-      dueDate: '22/6/2025',
-      tags: [],
-    },
-  ]);
+  const { data, loading, error, refetch } = useFindManyOrderQuery();
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const orders: Order[] = useMemo(() => {
+    const orderEdges = data?.orders?.edges;
+    if (!orderEdges) {
+      return [];
+    }
+
+    return orderEdges.map((edge) => {
+      if (!edge?.node) {
+        return null;
+      }
+      const { node } = edge;
+      const productItems = node.productOrders?.edges?.map(e => e?.node?.product?.name).filter(Boolean).join(', ') || '-';
+
+      return {
+        id: node.id,
+        customerName: `${node.person?.name?.firstName ?? ''} ${node.person?.name?.lastName ?? ''}`.trim(),
+        customerPhone: node.person?.phones?.primaryPhoneNumber ?? '-',
+        product: productItems,
+        totalAmount: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(node.totalAmount ?? 0),
+        status: node.state ?? OrderState.DRAFT,
+        paymentStatus: node.paymentMethod ?? PaymentMethod.CUSTOM,
+        dueDate: node.dueDate ? new Date(node.dueDate).toLocaleDateString('vi-VN') : '-',
+      };
+    }).filter((order): order is Order => order !== null);
+  }, [data]);
+
   const debouncedSearch = useCallback(
     debounce((_value: string) => {
       // This is where you would typically set a state that triggers the filtering
@@ -136,7 +128,7 @@ const OrderListTab: FC = () => {
     const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
     startOfMonth.setHours(0, 0, 0, 0);
 
-    return orders.filter((order) => {
+    return orders.filter((order: Order) => {
       const searchTermLower = searchTerm.toLowerCase();
       const matchesSearchTerm
         = order.id.toLowerCase().includes(searchTermLower)
@@ -147,9 +139,6 @@ const OrderListTab: FC = () => {
 
       const matchesPaymentStatus
         = paymentStatusFilter === 'Payment Status' || order.paymentStatus === paymentStatusFilter;
-
-      const matchesTag
-        = tagFilter === 'Tags' || order.tags.includes(tagFilter as 'VIP' | 'Urgent');
 
       const orderDueDate = new Date(order.dueDate.split('/').reverse().join('-')); // Convert DD/MM/YYYY to YYYY-MM-DD for Date object
       orderDueDate.setHours(0, 0, 0, 0);
@@ -163,11 +152,12 @@ const OrderListTab: FC = () => {
         matchesTime = orderDueDate >= startOfMonth && orderDueDate <= today;
       }
 
-      return matchesSearchTerm && matchesStatus && matchesPaymentStatus && matchesTag && matchesTime;
+      return matchesSearchTerm && matchesStatus && matchesPaymentStatus && matchesTime;
     });
-  }, [orders, searchTerm, statusFilter, paymentStatusFilter, timeFilter, tagFilter]);
+  }, [orders, searchTerm, statusFilter, paymentStatusFilter, timeFilter]);
 
-  const columns = useMemo((): Column<Order, unknown>[] => [
+  const refetchOrders = React.useCallback(() => refetch(), [refetch]);
+  const columns = useMemo((): Column<Order>[] => [
     {
       key: 'id',
       name: 'ORDER ID',
@@ -182,31 +172,9 @@ const OrderListTab: FC = () => {
       },
     },
     {
-      key: 'customer',
-      name: 'CUSTOMER',
-      renderCell: ({ row }) => {
-        const orderRow = row as Order;
-        return (
-          <div>
-            <p className="font-semibold">{orderRow.customerName}</p>
-            <p className="text-xs text-gray-500">{orderRow.customerPhone}</p>
-          </div>
-        );
-      },
-    },
-    { key: 'product', name: 'PRODUCT' },
-    { key: 'totalAmount', name: 'TOTAL AMOUNT' },
-    {
       key: 'status',
       name: 'STATUS',
-      renderCell: ({ row }) => {
-        const orderRow = row as Order;
-        return (
-          <span className={`px-2 py-1 text-xs rounded-full ${statusColorMap[orderRow.status]}`}>
-            {orderRow.status}
-          </span>
-        );
-      },
+      renderCell: ({ row }) => <OrderStatusDropdown orderRow={row as Order} refetchOrders={refetchOrders} />,
     },
     {
       key: 'paymentStatus',
@@ -215,7 +183,7 @@ const OrderListTab: FC = () => {
         const orderRow = row as Order;
         return (
           <span className={`px-2 py-1 text-xs rounded-full ${statusColorMap[orderRow.paymentStatus]}`}>
-            {orderRow.paymentStatus}
+            {PAYMENT_METHOD_LABELS[orderRow.paymentStatus]}
           </span>
         );
       },
@@ -234,40 +202,24 @@ const OrderListTab: FC = () => {
       },
     },
     {
-      key: 'tags',
-      name: 'TAGS',
-      renderCell: ({ row }) => {
-        const orderRow = row as Order;
-        return (
-          <div className="flex gap-1">
-            {orderRow.tags.map((tag, idx) => (
-              <span key={idx} className={`px-2 py-1 text-xs rounded-full ${statusColorMap[tag]}`}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        );
-      },
-    },
-    {
       key: 'actions',
       name: 'ACTIONS',
       renderCell: () => (
         <div className="flex items-center gap-2">
-          <LuEye size={18} className="text-gray-500 cursor-pointer" />
-          <LuMessageSquare size={18} className="text-gray-500 cursor-pointer" />
+          <Eye size={18} className="text-gray-500 cursor-pointer" />
+          <MessageSquare size={18} className="text-gray-500 cursor-pointer" />
           <FiMoreVertical size={18} className="text-gray-500 cursor-pointer" />
         </div>
       ),
     },
-  ], []);
+  ], [refetchOrders]);
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-sm">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-bold">Order Management</h2>
         <Button className="flex items-center gap-2" onClick={() => setIsModalAddOpen(true)}>
-          <LuPlus size={18} />
+          <Plus size={18} />
           Create Order
         </Button>
       </div>
@@ -288,9 +240,9 @@ const OrderListTab: FC = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuItem onSelect={() => setStatusFilter('All Status')}>All Status</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setStatusFilter('Confirmed')}>Confirmed</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setStatusFilter('Processing')}>Processing</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setStatusFilter('Cancelled')}>Cancelled</DropdownMenuItem>
+            {Object.values(OrderState).map(status => (
+              <DropdownMenuItem key={status} onSelect={() => setStatusFilter(status)}>{ORDER_STATE_LABELS[status]}</DropdownMenuItem>
+            ))}
           </DropdownMenuContent>
         </DropdownMenu>
         <DropdownMenu>
@@ -299,8 +251,9 @@ const OrderListTab: FC = () => {
           </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuItem onSelect={() => setPaymentStatusFilter('Payment Status')}>Payment Status</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setPaymentStatusFilter('Paid')}>Paid</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setPaymentStatusFilter('Unpaid')}>Unpaid</DropdownMenuItem>
+            {Object.values(PaymentMethod).map(method => (
+              <DropdownMenuItem key={method} onSelect={() => setPaymentStatusFilter(method)}>{PAYMENT_METHOD_LABELS[method]}</DropdownMenuItem>
+            ))}
           </DropdownMenuContent>
         </DropdownMenu>
         <DropdownMenu>
@@ -312,16 +265,6 @@ const OrderListTab: FC = () => {
             <DropdownMenuItem onSelect={() => setTimeFilter('Today')}>Today</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setTimeFilter('This Week')}>This Week</DropdownMenuItem>
             <DropdownMenuItem onSelect={() => setTimeFilter('This Month')}>This Month</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline">{tagFilter}</Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            <DropdownMenuItem onSelect={() => setTagFilter('Tags')}>Tags</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setTagFilter('VIP')}>VIP</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setTagFilter('Urgent')}>Urgent</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -340,19 +283,19 @@ const OrderListTab: FC = () => {
           </div>
           <div className="flex gap-2">
             <Button className="bg-green-500 hover:bg-green-600 text-white flex items-center gap-2">
-              <LuCheck size={18} />
+              <Check size={18} />
               Mark as Paid
             </Button>
             <Button className="bg-blue-500 hover:bg-blue-600 text-white flex items-center gap-2">
-              <LuClock size={18} />
+              <Clock size={18} />
               Complete
             </Button>
             <Button className="bg-orange-500 hover:bg-orange-600 text-white flex items-center gap-2">
-              <LuSend size={18} />
+              <Send size={18} />
               Send Reminder
             </Button>
             <Button className="bg-gray-500 hover:bg-gray-600 text-white flex items-center gap-2">
-              <LuDownload size={18} />
+              <Download size={18} />
               Export CSV
             </Button>
           </div>
@@ -371,21 +314,30 @@ const OrderListTab: FC = () => {
         orders
       </div>
 
-      <ReactTableGridCustom
-        columns={columns}
-        data={filteredOrders}
-        rowKeyGetter={row => row.id}
-        selectedRows={selectedRows}
-        onSelectedRowsChange={setSelectedRows}
-        // Add custom renderers for checkbox if needed, but SelectColumn handles it
-        defaultColumnOptions={{
-          renderCell: ({ column, row }) => {
-            const value = get(row, column.key);
-            return [null, undefined, ''].includes(value as any) ? '-' : value;
-          },
-        }}
+      {loading && <p>Loading...</p>}
+      {error && (
+        <p>
+          Error loading orders:
+          {error.message}
+        </p>
+      )}
+      {!loading && !error && (
+        <ReactTableGridCustom
+          columns={columns}
+          data={filteredOrders}
+          rowKeyGetter={(row: Order) => row.id}
+          selectedRows={selectedRows}
+          onSelectedRowsChange={setSelectedRows}
+          // Add custom renderers for checkbox if needed, but SelectColumn handles it
+          defaultColumnOptions={{
+            renderCell: ({ column, row }) => {
+              const value = get(row, column.key);
+              return [null, undefined, ''].includes(value as any) ? '-' : value;
+            },
+          }}
         // hiddenSTT={true} // Hide default STT column if SelectColumn is used
-      />
+        />
+      )}
     </div>
   );
 };
