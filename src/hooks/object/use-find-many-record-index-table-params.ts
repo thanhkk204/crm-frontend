@@ -1,3 +1,4 @@
+import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { computeRecordGqlOperationFilter } from '@/helpers/filter/compute-view-record-gql-operation-filter';
 import { turnSortsIntoOrderBy } from '@/helpers/filter/turn-sorts-into-order-by';
@@ -6,6 +7,7 @@ import { useFilterValueDependencies } from '../workspace/use-filter-value-depend
 
 export const useFindManyRecordIndexTableParams = (
   objectNameSingular: string,
+  recordFilters: IApplyOneRecordFilter[] = [],
 ) => {
   const { handleFindObjItems } = useObjectItemsProvider();
   const objectMetadataItem = handleFindObjItems(objectNameSingular) as any;
@@ -16,7 +18,7 @@ export const useFindManyRecordIndexTableParams = (
     fields: objectMetadataItem?.fields ?? [],
     filterValueDependencies,
     recordFilterGroups: [],
-    recordFilters: [],
+    recordFilters,
   });
 
   const orderBy = turnSortsIntoOrderBy(objectMetadataItem, []);

@@ -227,12 +227,14 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
         {/* Footer buttons */}
         <div className="flex justify-end space-x-3 pt-4 border-t">
           <button
+            type="button"
             onClick={onClose}
             className="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50"
           >
             Hủy
           </button>
           <button
+            type="button"
             onClick={handleAssign}
             className="px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700"
           >

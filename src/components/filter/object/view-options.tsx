@@ -89,7 +89,7 @@ const ViewOptions: React.FC<ViewOptionsProps> = ({ view, refetch, onEdit }) => {
             e.preventDefault();
             e.stopPropagation();
           }}
-          className="hover:bg-gray-100 rounded-full h-8 w-8 flex items-center justify-center"
+          className="hover:bg-gray-100 rounded-full flex items-center justify-center"
         >
           <IconDotsVertical size={16} />
         </button>

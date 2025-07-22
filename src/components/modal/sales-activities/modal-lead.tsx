@@ -5,6 +5,7 @@ import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
+import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateLeadMutation, useUpdateLeadMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
@@ -14,6 +15,7 @@ import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalLeadProps = {
   lead?: Lead;
+  reload?: () => void;
 } & IModalDefaultProps;
 
 const validateLeadSchema = z.object({
@@ -25,7 +27,7 @@ const validateLeadSchema = z.object({
   }),
 });
 
-const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
+const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const [createLead, { loading: loadingCreate }] = useCreateLeadMutation();
   const [updateLead, { loading: loadingUpdate }] = useUpdateLeadMutation();
   const isLoading = loadingCreate || loadingUpdate;
@@ -46,6 +48,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
           },
           onCompleted: () => {
             onClose?.();
+            reload?.();
           },
         });
         return;
@@ -56,6 +59,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
         },
         onCompleted: () => {
           onClose?.();
+          reload?.();
         },
       });
     },
@@ -141,9 +145,8 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
               label="Khu vực"
             />
 
-            <SelectField
+            <SelectSourceLead
               name="source"
-              options={[]}
               formik={formik}
               label="Nguồn"
               placeholder="Chọn nguồn"

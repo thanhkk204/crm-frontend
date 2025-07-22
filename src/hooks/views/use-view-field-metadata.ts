@@ -13,10 +13,12 @@ export const useViewFieldMetadata = (objectMetadataItem?: ObjectMetadataItem) =>
     return getVisibleHiddenField({ filterableFieldMetadataItems, view, labelIdentifierFieldMetadataId: objectMetadataItem?.labelIdentifierFieldMetadataId });
   }, [view, filterableFieldMetadataItems, objectMetadataItem]);
 
-  return {
-    visibleFields,
-    hiddenFields,
-    view,
-    filterableFieldMetadataItems,
-  };
+  return useMemo(() => {
+    return {
+      visibleFields,
+      hiddenFields,
+      view,
+      filterableFieldMetadataItems,
+    };
+  }, [visibleFields, hiddenFields, view, filterableFieldMetadataItems]);
 };

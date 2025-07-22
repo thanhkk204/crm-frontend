@@ -1,10 +1,10 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type { IColumnTableLeads } from '@/types/columns/sales-activities';
+import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import { tableColumnFields } from './default';
 
-export const columnTableLeads = ({
+export const columnSalesActivities = ({
   fields,
   objectMetadataItem,
-}: IColumnTableLeads): TColumnsTable<any> => [
+}: IColumnSalesActivities): TColumnsTable<any> => [
   ...tableColumnFields<any>({ fields, objectMetadataItem }),
 ];

@@ -1,1 +1,12 @@
-export const optionStatus = ['hello', 'xin chào'];
+export const optionsViewType = [
+  {
+    label: 'Table',
+    value: 'table',
+    icon: 'IconTable',
+  },
+  {
+    label: 'Kanban',
+    value: 'kanban',
+    icon: 'IconLayoutKanban',
+  },
+];

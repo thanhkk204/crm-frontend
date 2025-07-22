@@ -33,6 +33,12 @@ const configSidebar: ISidebar[] = [
   },
 
   {
+    title: 'Quản lý leads',
+    icon: 'ReportIcon',
+    path: routerPath.leads,
+  },
+
+  {
     title: 'Facebook',
     icon: 'IconBrandFacebook',
     path: routerPath.facebook,
