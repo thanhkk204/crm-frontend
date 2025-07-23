@@ -32,6 +32,14 @@ import './css/react-table-grid-custom.css';
 
 const listPageSizeDefault = [50, 100, 200, 500];
 
+// eslint-disable-next-line react-refresh/only-export-components
+export function isAtBottom({ currentTarget }: React.UIEvent<HTMLDivElement>): boolean {
+  const { scrollTop, scrollHeight, clientHeight } = currentTarget;
+  const scrollPosition = scrollTop + clientHeight;
+  const threshold = scrollHeight * 0.9; // 90% của tổng chiều cao scroll
+  return scrollPosition >= threshold;
+}
+
 const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   classNamePaginationTable,
   classNameWapperTable,
@@ -52,6 +60,8 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   listPageSize = listPageSizeDefault,
   fetching,
   rankSTT,
+  nextPage,
+  handleScrollBottom,
   ...spread
 }: IReactTableGridCustom<T, SR, K>): JSX.Element => {
   const t = useTranslations();
@@ -160,6 +170,13 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     return orderBy(data, columnKey, direction);
   }, [data, sortColumns]);
 
+  const handleScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
+    if (fetching || !isAtBottom(event) || !nextPage) {
+      return undefined;
+    }
+    handleScrollBottom?.();
+  }, [handleScrollBottom, fetching, nextPage]);
+
   useEffect(() => {
     if (page && page > maxPage && maxPage > 0) {
       handlePageChange(1);
@@ -209,6 +226,7 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           sortColumns={sortColumns}
           onSortColumnsChange={setSortColumns}
           rowHeight={45}
+          onScroll={handleScroll}
           {...spread}
         />
         {isShowEmpty && (

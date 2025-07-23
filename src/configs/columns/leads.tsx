@@ -62,6 +62,7 @@ export const columnTableLeads = ({
     {
       name: 'HÀNH ĐỘNG',
       key: 'actions',
+      width: 150,
       renderCell: ({ row: { node } }) => {
         return (
           <ActionWapper>

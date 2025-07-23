@@ -39,6 +39,8 @@ export type IReactTableGridCustom<T = unknown, SR = unknown, K extends Key = Key
   fetching?: boolean;
   reRender?: boolean;
   rankSTT?: boolean;
+  handleScrollBottom?: () => void;
+  nextPage?: boolean;
 } & Omit<DataGridProps<T, SR, K>, 'rows' | 'rowKeyGetter'> & ICalculatorTotalPage;
 
 export type TColumnsTable<T = unknown, SR = unknown> = readonly ColumnOrColumnGroup<

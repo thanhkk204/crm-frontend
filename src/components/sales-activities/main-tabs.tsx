@@ -3,8 +3,11 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
+import apolloClient from '@/configs/apollo-client';
+import { useInitModal } from '@/hooks/client/use-init-modal';
 import { sanitizeRecordInput } from '@/hooks/object-record/sanitize-record-input';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
+import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
 import { createRecordFactory } from '@/hooks/object-record/use-record-creation';
 import { useRecordDrawer } from '@/hooks/object-record/use-record-drawer';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
@@ -12,9 +15,10 @@ import { useRecordIndexTableQuery } from '@/hooks/object/use-record-index-table-
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import { useMutation } from '@apollo/client';
 import { IconX } from '@tabler/icons-react';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import FilterObject from '../filter/object/filter-object';
+import ModalConfirm from '../modal/confirm/modal-confirm';
 import { CustomDrawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerOverlay, DrawerTitle } from '../ui/custom-drawer';
 import FieldsCard from '../ui/record-display/FieldsCard';
 import AISuggestionsDashboard from './ai-suggestions-dashboard';
@@ -26,8 +30,9 @@ import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
   const [applyRecordFilter, setApplyRecordFilter] = useState<IApplyOneRecordFilter[]>([]);
-  const { records, loading, objectMetadataItem, refetch, totalCount } = useRecordIndexTableQuery('opportunities', applyRecordFilter);
+  const { records, loading, objectMetadataItem, refetch, totalCount, hasNextPage, lastCursor, fetchMore } = useRecordIndexTableQuery('opportunities', applyRecordFilter);
   const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
+  const { handleForm: handleDelete, isOpen: isOpenDelete, onClose: onCloseDelete, values: idToDelete } = useInitModal('');
 
   const [activeTab, setActiveTab] = useState('leads');
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
@@ -40,6 +45,10 @@ const MainTabs = () => {
     { title: 'Đàm phán', count: 3, previousCount: 4, percentage: -25, icon: <ReportIcon size={16} />, color: 'bg-orange-100' },
     { title: 'Đã chuyển đổi', count: 2, previousCount: 1, percentage: 100, icon: <IconIllustrationStar size={16} />, color: 'bg-purple-100' },
   ];
+
+  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({
+    objectNameSingular: objectMetadataItem?.nameSingular || '',
+  });
 
   // Hook for updating records
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
@@ -143,6 +152,17 @@ const MainTabs = () => {
     }
   };
 
+  const handleScrollBottom = useCallback(() => {
+    if (!lastCursor) {
+      return;
+    }
+    fetchMore({
+      variables: {
+        lastCursor,
+      },
+    });
+  }, [fetchMore, lastCursor]);
+
   return (
     <div className="mt-6">
       <Tabs>
@@ -201,9 +221,12 @@ const MainTabs = () => {
                       <LeadsTable
                         data={records}
                         handleForm={openDrawerForEdit as any}
+                        handleDelete={handleDelete}
                         fields={visibleFields}
                         loading={loading}
                         objectMetadataItem={objectMetadataItem}
+                        hasNextPage={hasNextPage}
+                        handleScrollBottom={handleScrollBottom}
                       />
                     )
                   : (
@@ -273,6 +296,24 @@ const MainTabs = () => {
           </DrawerBody>
         </DrawerContent>
       </CustomDrawer>
+
+      <ModalConfirm
+        open={isOpenDelete}
+        onClose={onCloseDelete}
+        onSubmit={(stop) => {
+          apolloClient
+            .mutate({
+              mutation: deleteOneRecordMutation,
+              variables: {
+                idToDelete,
+              },
+              onQueryUpdated: () => {
+                refetch();
+                stop();
+              },
+            });
+        }}
+      />
     </div>
   );
 };

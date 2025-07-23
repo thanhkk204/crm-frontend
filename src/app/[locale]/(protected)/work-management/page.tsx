@@ -1,40 +1,23 @@
 'use client';
 
-import type { KanbanColumn, SalesActivityCardData } from '@/types/kanban';
 import Calendar from '@/components/calendar/calendar';
 import { CalendarProvider } from '@/components/calendar/calendar-context';
 import CardUI from '@/components/core-ui/card-ui';
-import { SelectField } from '@/components/custom-fields/select-field';
-import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
-import KanbanBoard from '@/components/kanban/kanban-board';
-import KanbanLeadCard from '@/components/kanban/kanban-lead-card';
-import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
-import { columnTableWorkManagement } from '@/configs/columns/work-management';
-import { workManagementFakeData } from '@/configs/fake-data';
-import { KANBAN_DATA } from '@/configs/kanban-data';
-import { IconCheck, IconCircle, IconClock, IconDownload, IconFileDownload, IconGrid3x3, IconPlaylist, IconPlus, IconTable, IconUser } from '@tabler/icons-react';
+import { IconCheck, IconCircle, IconClock, IconDownload, IconFileDownload, IconPlaylist, IconPlus, IconUser } from '@tabler/icons-react';
 import {
   AlertTriangle,
   Sparkles,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import WorkList from './(components)/work-list';
 
 const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
-  const [columns, setColumns] = useState<KanbanColumn<SalesActivityCardData>[]>(KANBAN_DATA);
-
-  const handleColumnsChange = (newColumns: KanbanColumn<SalesActivityCardData>[]) => {
-    setColumns(newColumns);
-  };
-
-  const renderCard = (cardData: SalesActivityCardData) => {
-    return <KanbanLeadCard key={cardData.id} card={cardData} />;
-  };
 
   const tasks = [
     {
@@ -399,10 +382,6 @@ const WorkManagement = () => {
     { id: '7', name: 'Đặng Văn Giang', email: 'giang@company.com', phone: '0123456795', role: 'Technical Support', team: 'Team A', isActive: true },
     { id: '8', name: 'Bùi Thị Hồng', email: 'hong@company.com', phone: '0123456796', role: 'Customer Success', team: 'Team B', isActive: true },
   ];
-
-  const newColumnTableWorkManagement = useMemo(() => {
-    return columnTableWorkManagement();
-  }, []);
 
   return (
     <div>
@@ -1052,74 +1031,7 @@ const WorkManagement = () => {
             </TabsContent>
 
             <TabsContent value="list">
-              <Tabs defaultValue="table" className="space-y-5">
-                <TitleWithDescription
-                  title="Danh sách Công việc"
-                  headingLevel="h3"
-                  className="flex items-center gap-5"
-                  classNameTitle="text-base"
-                >
-                  <TabsList>
-                    <TabsTrigger value="table" className="gap-1 items-center">
-                      <IconTable size={18} />
-                      Bảng
-                    </TabsTrigger>
-                    <TabsTrigger value="Kanban" className="gap-1 items-center">
-                      <IconGrid3x3 size={18} />
-                      Kanban
-                    </TabsTrigger>
-                  </TabsList>
-
-                  <div className="ml-auto flex items-center gap-3 [&>*]:w-52">
-                    <InputFilter className="bg-white" />
-                    <SelectField options={[]} placeholder="Tất cả trạng thái" />
-                    <SelectField options={[]} placeholder="Trung bình" />
-                    <SelectField options={[]} placeholder="Tất cả nhân viên" />
-                    <Button className="!w-fit">
-                      <IconPlus />
-                      {' '}
-                      Thêm mới
-                    </Button>
-                  </div>
-                </TitleWithDescription>
-
-                <div className="bg-white p-4 rounded-lg space-y-2 border">
-                  <TitleWithDescription
-                    title="Chọn chế độ xem"
-                    classNameTitle="text-base"
-                    className="space-y-3"
-                  >
-                    <button
-                      type="button"
-                      className="flex items-center space-x-2 px-3 py-2 text-sm border rounded-md transition-colors border-gray-300 hover:bg-blue-50 hover:border-blue-300"
-                      style={{
-                        borderLeftColor: 'rgb(30, 64, 175)',
-                        borderLeftWidth: 3,
-                      }}
-                    >
-                      <IconTable size={20} />
-                      <span>Tất cả</span>
-                    </button>
-                  </TitleWithDescription>
-                </div>
-
-                <TabsContent value="table">
-                  <ReactTableGridCustom
-                    columns={newColumnTableWorkManagement}
-                    data={workManagementFakeData}
-                    total={workManagementFakeData?.length}
-                    rowHeight={55}
-                  />
-                </TabsContent>
-
-                <TabsContent value="Kanban">
-                  <KanbanBoard
-                    columns={columns}
-                    onColumnsChange={handleColumnsChange}
-                    renderCard={renderCard}
-                  />
-                </TabsContent>
-              </Tabs>
+              <WorkList />
             </TabsContent>
 
             <TabsContent value="calendar">

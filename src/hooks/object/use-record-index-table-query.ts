@@ -5,7 +5,7 @@ import { useFindManyRecords } from '../object-record/use-find-many-records';
 import { useFindManyRecordIndexTableParams } from './use-find-many-record-index-table-params';
 import { useRecordTableRecordGqlFields } from './use-record-table-record-gql-fields';
 
-export const useRecordIndexTableQuery = (objectNameSingular: string, recordFilters: IApplyOneRecordFilter[] = []) => {
+export const useRecordIndexTableQuery = (objectNameSingular: string, recordFilters: IApplyOneRecordFilter[] = [], cursor?: string) => {
   const { handleFindObjItems } = useObjectItemsProvider();
   const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
 
@@ -13,10 +13,13 @@ export const useRecordIndexTableQuery = (objectNameSingular: string, recordFilte
 
   const recordGqlFields = useRecordTableRecordGqlFields({ objectMetadataItem });
 
-  const { data: records, loading, refetch } = useFindManyRecords(
+  const { data: records, loading, refetch, fetchMore } = useFindManyRecords(
     {
       ...params,
       recordGqlFields,
+      cursorFilter: {
+        cursor,
+      },
     },
   );
   const currentData = records?.[objectNameSingular];
@@ -27,6 +30,8 @@ export const useRecordIndexTableQuery = (objectNameSingular: string, recordFilte
     hasNextPage: currentData?.pageInfo?.hasNextPage,
     objectMetadataItem,
     totalCount: currentData?.totalCount ?? 0,
+    lastCursor: currentData?.pageInfo?.endCursor,
     refetch,
+    fetchMore,
   };
 };
