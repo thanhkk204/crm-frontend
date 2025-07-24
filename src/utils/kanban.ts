@@ -25,7 +25,7 @@ export const formatLeadKanban = (leads?: FindManyLeadQuery['leads']) => {
         product: '',
         value: currentLead?.expectedValue ?? 0,
         phone: currentLead?.phone ?? '',
-        email: currentLead?.emails ?? '',
+        email: currentLead?.email ?? '',
         tags: [
           { name: 'cold', color: 'bg-blue-200 text-blue-800' },
           { name: 'enterprise', color: 'bg-purple-200 text-purple-800' },
