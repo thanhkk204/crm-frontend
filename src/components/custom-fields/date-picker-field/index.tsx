@@ -113,7 +113,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
               type="button"
               variant="outline"
               className={cn(
-                'w-full justify-start text-left font-normal shadow-md',
+                'w-full justify-start text-left font-normal shadow-sm',
                 isPlaceholder && 'text-muted-foreground',
               )}
             >

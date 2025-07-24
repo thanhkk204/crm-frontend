@@ -5,7 +5,7 @@ mutation DeleteLead($deleteLeadId: UUID) {
   deleteLead(id: $deleteLeadId) {
     firstName
     lastName
-    emails
+    email
     jobTitle
     phone
     city
@@ -30,6 +30,15 @@ mutation DeleteLead($deleteLeadId: UUID) {
     createdAt
     updatedAt
     deletedAt
-    taskId
+    tasks {
+      edges {
+        node {
+          id
+          createdAt
+          updatedAt
+          deletedAt
+        }
+      }
+    }
   }
 }`;

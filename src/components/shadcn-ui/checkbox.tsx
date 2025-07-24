@@ -10,7 +10,7 @@ type CheckboxIconProps = {
   isIndeterminate?: boolean;
 } & React.SVGProps<SVGSVGElement>;
 
-const CheckboxIcon = ({
+export const CheckboxIcon = ({
   checked,
   isIndeterminate,
   className,

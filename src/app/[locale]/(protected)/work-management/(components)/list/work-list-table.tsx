@@ -1,19 +1,19 @@
 'use client';
-import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
+import type { IColumnTask } from '@/types/columns/task';
 import type { FC } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import { columnSalesActivities } from '@/configs/columns/sales-activities';
+import { columnTableTask } from '@/configs/columns/task';
 import { useMemo } from 'react';
 
 type WorkListTableProps = {
   data?: any[];
   loading?: boolean;
-} & Pick<IColumnSalesActivities, 'fields' | 'handleDelete' | 'objectMetadataItem'>;
+} & Pick<IColumnTask, 'fields' | 'handleDelete' | 'objectMetadataItem' | 'handleFormView'>;
 
-const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMetadataItem, handleDelete }) => {
+const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMetadataItem, handleDelete, handleFormView }) => {
   const newColumnTableWorkManagement = useMemo(() => {
-    return columnSalesActivities({ fields, objectMetadataItem, handleDelete });
-  }, [fields, objectMetadataItem, handleDelete]);
+    return columnTableTask({ fields, objectMetadataItem, handleDelete, handleFormView });
+  }, [fields, objectMetadataItem, handleDelete, handleFormView]);
 
   return (
     <ReactTableGridCustom

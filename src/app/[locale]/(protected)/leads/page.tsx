@@ -1,22 +1,39 @@
 'use client';
 import type { Lead } from '@/generated/graphql';
 import TitleWithDescription from '@/components/design/title-with-description';
-import ModalConfirm from '@/components/modal/confirm/modal-confirm';
 import ModalLead from '@/components/modal/sales-activities/modal-lead';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { columnTableLeads } from '@/configs/columns/leads';
+import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useDeleteLeadMutation, useFindManyLeadQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { IconPlus } from '@tabler/icons-react';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { toast } from 'sonner';
 
 const PageLeads = () => {
   const { data: dataLead, loading, refetch } = useFindManyLeadQuery();
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
-  const { handleForm: handleDelete, isOpen: isOpenDelete, onClose: onCloseDelete, values: leadId } = useInitModal<string>('');
   const [deleteLead] = useDeleteLeadMutation();
+  const { showConfirmModal } = useConfirmModal();
+
+  const handleDelete = useCallback((id: string) => {
+    showConfirmModal({
+      onSubmit(stopFetching) {
+        deleteLead({
+          variables: {
+            deleteLeadId: id,
+          },
+          onCompleted: () => {
+            toast.success('Xoá lead thành công');
+            refetch();
+            stopFetching();
+          },
+        });
+      },
+    });
+  }, [showConfirmModal, refetch, deleteLead]);
 
   const newColumnTableLeads
     = useMemo(() => columnTableLeads({ handleDelete, handleForm }), [handleDelete, handleForm]);
@@ -26,11 +43,7 @@ const PageLeads = () => {
       title="Danh sách leads"
       className="w-full space-y-6"
     >
-      <div className="flex items-center justify-between">
-        <div>
-
-        </div>
-
+      <div className="flex items-center justify-end">
         <Button onClick={() => handleForm(undefined)}>
           <IconPlus />
           {' '}
@@ -53,23 +66,6 @@ const PageLeads = () => {
         open={isOpen}
         lead={values}
         reload={refetch}
-      />
-
-      <ModalConfirm
-        open={isOpenDelete}
-        onClose={onCloseDelete}
-        onSubmit={(stop) => {
-          deleteLead({
-            variables: {
-              deleteLeadId: leadId,
-            },
-            onCompleted: () => {
-              toast.success('Xoá lead thành công');
-              refetch();
-              stop();
-            },
-          });
-        }}
       />
     </TitleWithDescription>
   );

@@ -2,9 +2,8 @@ import type { AvatarType } from '@/types/default';
 import type { IconProps } from '@tabler/icons-react';
 import type { FC } from 'react';
 import { cn } from '@/utils/cn';
-import AvatarPlaceholder from './avatar-placeholder';
+import Avatar from './avatar';
 import HoverItem from './hover-item';
-import ImageCustom from './image-custom';
 
 type AvatarChipProps = {
   name?: string;
@@ -26,22 +25,11 @@ const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl
         <div
           className={cn('flex items-center justify-center size-4 overflow-hidden flex-shrink-0', isRounded ? 'rounded-full' : 'rounded-sm')}
         >
-          {avatarUrl && (
-            <ImageCustom
-              src={avatarUrl}
-              width={16}
-              height={16}
-              alt={name || 'avatar'}
-            />
-          )}
-          {!avatarUrl && (
-            <AvatarPlaceholder
-              placeholderColorSeed={placeholderColorSeed}
-              className="uppercase"
-              name={name}
-              size="xs"
-            />
-          )}
+          <Avatar
+            src={avatarUrl}
+            name={name}
+            placeholderColorSeed={placeholderColorSeed}
+          />
 
           {LeftIcon && <LeftIcon size={16} />}
         </div>

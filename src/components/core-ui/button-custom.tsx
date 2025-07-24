@@ -18,7 +18,7 @@ const buttonCustomVariants = cva(
       variant: {
         outline: 'border-current hover:bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
         solid: 'bg-current text-white',
-        outlineOpacity: 'border-current bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
+        outlineOpacity: 'border-current',
       },
       color: {
         red: 'text-destructive',

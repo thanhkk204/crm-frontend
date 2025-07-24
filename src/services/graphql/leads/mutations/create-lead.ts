@@ -5,7 +5,7 @@ mutation CreateLead($data: LeadCreateInput) {
   createLead(data: $data) {
     firstName
     lastName
-    emails
+    email
     jobTitle
     phone
     city

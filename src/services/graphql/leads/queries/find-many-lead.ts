@@ -7,7 +7,7 @@ export const FIND_MANY_LEAD = gql`
       node {
         firstName
         lastName
-        emails
+        email
         jobTitle
         phone
         city
@@ -31,7 +31,16 @@ export const FIND_MANY_LEAD = gql`
         createdAt
         updatedAt
         deletedAt
-        taskId
+        tasks {
+          edges {
+            node {
+              id
+              createdAt
+              updatedAt
+              deletedAt
+            }
+          }
+        }
         assigneeId
         expectedValue
         tagLeads {

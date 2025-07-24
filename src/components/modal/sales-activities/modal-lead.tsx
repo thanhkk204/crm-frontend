@@ -39,7 +39,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       lastName: '',
     },
     validationSchema: toFormikValidationSchema(validateLeadSchema),
-    onSubmit: (values) => {
+    onSubmit: (values, { resetForm }) => {
       if (lead) {
         updateLead({
           variables: {
@@ -60,6 +60,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         onCompleted: () => {
           onClose?.();
           reload?.();
+          resetForm();
         },
       });
     },
@@ -67,6 +68,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
 
   const handleClose = () => {
     onClose?.();
+    !lead && formik?.resetForm();
   };
 
   useEffect(() => {
@@ -75,7 +77,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         firstName: lead?.firstName ?? '',
         lastName: lead?.lastName ?? '',
         city: lead?.city,
-        emails: lead?.emails ?? '',
+        email: lead?.email ?? '',
         phone: lead?.phone ?? '',
         expectedValue: lead?.expectedValue ?? 0,
         jobTitle: lead?.jobTitle ?? '',
@@ -119,7 +121,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               required
             />
             <InputField
-              name="emails"
+              name="email"
               placeholder="Nhập email"
               formik={formik}
               label="Email"
