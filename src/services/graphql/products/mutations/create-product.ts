@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 
 export const FIND_MANY_PRODUCTS = gql` 
-mutation _createOneProduct($createOneProductArgs: CreateProductReq!) {
+mutation CreateOneProduct($createOneProductArgs: CreateProductReq!) {
   _createOneProduct(createOneProductArgs: $createOneProductArgs) {
     name
     description

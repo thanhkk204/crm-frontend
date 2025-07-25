@@ -1,11 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
 'use client';
 import type { DepartmentRow } from '@/components/core-ui/card-department';
-import type { ProductRow } from '@/components/core-ui/card-product';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 import type { TeamTableRow } from '@/configs/columns/settings';
 import { CardDepartment } from '@/components/core-ui/card-department';
-import { CardProduct } from '@/components/core-ui/card-product';
 import UserCard from '@/components/core-ui/user-card';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextTitle from '@/components/design/text-title';
@@ -18,6 +16,7 @@ import StatisticsCard from '@/components/tasks/statistics-card';
 import BadgeStatus from '@/components/ui/badge-status';
 import { columnTableEmployee, columnTableTeam } from '@/configs/columns/settings';
 import { IconDownload, IconFilter, IconPlus } from '@tabler/icons-react';
+import CompanyProduct from './company/company-product';
 
 const stats: StatisticsCardProps[] = [
   { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
@@ -222,39 +221,6 @@ export const departmentFakeData: DepartmentRow[] = [
   },
 ];
 
-export const productFakeData: ProductRow[] = [
-  {
-    name: 'CRM Pro',
-    description: 'Phần mềm CRM chuyên nghiệp',
-    price: '2.000.000 đ',
-    profit: '1.200.000 đ',
-    stock: 100,
-    sold: 45,
-    category: 'Software',
-    status: { label: 'Hoạt động', color: 'green' },
-  },
-  {
-    name: 'Marketing Suite',
-    description: 'Bộ công cụ marketing tự động',
-    price: '1.500.000 đ',
-    profit: '900.000 đ',
-    stock: 75,
-    sold: 28,
-    category: 'Software',
-    status: { label: 'Hoạt động', color: 'green' },
-  },
-  {
-    name: 'CRM Enterprise',
-    description: 'Phần mềm CRM doanh nghiệp',
-    price: '5.000.000 đ',
-    profit: '3.000.000 đ',
-    stock: 50,
-    sold: 12,
-    category: 'Software',
-    status: { label: 'Hoạt động', color: 'green' },
-  },
-];
-
 const CompanyPage = () => {
   return (
     <TitleWithDescription
@@ -424,31 +390,7 @@ const CompanyPage = () => {
 
         </TabsContent>
         <TabsContent value="product" className="space-y-5">
-          <TitleWithDescription
-            title="Quản lý sản phẩm"
-            description="Quản lý danh mục sản phẩm và dịch vụ"
-            className="flex items-center justify-between gap-5"
-            classNameTitle="text-base"
-          >
-            <div className="flex items-center gap-5">
-              <Button variant="outline">
-                <IconDownload size={16} />
-                Xuất danh sách
-              </Button>
-
-              <Button>
-                <IconPlus size={16} />
-                Thêm sản phẩm
-              </Button>
-            </div>
-          </TitleWithDescription>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {productFakeData.map((item, idx) => {
-              const key = `${idx}`;
-              return <CardProduct key={key} {...item} />;
-            })}
-          </div>
+          <CompanyProduct />
         </TabsContent>
       </Tabs>
     </TitleWithDescription>

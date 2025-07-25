@@ -28,6 +28,6 @@ export const useFindManyRecordIndexTableParams = (
     filter: combineFilters([stateFilter]),
     orderBy,
     // If we have a current record group definition, we only want to fetch 8 records by page
-    ...({ limit: 20 }),
+    ...({ limit: 500 }),
   };
 };

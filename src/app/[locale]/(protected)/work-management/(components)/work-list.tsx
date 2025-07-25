@@ -1,5 +1,4 @@
 'use client';
-import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
@@ -8,50 +7,38 @@ import ModalTaskDetail from '@/components/modal/task/modal-task-detail';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
-import apolloClient from '@/configs/apollo-client';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
-import { useRecordIndexTableQuery } from '@/hooks/object/use-record-index-table-query';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
+import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
+import { useFindManyTask } from '@/services/client/object/use-find-many-task';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { toast } from 'sonner';
 import WorkListKanban from './list/work-list-kanban';
 import WorkListTable from './list/work-list-table';
 
 const WorkList = () => {
-  const [applyRecordFilter] = useState<IApplyOneRecordFilter[]>([]);
-  const { objectMetadataItem, records, loading, refetch } = useRecordIndexTableQuery('tasks', applyRecordFilter);
+  const { objectMetadataItem, records, loading, refetch } = useFindManyTask();
   const { showConfirmModal } = useConfirmModal();
-  // const { data, loading, refetch } = useFindManyTaskQuery({ variables: { limit: 10000, orderBy } as any });
 
   const { visibleFields } = useViewFieldMetadata(objectMetadataItem);
-  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({
-    objectNameSingular: objectMetadataItem?.nameSingular || '',
-  });
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
+
+  const { handleOneRecord } = useDeleteOneOpportunities();
 
   const handleDelete = useCallback((id: string) => {
     showConfirmModal({
       onSubmit(stopFetching) {
-        apolloClient
-          .mutate({
-            mutation: deleteOneRecordMutation,
-            variables: {
-              idToDelete: id,
-            },
-            onQueryUpdated: () => {
-              toast.success('Xóa công việc thành công');
-              refetch();
-              stopFetching();
-            },
-          });
+        handleOneRecord(id, () => {
+          toast.success('Xóa công việc thành công');
+          refetch();
+          stopFetching();
+        });
       },
     });
-  }, [showConfirmModal, deleteOneRecordMutation, refetch]);
+  }, [showConfirmModal, refetch, handleOneRecord]);
 
   return (
     <Tabs defaultValue="table" className="space-y-5">
@@ -77,7 +64,7 @@ const WorkList = () => {
           <SelectField options={[]} placeholder="Tất cả trạng thái" />
           <SelectField options={[]} placeholder="Trung bình" />
           <SelectField options={[]} placeholder="Tất cả nhân viên" />
-          <Button className="!w-fit" onClick={onOpen}>
+          <Button className="!w-fit" onClick={() => handleForm(undefined)}>
             <IconPlus />
             Thêm mới
           </Button>
@@ -110,6 +97,7 @@ const WorkList = () => {
           objectMetadataItem={objectMetadataItem}
           handleDelete={handleDelete}
           handleFormView={handleFormView}
+          handleForm={handleForm}
         />
       </TabsContent>
 
@@ -121,6 +109,7 @@ const WorkList = () => {
         open={isOpen}
         onClose={onClose}
         reset={refetch}
+        data={values}
       />
 
       <ModalTaskDetail

@@ -45,12 +45,6 @@ const configSidebar: ISidebar[] = [
   },
 
   {
-    title: 'products',
-    icon: 'IconPackage',
-    path: routerPath.products,
-  },
-
-  {
     title: 'Cài đặt mới',
     icon: 'IconSettings',
     path: routerPath.settings,

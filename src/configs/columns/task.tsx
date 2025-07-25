@@ -23,8 +23,8 @@ export const columnTableTask = ({
       const id = row?.node?.id;
       return (
         <ActionWapper>
-          <ActionEye values={row} onClick={handleFormView} />
-          <ActionEdit values={row} onClick={handleForm} />
+          <ActionEye values={row?.node} onClick={handleFormView} />
+          <ActionEdit values={row?.node} onClick={handleForm} />
           <ActionDelete values={id as string} onClick={handleDelete} />
         </ActionWapper>
       );

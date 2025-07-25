@@ -8,12 +8,18 @@ import { useMemo } from 'react';
 type WorkListTableProps = {
   data?: any[];
   loading?: boolean;
-} & Pick<IColumnTask, 'fields' | 'handleDelete' | 'objectMetadataItem' | 'handleFormView'>;
+} & Pick<IColumnTask, 'fields' | 'handleDelete' | 'objectMetadataItem' | 'handleFormView' | 'handleForm'>;
 
-const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMetadataItem, handleDelete, handleFormView }) => {
+const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMetadataItem, handleDelete, handleFormView, handleForm }) => {
   const newColumnTableWorkManagement = useMemo(() => {
-    return columnTableTask({ fields, objectMetadataItem, handleDelete, handleFormView });
-  }, [fields, objectMetadataItem, handleDelete, handleFormView]);
+    return columnTableTask({
+      fields,
+      objectMetadataItem,
+      handleDelete,
+      handleFormView,
+      handleForm,
+    });
+  }, [fields, objectMetadataItem, handleDelete, handleFormView, handleForm]);
 
   return (
     <ReactTableGridCustom

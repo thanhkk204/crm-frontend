@@ -12,19 +12,23 @@ import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, Non
 import { Steps } from '@/components/ui/steps';
 import { optionsTaskPriority, optionsTaskType } from '@/configs/options/task';
 import { TaskTypeEnum, useCreateTaskMutation } from '@/generated/graphql';
+import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { useFormik } from 'formik';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { toast } from 'sonner';
 
 type ModalWorkManagementProps = {
   reset?: () => void;
+  data?: any;
 } & IModalDefaultProps;
 
-const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, reset }) => {
+const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, reset, data }) => {
   const formId = useId();
+  const isUpdate = !!data;
   const [createTask, { loading: loadingCreate }] = useCreateTaskMutation();
+  const { handleUpdateRecord, loading: loadingUpdate } = useUpdateOneTask();
   const [currentStep, setCurrentStep] = useState(0);
-  const isLoading = loadingCreate;
+  const isLoading = loadingCreate || loadingUpdate;
 
   const formik = useFormik<CreateTaskInput>({
     initialValues: {
@@ -33,6 +37,17 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
       body: '',
     },
     onSubmit: (values, { resetForm }) => {
+      if (isUpdate) {
+        handleUpdateRecord(data?.id, values, () => {
+          toast.success('Chỉnh sửa công việc thành công');
+          resetForm();
+          onClose?.();
+          reset?.();
+          setCurrentStep(0);
+        });
+        return;
+      }
+
       createTask({
         variables: {
           input: values,
@@ -51,7 +66,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
   const handleClose = () => {
     onClose?.();
     setCurrentStep(0);
-    formik?.resetForm();
+    (formik?.resetForm());
   };
 
   const steps = [
@@ -73,6 +88,23 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
       setCurrentStep(currentStep - 1);
     }
   };
+
+  useEffect(() => {
+    if (data && open) {
+      formik?.setValues({
+        body: data?.body ?? '',
+        title: data?.title ?? '',
+        dueAt: data?.dueAt ?? '',
+        note: data?.note ?? '',
+        priority: data?.priority,
+        status: data?.status,
+        type: data?.type,
+        assigneeId: '',
+        modelId: data?.modelId ?? '',
+      });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, open]);
 
   const renderStepContent = () => {
     switch (currentStep) {
@@ -167,7 +199,11 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
     <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Tạo công việc mới</DialogTitle>
+          <DialogTitle>
+            {isUpdate ? 'Chỉnh sửa' : 'Tạo'}
+            {' '}
+            công việc
+          </DialogTitle>
 
           <div className="!mt-6">
             <Steps steps={steps} currentStep={currentStep} />
