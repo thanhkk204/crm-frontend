@@ -5,8 +5,10 @@ import { InputFilter } from '@/components/custom-fields/text-field/input-filter'
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalTaskDetail from '@/components/modal/task/modal-task-detail';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
+import SalesActivitiesKanban from '@/components/sales-activities/sales-activities-kanban';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import { OBJECTS_HARD } from '@/constants/object';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
@@ -15,14 +17,13 @@ import { useFindManyTask } from '@/services/client/object/use-find-many-task';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
-import WorkListKanban from './list/work-list-kanban';
 import WorkListTable from './list/work-list-table';
 
 const WorkList = () => {
   const { objectMetadataItem, records, loading, refetch } = useFindManyTask();
   const { showConfirmModal } = useConfirmModal();
 
-  const { visibleFields } = useViewFieldMetadata(objectMetadataItem);
+  const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
 
@@ -102,7 +103,14 @@ const WorkList = () => {
       </TabsContent>
 
       <TabsContent value="Kanban">
-        <WorkListKanban />
+        <SalesActivitiesKanban
+          leads={records}
+          objectMetadataItem={objectMetadataItem}
+          view={view}
+          visibleFields={visibleFields}
+          reload={refetch}
+          nameSingular={OBJECTS_HARD.TASKS}
+        />
       </TabsContent>
 
       <ModalWorkManagement

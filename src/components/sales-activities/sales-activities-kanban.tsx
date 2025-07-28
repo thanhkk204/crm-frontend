@@ -4,7 +4,9 @@ import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type { Active, DragEndEvent, DragStartEvent, DropAnimation } from '@dnd-kit/core';
 import type { FC } from 'react';
+import { OBJECTS_HARD } from '@/constants/object';
 import updateOneRecord from '@/services/client/object/update-one-record';
+import { checkboxValueSelected } from '@/utils/clients/control-form-selected';
 import {
   defaultDropAnimationSideEffects,
   DndContext,
@@ -31,6 +33,7 @@ export type SalesActivitiesKanbanProps = {
   visibleFields?: FieldMetadataItem[];
   view?: View;
   reload?: () => void;
+  nameSingular?: string;
 } & Pick<IColumnSalesActivities, 'handleDelete' | 'handleForm'>;
 
 export type ITypeSales = Map<string, { items: Map<string, any>; itemIds: string[] }>;
@@ -73,10 +76,12 @@ const SalesActivitiesKanban: FC<SalesActivitiesKanbanProps> = ({
   view,
   visibleFields,
   reload,
+  nameSingular = OBJECTS_HARD.OPPORTUNITIES,
 }) => {
+  const [selectedRows, setSelectedRows] = useState((): ReadonlySet<string> => new Set());
   const [sales, setSales] = useState<ITypeSales>(() => new Map());
   const [currentActiveLead, setCurrentActiveLead] = useState<any | null>(null);
-  const [updateOneObject, { loading }] = updateOneRecord('opportunities');
+  const [updateOneObject, { loading }] = updateOneRecord(nameSingular);
 
   const recordIndexKanbanFieldMetadataItem = useMemo(() => {
     return objectMetadataItem?.fields?.find(f => f.id === view?.kanbanFieldMetadataId);
@@ -210,6 +215,11 @@ const SalesActivitiesKanban: FC<SalesActivitiesKanbanProps> = ({
                             visibleFields={visibleFields}
                             objectMetadataItem={objectMetadataItem}
                             containerId={opt.value}
+                            isChecked={selectedRows.has(itemId)}
+                            onChecked={() => {
+                              const data = checkboxValueSelected(Array.from(selectedRows), itemId);
+                              setSelectedRows(new Set(data));
+                            }}
                           />
                         );
                       })

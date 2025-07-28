@@ -13,9 +13,10 @@ type AvatarChipProps = {
   LeftIcon?: FC<IconProps>;
   isIconInverted?: boolean;
   className?: string;
+  limit?: number;
 };
 
-const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl, avatarType, LeftIcon, isIconInverted, className }) => {
+const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl, avatarType, LeftIcon, isIconInverted, className, limit }) => {
   const isRounded = avatarType === 'rounded';
   return (
     <HoverItem
@@ -29,6 +30,7 @@ const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl
             src={avatarUrl}
             name={name}
             placeholderColorSeed={placeholderColorSeed}
+            limit={limit}
           />
 
           {LeftIcon && <LeftIcon size={16} />}

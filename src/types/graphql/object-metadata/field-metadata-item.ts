@@ -35,6 +35,7 @@ export type FieldMetadataItem = Omit<
   relation?: FieldMetadataItemRelation | null;
   settings?: FieldDateMetadataSettings;
   isLabelSyncedWithName?: boolean | null;
+  isLabelIdentifier?: boolean;
 };
 
 export type FieldMetadataItemView = {

@@ -4,6 +4,7 @@ import { CardProduct } from '@/components/core-ui/card-product';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalProducts from '@/components/modal/products/modal-products';
 import { Button } from '@/components/shadcn-ui/button';
+import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useDeleteProductMutation, useFindManyProductQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
@@ -16,7 +17,7 @@ const CompanyProduct = () => {
   const { showConfirmModal } = useConfirmModal();
   const { handleForm, isOpen, onClose, values } = useInitModal<Product | undefined>(undefined);
 
-  const { data, refetch } = useFindManyProductQuery({
+  const { data, refetch, loading } = useFindManyProductQuery({
     variables: {
       productFilterInput: {},
     },
@@ -61,23 +62,28 @@ const CompanyProduct = () => {
       </TitleWithDescription>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {data?._findManyProduct?.map((product) => {
-          return (
-            <CardProduct
-              key={product?.id}
-              name={product?.name}
-              description={product?.description ?? ''}
-              price={(product?.price ?? 0)?.toString()}
-              category={product?.category ?? ''}
-              status={{
-                color: 'green',
-                label: 'Active',
-              }}
-              onDeleteAction={() => handleDelete(product?.id)}
-              onEditAction={() => handleForm(product as Product)}
-            />
-          );
-        })}
+        <RenderLoopChildren
+          loading={loading}
+          renderLoading={<CardProduct isSkeleton />}
+        >
+          {data?._findManyProduct?.map((product) => {
+            return (
+              <CardProduct
+                key={product?.id}
+                name={product?.name}
+                description={product?.description ?? ''}
+                price={(product?.price ?? 0)?.toString()}
+                category={product?.category ?? ''}
+                status={{
+                  color: 'green',
+                  label: 'Active',
+                }}
+                onDeleteAction={() => handleDelete(product?.id)}
+                onEditAction={() => handleForm(product as Product)}
+              />
+            );
+          })}
+        </RenderLoopChildren>
       </div>
 
       <ModalProducts

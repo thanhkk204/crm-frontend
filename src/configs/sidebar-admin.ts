@@ -1,4 +1,5 @@
 import type { ISidebar } from '@/types/sidebar';
+import { OBJECTS_HARD } from '@/constants/object';
 import { routerPath } from './router-path';
 
 const configSidebar: ISidebar[] = [
@@ -18,12 +19,14 @@ const configSidebar: ISidebar[] = [
     title: 'Quản lý công việc',
     icon: 'IconCheckbox',
     path: routerPath.workManagement,
+    nameSingular: OBJECTS_HARD.TASKS,
   },
 
   {
     title: 'pages.sales_activities',
     icon: 'ActivitiesIcon',
     path: routerPath.salesActivities,
+    nameSingular: OBJECTS_HARD.OPPORTUNITIES,
   },
 
   {
