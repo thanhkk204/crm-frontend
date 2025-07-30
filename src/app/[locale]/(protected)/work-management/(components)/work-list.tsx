@@ -110,6 +110,7 @@ const WorkList = () => {
           visibleFields={visibleFields}
           reload={refetch}
           nameSingular={OBJECTS_HARD.TASKS}
+          isLoading={loading}
         />
       </TabsContent>
 

@@ -44,25 +44,31 @@ const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFi
   }, [visibleFields]);
   const label = item?.[fieldLabel?.name ?? ''];
 
-  const style = {
+  const style: CSSProperties = {
     transform: CSS.Translate.toString(transform),
-    transition: transition || undefined,
-    opacity: isDragging ? '0.5' : '1',
-    cursor: isCursor ? 'grabbing' : 'grab',
+    transition: transition || 'all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+    opacity: isDragging ? '0.6' : '1',
+    cursor: isDragging ? 'grabbing' : 'grab',
   };
 
   return (
-
     <div
       ref={setNodeRef}
       style={style as CSSProperties}
+      className={cn(
+        'kanban-item',
+        isDragging && 'is-dragging',
+      )}
       {...attributes}
       {...listeners}
     >
       <Card
         key={item?.id}
-        className="rounded p-2 select-none group"
-
+        className={cn(
+          'rounded p-2 select-none group transition-all duration-200',
+          isDragging && 'shadow-lg bg-white border-blue-200',
+          isCursor && 'shadow-xl',
+        )}
       >
         <div className="flex items-center justify-between gap-2">
           <AvatarChip
