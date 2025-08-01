@@ -1,18 +1,24 @@
 'use client';
 
 import type { PaymentReminder } from '@/types/payment-reminder';
+import BulkActionsAlert from '@/components/order-management/bulk-actions-alert';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import StatCard from '@/components/sales-activities/stat-card';
-import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { GetPaymentReminderColumns } from '@/configs/columns/payment-reminder-columns';
 import { paymentReminderData } from '@/configs/fake-data/payment-reminder-data';
 import { get } from 'lodash-es';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { FiAlertTriangle, FiBell, FiClock, FiSend } from 'react-icons/fi';
 
 export default function PaymentReminderTab() {
   const t = useTranslations();
+  const [selectedRows, setSelectedRows] = useState<Set<string>>(() => new Set());
+
+  const handleSelectedRowsChange = (newSelectedRows: Set<any>) => {
+    setSelectedRows(new Set(Array.from(newSelectedRows).map(String)));
+  };
 
   return (
     <div className="space-y-6">
@@ -51,25 +57,8 @@ export default function PaymentReminderTab() {
         />
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('order_management.payment_reminder_tab.bulk_actions')}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex gap-4">
-          <Button>
-            <FiSend className="mr-2" />
-            {t('order_management.payment_reminder_tab.send_all_reminders')}
-          </Button>
-          <Button variant="secondary">
-            <FiBell className="mr-2" />
-            {t('order_management.payment_reminder_tab.mark_as_paid')}
-          </Button>
-          <Button variant="destructive">
-            <FiAlertTriangle className="mr-2" />
-            {t('order_management.payment_reminder_tab.export_overdue_list')}
-          </Button>
-        </CardContent>
-      </Card>
+      {/* Payment Reminder Information */}
+      <BulkActionsAlert />
 
       <Card className="border-red-200 bg-red-50">
         <CardHeader>
@@ -80,6 +69,8 @@ export default function PaymentReminderTab() {
             columns={GetPaymentReminderColumns('overdue')}
             data={paymentReminderData.overdue}
             rowKeyGetter={(row: PaymentReminder) => row.id}
+            selectedRows={selectedRows}
+            onSelectedRowsChange={handleSelectedRowsChange}
             defaultColumnOptions={{
               renderCell: ({ column, row }) => {
                 const value = get(row, column.key);
@@ -100,6 +91,8 @@ export default function PaymentReminderTab() {
             columns={GetPaymentReminderColumns('due_soon')}
             data={paymentReminderData.dueSoon}
             rowKeyGetter={(row: PaymentReminder) => row.id}
+            selectedRows={selectedRows}
+            onSelectedRowsChange={handleSelectedRowsChange}
             defaultColumnOptions={{
               renderCell: ({ column, row }) => {
                 const value = get(row, column.key);

@@ -4,10 +4,9 @@ import type { DepartmentRow } from '@/components/core-ui/card-department';
 import type { ProductRow } from '@/components/core-ui/card-product';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 import type { TeamTableRow } from '@/configs/columns/settings';
-import { CardDepartment } from '@/components/core-ui/card-department';
 import { CardProduct } from '@/components/core-ui/card-product';
+
 import UserCard from '@/components/core-ui/user-card';
-import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextTitle from '@/components/design/text-title';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
@@ -16,8 +15,10 @@ import { Card } from '@/components/shadcn-ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
 import BadgeStatus from '@/components/ui/badge-status';
-import { columnTableEmployee, columnTableTeam } from '@/configs/columns/settings';
-import { IconDownload, IconFilter, IconPlus } from '@tabler/icons-react';
+import { columnTableTeam } from '@/configs/columns/settings';
+import { IconDownload, IconPlus } from '@tabler/icons-react';
+import DepartmentManagement from './department-management';
+import EmployeeManagement from './employee-management';
 
 const stats: StatisticsCardProps[] = [
   { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
@@ -77,79 +78,6 @@ export const bestSellingProducts = [
     category: 'Software',
     sold: 12,
     price: '5.000.000 đ',
-  },
-];
-
-export const employeeFakeData = [
-  {
-    employee: {
-      initials: 'NVA',
-      name: 'Nguyễn Văn An',
-      email: 'nguyen.van.an@company.com',
-    },
-    position: 'Sales Manager',
-    department: 'Kinh doanh',
-    startDate: '15/1/2023',
-    salary: '25.000.000 đ',
-    performance: 92,
-    status: { label: 'Hoạt động', color: 'green' },
-    actions: {},
-  },
-  {
-    employee: {
-      initials: 'TTB',
-      name: 'Trần Thị Bình',
-      email: 'tran.thi.binh@company.com',
-    },
-    position: 'Sales Director',
-    department: 'Kinh doanh',
-    startDate: '20/3/2022',
-    salary: '35.000.000 đ',
-    performance: 88,
-    status: { label: 'Hoạt động', color: 'green' },
-    actions: {},
-  },
-  {
-    employee: {
-      initials: 'LMC',
-      name: 'Lê Minh Chánh',
-      email: 'le.minh.chanh@company.com',
-    },
-    position: 'Marketing Specialist',
-    department: 'Marketing',
-    startDate: '10/6/2023',
-    salary: '18.000.000 đ',
-    performance: 85,
-    status: { label: 'Hoạt động', color: 'green' },
-    actions: {},
-  },
-  {
-    employee: {
-      initials: 'PTD',
-      name: 'Phạm Thị Dung',
-      email: 'pham.thi.dung@company.com',
-    },
-    position: 'HR Manager',
-    department: 'Nhân sự',
-    startDate: '5/11/2022',
-    salary: '22.000.000 đ',
-    performance: 90,
-    status: { label: 'Hoạt động', color: 'green' },
-    actions: {},
-  },
-  {
-    employee: {
-      initials: 'HVE',
-      name: 'Hoàng Văn Em',
-      email: 'hoang.van.em@company.com',
-    },
-    position: 'Junior Developer',
-    department: 'Công nghệ',
-    startDate: '20/1/2024',
-    salary: '15.000.000 đ',
-    performance: 78,
-    status: { label: 'Thử việc', color: 'yellow' },
-    actions: {},
   },
 ];
 
@@ -343,63 +271,11 @@ const CompanyPage = () => {
             </Card>
           </div>
         </TabsContent>
-        <TabsContent value="employee" className="space-y-5">
-          <TitleWithDescription
-            title="Quản lý nhân viên"
-            description="Quản lý thông tin và hiệu suất nhân viên"
-            className="flex items-center justify-between gap-5"
-            classNameTitle="text-base"
-          >
-            <div className="flex items-center gap-5">
-              <Button variant="outline">
-                <IconDownload size={16} />
-                Xuất danh sách
-              </Button>
-
-              <Button>
-                <IconPlus size={16} />
-                Thêm mới nhân viên
-              </Button>
-            </div>
-          </TitleWithDescription>
-
-          <div className="flex items-center gap-3">
-            <InputFilter placeholder="Tìm kiếm nhân viên..." className="bg-white" classWapper="flex-1" />
-            <Button variant="outline">
-              <IconFilter size={18} />
-              Bộ lọc
-            </Button>
-          </div>
-
-          <ReactTableGridCustom
-            data={employeeFakeData}
-            columns={columnTableEmployee()}
-            total={employeeFakeData?.length}
-          />
+        <TabsContent value="employee">
+          <EmployeeManagement />
         </TabsContent>
-        <TabsContent value="department" className="space-y-5">
-          <TitleWithDescription
-            title="Quản lý phòng ban"
-            description="Quản lý cấu trúc tổ chức và phòng ban"
-            className="flex items-center justify-between gap-5"
-            classNameTitle="text-base"
-          >
-            <div className="flex items-center gap-5">
-              <Button>
-                <IconPlus size={16} />
-                Thêm phòng ban
-              </Button>
-            </div>
-          </TitleWithDescription>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {departmentFakeData.map((item, idx) => {
-              const key = `${idx}`;
-              return (
-                <CardDepartment key={key} {...item} />
-              );
-            })}
-          </div>
+        <TabsContent value="department">
+          <DepartmentManagement />
         </TabsContent>
         <TabsContent value="team" className="space-y-5">
           <TitleWithDescription

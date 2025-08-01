@@ -71,7 +71,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead }) => {
         firstName: lead?.firstName ?? '',
         lastName: lead?.lastName ?? '',
         city: lead?.city,
-        emails: lead?.emails ?? '',
+        email: lead?.email ?? '',
         phone: lead?.phone ?? '',
         expectedValue: lead?.expectedValue ?? 0,
         jobTitle: lead?.jobTitle ?? '',

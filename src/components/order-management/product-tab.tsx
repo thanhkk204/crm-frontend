@@ -1,17 +1,20 @@
 'use client';
 
+import type { ProductDetailData } from '@/components/order-management/product-detail-dialog';
 // Added Column type
 import { GiftIcon } from '@/components/icons';
+import ProductDetailDialog from '@/components/order-management/product-detail-dialog';
+
 import ReactTableGridCustom from '@/components/react-table-grid-custom'; // Added ReactTableGridCustom
 import StatCard from '@/components/sales-activities/stat-card';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { GetProductPerformanceColumns } from '@/configs/columns/product-performance-columns';
 import { productPerformanceData } from '@/configs/fake-data/product-performance-data';
-import { Separator } from '@radix-ui/react-select';
 import { get } from 'lodash-es'; // Added get for defaultColumnOptions
 import { Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { BsGraphDownArrow, BsGraphUpArrow } from 'react-icons/bs'; // Added BsGraphDownArrow
 // Corrected import path for FiMoreVertical
 // Added icons for actions
@@ -44,6 +47,26 @@ const VersionPerformanceItem: React.FC<VersionPerformanceItemProps> = ({ name, p
 
 export default function ProductTab() {
   const t = useTranslations();
+  const [selectedProduct, setSelectedProduct] = useState<ProductDetailData | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const handleViewDetails = (product: any) => {
+    // Transform the product data to include additional details
+    const productDetail: ProductDetailData = {
+      ...product,
+      description: `Mô tả chi tiết cho ${product.productName}. Đây là sản phẩm chất lượng cao được thiết kế để đáp ứng nhu cầu của khách hàng.`,
+      price: product.revenue === '0 đ' ? 'Liên hệ' : product.revenue,
+      category: product.productType,
+      status: 'active' as const,
+      createdDate: '15/01/2024',
+      lastOrderDate: product.orders > 0 ? '10/06/2024' : 'Chưa có đơn hàng',
+      totalCustomers: product.orders,
+      averageOrderValue: product.orders > 0 ? product.revenue : 'N/A',
+    };
+
+    setSelectedProduct(productDetail);
+    setIsDialogOpen(true);
+  };
 
   return (
     <div className="space-y-6">
@@ -94,7 +117,7 @@ export default function ProductTab() {
         </CardHeader>
         <CardContent>
           <ReactTableGridCustom
-            columns={GetProductPerformanceColumns()}
+            columns={GetProductPerformanceColumns({ onViewDetails: handleViewDetails })}
             className="w-full"
             data={productPerformanceData}
             rowKeyGetter={row => row.id}
@@ -123,9 +146,9 @@ export default function ProductTab() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <VersionPerformanceItem name="Cơ bản" price="5.000.000 đ" orders={0} revenue="0 đ" t={t} />
-                <Separator />
+                <div className="border-t border-gray-200 my-2"></div>
                 <VersionPerformanceItem name="Nâng cao" price="8.000.000 đ" orders={1} revenue="8.000.000 đ" t={t} />
-                <Separator />
+                <div className="border-t border-gray-200 my-2"></div>
                 <VersionPerformanceItem name="Cao cấp" price="12.000.000 đ" orders={0} revenue="0 đ" t={t} />
               </CardContent>
             </Card>
@@ -137,15 +160,22 @@ export default function ProductTab() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <VersionPerformanceItem name="Starter" price="15.000.000 đ" orders={0} revenue="0 đ" t={t} />
-                <Separator />
+                <div className="border-t border-gray-200 my-2"></div>
                 <VersionPerformanceItem name="Professional" price="25.000.000 đ" orders={0} revenue="0 đ" t={t} />
-                <Separator />
+                <div className="border-t border-gray-200 my-2"></div>
                 <VersionPerformanceItem name="Enterprise" price="50.000.000 đ" orders={0} revenue="0 đ" t={t} />
               </CardContent>
             </Card>
           </div>
         </CardContent>
       </Card>
+
+      {/* Product Detail Dialog */}
+      <ProductDetailDialog
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        product={selectedProduct}
+      />
     </div>
   );
 }
