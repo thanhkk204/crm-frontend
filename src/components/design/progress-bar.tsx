@@ -3,7 +3,7 @@ import type { MetricCardProps } from './metric-card';
 import { cn } from '@/utils/cn';
 
 type ProgressBarProps = Pick<MetricCardProps, 'color'> & {
-  value?: number;
+  value?: string | number;
   disabled?: boolean;
 } & Pick<HTMLAttributes<HTMLDivElement>, 'className'>;
 

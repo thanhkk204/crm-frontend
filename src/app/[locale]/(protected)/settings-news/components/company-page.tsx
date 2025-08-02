@@ -2,21 +2,18 @@
 'use client';
 import type { DepartmentRow } from '@/components/core-ui/card-department';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
-import { CardDepartment } from '@/components/core-ui/card-department';
+
 import UserCard from '@/components/core-ui/user-card';
-import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextTitle from '@/components/design/text-title';
 import TitleWithDescription from '@/components/design/title-with-description';
-import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
 import BadgeStatus from '@/components/ui/badge-status';
-import { columnTableEmployee } from '@/configs/columns/settings';
-import { IconDownload, IconFilter, IconPlus } from '@tabler/icons-react';
 import CompanyProduct from './company/company-product';
 import CompanyTeam from './company/company-team';
+import DepartmentManagement from './department-management';
+import EmployeeManagement from './employee-management';
 
 const stats: StatisticsCardProps[] = [
   { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
@@ -279,63 +276,11 @@ const CompanyPage = () => {
             </Card>
           </div>
         </TabsContent>
-        <TabsContent value="employee" className="space-y-5">
-          <TitleWithDescription
-            title="Quản lý nhân viên"
-            description="Quản lý thông tin và hiệu suất nhân viên"
-            className="flex items-center justify-between gap-5"
-            classNameTitle="text-base"
-          >
-            <div className="flex items-center gap-5">
-              <Button variant="outline">
-                <IconDownload size={16} />
-                Xuất danh sách
-              </Button>
-
-              <Button>
-                <IconPlus size={16} />
-                Thêm mới nhân viên
-              </Button>
-            </div>
-          </TitleWithDescription>
-
-          <div className="flex items-center gap-3">
-            <InputFilter placeholder="Tìm kiếm nhân viên..." className="bg-white" classWapper="flex-1" />
-            <Button variant="outline">
-              <IconFilter size={18} />
-              Bộ lọc
-            </Button>
-          </div>
-
-          <ReactTableGridCustom
-            data={employeeFakeData}
-            columns={columnTableEmployee()}
-            total={employeeFakeData?.length}
-          />
+        <TabsContent value="employee">
+          <EmployeeManagement />
         </TabsContent>
-        <TabsContent value="department" className="space-y-5">
-          <TitleWithDescription
-            title="Quản lý phòng ban"
-            description="Quản lý cấu trúc tổ chức và phòng ban"
-            className="flex items-center justify-between gap-5"
-            classNameTitle="text-base"
-          >
-            <div className="flex items-center gap-5">
-              <Button>
-                <IconPlus size={16} />
-                Thêm phòng ban
-              </Button>
-            </div>
-          </TitleWithDescription>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {departmentFakeData.map((item, idx) => {
-              const key = `${idx}`;
-              return (
-                <CardDepartment key={key} {...item} />
-              );
-            })}
-          </div>
+        <TabsContent value="department">
+          <DepartmentManagement />
         </TabsContent>
         <TabsContent value="team" className="space-y-5">
           <CompanyTeam />

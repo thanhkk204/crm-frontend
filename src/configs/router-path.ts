@@ -54,4 +54,5 @@ export const routerPath = {
   orderManagement: '/order-management',
   settings: '/settings-news',
   leads: '/leads',
+  reportManagement: '/report-management',
 };

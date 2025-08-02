@@ -105,7 +105,8 @@
     "customerCare": "Chăm sóc khách hàng",
     "customerCareTicket": "pages.customer_care_ticket",
     "webhooks": "Webhooks",
-    "organization": "Tổ chức"
+    "organization": "Tổ chức",
+    "report_management": "Quản lý Báo cáo"
   },
 
   "webhooks": "Webhooks",

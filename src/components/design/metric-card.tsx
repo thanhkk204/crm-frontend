@@ -1,15 +1,14 @@
 import type { FC, ReactNode } from 'react';
 import type { IconWapperProps } from './icon-wapper';
 import { cn } from '@/utils/cn';
-import { numberMoneyVND } from '@/utils/functions';
 import TrendingBox from '../dashboard/trending-box';
 import Tooltip from '../ui/tooltip';
 import ProgressBar from './progress-bar';
 import TextWithIcon from './text-with-icon';
 
 export type MetricCardProps = {
-  revenue?: number;
-  kpi?: number;
+  revenue?: string;
+  kpi?: string;
   title?: string;
   childrenWrapper?: ReactNode;
   lastMonth?: number;
@@ -28,8 +27,8 @@ const formColor: Record<Exclude<IconWapperProps['color'], undefined>, string> = 
 };
 
 const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, revenue = 0, title, color, lastMonth }) => {
-  const newRevenue = numberMoneyVND(revenue);
-  const newLastMonth = numberMoneyVND(lastMonth ?? 0);
+  // const newRevenue = numberMoneyVND(revenue);
+  // const newLastMonth = numberMoneyVND(lastMonth ?? 0);
   const currentForm = color ? formColor?.[color] : undefined;
   return (
     <div
@@ -45,7 +44,7 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
       />
       <div>
         <div className="flex items-baseline justify-between mb-3">
-          <h2 className="text-[#151D48] text-[24px] font-semibold">{newRevenue}</h2>
+          <h2 className="text-[#151D48] text-[24px] font-semibold">{revenue}</h2>
           <div className="group relative">
             <Tooltip
               delayDuration={0}
@@ -54,11 +53,11 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
                   <div className="mb-1">So với tháng trước:</div>
                   <div className="flex items-center gap-2">
                     <span>Tháng này:</span>
-                    <span className="font-medium">{newRevenue}</span>
+                    <span className="font-medium">{revenue}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span>Tháng trước:</span>
-                    <span className="font-medium">{newLastMonth}</span>
+                    <span className="font-medium">{lastMonth}</span>
                   </div>
                 </div>
               )}
@@ -66,7 +65,7 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
               <div className="flex items-center text-sm font-medium">
                 <TrendingBox value={12.0} isReset />
                 <span className="text-gray-400 mx-1">|</span>
-                <span className="text-gray-500 text-xs">{newLastMonth}</span>
+                <span className="text-gray-500 text-xs">{lastMonth}</span>
               </div>
             </Tooltip>
           </div>
@@ -76,7 +75,6 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
             <span className="text-gray-500 font-medium">KPI</span>
             <span className="text-gray-900 font-semibold">
               {kpi}
-              %
             </span>
           </div>
           <ProgressBar color={color} value={kpi} />

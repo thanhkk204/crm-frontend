@@ -1,0 +1,213 @@
+import type { ChartDataPoint, RevenueChartSummaryData } from './hooks/useRevenueChart';
+import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
+import TextWithIcon from '@/components/design/text-with-icon';
+import { Button } from '@/components/shadcn-ui/button';
+import { ChartPeriod } from '@/generated/graphql';
+import React from 'react';
+import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { CustomRangeDialog } from './custom-range-dialog';
+
+export type RevenueChartUIProps = {
+  activeFilter: ChartPeriod;
+  customDateRangeLabel: string;
+  isDialogOpen: boolean;
+  setIsDialogOpen: (open: boolean) => void;
+  chartData: ChartDataPoint[];
+  summaryData: RevenueChartSummaryData | null;
+  loading: boolean;
+  selectPeriod: (period: ChartPeriod) => void;
+  selectCustomDate: (from: Date, to: Date) => void;
+};
+
+export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
+  activeFilter,
+  customDateRangeLabel,
+  isDialogOpen,
+  setIsDialogOpen,
+  chartData,
+  summaryData,
+  loading,
+  selectPeriod,
+  selectCustomDate,
+}) => (
+  <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm mb-8">
+    <div className="flex items-center justify-between">
+      <TextWithIcon
+        icon="IconTrendingUp"
+        title="Doanh thu theo tháng (năm)"
+        description={summaryData?.periodLabel || 'Theo dõi xu hướng tăng trưởng • Cập nhật realtime'}
+        classNameTitle="tracking-tight font-black text-2xl font-bold"
+        rounded="lg"
+        classNameIcon="p-3 bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg text-white"
+        iconProps={{ size: 24 }}
+        className="mb-4"
+        headingLevel="h2"
+      />
+      <div className="flex items-center gap-2">
+        <Button
+          variant={activeFilter === ChartPeriod.THIS_MONTH ? 'default' : 'outline'}
+          onClick={() => selectPeriod(ChartPeriod.THIS_MONTH)}
+        >
+          Tháng này
+        </Button>
+        <Button
+          variant={activeFilter === ChartPeriod.LAST_6_MONTHS ? 'default' : 'outline'}
+          onClick={() => selectPeriod(ChartPeriod.LAST_6_MONTHS)}
+        >
+          6 tháng
+        </Button>
+        <Button
+          variant={activeFilter === ChartPeriod.LAST_12_MONTHS ? 'default' : 'outline'}
+          onClick={() => selectPeriod(ChartPeriod.LAST_12_MONTHS)}
+        >
+          12 tháng
+        </Button>
+        <Button
+          variant={activeFilter === ChartPeriod.CUSTOM ? 'default' : 'outline'}
+          onClick={() => setIsDialogOpen(true)}
+        >
+          {activeFilter === ChartPeriod.CUSTOM && customDateRangeLabel ? customDateRangeLabel : 'Tùy chỉnh'}
+        </Button>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-3 gap-6 mb-8">
+      <EnhancedSummaryCards
+        cardType="revenue"
+        value={summaryData?.currentRevenue?.formattedValue || '310.000.000'}
+        growth={summaryData?.currentRevenue?.formattedGrowth || '+5.5%'}
+        growthDirection="up"
+        isLoading={loading}
+      />
+      <EnhancedSummaryCards
+        cardType="target"
+        value={summaryData?.periodTarget?.formattedValue || '150.000.000'}
+        completion={summaryData?.periodTarget?.formattedCompletion || '206.7% hoàn thành'}
+        isLoading={loading}
+      />
+      <EnhancedSummaryCards
+        cardType="growth"
+        value={summaryData?.averageGrowth?.formattedValue || '+5.5 %'}
+        subtitle="Trung bình hàng ngày"
+        isLoading={loading}
+      />
+    </div>
+
+    <div className="relative">
+      <div className="h-80 bg-gradient-to-br from-white via-blue-50/20 to-blue-100/30 rounded-xl p-6 border border-blue-100/40 shadow-inner">
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+            <defs>
+              <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.8} />
+                <stop offset="100%" stopColor="#93c5fd" stopOpacity={0.3} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" strokeOpacity={0.5} />
+            <XAxis
+              dataKey="label"
+              stroke="#64748b"
+              fontSize={12}
+              fontWeight="500"
+              tickLine={false}
+              axisLine={{ stroke: '#cbd5e1', strokeWidth: 1 }}
+            />
+            <YAxis
+              stroke="#64748b"
+              fontSize={12}
+              fontWeight="500"
+              tickLine={false}
+              axisLine={{ stroke: '#cbd5e1', strokeWidth: 1 }}
+              tickFormatter={value => `${(Number(value) * 1000000).toLocaleString('vi-VN')}`}
+              width={120}
+            />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                border: 'none',
+                borderRadius: '12px',
+                boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
+                padding: '12px',
+              }}
+              labelStyle={{
+                color: '#1f2937',
+                fontWeight: '600',
+                fontSize: '14px',
+                marginBottom: '4px',
+              }}
+              formatter={(value: number, name: string, props: any) => {
+                const { payload } = props;
+                const formattedValue = (value * 1000000).toLocaleString('vi-VN');
+                const formattedTarget = (payload.target * 1000000).toLocaleString('vi-VN');
+                if (name === 'revenue') {
+                  return [
+                    <div key="tooltip-content" className="space-y-1">
+                      <div>
+                        <span className="text-[#151D48] text-[16px] font-semibold">{`${formattedValue} VND`}</span>
+                        <span className="block font-medium text-blue-600">💰 Doanh thu</span>
+                      </div>
+                      <div className="pt-1 border-t border-gray-200">
+                        <span className="text-[14px] font-medium text-green-600">
+                          🎯 KPI:
+                          <br />
+                          {`${formattedTarget} VND`}
+                        </span>
+                      </div>
+                    </div>,
+                    null,
+                  ];
+                }
+                return null;
+              }}
+              labelFormatter={label => `📅 ${label}`}
+            />
+            <Line
+              type="monotone"
+              dataKey="target"
+              stroke="#10b981"
+              strokeWidth={3}
+              strokeDasharray="8 4"
+              dot={false}
+              activeDot={{ r: 6, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }}
+              name="target"
+            />
+            <Bar
+              dataKey="revenue"
+              fill="url(#barGradient)"
+              radius={[4, 4, 0, 0]}
+              stroke="#3b82f6"
+              strokeWidth={1}
+              name="revenue"
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
+        <div className="absolute bottom-4 left-6 flex items-center space-x-6 bg-white/90 px-4 py-2 rounded-full shadow-md backdrop-blur-sm">
+          <div className="flex items-center space-x-2">
+            <div className="w-3 h-3 bg-blue-500 rounded" />
+            <span className="text-xs font-semibold text-gray-700">Doanh thu</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div
+              className="w-6 h-0.5 bg-green-500 rounded"
+              style={{
+                borderStyle: 'dashed',
+                borderTop: '2px dashed #10b981',
+                backgroundColor: 'transparent',
+              }}
+            />
+            <span className="text-xs font-semibold text-gray-700">KPI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <CustomRangeDialog
+      open={isDialogOpen}
+      onOpenChange={setIsDialogOpen}
+      onApply={(range) => {
+        if (range.from && range.to) {
+          selectCustomDate(range.from, range.to);
+        }
+      }}
+    />
+  </div>
+);
