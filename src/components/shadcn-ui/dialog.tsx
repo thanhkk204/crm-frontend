@@ -22,9 +22,10 @@ const DialogClose = DialogPrimitive.Close;
 
 type NonModalDialogProps = {
   hiddenOverlay?: boolean;
+  disabled?: boolean;
 } & React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
 
-const NonModalDialog = ({ children, defaultOpen, onOpenChange, open, hiddenOverlay, ...props }: NonModalDialogProps) => {
+const NonModalDialog = ({ children, defaultOpen, onOpenChange, open, hiddenOverlay, disabled, ...props }: NonModalDialogProps) => {
   const newOpen = open ?? !!defaultOpen;
   return (
     <DialogPrimitive.Root
@@ -39,8 +40,8 @@ const NonModalDialog = ({ children, defaultOpen, onOpenChange, open, hiddenOverl
       {newOpen && !hiddenOverlay && (
         <Portal>
           <div
-            onClick={() => onOpenChange?.(false)}
-            data-state={open ? 'open' : 'closed'}
+            onClick={() => !disabled && onOpenChange?.(false)}
+            data-state={newOpen ? 'open' : 'closed'}
             className="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
           >
           </div>

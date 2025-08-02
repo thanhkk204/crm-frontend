@@ -2,7 +2,6 @@
 'use client';
 import type { DepartmentRow } from '@/components/core-ui/card-department';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
-import type { TeamTableRow } from '@/configs/columns/settings';
 import { CardDepartment } from '@/components/core-ui/card-department';
 import UserCard from '@/components/core-ui/user-card';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
@@ -14,9 +13,10 @@ import { Card } from '@/components/shadcn-ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
 import BadgeStatus from '@/components/ui/badge-status';
-import { columnTableEmployee, columnTableTeam } from '@/configs/columns/settings';
+import { columnTableEmployee } from '@/configs/columns/settings';
 import { IconDownload, IconFilter, IconPlus } from '@tabler/icons-react';
 import CompanyProduct from './company/company-product';
+import CompanyTeam from './company/company-team';
 
 const stats: StatisticsCardProps[] = [
   { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
@@ -149,36 +149,6 @@ export const employeeFakeData = [
     performance: 78,
     status: { label: 'Thử việc', color: 'yellow' },
     actions: {},
-  },
-];
-
-export const teamFakeData: TeamTableRow[] = [
-  {
-    name: 'Sales Team A',
-    description: 'Nhóm bán hàng khu vực miền Bắc',
-    department: 'Phòng Kinh doanh',
-    leader: 'Nguyễn Văn An',
-    members: 4,
-    status: { label: 'Hoạt động', color: 'green' },
-    createdAt: '15/1/2022',
-  },
-  {
-    name: 'Sales Team B',
-    description: 'Nhóm bán hàng khu vực miền Nam',
-    department: 'Phòng Kinh doanh',
-    leader: 'Trần Thị Bình',
-    members: 4,
-    status: { label: 'Hoạt động', color: 'green' },
-    createdAt: '1/2/2022',
-  },
-  {
-    name: 'Marketing Team',
-    description: 'Nhóm marketing tổng thể',
-    department: 'Phòng Marketing',
-    leader: 'Lê Minh Chánh',
-    members: 4,
-    status: { label: 'Hoạt động', color: 'green' },
-    createdAt: '1/3/2022',
   },
 ];
 
@@ -368,26 +338,7 @@ const CompanyPage = () => {
           </div>
         </TabsContent>
         <TabsContent value="team" className="space-y-5">
-          <TitleWithDescription
-            title="Quản lý team"
-            description="Quản lý các team và nhóm làm việc"
-            className="flex items-center justify-between gap-5"
-            classNameTitle="text-base"
-          >
-            <div className="flex items-center gap-5">
-              <Button>
-                <IconPlus size={16} />
-                Tạo team mới
-              </Button>
-            </div>
-          </TitleWithDescription>
-
-          <ReactTableGridCustom
-            data={teamFakeData}
-            columns={columnTableTeam()}
-            total={teamFakeData?.length}
-          />
-
+          <CompanyTeam />
         </TabsContent>
         <TabsContent value="product" className="space-y-5">
           <CompanyProduct />

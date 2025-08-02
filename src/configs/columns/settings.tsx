@@ -2,15 +2,17 @@
 import type { RolePermissionRow } from '@/app/[locale]/(protected)/settings-news/components/role-page';
 import type { AccountRow } from '@/app/[locale]/(protected)/settings-news/components/user-page';
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type { GetConfigVariablesGroupedQuery } from '@/generated/graphql';
+import type { FindManyTeamQuery, GetConfigVariablesGroupedQuery } from '@/generated/graphql';
+
 import UserCard from '@/components/core-ui/user-card';
+
 import ProgressBar from '@/components/design/progress-bar';
-
 import TextDescription from '@/components/design/text-description';
-
 import BadgeStatus from '@/components/ui/badge-status';
 import { sliceString } from '@/utils/clients/functions';
-import { Eye, MoreHorizontal, Pencil, Trash2, Users } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
+
+export type TeamTableRow = NonNullable<NonNullable<FindManyTeamQuery['teams']>['edges']>[number];
 
 export const adminPanelColumns = (): TColumnsTable<GetConfigVariablesGroupedQuery['getConfigVariablesGrouped']['groups'][number]['variables'][number]> => {
   return [
@@ -87,74 +89,6 @@ export const columnTableEmployee = (): TColumnsTable<any> => [
     renderCell: ({ row: { status: { label, color } } }) => {
       return <BadgeStatus className="w-fit" color={color}>{label}</BadgeStatus>;
     },
-  },
-];
-
-export type TeamTableRow = {
-  name: string;
-  description: string;
-  department: string;
-  leader: string;
-  members: number;
-  status: { label: string; color: string };
-  createdAt: string;
-};
-
-export const columnTableTeam = (): TColumnsTable<TeamTableRow> => [
-  {
-    key: 'name',
-    name: 'Tên team',
-    renderCell: ({ row: { name, description } }) => (
-      <div className="flex flex-col">
-        <span className="font-medium text-sm">{name}</span>
-        <span className="text-xs text-muted-foreground">{description}</span>
-      </div>
-    ),
-  },
-  {
-    key: 'department',
-    name: 'Phòng ban',
-  },
-  {
-    key: 'leader',
-    name: 'Team leader',
-  },
-  {
-    key: 'members',
-    name: 'Thành viên',
-    renderCell: ({ row: { members } }) => (
-      <div className="flex items-center gap-1">
-        <Users size={16} className="text-muted-foreground" />
-        <span>
-          {members}
-          {' '}
-          người
-        </span>
-      </div>
-    ),
-  },
-  {
-    key: 'status',
-    name: 'Trạng thái',
-    renderCell: ({ row: { status } }) => (
-      <BadgeStatus className="w-fit" color={status.color as any}>{status.label}</BadgeStatus>
-    ),
-  },
-  {
-    key: 'createdAt',
-    name: 'Ngày tạo',
-  },
-  {
-    key: 'actions',
-    name: 'Thao tác',
-    width: 80,
-    renderCell: () => (
-      <div className="flex items-center gap-2 text-muted-foreground">
-        <Eye size={16} className="cursor-pointer hover:text-primary" />
-        <Pencil size={16} className="cursor-pointer hover:text-primary" />
-        <Trash2 size={16} className="cursor-pointer hover:text-destructive" />
-      </div>
-    ),
   },
 ];
 

@@ -43,7 +43,7 @@ export const CardProduct = ({
       </div>
 
       {!isSkeleton && (
-        <DropdownMenu>
+        <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <div>
               <HoverItem className="p-1 rounded-md">

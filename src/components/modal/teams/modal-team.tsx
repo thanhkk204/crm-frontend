@@ -1,0 +1,137 @@
+import type { CreateTeamInput, Team } from '@/generated/graphql';
+import type { IModalDefaultProps } from '@/types/default';
+import type { FC } from 'react';
+import { SelectField } from '@/components/custom-fields/select-field';
+import { InputField } from '@/components/custom-fields/text-field/input-field';
+import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
+import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import { useCreateOneTeamMutation, useUpdateOneTeamMutation } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { useCallback, useEffect, useId } from 'react';
+import { toast } from 'sonner';
+
+type ModalTeamProps = {
+  onReload?: () => void;
+  team?: Team;
+} & IModalDefaultProps;
+
+const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
+  const formId = useId();
+  const [createOneTeam, { loading: loadingCreate }] = useCreateOneTeamMutation();
+  const [updateOneTeam, { loading: loadingUpdate }] = useUpdateOneTeamMutation();
+  const isLoading = loadingCreate || loadingUpdate;
+  const isUpdate = !!team;
+
+  const formik = useFormik<CreateTeamInput>({
+    initialValues: {
+      name: '',
+      description: '',
+      departmentId: '',
+      teamLeaderId: '',
+    },
+    onSubmit: (values, { resetForm }) => {
+      const onCompleted = (isUpdate: boolean) => {
+        onClose?.();
+        resetForm();
+        toast.success(isUpdate ? 'Cập nhật team thành công' : 'Thêm team thành công');
+        onReload?.();
+      };
+
+      if (team) {
+        updateOneTeam({
+          variables: {
+            input: values,
+            updateOneTeamId: team.id,
+          },
+          onCompleted: () => onCompleted(true),
+        });
+        return;
+      }
+
+      createOneTeam({
+        variables: {
+          input: values,
+        },
+        onCompleted: () => onCompleted(false),
+      });
+    },
+  });
+
+  const handleClose = useCallback(() => {
+    onClose?.();
+    formik?.resetForm();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onClose]);
+
+  useEffect(() => {
+    if (team && open) {
+      formik.setValues({
+        name: team.name ?? '',
+        description: team.description ?? '',
+        departmentId: team.departmentId ?? '',
+        teamLeaderId: team.teamLeadId ?? '',
+      });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [team, open]);
+
+  return (
+    <Dialog open={open} onOpenChange={isLoading ? undefined : handleClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            {isUpdate ? 'Chinh sửa' : 'Thêm mới'}
+            {' '}
+            team mới
+          </DialogTitle>
+        </DialogHeader>
+
+        <DialogBody>
+          <form id={formId} onSubmit={formik?.handleSubmit} className="space-y-5">
+            <InputField
+              name="name"
+              placeholder="Nhập tên team"
+              label="Tên team"
+              formik={formik}
+              required
+            />
+
+            <div className="grid grid-cols-2 gap-5">
+              <SelectField
+                name="departmentId"
+                label="Phòng ban"
+                placeholder="Chọn phòng ban"
+                options={[]}
+                formik={formik}
+              />
+
+              <SelectField
+                name="teamLeaderId"
+                label="Trưởng nhóm"
+                placeholder="Chọn trưởng nhóm"
+                options={[]}
+                formik={formik}
+              />
+            </div>
+
+            <TextAreaField
+              name="description"
+              placeholder="Nhập mô tả team"
+              label="Mô tả team"
+              formik={formik}
+            />
+          </form>
+        </DialogBody>
+
+        <DialogControl
+          formId={formId}
+          handleClose={handleClose}
+          isLoading={isLoading}
+          isUpdateText={isUpdate}
+        />
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default ModalTeam;
