@@ -29,6 +29,9 @@ type EmployeeActionsPopoverProps = {
   onChangeStatus?: (employee: any) => void;
   onUpdateOfficialDate?: (employee: any) => void;
   onAdjustSalary?: (employee: any) => void;
+  // Loading states for individual operations
+  isDeleting?: boolean;
+  isUpdating?: boolean;
 };
 
 const EmployeeActionsPopover = ({
@@ -41,6 +44,8 @@ const EmployeeActionsPopover = ({
   onChangeStatus,
   onUpdateOfficialDate,
   onAdjustSalary,
+  isDeleting = false,
+  isUpdating = false,
 }: EmployeeActionsPopoverProps) => {
   const [open, setOpen] = useState(false);
 
@@ -70,6 +75,7 @@ const EmployeeActionsPopover = ({
           </div>
 
           <button
+            type="button"
             onClick={() => handleAction(() => onViewDetails?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -78,11 +84,28 @@ const EmployeeActionsPopover = ({
           </button>
 
           <button
+            type="button"
             onClick={() => handleAction(() => onEdit?.(employee))}
-            className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+            disabled={isUpdating || isDeleting}
+            className={`flex items-center w-full px-3 py-2 text-sm transition-colors ${
+              isUpdating || isDeleting
+                ? 'text-gray-400 cursor-not-allowed bg-gray-50'
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
           >
-            <IconEdit size={16} className="mr-3 text-gray-500" />
-            Chỉnh sửa
+            {isUpdating
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-400 mr-3"></div>
+                    Đang cập nhật...
+                  </>
+                )
+              : (
+                  <>
+                    <IconEdit size={16} className="mr-3 text-gray-500" />
+                    Chỉnh sửa
+                  </>
+                )}
           </button>
 
           {/* Divider */}
@@ -146,11 +169,28 @@ const EmployeeActionsPopover = ({
           </div>
 
           <button
+            type="button"
             onClick={() => handleAction(() => onDelete?.(employee))}
-            className="flex items-center w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+            disabled={isDeleting || isUpdating}
+            className={`flex items-center w-full px-3 py-2 text-sm transition-colors ${
+              isDeleting || isUpdating
+                ? 'text-gray-400 cursor-not-allowed bg-gray-50'
+                : 'text-red-600 hover:bg-red-50'
+            }`}
           >
-            <IconTrash size={16} className="mr-3 text-red-500" />
-            Xóa nhân viên
+            {isDeleting
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-red-400 mr-3"></div>
+                    Đang xóa...
+                  </>
+                )
+              : (
+                  <>
+                    <IconTrash size={16} className="mr-3 text-red-500" />
+                    Xóa nhân viên
+                  </>
+                )}
           </button>
         </div>
       </PopoverContent>

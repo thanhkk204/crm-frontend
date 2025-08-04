@@ -50,6 +50,7 @@ const EmployeeManagement = () => {
     createEmployee,
     isDialogOpen,
     setIsDialogOpen,
+    loading: createLoading,
   } = useCreateEmployee(() => {
     // Refetch employees list after successful creation
     refetch();
@@ -58,6 +59,7 @@ const EmployeeManagement = () => {
   // Use the update employee hook
   const {
     updateEmployee,
+    loading: updateLoading,
   } = useEmployeeUpdate(() => {
     // Refetch employees list after successful update
     refetch();
@@ -155,9 +157,23 @@ const EmployeeManagement = () => {
             Xuất danh sách
           </Button>
 
-          <Button onClick={handleCreateEmployee}>
-            <IconPlus size={16} />
-            Thêm mới nhân viên
+          <Button
+            onClick={handleCreateEmployee}
+            disabled={createLoading || updateLoading}
+          >
+            {createLoading
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                    Đang thêm...
+                  </>
+                )
+              : (
+                  <>
+                    <IconPlus size={16} />
+                    Thêm mới nhân viên
+                  </>
+                )}
           </Button>
         </div>
       </TitleWithDescription>
@@ -202,6 +218,7 @@ const EmployeeManagement = () => {
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
         onSubmit={handleFormSubmit}
+        loading={editMode === 'create' ? createLoading : updateLoading}
         employee={selectedEmployee}
         mode={editMode}
       />
