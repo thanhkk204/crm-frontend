@@ -10,7 +10,7 @@ import { useCallback, useId, useMemo } from 'react';
 import { Button } from '../shadcn-ui/button';
 import ImageCustom from '../ui/image-custom';
 
-type ImageUploadFieldProps = Pick<IUseUploadField, 'changeFile' | 'handleAfterRemove'> & {
+export type ImageUploadFieldProps = Pick<IUseUploadField, 'changeFile' | 'handleAfterRemove'> & {
   thumbnailUrl?: string;
   accept?: string;
   imageSupport?: ReactNode;
