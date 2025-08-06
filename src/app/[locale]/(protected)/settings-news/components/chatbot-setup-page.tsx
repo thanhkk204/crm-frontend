@@ -1,5 +1,6 @@
 'use client';
 import TitleWithDescription from '@/components/design/title-with-description';
+import ChatbotAgentPage from './chatbot-setup/chatbot-agent-page';
 import ChatbotKnowledgePage from './chatbot-setup/chatbot-knowledge-page';
 import ChatbotModelPage from './chatbot-setup/chatbot-model-page';
 import ChatbotProvidersPage from './chatbot-setup/chatbot-providers-page';
@@ -16,6 +17,7 @@ const ChatbotSetupPage = () => {
         <ChatbotProvidersPage />
         <ChatbotModelPage />
         <ChatbotKnowledgePage />
+        <ChatbotAgentPage />
       </div>
 
     </TitleWithDescription>

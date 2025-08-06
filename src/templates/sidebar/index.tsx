@@ -1,21 +1,16 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
 import type { View } from '@/generated/graphql';
 import type { ISidebar } from '@/types/sidebar';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { Switch } from '@/components/shadcn-ui/switch';
 import Logo from '@/components/ui/logo';
-import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { useViews } from '@/contexts/views-provider';
-import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites';
-import { useSortedObjectMetadataItems } from '@/hooks/object-metadata/use-sorted-object-metadata-items';
 import { cn } from '@/utils/cn';
-import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
 import { Fragment, useCallback, useMemo, useState } from 'react';
@@ -26,9 +21,9 @@ import SidebarItem from './sidebar-item';
 const Sidebar = () => {
   const { handleToggle, isCollapsed, size } = useSidebarToggle();
   const { handleFindObjItems } = useObjectItemsProvider();
-  const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
+  // const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
   const [isShowAdvanced, setIsShowAdvanced] = useState(false);
-  const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
+  // const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
   const { handleFilterViewByObjectItem } = useViews();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
@@ -72,20 +67,20 @@ const Sidebar = () => {
     });
   }, [isShowAdvanced, handleFindObjItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
 
-  const dynamicConfigSidebar = useMemo(() => {
-    return objectMetadataItemsForNavigationItems?.map((objectItem): ISidebar => {
-      const labelPlural = objectItem?.labelPlural;
-      const strIcon = objectItem?.icon as keyof typeof SidebarIconMapping;
-      const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, objectItem?.namePlural));
-      const viewChildren = handleFilterViewByObjectItem(objectItem?.id) ?? [];
-      return {
-        title: labelPlural,
-        icon: strIcon,
-        path,
-        children: renderDynamicSidebar(viewChildren, path),
-      };
-    });
-  }, [objectMetadataItemsForNavigationItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
+  // const dynamicConfigSidebar = useMemo(() => {
+  //   return objectMetadataItemsForNavigationItems?.map((objectItem): ISidebar => {
+  //     const labelPlural = objectItem?.labelPlural;
+  //     const strIcon = objectItem?.icon as keyof typeof SidebarIconMapping;
+  //     const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, objectItem?.namePlural));
+  //     const viewChildren = handleFilterViewByObjectItem(objectItem?.id) ?? [];
+  //     return {
+  //       title: labelPlural,
+  //       icon: strIcon,
+  //       path,
+  //       children: renderDynamicSidebar(viewChildren, path),
+  //     };
+  //   });
+  // }, [objectMetadataItemsForNavigationItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
 
   const currentActiveSidebar = useMemo(
     () =>
@@ -145,7 +140,7 @@ const Sidebar = () => {
                 </div>
               </div>
             )} */}
-            {([...filteredConfigSidebar, ...dynamicConfigSidebar])?.map((side, index) => {
+            {([...filteredConfigSidebar])?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;

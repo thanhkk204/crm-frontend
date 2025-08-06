@@ -72,7 +72,7 @@ export function ChatbotButton({ onClick, unreadCount, isMinimized, isAnimating, 
         >
           {/* Icon with rotation animation */}
           <div className={cn('transition-transform duration-300 ease-in-out', isAnimating && 'rotate-180')}>
-            <MessageCircle className="h-7 w-7 text-white" />
+            <MessageCircle size={30} className="text-white !size-7" />
           </div>
 
           {/* Ripple effect on click */}

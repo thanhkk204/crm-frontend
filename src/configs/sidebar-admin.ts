@@ -48,84 +48,84 @@ const configSidebar: ISidebar[] = [
   },
 
   {
-    title: 'Cài đặt mới',
+    title: 'Cài đặt',
     icon: 'IconSettings',
     path: routerPath.settings,
   },
 
-  {
-    title: 'pages.settings',
-    icon: 'IconSettings',
-    children: [
-      {
-        title: 'Profile',
-        path: routerPath.settingsProfile,
-      },
+  // {
+  //   title: 'pages.settings',
+  //   icon: 'IconSettings',
+  //   children: [
+  //     {
+  //       title: 'Profile',
+  //       path: routerPath.settingsProfile,
+  //     },
 
-      {
-        title: 'Experience',
-        path: routerPath.settingsExperience,
-      },
+  //     {
+  //       title: 'Experience',
+  //       path: routerPath.settingsExperience,
+  //     },
 
-      {
-        title: 'Accounts',
-        path: routerPath.settingsAccounts,
-      },
+  //     {
+  //       title: 'Accounts',
+  //       path: routerPath.settingsAccounts,
+  //     },
 
-      {
-        title: 'General',
-        path: routerPath.settingsWorkspace,
-      },
+  //     {
+  //       title: 'General',
+  //       path: routerPath.settingsWorkspace,
+  //     },
 
-      {
-        title: 'Members',
-        path: routerPath.settingsWorkspaceMembers,
-      },
+  //     {
+  //       title: 'Members',
+  //       path: routerPath.settingsWorkspaceMembers,
+  //     },
 
-      {
-        title: 'Roles',
-        path: routerPath.settingsRoles,
-      },
+  //     {
+  //       title: 'Roles',
+  //       path: routerPath.settingsRoles,
+  //     },
 
-      {
-        title: 'Data model',
-        path: routerPath.settingsObjects,
-      },
+  //     {
+  //       title: 'Data model',
+  //       path: routerPath.settingsObjects,
+  //     },
 
-      {
-        title: 'Integrations',
-        path: routerPath.settingsIntegrations,
-      },
+  //     {
+  //       title: 'Integrations',
+  //       path: routerPath.settingsIntegrations,
+  //     },
 
-      {
-        title: 'Admin Panel',
-        path: routerPath.settingsAdminPanel,
-      },
+  //     {
+  //       title: 'Admin Panel',
+  //       path: routerPath.settingsAdminPanel,
+  //     },
 
-      {
-        title: 'Lab',
-        path: routerPath.settingsLab,
-      },
+  //     {
+  //       title: 'Lab',
+  //       path: routerPath.settingsLab,
+  //     },
 
-      {
-        title: 'Security',
-        path: routerPath.settingsSecurity,
-        isAdvanced: true,
-      },
+  //     {
+  //       title: 'Security',
+  //       path: routerPath.settingsSecurity,
+  //       isAdvanced: true,
+  //     },
 
-      {
-        title: 'API',
-        path: routerPath.settingsAPIs,
-        isAdvanced: true,
-      },
+  //     {
+  //       title: 'API',
+  //       path: routerPath.settingsAPIs,
+  //       isAdvanced: true,
+  //     },
 
-      {
-        title: 'Webhooks',
-        path: routerPath.settingWebhooks,
-        isAdvanced: true,
-      },
-    ],
-  },
+  //     {
+  //       title: 'Webhooks',
+  //       path: routerPath.settingWebhooks,
+  //       isAdvanced: true,
+  //     },
+  //   ],
+  // },
 ];
 
 export default configSidebar;

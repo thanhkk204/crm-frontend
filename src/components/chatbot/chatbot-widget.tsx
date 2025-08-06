@@ -39,6 +39,10 @@ export function ChatbotWidget() {
   };
 
   useEffect(() => {
+    if (mounted) {
+      return;
+    }
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setMounted(true);
 
     // Add keyboard shortcut
@@ -51,6 +55,7 @@ export function ChatbotWidget() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleClose = async () => {

@@ -1,29 +1,50 @@
+import type { AiModel, AiModelCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import SelectScrollChatbotProvider from '@/components/selects-scroll/select-scroll-chatbot-provider';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { useCreateAiModelMutation } from '@/generated/graphql';
+import { useCreateAiModelMutation, useUpdateAiModelMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
-import { useCallback, useId } from 'react';
+import { useCallback, useEffect, useId } from 'react';
+import { toast } from 'sonner';
 
 type ModalConfigProviderProps = {
   onReload?: () => void;
+  model?: AiModel;
 } & IModalDefaultProps;
 
-const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReload }) => {
+const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReload, model }) => {
   const formId = useId();
   const [createAiModel, { loading: loadingCreate }] = useCreateAiModelMutation();
-  const isLoading = loadingCreate;
+  const [updateAiModel, { loading: loadingUpdate }] = useUpdateAiModelMutation();
+  const isLoading = loadingCreate || loadingUpdate;
 
-  const formik = useFormik({
+  const formik = useFormik<AiModelCreateInput>({
     initialValues: {},
-    onSubmit: (values) => {
+    onSubmit: (values, { resetForm }) => {
+      if (model) {
+        updateAiModel({
+          variables: {
+            data: values,
+            updateAiModelId: model?.id,
+          },
+          onCompleted: () => {
+            onClose?.();
+            onReload?.();
+            resetForm();
+            toast.success('Thêm mới mô hình thành công');
+          },
+        });
+      }
+
       createAiModel({
         variables: { data: values },
         onCompleted: () => {
           onClose?.();
           onReload?.();
+          resetForm();
+          toast.success('Thêm mới mô hình thành công');
         },
       });
     },
@@ -34,6 +55,16 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
     formik?.resetForm();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
+
+  useEffect(() => {
+    if (model && open) {
+      formik?.setValues({
+        name: model?.name ?? '',
+        provider: model?.provider?.id ?? '',
+      });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [model, open]);
 
   return (
     <NonModalDialog open={open} onOpenChange={handleClose}>

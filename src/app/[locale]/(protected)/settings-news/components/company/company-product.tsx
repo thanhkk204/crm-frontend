@@ -1,6 +1,7 @@
 'use client';
 import type { Product } from '@/generated/graphql';
 import { CardProduct } from '@/components/core-ui/card-product';
+import EmtyCard from '@/components/core-ui/emty-card';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalProducts from '@/components/modal/products/modal-products';
 import { Button } from '@/components/shadcn-ui/button';
@@ -61,29 +62,36 @@ const CompanyProduct = () => {
         </div>
       </TitleWithDescription>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <RenderLoopChildren
-          loading={loading}
-          renderLoading={<CardProduct isSkeleton />}
-        >
-          {data?._findManyProduct?.map((product) => {
-            return (
-              <CardProduct
-                key={product?.id}
-                name={product?.name}
-                description={product?.description ?? ''}
-                price={(product?.price ?? 0)?.toString()}
-                category={product?.category ?? ''}
-                status={{
-                  color: 'green',
-                  label: 'Active',
-                }}
-                onDeleteAction={() => handleDelete(product?.id)}
-                onEditAction={() => handleForm(product as Product)}
-              />
-            );
-          })}
-        </RenderLoopChildren>
+      <div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <RenderLoopChildren
+            loading={loading}
+            renderLoading={<CardProduct isSkeleton />}
+          >
+            {data?._findManyProduct?.map((product) => {
+              return (
+                <CardProduct
+                  key={product?.id}
+                  name={product?.name}
+                  description={product?.description ?? ''}
+                  price={(product?.price ?? 0)?.toString()}
+                  category={product?.category ?? ''}
+                  status={{
+                    color: 'green',
+                    label: 'Active',
+                  }}
+                  onDeleteAction={() => handleDelete(product?.id)}
+                  onEditAction={() => handleForm(product as Product)}
+                />
+              );
+            })}
+
+          </RenderLoopChildren>
+
+        </div>
+        {(data?._findManyProduct ?? [])?.length <= 0 && !loading && (
+          <EmtyCard className="bg-white border shadow-sm" />
+        )}
       </div>
 
       <ModalProducts
