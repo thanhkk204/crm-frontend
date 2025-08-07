@@ -1,5 +1,6 @@
 import type { SelectFieldProps } from '@/components/custom-fields/select-field';
 import type { PropsWithChildren, RefAttributes, SVGProps } from 'react';
+import type { IOptionSelect } from './fields';
 
 export type AvatarType = 'squared' | 'rounded' | 'icon';
 
@@ -31,6 +32,10 @@ export type SelectScrollBaseProps<T extends boolean> = {
   enabled?: boolean;
   initData?: any[] | any;
 } & Omit<SelectFieldProps<T>, 'options'>;
+
+export type SelectScrollInitDataProps<T extends boolean> = {
+  onCompletedLoaded?: (data: IOptionSelect[]) => void;
+} & SelectScrollBaseProps<T>;
 
 export type uploadPayload<T> = {
   idToUpdate: string;

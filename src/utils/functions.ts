@@ -40,3 +40,27 @@ export const getInitials = (
 export const jointLabelOption = (...arg: any[]) => {
   return arg.filter(Boolean).join(' · ');
 };
+
+export const fixToJsonString = (str: string) => {
+  return str
+    .replace(/([,{]\s*)(\w+)\s*:/g, '$1"$2":') // Thêm dấu " quanh key
+    .replace(/,(\s*[}\]])/g, '$1'); // Xóa dấu phẩy thừa trước } hoặc ]
+};
+
+export function convertTextareaObjectToJson(raw: string): any | null {
+  try {
+    const wrapped = raw.trim().startsWith('{') ? raw : `{${raw}}`;
+
+    const fixed = wrapped
+      // Thêm dấu ngoặc kép quanh key
+      .replace(/([,{]\s*)(\w+)\s*:/g, '$1"$2":')
+      // Thêm dấu phẩy nếu thiếu
+      .replace(/(".*?"|\d+)[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*"?\w+":/g, match => match.replace(/\n/, ',\n'))
+      // Bỏ dấu phẩy thừa
+      .replace(/,(\s*[}\]])/g, '$1');
+
+    return JSON.parse(fixed);
+  } catch {
+    return null;
+  }
+}

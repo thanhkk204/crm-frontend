@@ -36,6 +36,7 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
             toast.success('Thêm mới mô hình thành công');
           },
         });
+        return;
       }
 
       createAiModel({
