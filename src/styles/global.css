@@ -136,3 +136,31 @@
 .padding_block_start--none {
   padding-block-start: 0 !important;
 }
+
+.jumping-dots span {
+  position: relative;
+  margin: auto;
+  animation: jump 1s infinite;
+  display: inline-block;
+}
+.jumping-dots .dot-1 {
+  animation-delay: 200ms;
+}
+.jumping-dots .dot-2 {
+  animation-delay: 400ms;
+}
+.jumping-dots .dot-3 {
+  animation-delay: 600ms;
+}
+
+@keyframes jump {
+  0% {
+    bottom: 0;
+  }
+  20% {
+    bottom: 5px;
+  }
+  40% {
+    bottom: 0;
+  }
+}

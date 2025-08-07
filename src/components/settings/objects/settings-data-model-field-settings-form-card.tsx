@@ -56,7 +56,7 @@ const previewableTypes = [
 ];
 
 const SettingsDataModelFieldSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem }) => {
-  const type = fieldMetadataItem?.type as any;
+  const type = fieldMetadataItem?.type as FieldMetadataType;
 
   if (!previewableTypes.includes(type)) {
     return null;

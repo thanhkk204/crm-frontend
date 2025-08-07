@@ -12,3 +12,5 @@ export const objConvertExtension = {
 export const imageSupportExtension = ['gif', 'png', 'jpeg', 'svg+xml', 'webp'];
 
 export const videoSupportExtension = ['mp4', 'webm', 'mpeg'];
+
+export const fileSupportExtension = ['pdf'];

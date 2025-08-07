@@ -1,7 +1,7 @@
 'use client';
 
 import type { TCheckFileErrorType, TCheckFuc, TCheckFucReturn, TCheckValidateFiles } from '@/types/fields';
-import { arrSizeString, imageSupportExtension, objConvertExtension, objMsgErrorFile, videoSupportExtension } from '@/configs/validate-file';
+import { arrSizeString, fileSupportExtension, imageSupportExtension, objConvertExtension, objMsgErrorFile, videoSupportExtension } from '@/configs/validate-file';
 
 export const sliceFile = (type: string) => type.split('/')[1];
 
@@ -123,6 +123,24 @@ export const renderMediaCheckFileError = (
   return [
     {
       values: [...videoSupportExtension, ...imageSupportExtension],
+      msg: objMsgErrorFile.typeFile,
+      checkFuc: validateCheckFileType,
+    },
+
+    {
+      values: valueSize,
+      msg: objMsgErrorFile.fileSize,
+      checkFuc: validateCheckSize,
+    },
+  ];
+};
+
+export const renderFileCheckFileError = (
+  valueSize: TCheckFileErrorType['values'] = 5,
+): TCheckFileErrorType[] => {
+  return [
+    {
+      values: fileSupportExtension,
       msg: objMsgErrorFile.typeFile,
       checkFuc: validateCheckFileType,
     },

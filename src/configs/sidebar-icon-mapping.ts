@@ -223,6 +223,7 @@ import {
   IconMap,
   IconMaximize,
   IconMessage,
+  IconMessageCircle2,
   IconMinus,
   IconMoneybag,
   IconMoodSmile,
@@ -677,4 +678,5 @@ export const SidebarIconMapping = {
   IconUsersGroup,
   IconChartBar,
   IconChartLine,
+  IconMessageCircle2,
 };

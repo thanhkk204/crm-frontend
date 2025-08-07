@@ -54,8 +54,8 @@ query findManyTask($limit: Int) {
           orderNumber
         }
         customer {
-          workPreference
-          performanceRating
+          // workPreference
+          // performanceRating
           jobTitle
           phones {
             primaryPhoneNumber

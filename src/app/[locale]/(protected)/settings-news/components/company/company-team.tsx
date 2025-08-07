@@ -1,6 +1,7 @@
 'use client';
 import type { Team } from '@/generated/graphql';
 import { CardTeam } from '@/components/core-ui/card-team';
+import EmtyCard from '@/components/core-ui/emty-card';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalTeam from '@/components/modal/teams/modal-team';
 import { Button } from '@/components/shadcn-ui/button';
@@ -73,6 +74,10 @@ const CompanyTeam = () => {
           })}
         </RenderLoopChildren>
       </div>
+
+      {(data?.teams?.edges ?? [])?.length <= 0 && !loading && (
+        <EmtyCard className="bg-white border shadow-sm" />
+      )}
 
       <ModalTeam
         open={isOpen}

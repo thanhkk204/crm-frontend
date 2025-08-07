@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Fragment } from 'react';
 
-type RenderLoopChildrenProps = {
+export type RenderLoopChildrenProps = {
   loading: boolean;
   children: React.ReactNode;
   renderLoading?: React.ReactNode;
