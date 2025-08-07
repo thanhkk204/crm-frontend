@@ -34,6 +34,10 @@ type EnhancedDepartmentCardProps = {
   onViewEmployees?: (department: any) => void;
   onAddEmployee?: (department: any) => void;
   onManageSettings?: (department: any) => void;
+  // Loading states for individual operations
+  isDeleting?: boolean;
+  isUpdating?: boolean;
+  isManagingEmployees?: boolean;
 };
 
 const EnhancedDepartmentCard = ({
@@ -53,6 +57,9 @@ const EnhancedDepartmentCard = ({
   onViewEmployees,
   onAddEmployee,
   onManageSettings,
+  isDeleting = false,
+  isUpdating = false,
+  isManagingEmployees = false,
 }: EnhancedDepartmentCardProps) => {
   const department = {
     id,
@@ -99,6 +106,9 @@ const EnhancedDepartmentCard = ({
               onViewEmployees={onViewEmployees}
               onAddEmployee={onAddEmployee}
               onManageSettings={onManageSettings}
+              isDeleting={isDeleting}
+              isUpdating={isUpdating}
+              isManagingEmployees={isManagingEmployees}
             />
           </div>
         </div>

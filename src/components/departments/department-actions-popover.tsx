@@ -23,6 +23,10 @@ type DepartmentActionsPopoverProps = {
   onViewEmployees?: (department: any) => void;
   onAddEmployee?: (department: any) => void;
   onManageSettings?: (department: any) => void;
+  // Loading states for individual operations
+  isDeleting?: boolean;
+  isUpdating?: boolean;
+  isManagingEmployees?: boolean;
 };
 
 const DepartmentActionsPopover = ({
@@ -31,6 +35,9 @@ const DepartmentActionsPopover = ({
   onEdit,
   onDelete,
   onAddEmployee,
+  isDeleting = false,
+  isUpdating = false,
+  isManagingEmployees = false,
 }: DepartmentActionsPopoverProps) => {
   const [open, setOpen] = useState(false);
 
@@ -60,6 +67,7 @@ const DepartmentActionsPopover = ({
           </div>
 
           <button
+            type="button"
             onClick={() => handleAction(() => onViewDetails?.(department))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -68,11 +76,28 @@ const DepartmentActionsPopover = ({
           </button>
 
           <button
+            type="button"
             onClick={() => handleAction(() => onEdit?.(department))}
-            className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+            disabled={isUpdating || isDeleting}
+            className={`flex items-center w-full px-3 py-2 text-sm transition-colors ${
+              isUpdating || isDeleting
+                ? 'text-gray-400 cursor-not-allowed bg-gray-50'
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
           >
-            <IconEdit size={16} className="mr-3 text-gray-500" />
-            Chỉnh sửa
+            {isUpdating
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-400 mr-3"></div>
+                    Đang cập nhật...
+                  </>
+                )
+              : (
+                  <>
+                    <IconEdit size={16} className="mr-3 text-gray-500" />
+                    Chỉnh sửa
+                  </>
+                )}
           </button>
 
           {/* Divider */}
@@ -85,11 +110,28 @@ const DepartmentActionsPopover = ({
             </p>
           </div>
           <button
+            type="button"
             onClick={() => handleAction(() => onAddEmployee?.(department))}
-            className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+            disabled={isManagingEmployees || isDeleting}
+            className={`flex items-center w-full px-3 py-2 text-sm transition-colors ${
+              isManagingEmployees || isDeleting
+                ? 'text-gray-400 cursor-not-allowed bg-gray-50'
+                : 'text-gray-700 hover:bg-gray-50'
+            }`}
           >
-            <IconUserPlus size={16} className="mr-3 text-gray-500" />
-            Thêm nhân viên
+            {isManagingEmployees
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-400 mr-3"></div>
+                    Đang xử lý...
+                  </>
+                )
+              : (
+                  <>
+                    <IconUserPlus size={16} className="mr-3 text-gray-500" />
+                    Thêm nhân viên
+                  </>
+                )}
           </button>
 
           {/* Divider */}
@@ -103,11 +145,28 @@ const DepartmentActionsPopover = ({
           </div>
 
           <button
+            type="button"
             onClick={() => handleAction(() => onDelete?.(department))}
-            className="flex items-center w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+            disabled={isDeleting || isUpdating}
+            className={`flex items-center w-full px-3 py-2 text-sm transition-colors ${
+              isDeleting || isUpdating
+                ? 'text-gray-400 cursor-not-allowed bg-gray-50'
+                : 'text-red-600 hover:bg-red-50'
+            }`}
           >
-            <IconTrash size={16} className="mr-3 text-red-500" />
-            Xóa phòng ban
+            {isDeleting
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-red-400 mr-3"></div>
+                    Đang xóa...
+                  </>
+                )
+              : (
+                  <>
+                    <IconTrash size={16} className="mr-3 text-red-500" />
+                    Xóa phòng ban
+                  </>
+                )}
           </button>
         </div>
       </PopoverContent>

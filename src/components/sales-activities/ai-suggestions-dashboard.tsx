@@ -103,6 +103,7 @@ const AISuggestionsDashboard = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
         {statCardsData.map((card, index) => (
           <StatCard
+            // eslint-disable-next-line react/no-array-index-key
             key={index}
             title={card.title}
             value={card.value}

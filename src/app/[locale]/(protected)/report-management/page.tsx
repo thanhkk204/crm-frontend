@@ -17,7 +17,7 @@ import { Tabs, TabsContent } from '@/components/shadcn-ui/tabs';
 import { useState } from 'react';
 
 export default function AnalyticsDashboard() {
-  const [activeTab, setActiveTab] = useState('customers');
+  const [activeTab, setActiveTab] = useState('overview');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20">
