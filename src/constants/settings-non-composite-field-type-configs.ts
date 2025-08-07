@@ -94,10 +94,10 @@ export const SETTINGS_NON_COMPOSITE_FIELD_TYPE_CONFIGS: SettingsNonCompositeFiel
       category: 'Advanced',
       exampleValue: ['value1', 'value2'],
     } as const satisfies SettingsFieldTypeConfig<FieldArrayValue>,
-    VECTOR: {
+    [FieldMetadataType.VECTOR]: {
       label: '',
       Icon: undefined,
       exampleValue: undefined,
-      category: 'Relation',
+      category: 'Basic',
     },
   };
