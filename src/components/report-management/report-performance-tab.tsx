@@ -1,12 +1,92 @@
+/* eslint-disable style/multiline-ternary */
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import BadgeStatus from '@/components/ui/badge-status';
+import { useFetchPerformanceReportLazyQuery } from '@/generated/graphql';
 import { DollarSign, Download, Eye, ShoppingCart, Target, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
+
+// Helper function to format currency
+const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat('vi-VN', {
+    style: 'currency',
+    currency: 'VND',
+  }).format(amount);
+};
+
+// Helper function to get date range based on period
+const getDateRange = (period: string) => {
+  const now = new Date();
+  const startDate = new Date();
+
+  switch (period) {
+    case 'week':
+      startDate.setDate(now.getDate() - 7);
+      break;
+    case 'month':
+      startDate.setMonth(now.getMonth() - 1);
+      break;
+    default:
+      startDate.setDate(now.getDate() - 7);
+  }
+
+  return {
+    startDate: startDate.toISOString(),
+    endDate: now.toISOString(),
+  };
+};
+
+// Loading skeleton component for metric cards
+const MetricCardSkeleton = () => (
+  <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm" data-testid="skeleton">
+    <CardContent className="p-6">
+      <div className="flex items-center justify-between">
+        <div className="space-y-2 flex-1">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-8 w-20" />
+        </div>
+        <Skeleton className="w-12 h-12 rounded-xl" />
+      </div>
+    </CardContent>
+  </Card>
+);
 
 export default function PerformanceReportTab() {
+  const [selectedPeriod, setSelectedPeriod] = useState('week');
+
+  // Initialize the lazy query
+  const [fetchPerformanceReport, { data, loading }] = useFetchPerformanceReportLazyQuery({
+    fetchPolicy: 'cache-and-network',
+    errorPolicy: 'all',
+    onError: (error) => {
+      console.error('Performance report fetch error:', error);
+      toast.error('Không thể tải dữ liệu báo cáo hiệu suất');
+    },
+  });
+
+  // Fetch data when component mounts or period changes
+  useEffect(() => {
+    const dateRange = getDateRange(selectedPeriod);
+    fetchPerformanceReport({
+      variables: {
+        range: dateRange,
+      },
+    });
+  }, [fetchPerformanceReport, selectedPeriod]);
+
+  // Extract data from the query result
+  const performanceData = data?.fetchPerformanceReport;
+
+  // Handle period change
+  const handlePeriodChange = (period: string) => {
+    setSelectedPeriod(period);
+  };
+
   return (
     <div className="p-6 space-y-8 mt-0">
       <div className="flex items-center justify-between">
@@ -15,7 +95,7 @@ export default function PerformanceReportTab() {
           <p className="text-slate-600">Đánh giá hiệu quả bán hàng của từng sales</p>
         </div>
         <div className="flex items-center space-x-3">
-          <Select defaultValue="week">
+          <Select value={selectedPeriod} onValueChange={handlePeriodChange}>
             <SelectTrigger className="w-36 border-slate-200 shadow-sm">
               <SelectValue />
             </SelectTrigger>
@@ -33,61 +113,89 @@ export default function PerformanceReportTab() {
 
       {/* Enhanced Performance Metrics */}
       <div className="grid grid-cols-4 gap-6">
-        <Card className="border-0 shadow-lg shadow-blue-500/10 bg-gradient-to-br from-white to-blue-50/30 hover:shadow-xl hover:shadow-blue-500/15 transition-all duration-300">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-slate-600">Tổng Lead được giao</p>
-                <p className="text-3xl font-bold text-blue-600">83</p>
+        {/* Lead Assigned Card */}
+        {loading ? (
+          <MetricCardSkeleton />
+        ) : (
+          <Card className="border-0 shadow-lg shadow-blue-500/10 bg-gradient-to-br from-white to-blue-50/30 hover:shadow-xl hover:shadow-blue-500/15 transition-all duration-300">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-slate-600">Tổng Lead được giao</p>
+                  <p className="text-3xl font-bold text-blue-600">
+                    {performanceData?.leadAssigned || 0}
+                  </p>
+                </div>
+                <div className="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg shadow-blue-500/25">
+                  <Users className="w-6 h-6 text-white" />
+                </div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg shadow-blue-500/25">
-                <Users className="w-6 h-6 text-white" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
 
-        <Card className="border-0 shadow-lg shadow-green-500/10 bg-gradient-to-br from-white to-green-50/30 hover:shadow-xl hover:shadow-green-500/15 transition-all duration-300">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-slate-600">Tổng đơn chốt</p>
-                <p className="text-3xl font-bold text-green-600">40</p>
+        {/* Order Count Card */}
+        {loading ? (
+          <MetricCardSkeleton />
+        ) : (
+          <Card className="border-0 shadow-lg shadow-green-500/10 bg-gradient-to-br from-white to-green-50/30 hover:shadow-xl hover:shadow-green-500/15 transition-all duration-300">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-slate-600">Tổng đơn chốt</p>
+                  <p className="text-3xl font-bold text-green-600">
+                    {performanceData?.orderCount || 0}
+                  </p>
+                </div>
+                <div className="p-3 bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg shadow-green-500/25">
+                  <ShoppingCart className="w-6 h-6 text-white" />
+                </div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg shadow-green-500/25">
-                <ShoppingCart className="w-6 h-6 text-white" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
 
-        <Card className="border-0 shadow-lg shadow-purple-500/10 bg-gradient-to-br from-white to-purple-50/30 hover:shadow-xl hover:shadow-purple-500/15 transition-all duration-300">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-slate-600">Tỷ lệ chốt TB</p>
-                <p className="text-3xl font-bold text-purple-600">49%</p>
+        {/* Conversion Rate Card */}
+        {loading ? (
+          <MetricCardSkeleton />
+        ) : (
+          <Card className="border-0 shadow-lg shadow-purple-500/10 bg-gradient-to-br from-white to-purple-50/30 hover:shadow-xl hover:shadow-purple-500/15 transition-all duration-300">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-slate-600">Tỷ lệ chốt TB</p>
+                  <p className="text-3xl font-bold text-purple-600">
+                    {performanceData?.currentConversionStatsPercentage ? `${performanceData.currentConversionStatsPercentage.toFixed(1)}%` : '0%'}
+                  </p>
+                </div>
+                <div className="p-3 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg shadow-purple-500/25">
+                  <Target className="w-6 h-6 text-white" />
+                </div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg shadow-purple-500/25">
-                <Target className="w-6 h-6 text-white" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
 
-        <Card className="border-0 shadow-lg shadow-orange-500/10 bg-gradient-to-br from-white to-orange-50/30 hover:shadow-xl hover:shadow-orange-500/15 transition-all duration-300">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-slate-600">Tổng doanh số</p>
-                <p className="text-3xl font-bold text-orange-600">305.000.000 đ</p>
+        {/* Revenue Card */}
+        {loading ? (
+          <MetricCardSkeleton />
+        ) : (
+          <Card className="border-0 shadow-lg shadow-orange-500/10 bg-gradient-to-br from-white to-orange-50/30 hover:shadow-xl hover:shadow-orange-500/15 transition-all duration-300">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="space-y-2">
+                  <p className="text-sm font-medium text-slate-600">Tổng doanh số</p>
+                  <p className="text-3xl font-bold text-orange-600">
+                    {performanceData?.revenue ? formatCurrency(performanceData.revenue) : '0 đ'}
+                  </p>
+                </div>
+                <div className="p-3 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl shadow-lg shadow-orange-500/25">
+                  <DollarSign className="w-6 h-6 text-white" />
+                </div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl shadow-lg shadow-orange-500/25">
-                <DollarSign className="w-6 h-6 text-white" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {/* Enhanced Sales Performance Table */}
