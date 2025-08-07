@@ -1,0 +1,132 @@
+'use client';
+import ButtonCustom from '@/components/core-ui/button-custom';
+import { SelectField } from '@/components/custom-fields/select-field';
+import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
+import TitleWithDescription from '@/components/design/title-with-description';
+import ModalTaskDetail from '@/components/modal/task/modal-task-detail';
+import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
+import SalesActivitiesKanban from '@/components/sales-activities/sales-activities-kanban';
+import { Button } from '@/components/shadcn-ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import { OBJECTS_HARD } from '@/constants/object';
+import { useConfirmModal } from '@/contexts/confirm-modal-provider';
+import { useInitModal } from '@/hooks/client/use-init-modal';
+import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
+import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
+import { useFindManyTask } from '@/services/client/object/use-find-many-task';
+import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
+import WorkListTable from './list/work-list-table';
+
+const WorkList = () => {
+  const { objectMetadataItem, records, loading, refetch } = useFindManyTask();
+  const { showConfirmModal } = useConfirmModal();
+
+  const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
+  const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
+  const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
+
+  const { handleOneRecord } = useDeleteOneOpportunities();
+
+  const handleDelete = useCallback((id: string) => {
+    showConfirmModal({
+      onSubmit(stopFetching) {
+        handleOneRecord(id, () => {
+          toast.success('Xóa công việc thành công');
+          refetch();
+          stopFetching();
+        });
+      },
+    });
+  }, [showConfirmModal, refetch, handleOneRecord]);
+
+  return (
+    <Tabs defaultValue="table" className="space-y-5">
+      <TitleWithDescription
+        title="Danh sách Công việc"
+        headingLevel="h3"
+        className="flex items-center gap-5"
+        classNameTitle="text-base"
+      >
+        <TabsList>
+          <TabsTrigger value="table" className="gap-1 items-center">
+            <IconTable size={18} />
+            Bảng
+          </TabsTrigger>
+          <TabsTrigger value="Kanban" className="gap-1 items-center">
+            <IconGrid3x3 size={18} />
+            Kanban
+          </TabsTrigger>
+        </TabsList>
+
+        <div className="ml-auto flex items-center gap-3 [&>*]:w-52">
+          <InputFilter className="bg-white" />
+          <SelectField options={[]} placeholder="Tất cả trạng thái" />
+          <SelectField options={[]} placeholder="Trung bình" />
+          <SelectField options={[]} placeholder="Tất cả nhân viên" />
+          <Button className="!w-fit" onClick={() => handleForm(undefined)}>
+            <IconPlus />
+            Thêm mới
+          </Button>
+        </div>
+      </TitleWithDescription>
+
+      <div className="bg-white p-4 rounded-lg space-y-2 border">
+        <TitleWithDescription
+          title="Chọn chế độ xem"
+          classNameTitle="text-base"
+          className="space-y-3"
+        >
+          <ButtonCustom
+            variant="outlineOpacity"
+            color="gray"
+            className="border-l-4"
+            opacity={10}
+          >
+            <IconTable size={20} />
+            <span>Tất cả</span>
+          </ButtonCustom>
+        </TitleWithDescription>
+      </div>
+
+      <TabsContent value="table">
+        <WorkListTable
+          data={records ?? []}
+          loading={loading}
+          fields={visibleFields}
+          objectMetadataItem={objectMetadataItem}
+          handleDelete={handleDelete}
+          handleFormView={handleFormView}
+          handleForm={handleForm}
+        />
+      </TabsContent>
+
+      <TabsContent value="Kanban">
+        <SalesActivitiesKanban
+          leads={records}
+          objectMetadataItem={objectMetadataItem}
+          view={view}
+          visibleFields={visibleFields}
+          reload={refetch}
+          nameSingular={OBJECTS_HARD.TASKS}
+          isLoading={loading}
+        />
+      </TabsContent>
+
+      <ModalWorkManagement
+        open={isOpen}
+        onClose={onClose}
+        reset={refetch}
+        data={values}
+      />
+
+      <ModalTaskDetail
+        open={isOpenView}
+        onClose={onCloseView}
+      />
+    </Tabs>
+  );
+};
+
+export default WorkList;

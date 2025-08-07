@@ -1,19 +1,20 @@
 'use client';
 
 import type { ObjectMetadataItem } from '@/types/graphql';
+import { SelectField } from '@/components/custom-fields/select-field';
+import { InputField } from '@/components/custom-fields/text-field/input-field';
+
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
-
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import { optionsViewType } from '@/configs/options/default';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
+
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
-import { IconLayoutKanban, IconTable } from '@tabler/icons-react';
 import { useState } from 'react';
-
 import { v4 as uuidv4 } from 'uuid';
 
 type CreateViewFormProps = {
@@ -114,36 +115,29 @@ const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormP
 
   return (
     <div className="grid gap-4">
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="viewName" className="text-right">
-          Name
-        </Label>
-        <Input id="viewName" value={viewName} onChange={e => setViewName(e.target.value)} className="col-span-3" />
+      <div className="flex items-end justify-center gap-1">
+        {/* <IconsPopover
+          selectedIconKey={formik?.values?.icon}
+          onChange={(iconKey) => {
+            formik?.setFieldValue('icon', iconKey);
+          }}
+        /> */}
+        <InputField
+          name="labelSingular"
+          value={viewName ?? ''}
+          placeholder="Singular"
+          className="h-8"
+          maxLength={63}
+          onChange={e => setViewName(e.target?.value ?? '')}
+        />
       </div>
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="viewType" className="text-right">
-          View type
-        </Label>
-        <Select value={viewType} onValueChange={setViewType}>
-          <SelectTrigger className="col-span-3">
-            <SelectValue placeholder="Select a view type" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="table">
-              <div className="flex items-center gap-2">
-                <IconTable size={16} />
-                Table
-              </div>
-            </SelectItem>
-            <SelectItem value="kanban">
-              <div className="flex items-center gap-2">
-                <IconLayoutKanban size={16} />
-                Kanban
-              </div>
-            </SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <SelectField
+        options={optionsViewType}
+        onChangeSelected={value => setViewType(value as string)}
+        placeholder="Select a view type"
+        label="View type"
+      />
+
       {viewType === 'kanban' && (
         <div className="grid grid-cols-4 items-center gap-4">
           <Label htmlFor="kanbanField" className="text-right">

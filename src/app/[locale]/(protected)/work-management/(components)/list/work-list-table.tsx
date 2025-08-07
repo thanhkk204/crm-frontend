@@ -1,0 +1,34 @@
+'use client';
+import type { IColumnTask } from '@/types/columns/task';
+import type { FC } from 'react';
+import ReactTableGridCustom from '@/components/react-table-grid-custom';
+import { columnTableTask } from '@/configs/columns/task';
+import { useMemo } from 'react';
+
+type WorkListTableProps = {
+  data?: any[];
+  loading?: boolean;
+} & Pick<IColumnTask, 'fields' | 'handleDelete' | 'objectMetadataItem' | 'handleFormView' | 'handleForm'>;
+
+const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMetadataItem, handleDelete, handleFormView, handleForm }) => {
+  const newColumnTableWorkManagement = useMemo(() => {
+    return columnTableTask({
+      fields,
+      objectMetadataItem,
+      handleDelete,
+      handleFormView,
+      handleForm,
+    });
+  }, [fields, objectMetadataItem, handleDelete, handleFormView, handleForm]);
+
+  return (
+    <ReactTableGridCustom
+      columns={newColumnTableWorkManagement}
+      data={data || []}
+      rowHeight={55}
+      fetching={loading}
+    />
+  );
+};
+
+export default WorkListTable;

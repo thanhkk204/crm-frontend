@@ -27,11 +27,22 @@ const PageExperience = () => {
       </HeadingForm>
 
       <HeadingForm title="Date and time" description="Configure how dates are displayed across the app" classNameContent="grid grid-cols-1 gap-5">
-        <SelectScrollTimezone selected={workspaceMember?.timeZone ?? ''} onChangeSelected={selected => handleMember('timeZone', selected as string)} />
+        <SelectScrollTimezone
+          selected={workspaceMember?.timeZone ?? ''}
+          onChangeSelected={selected => handleMember('timeZone', selected as string)}
+        />
 
-        <SelectScrollDateFormat timeZone={workspaceMember?.timeZone ?? ''} selected={workspaceMember?.dateFormat ?? ''} onChangeSelected={selected => handleMember('dateFormat', selected as string)} />
+        <SelectScrollDateFormat
+          timeZone={workspaceMember?.timeZone ?? ''}
+          selected={workspaceMember?.dateFormat ?? ''}
+          onChangeSelected={selected => handleMember('dateFormat', selected as string)}
+        />
 
-        <SelectScrollTimeFormat timeZone={workspaceMember?.timeZone ?? ''} selected={workspaceMember?.timeFormat ?? ''} onChangeSelected={selected => handleMember('timeFormat', selected as string)} />
+        <SelectScrollTimeFormat
+          timeZone={workspaceMember?.timeZone ?? ''}
+          selected={workspaceMember?.timeFormat ?? ''}
+          onChangeSelected={selected => handleMember('timeFormat', selected as string)}
+        />
       </HeadingForm>
 
       <HeadingForm title="Language" description="Select your preferred language">

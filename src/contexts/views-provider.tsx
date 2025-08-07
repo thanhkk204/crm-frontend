@@ -12,13 +12,17 @@ import { useObjectItemsProvider } from './object-items-provider';
 export type ViewsValues = {
   views: View[];
   handleFindViewByObjectItem: (objectId?: string) => View | undefined;
+  handleFilterViewByObjectItem: (objectId?: string) => View[] | undefined;
   refetch: (variables?: Partial<OperationVariables>) => void;
+  handleFindViewById: (viewId?: string) => View | undefined;
 };
 
 const ViewsContext = createContext<ViewsValues>({
   views: [],
   handleFindViewByObjectItem: () => undefined,
   refetch: () => {},
+  handleFilterViewByObjectItem: () => undefined,
+  handleFindViewById: () => undefined,
 });
 
 const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
@@ -47,9 +51,17 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
     return views?.find(view => view?.objectMetadataId === objectId);
   }, [views]);
 
+  const handleFindViewById = useCallback((viewId?: string) => {
+    return views?.find(view => view?.id === viewId);
+  }, [views]);
+
+  const handleFilterViewByObjectItem = useCallback((objectId?: string) => {
+    return views?.filter(view => view?.objectMetadataId === objectId).sort((a, b) => a.position - b.position);
+  }, [views]);
+
   const values = useMemo(() => {
-    return { views: views ?? [], handleFindViewByObjectItem, refetch };
-  }, [views, handleFindViewByObjectItem, refetch]);
+    return { views: views ?? [], handleFindViewByObjectItem, refetch, handleFilterViewByObjectItem, handleFindViewById };
+  }, [views, handleFindViewByObjectItem, refetch, handleFilterViewByObjectItem, handleFindViewById]);
 
   return (
     <ViewsContext value={values}>

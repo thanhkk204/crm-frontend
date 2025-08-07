@@ -1,5 +1,6 @@
 import type { DateFormat, TimeFormat } from '@/types/localization';
 import type { FieldDateMetadataSettings } from '@/types/record-fields/FieldMetadata';
+import type { Locale } from 'date-fns';
 import { FieldDateDisplayFormat } from '@/types/record-fields/FieldMetadata';
 import { formatDateISOStringToCustomUnicodeFormat } from '../date/format-date-iso-string-to-custom-unicode-format';
 import { formatDateISOStringToDateTime } from '../date/format-date-iso-string-to-date-time';
@@ -11,12 +12,14 @@ export const formatDateTimeString = ({
   dateFormat,
   timeFormat,
   dateFieldSettings,
+  localeCatalog,
 }: {
   timeZone: string;
   dateFormat: DateFormat;
   timeFormat: TimeFormat;
   value?: string | null;
   dateFieldSettings?: FieldDateMetadataSettings;
+  localeCatalog: Locale;
 }) => {
   if (!value) {
     return '';
@@ -24,26 +27,32 @@ export const formatDateTimeString = ({
 
   switch (dateFieldSettings?.displayFormat) {
     case FieldDateDisplayFormat.RELATIVE:
-      return formatDateISOStringToRelativeDate(value);
+      return formatDateISOStringToRelativeDate({
+        isoDate: value,
+        localeCatalog,
+      });
     case FieldDateDisplayFormat.USER_SETTINGS:
-      return formatDateISOStringToDateTime(
-        value,
+      return formatDateISOStringToDateTime({
+        date: value,
         timeZone,
         dateFormat,
         timeFormat,
-      );
+        localeCatalog,
+      });
     case FieldDateDisplayFormat.CUSTOM:
-      return formatDateISOStringToCustomUnicodeFormat(
-        value,
+      return formatDateISOStringToCustomUnicodeFormat({
+        date: value,
         timeZone,
-        dateFieldSettings.customUnicodeDateFormat,
-      );
+        dateFormat: dateFieldSettings.customUnicodeDateFormat,
+        localeCatalog,
+      });
     default:
-      return formatDateISOStringToDateTime(
-        value,
+      return formatDateISOStringToDateTime({
+        date: value,
         timeZone,
         dateFormat,
         timeFormat,
-      );
+        localeCatalog,
+      });
   }
 };

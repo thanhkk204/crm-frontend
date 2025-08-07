@@ -1,10 +1,10 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { isNonEmptyString } from '@sniptt/guards';
 import TextDisplay from '../display/text-display';
 
-const AddressFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue } } = useFieldObjectSettingProvider();
-
+const AddressFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  const defaultValue = fieldDefinition?.defaultValue;
   const content = [
     defaultValue?.addressStreet1,
     defaultValue?.addressStreet2,

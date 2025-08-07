@@ -1,8 +1,10 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { MultiSelectDisplay } from '../display/multi-select-display';
 
-export const MultiSelectFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue, metadata } } = useFieldObjectSettingProvider();
+export const MultiSelectFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  const defaultValue = fieldDefinition?.defaultValue;
+  const metadata = fieldDefinition?.metadata;
 
   const selectedOptions = defaultValue
     ? defaultValue?.filter((option: any) => {

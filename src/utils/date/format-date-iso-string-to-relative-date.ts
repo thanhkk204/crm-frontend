@@ -1,19 +1,33 @@
+import type { Locale } from 'date-fns';
 import {
   differenceInDays,
   formatDistance,
   isToday,
+  isTomorrow,
+  isYesterday,
   startOfDay,
 } from 'date-fns';
 
-export const formatDateISOStringToRelativeDate = (
-  isoDate: string,
+export const formatDateISOStringToRelativeDate = ({
+  isoDate,
   isDayMaximumPrecision = false,
-) => {
+  localeCatalog,
+}: {
+  isoDate: string;
+  isDayMaximumPrecision?: boolean;
+  localeCatalog: Locale;
+}) => {
   const now = new Date();
   const targetDate = new Date(isoDate);
 
   if (isDayMaximumPrecision && isToday(targetDate)) {
-    return 'Today';
+    return `Today`;
+  }
+  if (isDayMaximumPrecision && isYesterday(targetDate)) {
+    return `Yesterday`;
+  }
+  if (isDayMaximumPrecision && isTomorrow(targetDate)) {
+    return `Tomorrow`;
   }
 
   const isWithin24h = Math.abs(differenceInDays(targetDate, now)) < 1;
@@ -21,8 +35,12 @@ export const formatDateISOStringToRelativeDate = (
   if (isDayMaximumPrecision || !isWithin24h) {
     return formatDistance(startOfDay(targetDate), startOfDay(now), {
       addSuffix: true,
+      locale: localeCatalog,
     });
   }
 
-  return formatDistance(targetDate, now, { addSuffix: true });
+  return formatDistance(targetDate, now, {
+    addSuffix: true,
+    locale: localeCatalog,
+  });
 };

@@ -1,12 +1,11 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { getFirstNonEmptyLineOfRichText } from '@/utils/fields/get-first-non-empty-line-of-rich-text';
 
-export const RichTextFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue } } = useFieldObjectSettingProvider();
-
+export const RichTextFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
   return (
     <div>
-      <span>{getFirstNonEmptyLineOfRichText(defaultValue)}</span>
+      <span>{getFirstNonEmptyLineOfRichText(fieldDefinition?.defaultValue)}</span>
     </div>
   );
 };

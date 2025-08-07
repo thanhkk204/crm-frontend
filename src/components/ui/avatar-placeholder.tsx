@@ -1,6 +1,7 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
 import { cn } from '@/utils/cn';
+import { getInitials } from '@/utils/functions';
 import { stringToHslColor } from '@/utils/string-to-hsl-color';
 import { cva } from 'class-variance-authority';
 import { useMemo } from 'react';
@@ -26,19 +27,20 @@ type AvatarPlaceholderProps = {
   name?: string;
   color?: string;
   placeholderColorSeed?: string;
+  limit?: number;
 } & VariantProps<typeof avatarPlaceholderVariants> & HTMLAttributes<HTMLDivElement>;
 
-const AvatarPlaceholder: FC<AvatarPlaceholderProps> = ({ name, className, size, placeholderColorSeed, color, style, ...props }) => {
+const AvatarPlaceholder: FC<AvatarPlaceholderProps> = ({ name, className, size, placeholderColorSeed, color, style, limit = 1, ...props }) => {
   const fixedColor = color || stringToHslColor(placeholderColorSeed ?? '', 75, 25);
   const fixedBackgroundColor = color || stringToHslColor(placeholderColorSeed ?? '', 75, 85);
 
   const viewName = useMemo(() => {
-    return name?.trim()?.charAt(0);
-  }, [name]);
+    return getInitials(name ?? '', limit);
+  }, [name, limit]);
 
   return (
     <div
-      className={cn(avatarPlaceholderVariants({ className, size }))}
+      className={cn(avatarPlaceholderVariants({ className, size }), 'flex items-center justify-center')}
       style={{ color: fixedColor, backgroundColor: fixedBackgroundColor, ...(style || {}) }}
       {...props}
     >

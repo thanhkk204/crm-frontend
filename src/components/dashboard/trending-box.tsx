@@ -28,7 +28,6 @@ const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset, isBgNu
         {!isUp && <TrendingDown size={18} className="mr-1" />}
         {isUp && <TrendingUp size={18} className="mr-1" />}
         {value}
-        %
       </Badge>
     </div>
   );

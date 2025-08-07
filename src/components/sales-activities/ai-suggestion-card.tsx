@@ -12,7 +12,7 @@ const AiSuggestionCard: FC<AiSuggestionCardProps> = ({ children }) => {
           <h2 className="text-lg font-bold">Gợi ý từ AI</h2>
           <p className="text-gray-500">Phân tích thông minh cho chăm sóc leads</p>
         </div>
-        <button className="px-3 py-1 text-sm font-semibold text-purple-600 bg-white border border-purple-200 rounded-full">
+        <button type="button" className="px-3 py-1 text-sm font-semibold text-purple-600 bg-white border border-purple-200 rounded-full">
           ✨ Smart
         </button>
       </div>

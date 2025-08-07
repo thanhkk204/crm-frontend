@@ -2,6 +2,9 @@ import type { ColorStyleType } from '@/types/color-style';
 import type { FC, ReactNode } from 'react';
 import { getColorStyle } from '@/helpers/color-style';
 import { cn } from '@/utils/cn';
+import IconWapper from './icon-wapper';
+import TextDescription from './text-description';
+import TextTitle from './text-title';
 
 type UpcomingScheduleProps = {
   color?: ColorStyleType;
@@ -14,19 +17,22 @@ type UpcomingScheduleProps = {
 const UpcomingSchedule: FC<UpcomingScheduleProps> = ({ color, icon, title, location, time }) => {
   const { bg, subtext, text, iconBg } = getColorStyle(color);
   return (
-    <div className={cn('flex items-center space-x-3 p-2 rounded-lg', bg)}>
-      <div className={cn(`w-8 h-8 rounded-lg flex items-center justify-center`, iconBg)}>
+    <div className={cn('flex items-center gap-3 p-2 rounded-lg', bg)}>
+      <IconWapper
+        rounded="lg"
+        className={iconBg}
+      >
         {icon}
-      </div>
+      </IconWapper>
       <div className="flex-1">
-        <p className={cn(`text-sm font-medium`, text)}>{title}</p>
-        <p className={cn('text-xs', subtext)}>
+        <TextTitle className={cn('text-sm', text)}>{title}</TextTitle>
+        <TextDescription className={cn('text-xs', subtext)}>
           {time}
           {' '}
           •
           {' '}
           {location}
-        </p>
+        </TextDescription>
       </div>
     </div>
   );

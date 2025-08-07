@@ -2,45 +2,90 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
+import type { View } from '@/generated/graphql';
+import type { ISidebar } from '@/types/sidebar';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { Switch } from '@/components/shadcn-ui/switch';
 import Logo from '@/components/ui/logo';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import configSidebar from '@/configs/sidebar-admin';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
+import { useViews } from '@/contexts/views-provider';
 import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites';
 import { useSortedObjectMetadataItems } from '@/hooks/object-metadata/use-sorted-object-metadata-items';
 import { cn } from '@/utils/cn';
 import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useCallback, useMemo, useState } from 'react';
 import SidebarAccordion from './sidebar-accordion';
 import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed, size } = useSidebarToggle();
+  const { handleFindObjItems } = useObjectItemsProvider();
   const { workspaceFavoritesObjectMetadataItems } = useWorkspaceFavorites();
   const [isShowAdvanced, setIsShowAdvanced] = useState(false);
   const objectMetadataItemsForNavigationItems = useSortedObjectMetadataItems(workspaceFavoritesObjectMetadataItems);
+  const { handleFilterViewByObjectItem } = useViews();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
+
+  const renderDynamicSidebar = useCallback((views?: View[], path?: string): ISidebar['children'] => {
+    const isChildren = (views ?? [])?.length > 1;
+    return isChildren
+      ? (views ?? []).map((view) => {
+          const name = view?.name ?? '';
+          const pathView = `${path}?viewId=${view?.id}`;
+          return {
+            title: name,
+            path: pathView,
+          };
+        })
+      : [];
+  }, []);
 
   // Filter sidebar items based on isAdvanced property
   const filteredConfigSidebar = useMemo(() => {
     return configSidebar.map((sidebarItem) => {
-      if (!sidebarItem.children) {
+      let childrenItems = sidebarItem?.children || [];
+      const nameSingular = sidebarItem?.nameSingular ?? '';
+      if (nameSingular) {
+        const objectItem = handleFindObjItems(nameSingular);
+        const viewChildren = handleFilterViewByObjectItem(objectItem?.id) ?? [];
+        const childrenDynamic = renderDynamicSidebar(viewChildren, sidebarItem?.path) ?? [];
+        childrenItems = [...childrenItems, ...childrenDynamic];
+      }
+
+      if (childrenItems?.length <= 0) {
         return sidebarItem;
       }
+
       return {
         ...sidebarItem,
-        children: sidebarItem.children.filter((child) => {
+        children: childrenItems.filter((child) => {
           return !child.isAdvanced || (child.isAdvanced && isShowAdvanced);
         }),
       };
     });
-  }, [isShowAdvanced]);
+  }, [isShowAdvanced, handleFindObjItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
+
+  const dynamicConfigSidebar = useMemo(() => {
+    return objectMetadataItemsForNavigationItems?.map((objectItem): ISidebar => {
+      const labelPlural = objectItem?.labelPlural;
+      const strIcon = objectItem?.icon as keyof typeof SidebarIconMapping;
+      const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, objectItem?.namePlural));
+      const viewChildren = handleFilterViewByObjectItem(objectItem?.id) ?? [];
+      return {
+        title: labelPlural,
+        icon: strIcon,
+        path,
+        children: renderDynamicSidebar(viewChildren, path),
+      };
+    });
+  }, [objectMetadataItemsForNavigationItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
 
   const currentActiveSidebar = useMemo(
     () =>
@@ -100,7 +145,7 @@ const Sidebar = () => {
                 </div>
               </div>
             )} */}
-            {filteredConfigSidebar?.map((side, index) => {
+            {([...filteredConfigSidebar, ...dynamicConfigSidebar])?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
@@ -136,42 +181,6 @@ const Sidebar = () => {
                 </Fragment>
               );
             })}
-
-            {(objectMetadataItemsForNavigationItems?.length) > 0 && (
-              <>
-                {objectMetadataItemsForNavigationItems?.map((obj, index) => {
-                  const labelPlural = obj?.labelPlural;
-                  const strIcon = obj?.icon as keyof typeof SidebarIconMapping;
-                  const path = joinPathParent(formatReplaceKey(dynamicPaths.objects, obj?.namePlural));
-                  const isActive = pathName === path;
-                  return (
-                    <Fragment key={obj?.id}>
-                      {!isCollapsed && (
-                        <SidebarItem
-                          title={labelPlural}
-                          path={path}
-                          icon={strIcon}
-                          hiddenText={isCollapsed}
-                          active={isActive}
-                        />
-                      )}
-
-                      {isCollapsed && (
-                        <SidebarCollapsed
-                          side={{
-                            title: labelPlural,
-                            path,
-                            icon: strIcon,
-                          }}
-                          index={index}
-                          position={currentActiveSidebar?.position}
-                        />
-                      )}
-                    </Fragment>
-                  );
-                })}
-              </>
-            )}
           </div>
         </ScrollArea>
 

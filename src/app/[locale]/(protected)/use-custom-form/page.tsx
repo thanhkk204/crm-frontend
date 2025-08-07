@@ -9,7 +9,6 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import SelectScrollBaseOption from '@/components/selects-scroll/select-scroll-base-option';
 import { Button } from '@/components/shadcn-ui/button';
 import { Paper } from '@/components/ui/paper';
-import { optionStatus } from '@/configs/options/default';
 import { useFormik } from 'formik';
 
 type IFormTest = {
@@ -45,7 +44,7 @@ const PageUseCustomForm = () => {
     <Paper>
       <form onSubmit={formik.handleSubmit} className="space-y-5">
         <InputField formik={formik} label="Test input" placeholder="Nhập" name="input" />
-        <SelectScrollBaseOption formik={formik} name="Test select" label="Chọn" required placeholder="Chọn" options={optionStatus} />
+        <SelectScrollBaseOption formik={formik} name="Test select" label="Chọn" required placeholder="Chọn" options={[]} />
         <TextAreaField formik={formik} label="Test text area" placeholder="Nhập" name="textArea" />
         <InputPasswordField formik={formik} name="password" placeholder="Nhập mật khẩu" label="Test mật khẩu" />
         <DatePickerField

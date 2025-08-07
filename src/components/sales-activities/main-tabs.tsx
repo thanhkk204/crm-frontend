@@ -2,8 +2,23 @@
 
 import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
-import React, { useState } from 'react';
+import { useConfirmModal } from '@/contexts/confirm-modal-provider';
+import { sanitizeRecordInput } from '@/hooks/object-record/sanitize-record-input';
+import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
+import { createRecordFactory } from '@/hooks/object-record/use-record-creation';
+import { useRecordDrawer } from '@/hooks/object-record/use-record-drawer';
+import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
+import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
+import { useFindManyOpportunities } from '@/services/client/object/use-find-many-opportunities';
+import { useUpdateOneOpportunities } from '@/services/client/object/use-update-one-opportunities';
+import { useMutation } from '@apollo/client';
+import { IconX } from '@tabler/icons-react';
+import React, { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
+import { toast } from 'sonner';
+import FilterObject from '../filter/object/filter-object';
+import { CustomDrawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerOverlay, DrawerTitle } from '../ui/custom-drawer';
+import FieldsCard from '../ui/record-display/FieldsCard';
 import AISuggestionsDashboard from './ai-suggestions-dashboard';
 import LeadsActionBar from './leads-action-bar';
 import LeadsTable from './leads-table';
@@ -12,6 +27,11 @@ import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
 const MainTabs = () => {
+  const { applyRecordFilter, setApplyRecordFilter, records, loading, objectMetadataItem, refetch, totalCount, hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
+  const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
+  const { showConfirmModal } = useConfirmModal();
+  const { handleOneRecord } = useDeleteOneOpportunities();
+
   const [activeTab, setActiveTab] = useState('leads');
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
 
@@ -23,6 +43,119 @@ const MainTabs = () => {
     { title: 'Đàm phán', count: 3, previousCount: 4, percentage: -25, icon: <ReportIcon size={16} />, color: 'bg-orange-100' },
     { title: 'Đã chuyển đổi', count: 2, previousCount: 1, percentage: 100, icon: <IconIllustrationStar size={16} />, color: 'bg-purple-100' },
   ];
+
+  const handleDelete = useCallback((id: string) => {
+    showConfirmModal({
+      onSubmit: (stop) => {
+        handleOneRecord(id, () => {
+          toast.success('Xóa thành công');
+          refetch();
+          stop();
+        });
+      },
+    });
+  }, [showConfirmModal, handleOneRecord, refetch]);
+
+  const { handleUpdateRecord } = useUpdateOneOpportunities();
+
+  // Hook for creating new records
+  const { createOneRecordMutation } = useCreateOneRecordMutation({
+    objectNameSingular: objectMetadataItem?.nameSingular || '',
+  });
+
+  const [mutateCreateRecord] = useMutation(createOneRecordMutation);
+
+  const { createEmptyRecord } = createRecordFactory({
+    objectMetadataItem: objectMetadataItem!,
+  });
+
+  // Loading states
+  const [isCreating, setIsCreating] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const {
+    isDrawerOpen,
+    selectedRecordData,
+    isAddingNew,
+    drawerContentRef,
+    openDrawerForEdit,
+    openDrawerForCreate,
+    closeDrawer,
+    handleSave,
+  } = useRecordDrawer({
+    onSave: async (updatedData, _isAddingNew) => {
+      if (!objectMetadataItem) {
+        console.error('Object metadata item is not available');
+        return;
+      }
+      // Set saving state to true
+      setIsSaving(true);
+
+      // Filter out null and undefined values before updating
+      const filteredData = sanitizeRecordInput({ objectMetadataItem, recordInput: updatedData });
+
+      try {
+        // Luôn xử lý như update, không phụ thuộc vào isAddingNew
+        if (selectedRecordData?.id) {
+          await handleUpdateRecord(selectedRecordData.id, filteredData);
+          // Refetch data after successful update
+          await refetch();
+        }
+      } catch (error) {
+        console.error('Error updating record:', error);
+      } finally {
+        // Reset saving state
+        setIsSaving(false);
+      }
+    },
+  });
+
+  // Handle adding new record
+  const handleAddNew = async () => {
+    if (!objectMetadataItem) {
+      return;
+    }
+
+    // Set creating state to true
+    setIsCreating(true);
+
+    // Tạo empty record với ID
+    const emptyRecord = createEmptyRecord();
+
+    try {
+      // Gọi mutation create với chỉ ID
+      mutateCreateRecord({
+        variables: {
+          input: {
+            id: emptyRecord.id,
+          },
+        },
+      });
+
+      // Refetch data to update the list with the new empty record
+      await refetch();
+
+      // Sau khi tạo thành công, mở drawer để người dùng điền thông tin
+      openDrawerForCreate(emptyRecord);
+    } catch (error) {
+      console.error('Error creating empty record:', error);
+      // Có thể thêm xử lý thông báo lỗi ở đây
+    } finally {
+      // Reset creating state
+      setIsCreating(false);
+    }
+  };
+
+  const handleScrollBottom = useCallback(() => {
+    if (!lastCursor) {
+      return;
+    }
+    fetchMore({
+      variables: {
+        lastCursor,
+      },
+    });
+  }, [fetchMore, lastCursor]);
 
   return (
     <div className="mt-6">
@@ -46,20 +179,61 @@ const MainTabs = () => {
         {activeTab === 'leads' && (
           <div>
             <SalesPipeline>
-              {pipelineStages.map((stage, index) => (
-                <React.Fragment key={stage.title}>
-                  <PipelineStageCard {...stage} />
-                  {index < pipelineStages.length - 1 && (
-                    <div className="text-gray-400">
-                      <FaArrowRight />
-                    </div>
-                  )}
-                </React.Fragment>
-              ))}
+              {pipelineStages.map((stage, index) => {
+                const indexPipeline = pipelineStages.length - 1;
+                return (
+                  <React.Fragment key={stage.title}>
+                    <PipelineStageCard {...stage} />
+                    {index < indexPipeline && (
+                      <div className="text-gray-400">
+                        <FaArrowRight />
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </SalesPipeline>
-            <LeadsActionBar activeView={activeView} setActiveView={setActiveView} />
+            <LeadsActionBar
+              handleAddLead={() => handleAddNew()}
+              activeView={activeView}
+              setActiveView={setActiveView}
+              isLoadingCreate={isCreating}
+            />
             <div className="mt-6">
-              {activeView === 'table' ? <LeadsTable /> : <SalesActivitiesKanban />}
+              {objectMetadataItem && (
+                <FilterObject
+                  objectMetadataItem={objectMetadataItem}
+                  totalCount={totalCount}
+                  applyRecordFilter={applyRecordFilter}
+                  setApplyRecordFilter={setApplyRecordFilter}
+                />
+              )}
+
+              <div className="bg-white p-2 border">
+                {activeView === 'table'
+                  ? (
+                      <LeadsTable
+                        data={records}
+                        handleForm={openDrawerForEdit as any}
+                        handleDelete={handleDelete}
+                        fields={visibleFields}
+                        loading={loading}
+                        objectMetadataItem={objectMetadataItem}
+                        hasNextPage={hasNextPage}
+                        handleScrollBottom={handleScrollBottom}
+                      />
+                    )
+                  : (
+                      <SalesActivitiesKanban
+                        leads={records}
+                        handleForm={openDrawerForEdit as any}
+                        objectMetadataItem={objectMetadataItem}
+                        view={view}
+                        visibleFields={visibleFields}
+                        reload={refetch}
+                      />
+                    )}
+              </div>
             </div>
           </div>
         )}
@@ -67,6 +241,55 @@ const MainTabs = () => {
           <AISuggestionsDashboard />
         )}
       </div>
+
+      {/* Drawer for record editing/creation */}
+      <CustomDrawer open={isDrawerOpen} onOpenChange={closeDrawer} position="right">
+        <DrawerOverlay />
+        <DrawerContent className="flex flex-col" width="400px">
+          <DrawerHeader>
+            <DrawerTitle>
+              {isAddingNew ? 'Thêm bản ghi mới' : 'Chỉnh sửa bản ghi'}
+            </DrawerTitle>
+            <DrawerDescription>
+              {selectedRecordData && (
+                <>
+                  {isAddingNew
+                    ? 'Điền thông tin để tạo bản ghi mới'
+                    : 'Chỉnh sửa tất cả thông tin của bản ghi này'}
+                </>
+              )}
+            </DrawerDescription>
+            <DrawerClose asChild>
+              <button
+                type="button"
+                className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-md transition-colors"
+                aria-label="Close drawer"
+              >
+                <IconX className="h-4 w-4" />
+              </button>
+            </DrawerClose>
+          </DrawerHeader>
+
+          <DrawerBody>
+            <div ref={drawerContentRef} className="h-full overflow-y-auto">
+              {selectedRecordData && objectMetadataItem
+                ? (
+                    <FieldsCard
+                      objectMetadataItem={objectMetadataItem}
+                      recordData={selectedRecordData}
+                      onSave={handleSave}
+                      loading={isSaving}
+                    />
+                  )
+                : (
+                    <div className="text-center text-gray-500">
+                      Click vào một ô để chỉnh sửa toàn bộ bản ghi
+                    </div>
+                  )}
+            </div>
+          </DrawerBody>
+        </DrawerContent>
+      </CustomDrawer>
     </div>
   );
 };

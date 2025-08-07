@@ -7,7 +7,7 @@ export type RecordGqlOperationVariables = {
   orderBy?: RecordGqlOperationOrderBy;
   limit?: number;
   cursorFilter?: {
-    cursor: string;
-    cursorDirection: QueryCursorDirection;
+    cursor?: string;
+    cursorDirection?: QueryCursorDirection;
   };
 };

@@ -29,6 +29,7 @@ function KanbanBoard<T extends { id: Id }>({
   const [active, setActive] = useState<Active | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setColumns(initialColumns);
   }, [initialColumns]);
 

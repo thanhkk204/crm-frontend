@@ -3,14 +3,15 @@
 import type { View } from '@/generated/graphql';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectFilterViewsProps } from './object-filter-views';
-import { Button } from '@/components/shadcn-ui/button'; // Import Button
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterDropdownButton } from '@/components/ui/filter-dropdown';
+// Import Button
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
+import { FilterBackButtonHeader, FilterDropdownButton, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import IconMapping from '@/components/ui/icon-mapping';
 import ObjectOptionsDropdownViewProvider from '@/contexts/object-options-dropdown-view-provider';
 import { useViews } from '@/contexts/views-provider';
 import { useAvailableFieldMetadataItemsForSort } from '@/hooks/fields/use-available-field-metadata-items-for-sort';
 import { useFilterableFieldMetadataItems } from '@/hooks/workspace/use-filterable-field-metadata-items';
-import { IconArrowLeft, IconChevronDown, IconLayoutKanban, IconList, IconLock, IconPlus, IconTable } from '@tabler/icons-react';
+import { IconChevronDown, IconPlus } from '@tabler/icons-react';
 import { useMemo, useState } from 'react';
 import FilterApplyRecordDropdown from '../filter-apply-record-dropdown';
 import FilterOptionsDropDown from '../filter-options-dropdown';
@@ -38,16 +39,6 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
     setSelectedView(view);
   };
 
-  const renderIcon = (iconName: string | null | undefined, props: { size: number }) => {
-    if (iconName === 'IconTable') {
-      return <IconTable {...props} />;
-    }
-    if (iconName === 'IconLayoutKanban') {
-      return <IconLayoutKanban {...props} />;
-    }
-    return <IconList {...props} />;
-  };
-
   const handleEdit = (view: View) => {
     setEditingView(view);
     setShowCreateView(false);
@@ -73,9 +64,9 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
         }}
         >
           <DropdownMenuTrigger asChild>
-            <FilterDropdownButton>
-              {renderIcon(selectedView?.icon, { size: 16 })}
-              <span className="ml-2">{selectedView?.name ?? 'All'}</span>
+            <FilterDropdownButton className="text-sm flex items-center justify-between gap-1">
+              <IconMapping size={16} icon={selectedView?.icon as any} />
+              <span>{selectedView?.name ?? 'All'}</span>
               <div className="flex items-center gap-1 text-b3b3b3">
                 ·
                 {' '}
@@ -91,52 +82,56 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
                 )
               : showCreateView
                 ? (
-                    <div className="p-2">
-                      <div className="flex items-center gap-2 mb-4">
-                        <Button variant="ghost" size="icon" onClick={handleBack}>
-                          <IconArrowLeft size={16} />
-                        </Button>
-                        <h3 className="font-semibold">Create view</h3>
+                    <>
+                      <DropdownMenuLabel className="p-1 border-b">
+                        <FilterBackButtonHeader onBack={handleBack} label="Create view" />
+                      </DropdownMenuLabel>
+
+                      <div className="p-1">
+                        <CreateViewForm
+                          objectMetadataItem={objectMetadataItem}
+                          refetch={refetch}
+                          onBack={handleBack}
+                        />
                       </div>
-                      <CreateViewForm
-                        objectMetadataItem={objectMetadataItem}
-                        refetch={refetch}
-                        onBack={handleBack}
-                      />
-                    </div>
+                    </>
                   )
                 : (
-                    <>
+                    <DropdownMenuGroup className="p-1">
                       <DropdownMenuItem
                         className="flex items-center justify-between gap-2"
                         onClick={() => handleSelectView(null)}
                       >
-                        <div className="flex items-center gap-2">
-                          <IconList size={16} />
-                          All
-                        </div>
-                        <IconLock size={16} className="text-gray-400" />
+                        <FilterDropdownMenuItem
+                          icon="IconList"
+                          label="All"
+                          className="[&>*]:text-666666"
+                        />
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      {filteredViews.map(view => (
-                        <DropdownMenuItem
-                          key={view.id}
-                          className="flex items-center justify-between gap-2"
-                          onClick={() => handleSelectView(view)}
-                        >
-                          <div className="flex items-center gap-2">
-                            {renderIcon(view.icon, { size: 16 })}
-                            <span className="ml-2">{view.name}</span>
-                          </div>
-                          <ViewOptions refetch={refetch} view={view} onEdit={() => handleEdit(view)} />
-                        </DropdownMenuItem>
-                      ))}
+                      <DropdownMenuGroup className="space-y-1">
+                        {filteredViews.map(view => (
+                          <DropdownMenuItem
+                            key={view.id}
+                            className="flex items-center justify-between gap-2"
+                            onClick={() => handleSelectView(view)}
+                          >
+                            <FilterDropdownMenuItem
+                              icon={view?.icon as any}
+                              label={view.name ?? ''}
+                              className="[&>*]:text-666666"
+                              endContent={<ViewOptions refetch={refetch} view={view} onEdit={() => handleEdit(view)} />}
+                            />
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuGroup>
+
                       <DropdownMenuSeparator />
                       <DropdownMenuItem className="flex items-center gap-2" onSelect={e => e.preventDefault()} onClick={handleCreate}>
                         <IconPlus size={16} />
                         Add view
                       </DropdownMenuItem>
-                    </>
+                    </DropdownMenuGroup>
                   )}
           </DropdownMenuContent>
         </DropdownMenu>
@@ -159,7 +154,6 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
           <ObjectOptionsDropdownViewProvider objectMetadataItem={objectMetadataItem}>
             <FilterOptionsDropDown />
           </ObjectOptionsDropdownViewProvider>
-
         </div>
       </div>
 

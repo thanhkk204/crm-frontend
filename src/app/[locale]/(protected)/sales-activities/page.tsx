@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationMail, IconIllustrationPhone, ReportIcon } from '@/components/icons';
 import AiSuggestionCard from '@/components/sales-activities/ai-suggestion-card';
 import InfoCard from '@/components/sales-activities/info-card';
@@ -80,7 +81,7 @@ const SalesActivities = () => {
   ];
 
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 min-h-screen">
       <SalesActivitiesHeader />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         {stats.map((stat, index) => (

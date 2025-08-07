@@ -1,5 +1,5 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
+import type { FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react';
 import type { BadgeProps } from '../shadcn-ui/badge';
 import type { ButtonProps } from '../shadcn-ui/button';
 import type { IconMappingProps } from './icon-mapping';
@@ -23,9 +23,10 @@ type FilterDropdownMenuItemProps = {
   label?: string;
   isChevron?: boolean;
   iconChevron?: IconMappingProps['icon'];
+  endContent?: ReactNode;
 } & ElementDefaultProps & Pick<IconMappingProps, 'icon'>;
 
-export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, className, ...props }: FilterDropdownMenuItemProps) => {
+export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, className, endContent, ...props }: FilterDropdownMenuItemProps) => {
   return (
     <div
       className={cn('cursor-pointer text-999999 flex items-center justify-between gap-3 w-full', className)}
@@ -50,6 +51,7 @@ export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, cl
           className="flex-shrink-0"
         />
       )}
+      {endContent}
     </div>
   );
 };

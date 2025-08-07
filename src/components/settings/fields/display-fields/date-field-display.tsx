@@ -1,9 +1,10 @@
-import { useFieldObjectSettingProvider } from '@/contexts/field-object-setting-provider';
+import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { DateDisplay } from '../display/date-display';
 
-export const DateFieldDisplay = () => {
-  const { fieldDefinition: { defaultValue, metadata } } = useFieldObjectSettingProvider();
-
+export const DateFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+  const defaultValue = fieldDefinition?.defaultValue;
+  const metadata = fieldDefinition?.metadata;
   return (
     <DateDisplay value={defaultValue} dateFieldSettings={metadata?.settings} />
   );

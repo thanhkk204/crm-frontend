@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 export type SelectScrollStatusDefaultProps<T extends boolean> = {
-  options?: string[];
+  options?: (string | number)[];
 } & Omit<SelectFieldProps<T>, 'options'>;
 
 const SelectScrollBaseOption = <T extends boolean>({

@@ -11,12 +11,15 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { FaCalendarAlt, FaComment, FaDollarSign, FaEdit, FaEnvelope, FaEye, FaPhone, FaTag, FaTrash } from 'react-icons/fa';
 import { FiMoreVertical } from 'react-icons/fi';
+import ImageCustom from '../ui/image-custom';
 
 type KanbanLeadCardProps = {
   card: SalesActivityCardData;
+  handleDelete?: () => void;
+  handleForm?: () => void;
 };
 
-const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
+const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleForm }) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: card.id,
     data: {
@@ -58,6 +61,7 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
+              type="button"
               onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}
               className="text-gray-400 hover:text-gray-600 p-1 rounded-full"
             >
@@ -69,7 +73,9 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
               <FaEye className="mr-2" />
               Xem chi tiết
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => handleForm?.()}
+            >
               <FaEdit className="mr-2" />
               Chỉnh sửa
             </DropdownMenuItem>
@@ -77,7 +83,10 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
               <FaComment className="mr-2" />
               Thêm bình luận
             </DropdownMenuItem>
-            <DropdownMenuItem className="text-red-500">
+            <DropdownMenuItem
+              className="text-red-500"
+              onClick={() => handleDelete?.()}
+            >
               <FaTrash className="mr-2" />
               Xóa
             </DropdownMenuItem>
@@ -132,7 +141,13 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card }) => {
           </div>
           <div className="flex items-center">
             <span className="text-sm font-semibold mr-2">{card.assignee.name}</span>
-            <img src={card.assignee.avatar} alt={card.assignee.name} className="w-8 h-8 rounded-full" />
+            <ImageCustom
+              width={32}
+              height={32}
+              src={card.assignee.avatar ?? ''}
+              alt={card.assignee.name}
+              className="w-8 h-8 rounded-full"
+            />
           </div>
         </div>
       </div>

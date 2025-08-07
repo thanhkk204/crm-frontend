@@ -7,7 +7,7 @@ export type TagProps = {
   boolean;
   preventPadding?: boolean;
   color?: string;
-  className?: HTMLAttributes<HTMLElement>;
+  className?: HTMLAttributes<HTMLElement>['className'];
 } & PropsWithChildren;
 
 const Tag: FC<TagProps> = ({ children, color, preventShrink, className, preventPadding, ...props }) => {

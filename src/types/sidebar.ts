@@ -12,6 +12,7 @@ export type ISidebar<Key = KeySidebarMapping> = {
   isHidden?: boolean;
   isDisabled?: boolean;
   isAdvanced?: boolean;
+  nameSingular?: string;
 };
 
 // & Partial<Pick<IPermissionsObj, "action" | "subject">>;

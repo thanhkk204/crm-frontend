@@ -1,4 +1,5 @@
 import type { CoreObjectNameSingular } from '@/types/graphql';
+import type { BaseMutationOptions } from '@apollo/client';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { useMutation } from '@apollo/client';
 import { useCallback } from 'react';
@@ -13,13 +14,14 @@ export const useUpdateDefault = <Payload>({ objectNameSingular }: IUseUpdateDefa
   });
   const [updateRecord, { loading, ...state }] = useMutation(updateOneRecordMutation);
 
-  const handleUpdateRecord = useCallback((id: string, object: Partial<Omit<Payload, 'id'>>) => {
+  const handleUpdateRecord = useCallback((id: string, object: Partial<Omit<Payload, 'id'>>, onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void) => {
     if (!loading) {
       return updateRecord({
         variables: {
           idToUpdate: id,
           input: object,
         },
+        onCompleted,
       });
     }
     return Promise.resolve(null);

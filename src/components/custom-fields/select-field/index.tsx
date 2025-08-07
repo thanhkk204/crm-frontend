@@ -111,7 +111,7 @@ export const SelectField = <T extends boolean = false>({
             aria-expanded={open}
             {...buttonProps}
             className={cn(
-              'w-full justify-between shadow-md font-normal',
+              'w-full justify-between shadow-sm font-normal',
               buttonProps?.className,
             )}
           >

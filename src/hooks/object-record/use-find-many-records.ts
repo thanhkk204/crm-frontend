@@ -1,7 +1,7 @@
+import type { ObjectMetadataItem, RecordGqlOperationFindManyResult } from '@/types/graphql';
 import type { ObjectMetadataItemIdentifier } from '@/types/graphql/object-metadata/object-metadata-item-identifier';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { OnFindManyRecordsCompleted } from '@/types/graphql/record/OnFindManyRecordsCompleted';
-import type { RecordGqlOperationFindManyResult } from '@/types/graphql/record/RecordGqlOperationFindManyResult';
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
 import type { RecordGqlOperationVariables } from '@/types/graphql/record/RecordGqlOperationVariables';
 import type { WatchQueryFetchPolicy } from '@apollo/client';
@@ -9,6 +9,8 @@ import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useFindManyRecordsQuery } from '@/hooks/object-record/use-find-many-records-query';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
 import { useQuery } from '@apollo/client';
+import { useHandleFindManyRecordsCompleted } from './use-handle-find-many-records-completed';
+import { useHandleFindManyRecordsError } from './use-handle-find-many-records-error';
 
 export type UseFindManyRecordsParams<T> = ObjectMetadataItemIdentifier &
   RecordGqlOperationVariables & {
@@ -28,44 +30,35 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
   skip,
   recordGqlFields,
   fetchPolicy,
-  // onError,
-  // onCompleted,
+  onError,
+  onCompleted,
   cursorFilter,
   withSoftDeleted = false,
 }: UseFindManyRecordsParams<T>) => {
   const { handleFindObjItems } = useObjectItemsProvider();
   const objectMetadataItem = handleFindObjItems(
     objectNameSingular,
-  );
+  ) as ObjectMetadataItem;
   const { findManyRecordsQuery } = useFindManyRecordsQuery({
     objectNameSingular,
     recordGqlFields,
     cursorDirection: cursorFilter?.cursorDirection,
   });
 
-  // const { handleFindManyRecordsError } = useHandleFindManyRecordsError({
-  //   objectMetadataItem,
-  //   handleError: onError,
-  // });
+  const { handleFindManyRecordsError } = useHandleFindManyRecordsError({
+    handleError: onError,
+  });
 
-  // const queryIdentifier = getQueryIdentifier({
-  //   objectNameSingular,
-  //   filter,
-  //   orderBy,
-  //   limit,
-  // });
-
-  // const { handleFindManyRecordsCompleted } = useHandleFindManyRecordsCompleted({
-  //   objectMetadataItem,
-  //   queryIdentifier,
-  //   onCompleted,
-  // });
+  const { handleFindManyRecordsCompleted } = useHandleFindManyRecordsCompleted({
+    objectMetadataItem,
+    onCompleted: onCompleted as any,
+  });
 
   const withSoftDeleterFilter = {
     or: [{ deletedAt: { is: 'NULL' } }, { deletedAt: { is: 'NOT_NULL' } }],
   };
 
-  const { data, loading, error, refetch } = useQuery<RecordGqlOperationFindManyResult>(findManyRecordsQuery, {
+  const { data, loading, error, refetch, fetchMore } = useQuery<RecordGqlOperationFindManyResult>(findManyRecordsQuery, {
     skip: skip || (!objectMetadataItem && objectNameSingular !== CoreObjectNameSingular.View),
     variables: {
       filter: withSoftDeleted
@@ -81,6 +74,8 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
       limit,
     },
     fetchPolicy,
+    onCompleted: handleFindManyRecordsCompleted,
+    onError: handleFindManyRecordsError,
   });
 
   // const { fetchMoreRecords, records, hasNextPage }
@@ -95,8 +90,11 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
   //     objectMetadataItem,
   //   });
 
-  const pageInfo = data?.[objectMetadataItem?.namePlural || CoreObjectNameSingular.View]?.pageInfo;
-  const totalCount = data?.[objectMetadataItem?.namePlural || CoreObjectNameSingular.View]?.totalCount;
+  const currentData = data?.[objectMetadataItem?.namePlural || CoreObjectNameSingular.View];
+  const pageInfo = currentData?.pageInfo;
+  const totalCount = currentData?.totalCount;
+  const hasNextPage = currentData?.pageInfo?.hasNextPage;
+
   return {
     objectMetadataItem,
     // records,
@@ -105,9 +103,10 @@ export const useFindManyRecords = <T extends ObjectRecord = ObjectRecord>({
     error,
     data,
     refetch,
+    fetchMore,
     // fetchMoreRecords,
     // queryStateIdentifier: queryIdentifier,
-    // hasNextPage,
+    hasNextPage,
     pageInfo,
   };
 };

@@ -5,7 +5,7 @@ import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { use_CreateOneProductMutation, useUpdateProductMutation } from '@/generated/graphql';
+import { useCreateOneProductMutation, useUpdateProductMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
 import { toast } from 'sonner';
@@ -28,7 +28,7 @@ const productValidationSchema = z.object({
 
 const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleRefetch }) => {
   const formId = useId();
-  const [createOneProduct, { loading: loadingCreate }] = use_CreateOneProductMutation();
+  const [createOneProduct, { loading: loadingCreate }] = useCreateOneProductMutation();
   const [updateProduct, { loading: loadingUpdate }] = useUpdateProductMutation();
   const isLoading = loadingCreate || loadingUpdate;
   const isEdit = !!product?.id;
@@ -46,7 +46,7 @@ const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleR
         updateProduct({
           variables: {
             updateProductId: product.id,
-            data: values,
+            data: { ...values, price: Number(values?.price ?? 0) },
           },
           onCompleted: () => {
             toast.success('Cập nhật sản phẩm thành công');
@@ -59,7 +59,7 @@ const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleR
       }
       createOneProduct({
         variables: {
-          createOneProductArgs: values,
+          createOneProductArgs: { ...values, price: Number(values?.price ?? 0) },
         },
         onCompleted: () => {
           toast.success('Thêm mới sản phẩm thành công');
@@ -131,6 +131,14 @@ const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleR
               name="category"
               label="Danh mục sản phẩm"
               placeholder="Nhập danh mục sản phẩm"
+              formik={formik}
+            />
+
+            <InputField
+              name="price"
+              label="Giá"
+              placeholder="0"
+              classWapper="col-span-2"
               formik={formik}
             />
 

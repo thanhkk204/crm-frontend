@@ -2,6 +2,7 @@ export type IOptionSelect = {
   label: string;
   value: string | number | boolean;
   originValue?: any;
+  avatarUrl?: string;
 };
 
 export type IGetValueSelect<T extends boolean = false> = {

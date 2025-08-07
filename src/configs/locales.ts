@@ -5,12 +5,12 @@ export const locales: ILocaleSupport[] = [
   {
     locale: 'vi',
     logo: imagePath.countryVN,
-    title: 'Tiếng việt',
+    title: 'Tiếng Việt',
   },
 
   {
     locale: 'en',
     logo: imagePath.countryGB,
-    title: 'Tiếng anh',
+    title: 'Tiếng Anh',
   },
 ];

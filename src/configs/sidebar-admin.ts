@@ -1,4 +1,5 @@
 import type { ISidebar } from '@/types/sidebar';
+import { OBJECTS_HARD } from '@/constants/object';
 import { routerPath } from './router-path';
 
 const configSidebar: ISidebar[] = [
@@ -18,12 +19,14 @@ const configSidebar: ISidebar[] = [
     title: 'Quản lý công việc',
     icon: 'IconCheckbox',
     path: routerPath.workManagement,
+    nameSingular: OBJECTS_HARD.TASKS,
   },
 
   {
     title: 'pages.sales_activities',
     icon: 'ActivitiesIcon',
     path: routerPath.salesActivities,
+    nameSingular: OBJECTS_HARD.OPPORTUNITIES,
   },
 
   {
@@ -33,15 +36,21 @@ const configSidebar: ISidebar[] = [
   },
 
   {
+    title: 'Quản lý leads',
+    icon: 'ReportIcon',
+    path: routerPath.leads,
+  },
+
+  {
     title: 'Facebook',
     icon: 'IconBrandFacebook',
     path: routerPath.facebook,
   },
 
   {
-    title: 'products',
-    icon: 'IconPackage',
-    path: routerPath.products,
+    title: 'Cài đặt mới',
+    icon: 'IconSettings',
+    path: routerPath.settings,
   },
 
   {
@@ -116,12 +125,6 @@ const configSidebar: ISidebar[] = [
         isAdvanced: true,
       },
     ],
-  },
-
-  {
-    title: 'pages.organization',
-    icon: 'IconSettings',
-    path: routerPath.organization,
   },
 ];
 

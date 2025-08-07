@@ -1,14 +1,14 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-
 import type { VariantProps } from 'class-variance-authority';
-
 import { cn } from '@/utils/cn';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-
 import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
+import { Portal } from '../ui/portal';
 import { Button } from './button';
 import { ScrollArea } from './scroll-area';
 
@@ -19,6 +19,38 @@ const DialogTrigger = DialogPrimitive.Trigger;
 const DialogPortal = DialogPrimitive.Portal;
 
 const DialogClose = DialogPrimitive.Close;
+
+type NonModalDialogProps = {
+  hiddenOverlay?: boolean;
+  disabled?: boolean;
+} & React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
+
+const NonModalDialog = ({ children, defaultOpen, onOpenChange, open, hiddenOverlay, disabled, ...props }: NonModalDialogProps) => {
+  const newOpen = open ?? !!defaultOpen;
+  return (
+    <DialogPrimitive.Root
+      {...props}
+      modal={false}
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={onOpenChange}
+    >
+      {children}
+
+      {newOpen && !hiddenOverlay && (
+        <Portal>
+          <div
+            onClick={() => !disabled && onOpenChange?.(false)}
+            data-state={newOpen ? 'open' : 'closed'}
+            className="fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
+          >
+          </div>
+        </Portal>
+      )}
+    </DialogPrimitive.Root>
+  );
+};
+NonModalDialog.displayName = 'NonModalDialog';
 
 const DialogOverlay = ({ ref, className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Overlay> | null> }) => (
   <DialogPrimitive.Overlay
@@ -248,4 +280,5 @@ export {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
+  NonModalDialog,
 };

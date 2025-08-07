@@ -32,6 +32,14 @@ import './css/react-table-grid-custom.css';
 
 const listPageSizeDefault = [50, 100, 200, 500];
 
+// eslint-disable-next-line react-refresh/only-export-components
+export function isAtBottom({ currentTarget }: React.UIEvent<HTMLDivElement>): boolean {
+  const { scrollTop, scrollHeight, clientHeight } = currentTarget;
+  const scrollPosition = scrollTop + clientHeight;
+  const threshold = scrollHeight * 0.9; // 90% của tổng chiều cao scroll
+  return scrollPosition >= threshold;
+}
+
 const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   classNamePaginationTable,
   classNameWapperTable,
@@ -52,11 +60,14 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   listPageSize = listPageSizeDefault,
   fetching,
   rankSTT,
+  nextPage,
+  handleScrollBottom,
   ...spread
 }: IReactTableGridCustom<T, SR, K>): JSX.Element => {
   const t = useTranslations();
   const [sortColumns, setSortColumns] = useState<readonly SortColumn[]>([]);
   const isSelectRow = selectedRows !== undefined;
+  const isShowEmpty = total === 0 && data?.length <= 0;
 
   const maxPage = useMemo(
     () =>
@@ -159,6 +170,13 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     return orderBy(data, columnKey, direction);
   }, [data, sortColumns]);
 
+  const handleScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
+    if (fetching || !isAtBottom(event) || !nextPage) {
+      return undefined;
+    }
+    handleScrollBottom?.();
+  }, [handleScrollBottom, fetching, nextPage]);
+
   useEffect(() => {
     if (page && page > maxPage && maxPage > 0) {
       handlePageChange(1);
@@ -208,9 +226,10 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           sortColumns={sortColumns}
           onSortColumnsChange={setSortColumns}
           rowHeight={45}
+          onScroll={handleScroll}
           {...spread}
         />
-        {total === 0 && (
+        {isShowEmpty && (
           <div className="no_result pointer-events-none mt-3 absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 select-none">
             <div className="flex flex-col justify-center items-center gap-2">
               <Logo width={250} height={60} />

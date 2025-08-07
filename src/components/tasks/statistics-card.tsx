@@ -83,13 +83,13 @@ export const cardHoverColorVariants = cva(
   },
 );
 
-type StatisticsCardProps = {
+export type StatisticsCardProps = {
   title?: string;
   color?: keyColorHover;
   active?: boolean;
   icon?: IconMappingProps['icon'];
   fallBackIcon?: ReactNode;
-  value?: number;
+  value?: number | string;
   suffix?: ReactNode;
   rato?: ReactNode;
 };
