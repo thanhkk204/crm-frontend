@@ -4,6 +4,7 @@ import { CustomersIcon, IconIllustrationCalendarEvent, IconIllustrationStar, Rep
 import { Button } from '@/components/shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import { TabItem, Tabs } from '@/components/ui/tabs';
+import { useGetAiInsightsQuery } from '@/generated/graphql';
 import React, { useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
 import AIChatTab from './ai-chat-tab';
@@ -21,6 +22,7 @@ type StatCardData = {
 
 const AISuggestionsDashboard = () => {
   const [activeTab, setActiveTab] = useState('aiSuggestions');
+  const { data } = useGetAiInsightsQuery();
 
   const statCardsData: StatCardData[] = [
     {
@@ -54,39 +56,6 @@ const AISuggestionsDashboard = () => {
       previousValue: '0',
       icon: <ReportIcon size={16} />,
       baseColor: 'yellow',
-    },
-  ];
-
-  const suggestionsData = [
-    {
-      id: '1',
-      name: 'Lê Văn C',
-      priority: 'Cao',
-      value: '80M VND',
-      daysUncontacted: 532,
-      reason: 'Lead có giá trị cao cần được ưu tiên follow-up để tránh mất cơ hội',
-      actions: [
-        'Gọi điện trực tiếp trong 24h',
-        'Gửi email cá nhân hóa với proposal chi tiết',
-        'Lên lịch demo sản phẩm',
-        'Kết nối qua LinkedIn',
-      ],
-      percentage: 85,
-    },
-    {
-      id: '2',
-      name: 'Ngô Thị F',
-      priority: 'Cao',
-      value: '85M VND',
-      daysUncontacted: 531,
-      reason: 'Lead có giá trị cao cần được ưu tiên follow-up để tránh mất cơ hội',
-      actions: [
-        'Gọi điện trực tiếp trong 24h',
-        'Gửi email cá nhân hóa với proposal chi tiết',
-        'Lên lịch demo sản phẩm',
-        'Kết nối qua LinkedIn',
-      ],
-      percentage: 85,
     },
   ];
 
@@ -160,9 +129,23 @@ const AISuggestionsDashboard = () => {
       <div className="mt-6 space-y-4">
         {activeTab === 'aiSuggestions' && (
           <>
-            {suggestionsData.map(suggestion => (
-              <SuggestionDetailCard key={suggestion.id} suggestion={suggestion} />
-            ))}
+            {data?.getAIInsights?.cards?.map((suggestion) => {
+              return (
+                <SuggestionDetailCard
+                  key={suggestion.id}
+                  suggestion={{
+                    id: suggestion.id,
+                    name: suggestion.title,
+                    priority: suggestion.priority,
+                    value: suggestion.metadata?.tags?.[0] ?? '',
+                    daysUncontacted: 0,
+                    reason: suggestion.description,
+                    actions: [suggestion.action],
+                    percentage: 0,
+                  }}
+                />
+              );
+            })}
           </>
         )}
         {activeTab === 'chatWithAI' && (

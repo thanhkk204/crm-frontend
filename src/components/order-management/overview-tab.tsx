@@ -4,43 +4,51 @@ import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
 import StatCard from '@/components/sales-activities/stat-card';
+import { useFetchOrderOverviewQuery } from '@/generated/graphql';
+import { numberMoneyVND } from '@/utils/functions';
+import { useMemo } from 'react';
 import { MdAttachMoney } from 'react-icons/md';
 
 const OverviewTab = () => {
-  const stats = [
-    {
-      title: 'Tổng đơn hàng',
-      value: '1',
-      percentage: 0,
-      previousValue: '0',
-      icon: <ReportIcon size={20} />,
-      baseColor: 'blue' as const,
-    },
-    {
-      title: 'Tổng doanh thu',
-      value: '7.920.000 đ',
-      percentage: 0,
-      previousValue: '0',
-      icon: <MdAttachMoney size={20} />,
-      baseColor: 'green' as const,
-    },
-    {
-      title: 'Chưa thanh toán',
-      value: '1',
-      percentage: 0,
-      previousValue: '0',
-      icon: <ReportIcon size={20} />, // Placeholder icon
-      baseColor: 'red' as const,
-    },
-    {
-      title: 'Khách VIP',
-      value: '1',
-      percentage: 0,
-      previousValue: '0',
-      icon: <ReportIcon size={20} />, // Placeholder icon
-      baseColor: 'purple' as const,
-    },
-  ];
+  const { data: dataFetchOverview } = useFetchOrderOverviewQuery();
+
+  const stats = useMemo(() => {
+    const currentData = dataFetchOverview?.fetchOrderOverview;
+    return [
+      {
+        title: 'Tổng đơn hàng',
+        value: numberMoneyVND(currentData?.totalOrders ?? 0),
+        percentage: 0,
+        previousValue: '0',
+        icon: <ReportIcon size={20} />,
+        baseColor: 'blue' as const,
+      },
+      {
+        title: 'Tổng doanh thu',
+        value: `${numberMoneyVND(currentData?.totalRevenue ?? 0)} đ`,
+        percentage: 0,
+        previousValue: '0',
+        icon: <MdAttachMoney size={20} />,
+        baseColor: 'green' as const,
+      },
+      {
+        title: 'Chưa thanh toán',
+        value: numberMoneyVND(currentData?.unpaidOrders ?? 0),
+        percentage: 0,
+        previousValue: '0',
+        icon: <ReportIcon size={20} />, // Placeholder icon
+        baseColor: 'red' as const,
+      },
+      {
+        title: 'Khách VIP',
+        value: numberMoneyVND(currentData?.vipCustomers ?? 0),
+        percentage: 0,
+        previousValue: '0',
+        icon: <ReportIcon size={20} />, // Placeholder icon
+        baseColor: 'purple' as const,
+      },
+    ];
+  }, [dataFetchOverview]);
 
   const notableOrders = [
     {
@@ -74,9 +82,10 @@ const OverviewTab = () => {
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-        {stats.map((stat, index) => (
-          <StatCard key={index} {...stat} />
-        ))}
+        {stats.map((stat, index) => {
+          const id = `${index}`;
+          return <StatCard key={id} {...stat} />;
+        })}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <InfoCard

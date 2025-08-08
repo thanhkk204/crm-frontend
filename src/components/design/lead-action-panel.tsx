@@ -11,9 +11,10 @@ type LeadActionPanelProps = {
   description?: string;
   estimatedTime?: string;
   onClickAction?: () => void;
+  actionText?: string;
 } & Pick<BadgeUrgentProps, 'variant' | 'color' | 'isPulse'>;
 
-const LeadActionPanel: FC<LeadActionPanelProps> = ({ title, textBadge, description, estimatedTime, onClickAction, variant, color, isPulse }) => {
+const LeadActionPanel: FC<LeadActionPanelProps> = ({ title, textBadge, description, estimatedTime, onClickAction, variant, color, isPulse, actionText = 'Bắt đầu gọi' }) => {
   return (
     <div className="bg-white border border-red-200 hover:border-red-300 rounded-xl p-4 hover:shadow-lg transition-all duration-200 group">
       <div className="flex items-start gap-4">
@@ -72,7 +73,7 @@ const LeadActionPanel: FC<LeadActionPanelProps> = ({ title, textBadge, descripti
               color={color as any}
               endIcon="IconChevronRight"
             >
-              Bắt đầu gọi
+              {actionText}
             </ButtonCustom>
           </div>
         </div>
