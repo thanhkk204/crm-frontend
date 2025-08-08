@@ -9,9 +9,11 @@ import { SelectScrollKnowledgeTags } from '@/components/selects-scroll/select-sc
 import { SelectScrollKnowledgeType } from '@/components/selects-scroll/select-scroll-knowledge-type';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateKnowledgeBaseMutation, useGetKnowledgeBaseByIdDetailedQuery, useUpdateKnowledgeBaseMutation } from '@/generated/graphql';
+import { chatbotKnowledgeSchema } from '@/validations/chatbot-knowledge-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalConfigKnowledgeProps = {
   onReload?: () => void;
@@ -28,7 +30,10 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
   const isLoading = loadingCreate || loadingUpdate;
 
   const formik = useFormik<KnowledgeBaseCreateInput>({
-    initialValues: {},
+    initialValues: {
+      name: '',
+    },
+    validationSchema: toFormikValidationSchema(chatbotKnowledgeSchema),
     onSubmit: (values, { resetForm }) => {
       if (knowledId) {
         updateKnowledgeBase({
@@ -116,7 +121,6 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
 
             <SelectScrollKnowledgeTags
               formik={formik}
-              required
               classWapper="col-span-2"
             />
 
@@ -142,6 +146,7 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
           formId={formId}
           handleClose={handleClose}
           isLoading={isLoading}
+          isUpdateText={!!knowledId}
         />
       </DialogContent>
     </NonModalDialog>

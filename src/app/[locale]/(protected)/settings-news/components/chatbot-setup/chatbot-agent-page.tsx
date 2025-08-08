@@ -94,6 +94,7 @@ const ChatbotAgentPage = () => {
         open={isOpen}
         onClose={onClose}
         agentId={values}
+        reload={refetch}
       />
     </Card>
   );

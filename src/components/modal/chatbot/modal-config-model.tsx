@@ -5,9 +5,11 @@ import { InputField } from '@/components/custom-fields/text-field/input-field';
 import SelectScrollChatbotProvider from '@/components/selects-scroll/select-scroll-chatbot-provider';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateAiModelMutation, useUpdateAiModelMutation } from '@/generated/graphql';
+import { chatbotModelSchema } from '@/validations/chatbot-model-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalConfigProviderProps = {
   onReload?: () => void;
@@ -21,7 +23,11 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
   const isLoading = loadingCreate || loadingUpdate;
 
   const formik = useFormik<AiModelCreateInput>({
-    initialValues: {},
+    initialValues: {
+      name: '',
+      provider: '',
+    },
+    validationSchema: toFormikValidationSchema(chatbotModelSchema),
     onSubmit: (values, { resetForm }) => {
       if (model) {
         updateAiModel({
@@ -71,7 +77,11 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
     <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Thêm mô hình</DialogTitle>
+          <DialogTitle>
+            {model ? 'Chỉnh sửa' : 'Thêm mới'}
+            {' '}
+            mô hình
+          </DialogTitle>
         </DialogHeader>
 
         <DialogBody>
@@ -82,8 +92,8 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
           >
             <InputField
               name="name"
-              placeholder="Nhập tên cấu hình"
-              label="Tên cấu hình"
+              placeholder="Nhập tên mô hình"
+              label="Tên mô hình"
               formik={formik}
               required
             />
@@ -99,6 +109,7 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
           formId={formId}
           handleClose={handleClose}
           isLoading={isLoading}
+          isUpdateText={!!model}
         />
       </DialogContent>
     </NonModalDialog>

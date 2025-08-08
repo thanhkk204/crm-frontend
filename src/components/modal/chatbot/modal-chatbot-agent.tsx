@@ -7,15 +7,18 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import SelectScrollChatbotModel from '@/components/selects-scroll/select-scroll-chatbot-model';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateAgentMutation, useGetAgentQuery, useUpdateAgentMutation } from '@/generated/graphql';
+import { chatbotAgentSchema } from '@/validations/chatbot-agent-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalChatbotAgentProps = {
   agentId?: string;
+  reload?: () => void;
 } & IModalDefaultProps;
 
-const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId }) => {
+const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId, reload }) => {
   const formId = useId();
   const { data, loading } = useGetAgentQuery({ skip: !agentId, variables: { agentId: agentId ?? '' } });
   const [createAgent, { loading: loadingCreate }] = useCreateAgentMutation();
@@ -25,6 +28,10 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId 
   const formik = useFormik<AgentConfigInput>({
     initialValues: {
       name: '',
+      aiModelId: '',
+      creativity: 0,
+      maxTokens: 0,
+      systemPrompt: '',
     },
     onSubmit: (values, { resetForm }) => {
       if (agentId) {
@@ -36,6 +43,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId 
           onCompleted: () => {
             onClose?.();
             resetForm();
+            reload?.();
             toast.success('Chỉnh sửa agent thành công');
           },
         });
@@ -48,10 +56,12 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId 
         onCompleted: () => {
           onClose?.();
           resetForm();
+          reload?.();
           toast.success('Tạo agent thành công');
         },
       });
     },
+    validationSchema: toFormikValidationSchema(chatbotAgentSchema),
   });
 
   const handleClose = useCallback(() => {

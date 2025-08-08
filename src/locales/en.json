@@ -224,5 +224,27 @@
       "status": "Status",
       "actions": "Actions"
     }
+  },
+
+  "form": {
+    "select_time": "Select time"
+  },
+
+  "partial": {
+    "search": "Search",
+    "clear_selection": "Clear selection",
+    "no_data": "No data",
+    "copy_success": "Copied successfully",
+    "delete": "Delete",
+    "update": "Update",
+    "view": "View",
+    "upload": "Upload"
+  },
+
+  "form_action": {
+    "cancel": "Cancel",
+    "agree": "Agree",
+    "update": "Update",
+    "save": "Save"
   }
 }

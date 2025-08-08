@@ -5,7 +5,8 @@ import CheckboxField from '@/components/custom-fields/control-field/checkbox-fie
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputUploadFileField from '@/components/custom-fields/upload/input-upload-file-field';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { FileFolder, useUploadFileKnowledgePathMutation, useUploadFileToKnowledgeBaseMutation } from '@/generated/graphql';
+import { useAuth } from '@/contexts/auth-provider';
+import { FileFolder, useUploadFileWithDuplicateCheckMutation, useUploadMultipleFilesToKnowledgeBaseMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useCallback, useId } from 'react';
 import { toast } from 'sonner';
@@ -16,8 +17,9 @@ type ModalUploadDataKnowledgeProps = IModalDefaultProps & {
 
 const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({ open, onClose, knowledId }) => {
   const formId = useId();
-  const [uploadFileKnowledgePath, { loading: loadingUploadFileKnowledgePath }] = useUploadFileKnowledgePathMutation();
-  const [uploadFileToKnowledgeBase, { loading: loadingUploadFileKnowledge }] = useUploadFileToKnowledgeBaseMutation();
+  const { workspaceMember } = useAuth();
+  const [uploadFileKnowledgePath, { loading: loadingUploadFileKnowledgePath }] = useUploadFileWithDuplicateCheckMutation();
+  const [uploadFileToKnowledgeBase, { loading: loadingUploadFileKnowledge }] = useUploadMultipleFilesToKnowledgeBaseMutation();
   const isLoading = loadingUploadFileKnowledgePath || loadingUploadFileKnowledge;
 
   const formik = useFormik<UploadFileToKnowledgeBaseInput>({
@@ -45,6 +47,8 @@ const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({ open, onC
         variables: {
           file,
           fileFolder: FileFolder.Attachment,
+          authorId: workspaceMember?.id,
+          checkDuplicates: true,
         },
       });
 
@@ -52,12 +56,12 @@ const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({ open, onC
         variables: {
           input: {
             knowledgeBaseId: knowledId,
-            file: {
+            files: [{
               name: file.name,
               size: file.size,
               type: file.type,
-              fullPath: result.data?.uploadFile?.path,
-            },
+              fullPath: result.data?.uploadFileWithDuplicateCheck?.path,
+            }],
             configuration,
           },
         },
