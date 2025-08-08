@@ -16,7 +16,7 @@ query GetAgentChatHistory($agentId: String!, $limit: Float, $offset: Float) {
       createdAt
       updatedAt
       messages {
-        id
+        messageId: id
         sessionId
         role
         content
