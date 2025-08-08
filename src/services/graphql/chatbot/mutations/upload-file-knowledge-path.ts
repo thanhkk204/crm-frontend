@@ -1,6 +1,7 @@
 import { gql } from '@apollo/client';
 
 export const UPLOAD_FILE_KNOWLEDGE_PATH = gql`
-  mutation UploadFileKnowledgePath($file: Upload!, $fileFolder: FileFolder) 
-  { uploadFile(file: $file, fileFolder: $fileFolder) { path token } }
+ mutation UploadFileWithDuplicateCheck($file: Upload!, $fileFolder: FileFolder, $checkDuplicates: Boolean, $authorId: String) 
+ { uploadFileWithDuplicateCheck(file: $file, fileFolder: $fileFolder, checkDuplicates: $checkDuplicates, authorId: $authorId) 
+  { name path token mimeType isDuplicate duplicateType attachmentId existingAttachment } }
 `;

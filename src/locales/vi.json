@@ -225,5 +225,27 @@
       "status": "Trạng thái",
       "actions": "Thao tác"
     }
+  },
+
+  "form": {
+    "select_time": "Chọn thời gian"
+  },
+
+  "partial": {
+    "search": "Tìm kiếm",
+    "clear_selection": "Bỏ chọn",
+    "no_data": "Không có dữ liệu",
+    "copy_success": "Đã sao chép thành công",
+    "delete": "Xóa",
+    "update": "Cập nhật",
+    "view": "Xem",
+    "upload": "Tải lên"
+  },
+
+  "form_action": {
+    "cancel": "Hủy",
+    "agree": "Đồng ý",
+    "update": "Cập nhật",
+    "save": "Lưu"
   }
 }

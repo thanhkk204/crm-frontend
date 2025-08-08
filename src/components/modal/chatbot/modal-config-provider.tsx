@@ -3,13 +3,14 @@ import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
-import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
+import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
 import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import { useCreateAiProviderMutation, useUpdateAiProviderMutation } from '@/generated/graphql';
-import { convertTextareaObjectToJson } from '@/utils/functions';
+import { chatbotProviderSchema } from '@/validations/chatbot-provider-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalConfigProviderProps = {
   onReload?: () => void;
@@ -27,16 +28,13 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
       name: '',
       credentials: '',
     },
+    validationSchema: toFormikValidationSchema(chatbotProviderSchema),
     onSubmit: ({ credentials, name }, { resetForm }) => {
-      let newCredentials;
-      if (credentials) {
-        newCredentials = convertTextareaObjectToJson(credentials);
-      }
       if (provider) {
         updateAiProvider({
           variables: {
             updateAiProviderId: provider?.id,
-            data: { name, credentials: newCredentials },
+            data: { name },
           },
           onCompleted: () => {
             onClose?.();
@@ -49,7 +47,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
       }
 
       createAiProvider({
-        variables: { data: { name, credentials: newCredentials } },
+        variables: { data: { name, credentials } },
         onCompleted: () => {
           onClose?.();
           onReload?.();
@@ -81,7 +79,11 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Thêm cấu hình nhà cung cấp</DialogTitle>
+          <DialogTitle>
+            {provider ? 'Chỉnh sửa' : 'Thêm'}
+            {' '}
+            cấu hình nhà cung cấp
+          </DialogTitle>
         </DialogHeader>
 
         <DialogBody>
@@ -98,19 +100,33 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
               required
             />
 
-            {
-              !provider && (
-                <TextAreaField
-                  name="credentials"
-                  label="Cấu hình"
-                  placeholder="Nhập cấu hình"
+            {!provider && (
+              <>
+                <InputPasswordField
+                  name="credentials.apiKey"
+                  placeholder="Nhập apikey"
+                  label="Apikey"
                   formik={formik}
                   required
-                  rows={4}
                 />
-              )
 
-            }
+                <InputField
+                  name="credentials.organization"
+                  placeholder="Nhập tổ chức"
+                  label="Tổ chức"
+                  formik={formik}
+                  required
+                />
+
+                <InputField
+                  name="credentials.baseUrl"
+                  placeholder="Nhập đường dẫn"
+                  label="Đường dẫn"
+                  formik={formik}
+                  required
+                />
+              </>
+            )}
 
             <SwitchField
               name="isEnabled"
@@ -125,6 +141,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
           formId={formId}
           handleClose={handleClose}
           isLoading={isLoading}
+          isUpdateText={!!provider}
         />
       </DialogContent>
     </Dialog>
