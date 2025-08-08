@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks-extra/no-unnecessary-use-prefix */
 'use client';
 
 import type { DepartmentFormValues } from './types';

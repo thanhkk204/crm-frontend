@@ -274,7 +274,7 @@ const DepartmentDetailModal = ({
                 <Button
                   variant="outline"
                   onClick={() => onRemoveEmployee?.(department)}
-                  className="text-red-600 border-red-200 hover:bg-red-50"
+                  className="text-red-600 border-red-200 hover:bg-red-50 ml-2"
                 >
                   Xóa nhân viên
                 </Button>

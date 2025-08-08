@@ -46,6 +46,11 @@ const configSidebar: ISidebar[] = [
   //   icon: 'IconBrandFacebook',
   //   path: routerPath.facebook,
   // },
+  {
+    title: 'Báo cáo',
+    icon: 'IconChartBar',
+    path: routerPath.reportManagement,
+  },
 
   {
     title: 'Cài đặt',

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
 import type { ObjectRecord, RecordGqlOperationSignature } from '@/types/graphql';

@@ -221,9 +221,23 @@ const DepartmentManagement = () => {
             Xuất danh sách
           </Button>
 
-          <Button onClick={handleCreateDepartment}>
-            <IconPlus size={16} />
-            Thêm phòng ban
+          <Button
+            onClick={handleCreateDepartment}
+            disabled={createLoading || updateLoading}
+          >
+            {createLoading
+              ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                    Đang thêm...
+                  </>
+                )
+              : (
+                  <>
+                    <IconPlus size={16} />
+                    Thêm phòng ban
+                  </>
+                )}
           </Button>
         </div>
       </TitleWithDescription>
@@ -263,6 +277,9 @@ const DepartmentManagement = () => {
                   onViewEmployees={handleViewEmployees}
                   onAddEmployee={handleAddEmployee}
                   onManageSettings={handleManageSettings}
+                  isDeleting={deleteLoading}
+                  isUpdating={updateLoading}
+                  isManagingEmployees={employeeActionLoading}
                 />
               ))}
             </div>
