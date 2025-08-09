@@ -170,12 +170,12 @@ const EmployeeFilters = ({
                   {searchText}
                   "
                 </span>
-                <button
+                <Button
                   onClick={() => onSearchChange('')}
                   className="hover:bg-blue-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -185,12 +185,12 @@ const EmployeeFilters = ({
                   Trạng thái:
                   {statusOptions.find(opt => opt.value === filters.status)?.label}
                 </span>
-                <button
+                <Button
                   onClick={() => onFilterChange('status', '')}
                   className="hover:bg-green-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -200,12 +200,12 @@ const EmployeeFilters = ({
                   Phòng ban:
                   {departmentOptions.find(opt => opt.value === filters.departmentId)?.label}
                 </span>
-                <button
+                <Button
                   onClick={() => onFilterChange('departmentId', '')}
                   className="hover:bg-purple-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -215,12 +215,12 @@ const EmployeeFilters = ({
                   Hợp đồng:
                   {employmentTypeOptions.find(opt => opt.value === filters.employmentType)?.label}
                 </span>
-                <button
+                <Button
                   onClick={() => onFilterChange('employmentType', '')}
                   className="hover:bg-orange-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -230,12 +230,12 @@ const EmployeeFilters = ({
                   SĐT:
                   {filters.phone}
                 </span>
-                <button
+                <Button
                   onClick={() => onFilterChange('phone', '')}
                   className="hover:bg-teal-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -245,12 +245,12 @@ const EmployeeFilters = ({
                   Chức danh:
                   {filters.jobTitle}
                 </span>
-                <button
+                <Button
                   onClick={() => onFilterChange('jobTitle', '')}
                   className="hover:bg-cyan-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -267,7 +267,7 @@ const EmployeeFilters = ({
                   {' '}
                   VND
                 </span>
-                <button
+                <Button
                   onClick={() => {
                     onFilterChange('salaryMin', undefined);
                     onFilterChange('salaryMax', undefined);
@@ -275,7 +275,7 @@ const EmployeeFilters = ({
                   className="hover:bg-emerald-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 
@@ -290,7 +290,7 @@ const EmployeeFilters = ({
                   {filters.performanceMax || 100}
                   %
                 </span>
-                <button
+                <Button
                   onClick={() => {
                     onFilterChange('performanceMin', undefined);
                     onFilterChange('performanceMax', undefined);
@@ -298,7 +298,7 @@ const EmployeeFilters = ({
                   className="hover:bg-yellow-200 rounded-full p-0.5"
                 >
                   <IconX size={12} />
-                </button>
+                </Button>
               </div>
             )}
 

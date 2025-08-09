@@ -162,6 +162,7 @@ const CreateKpiDialog = ({
               variables: {
                 updateKpiId: kpi.id,
                 input: {
+                  id: kpi.id,
                   name: values.name,
                   description: values.description || undefined,
                   type: values.type as KpiType,

@@ -1,3 +1,4 @@
+/* eslint-disable react/no-array-index-key */
 'use client';
 import { ReportIcon } from '@/components/icons';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
