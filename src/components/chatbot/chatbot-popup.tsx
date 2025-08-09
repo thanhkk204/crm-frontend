@@ -1,22 +1,23 @@
 'use client';
 
-import type React from 'react';
+import type { ChatResponseType } from '@/generated/graphql';
 
+import type React from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
+import { useChatWithAgentMutation, useListAllAiAgentsQuery } from '@/generated/graphql';
+import { randomUUID } from '@/utils/clients/functions';
+import { getChatBotSessionId } from '@/utils/clients/session';
 import { cn } from '@/utils/cn';
-import { Bot, ChevronDown, Minimize2, Send, Sparkles, User, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-
-// Define a type for messages
-type Message = {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-};
+import { unionBy } from 'lodash-es';
+import { Bot, ChevronDown, Minimize2, Send, Sparkles, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import ChatbotMessage from './chatbot-message';
+import ChatbotTyping from './chatbot-typing';
+import ChatbotWrapperMessage from './chatbot-wrapper-message';
 
 type ChatbotPopupProps = {
   isMinimized: boolean;
@@ -39,21 +40,22 @@ export function ChatbotPopup({
   onNewMessage,
   unreadCount,
 }: ChatbotPopupProps) {
+  const { data } = useListAllAiAgentsQuery();
+  const [agentId, setAgentId] = useState('');
+  const [sessionId, setSessionId] = useState(() => {
+    return getChatBotSessionId() || '';
+  });
+  const [chatWithAI, { loading }] = useChatWithAgentMutation();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [lastMessageCount, setLastMessageCount] = useState(1);
   const [showContent, setShowContent] = useState(!isMinimized);
 
   // State for messages and input, replacing useChat
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 'welcome',
-      role: 'assistant',
-      content:
-        '👋 Xin chào! Tôi là trợ lý AI của bạn. Tôi có thể giúp gì cho bạn hôm nay?\n\n🚀 **Khả năng của tôi:**\n• Trả lời câu hỏi về dịch vụ\n• Hỗ trợ kỹ thuật\n• Giải đáp thắc mắc chung\n• Hỗ trợ real-time',
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatResponseType[]>([]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false); // Replaces isLoading
+
+  const isDisabled = !input || !agentId || loading;
 
   // Handle content visibility with animation timing
   useEffect(() => {
@@ -69,6 +71,16 @@ export function ChatbotPopup({
       }
     };
   }, [isMinimized, isClosing]);
+
+  // Set default agent when data is loaded
+  useEffect(() => {
+    const newAgentId = data?.aiAgents?.edges?.[0]?.node?.id;
+    if (newAgentId && !agentId) {
+      // Set the agent as default
+      // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
+      setAgentId(newAgentId);
+    }
+  }, [data, agentId]);
 
   // Track new messages
   useEffect(() => {
@@ -107,55 +119,54 @@ export function ChatbotPopup({
     setInput(e.target.value);
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleSetMessage = useCallback((newMsg: ChatResponseType) => {
+    setMessages((prev) => {
+      return unionBy([...prev, newMsg], 'messageId');
+    });
+  }, []);
+
+  const handleChatWithAgent = useCallback((e: React.FormEvent) => {
     e.preventDefault();
-    if (isClosing || !input.trim()) {
+    const value = input?.trim();
+    if (!input || isDisabled) {
       return;
     }
-
-    const userMessage: Message = {
-      id: `user-${Date.now()}`,
+    handleSetMessage({
+      content: value,
+      messageId: randomUUID(),
+      processingTime: 0,
       role: 'user',
-      content: input.trim(),
-    };
-    setMessages(prevMessages => [...prevMessages, userMessage]);
+      sessionId,
+    });
     setInput('');
-    setIsTyping(true); // Show typing indicator
-
-    // Simulate AI response
-    setTimeout(() => {
-      const aiResponse: Message = {
-        id: `ai-${Date.now()}`,
-        role: 'assistant',
-        content: `Chào bạn! Bạn vừa hỏi về "${userMessage.content}". Đây là câu trả lời mô phỏng từ AI: Chúng tôi luôn sẵn lòng hỗ trợ bạn!`,
-      };
-      setMessages(prevMessages => [...prevMessages, aiResponse]);
-      setIsTyping(false); // Hide typing indicator
-    }, 1500); // Simulate 1.5 seconds delay for AI response
-  };
+    chatWithAI({
+      variables: {
+        request: {
+          agentId,
+          message: value,
+          ...(sessionId && { sessionId }),
+        },
+      },
+      onCompleted: (data) => {
+        const newSessionId = data?.chatWithAgent?.sessionId;
+        setSessionId(newSessionId);
+        handleSetMessage(data?.chatWithAgent);
+        // !sessionId && refetch();
+      },
+    });
+  }, [isDisabled, chatWithAI, input, agentId, sessionId, handleSetMessage]);
 
   const handleQuickAction = (message: string) => {
+    console.warn('🚀 ~ handleQuickAction ~ message:', message);
     if (isClosing) {
       return;
     }
 
-    const userMessage: Message = {
-      id: `user-${Date.now()}`,
-      role: 'user',
-      content: message,
-    };
-    setMessages(prevMessages => [...prevMessages, userMessage]);
     setInput(''); // Clear input if any
     setIsTyping(true); // Show typing indicator
 
     // Simulate AI response
     setTimeout(() => {
-      const aiResponse: Message = {
-        id: `ai-${Date.now()}`,
-        role: 'assistant',
-        content: `Tuyệt vời! Bạn đã chọn "${message}". Đây là thông tin chi tiết về yêu cầu của bạn: Chúng tôi sẽ cung cấp giải pháp tốt nhất cho bạn.`,
-      };
-      setMessages(prevMessages => [...prevMessages, aiResponse]);
       setIsTyping(false); // Hide typing indicator
     }, 1500); // Simulate 1.5 seconds delay for AI response
   };
@@ -271,61 +282,22 @@ export function ChatbotPopup({
             {/* Messages */}
             <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
               <div className="space-y-4">
-                {messages.map((message, index) => (
-                  <div
-                    key={message.id}
-                    className={cn(
-                      'flex items-start space-x-3 animate-in fade-in-0 slide-in-from-bottom-1',
-                      message.role === 'user' ? 'flex-row-reverse space-x-reverse' : '',
-                    )}
-                    style={{ animationDelay: `${index * 50}ms` }}
-                  >
-                    <div
-                      className={cn(
-                        'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center',
-                        'transition-all duration-200 hover:scale-110',
-                        message.role === 'user' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-600',
-                      )}
-                    >
-                      {message.role === 'user' ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
-                    </div>
-                    <div className={cn('flex-1 max-w-[80%]', message.role === 'user' ? 'text-right' : '')}>
-                      <div
-                        className={cn(
-                          'inline-block p-3 rounded-lg text-sm whitespace-pre-wrap',
-                          'transition-all duration-200 hover:shadow-md',
-                          message.role === 'user'
-                            ? 'bg-blue-500 text-white rounded-br-sm'
-                            : 'bg-gray-100 text-gray-800 rounded-bl-sm',
-                        )}
-                      >
-                        {message.content}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
-                {isTyping && (
-                  <div className="flex items-start space-x-3 animate-in fade-in-0">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center">
-                      <Bot className="h-4 w-4" />
-                    </div>
-                    <div className="bg-gray-100 text-gray-800 p-3 rounded-lg rounded-bl-sm">
-                      <div className="flex space-x-1">
-                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" />
-                        <div
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                          style={{ animationDelay: '0.1s' }}
-                        />
-                        <div
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                          style={{ animationDelay: '0.2s' }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
+                {messages?.map((msg) => {
+                  const messageId = msg?.messageId;
+                  const isUser = msg?.role === 'user';
+                  return (
+                    <ChatbotMessage key={messageId} isRight={isUser}>
+                      {msg?.content}
+                    </ChatbotMessage>
+                  );
+                })}
               </div>
+
+              {loading && (
+                <ChatbotWrapperMessage>
+                  <ChatbotTyping />
+                </ChatbotWrapperMessage>
+              )}
             </ScrollArea>
 
             {/* Quick Actions with staggered animations */}
@@ -354,7 +326,7 @@ export function ChatbotPopup({
 
             {/* Input with enhanced styling */}
             <div className="p-4 border-t bg-white/80 backdrop-blur-sm animate-in fade-in-0 slide-in-from-bottom-1">
-              <form onSubmit={handleFormSubmit} className="flex space-x-2">
+              <form onSubmit={handleChatWithAgent} className="flex space-x-2">
                 <Input
                   value={input}
                   onChange={handleInputChange}
