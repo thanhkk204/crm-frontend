@@ -20,7 +20,7 @@ const User: FC<UserProps> = ({
   return (
     <div className={cn('cursor-pointer flex items-center gap-2', classWapper)}>
       <Avatar className="!size-8">
-        <AvatarImage src={src} />
+        {src ? <AvatarImage src={src} /> : null}
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
 

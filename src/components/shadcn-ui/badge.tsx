@@ -35,7 +35,14 @@ export type BadgeProps = {
 
 function Badge({ className, variant, isReset, ...props }: BadgeProps) {
   return (
-    <div className={cn(badgeVariants({ variant }), className, !isReset && 'rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2')} {...props} />
+    <div
+      className={cn(
+        badgeVariants({ variant }),
+        className,
+        !isReset && 'rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 hover:bg-transparent',
+      )}
+      {...props}
+    />
   );
 }
 

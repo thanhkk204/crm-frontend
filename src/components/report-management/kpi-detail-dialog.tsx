@@ -55,6 +55,7 @@ export function KpiDetailDialog({ open, onOpenChange, kpi, historyData, onEdit, 
         });
       },
     });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deleteKpi, showConfirmModal, kpi?.title, kpi?.rawData?.id, onOpenChange, onDelete]);
 
   if (!kpi) {
@@ -437,12 +438,12 @@ export function KpiDetailDialog({ open, onOpenChange, kpi, historyData, onEdit, 
                 {/* Show more button */}
                 {kpiHistory.length > 0 && (
                   <div className="text-center pt-4 border-t">
-                    <button className="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors">
+                    <Button className="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors">
                       Xem tất cả lịch sử (
                       {kpiHistory.length}
                       {' '}
                       thay đổi) →
-                    </button>
+                    </Button>
                   </div>
                 )}
               </CardContent>
