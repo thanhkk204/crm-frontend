@@ -27,10 +27,10 @@ type ChatbotPopupProps = {
   isMinimized: boolean;
   isAnimating: boolean;
   isClosing: boolean;
-  onClose: () => void;
-  onMinimize: () => void;
-  onMaximize: () => void;
-  onNewMessage: () => void;
+  onCloseAction: () => void;
+  onMinimizeAction: () => void;
+  onMaximizeAction: () => void;
+  onNewMessageAction: () => void;
   unreadCount: number;
 };
 
@@ -38,10 +38,10 @@ export function ChatbotPopup({
   isMinimized,
   isAnimating,
   isClosing,
-  onClose,
-  onMinimize,
-  onMaximize,
-  onNewMessage,
+  onCloseAction,
+  onMinimizeAction,
+  onMaximizeAction,
+  onNewMessageAction,
   unreadCount,
 }: ChatbotPopupProps) {
   const { data } = useListAllAiAgentsQuery();
@@ -92,11 +92,11 @@ export function ChatbotPopup({
       const hasAssistantMessage = newMessages.some(msg => msg.role === 'assistant');
 
       if (hasAssistantMessage) {
-        onNewMessage();
+        onNewMessageAction();
       }
       setLastMessageCount(messages.length);
     }
-  }, [messages, lastMessageCount, onNewMessage]);
+  }, [messages, lastMessageCount, onNewMessageAction]);
 
   // Auto scroll with smooth animation
   useEffect(() => {
@@ -172,7 +172,7 @@ export function ChatbotPopup({
             isMinimized && !isClosing && 'cursor-pointer hover:from-blue-600 hover:to-purple-700',
             isClosing && 'opacity-75',
           )}
-          onClick={isMinimized && !isClosing ? onMaximize : undefined}
+          onClick={isMinimized && !isClosing ? onMaximizeAction : undefined}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -219,7 +219,7 @@ export function ChatbotPopup({
                   size="sm"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onMaximize();
+                    onMaximizeAction();
                   }}
                   className="text-white hover:bg-white/20 h-8 w-8 p-0 animate-in zoom-in-50"
                   type="button"
@@ -231,7 +231,7 @@ export function ChatbotPopup({
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={onMinimize}
+                  onClick={onMinimizeAction}
                   className="text-white hover:bg-white/20 h-8 w-8 p-0"
                   type="button"
                 >
@@ -241,7 +241,7 @@ export function ChatbotPopup({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={onClose}
+                onClick={onCloseAction}
                 disabled={isClosing}
                 className={cn('text-white hover:bg-white/20 h-8 w-8 p-0', isClosing && 'opacity-50 cursor-not-allowed')}
                 type="button"

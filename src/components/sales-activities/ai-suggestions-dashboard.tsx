@@ -60,7 +60,7 @@ const AISuggestionsDashboard = () => {
   ];
 
   return (
-    <div className="mt-6">
+    <div>
       <div className="p-4 bg-purple-50 rounded-lg shadow-sm border border-purple-200 flex items-center gap-4">
         <IconIllustrationStar size={24} className="text-purple-600" />
         <div>

@@ -158,7 +158,7 @@ const MainTabs = () => {
   }, [fetchMore, lastCursor]);
 
   return (
-    <div className="mt-6">
+    <div className="mt-6 bg-white py-2 rounded-md border">
       <Tabs>
         <TabItem active={activeTab === 'leads'} onClick={() => setActiveTab('leads')}>
           <div className="flex items-center gap-2">
@@ -175,7 +175,7 @@ const MainTabs = () => {
           </div>
         </TabItem>
       </Tabs>
-      <div className="py-6">
+      <div className="p-4">
         {activeTab === 'leads' && (
           <div>
             <SalesPipeline>

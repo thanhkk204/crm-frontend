@@ -5,9 +5,11 @@ import { CalendarProvider } from '@/components/calendar/calendar-context';
 import CardUI from '@/components/core-ui/card-ui';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
+import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
+import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { IconCheck, IconCircle, IconClock, IconDownload, IconFileDownload, IconPlaylist, IconPlus, IconUser } from '@tabler/icons-react';
 import {
   AlertTriangle,
@@ -18,6 +20,7 @@ import WorkList from './(components)/work-list';
 
 const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
+  const { isOpen, onClose, onOpen } = useDisclosure();
 
   const tasks = [
     {
@@ -410,7 +413,11 @@ const WorkManagement = () => {
                 className="flex items-center justify-between gap-5"
               >
                 <div className="flex items-center gap-3">
-                  <Button size="sm" className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg">
+                  <Button
+                    onClick={onOpen}
+                    size="sm"
+                    className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg"
+                  >
                     <IconPlus className="w-4 h-4 mr-2" />
                     Tạo công việc
                   </Button>
@@ -1042,6 +1049,11 @@ const WorkManagement = () => {
           </div>
         </Tabs>
       </TitleWithDescription>
+
+      <ModalWorkManagement
+        open={isOpen}
+        onClose={onClose}
+      />
 
     </div>
   );

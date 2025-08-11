@@ -46,7 +46,7 @@ const WorkList = () => {
       <TitleWithDescription
         title="Danh sách Công việc"
         headingLevel="h3"
-        className="flex items-center gap-5"
+        className="flex items-center flex-wrap gap-5"
         classNameTitle="text-base"
       >
         <TabsList>
@@ -60,7 +60,7 @@ const WorkList = () => {
           </TabsTrigger>
         </TabsList>
 
-        <div className="ml-auto flex items-center gap-3 [&>*]:w-52">
+        <div className="ml-auto flex flex-wrap items-center gap-3 [&>*]:w-52">
           <InputFilter className="bg-white" />
           <SelectField options={[]} placeholder="Tất cả trạng thái" />
           <SelectField options={[]} placeholder="Trung bình" />

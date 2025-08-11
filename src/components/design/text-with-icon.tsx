@@ -12,6 +12,7 @@ type TextWithIconProps = Pick<IconWapperProps, 'color' | 'icon' | 'rounded' | 'i
     childrenWrapper?: ReactNode;
     classNameIcon?: IconWapperProps['className'];
     classNameTitle?: TextTitleProps['className'];
+    hiddenHeader?: boolean;
   } & Pick<HTMLAttributes<HTMLDivElement>, 'className'>;
 
 const TextWithIcon: FC<TextWithIconProps> = ({
@@ -26,6 +27,7 @@ const TextWithIcon: FC<TextWithIconProps> = ({
   classNameIcon,
   classNameTitle,
   className,
+  hiddenHeader,
 }) => {
   return (
     <div className={cn('flex items-center gap-2', className)}>
@@ -40,10 +42,13 @@ const TextWithIcon: FC<TextWithIconProps> = ({
           {childrenWrapper}
         </IconWapper>
       )}
-      <div className="flex flex-col">
-        <TextTitle className={cn('font-semibold text-sm', classNameTitle)} headingLevel={headingLevel}>{title}</TextTitle>
-        {description && <TextDescription>{description}</TextDescription>}
-      </div>
+      {!hiddenHeader && (
+        <div className="flex flex-col">
+          <TextTitle className={cn('font-semibold text-sm', classNameTitle)} headingLevel={headingLevel}>{title}</TextTitle>
+          {description && <TextDescription>{description}</TextDescription>}
+        </div>
+      )}
+
     </div>
   );
 };

@@ -133,10 +133,10 @@ export function ChatbotWidget() {
           isMinimized={isMinimized}
           isAnimating={isAnimating}
           isClosing={isClosing}
-          onClose={handleClose}
-          onMinimize={handleMinimize}
-          onMaximize={handleMaximize}
-          onNewMessage={handleNewMessage}
+          onCloseAction={handleClose}
+          onMinimizeAction={handleMinimize}
+          onMaximizeAction={handleMaximize}
+          onNewMessageAction={handleNewMessage}
           unreadCount={unreadCount}
         />
       )}

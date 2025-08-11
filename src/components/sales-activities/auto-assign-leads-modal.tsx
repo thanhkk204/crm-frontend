@@ -1,10 +1,12 @@
 'use client';
-
 import type { FC } from 'react';
-import GenericModal from '@/components/modal/generic-modal';
-import { PRIORITY_OPTIONS, REGION_OPTIONS, SOURCE_OPTIONS, STATUS_OPTIONS } from '@/constants/sales-activities-filters';
+import { Button } from '@/components/shadcn-ui/button';
+import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import { AlertTriangle, Info, X } from 'lucide-react';
 import { useState } from 'react';
-import FilterDropdown from './filter-dropdown';
+import CheckboxField from '../custom-fields/control-field/checkbox-field';
+import { Label } from '../shadcn-ui/label';
 
 type AutoAssignLeadsModalProps = {
   isOpen: boolean;
@@ -12,22 +14,15 @@ type AutoAssignLeadsModalProps = {
 };
 
 const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }) => {
-  const [assignmentStrategy, setAssignmentStrategy] = useState('even');
-  const [filterStatus, setFilterStatus] = useState(STATUS_OPTIONS[0]);
-  const [filterPriority, setFilterPriority] = useState(PRIORITY_OPTIONS[0]);
-  const [filterSource, setFilterSource] = useState(SOURCE_OPTIONS[0]);
-  const [filterRegion, setFilterRegion] = useState(REGION_OPTIONS[0]);
+  const [assignmentStrategy, setAssignmentStrategy] = useState('skill');
+  const [filterStatus, setFilterStatus] = useState('all');
+  const [filterPriority, setFilterPriority] = useState('all');
+  const [filterSource, setFilterSource] = useState('all');
+  const [filterRegion, setFilterRegion] = useState('all');
   const [assignUnassignedOnly, setAssignUnassignedOnly] = useState(true);
   const [overwriteCurrent, setOverwriteCurrent] = useState(false);
   const [sendNotification, setSendNotification] = useState(true);
   const [autoCreateFollowUp, setAutoCreateFollowUp] = useState(false);
-
-  console.warn('AutoAssignLeadsModal mounted');
-  console.warn('Assignment strategy:', assignmentStrategy);
-  console.warn('Filter status:', setFilterStatus);
-  console.warn('Filter priority:', setFilterPriority);
-  console.warn('Filter source:', setFilterSource);
-  console.warn('Filter region:', setFilterRegion);
 
   // Dummy data for preview results
   const totalLeads = 18;
@@ -37,212 +32,347 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
 
   const handleAssign = () => {
     // Logic for assigning leads
-    console.warn('Assigning leads with:', {
-      assignmentStrategy,
-      filterStatus,
-      filterPriority,
-      filterSource,
-      filterRegion,
-      assignUnassignedOnly,
-      overwriteCurrent,
-      sendNotification,
-      autoCreateFollowUp,
-    });
     onClose();
   };
 
   return (
-    <GenericModal isOpen={isOpen} onClose={onClose} title="Phân leads tự động" className="max-w-4xl">
-      <div className="space-y-6">
-        {/* Chiến lược phân công */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3">Chiến lược phân công</h3>
-          <div className="space-y-3">
-            <label className="flex items-center p-3 border rounded-md cursor-pointer" aria-label="Dựa trên khối lượng công việc">
-              <span className="sr-only">Phân bổ đều</span>
-              <input
-                type="radio"
-                name="assignmentStrategy"
-                value="even"
-                checked={assignmentStrategy === 'even'}
-                onChange={() => setAssignmentStrategy('even')}
-                className="form-radio h-4 w-4 text-blue-600"
-                aria-label="Phân bổ đều"
-              />
-              <span className="ml-3">
-                <span className="font-medium">Phân bổ đều</span>
-                <p className="text-sm text-gray-500">Phân leads đều cho tất cả nhân viên sales</p>
-              </span>
-            </label>
-            <label className="flex items-center p-3 border rounded-md cursor-pointer" aria-label="Dựa trên kỹ năng">
-              <input
-                type="radio"
-                name="assignmentStrategy"
-                value="skill"
-                checked={assignmentStrategy === 'skill'}
-                onChange={() => setAssignmentStrategy('skill')}
-                className="form-radio h-4 w-4 text-blue-600"
-              />
-              <span className="ml-3">
-                <span className="font-medium">Dựa trên kỹ năng</span>
-                <p className="text-sm text-gray-500">Phân leads theo chuyên môn và kinh nghiệm</p>
-              </span>
-            </label>
-            <label className="flex items-center p-3 border rounded-md cursor-pointer" aria-label="Dựa trên hiệu suất">
-              <input
-                type="radio"
-                name="assignmentStrategy"
-                value="performance"
-                checked={assignmentStrategy === 'performance'}
-                onChange={() => setAssignmentStrategy('performance')}
-                className="form-radio h-4 w-4 text-blue-600"
-              />
-              <span className="ml-3">
-                <span className="font-medium">Dựa trên hiệu suất</span>
-                <p className="text-sm text-gray-500">Ưu tiên nhân viên có tỷ lệ chuyển đổi cao</p>
-              </span>
-            </label>
-            <label className="flex items-center p-3 border rounded-md cursor-pointer" aria-label="Dựa trên khối lượng công việc">
-              <input
-                type="radio"
-                name="assignmentStrategy"
-                value="workload"
-                checked={assignmentStrategy === 'workload'}
-                onChange={() => setAssignmentStrategy('workload')}
-                className="form-radio h-4 w-4 text-blue-600"
-              />
-              <span className="ml-3">
-                <span className="font-medium">Dựa trên khối lượng công việc</span>
-                <p className="text-sm text-gray-500">Phân leads cho nhân viên có ít công việc nhất</p>
-              </span>
-            </label>
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="flex items-center justify-between">
+            Phân leads tự động
+            <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+              <X className="h-5 w-5" />
+            </button>
+          </DialogTitle>
+        </DialogHeader>
+
+        <DialogBody>
+          <div className="space-y-6">
+            {/* Chiến lược phân công */}
+            <div>
+              <h3 className="text-lg font-semibold mb-3 flex items-center">
+                <Info className="h-5 w-5 mr-2 text-blue-500" />
+                Chiến lược phân công
+              </h3>
+
+              {/* Gợi ý lựa chọn */}
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+                <div className="flex items-start">
+                  <Info className="h-4 w-4 text-blue-500 mt-0.5 mr-2 flex-shrink-0" />
+                  <div className="text-sm text-blue-700">
+                    <p className="font-medium mb-1">Gợi ý lựa chọn:</p>
+                    <ul className="space-y-1 text-xs">
+                      <li>
+                        •
+                        <strong>Đội mới/cùng trình độ:</strong>
+                        {' '}
+                        Chọn "Phân bổ đều"
+                      </li>
+                      <li>
+                        •
+                        <strong>Có chuyên gia từng lĩnh vực:</strong>
+                        {' '}
+                        Chọn "Dựa trên kỹ năng"
+                      </li>
+                      <li>
+                        •
+                        <strong>Muốn khen thưởng người giỏi:</strong>
+                        {' '}
+                        Chọn "Dựa trên hiệu suất"
+                      </li>
+                      <li>
+                        •
+                        <strong>Cần băng khôi lượng:</strong>
+                        {' '}
+                        Chọn "Dựa trên công việc"
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                  <input
+                    type="radio"
+                    name="assignmentStrategy"
+                    value="even"
+                    checked={assignmentStrategy === 'even'}
+                    onChange={() => setAssignmentStrategy('even')}
+                    className="mt-1 h-4 w-4 text-blue-600"
+                  />
+                  <div className="ml-3">
+                    <div className="flex items-center">
+                      <span className="text-lg mr-2">🎯</span>
+                      <span className="font-medium">Phân bổ đều</span>
+                    </div>
+                    <p className="text-sm text-gray-500 mt-1">Phân leads đều cho tất cả nhân viên sales</p>
+                  </div>
+                </Label>
+
+                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                  <input
+                    type="radio"
+                    name="assignmentStrategy"
+                    value="skill"
+                    checked={assignmentStrategy === 'skill'}
+                    onChange={() => setAssignmentStrategy('skill')}
+                    className="mt-1 h-4 w-4 text-blue-600"
+                  />
+                  <div className="ml-3">
+                    <div className="flex items-center">
+                      <span className="text-lg mr-2">🎓</span>
+                      <span className="font-medium">Dựa trên kỹ năng</span>
+                    </div>
+                    <p className="text-sm text-gray-500 mt-1">Phân leads theo chuyên môn và kinh nghiệm</p>
+                  </div>
+                </Label>
+
+                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                  <input
+                    type="radio"
+                    name="assignmentStrategy"
+                    value="performance"
+                    checked={assignmentStrategy === 'performance'}
+                    onChange={() => setAssignmentStrategy('performance')}
+                    className="mt-1 h-4 w-4 text-blue-600"
+                  />
+                  <div className="ml-3">
+                    <div className="flex items-center">
+                      <span className="text-lg mr-2">👑</span>
+                      <span className="font-medium">Dựa trên hiệu suất</span>
+                    </div>
+                    <p className="text-sm text-gray-500 mt-1">Ưu tiên nhân viên có tỷ lệ chuyển đổi cao</p>
+                  </div>
+                </Label>
+
+                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
+                  <input
+                    type="radio"
+                    name="assignmentStrategy"
+                    value="workload"
+                    checked={assignmentStrategy === 'workload'}
+                    onChange={() => setAssignmentStrategy('workload')}
+                    className="mt-1 h-4 w-4 text-blue-600"
+                  />
+                  <div className="ml-3">
+                    <div className="flex items-center">
+                      <span className="text-lg mr-2">📊</span>
+                      <span className="font-medium">Dựa trên khối lượng công việc</span>
+                    </div>
+                    <p className="text-sm text-gray-500 mt-1">Phân leads cho nhân viên có ít công việc nhất</p>
+                  </div>
+                </Label>
+              </div>
+            </div>
+
+            {/* Bộ lọc leads */}
+            <div>
+              <h3 className="text-lg font-semibold mb-3">Bộ lọc leads</h3>
+
+              {/* Cảnh báo lưu ý */}
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
+                <div className="flex items-start">
+                  <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
+                  <div className="text-sm text-yellow-700">
+                    <p className="font-medium">Lưu ý khi sử dụng bộ lọc:</p>
+                    <p className="text-xs mt-1">
+                      Chỉ những leads thỏa mãn
+                      {' '}
+                      <strong>TẤT CẢ</strong>
+                      {' '}
+                      điều kiện được chọn mới được phân công.
+                      Bỏ trống các trường không cần lọc.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">Trạng thái</Label>
+                  <Select value={filterStatus} onValueChange={setFilterStatus}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Tất cả trạng thái" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tất cả trạng thái</SelectItem>
+                      <SelectItem value="new">Mới</SelectItem>
+                      <SelectItem value="contacted">Đã liên hệ</SelectItem>
+                      <SelectItem value="qualified">Đã xác thực</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">Độ ưu tiên</Label>
+                  <Select value={filterPriority} onValueChange={setFilterPriority}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Tất cả mức độ" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tất cả mức độ</SelectItem>
+                      <SelectItem value="high">Cao</SelectItem>
+                      <SelectItem value="medium">Trung bình</SelectItem>
+                      <SelectItem value="low">Thấp</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">Nguồn</Label>
+                  <Select value={filterSource} onValueChange={setFilterSource}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Tất cả nguồn" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tất cả nguồn</SelectItem>
+                      <SelectItem value="facebook">Facebook</SelectItem>
+                      <SelectItem value="website">Website</SelectItem>
+                      <SelectItem value="zalo">Zalo</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">Khu vực</Label>
+                  <Select value={filterRegion} onValueChange={setFilterRegion}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Tất cả khu vực" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">Tất cả khu vực</SelectItem>
+                      <SelectItem value="north">Miền Bắc</SelectItem>
+                      <SelectItem value="central">Miền Trung</SelectItem>
+                      <SelectItem value="south">Miền Nam</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </div>
+
+            {/* Quy tắc phân công */}
+            <div>
+              <h3 className="text-lg font-semibold mb-3">Quy tắc phân công</h3>
+
+              {/* Quy tắc được khuyến nghị */}
+              <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+                <div className="flex items-start">
+                  <div className="bg-green-100 rounded-full p-1 mr-2 mt-0.5">
+                    <span className="text-green-600 text-xs">✓</span>
+                  </div>
+                  <div className="text-sm text-green-700">
+                    <p className="font-medium">Quy tắc được khuyến nghị:</p>
+                    <p className="text-xs mt-1">
+                      Nên bật "Chỉ phân leads chưa được phân công" và "Gửi thông báo" để đảm bảo hoạt động hiệu quả.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <CheckboxField
+                  name="assignUnassignedOnly"
+                  checked={assignUnassignedOnly}
+                  onClick={() => setAssignUnassignedOnly(!assignUnassignedOnly)}
+                  label="Chỉ phân leads chưa được phân công"
+                />
+
+                <CheckboxField
+                  name="overwriteCurrent"
+                  checked={overwriteCurrent}
+                  onClick={() => setOverwriteCurrent(!overwriteCurrent)}
+                  label=" Ghi đè phân công hiện tại"
+                />
+
+                <CheckboxField
+                  name="sendNotification"
+                  checked={sendNotification}
+                  onClick={() => setSendNotification(!sendNotification)}
+                  label="Gửi thông báo cho nhân viên được phân công"
+                />
+
+                <CheckboxField
+                  name="autoCreateFollowUp"
+                  checked={autoCreateFollowUp}
+                  onClick={() => setAutoCreateFollowUp(!autoCreateFollowUp)}
+                  label="Tự động tạo tác vụ follow-up"
+                />
+              </div>
+            </div>
+
+            {/* Xem trước kết quả */}
+            <div>
+              <h3 className="text-lg font-semibold mb-3">Xem trước kết quả</h3>
+              <ul className="space-y-2 text-sm">
+                <li className="flex justify-between">
+                  <span>Tổng số leads:</span>
+                  <span className="font-bold">
+                    {totalLeads}
+                    {' '}
+                    leads
+                  </span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Leads chưa phân công:</span>
+                  <span className="font-bold">
+                    {unassignedLeads}
+                    {' '}
+                    leads
+                  </span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Nhân viên sales hoạt động:</span>
+                  <span className="font-bold">
+                    {activeSalesStaff}
+                    {' '}
+                    người
+                  </span>
+                </li>
+                <li className="flex justify-between">
+                  <span>Trung bình mỗi người:</span>
+                  <span className="font-bold">
+                    {avgLeadsPerPerson}
+                    {' '}
+                    leads
+                  </span>
+                </li>
+              </ul>
+
+              {/* Cảnh báo không có leads */}
+              {unassignedLeads === 0 && (
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mt-4">
+                  <div className="flex items-center">
+                    <AlertTriangle className="h-4 w-4 text-yellow-600 mr-2" />
+                    <span className="text-sm text-yellow-700 font-medium">
+                      Không có leads nào cần phân công!
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-
-        {/* Bộ lọc leads */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3">Bộ lọc leads</h3>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="status-dropdown" className="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
-              <FilterDropdown options={STATUS_OPTIONS} />
-            </div>
-            <div>
-              <label htmlFor="priority-dropdown" className="block text-sm font-medium text-gray-700 mb-1">Độ ưu tiên</label>
-              <FilterDropdown options={PRIORITY_OPTIONS} />
-            </div>
-            <div>
-              <label htmlFor="source-dropdown" className="block text-sm font-medium text-gray-700 mb-1">Nguồn</label>
-              <FilterDropdown options={SOURCE_OPTIONS} />
-            </div>
-            <div>
-              <label htmlFor="region-dropdown" className="block text-sm font-medium text-gray-700 mb-1">Khu vực</label>
-              <FilterDropdown options={REGION_OPTIONS} />
-            </div>
-          </div>
-        </div>
-
-        {/* Quy tắc phân công */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3">Quy tắc phân công</h3>
-          <div className="space-y-3">
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={assignUnassignedOnly}
-                onChange={() => setAssignUnassignedOnly(!assignUnassignedOnly)}
-                className="form-checkbox h-4 w-4 text-blue-600 rounded"
-              />
-              <span className="ml-2">Chỉ phân leads chưa được phân công</span>
-            </label>
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={overwriteCurrent}
-                onChange={() => setOverwriteCurrent(!overwriteCurrent)}
-                className="form-checkbox h-4 w-4 text-blue-600 rounded"
-              />
-              <span className="ml-2">Ghi đè phân công hiện tại</span>
-            </label>
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={sendNotification}
-                onChange={() => setSendNotification(!sendNotification)}
-                className="form-checkbox h-4 w-4 text-blue-600 rounded"
-              />
-              <span className="ml-2">Gửi thông báo cho nhân viên được phân công</span>
-            </label>
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={autoCreateFollowUp}
-                onChange={() => setAutoCreateFollowUp(!autoCreateFollowUp)}
-                className="form-checkbox h-4 w-4 text-blue-600 rounded"
-              />
-              <span className="ml-2">Tự động tạo tác vụ follow-up</span>
-            </label>
-          </div>
-        </div>
-
-        {/* Xem trước kết quả */}
-        <div>
-          <h3 className="text-lg font-semibold mb-3">Xem trước kết quả</h3>
-          <ul className="list-disc list-inside space-y-1 text-gray-700">
-            <li>
-              Tổng số leads:
-              <span className="font-bold">
-                {totalLeads}
-                {' '}
-                leads
-              </span>
-            </li>
-            <li>
-              Leads chưa phân công:
-              <span className="font-bold">
-                {unassignedLeads}
-                {' '}
-                leads
-              </span>
-            </li>
-            <li>
-              Nhân viên sales hoạt động:
-              <span className="font-bold">
-                {activeSalesStaff}
-                {' '}
-                người
-              </span>
-            </li>
-            <li>
-              Trung bình mỗi người:
-              <span className="font-bold">
-                {avgLeadsPerPerson}
-                {' '}
-                leads
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        {/* Footer buttons */}
-        <div className="flex justify-end space-x-3 pt-4 border-t">
-          <button
+        </DialogBody>
+        <DialogFooter className="flex justify-end space-x-3 pt-4">
+          <Button
             type="button"
+            variant="outline"
             onClick={onClose}
-            className="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50"
           >
             Hủy
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={handleAssign}
-            className="px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700"
+            disabled={unassignedLeads === 0}
+            className="bg-purple-600 hover:bg-purple-700"
           >
             Thực hiện phân công
-          </button>
-        </div>
-      </div>
-    </GenericModal>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

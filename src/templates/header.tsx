@@ -1,13 +1,10 @@
 'use client';
-import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import IconWapper from '@/components/design/icon-wapper';
 import { Button } from '@/components/shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
-import ChangeLanguage from '@/components/ui/change-language';
 import HoverItem from '@/components/ui/hover-item';
-import NavToggle from '@/components/ui/nav-toggle';
 import UserDropdown from '@/components/ui/user-dropdown';
 import { useAuth } from '@/contexts/auth-provider';
 import { cn } from '@/utils/cn';
@@ -75,17 +72,15 @@ const Header = () => {
   const { workspaceMember } = useAuth();
   const name = joinFullName(workspaceMember) ?? '';
   const avatar = joinImageApi(workspaceMember?.avatarUrl ?? '');
+  const email = workspaceMember?.userEmail ?? '';
   // const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
     <header
-      className="sticky w-full top-0 z-20 right-0 left-0 h-[60px] bg-white shadow-header border-b border-gray-200"
+      className="sticky w-full top-0 z-20 right-0 left-0 h-[80px] bg-white shadow-header border-b border-gray-200"
     >
       <div className="w-full py-2 px-[26px] flex justify-between items-center h-full">
-        <div className="flex items-center gap-2 w-2/6">
-          <NavToggle />
-          <InputFilter placeholder="Tìm kiếm leads, đơn hàng, khách hàng..." classWapper="flex-1" />
-        </div>
+        <div></div>
         <div className="flex items-center justify-end gap-9 relative">
           <div className="flex items-center gap-3">
             <DropdownMenu>
@@ -247,7 +242,7 @@ const Header = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <ChangeLanguage />
+            {/* <ChangeLanguage /> */}
 
             <Popover>
               <PopoverTrigger>
@@ -383,7 +378,7 @@ const Header = () => {
               </PopoverContent>
             </Popover>
 
-            <UserDropdown userProps={{ name, src: avatar }} />
+            <UserDropdown userProps={{ name, src: avatar, desc: email }} />
           </div>
         </div>
       </div>

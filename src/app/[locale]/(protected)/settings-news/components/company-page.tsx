@@ -1,26 +1,21 @@
 /* eslint-disable react-refresh/only-export-components */
 'use client';
 import type { DepartmentRow } from '@/components/core-ui/card-department';
-import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 
-import UserCard from '@/components/core-ui/user-card';
-import TextTitle from '@/components/design/text-title';
 import TitleWithDescription from '@/components/design/title-with-description';
-import { Card } from '@/components/shadcn-ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
-import StatisticsCard from '@/components/tasks/statistics-card';
-import BadgeStatus from '@/components/ui/badge-status';
 import CompanyProduct from './company/company-product';
+import CompanyRole from './company/company-role';
 import CompanyTeam from './company/company-team';
 import DepartmentManagement from './department-management';
 import EmployeeManagement from './employee-management';
 
-const stats: StatisticsCardProps[] = [
-  { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
-  { title: 'Phòng ban', value: 4, icon: 'IconBuilding', color: 'green' },
-  { title: 'Sản phẩm', value: 3, icon: 'IconPackage', color: 'purple' },
-  { title: 'Tổng doanh thu', value: '192.000.000 đ', icon: 'IconCurrencyDollar', color: 'yellow' },
-];
+// const stats: StatisticsCardProps[] = [
+//   { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
+//   { title: 'Phòng ban', value: 4, icon: 'IconBuilding', color: 'green' },
+//   { title: 'Sản phẩm', value: 3, icon: 'IconPackage', color: 'purple' },
+//   { title: 'Tổng doanh thu', value: '192.000.000 đ', icon: 'IconCurrencyDollar', color: 'yellow' },
+// ];
 
 export const latestEmployees = [
   {
@@ -195,15 +190,16 @@ const CompanyPage = () => {
       description="Quản lý tổng thể nhân viên, phòng ban và sản phẩm"
       classNameTitle="text-xl"
     >
-      <Tabs defaultValue="overview" className="[&>div[role=tabpanel]]:mt-6 mt-6">
+      <Tabs defaultValue="employee" className="[&>div[role=tabpanel]]:mt-6 mt-6">
         <TabsList>
-          <TabsTrigger value="overview">Tổng quan</TabsTrigger>
+          {/* <TabsTrigger value="overview">Tổng quan</TabsTrigger> */}
           <TabsTrigger value="employee">Nhân viên</TabsTrigger>
           <TabsTrigger value="department">Phòng ban</TabsTrigger>
           <TabsTrigger value="team">Team</TabsTrigger>
           <TabsTrigger value="product">Sản phẩm</TabsTrigger>
+          <TabsTrigger value="role">Vai trò</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview">
+        {/* <TabsContent value="overview">
           <div className="grid grid-cols-4 gap-4 mb-6">
             {stats.map((s, i) => {
               const key = `${i}`;
@@ -275,7 +271,7 @@ const CompanyPage = () => {
               </div>
             </Card>
           </div>
-        </TabsContent>
+        </TabsContent> */}
         <TabsContent value="employee">
           <EmployeeManagement />
         </TabsContent>
@@ -287,6 +283,9 @@ const CompanyPage = () => {
         </TabsContent>
         <TabsContent value="product" className="space-y-5">
           <CompanyProduct />
+        </TabsContent>
+        <TabsContent value="role">
+          <CompanyRole />
         </TabsContent>
       </Tabs>
     </TitleWithDescription>

@@ -2,7 +2,7 @@
 import type { FC } from 'react';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
-import { AlignJustify, AlignLeft } from 'lucide-react';
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import HoverItem from './hover-item';
 
 type NavToggleProps = {
@@ -25,8 +25,8 @@ const NavToggle: FC<NavToggleProps> = ({ disabled }) => {
       disabled={disabled}
       onClick={handleNavToggle}
     >
-      {isCollapsed && <AlignJustify />}
-      {!isCollapsed && <AlignLeft />}
+      {isCollapsed && <IconChevronLeft />}
+      {!isCollapsed && <IconChevronRight />}
     </HoverItem>
   );
 };

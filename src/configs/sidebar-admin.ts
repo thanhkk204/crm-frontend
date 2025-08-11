@@ -5,14 +5,27 @@ import { routerPath } from './router-path';
 const configSidebar: ISidebar[] = [
   {
     title: 'pages.overview',
-    icon: 'DashboardIcon',
+    icon: 'IconLayoutDashboard',
     path: routerPath.home,
   },
 
   {
-    title: 'Chăm sóc Khách hàng',
-    icon: 'IconUsers',
+    title: 'pages.sales_activities',
+    icon: 'IconTarget',
+    path: routerPath.salesActivities,
+    nameSingular: OBJECTS_HARD.OPPORTUNITIES,
+  },
+
+  {
+    title: 'Chăm sóc khách hàng',
+    icon: 'IconUserCheck',
     path: routerPath.customers,
+  },
+
+  {
+    title: 'pages.order_management',
+    icon: 'IconShoppingCart',
+    path: routerPath.orderManagement,
   },
 
   {
@@ -23,29 +36,11 @@ const configSidebar: ISidebar[] = [
   },
 
   {
-    title: 'pages.sales_activities',
-    icon: 'ActivitiesIcon',
-    path: routerPath.salesActivities,
-    nameSingular: OBJECTS_HARD.OPPORTUNITIES,
-  },
-
-  {
-    title: 'pages.order_management',
-    icon: 'ReportIcon',
-    path: routerPath.orderManagement,
-  },
-
-  {
     title: 'Quản lý leads',
-    icon: 'ReportIcon',
+    icon: 'IconUsersGroup',
     path: routerPath.leads,
   },
 
-  // {
-  //   title: 'Facebook',
-  //   icon: 'IconBrandFacebook',
-  //   path: routerPath.facebook,
-  // },
   {
     title: 'Báo cáo',
     icon: 'IconChartBar',

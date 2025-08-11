@@ -12,7 +12,6 @@ import RolePage from './components/role-page';
 import SampleDataPage from './components/sample-data-page';
 import SecurityPage from './components/security-page';
 import UiPage from './components/ui-page';
-import UserPage from './components/user-page';
 
 const SettingsNews = () => {
   return (
@@ -24,7 +23,7 @@ const SettingsNews = () => {
       <Tabs className="mt-5 [&>div[role=tabpanel]]:mt-6" defaultValue="company">
         <TabsList className="[&>div]:px-3">
           <TabsTrigger value="company">Công ty</TabsTrigger>
-          <TabsTrigger value="user">Người dùng</TabsTrigger>
+          {/* <TabsTrigger value="user">Người dùng</TabsTrigger> */}
           <TabsTrigger value="process">Quy trình</TabsTrigger>
           <TabsTrigger value="security">Bảo mật</TabsTrigger>
           <TabsTrigger value="ui">Giao diện</TabsTrigger>
@@ -41,9 +40,9 @@ const SettingsNews = () => {
         <TabsContent value="company">
           <CompanyPage />
         </TabsContent>
-        <TabsContent value="user">
+        {/* <TabsContent value="user">
           <UserPage />
-        </TabsContent>
+        </TabsContent> */}
         <TabsContent value="process">
           <ProcessPage />
         </TabsContent>
