@@ -5,10 +5,10 @@ mutation UpdateLead($updateLeadId: UUID, $data: LeadUpdateInput) {
   updateLead(id: $updateLeadId, data: $data) {
     firstName
     lastName
+    description
     email
     jobTitle
     phone
-    city
     expectedValue
     contactId
     source
@@ -30,15 +30,17 @@ mutation UpdateLead($updateLeadId: UUID, $data: LeadUpdateInput) {
     createdAt
     updatedAt
     deletedAt
-    tasks {
-      edges {
-        node {
-          id
-          createdAt
-          updatedAt
-          deletedAt
-        }
-      }
+    provinceId
+    province {
+      name
+      code
+      id
+      createdAt
+      updatedAt
+      deletedAt
     }
+    processId
+    assigneeId
   }
-}`;
+}
+`;

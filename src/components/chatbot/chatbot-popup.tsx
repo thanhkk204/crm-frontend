@@ -15,6 +15,10 @@ import { cn } from '@/utils/cn';
 import { unionBy } from 'lodash-es';
 import { Bot, ChevronDown, Minimize2, Send, Sparkles, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ChatbotActionAddLead from './actions/chatbot-action-add-lead';
+import ChatbotActionAddTask from './actions/chatbot-action-add-task';
+import ChatbotActionProduct from './actions/chatbot-action-product';
+import ChatbotActionReport from './actions/chatbot-action-report';
 import ChatbotMessage from './chatbot-message';
 import ChatbotTyping from './chatbot-typing';
 import ChatbotWrapperMessage from './chatbot-wrapper-message';
@@ -53,7 +57,6 @@ export function ChatbotPopup({
   // State for messages and input, replacing useChat
   const [messages, setMessages] = useState<ChatResponseType[]>([]);
   const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState(false); // Replaces isLoading
 
   const isDisabled = !input || !agentId || loading;
 
@@ -108,13 +111,6 @@ export function ChatbotPopup({
     }
   }, [messages, isMinimized, isClosing]);
 
-  const quickActions = [
-    { label: 'Bắt đầu', message: 'Làm thế nào để bắt đầu?', icon: '🚀' },
-    { label: 'Giá cả', message: 'Bảng giá của bạn như thế nào?', icon: '💰' },
-    { label: 'Hỗ trợ', message: 'Tôi cần hỗ trợ kỹ thuật', icon: '🛠️' },
-    { label: 'Tính năng', message: 'Cho tôi biết về các tính năng', icon: '⭐' },
-  ];
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
   };
@@ -156,23 +152,8 @@ export function ChatbotPopup({
     });
   }, [isDisabled, chatWithAI, input, agentId, sessionId, handleSetMessage]);
 
-  const handleQuickAction = (message: string) => {
-    console.warn('🚀 ~ handleQuickAction ~ message:', message);
-    if (isClosing) {
-      return;
-    }
-
-    setInput(''); // Clear input if any
-    setIsTyping(true); // Show typing indicator
-
-    // Simulate AI response
-    setTimeout(() => {
-      setIsTyping(false); // Hide typing indicator
-    }, 1500); // Simulate 1.5 seconds delay for AI response
-  };
-
   return (
-    <div className="fixed bottom-24 right-6 w-96 max-w-[calc(100vw-2rem)] z-[9998]">
+    <div className="fixed bottom-24 right-6 w-96 max-w-[calc(100vw-2rem)] z-40">
       <Card
         className={cn(
           'shadow-2xl border-0 overflow-hidden bg-white/95 backdrop-blur-sm',
@@ -300,29 +281,15 @@ export function ChatbotPopup({
               )}
             </ScrollArea>
 
-            {/* Quick Actions with staggered animations */}
-            {messages.length <= 1 && (
-              <div className="p-4 border-t bg-gray-50/80 backdrop-blur-sm animate-in fade-in-0 slide-in-from-bottom-2">
-                <p className="text-xs text-gray-500 mb-2">Hành động nhanh:</p>
-                <div className="flex flex-wrap gap-2">
-                  {quickActions.map((action, index) => (
-                    <Badge
-                      key={action.label}
-                      variant="secondary"
-                      className={cn(
-                        'cursor-pointer hover:bg-blue-100 hover:text-blue-700 transition-all duration-200',
-                        'hover:scale-105 active:scale-95 animate-in zoom-in-50 fade-in-0',
-                      )}
-                      style={{ animationDelay: `${index * 100}ms` }}
-                      onClick={() => handleQuickAction(action.message)}
-                    >
-                      <span className="mr-1">{action.icon}</span>
-                      {action.label}
-                    </Badge>
-                  ))}
-                </div>
+            <div className="p-4 border-t bg-gray-50/80 backdrop-blur-sm animate-in fade-in-0 slide-in-from-bottom-2">
+              <p className="text-xs text-gray-500 mb-2">Hành động nhanh:</p>
+              <div className="flex flex-wrap gap-2">
+                <ChatbotActionAddLead />
+                <ChatbotActionAddTask />
+                <ChatbotActionReport />
+                <ChatbotActionProduct />
               </div>
-            )}
+            </div>
 
             {/* Input with enhanced styling */}
             <div className="p-4 border-t bg-white/80 backdrop-blur-sm animate-in fade-in-0 slide-in-from-bottom-1">
@@ -332,12 +299,12 @@ export function ChatbotPopup({
                   onChange={handleInputChange}
                   placeholder="Nhập tin nhắn của bạn..."
                   className="flex-1 transition-all duration-200 focus:ring-2 focus:ring-blue-400"
-                  disabled={isTyping || isClosing}
+                  disabled={isClosing}
                 />
                 <Button
                   type="submit"
                   size="sm"
-                  disabled={isTyping || !input.trim() || isClosing}
+                  disabled={!input.trim() || isClosing}
                   className={cn(
                     'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700',
                     'transition-all duration-200 hover:scale-105 active:scale-95',

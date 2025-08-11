@@ -13,7 +13,11 @@ import { useCallback, useMemo } from 'react';
 import { toast } from 'sonner';
 
 const PageLeads = () => {
-  const { data: dataLead, loading, refetch } = useFindManyLeadQuery();
+  const { data: dataLead, loading, refetch } = useFindManyLeadQuery({
+    variables: {
+      leadFilterInput: {},
+    },
+  });
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const [deleteLead] = useDeleteLeadMutation();
   const { showConfirmModal } = useConfirmModal();
@@ -43,7 +47,11 @@ const PageLeads = () => {
       title="Danh sách leads"
       className="w-full space-y-6"
     >
-      <div className="flex items-center justify-end">
+      <div className="flex items-center justify-end gap-2">
+        <Button onClick={() => handleForm(undefined)}>
+          Hiện thị khu vực
+        </Button>
+
         <Button onClick={() => handleForm(undefined)}>
           <IconPlus />
           {' '}
@@ -52,7 +60,7 @@ const PageLeads = () => {
       </div>
 
       <ReactTableGridCustom
-        data={dataLead?.leads?.edges ?? []}
+        data={dataLead?._findManyLead ?? []}
         columns={newColumnTableLeads}
         hiddenPagination
         fetching={loading}

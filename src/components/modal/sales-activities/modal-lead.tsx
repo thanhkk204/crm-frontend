@@ -1,4 +1,4 @@
-import type { Lead, LeadCreateInput } from '@/generated/graphql';
+import type { CreateOneLeadReq, Lead, LeadUpdateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -7,7 +7,7 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
 import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { useCreateLeadMutation, useUpdateLeadMutation } from '@/generated/graphql';
+import { useCreateOneLeadMutation, useUpdateLeadMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
 import { z } from 'zod';
@@ -28,22 +28,26 @@ const validateLeadSchema = z.object({
 });
 
 const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
-  const [createLead, { loading: loadingCreate }] = useCreateLeadMutation();
+  const [createLead, { loading: loadingCreate }] = useCreateOneLeadMutation();
   const [updateLead, { loading: loadingUpdate }] = useUpdateLeadMutation();
   const isLoading = loadingCreate || loadingUpdate;
   const formId = useId();
 
-  const formik = useFormik<LeadCreateInput>({
+  const formik = useFormik<CreateOneLeadReq>({
     initialValues: {
       firstName: '',
       lastName: '',
+      email: '',
     },
     validationSchema: toFormikValidationSchema(validateLeadSchema),
     onSubmit: (values, { resetForm }) => {
       if (lead) {
+        // Cast values to LeadUpdateInput since the enum values are compatible
+        // The main difference is LeadSource vs LeadSourceEnum and LeadStatus vs LeadStatusEnum
+        // but they have the same string values
         updateLead({
           variables: {
-            data: values,
+            data: values as LeadUpdateInput,
             updateLeadId: lead?.id,
           },
           onCompleted: () => {
@@ -55,7 +59,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       }
       createLead({
         variables: {
-          data: values,
+          createOneLeadArgs: values,
         },
         onCompleted: () => {
           onClose?.();
@@ -76,14 +80,11 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       formik?.setValues({
         firstName: lead?.firstName ?? '',
         lastName: lead?.lastName ?? '',
-        city: lead?.city,
         email: lead?.email ?? '',
         phone: lead?.phone ?? '',
         expectedValue: lead?.expectedValue ?? 0,
         jobTitle: lead?.jobTitle ?? '',
         notes: lead?.notes ?? '',
-        source: lead?.source,
-        tags: lead?.tags,
       });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps

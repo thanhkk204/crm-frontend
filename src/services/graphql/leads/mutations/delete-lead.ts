@@ -5,10 +5,10 @@ mutation DeleteLead($deleteLeadId: UUID) {
   deleteLead(id: $deleteLeadId) {
     firstName
     lastName
+    description
     email
     jobTitle
     phone
-    city
     expectedValue
     contactId
     source
@@ -30,15 +30,17 @@ mutation DeleteLead($deleteLeadId: UUID) {
     createdAt
     updatedAt
     deletedAt
-    tasks {
-      edges {
-        node {
-          id
-          createdAt
-          updatedAt
-          deletedAt
-        }
-      }
+    provinceId
+    province {
+      name
+      code
+      id
+      createdAt
+      updatedAt
+      deletedAt
     }
+    processId
+    assigneeId
   }
-}`;
+}
+`;

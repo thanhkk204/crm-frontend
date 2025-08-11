@@ -1,32 +1,38 @@
 import { gql } from '@apollo/client';
 
 export const CREATE_LEAD = gql`
-mutation CreateLead($data: LeadCreateInput) {
-  createLead(data: $data) {
+mutation createOneLead($createOneLeadArgs: CreateOneLeadReq!) {
+  _createOneLead(createOneLeadArgs: $createOneLeadArgs) {
+    id
     firstName
     lastName
     email
     jobTitle
     phone
-    city
+    expectedValue
     contactId
     source
+    province {
+      id
+      name
+      code
+    }
     status
+    priority
     region
     content
     productsOfInterest
     interactionLevel
+    tags
     notes
     collectedAt
     lastContactedAt
+    assignedAt
     leadScore
-    tags
     avatarUrl
     position
-    id
-    createdAt
-    updatedAt
-    deletedAt
+    processId
+    assigneeId
   }
 }
   `;
