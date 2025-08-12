@@ -435,10 +435,12 @@ export function KpiDetailDialog({ open, onOpenChange, kpi, historyData, onEdit, 
                 {kpiHistory.length > 0 && (
                   <div className="text-center pt-4 border-t">
                     <Button className="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors">
-                      Xem tất cả lịch sử (
-                      {kpiHistory.length}
-                      {' '}
-                      thay đổi) →
+                      <Button className="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline transition-colors">
+                        Xem tất cả lịch sử (
+                        {kpiHistory.length}
+                        {' '}
+                        thay đổi) →
+                      </Button>
                     </Button>
                   </div>
                 )}
