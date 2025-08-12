@@ -102,8 +102,10 @@ const CustomerDetailModal = ({
             <Avatar className="h-12 w-12">
               {customer.avatarUrl
                 ? (
-                    <AvatarImage src={customer.avatarUrl} alt={customer.fullName} />
-                  )
+                  // eslint-disable-next-line style/indent
+                  <AvatarImage src={customer.avatarUrl} alt={customer.fullName} />
+                  // eslint-disable-next-line style/indent
+                )
                 : null}
               <AvatarFallback className="bg-blue-100 text-blue-800 font-medium text-lg">
                 {initials}
@@ -280,12 +282,12 @@ const CustomerDetailModal = ({
 
         {/* Action Buttons */}
         <DialogFooter>
-          <div className="flex justify-between items-center pt-4 w-full">
+          <div className="flex justify-between items-center w-full">
             <div className="flex space-x-2">
               <Button
                 variant="outline"
                 onClick={() => onViewOrders?.(customer)}
-                className="text-blue-600 border-blue-200 hover:bg-blue-50"
+                className="text-blue-600 border-blue-200 hover:bg-blue-50 hidden"
               >
                 Xem đơn hàng
               </Button>

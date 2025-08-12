@@ -1,44 +1,38 @@
 /* eslint-disable react/no-array-index-key */
 'use client';
-import { ReportIcon } from '@/components/icons';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
 import StatCard from '@/components/sales-activities/stat-card';
+import { FiShoppingCart } from 'react-icons/fi';
+import { IoWarningOutline } from 'react-icons/io5';
 import { MdAttachMoney } from 'react-icons/md';
+import { RiVipLine } from 'react-icons/ri';
 
 const OverviewTab = () => {
   const stats = [
     {
       title: 'Tổng đơn hàng',
       value: '1',
-      percentage: 0,
-      previousValue: '0',
-      icon: <ReportIcon size={20} />,
+      icon: <FiShoppingCart size={28} />,
       baseColor: 'blue' as const,
     },
     {
       title: 'Tổng doanh thu',
       value: '7.920.000 đ',
-      percentage: 0,
-      previousValue: '0',
-      icon: <MdAttachMoney size={20} />,
+      icon: <MdAttachMoney size={28} />,
       baseColor: 'green' as const,
     },
     {
       title: 'Chưa thanh toán',
       value: '1',
-      percentage: 0,
-      previousValue: '0',
-      icon: <ReportIcon size={20} />, // Placeholder icon
+      icon: <IoWarningOutline size={28} />, // Placeholder icon
       baseColor: 'red' as const,
     },
     {
       title: 'Khách VIP',
       value: '1',
-      percentage: 0,
-      previousValue: '0',
-      icon: <ReportIcon size={20} />, // Placeholder icon
+      icon: <RiVipLine size={28} />, // Placeholder icon
       baseColor: 'purple' as const,
     },
   ];

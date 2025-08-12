@@ -1,12 +1,13 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable style/indent */
 'use client';
 import type { IModalDefaultProps } from '@/types/default';
 import { SelectField } from '@/components/custom-fields/select-field';
+
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
 import { DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
-import { useCompaniesList } from '@/hooks/companies/use-companies-list';
+import { useCompaniesSelectSearch } from '@/hooks/companies/use-companies-select-search';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
@@ -29,6 +30,7 @@ const customerSchema = z.object({
   firstName: z.string().min(1, 'Họ không được để trống'),
   lastName: z.string().min(1, 'Tên không được để trống'),
   primaryPhone: z.string().min(1, 'Số điện thoại không được để trống'),
+  primaryEmail: z.string().email('Email không hợp lệ').optional().or(z.literal('')),
   jobTitle: z.string().optional(),
   city: z.string().optional(),
   avatarUrl: z.string().url('URL không hợp lệ').optional().or(z.literal('')),
@@ -53,8 +55,15 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
 
   const loading = createLoading || updateLoading;
 
-  // Hook to fetch companies for dropdown
-  const { companyOptions, loading: companiesLoading } = useCompaniesList();
+  // Hook to fetch companies for dropdown with server-side search & pagination
+  const { options: companyOptions, loading: companiesLoading, setSearchTerm, loadMore } = useCompaniesSelectSearch({
+    pageSize: 100,
+    minChars: 2,
+    selectedCompanyId: customer?.companyId || customer?.company?.id,
+    initialFetch: true,
+    initialLimit: 1000,
+    resetKey: `${open}-${customer?.id ?? 'new'}`,
+  });
 
   // Form validation và submit
   const formik = useFormik<CustomerFormValues>({
@@ -62,6 +71,8 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
       firstName: customer?.name?.firstName || customer?.firstName || '',
       lastName: customer?.name?.lastName || customer?.lastName || '',
       primaryPhone: customer?.phones?.primaryPhoneNumber || customer?.primaryPhone || customer?.phone || '',
+      primaryEmail: customer?.emails?.primaryEmail || customer?.email || '',
+
       jobTitle: customer?.jobTitle || customer?.job || '',
       city: customer?.city || '',
       avatarUrl: customer?.avatarUrl || customer?.avatar || '',
@@ -89,6 +100,13 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     additionalPhones: [],
                   },
                 }),
+                ...(values.primaryEmail
+                  ? {
+                    emails: {
+                      primaryEmail: values.primaryEmail,
+                    },
+                  }
+                  : {}),
                 ...(values.jobTitle && { jobTitle: values.jobTitle }),
                 ...(values.city && { city: values.city }),
                 ...(values.avatarUrl && { avatarUrl: values.avatarUrl }),
@@ -115,6 +133,12 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
               primaryPhoneCountryCode: 'VN',
               primaryPhoneCallingCode: '+84',
               additionalPhones: [],
+            };
+          }
+
+          if (values.primaryEmail) {
+            input.emails = {
+              primaryEmail: values.primaryEmail,
             };
           }
 
@@ -240,13 +264,28 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
             />
           </div>
 
+          {/* Row 3.1: Email chính */}
+          <div className="space-y-2">
+            <Label htmlFor="primaryEmail" className="text-sm font-medium">
+              Email chính
+            </Label>
+            <InputField
+              id="primaryEmail"
+              name="primaryEmail"
+              type="email"
+              placeholder="email@company.com"
+              formik={formik}
+              label=""
+            />
+          </div>
+
           {/* Row 3: Công ty */}
           <div className="space-y-2">
             <Label htmlFor="companyId" className="text-sm font-medium">
               Công ty
             </Label>
             <SelectField
-              key={`company-select-${customer?.id || 'new'}-${companyOptions.length}`}
+              key={`company-select-${customer?.id || 'new'}`}
               name="companyId"
               placeholder="Chọn công ty..."
               options={companyOptions}
@@ -258,6 +297,14 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
               label=""
               disabled={companiesLoading}
               placeholderInput={companiesLoading ? 'Đang tải...' : 'Tìm kiếm công ty...'}
+              handleFilter={(value) => {
+                // Enforce min 2 chars per requirement; empty resets results
+                setSearchTerm?.(value && value.trim().length >= 2 ? value : '');
+              }}
+              handleScrollPagination={() => {
+                // Infinite scroll fetch more
+                loadMore?.();
+              }}
               renderValue={(selectedOption) => {
                 if (!selectedOption) {
                   return 'Chọn công ty...';

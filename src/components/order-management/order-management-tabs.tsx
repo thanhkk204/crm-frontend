@@ -1,9 +1,10 @@
 'use client';
 
-import { GiftIcon, ReportIcon } from '@/components/icons';
 import PaymentReminderTab from '@/components/order-management/payment-reminder-tab';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import React, { useState } from 'react';
+import { FiActivity, FiCodesandbox, FiShoppingCart } from 'react-icons/fi';
+import { PiBellRingingThin } from 'react-icons/pi';
 import OrderListTab from './order-list-tab';
 import OverviewTab from './overview-tab';
 import ProductTab from './product-tab';
@@ -16,25 +17,25 @@ const OrderManagementTabs: React.FC = () => {
       <Tabs>
         <TabItem active={activeTab === 'overview'} onClick={() => setActiveTab('overview')}>
           <div className="flex items-center gap-2">
-            <ReportIcon size={18} />
+            <FiActivity size={18} />
             <span>Tổng quan</span>
           </div>
         </TabItem>
         <TabItem active={activeTab === 'orders'} onClick={() => setActiveTab('orders')}>
           <div className="flex items-center gap-2">
-            <ReportIcon size={18} />
+            <FiShoppingCart size={18} />
             <span>Đơn hàng</span>
           </div>
         </TabItem>
         <TabItem active={activeTab === 'products'} onClick={() => setActiveTab('products')}>
           <div className="flex items-center gap-2">
-            <GiftIcon size={18} />
+            <FiCodesandbox size={18} />
             <span>Sản phẩm</span>
           </div>
         </TabItem>
         <TabItem active={activeTab === 'payment-reminders'} onClick={() => setActiveTab('payment-reminders')}>
           <div className="flex items-center gap-2">
-            <ReportIcon size={18} />
+            <PiBellRingingThin size={18} />
             <span>Nhắc thanh toán</span>
           </div>
         </TabItem>

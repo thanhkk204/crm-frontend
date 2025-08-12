@@ -67,7 +67,7 @@ const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText
           </div>
         </div>
         <span
-          className={cn('px-2 py-1 text-xs rounded-full font-bold', isHex ? '' : badge)}
+          className={cn('px-2 py-1 text-xs rounded-full font-bold whitespace-nowrap text-center', isHex ? '' : badge)}
           style={isHex ? { backgroundColor: color, color: getContrastTextColor(color as string) } : undefined}
         >
           {priorityText}

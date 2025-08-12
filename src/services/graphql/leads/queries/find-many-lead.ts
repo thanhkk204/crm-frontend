@@ -10,7 +10,6 @@ export const FIND_MANY_LEAD = gql`
         email
         jobTitle
         phone
-        city
         contactId
         source
         status

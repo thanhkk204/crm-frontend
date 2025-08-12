@@ -76,7 +76,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       formik?.setValues({
         firstName: lead?.firstName ?? '',
         lastName: lead?.lastName ?? '',
-        city: lead?.city,
+        // city: lead?.city,
         email: lead?.email ?? '',
         phone: lead?.phone ?? '',
         expectedValue: lead?.expectedValue ?? 0,
@@ -86,7 +86,6 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         tags: lead?.tags,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, lead]);
 
   return (

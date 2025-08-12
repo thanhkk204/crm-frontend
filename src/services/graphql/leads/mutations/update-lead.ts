@@ -8,7 +8,6 @@ mutation UpdateLead($updateLeadId: UUID, $data: LeadUpdateInput) {
     email
     jobTitle
     phone
-    city
     expectedValue
     contactId
     source

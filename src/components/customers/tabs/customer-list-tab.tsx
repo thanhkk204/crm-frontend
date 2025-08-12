@@ -12,6 +12,7 @@ import { ModalCustomer } from '@/components/modal/customers/modal-customer';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
+import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import { createCustomerTableColumns } from '@/configs/columns/customer-table-columns';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { CustomerBehaviorType, PersonState, useFindManyProductQuery } from '@/generated/graphql';
@@ -92,6 +93,7 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
   const { data: tierData } = useQuery(GET_CUSTOMERS_TIER_CONFIG, {
     variables: { filter: {} },
   });
+
   const tierOptions: IOptionSelect[] = useMemo(() => {
     const items = (tierData?.getCustomerTierConfigs ?? []).map((t: any) => ({ label: t.name, value: t.displayName || t.name }));
     return [{ label: 'Tất cả hạng', value: '' }, ...items];
@@ -211,8 +213,31 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
   // Local state for advanced filters (panel-controlled)
   const [localMinValue, setLocalMinValue] = useState(filters.minOrderValue);
   const [localMaxValue, setLocalMaxValue] = useState(filters.maxOrderValue);
-  const [localLastAfter, setLocalLastAfter] = useState<Date | undefined>(filters.lastOrderAfter ? new Date(filters.lastOrderAfter) : undefined);
-  const [localLastBefore, setLocalLastBefore] = useState<Date | undefined>(filters.lastOrderBefore ? new Date(filters.lastOrderBefore) : undefined);
+  const [localLastAfter, setLocalLastAfter] = useState<Date | undefined>(() => (filters.lastOrderAfter ? new Date(filters.lastOrderAfter) : undefined));
+  const [localLastBefore, setLocalLastBefore] = useState<Date | undefined>(() => (filters.lastOrderBefore ? new Date(filters.lastOrderBefore) : undefined));
+
+  // UI-only fields (not wired to API yet)
+  const [localNoInteractFrom, setLocalNoInteractFrom] = useState('');
+  const [localNoInteractTo, setLocalNoInteractTo] = useState('');
+  const [localEngagementFrom, setLocalEngagementFrom] = useState('');
+  const [localEngagementTo, setLocalEngagementTo] = useState('');
+  const [localChurnRiskFrom, setLocalChurnRiskFrom] = useState('');
+  const [localChurnRiskTo, setLocalChurnRiskTo] = useState('');
+  const [localUpsellFrom, setLocalUpsellFrom] = useState('');
+  const [localUpsellTo, setLocalUpsellTo] = useState('');
+
+  const [localAvgOrderFrom, setLocalAvgOrderFrom] = useState('');
+  const [localAvgOrderTo, setLocalAvgOrderTo] = useState('');
+  const [localDealsCountFrom, setLocalDealsCountFrom] = useState('');
+  const [localDealsCountTo, setLocalDealsCountTo] = useState('');
+
+  const [localJoinedAfter, setLocalJoinedAfter] = useState<Date | undefined>();
+  const [localJoinedBefore, setLocalJoinedBefore] = useState<Date | undefined>();
+
+  const [localVip, setLocalVip] = useState(false);
+  const [localRisk, setLocalRisk] = useState(false);
+  const [localRemarketing, setLocalRemarketing] = useState(false);
+  const [localUpcoming, setLocalUpcoming] = useState(false);
 
   const applyAdvancedFilters = useCallback(() => {
     updateFilter('minOrderValue', localMinValue || '');
@@ -262,13 +287,13 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
 
   return (
     <div className="mt-5 space-y-5">
-      <div className="flex items-center gap-3">
-        <Button variant="outline" onClick={() => setShowAdvanced(s => !s)}>
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <Button variant="outline" onClick={() => setShowAdvanced(s => !s)} className="shrink-0">
           Bộ lọc nâng cao
         </Button>
-        <div className="flex items-center gap-2 overflow-x-auto">
-          {advancedChips.map((label, idx) => (
-            <span key={`${label}-${idx}`} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+        <div className="flex items-center gap-2 overflow-x-auto min-w-0 flex-1">
+          {advancedChips.map(label => (
+            <span key={label} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
               {label}
             </span>
           ))}
@@ -276,68 +301,168 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
       </div>
 
       {showAdvanced && (
-        <Card className="rounded-lg p-4 space-y-5">
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <InputField
-                label="Tổng giá trị (VND) từ"
-                type="text"
-                value={localMinValue}
-                onChange={e => setLocalMinValue(e.target.value)}
-                placeholder="Ví dụ: 100000"
-              />
-              <InputField
-                label="Tổng giá trị (VND) đến"
-                type="text"
-                value={localMaxValue}
-                onChange={e => setLocalMaxValue(e.target.value)}
-                placeholder="Ví dụ: 500000"
-              />
-              <DatePickerV2Field
-                label="Ngày mua hàng cuối - Từ"
-                selected={localLastAfter}
-                onSelect={date => setLocalLastAfter(date || undefined)}
-                hiddenTime
-              />
-              <DatePickerV2Field
-                label="Ngày mua hàng cuối - Đến"
-                selected={localLastBefore}
-                onSelect={date => setLocalLastBefore(date || undefined)}
-                hiddenTime
-              />
+        <Card className="rounded-lg p-3 sm:p-4 lg:p-5 space-y-5 sm:space-y-6">
+          {/* Hành vi khách hàng */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
+              <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-gray-100 text-lg">⚡</span>
+              Hành vi khách hàng
             </div>
-
-            <div className="flex items-center justify-end gap-2">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  // Reset local inputs
-                  setLocalMinValue('');
-                  setLocalMaxValue('');
-                  setLocalLastAfter(undefined);
-                  setLocalLastBefore(undefined);
-
-                  // Also clear applied advanced filters so chips disappear
-                  updateFilter('minOrderValue', '');
-                  updateFilter('maxOrderValue', '');
-                  updateFilter('lastOrderAfter', '');
-                  updateFilter('lastOrderBefore', '');
-                  updateFilter('page', 1);
-
-                  // Refresh list without advanced filters
-                  fetchCustomers({
-                    minOrderValue: '',
-                    maxOrderValue: '',
-                    lastOrderAfter: '',
-                    lastOrderBefore: '',
-                    page: 1,
-                  });
-                }}
-              >
-                Xóa
-              </Button>
-              <Button onClick={applyAdvancedFilters}>Áp dụng</Button>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Ngày không tương tác</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localNoInteractFrom} onChange={e => setLocalNoInteractFrom(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localNoInteractTo} onChange={e => setLocalNoInteractTo(e.target.value)} />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Điểm tương tác (0-100)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localEngagementFrom} onChange={e => setLocalEngagementFrom(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localEngagementTo} onChange={e => setLocalEngagementTo(e.target.value)} />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Rủi ro rời bỏ (%)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localChurnRiskFrom} onChange={e => setLocalChurnRiskFrom(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localChurnRiskTo} onChange={e => setLocalChurnRiskTo(e.target.value)} />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Điểm upsell (0-100)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localUpsellFrom} onChange={e => setLocalUpsellFrom(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localUpsellTo} onChange={e => setLocalUpsellTo(e.target.value)} />
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Thông tin tài chính */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
+              <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-gray-100 text-lg">$</span>
+              Thông tin tài chính
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Tổng giá trị (VND)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localMinValue} onChange={e => setLocalMinValue(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localMaxValue} onChange={e => setLocalMaxValue(e.target.value)} />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Giá trị đơn hàng TB</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localAvgOrderFrom} onChange={e => setLocalAvgOrderFrom(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localAvgOrderTo} onChange={e => setLocalAvgOrderTo(e.target.value)} />
+                </div>
+              </div>
+              <div className="space-y-1">
+                <span className="text-sm text-gray-700 font-medium">Số lượng deals</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Từ" value={localDealsCountFrom} onChange={e => setLocalDealsCountFrom(e.target.value)} />
+                  <InputField className="h-10 text-[15px] md:text-base" placeholder="Đến" value={localDealsCountTo} onChange={e => setLocalDealsCountTo(e.target.value)} />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bộ lọc thời gian */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
+              <span className="inline-flex w-5 h-5 items-center justify-center rounded-full bg-gray-100">🗓️</span>
+              Bộ lọc thời gian
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 min-w-0">
+              <DatePickerV2Field label="Ngày tham gia - Từ" labelProps={{ className: 'text-sm font-medium text-gray-700' }} selected={localJoinedAfter} onSelect={date => setLocalJoinedAfter(date || undefined)} hiddenTime buttonClassName="h-10 text-[15px] md:text-base" />
+              <DatePickerV2Field label="Ngày tham gia - Đến" labelProps={{ className: 'text-sm font-medium text-gray-700' }} selected={localJoinedBefore} onSelect={date => setLocalJoinedBefore(date || undefined)} placeholder="Đến" hiddenTime buttonClassName="h-10 text-[15px] md:text-base" />
+              <DatePickerV2Field label="Ngày mua hàng cuối - Từ" labelProps={{ className: 'text-sm font-medium text-gray-700' }} selected={localLastAfter} onSelect={date => setLocalLastAfter(date || undefined)} hiddenTime buttonClassName="h-10 text-[15px] md:text-base" />
+              <DatePickerV2Field label="Ngày mua hàng cuối - Đến" labelProps={{ className: 'text-sm font-medium text-gray-700' }} selected={localLastBefore} onSelect={date => setLocalLastBefore(date || undefined)} hiddenTime buttonClassName="h-10 text-[15px] md:text-base" />
+            </div>
+          </div>
+
+          {/* Phân khúc đặc biệt */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-lg font-semibold text-gray-800">
+              <span className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-gray-100 text-lg">🏷️</span>
+              Phân khúc đặc biệt
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm text-gray-800">
+              <label className="flex items-center gap-2">
+                <Checkbox checked={localVip} onClick={() => setLocalVip(v => !v)} className="h-5 w-5" />
+                {' '}
+                Khách VIP
+              </label>
+              <label className="flex items-center gap-2">
+                <Checkbox checked={localRisk} onClick={() => setLocalRisk(v => !v)} className="h-5 w-5" />
+                {' '}
+                Có nguy cơ rời bỏ
+              </label>
+              <label className="flex items-center gap-2">
+                <Checkbox checked={localRemarketing} onClick={() => setLocalRemarketing(v => !v)} className="h-5 w-5" />
+                {' '}
+                Cần remarketing
+              </label>
+              <label className="flex items-center gap-2">
+                <Checkbox checked={localUpcoming} onClick={() => setLocalUpcoming(v => !v)} className="h-5 w-5" />
+                {' '}
+                Có sự kiện sắp tới
+              </label>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                // Reset local inputs (UI-only)
+                setLocalNoInteractFrom('');
+                setLocalNoInteractTo('');
+                setLocalEngagementFrom('');
+                setLocalEngagementTo('');
+                setLocalChurnRiskFrom('');
+                setLocalChurnRiskTo('');
+                setLocalUpsellFrom('');
+                setLocalUpsellTo('');
+                setLocalAvgOrderFrom('');
+                setLocalAvgOrderTo('');
+                setLocalDealsCountFrom('');
+                setLocalDealsCountTo('');
+                setLocalJoinedAfter(undefined);
+                setLocalJoinedBefore(undefined);
+                setLocalVip(false);
+                setLocalRisk(false);
+                setLocalRemarketing(false);
+                setLocalUpcoming(false);
+
+                // Reset the original applied advanced filters
+                setLocalMinValue('');
+                setLocalMaxValue('');
+                setLocalLastAfter(undefined);
+                setLocalLastBefore(undefined);
+
+                updateFilter('minOrderValue', '');
+                updateFilter('maxOrderValue', '');
+                updateFilter('lastOrderAfter', '');
+                updateFilter('lastOrderBefore', '');
+                updateFilter('page', 1);
+
+                fetchCustomers({
+                  minOrderValue: '',
+                  maxOrderValue: '',
+                  lastOrderAfter: '',
+                  lastOrderBefore: '',
+                  page: 1,
+                });
+              }}
+            >
+              Xóa
+            </Button>
+            <Button onClick={applyAdvancedFilters}>Áp dụng</Button>
           </div>
         </Card>
       )}
@@ -345,12 +470,12 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
       <Card className="rounded-lg p-4 space-y-5">
         <TitleWithDescription
           title={`Danh sách khách hàng (${totalCount || 0})`}
-          className="w-full flex items-center justify-between"
           headingLevel="h3"
-          classNameHeader="[&>h3]:text-base"
+          classNameHeader="[&>h3]:text-base [&>h3]:mb-3"
         >
-          <div className="flex items-center gap-5 [&>*]:w-44">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
             <InputFilter
+              classWapper="w-full col-span-1 sm:col-span-2 xl:col-span-2"
               placeholder="Tìm kiếm khách hàng"
               value={searchInput}
               onChange={(e) => {
@@ -360,24 +485,28 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
               }}
             />
             <SelectField
+              classWapper="w-full"
               options={sortOptions}
               placeholder="Sắp xếp theo tên"
               selected={filters.sortBy}
               onChangeSelected={value => updateFilter('sortBy', value as string)}
             />
             <SelectField
+              classWapper="w-full"
               options={statusOptions}
               placeholder="Tất cả trạng thái"
               selected={filters.status}
               onChangeSelected={value => updateFilter('status', value as string)}
             />
             <SelectField
+              classWapper="w-full"
               options={tierOptions}
               placeholder="Tất cả hạng"
               selected={filters.tier}
               onChangeSelected={value => updateFilter('tier', value as string)}
             />
             <SelectField
+              classWapper="w-full"
               options={productOptions}
               placeholder="Tất cả sản phẩm"
               selected={filters.product}
@@ -390,6 +519,7 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
               }}
             />
             <SelectField
+              classWapper="w-full"
               options={behaviorOptions}
               placeholder="Tất cả hành vi"
               selected={filters.behavior}

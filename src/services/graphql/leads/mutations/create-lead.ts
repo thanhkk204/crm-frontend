@@ -8,7 +8,6 @@ mutation CreateLead($data: LeadCreateInput) {
     email
     jobTitle
     phone
-    city
     contactId
     source
     status

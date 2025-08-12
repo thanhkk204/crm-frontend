@@ -8,8 +8,6 @@ mutation DeleteLead($deleteLeadId: UUID) {
     email
     jobTitle
     phone
-    city
-    expectedValue
     contactId
     source
     status

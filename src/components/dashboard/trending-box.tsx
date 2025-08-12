@@ -1,3 +1,4 @@
+'use client';
 import type { FC, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 import { TrendingDown, TrendingUp } from 'lucide-react';
@@ -20,7 +21,7 @@ const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset, isBgNu
         className={cn({
           'text-destructive': !isUp && isOther,
           'text-green-500': isUp && isOther,
-          'bg-white hover:bg-white': isBgNumber,
+          'bg-white hover:bg-white text-black': isBgNumber,
         })}
         variant={isReset ? 'outline' : isUp ? 'success' : 'destructive'}
         isReset={isReset}
