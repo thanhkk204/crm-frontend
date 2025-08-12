@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable style/multiline-ternary */
 'use client';
@@ -6,11 +7,12 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
-import BadgeStatus from '@/components/ui/badge-status';
-import { useFetchRevenueReportLazyQuery } from '@/generated/graphql';
-import { ArrowDownRight, ArrowUpRight, BarChart3, Calendar, CheckCircle, DollarSign, Download, Eye, Filter, RefreshCw, ShoppingCart } from 'lucide-react';
+import { columnTableRevenueDetail } from '@/configs/columns/report';
+import { OrderState, useFetchRevenueReportLazyQuery } from '@/generated/graphql';
+import { ArrowDownRight, ArrowUpRight, BarChart3, Calendar, CheckCircle, DollarSign, Download, Filter, RefreshCw, ShoppingCart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import ReactTableGridCustom from '../react-table-grid-custom';
 
 // Helper function to format currency
 const formatCurrency = (amount: number) => {
@@ -157,41 +159,41 @@ export default function RevenueReportTab() {
         {/* Total Revenue Card */}
         {loading
           ? (
-              <MetricCardSkeleton />
-            )
+            <MetricCardSkeleton />
+          )
           : error
             ? (
-                <ErrorState error={error} onRetry={handleRetry} />
-              )
+              <ErrorState error={error} onRetry={handleRetry} />
+            )
             : (
-                <Card className="border-0 shadow-lg shadow-green-500/10 bg-gradient-to-br from-white to-green-50/30 hover:shadow-xl hover:shadow-green-500/15 transition-all duration-300 group">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-2">
-                        <p className="text-sm font-medium text-slate-600">Tổng doanh số</p>
-                        <p className="text-3xl font-bold text-green-600">
-                          {revenueData?.totalRevenue ? formatCurrency(revenueData.totalRevenue) : '0 đ'}
-                        </p>
-                        <div className="flex items-center space-x-1">
-                          {(() => {
-                            const display = getPercentageDisplay(revenueData?.percentageTotalRevenueChange || 0);
-                            const IconComponent = display.icon;
-                            return (
-                              <>
-                                <IconComponent className={`w-4 h-4 ${display.color}`} />
-                                <span className={`text-sm font-medium ${display.color}`}>{display.text}</span>
-                              </>
-                            );
-                          })()}
-                        </div>
-                      </div>
-                      <div className="p-3 bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg shadow-green-500/25 group-hover:scale-110 transition-transform duration-200">
-                        <DollarSign className="w-6 h-6 text-white" />
+              <Card className="border-0 shadow-lg shadow-green-500/10 bg-gradient-to-br from-white to-green-50/30 hover:shadow-xl hover:shadow-green-500/15 transition-all duration-300 group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-2">
+                      <p className="text-sm font-medium text-slate-600">Tổng doanh số</p>
+                      <p className="text-3xl font-bold text-green-600">
+                        {revenueData?.totalRevenue ? formatCurrency(revenueData.totalRevenue) : '0 đ'}
+                      </p>
+                      <div className="flex items-center space-x-1">
+                        {(() => {
+                          const display = getPercentageDisplay(revenueData?.percentageTotalRevenueChange || 0);
+                          const IconComponent = display.icon;
+                          return (
+                            <>
+                              <IconComponent className={`w-4 h-4 ${display.color}`} />
+                              <span className={`text-sm font-medium ${display.color}`}>{display.text}</span>
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              )}
+                    <div className="p-3 bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg shadow-green-500/25 group-hover:scale-110 transition-transform duration-200">
+                      <DollarSign className="w-6 h-6 text-white" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
 
         {/* Orders Card */}
         {loading ? (
@@ -310,36 +312,39 @@ export default function RevenueReportTab() {
           </CardHeader>
           <CardContent className="space-y-5">
             {[
-              { label: 'Đã thanh toán', count: 75, percentage: 60, color: 'bg-green-500' },
-              { label: 'Chưa thanh toán', count: 30, percentage: 24, color: 'bg-yellow-500' },
-              { label: 'Chờ hợp đồng', count: 15, percentage: 12, color: 'bg-blue-500' },
-              { label: 'Đang soạn HĐ', count: 3, percentage: 2, color: 'bg-purple-500' },
-              { label: 'Đã hủy', count: 2, percentage: 2, color: 'bg-red-500' },
-            ].map((item, index) => (
-              <div key={index} className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <div className={`w-3 h-3 ${item.color} rounded-full shadow-sm`}></div>
-                    <span className="font-medium text-slate-900">{item.label}</span>
+              { label: 'Đã thanh toán', count: 75, percentage: 60, color: 'bg-green-500', key: OrderState.COMPLETED },
+              { label: 'Chưa thanh toán', count: 30, percentage: 24, color: 'bg-yellow-500', key: OrderState.CONFIRMED },
+              { label: 'Chờ hợp đồng', count: 15, percentage: 12, color: 'bg-blue-500', key: OrderState.DRAFT },
+              { label: 'Đang soạn HĐ', count: 3, percentage: 2, color: 'bg-purple-500', key: OrderState.PENDING },
+              { label: 'Đã hủy', count: 2, percentage: 2, color: 'bg-red-500', key: OrderState.CANCELLED },
+            ].map((item, index) => {
+              const current = data?.fetchRevenueReport?.orderState?.find(data => data?.state === item?.key);
+              return (
+                <div key={index} className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
+                      <div className={`w-3 h-3 ${item.color} rounded-full shadow-sm`}></div>
+                      <span className="font-medium text-slate-900">{item.label}</span>
+                    </div>
+                    <div className="flex items-center space-x-3">
+                      <span className="font-bold text-slate-900">{current?.count ?? 0}</span>
+                      <span className="text-sm text-slate-600 bg-slate-100 px-2 py-1 rounded-full">
+                        (
+                        {current?.percentage ?? 0}
+                        %)
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <span className="font-bold text-slate-900">{item.count}</span>
-                    <span className="text-sm text-slate-600 bg-slate-100 px-2 py-1 rounded-full">
-                      (
-                      {item.percentage}
-                      %)
-                    </span>
+                  <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                    <div
+                      className={`${item.color} h-2 rounded-full transition-all duration-1000 ease-out`}
+                      style={{ width: `${current?.percentage ?? 0}%`, animationDelay: `${index * 200}ms` }}
+                    >
+                    </div>
                   </div>
                 </div>
-                <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
-                  <div
-                    className={`${item.color} h-2 rounded-full transition-all duration-1000 ease-out`}
-                    style={{ width: `${item.percentage}%`, animationDelay: `${index * 200}ms` }}
-                  >
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </CardContent>
         </Card>
 
@@ -376,38 +381,12 @@ export default function RevenueReportTab() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-slate-200">
-                  <th className="text-left py-4 px-4 font-semibold text-slate-700">Ngày</th>
-                  <th className="text-left py-4 px-4 font-semibold text-slate-700">Doanh số</th>
-                  <th className="text-left py-4 px-4 font-semibold text-slate-700">Số đơn</th>
-                  <th className="text-left py-4 px-4 font-semibold text-slate-700">GTB</th>
-                  <th className="text-left py-4 px-4 font-semibold text-slate-700">Tỷ lệ TT</th>
-                  <th className="text-left py-4 px-4 font-semibold text-slate-700">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                  <td className="py-4 px-4 font-medium text-slate-900">1/6/2025</td>
-                  <td className="py-4 px-4 font-bold text-green-600">65.000.000 đ</td>
-                  <td className="py-4 px-4 text-slate-900">18</td>
-                  <td className="py-4 px-4 text-slate-900">3.611.111 đ</td>
-                  <td className="py-4 px-4">
-                    <BadgeStatus className="bg-green-100 text-green-700 border-green-200">
-                      72%
-                    </BadgeStatus>
-                  </td>
-                  <td className="py-4 px-4">
-                    <Button variant="ghost" size="sm" className="hover:bg-slate-100">
-                      <Eye className="w-4 h-4" />
-                    </Button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <ReactTableGridCustom
+            hiddenPagination
+            columns={columnTableRevenueDetail()}
+            data={data?.fetchRevenueReport?.revenueByDateDto ?? []}
+            headerRowHeight={60}
+          />
         </CardContent>
       </Card>
     </div>
