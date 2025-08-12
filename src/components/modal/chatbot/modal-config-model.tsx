@@ -26,6 +26,8 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
     initialValues: {
       name: '',
       provider: '',
+      capabilities: undefined,
+      maxTokens: 0,
     },
     validationSchema: toFormikValidationSchema(chatbotModelSchema),
     onSubmit: (values, { resetForm }) => {
@@ -60,7 +62,7 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
   const handleClose = useCallback(() => {
     onClose?.();
     formik?.resetForm();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
 
   useEffect(() => {
@@ -68,9 +70,11 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
       formik?.setValues({
         name: model?.name ?? '',
         provider: model?.provider?.id ?? '',
+        capabilities: model?.capabilities ?? {},
+        maxTokens: model?.maxTokens ?? 0,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model, open]);
 
   return (

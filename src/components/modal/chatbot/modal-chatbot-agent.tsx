@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
-import SelectScrollChatbotModel from '@/components/selects-scroll/select-scroll-chatbot-model';
+import SelectScrollModels from '@/components/selects-scroll/select-scroll-models';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateAgentMutation, useGetAgentQuery, useUpdateAgentMutation } from '@/generated/graphql';
 import { chatbotAgentSchema } from '@/validations/chatbot-agent-token-schema';
@@ -67,7 +67,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
   const handleClose = useCallback(() => {
     onClose?.();
     formik?.resetForm();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
 
   useEffect(() => {
@@ -85,7 +85,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
         enableRAG: current?.enableRAG ?? false,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, open]);
 
   return (
@@ -113,7 +113,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
               formik={formik}
             />
 
-            <SelectScrollChatbotModel
+            <SelectScrollModels
               name="aiModelId"
               label="Mô hình AI"
               placeholder="Chọn mô hình AI"
