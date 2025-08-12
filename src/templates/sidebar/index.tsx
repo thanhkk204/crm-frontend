@@ -76,7 +76,7 @@ const Sidebar = () => {
   return (
     <>
       <div
-        className={cn('z-[12] fixed top-0 left-0 bottom-0 bg-white shadow-xl flex flex-col pb-2 max-lg:w-60 transition-all duration-300', isCollapsed && 'max-lg:-left-[200%]')}
+        className={cn('z-[22] fixed top-0 left-0 bottom-0 bg-white shadow-xl flex flex-col pb-2 max-lg:w-60 transition-all duration-300', isCollapsed && 'max-lg:-left-[200%]')}
         style={{ width: `${size}px` }}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 h-[80px] flex-shrink-0 gap-2 transition-none">

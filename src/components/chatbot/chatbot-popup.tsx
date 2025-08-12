@@ -8,7 +8,8 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
-import { useChatWithAgentMutation, useListAllAiAgentsQuery } from '@/generated/graphql';
+import { useGetWidgetAgentProvider } from '@/contexts/widget-agent-provider';
+import { useChatWithAgentMutation } from '@/generated/graphql';
 import { randomUUID } from '@/utils/clients/functions';
 import { getChatBotSessionId } from '@/utils/clients/session';
 import { cn } from '@/utils/cn';
@@ -21,6 +22,7 @@ import ChatbotActionProduct from './actions/chatbot-action-product';
 import ChatbotActionReport from './actions/chatbot-action-report';
 import ChatbotMessage from './chatbot-message';
 import ChatbotTyping from './chatbot-typing';
+import ChatbotWrapper from './chatbot-wrapper';
 import ChatbotWrapperMessage from './chatbot-wrapper-message';
 
 type ChatbotPopupProps = {
@@ -44,7 +46,7 @@ export function ChatbotPopup({
   onNewMessageAction,
   unreadCount,
 }: ChatbotPopupProps) {
-  const { data } = useListAllAiAgentsQuery();
+  const { widgetAgent } = useGetWidgetAgentProvider();
   const [agentId, setAgentId] = useState('');
   const [sessionId, setSessionId] = useState(() => {
     return getChatBotSessionId() || '';
@@ -77,13 +79,14 @@ export function ChatbotPopup({
 
   // Set default agent when data is loaded
   useEffect(() => {
-    const newAgentId = data?.aiAgents?.edges?.[0]?.node?.id;
+    const newAgentId = widgetAgent?.id;
     if (newAgentId && !agentId) {
       // Set the agent as default
       // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
       setAgentId(newAgentId);
     }
-  }, [data, agentId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [widgetAgent]);
 
   // Track new messages
   useEffect(() => {
@@ -94,6 +97,7 @@ export function ChatbotPopup({
       if (hasAssistantMessage) {
         onNewMessageAction();
       }
+      // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
       setLastMessageCount(messages.length);
     }
   }, [messages, lastMessageCount, onNewMessageAction]);
@@ -153,7 +157,7 @@ export function ChatbotPopup({
   }, [isDisabled, chatWithAI, input, agentId, sessionId, handleSetMessage]);
 
   return (
-    <div className="fixed bottom-24 right-6 w-96 max-w-[calc(100vw-2rem)] z-40">
+    <ChatbotWrapper className="w-96 max-w-[calc(100vw-2rem)] z-40">
       <Card
         className={cn(
           'shadow-2xl border-0 overflow-hidden bg-white/95 backdrop-blur-sm',
@@ -319,6 +323,6 @@ export function ChatbotPopup({
           </CardContent>
         )}
       </Card>
-    </div>
+    </ChatbotWrapper>
   );
 }

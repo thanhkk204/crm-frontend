@@ -7,6 +7,17 @@ query FetchPerformanceReport($range: DateRangeDto!) {
     orderCount
     revenue
     currentConversionStatsPercentage
+    salePerformance {
+      firstName
+      lastName
+      id
+      teamName
+      teamId
+      leadCount
+      orderCount
+      completedOrderCount
+      totalRevenue
+    }
   }
 }
 `;

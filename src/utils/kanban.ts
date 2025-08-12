@@ -5,9 +5,9 @@ import { unionBy } from 'lodash-es';
 import { formatDate } from './date/date';
 import { joinFullName } from './functions';
 
-export const formatLeadKanban = (leads?: FindManyLeadQuery['_findManyLead']) => {
-  return leads?.reduce((total, current) => {
-    const currentLead = current;
+export const formatLeadKanban = (leads?: FindManyLeadQuery['leads']) => {
+  return (leads?.edges ?? [])?.reduce((total, current) => {
+    const currentLead = current?.node;
     const status = currentLead?.status as any;
     if (status && total.has(status)) {
       const arrStatus = total.get(status) as KanbanColumn<SalesActivityCardData>;

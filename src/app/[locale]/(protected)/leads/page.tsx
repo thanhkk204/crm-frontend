@@ -15,7 +15,7 @@ import { toast } from 'sonner';
 const PageLeads = () => {
   const { data: dataLead, loading, refetch } = useFindManyLeadQuery({
     variables: {
-      leadFilterInput: {},
+      filter: {},
     },
   });
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
@@ -60,7 +60,7 @@ const PageLeads = () => {
       </div>
 
       <ReactTableGridCustom
-        data={dataLead?._findManyLead ?? []}
+        data={dataLead?.leads?.edges ?? []}
         columns={newColumnTableLeads}
         hiddenPagination
         fetching={loading}

@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
-import { AlertTriangle, Info, X } from 'lucide-react';
+import { AlertTriangle, Info } from 'lucide-react';
 import { useState } from 'react';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import { Label } from '../shadcn-ui/label';
@@ -41,9 +41,6 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
             Phân leads tự động
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-              <X className="h-5 w-5" />
-            </button>
           </DialogTitle>
         </DialogHeader>
 

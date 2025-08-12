@@ -91,7 +91,7 @@ const UiPage = () => {
           : TimeFormat[detectTimeFormat()],
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workspaceMember]);
 
   return (
@@ -169,7 +169,7 @@ const UiPage = () => {
             <InputField
               label="Tên hệ thống"
               placeholder="CRM System"
-              onChange={() => {}}
+              onChange={() => { }}
             />
           </Card>
 
@@ -219,7 +219,7 @@ const UiPage = () => {
         <Card className="p-6 mb-5">
           <TitleWithDescription
             classNameTitle="text-base"
-            title="Quản lý Ngôn ngữ"
+            title="Quản lý ngôn ngữ"
             description="Quản lý các ngôn ngữ được hỗ trợ trong hệ thống"
           />
           <div className="flex flex-col gap-3 mt-4">
@@ -303,7 +303,7 @@ const UiPage = () => {
             </div>
 
             <div className="col-span-2 space-y-2">
-              <TextAreaField label="CSS tuỳ chỉnh" placeholder="/* Nhập CSS tuỳ chỉnh của bạn */" onChange={() => {}} />
+              <TextAreaField label="CSS tuỳ chỉnh" placeholder="/* Nhập CSS tuỳ chỉnh của bạn */" onChange={() => { }} />
               <TextDescription className="text-xs">
                 Lưu ý: CSS tuỳ chỉnh có thể ảnh hưởng đến giao diện hệ thống
               </TextDescription>

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks-extra/no-direct-set-state-in-use-effect */
 import type { GetRevenueChartDataQuery } from '@/generated/graphql';
 import { ChartPeriod, useGetRevenueChartDataLazyQuery } from '@/generated/graphql';
 import { useEffect, useState } from 'react';

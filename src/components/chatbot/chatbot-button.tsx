@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 
 import type React from 'react';
@@ -5,16 +6,17 @@ import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { cn } from '@/utils/cn';
 import { MessageCircle, Sparkles } from 'lucide-react';
+import ChatbotWrapper from './chatbot-wrapper';
 
 type ChatbotButtonProps = {
-  onClick: () => void;
+  onClickAction: () => void;
   unreadCount: number;
   isMinimized: boolean;
   isAnimating: boolean;
   isClosing: boolean;
 };
 
-export function ChatbotButton({ onClick, unreadCount, isMinimized, isAnimating, isClosing }: ChatbotButtonProps) {
+export function ChatbotButton({ onClickAction, unreadCount, isMinimized, isAnimating, isClosing }: ChatbotButtonProps) {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -23,11 +25,11 @@ export function ChatbotButton({ onClick, unreadCount, isMinimized, isAnimating, 
       return;
     } // Prevent clicks during closing animation
 
-    onClick();
+    onClickAction();
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999]">
+    <ChatbotWrapper className="z-[9999]">
       <div className="relative">
         {/* Notification tooltip with enhanced animations */}
         {isMinimized && unreadCount > 0 && !isClosing && (
@@ -104,17 +106,17 @@ export function ChatbotButton({ onClick, unreadCount, isMinimized, isAnimating, 
           <>
             {unreadCount > 0
               ? (
-                  <>
-                    <div className="absolute inset-0 rounded-full bg-red-400 animate-ping opacity-30 -z-10" />
-                    <div className="absolute inset-0 rounded-full bg-red-300 animate-ping opacity-20 -z-10 animation-delay-150" />
-                  </>
-                )
+                <>
+                  <div className="absolute inset-0 rounded-full bg-red-400 animate-ping opacity-30 -z-10" />
+                  <div className="absolute inset-0 rounded-full bg-red-300 animate-ping opacity-20 -z-10 animation-delay-150" />
+                </>
+              )
               : (
-                  <>
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 animate-ping opacity-20 -z-10" />
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 animate-ping opacity-10 -z-10 animation-delay-300" />
-                  </>
-                )}
+                <>
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 animate-ping opacity-20 -z-10" />
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 animate-ping opacity-10 -z-10 animation-delay-300" />
+                </>
+              )}
           </>
         )}
 
@@ -125,6 +127,6 @@ export function ChatbotButton({ onClick, unreadCount, isMinimized, isAnimating, 
           </div>
         )}
       </div>
-    </div>
+    </ChatbotWrapper>
   );
 }

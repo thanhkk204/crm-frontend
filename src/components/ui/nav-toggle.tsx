@@ -7,9 +7,10 @@ import HoverItem from './hover-item';
 
 type NavToggleProps = {
   disabled?: boolean;
+  className?: string;
 };
 
-const NavToggle: FC<NavToggleProps> = ({ disabled }) => {
+const NavToggle: FC<NavToggleProps> = ({ disabled, className }) => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
 
   const handleNavToggle = () => {
@@ -21,6 +22,7 @@ const NavToggle: FC<NavToggleProps> = ({ disabled }) => {
       className={cn(
         'text-2xl select-none',
         disabled ? 'cursor-default' : 'cursor-pointer',
+        className,
       )}
       disabled={disabled}
       onClick={handleNavToggle}

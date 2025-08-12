@@ -195,12 +195,15 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
               Chi tiết nguồn:
             </h4>
             <ul className="space-y-1">
-              {details.topPages.slice(0, 3).map((page: string, index: number) => (
-                <li key={index} className="text-xs text-gray-600 flex items-start gap-1">
-                  <span className="text-blue-500 mt-0.5">•</span>
-                  <span>{page}</span>
-                </li>
-              ))}
+              {details.topPages.slice(0, 3).map((page: string, index: number) => {
+                const key = `${index}`;
+                return (
+                  <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                    <span className="text-blue-500 mt-0.5">•</span>
+                    <span>{page}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -211,12 +214,15 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
                 Insights:
               </h4>
               <ul className="space-y-1">
-                {details.insights.slice(0, 3).map((insight: string, index: number) => (
-                  <li key={index} className="text-xs text-gray-600 flex items-start gap-1">
-                    <span className="text-orange-500 mt-0.5">•</span>
-                    <span>{insight}</span>
-                  </li>
-                ))}
+                {details.insights.slice(0, 3).map((insight: string, index: number) => {
+                  const key = `${index}`;
+                  return (
+                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                      <span className="text-orange-500 mt-0.5">•</span>
+                      <span>{insight}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div>
@@ -224,12 +230,15 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
                 Hành động:
               </h4>
               <ul className="space-y-1">
-                {details.actions.slice(0, 3).map((action: string, index: number) => (
-                  <li key={index} className="text-xs text-gray-600 flex items-start gap-1">
-                    <span className="text-green-500 mt-0.5">•</span>
-                    <span>{action}</span>
-                  </li>
-                ))}
+                {details.actions.slice(0, 3).map((action: string, index: number) => {
+                  const key = `${index}`;
+                  return (
+                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                      <span className="text-green-500 mt-0.5">•</span>
+                      <span>{action}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

@@ -1,12 +1,14 @@
 'use client';
 
+import { useGetWidgetAgentProvider } from '@/contexts/widget-agent-provider';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChatbotButton } from './chatbot-button';
 import { ChatbotPopup } from './chatbot-popup';
 
 export function ChatbotWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { widgetAgent } = useGetWidgetAgentProvider();
+  const [isOpen, setIsOpen] = useState(() => widgetAgent?.widgetAutoOpen ?? false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -55,7 +57,7 @@ export function ChatbotWidget() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleClose = async () => {
@@ -119,7 +121,7 @@ export function ChatbotWidget() {
       {/* Button shows when closed or minimized */}
       {(!isOpen || isMinimized) && (
         <ChatbotButton
-          onClick={handleToggle}
+          onClickAction={handleToggle}
           unreadCount={unreadCount}
           isMinimized={isMinimized}
           isAnimating={isAnimating}

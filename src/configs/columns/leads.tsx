@@ -16,7 +16,7 @@ export const columnTableLeads = ({
     {
       name: 'KHÁCH HÀNG',
       key: 'customer',
-      renderCell: ({ row: { firstName, lastName, jobTitle } }) => {
+      renderCell: ({ row: { node: { firstName, lastName, jobTitle } } }) => {
         return (
           <TitleWithDescription
             title={joinFullName({ name: { firstName: firstName ?? '', lastName: lastName ?? '' } })}
@@ -30,7 +30,7 @@ export const columnTableLeads = ({
     {
       name: 'LIÊN HỆ',
       key: 'contact',
-      renderCell: ({ row: { phone, emails } }) => {
+      renderCell: ({ row: { node: { phone, emails } } }) => {
         return (
           <TitleWithDescription
             title={phone || ''}
@@ -50,7 +50,7 @@ export const columnTableLeads = ({
     {
       name: 'GIÁ TRỊ DỰ KIẾN',
       key: 'expectedValue',
-      renderCell: ({ row: { expectedValue } }) => (
+      renderCell: ({ row: { node: { expectedValue } } }) => (
         <span>
           {expectedValue?.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' })}
         </span>
@@ -63,11 +63,11 @@ export const columnTableLeads = ({
       name: 'HÀNH ĐỘNG',
       key: 'actions',
       width: 150,
-      renderCell: ({ row }) => {
+      renderCell: ({ row: { node } }) => {
         return (
           <ActionWapper>
-            <ActionEdit values={row} onClick={handleForm} />
-            <ActionDelete values={row.id as string} onClick={handleDelete} />
+            <ActionEdit values={node} onClick={handleForm} />
+            <ActionDelete values={node.id as string} onClick={handleDelete} />
           </ActionWapper>
         );
       },

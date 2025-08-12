@@ -149,12 +149,15 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
                 Nguyên nhân:
               </h4>
               <ul className="space-y-1">
-                {details.causes.map((cause: string, index: number) => (
-                  <li key={index} className="text-xs text-gray-600 flex items-start gap-1">
-                    <span className="text-red-500 mt-0.5">•</span>
-                    <span>{cause}</span>
-                  </li>
-                ))}
+                {details.causes.map((cause: string, index: number) => {
+                  const key = `${index}`;
+                  return (
+                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                      <span className="text-red-500 mt-0.5">•</span>
+                      <span>{cause}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
             <div>
@@ -162,12 +165,15 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
                 Giải pháp:
               </h4>
               <ul className="space-y-1">
-                {details.solutions.map((solution: string, index: number) => (
-                  <li key={index} className="text-xs text-gray-600 flex items-start gap-1">
-                    <span className="text-green-500 mt-0.5">•</span>
-                    <span>{solution}</span>
-                  </li>
-                ))}
+                {details.solutions.map((solution: string, index: number) => {
+                  const key = `${index}`;
+                  return (
+                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                      <span className="text-green-500 mt-0.5">•</span>
+                      <span>{solution}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

@@ -12,21 +12,21 @@ export default function RecentReports() {
       type: 'Doanh số',
       date: '7/6/2025',
       status: 'Hoàn thành',
-      statusColor: 'bg-blue-600 hover:bg-blue-700',
+      statusColor: 'text-white bg-blue-600 hover:bg-blue-700',
     },
     {
       title: 'Hiệu suất Team A - Tháng 6',
       type: 'Hiệu suất',
       date: '6/6/2025',
       status: 'Hoàn thành',
-      statusColor: 'bg-blue-600 hover:bg-blue-700',
+      statusColor: 'text-white bg-blue-600 hover:bg-blue-700',
     },
     {
       title: 'Phân tích Lead Facebook',
       type: 'Nguồn Lead',
       date: '5/6/2025',
       status: 'Đang xử lý',
-      statusColor: 'bg-yellow-500 hover:bg-yellow-600',
+      statusColor: 'text-white bg-yellow-500 hover:bg-yellow-600',
     },
   ];
 

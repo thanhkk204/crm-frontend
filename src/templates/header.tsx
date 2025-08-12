@@ -5,6 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import HoverItem from '@/components/ui/hover-item';
+import NavToggle from '@/components/ui/nav-toggle';
 import UserDropdown from '@/components/ui/user-dropdown';
 import { useAuth } from '@/contexts/auth-provider';
 import { cn } from '@/utils/cn';
@@ -80,7 +81,9 @@ const Header = () => {
       className="sticky w-full top-0 z-20 right-0 left-0 h-[80px] bg-white shadow-header border-b border-gray-200"
     >
       <div className="w-full py-2 px-[26px] flex justify-between items-center h-full">
-        <div></div>
+        <div>
+          <NavToggle className="hidden max-lg:block" />
+        </div>
         <div className="flex items-center justify-end gap-9 relative">
           <div className="flex items-center gap-3">
             <DropdownMenu>

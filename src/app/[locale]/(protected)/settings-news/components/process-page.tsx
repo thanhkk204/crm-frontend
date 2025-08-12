@@ -2,9 +2,11 @@
 'use client';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 import TitleWithDescription from '@/components/design/title-with-description';
+import CreateLabelModal from '@/components/modal/label/create-label-modal';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import StatisticsCard from '@/components/tasks/statistics-card';
+import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
 
 export const labelStats: StatisticsCardProps[] = [
@@ -153,10 +155,11 @@ const OrderStatusCard = ({ name, color, description, badges, icons, onEdit, onDe
 );
 
 const ProcessPage = () => {
+  const { isOpen, onOpen, onClose } = useDisclosure();
   return (
     <TitleWithDescription
-      title="Quản lý quy trình"
-      description="Tùy chỉnh giai đoạn bán hàng và trạng thái đơn hàng"
+      title="Quản lý quy trình & nhãn"
+      description="Tùy chỉnh giai đoạn bán hàng, trạng thái đơn hàng và nhãn tự động"
       classNameTitle="text-xl"
       className="space-y-5"
     >
@@ -164,8 +167,8 @@ const ProcessPage = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <TitleWithDescription
-              title="Quản lý quy trình"
-              description="Tùy chỉnh giai đoạn bán hàng và trạng thái đơn hàng"
+              title="Giai đoạn bán hàng"
+              description="Tùy chỉnh quy trình chuyển đổi lead"
               className="flex items-center justify-between gap-5"
               classNameTitle="text-base"
             >
@@ -182,8 +185,8 @@ const ProcessPage = () => {
                   <StageCard
                     key={item?.id}
                     {...item}
-                    onDelete={() => {}}
-                    onEdit={() => {}}
+                    onDelete={() => { }}
+                    onEdit={() => { }}
                   />
                 );
               })}
@@ -221,13 +224,13 @@ const ProcessPage = () => {
 
       <div className="space-y-5">
         <TitleWithDescription
-          title="Quản lý Nhãn"
-          description="Tạo và quản lý nhãn để phân loại dữ liệu"
+          title="Quản lý nhãn & quy tắc tự động"
+          description="Tạo nhãn và thiết lập quy tắc phân bổ tự động"
           className="flex items-center justify-between gap-5"
           classNameTitle="text-xl"
         >
           <div className="flex items-center gap-5">
-            <Button>
+            <Button onClick={onOpen}>
               <IconPlus size={16} />
               Tạo nhãn mới
             </Button>
@@ -272,7 +275,7 @@ const ProcessPage = () => {
                       <div className="flex items-center space-x-2">
                         <h4 className="font-medium">VIP</h4>
                         <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-zap w-3 h-3 mr-1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap w-3 h-3 mr-1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                           Tự động
                         </div>
                       </div>
@@ -299,7 +302,7 @@ const ProcessPage = () => {
 
         <Card className="p-6 space-y-5">
           <TitleWithDescription
-            title="Quy tắc tự động gán"
+            title="Quy tắc tự động gán nhãn"
             description="Cấu hình quy tắc tự động gán nhãn dựa trên điều kiện"
             classNameTitle="text-base"
           />
@@ -346,6 +349,11 @@ const ProcessPage = () => {
           );
         })}
       </div>
+
+      <CreateLabelModal
+        isOpen={isOpen}
+        onClose={onClose}
+      />
     </TitleWithDescription>
   );
 };
