@@ -1,3 +1,5 @@
+'use client';
+
 import CardUI from '@/components/core-ui/card-ui';
 import CircleFilled from '@/components/core-ui/circle-filled';
 import BottleneckItemPopover from '@/components/dashboard/overview/bottleneck-item-popover';
@@ -5,8 +7,11 @@ import LeadSourcePopover from '@/components/dashboard/overview/lead-source-popov
 import TextTitle from '@/components/design/text-title';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { Button } from '@/components/shadcn-ui/button';
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import { useState } from 'react';
 
 const LeadSources = () => {
+  const [open, setOpen] = useState(false);
   return (
     <div className="bg-white p-6 rounded-lg shadow">
       <div className="flex items-center justify-between mb-4">
@@ -17,7 +22,7 @@ const LeadSources = () => {
           classNameTitle="text-base font-bold"
         >
         </TextWithIcon>
-        <Button variant="link" className="p-0">Chi tiết</Button>
+        <Button variant="link" className="p-0" onClick={() => setOpen(true)}>Chi tiết</Button>
       </div>
 
       {/* Lead Sources Performance */}
@@ -184,6 +189,73 @@ const LeadSources = () => {
             </div>
           </BottleneckItemPopover>
         </div>
+
+        {/* Dialog Chi tiết Nguồn Leads */}
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent size="4xl" className="max-w-5xl">
+            <DialogHeader>
+              <DialogTitle className="text-xl font-bold">Chi tiết Nguồn Leads & Phân tích</DialogTitle>
+            </DialogHeader>
+            <DialogBody className="space-y-6">
+              {/* Tổng quan nhanh */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                <div className="p-4 rounded-lg bg-blue-50 border border-blue-100">
+                  <div className="text-xs text-blue-700">Tổng leads</div>
+                  <div className="text-lg font-semibold text-blue-900">580</div>
+                </div>
+                <div className="p-4 rounded-lg bg-green-50 border border-green-100">
+                  <div className="text-xs text-green-700">Tỷ lệ chuyển đổi</div>
+                  <div className="text-lg font-semibold text-green-900">12.4%</div>
+                </div>
+                <div className="p-4 rounded-lg bg-purple-50 border border-purple-100">
+                  <div className="text-xs text-purple-700">Chi phí/Lead (avg)</div>
+                  <div className="text-lg font-semibold text-purple-900">45.000đ</div>
+                </div>
+              </div>
+
+              {/* Bảng chi tiết nguồn */}
+              <div className="overflow-x-auto rounded-lg border">
+                <table className="w-full text-sm">
+                  <thead className="bg-gray-50 text-gray-600">
+                    <tr>
+                      <th className="text-left py-3 px-4 font-semibold">Nguồn</th>
+                      <th className="text-right py-3 px-4 font-semibold">Leads</th>
+                      <th className="text-right py-3 px-4 font-semibold">%</th>
+                      <th className="text-right py-3 px-4 font-semibold">Chuyển đổi</th>
+                      <th className="text-right py-3 px-4 font-semibold">CPL</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { name: 'Facebook Ads', leads: 245, percent: '24.5%', convert: '14.2%', cpl: '40.000đ' },
+                      { name: 'Google Ads', leads: 182, percent: '18.2%', convert: '11.1%', cpl: '55.000đ' },
+                      { name: 'Website', leads: 153, percent: '15.3%', convert: '9.7%', cpl: '35.000đ' },
+                    ].map(row => (
+                      <tr key={row.name} className="border-t">
+                        <td className="py-3 px-4 font-medium text-gray-800">{row.name}</td>
+                        <td className="py-3 px-4 text-right">{row.leads}</td>
+                        <td className="py-3 px-4 text-right">{row.percent}</td>
+                        <td className="py-3 px-4 text-right">{row.convert}</td>
+                        <td className="py-3 px-4 text-right">{row.cpl}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Gợi ý hành động */}
+              <div className="rounded-lg border bg-white p-4 mt-6">
+                <div className="font-semibold mb-2">Đề xuất tối ưu</div>
+                <ul className="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                  <li>Tăng ngân sách cho Facebook Ads +15% trong 2 tuần</li>
+                  <li>Tối ưu landing page cho Website để tăng CR thêm ~2%</li>
+                  <li>Chạy thử chiến dịch từ Tiktok để mở rộng nguồn</li>
+                </ul>
+              </div>
+            </DialogBody>
+          </DialogContent>
+        </Dialog>
+
       </div>
     </div>
   );

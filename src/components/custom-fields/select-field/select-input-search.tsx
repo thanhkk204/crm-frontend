@@ -4,11 +4,17 @@ import { CommandInput } from '@/components/shadcn-ui/command';
 import { useInputDebounced } from '@/hooks/client/use-input-debounced';
 import { useTranslations } from 'next-intl';
 
-const SelectInputSearch = ({ ref, placeholder, value, onValueChange, ...props }: CommandInputProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
+type SelectInputSearchProps = CommandInputProps & {
+  ref?: React.RefObject<HTMLInputElement | null>;
+  debounceMs?: number;
+};
+
+const SelectInputSearch = ({ ref, placeholder, value, onValueChange, debounceMs, ...props }: SelectInputSearchProps) => {
   const t = useTranslations();
   const { handleChange, inputValue } = useInputDebounced({
     onValueChange,
     value,
+    timer: debounceMs ?? 500,
   });
 
   return (

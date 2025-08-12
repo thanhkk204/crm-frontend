@@ -76,7 +76,7 @@ export function CustomerTierCard({ title, count, growth, type, className }: Cust
 
   return (
     <Card className={cn(
-      'relative overflow-hidden transition-all duration-300 hover:shadow-xl group cursor-pointer border-2 border-transparent',
+      'relative overflow-hidden transition-all duration-300 hover:shadow-xl group cursor-pointer border-2 border-transparent min-w-0',
       className,
     )}
     >
@@ -84,17 +84,17 @@ export function CustomerTierCard({ title, count, growth, type, className }: Cust
       <CardHeader className="relative pb-3 pt-6">
         <TextWithIcon
           icon={config.icon as any}
-          childrenWrapper={<Icon className={cn('w-6 h-6')} />}
+          childrenWrapper={<Icon className={cn('w-6 h-6 shrink-0')} />}
           classNameIcon={cn(config?.iconBg)}
           title={title}
           description={count?.toString()}
           color={config?.iconBg as any}
-          className="[&>div>p]:text-2xl [&>div>p]:font-semibold [&>div>p]:text-black [&>div>h3]:text-gray-500 gap-3"
+          className="[&>div>p]:text-xl sm:[&>div>p]:text-2xl [&>div>p]:font-semibold [&>div>p]:text-black [&>div>h3]:text-gray-500 gap-3 min-w-0 [&>div]:min-w-0 [&>div>h3]:truncate"
         />
       </CardHeader>
 
       <CardContent className="relative pt-0 pb-6">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <TrendingBox isUp value={growth} />
           <span className="text-xs text-gray-500">so với tháng trước</span>
         </div>

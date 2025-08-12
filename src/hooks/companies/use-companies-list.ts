@@ -1,3 +1,5 @@
+'use client';
+
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql';
 
@@ -19,7 +21,7 @@ export const useCompaniesList = () => {
     ...other
   } = useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.Company,
-    limit: 100, // Reasonable limit for dropdown
+    limit: 1000, // Increased default limit as requested
   });
 
   // Extract companies from data and transform to dropdown options

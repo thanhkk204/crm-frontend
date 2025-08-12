@@ -1,3 +1,5 @@
+'use client';
+
 import { SelectField } from '@/components/custom-fields/select-field';
 import ComparisonPanel from '@/components/design/comparison-panel';
 import TextWithIcon from '@/components/design/text-with-icon';
@@ -17,7 +19,7 @@ const PerformanceComparison = () => {
         <TextWithIcon
           title="So sánh hiệu suất"
           icon="IconTrendingUp"
-          classNameTitle="text-sm"
+          classNameTitle="text-lg font-bold"
         />
         <SelectField options={[]} placeholder="Chọn năm" classWapper="w-[150px]" />
       </div>
