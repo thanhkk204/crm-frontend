@@ -107,6 +107,7 @@ const SelectMenuList = <T extends boolean = false>({
           placeholder={t(placeholderInput ?? 'partial.search' as any)}
           value={valueSearch}
           onValueChange={handleChangeValue}
+          debounceMs={300}
         />
       )}
       <CommandList>

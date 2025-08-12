@@ -11,6 +11,21 @@ query FindManyLead($filter: LeadFilterInput) {
     }
     edges {
       node {
+<<<<<<< HEAD
+=======
+        firstName
+        lastName
+        email
+        jobTitle
+        phone
+        contactId
+        source
+        status
+        priority
+        region
+        content
+        productsOfInterest
+>>>>>>> c76816f (feat: add edit customer)
         interactionLevel
         notes
         collectedAt

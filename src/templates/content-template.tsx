@@ -18,7 +18,7 @@ const ContentTemplate: FC<PropsWithChildren> = ({ children }) => {
         <div></div>
         <main className="[&>:fisrt-child]:flex-shrink-0 max-lg:!pl-0 w-full">
           <Header />
-          <div className={cn('py-7 px-5')}>
+          <div className={cn('py-7 pr-5 sm:pl-5')}>
             {children}
           </div>
         </main>

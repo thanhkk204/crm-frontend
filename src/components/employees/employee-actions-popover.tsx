@@ -74,16 +74,16 @@ const EmployeeActionsPopover = ({
             </p>
           </div>
 
-          <button
+          <Button
             type="button"
             onClick={() => handleAction(() => onViewDetails?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
             <IconEye size={16} className="mr-3 text-gray-500" />
             Xem chi tiết
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             onClick={() => handleAction(() => onEdit?.(employee))}
             disabled={isUpdating || isDeleting}
@@ -106,7 +106,7 @@ const EmployeeActionsPopover = ({
                     Chỉnh sửa
                   </>
                 )}
-          </button>
+          </Button>
 
           {/* Divider */}
           <div className="border-t border-gray-200 my-2" />
@@ -118,45 +118,45 @@ const EmployeeActionsPopover = ({
             </p>
           </div>
 
-          <button
+          <Button
             onClick={() => handleAction(() => onTransferPosition?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
             <IconUserCheck size={16} className="mr-3 text-gray-500" />
             Chuyển vị trí
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={() => handleAction(() => onTransferDepartment?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
             <IconBuilding size={16} className="mr-3 text-gray-500" />
             Chuyển phòng ban
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={() => handleAction(() => onChangeStatus?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
             <IconRefresh size={16} className="mr-3 text-gray-500" />
             Thay đổi trạng thái
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={() => handleAction(() => onUpdateOfficialDate?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
             <IconCalendar size={16} className="mr-3 text-gray-500" />
             Cập nhật ngày chính thức
-          </button>
+          </Button>
 
-          <button
+          <Button
             onClick={() => handleAction(() => onAdjustSalary?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
             <IconCurrencyDollar size={16} className="mr-3 text-gray-500" />
             Điều chỉnh lương
-          </button>
+          </Button>
 
           {/* Divider */}
           <div className="border-t border-gray-200 my-2" />
@@ -168,7 +168,7 @@ const EmployeeActionsPopover = ({
             </p>
           </div>
 
-          <button
+          <Button
             type="button"
             onClick={() => handleAction(() => onDelete?.(employee))}
             disabled={isDeleting || isUpdating}
@@ -191,7 +191,7 @@ const EmployeeActionsPopover = ({
                     Xóa nhân viên
                   </>
                 )}
-          </button>
+          </Button>
         </div>
       </PopoverContent>
     </Popover>

@@ -87,7 +87,6 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         notes: lead?.notes ?? '',
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, lead]);
 
   return (

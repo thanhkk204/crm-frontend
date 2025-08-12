@@ -1,3 +1,4 @@
+'use client';
 import type { TimePeriod } from '@/generated/graphql';
 import CircleFilled from '@/components/core-ui/circle-filled';
 import CompareButton from '@/components/core-ui/compare-button';
@@ -5,6 +6,7 @@ import { SelectField } from '@/components/custom-fields/select-field';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Card } from '@/components/shadcn-ui/card';
 import { cn } from '@/utils/cn';
+import { PiUsersLight } from 'react-icons/pi';
 
 type DashboardHeaderProps = {
   timePeriodOptions: { value: TimePeriod; label: string }[];
@@ -14,6 +16,9 @@ type DashboardHeaderProps = {
   onShowComparisonChange: (value: boolean) => void;
   showAIInsights: boolean;
   onShowAIInsightsChange: (value: boolean) => void;
+  scopeOptions: { label: string; value: string }[];
+  scope: string;
+  onScopeChange: (value: string) => void;
 };
 
 const DashboardHeader = ({
@@ -24,17 +29,31 @@ const DashboardHeader = ({
   onShowComparisonChange,
   showAIInsights,
   onShowAIInsightsChange,
+  scopeOptions,
+  scope,
+  onScopeChange,
 }: DashboardHeaderProps) => {
   return (
     <Card className="flex items-center justify-between px-4 py-3 rounded-lg shadow-sm">
       <div className="flex items-center gap-4 [&>*]:w-48">
-        <SelectField
-          options={timePeriodOptions}
-          placeholder="Thời gian"
-          selected={period}
-          onChangeSelected={(value: unknown) => onPeriodChange(value as TimePeriod)}
-        />
-        <SelectField options={[]} placeholder="Toàn bộ" />
+        <div className="flex items-center gap-2">
+          <span className="text-sm whitespace-nowrap">Thời gian: </span>
+          <SelectField
+            options={timePeriodOptions}
+            placeholder="Thời gian"
+            selected={period}
+            onChangeSelected={(value: unknown) => onPeriodChange(value as TimePeriod)}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <PiUsersLight />
+          <SelectField
+            options={scopeOptions}
+            placeholder="Toàn bộ"
+            selected={scope}
+            onChangeSelected={(value: unknown) => onScopeChange(value as string)}
+          />
+        </div>
       </div>
       <div className="flex gap-3">
         <CompareButton

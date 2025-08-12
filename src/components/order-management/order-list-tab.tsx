@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 import type { FC } from 'react';
 import type { Column } from 'react-data-grid';

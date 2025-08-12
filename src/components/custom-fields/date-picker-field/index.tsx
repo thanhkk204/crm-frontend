@@ -32,6 +32,7 @@ export type DatePickerFieldProps = {
   defaultMonth?: Date;
   contentFooter?: ReactNode;
   classContent?: string;
+  buttonClassName?: string;
 } & FieldWapperOmit;
 
 export const DatePickerField: FC<DatePickerFieldProps> = ({
@@ -52,6 +53,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
   contentFooter,
   classContent,
   classWapper,
+  buttonClassName,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const isPlaceholder = !(selected || selectedForm || selectedTo);
@@ -83,9 +85,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
     if (mode === 'single' && selected) {
       return format(selected, formatStr);
     } else if (mode === 'range' && selectedForm) {
-      return `${format(selectedForm, formatStr)}${
-        selectedTo ? ` - ${format(selectedTo, formatStr)}` : ''
-      }`?.trim();
+      return `${format(selectedForm, formatStr)}${selectedTo ? ` - ${format(selectedTo, formatStr)}` : ''}`?.trim();
     }
   }, [
     selected,
@@ -115,6 +115,7 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
               className={cn(
                 'w-full justify-start text-left font-normal shadow-sm',
                 isPlaceholder && 'text-muted-foreground',
+                buttonClassName,
               )}
             >
               <PiCalendarDots />

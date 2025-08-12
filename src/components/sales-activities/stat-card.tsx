@@ -6,8 +6,8 @@ import CardIcon from './card-icon';
 type StatCardProps = {
   title: string;
   value: string;
-  percentage: number;
-  previousValue: string;
+  percentage?: number;
+  previousValue?: string;
   icon: ReactNode;
   baseColor: 'blue' | 'green' | 'red' | 'purple' | 'gray' | 'yellow'; // New prop
   isHighlighted?: boolean;
@@ -54,9 +54,9 @@ const colorMap = {
 
 const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, icon, baseColor, isHighlighted }) => {
   const { bgGradient, textColor, iconColor, borderColor } = colorMap[baseColor];
-  const percentageColor = percentage > 0 ? 'text-green-500' : 'text-red-500';
-  const percentageSign = percentage > 0 ? '+' : '';
-  const ArrowIcon = percentage > 0 ? BsGraphUpArrow : BsGraphDownArrow;
+  const percentageColor = percentage && percentage > 0 ? 'text-green-500' : 'text-red-500';
+  const percentageSign = percentage && percentage > 0 ? '+' : '';
+  const ArrowIcon = percentage && percentage > 0 ? BsGraphUpArrow : BsGraphDownArrow;
 
   return (
     <div
@@ -72,19 +72,23 @@ const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, 
         </div>
         <CardIcon icon={icon} color={iconColor} />
       </div>
-      <div className="flex items-center mt-4 text-sm">
-        <span className={`${percentageColor} font-semibold flex items-center gap-1`}>
-          <ArrowIcon size={14} />
-          {percentageSign}
-          {percentage}
-          %
-        </span>
-        <span className="text-gray-500 ml-2">vs tháng trước</span>
-      </div>
-      <p className="text-gray-400 text-xs mt-1">
-        Tháng trước:
-        {previousValue}
-      </p>
+      {percentage && (
+        <div className="flex items-center mt-4 text-sm">
+          <span className={`${percentageColor} font-semibold flex items-center gap-1`}>
+            <ArrowIcon size={14} />
+            {percentageSign}
+            {percentage}
+            %
+          </span>
+          <span className="text-gray-500 ml-2">vs tháng trước</span>
+        </div>
+      )}
+      {previousValue && (
+        <p className="text-gray-400 text-xs mt-1">
+          Tháng trước:
+          {previousValue}
+        </p>
+      )}
     </div>
   );
 };

@@ -1,5 +1,5 @@
+/* eslint-disable react/no-array-index-key */
 'use client';
-import { ReportIcon } from '@/components/icons';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
@@ -7,7 +7,10 @@ import StatCard from '@/components/sales-activities/stat-card';
 import { useFetchOrderOverviewQuery } from '@/generated/graphql';
 import { numberMoneyVND } from '@/utils/functions';
 import { useMemo } from 'react';
+import { FiShoppingCart } from 'react-icons/fi';
+import { IoWarningOutline } from 'react-icons/io5';
 import { MdAttachMoney } from 'react-icons/md';
+import { RiVipLine } from 'react-icons/ri';
 
 const OverviewTab = () => {
   const { data: dataFetchOverview } = useFetchOrderOverviewQuery();
@@ -20,7 +23,7 @@ const OverviewTab = () => {
         value: numberMoneyVND(currentData?.totalOrders ?? 0),
         percentage: 0,
         previousValue: '0',
-        icon: <ReportIcon size={20} />,
+        icon: <FiShoppingCart size={20} />,
         baseColor: 'blue' as const,
       },
       {
@@ -36,7 +39,7 @@ const OverviewTab = () => {
         value: numberMoneyVND(currentData?.unpaidOrders ?? 0),
         percentage: 0,
         previousValue: '0',
-        icon: <ReportIcon size={20} />, // Placeholder icon
+        icon: <IoWarningOutline size={20} />, // Placeholder icon
         baseColor: 'red' as const,
       },
       {
@@ -44,41 +47,11 @@ const OverviewTab = () => {
         value: numberMoneyVND(currentData?.vipCustomers ?? 0),
         percentage: 0,
         previousValue: '0',
-        icon: <ReportIcon size={20} />, // Placeholder icon
+        icon: <RiVipLine size={20} />, // Placeholder icon
         baseColor: 'purple' as const,
       },
     ];
   }, [dataFetchOverview]);
-
-  const notableOrders = [
-    {
-      id: 'DH20250611001',
-      customer: 'Nguyễn Văn A',
-      status: ['Quá hạn', 'Chưa thanh toán'],
-    },
-  ];
-
-  const recentActivities = [
-    {
-      type: 'Đơn mới được tạo',
-      orderId: 'DH20250611001',
-      time: '2 giờ trước',
-      baseColor: 'blue' as const,
-    },
-    {
-      type: 'Thanh toán thành công',
-      orderId: 'DH20250610005',
-      time: '4 giờ trước',
-      baseColor: 'green' as const,
-    },
-    {
-      type: 'Nhắc thanh toán lần 2',
-      orderId: 'DH20250609003',
-      time: '6 giờ trước',
-      baseColor: 'yellow' as const,
-    },
-  ];
-
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">

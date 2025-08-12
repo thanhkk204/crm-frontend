@@ -57,13 +57,13 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
   const showGrowth = cardType === 'revenue';
 
   return (
-    <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex items-center gap-3">
+    <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100">
+      <div className="flex items-start justify-between mb-3 sm:mb-4 flex-wrap gap-2">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
           <div className={`w-3 h-3 ${colorScheme.dot} rounded-full`}></div>
-          <span className="text-gray-600 text-sm font-medium">{cardTitle}</span>
+          <span className="text-gray-600 text-sm font-medium truncate" title={cardTitle}>{cardTitle}</span>
         </div>
-        <div className={`p-2 ${colorScheme.iconBg} rounded-lg`}>
+        <div className={`p-2 ${colorScheme.iconBg} rounded-lg shrink-0`}>
           {cardType === 'revenue' && (
             <svg className={`w-4 h-4 ${colorScheme.icon}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -81,28 +81,28 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
           )}
         </div>
       </div>
-      <div className="space-y-2">
-        <div className="text-3xl font-bold text-gray-900">
+      <div className="space-y-2 min-w-0">
+        <div className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight min-w-0 truncate" title={isLoading ? undefined : String(cardValue)}>
           {isLoading ? <span className="animate-pulse">...</span> : cardValue}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 flex-wrap min-w-0">
           {showGrowth && (
             <>
               <svg className="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11l5-5m0 0l5 5m-5-5v12" />
               </svg>
               <span className="text-green-500 text-sm font-medium">{cardGrowth}</span>
-              <span className="text-gray-500 text-sm">{cardSub}</span>
+              <span className="text-gray-500 text-sm flex-1 min-w-0 truncate" title={cardSub}>{cardSub}</span>
             </>
           )}
           {cardType === 'target' && (
             <>
               <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-              <span className="text-green-500 text-sm font-medium">{cardSub}</span>
+              <span className="text-green-500 text-sm font-medium flex-1 min-w-0 truncate" title={cardSub}>{cardSub}</span>
             </>
           )}
           {cardType === 'growth' && (
-            <span className="text-gray-500 text-sm">{cardSub}</span>
+            <span className="text-gray-500 text-sm flex-1 min-w-0 truncate" title={cardSub}>{cardSub}</span>
           )}
         </div>
       </div>
