@@ -7,17 +7,23 @@ import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 
 const SelectScrollLead = <T extends boolean,>({ name = 'modelId', placeholder = 'Chọn lead', label = 'Lead', ...props }: SelectScrollBaseProps<T>) => {
-  const { data } = useFindManyLeadQuery();
+  const { data } = useFindManyLeadQuery({
+    variables: {
+      filter: {},
+    },
+  });
   const options = useMemo(() => {
-    return (data?.leads?.edges ?? [])?.map(({ node }): IOptionSelect => {
+    return (data?.leads?.edges ?? [])?.map(({ node: lead }): IOptionSelect => {
       return {
-        value: node?.id,
-        label: joinFullName({ name: {
-          firstName: node?.firstName ?? '',
-          lastName: node?.lastName ?? '',
-        } }),
-        originValue: node,
-        avatarUrl: node?.avatarUrl ?? '',
+        value: lead?.id,
+        label: joinFullName({
+          name: {
+            firstName: lead?.firstName ?? '',
+            lastName: lead?.lastName ?? '',
+          },
+        }),
+        originValue: lead,
+        avatarUrl: lead?.avatarUrl ?? '',
       };
     });
   }, [data]);

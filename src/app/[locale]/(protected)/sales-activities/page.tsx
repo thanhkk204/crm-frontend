@@ -1,3 +1,4 @@
+'use client';
 /* eslint-disable react/no-array-index-key */
 import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationMail, IconIllustrationPhone, ReportIcon } from '@/components/icons';
 import AiSuggestionCard from '@/components/sales-activities/ai-suggestion-card';

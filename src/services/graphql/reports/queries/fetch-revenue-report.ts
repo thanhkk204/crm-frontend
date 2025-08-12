@@ -11,5 +11,17 @@ query FetchRevenueReport {
     percentagePaymentRateChange
     averageConversionRateChange
     percentageAverageConversionRateChange
+    orderState {  
+        state
+        count
+        percentage
+      }
+      revenueByDateDto {
+        date
+        revenue
+        orders
+        averageTotal
+        averageConversionRate
+      }
   }
 }`;

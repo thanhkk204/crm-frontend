@@ -1,5 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
+import { getInitials } from '@/utils/functions';
+import { useMemo } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '../shadcn-ui/avatar';
 
 export type UserProps = {
@@ -17,17 +19,18 @@ const User: FC<UserProps> = ({
   classWapper,
   content,
 }) => {
+  const fallBackName = useMemo(() => getInitials(name, 2), [name]);
   return (
     <div className={cn('cursor-pointer flex items-center gap-2', classWapper)}>
-      <Avatar className="!size-8">
+      <Avatar className="!size-11 flex-shrink-0">
         <AvatarImage src={src} />
-        <AvatarFallback>CN</AvatarFallback>
+        <AvatarFallback className="text-xl">{fallBackName}</AvatarFallback>
       </Avatar>
 
-      <div className="inline-flex flex-col items-start truncate">
-        <h4 className="text-sm font-semibold leading-4 truncate">{name}</h4>
+      <div className="inline-flex flex-col items-start truncate gap-1">
+        <h4 className="text-base font-semibold leading-4 truncate">{name}</h4>
         {desc && (
-          <span className="text-xs text-muted-foreground truncate">{desc}</span>
+          <span className="text-sm text-muted-foreground truncate">{desc}</span>
         )}
         {content}
       </div>

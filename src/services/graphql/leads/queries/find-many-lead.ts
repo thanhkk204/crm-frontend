@@ -1,94 +1,96 @@
 import { gql } from '@apollo/client';
 
 export const FIND_MANY_LEAD = gql`
-  query findManyLead {
-   leads {
+query FindManyLead($filter: LeadFilterInput) {
+  leads(filter: $filter) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
     edges {
       node {
-        firstName
-        lastName
-        email
-        jobTitle
-        phone
-        city
-        contactId
-        source
-        status
-        priority
-        region
-        content
-        productsOfInterest
         interactionLevel
         notes
         collectedAt
         lastContactedAt
         assignedAt
         leadScore
+        createdAt
+        updatedAt
+        deletedAt
         tags
         avatarUrl
         position
         id
-        createdAt
-        updatedAt
-        deletedAt
-        tasks {
-          edges {
-            node {
-              id
-              createdAt
-              updatedAt
-              deletedAt
-            }
-          }
+        firstName
+        lastName
+        description
+        email
+        jobTitle
+        phone
+        expectedValue
+        contactId
+        source
+        productsOfInterest
+        status
+        priority
+        region
+        content
+        provinceId
+        province {
+          name
+          code
+          id
         }
         assigneeId
-        expectedValue
-        tagLeads {
-          edges {
-            node {
-              id
-              createdAt
-              updatedAt
-              deletedAt
-            }
-          }
-        }
-        productLeads {
-          edges {
-            node {
-              quantity
-              id
-              createdAt
-              updatedAt
-              deletedAt
-              productId
-              product {
-                category
-                imageUrl
-                duration
-                id
-                createdAt
-                updatedAt
-                deletedAt
-                name
-                description
-                price
-                sku
-              }
-            }
-          }
-        }
         assignee {
           id
           name {
             firstName
             lastName
           }
-          userEmail
-          avatarUrl
+        }
+        productLeads {
+          edges {
+            node {
+              id
+              quantity
+              product {
+                id
+                name
+                description
+                price
+                sku
+                category
+                imageUrl
+              }
+            }
+          }
+        }
+        tasks {
+          edges {
+            node {
+              id
+              title
+              note
+            }
+          }
+        }
+        tagLeads {
+          edges {
+            node {
+              tag {
+                id
+                name
+                color
+              }
+            }
+          }
         }
       }
     }
   }
-  }
+}
 `;

@@ -50,9 +50,9 @@ export const columnTableLeads = ({
     {
       name: 'GIÁ TRỊ DỰ KIẾN',
       key: 'expectedValue',
-      renderCell: ({ row }) => (
+      renderCell: ({ row: { node: { expectedValue } } }) => (
         <span>
-          {row.expectedValue?.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' })}
+          {expectedValue?.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' })}
         </span>
       ),
     },

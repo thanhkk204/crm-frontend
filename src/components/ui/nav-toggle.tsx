@@ -2,14 +2,15 @@
 import type { FC } from 'react';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
-import { AlignJustify, AlignLeft } from 'lucide-react';
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import HoverItem from './hover-item';
 
 type NavToggleProps = {
   disabled?: boolean;
+  className?: string;
 };
 
-const NavToggle: FC<NavToggleProps> = ({ disabled }) => {
+const NavToggle: FC<NavToggleProps> = ({ disabled, className }) => {
   const { handleToggle, isCollapsed } = useSidebarToggle();
 
   const handleNavToggle = () => {
@@ -21,12 +22,13 @@ const NavToggle: FC<NavToggleProps> = ({ disabled }) => {
       className={cn(
         'text-2xl select-none',
         disabled ? 'cursor-default' : 'cursor-pointer',
+        className,
       )}
       disabled={disabled}
       onClick={handleNavToggle}
     >
-      {isCollapsed && <AlignJustify />}
-      {!isCollapsed && <AlignLeft />}
+      {isCollapsed && <IconChevronLeft />}
+      {!isCollapsed && <IconChevronRight />}
     </HoverItem>
   );
 };

@@ -198,6 +198,7 @@ import {
   IconLanguage,
   IconLayersLinked,
   IconLayout,
+  IconLayoutDashboard,
   IconLayoutKanban,
   IconLayoutList,
   IconLayoutNavbar,
@@ -318,6 +319,7 @@ import {
   IconUnlink,
   IconUpload,
   IconUser,
+  IconUserCheck,
   IconUserCircle,
   IconUserCog,
   IconUserPin,
@@ -679,4 +681,6 @@ export const SidebarIconMapping = {
   IconChartBar,
   IconChartLine,
   IconMessageCircle2,
+  IconLayoutDashboard,
+  IconUserCheck,
 };

@@ -16,6 +16,8 @@ const badgeUrgentVariants = cva(
         green: 'text-green-600',
         orange: 'text-orange-600',
         purple: 'text-purple-600',
+        blue: 'text-blue-600',
+        gay: 'text-gray-600',
       },
       rounded: {
         'none': '',

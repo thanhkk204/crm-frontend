@@ -7,10 +7,11 @@ import { useChatWithAgentMutation, useGetAgentChatHistoryQuery, useGetChatSessio
 import { randomUUID } from '@/utils/clients/functions';
 import { cn } from '@/utils/cn';
 import { IconArrowUp, IconEdit } from '@tabler/icons-react';
-import MarkdownPreview from '@uiw/react-markdown-preview';
 import { uniqBy } from 'lodash-es';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ChatbotMessage from '../chatbot/chatbot-message';
 import ChatbotTyping from '../chatbot/chatbot-typing';
+import ChatbotWrapperMessage from '../chatbot/chatbot-wrapper-message';
 import ButtonCustom from '../core-ui/button-custom';
 import InputDebouncedField from '../custom-fields/text-field/input-debounced-field';
 import TextTitle from '../design/text-title';
@@ -48,7 +49,7 @@ const AIChatTab: FC = () => {
       newMap.set(sessionId, [...prevMsgs, newMsg]);
       return newMap;
     });
-  }, [setMessagesMap, sessionId]);
+  }, [sessionId]);
 
   const handleChatWithAgent = useCallback(() => {
     if (isDisabled) {
@@ -172,32 +173,17 @@ const AIChatTab: FC = () => {
                 const messageId = msg?.messageId;
                 const isUser = msg?.role === 'user';
                 return (
-                  <div key={messageId}>
-                    {isUser && (
-                      <div className={cn('flex items-center justify-end')}>
-                        <div
-                          className="bg-[#e9e9e980] text-[#0d0d0d] px-4 py-2 text-sm rounded-full max-w-[70%] w-fit"
-                        >
-                          {msg?.content}
-                        </div>
-                      </div>
-                    )}
-
-                    {!isUser && (
-                      <MarkdownPreview
-                        className="bg-transparent [&>*]:text-sm"
-                        source={msg?.content ?? ''}
-                      />
-                    )}
-                  </div>
+                  <ChatbotMessage key={messageId} isRight={isUser}>
+                    {msg?.content}
+                  </ChatbotMessage>
                 );
               })}
             </div>
 
             {loading && (
-              <div className={cn('flex items-center justify-start')}>
+              <ChatbotWrapperMessage>
                 <ChatbotTyping />
-              </div>
+              </ChatbotWrapperMessage>
             )}
           </ScrollArea>
 
@@ -208,6 +194,7 @@ const AIChatTab: FC = () => {
               onValueChange={value => setMessage(value)}
               className="border-0 shadow-none"
               classWapper="flex-1 ml-2"
+              notTrim
             />
             <ButtonCustom
               color="blue"

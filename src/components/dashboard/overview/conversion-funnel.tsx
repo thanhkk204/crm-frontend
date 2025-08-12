@@ -42,11 +42,12 @@ const ConversionFunnel = () => {
         <>
           <div className="space-y-4">
             {stages.map((stage, index) => {
+              const key = `${index}`;
               const nextStage = stages[index + 1];
               const dropoffRate = nextStage ? (((stage.count - nextStage.count) / stage.count) * 100).toFixed(1) : '0';
               return (
                 <FunnelStagePopover
-                  key={index}
+                  key={key}
                   stage={stage}
                   dropoffRate={dropoffRate}
                 >

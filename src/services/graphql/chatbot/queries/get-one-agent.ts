@@ -11,7 +11,6 @@ export const GET_ONE_AGENT = gql`
       id
       name
       displayName
-      provider
     }
     creativity
     maxTokens

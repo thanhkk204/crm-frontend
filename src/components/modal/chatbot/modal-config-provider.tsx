@@ -5,7 +5,7 @@ import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
 import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { useCreateAiProviderMutation, useUpdateAiProviderMutation } from '@/generated/graphql';
+import { useAutoFetchAndSaveModelsMutation, useCreateAiProviderMutation, useUpdateAiProviderMutation } from '@/generated/graphql';
 import { chatbotProviderSchema } from '@/validations/chatbot-provider-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
@@ -19,6 +19,7 @@ type ModalConfigProviderProps = {
 
 const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onReload, provider }) => {
   const formId = useId();
+  const [autoFetchAndSaveModels] = useAutoFetchAndSaveModelsMutation();
   const [createAiProvider, { loading: loadingCreate }] = useCreateAiProviderMutation();
   const [updateAiProvider, { loading: loadingUpdate }] = useUpdateAiProviderMutation();
   const isLoading = loadingCreate || loadingUpdate;
@@ -28,7 +29,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
       name: '',
       credentials: '',
     },
-    validationSchema: toFormikValidationSchema(chatbotProviderSchema),
+    validationSchema: toFormikValidationSchema(provider ? chatbotProviderSchema.omit({ credentials: true }) : chatbotProviderSchema),
     onSubmit: ({ credentials, name }, { resetForm }) => {
       if (provider) {
         updateAiProvider({
@@ -40,6 +41,11 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
             onClose?.();
             onReload?.();
             resetForm();
+            autoFetchAndSaveModels({
+              variables: {
+                providerId: provider?.id,
+              },
+            });
             toast.success('Cập nhật cấu hình nhà cung cấp thành công');
           },
         });
@@ -48,10 +54,16 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
 
       createAiProvider({
         variables: { data: { name, credentials } },
-        onCompleted: () => {
+        onCompleted: (data) => {
+          const providerId = data?.createAiProvider?.id;
           onClose?.();
           onReload?.();
           resetForm();
+          providerId && autoFetchAndSaveModels({
+            variables: {
+              providerId,
+            },
+          });
           toast.success('Thêm cấu hình nhà cung cấp thành công');
         },
       });
@@ -61,7 +73,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
   const handleClose = useCallback(() => {
     onClose?.();
     formik?.resetForm();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
 
   useEffect(() => {
@@ -72,7 +84,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
         isEnabled: provider?.isEnabled ?? false,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [provider, open]);
 
   return (
@@ -111,19 +123,18 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
                 />
 
                 <InputField
-                  name="credentials.organization"
-                  placeholder="Nhập tổ chức"
-                  label="Tổ chức"
-                  formik={formik}
-                  required
-                />
-
-                <InputField
                   name="credentials.baseUrl"
                   placeholder="Nhập đường dẫn"
                   label="Đường dẫn"
                   formik={formik}
                   required
+                />
+
+                <InputField
+                  name="credentials.organization"
+                  placeholder="Nhập tổ chức"
+                  label="Tổ chức"
+                  formik={formik}
                 />
               </>
             )}

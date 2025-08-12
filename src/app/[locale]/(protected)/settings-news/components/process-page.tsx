@@ -2,10 +2,39 @@
 'use client';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 import TitleWithDescription from '@/components/design/title-with-description';
+import CreateLabelModal from '@/components/modal/label/create-label-modal';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import StatisticsCard from '@/components/tasks/statistics-card';
-import { IconPlus } from '@tabler/icons-react';
+import { useDisclosure } from '@/hooks/client/use-disclosure';
+import { IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+
+export const labelStats: StatisticsCardProps[] = [
+  {
+    title: 'Tổng số nhãn',
+    value: 4,
+    color: 'blue',
+    icon: 'IconTags', // hoặc <IconZap size={20} />
+  },
+  {
+    title: 'Nhãn toàn cục',
+    value: 3,
+    color: 'green',
+    icon: 'IconWorld',
+  },
+  {
+    title: 'Tự động gán',
+    value: 2,
+    color: 'purple',
+    icon: 'IconBolt',
+  },
+  {
+    title: 'Nhãn mặc định',
+    value: 1,
+    color: 'orange',
+    icon: 'IconStar',
+  },
+];
 
 export type SalesStage = {
   id: string | number;
@@ -126,10 +155,11 @@ const OrderStatusCard = ({ name, color, description, badges, icons, onEdit, onDe
 );
 
 const ProcessPage = () => {
+  const { isOpen, onOpen, onClose } = useDisclosure();
   return (
     <TitleWithDescription
-      title="Quản lý quy trình"
-      description="Tùy chỉnh giai đoạn bán hàng và trạng thái đơn hàng"
+      title="Quản lý quy trình & nhãn"
+      description="Tùy chỉnh giai đoạn bán hàng, trạng thái đơn hàng và nhãn tự động"
       classNameTitle="text-xl"
       className="space-y-5"
     >
@@ -137,8 +167,8 @@ const ProcessPage = () => {
         <Card>
           <CardContent className="p-4 space-y-4">
             <TitleWithDescription
-              title="Quản lý quy trình"
-              description="Tùy chỉnh giai đoạn bán hàng và trạng thái đơn hàng"
+              title="Giai đoạn bán hàng"
+              description="Tùy chỉnh quy trình chuyển đổi lead"
               className="flex items-center justify-between gap-5"
               classNameTitle="text-base"
             >
@@ -155,8 +185,8 @@ const ProcessPage = () => {
                   <StageCard
                     key={item?.id}
                     {...item}
-                    onDelete={() => {}}
-                    onEdit={() => {}}
+                    onDelete={() => { }}
+                    onEdit={() => { }}
                   />
                 );
               })}
@@ -192,6 +222,121 @@ const ProcessPage = () => {
         </Card>
       </div>
 
+      <div className="space-y-5">
+        <TitleWithDescription
+          title="Quản lý nhãn & quy tắc tự động"
+          description="Tạo nhãn và thiết lập quy tắc phân bổ tự động"
+          className="flex items-center justify-between gap-5"
+          classNameTitle="text-xl"
+        >
+          <div className="flex items-center gap-5">
+            <Button onClick={onOpen}>
+              <IconPlus size={16} />
+              Tạo nhãn mới
+            </Button>
+          </div>
+        </TitleWithDescription>
+
+        <div className="grid grid-cols-4 gap-4">
+          {labelStats.map((stat, idx) => {
+            const key = `${idx}`;
+            return (
+              <StatisticsCard
+                key={key}
+                title={stat.title}
+                value={stat.value}
+                color={stat.color as any}
+                icon={stat.icon as any}
+                suffix=""
+              />
+            );
+          })}
+        </div>
+
+        <Card className="p-6 space-y-5">
+          <TitleWithDescription
+            title="Danh sách nhãn"
+            description="Quản lý tất cả nhãn trong hệ thống"
+            classNameTitle="text-base"
+          />
+
+          <div className="flex flex-col gap-4">
+            {Array.from({ length: 4 })?.fill('')?.map((_, index) => {
+              const key = `${index}`;
+              return (
+                <div key={key} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                  <div className="flex items-center space-x-4">
+                    <div
+                      className="w-4 h-4 rounded"
+                      style={{ backgroundColor: 'rgb(245, 158, 11)' }}
+                    >
+                    </div>
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <h4 className="font-medium">VIP</h4>
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap w-3 h-3 mr-1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                          Tự động
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 mt-1">
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">Khách hàng</div>
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-indigo-100 text-indigo-800">Toàn cục</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Button variant="outline">
+                      <IconEdit size={20} />
+                    </Button>
+                    <Button variant="outline">
+                      <IconTrash size={20} />
+                    </Button>
+                  </div>
+                </div>
+              );
+            })}
+
+          </div>
+        </Card>
+
+        <Card className="p-6 space-y-5">
+          <TitleWithDescription
+            title="Quy tắc tự động gán nhãn"
+            description="Cấu hình quy tắc tự động gán nhãn dựa trên điều kiện"
+            classNameTitle="text-base"
+          />
+
+          <div className="flex flex-col gap-4">
+            {Array.from({ length: 2 })?.fill('')?.map((_, index) => {
+              const key = `${index}`;
+              return (
+                <div key={key} className="p-4 border rounded-lg">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-4 h-4 rounded" style={{ backgroundColor: 'rgb(245, 158, 11)' }}></div>
+                      <h4 className="font-medium">VIP</h4>
+                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">Khách hàng</div>
+                    </div>
+                    <Button variant="outline">
+                      <IconEdit size={20} />
+                    </Button>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2 text-sm text-gray-600">
+                      <span className="font-medium">revenue</span>
+                      <span>&gt;</span>
+                      <span className="font-medium">100000000</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+          </div>
+        </Card>
+      </div>
+
       <div className="grid grid-cols-4 gap-4">
         {quickStats?.map((card, index) => {
           const key = `${index}`;
@@ -204,6 +349,11 @@ const ProcessPage = () => {
           );
         })}
       </div>
+
+      <CreateLabelModal
+        isOpen={isOpen}
+        onClose={onClose}
+      />
     </TitleWithDescription>
   );
 };

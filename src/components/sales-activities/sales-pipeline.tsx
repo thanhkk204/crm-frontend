@@ -6,7 +6,7 @@ type SalesPipelineProps = {
 
 const SalesPipeline: FC<SalesPipelineProps> = ({ children }) => {
   return (
-    <div className="p-6 bg-white rounded-lg shadow-sm">
+    <div className="p-6 bg-white rounded-lg shadow-sm border">
       <h2 className="text-lg font-bold mb-4">Quy trình Bán hàng</h2>
       <div className="flex items-center gap-2">
         {children}

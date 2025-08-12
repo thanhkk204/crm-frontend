@@ -202,8 +202,8 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
     </div>
     <CustomRangeDialog
       open={isDialogOpen}
-      onOpenChange={setIsDialogOpen}
-      onApply={(range) => {
+      onOpenChangeAction={setIsDialogOpen}
+      onApplyAction={(range) => {
         if (range.from && range.to) {
           selectCustomDate(range.from, range.to);
         }

@@ -16,16 +16,18 @@ import { useState } from 'react';
 
 type CustomRangeDialogProps = {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onApply: (dateRange: { from: Date; to?: Date }) => void;
+  onOpenChangeAction: (open: boolean) => void;
+  onApplyAction: (dateRange: { from: Date; to?: Date }) => void;
 };
 
 type QuickPick = 'last30' | 'last3months' | 'yearToDate' | 'lastYear';
 
-export const CustomRangeDialog = ({ open, onOpenChange, onApply }: CustomRangeDialogProps) => {
-  const [date, setDate] = useState<{ from: Date; to?: Date }>({
-    from: new Date(),
-    to: addDays(new Date(), 30),
+export const CustomRangeDialog = ({ open, onOpenChangeAction, onApplyAction }: CustomRangeDialogProps) => {
+  const [date, setDate] = useState<{ from: Date; to?: Date }>(() => {
+    return {
+      from: new Date(),
+      to: addDays(new Date(), 30),
+    };
   });
 
   const handleQuickPick = (type: QuickPick) => {
@@ -49,12 +51,12 @@ export const CustomRangeDialog = ({ open, onOpenChange, onApply }: CustomRangeDi
   };
 
   const handleApplyClick = () => {
-    onApply(date);
-    onOpenChange(false);
+    onApplyAction(date);
+    onOpenChangeAction(false);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChangeAction}>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
           <DialogTitle>Chọn khoảng thời gian</DialogTitle>
@@ -101,7 +103,7 @@ export const CustomRangeDialog = ({ open, onOpenChange, onApply }: CustomRangeDi
           </div>
         </DialogBody>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="outline" onClick={() => onOpenChangeAction(false)}>
             Hủy
           </Button>
           <Button onClick={handleApplyClick}>Áp dụng</Button>
