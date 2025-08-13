@@ -23,13 +23,20 @@ import PipelineStageCard from './pipeline-stage-card';
 import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
-const MainTabs = () => {
+type MainTabsProps = {
+  activeTab?: string;
+  onTabChange?: (tab: string) => void;
+};
+
+const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps = {}) => {
   const { applyRecordFilter, setApplyRecordFilter, records, loading, objectMetadataItem, refetch, totalCount, hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
   const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
   const { showConfirmModal } = useConfirmModal();
   const { handleOneRecord } = useDeleteOneOpportunities();
 
-  const [activeTab, setActiveTab] = useState('leads');
+  const [internalActiveTab, setInternalActiveTab] = useState('leads');
+  const activeTab = externalActiveTab || internalActiveTab;
+  const setActiveTab = onTabChange || setInternalActiveTab;
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleFormConversion, isOpen: isOpenConversion, onClose: onCloseConversion } = useInitModal<Lead | undefined>(undefined);

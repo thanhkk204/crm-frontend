@@ -318,10 +318,10 @@ const OrderListTab: FC = () => {
       <div className="flex justify-between items-center mb-4 gap-4">
         <h2 className="text-xl font-bold whitespace-nowrap">Quản lý Đơn hàng</h2>
 
-        <div className="flex items-center gap-4 mb-4 flex-wrap">
+        <div className="flex items-center gap-4 mb-4 flex-wrap flex-1 justify-end">
           <Input
             placeholder="Tìm kiếm theo số đơn hàng, tên khách hàng, SĐT, email, sản phẩm"
-            className="max-w-sm"
+            className="max-w-xs"
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);

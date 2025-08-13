@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
 'use client';
 import type { FC, ReactNode } from 'react';
 import { BsGraphDownArrow, BsGraphUpArrow } from 'react-icons/bs';
@@ -11,6 +13,7 @@ type StatCardProps = {
   icon: ReactNode;
   baseColor: 'blue' | 'green' | 'red' | 'purple' | 'gray' | 'yellow'; // New prop
   isHighlighted?: boolean;
+  onClick?: () => void;
 };
 
 const colorMap = {
@@ -52,7 +55,7 @@ const colorMap = {
   },
 };
 
-const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, icon, baseColor, isHighlighted }) => {
+const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, icon, baseColor, isHighlighted, onClick }) => {
   const { bgGradient, textColor, iconColor, borderColor } = colorMap[baseColor];
   const percentageColor = percentage && percentage > 0 ? 'text-green-500' : 'text-red-500';
   const percentageSign = percentage && percentage > 0 ? '+' : '';
@@ -60,10 +63,11 @@ const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, 
 
   return (
     <div
-      className={`p-4 rounded-lg shadow-sm flex-1 border transition-colors
-        bg-gradient-to-br ${bgGradient} ${borderColor}
-        ${isHighlighted ? 'border-blue-500' : ''}
+      className={`p-4 rounded-lg shadow-sm flex-1 transition-all duration-200 cursor-pointer hover:shadow-md
+        bg-gradient-to-br ${bgGradient}
+        ${isHighlighted ? 'border-2 border-blue-500 shadow-lg' : `border ${borderColor} hover:border-blue-300`}
       `}
+      onClick={onClick}
     >
       <div className="flex justify-between items-start">
         <div>

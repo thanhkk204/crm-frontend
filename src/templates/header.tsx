@@ -89,8 +89,8 @@ const Header = () => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
-                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 hover:from-blue-700 transition-all duration-300"
-                  size="sm"
+                  className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 hover:from-blue-700 transition-all duration-300 text-base"
+                  size="lg"
                 >
                   ✨ Tạo mới
                 </Button>

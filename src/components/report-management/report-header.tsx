@@ -3,7 +3,11 @@
 import { Button } from '@/components/shadcn-ui/button';
 import { Bell, Plus } from 'lucide-react';
 
-export default function ReportHeader() {
+type ReportHeaderProps = {
+  onCreateReportClick: () => void;
+};
+
+export default function ReportHeader({ onCreateReportClick }: ReportHeaderProps) {
   return (
     <div className="bg-white/80 backdrop-blur-sm border-b border-slate-200/60 px-6 py-5 ">
       <div className="flex items-center justify-between">
@@ -18,7 +22,10 @@ export default function ReportHeader() {
             <Bell className="w-4 h-4 mr-2" />
             Thông báo
           </Button>
-          <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/25 transition-all duration-200">
+          <Button
+            onClick={onCreateReportClick}
+            className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/25 transition-all duration-200"
+          >
             <Plus className="w-4 h-4 mr-2" />
             Tạo báo cáo mới
           </Button>

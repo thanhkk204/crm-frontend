@@ -13,6 +13,7 @@ const RevenueChart = () => {
     loading,
     selectPeriod,
     selectCustomDate,
+    isCustomDateRange,
   } = useRevenueChart();
 
   return (
@@ -26,6 +27,7 @@ const RevenueChart = () => {
       loading={loading}
       selectPeriod={selectPeriod}
       selectCustomDate={selectCustomDate}
+      isCustomDateRange={isCustomDateRange}
     />
   );
 };

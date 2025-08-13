@@ -1,9 +1,10 @@
 'use client';
 import { cn } from '@/utils/cn';
-import { Award, Crown, RotateCcw, Shield, Star, Users } from 'lucide-react';
-import TrendingBox from '../dashboard/trending-box';
-import TextWithIcon from '../design/text-with-icon';
-import { Card, CardContent, CardHeader } from '../shadcn-ui/card';
+import { FaCrown, FaStar } from 'react-icons/fa6';
+import { LuMoveUpRight } from 'react-icons/lu';
+import { SlBadge } from 'react-icons/sl';
+import { TbUsersPlus } from 'react-icons/tb';
+import { TfiReload } from 'react-icons/tfi';
 
 type CustomerTierCardProps = {
   title: string;
@@ -15,90 +16,103 @@ type CustomerTierCardProps = {
 
 const tierConfig = {
   diamond: {
-    icon: Crown,
-    bgGradient: 'tier-diamond',
-    iconBg: 'purple',
-    iconColor: 'text-purple-700',
-    textColor: 'text-purple-900',
-    badge: 'bg-purple-100 text-purple-800',
-    border: 'bg-purple-300',
+    icon: FaCrown,
+    bgColor: 'bg-yellow-50',
+    iconBg: 'bg-yellow-100',
+    iconColor: 'text-yellow-600',
+    textColor: 'text-gray-900',
+    subtextColor: 'text-yellow-600',
+    borderColor: 'bg-yellow-400',
   },
   gold: {
-    icon: Star,
-    bgGradient: 'tier-gold',
-    iconBg: 'yellow',
-    iconColor: 'text-yellow-700',
-    textColor: 'text-yellow-900',
-    badge: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-    border: 'bg-yellow-300',
+    icon: FaStar,
+    bgColor: 'bg-yellow-50',
+    iconBg: 'bg-yellow-100',
+    iconColor: 'text-yellow-600',
+    textColor: 'text-gray-900',
+    subtextColor: 'text-yellow-600',
+    borderColor: 'bg-yellow-400',
   },
   silver: {
-    icon: Shield,
-    bgGradient: 'tier-silver',
-    iconBg: 'gray',
-    iconColor: 'text-gray-700',
+    icon: SlBadge,
+    bgColor: 'bg-gray-50',
+    iconBg: 'bg-gray-100',
+    iconColor: 'text-gray-600',
     textColor: 'text-gray-900',
-    badge: 'bg-gray-100 text-gray-800 border-gray-200',
-    border: 'bg-gray-300',
+    subtextColor: 'text-gray-600',
+    borderColor: 'bg-gray-400',
   },
   bronze: {
-    icon: Award,
-    bgGradient: 'tier-bronze',
-    iconBg: 'orange',
-    iconColor: 'text-orange-700',
-    textColor: 'text-orange-900',
-    badge: 'bg-orange-100 text-orange-800 border-orange-200',
-    border: 'bg-orange-300',
+    icon: SlBadge,
+    bgColor: 'bg-orange-50',
+    iconBg: 'bg-orange-100',
+    iconColor: 'text-orange-600',
+    textColor: 'text-gray-900',
+    subtextColor: 'text-orange-600',
+    borderColor: 'bg-orange-400',
   },
   new: {
-    icon: Users,
-    bgGradient: 'tier-new',
-    iconBg: 'blue',
-    iconColor: 'text-blue-700',
-    textColor: 'text-blue-900',
-    badge: 'bg-blue-100 text-blue-800 border-blue-200',
-    border: 'bg-blue-300',
+    icon: TbUsersPlus,
+    bgColor: 'bg-blue-50',
+    iconBg: 'bg-blue-100',
+    iconColor: 'text-blue-600',
+    textColor: 'text-gray-900',
+    subtextColor: 'text-blue-600',
+    borderColor: 'bg-blue-400',
   },
   return: {
-    icon: RotateCcw,
-    bgGradient: 'tier-return',
-    iconBg: 'purple',
-    iconColor: 'text-purple-700',
-    textColor: 'text-purple-900',
-    badge: 'bg-purple-100 text-purple-800 border-purple-200',
-    border: 'bg-purple-300',
+    icon: TfiReload,
+    bgColor: 'bg-purple-50',
+    iconBg: 'bg-purple-100',
+    iconColor: 'text-purple-600',
+    textColor: 'text-gray-900',
+    subtextColor: 'text-purple-600',
+    borderColor: 'bg-purple-400',
   },
 };
 
 export function CustomerTierCard({ title, count, growth, type, className }: CustomerTierCardProps) {
   const config = tierConfig[type];
-  const Icon = config.icon;
 
   return (
-    <Card className={cn(
-      'relative overflow-hidden transition-all duration-300 hover:shadow-xl group cursor-pointer border-2 border-transparent min-w-0',
+    <div className={cn(
+      'relative overflow-hidden transition-all duration-300 hover:shadow-lg group cursor-pointer rounded-lg border border-gray-200 min-w-0',
+      config.bgColor,
       className,
     )}
     >
-      <div className={cn('absolute h-2 left-0 right-0 top-0', config?.border)}></div>
-      <CardHeader className="relative pb-3 pt-6">
-        <TextWithIcon
-          icon={config.icon as any}
-          childrenWrapper={<Icon className={cn('w-6 h-6 shrink-0')} />}
-          classNameIcon={cn(config?.iconBg)}
-          title={title}
-          description={count?.toString()}
-          color={config?.iconBg as any}
-          className="[&>div>p]:text-xl sm:[&>div>p]:text-2xl [&>div>p]:font-semibold [&>div>p]:text-black [&>div>h3]:text-gray-500 gap-3 min-w-0 [&>div]:min-w-0 [&>div>h3]:truncate"
-        />
-      </CardHeader>
+      {/* Top border */}
+      <div className={cn('absolute h-1 left-0 right-0 top-0', config.borderColor)}></div>
 
-      <CardContent className="relative pt-0 pb-6">
-        <div className="flex items-center gap-2 flex-wrap">
-          <TrendingBox isUp value={growth} />
-          <span className="text-xs text-gray-500">so với tháng trước</span>
+      <div className="p-4">
+        {/* Header with icon and title */}
+        <div className="flex items-center gap-3 mb-3">
+          <div className={cn('w-10 h-10 rounded-full flex items-center justify-center', config.iconBg)}>
+            <config.icon className={config.iconColor} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h3 className={cn('text-sm font-medium truncate', config.textColor)}>
+              {title}
+            </h3>
+            <div className="mb-3">
+              <p className="text-2xl font-bold text-gray-900">
+                {count}
+              </p>
+            </div>
+          </div>
         </div>
-      </CardContent>
-    </Card>
+
+        {/* Count */}
+
+        {/* Growth indicator */}
+        <div className="flex items-center gap-1">
+          <span className={cn('text-xs font-medium flex items-center gap-2', growth > 0 ? 'text-green-600' : 'text-red-600')}>
+            {growth > 0 ? <LuMoveUpRight /> : <LuMoveUpRight className="rotate-180" />}
+            {growth}
+            % so với tháng trước
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }

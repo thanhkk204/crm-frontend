@@ -24,14 +24,18 @@ const CustomersPage = () => {
   };
 
   return (
-    <TitleWithDescription
-      title="Chăm sóc khách hàng"
-      description="Quản lý thông tin chi tiết và hành vi khách hàng"
-      className="w-full space-y-6"
-    >
-      <ActionButtons
-        onAddCustomerAction={customerModal.onOpen}
-      />
+    <div className="w-full space-y-6">
+      {/* Header with title and action buttons */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <TitleWithDescription
+          title="Chăm sóc khách hàng"
+          description="Quản lý thông tin chi tiết và hành vi khách hàng"
+          className="mb-0"
+        />
+        <ActionButtons
+          onAddCustomerAction={customerModal.onOpen}
+        />
+      </div>
 
       <CustomerTierSection
         tierData={tierData}
@@ -75,7 +79,7 @@ const CustomersPage = () => {
       />
 
       <ModalCustomerTier open={tierModal.isOpen} onClose={tierModal.onClose} />
-    </TitleWithDescription>
+    </div>
   );
 };
 

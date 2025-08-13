@@ -7,9 +7,14 @@ import MainTabs from '@/components/sales-activities/main-tabs';
 import SalesActivitiesHeader from '@/components/sales-activities/sales-activities-header';
 import StatCard from '@/components/sales-activities/stat-card';
 import SuggestionItem from '@/components/sales-activities/suggestion-item';
+import { useState } from 'react';
 import { MdAttachMoney } from 'react-icons/md';
+import { toast } from 'sonner';
 
 const SalesActivities = () => {
+  const [selectedCard, setSelectedCard] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState('leads');
+
   const stats = [
     {
       title: 'Tổng Leads',
@@ -81,12 +86,39 @@ const SalesActivities = () => {
     },
   ];
 
+  const handleCardClick = (cardTitle: string) => {
+    setSelectedCard(cardTitle);
+
+    // Hiển thị toast với thông tin card
+    const cardInfo = stats.find(stat => stat.title === cardTitle);
+    if (cardInfo) {
+      if (cardTitle === 'Gợi ý AI') {
+        setActiveTab('ai');
+        toast.success(`Đang hiển thị ${cardInfo.value} gợi ý AI`);
+      } else {
+        setActiveTab('leads');
+        if (cardTitle === 'Tổng Leads') {
+          toast.success(`Đang hiển thị chi tiết ${cardInfo.value} leads trong Pipeline`);
+        } else if (cardTitle === 'Tỷ Lệ Chuyển Đổi') {
+          toast.success(`Đang hiển thị chi tiết tỷ lệ chuyển đổi ${cardInfo.value}`);
+        } else if (cardTitle === 'Tổng Giá Trị Dự Kiến') {
+          toast.success(`Đang hiển thị chi tiết giá trị dự kiến ${cardInfo.value}`);
+        }
+      }
+    }
+  };
+
   return (
     <div className="bg-gray-50 min-h-screen">
       <SalesActivitiesHeader />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         {stats.map((stat, index) => (
-          <StatCard key={index} {...stat} />
+          <StatCard
+            key={index}
+            {...stat}
+            isHighlighted={selectedCard === stat.title}
+            onClick={() => handleCardClick(stat.title)}
+          />
         ))}
       </div>
       <AiSuggestionCard>
@@ -127,7 +159,7 @@ const SalesActivities = () => {
           ))}
         </InfoCard>
       </AiSuggestionCard>
-      <MainTabs />
+      <MainTabs activeTab={activeTab} onTabChange={setActiveTab} />
     </div>
   );
 };
