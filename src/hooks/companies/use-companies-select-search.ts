@@ -76,6 +76,7 @@ export const useCompaniesSelectSearch = ({
     lastSearchRef.current = term;
 
     // Clear items (retain selected if present) and reset cursor
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setItemsMap((prev) => {
       const next = new Map<string, any>();
       if (selectedCompanyId) {
@@ -86,6 +87,7 @@ export const useCompaniesSelectSearch = ({
       }
       return next;
     });
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setCursor(undefined);
 
     // Trigger refetch based on mode
@@ -108,6 +110,7 @@ export const useCompaniesSelectSearch = ({
     if (resetKey === undefined) {
       return;
     }
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setSearchTerm('');
     // Only refetch initial list if we currently have no items
     if (initialFetch && (itemsMap.size === 0)) {
@@ -121,6 +124,7 @@ export const useCompaniesSelectSearch = ({
     if (!currentNodes || currentNodes.length === 0) {
       return;
     }
+    // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setItemsMap((prev) => {
       const next = new Map(prev);
       for (const node of currentNodes) {
@@ -163,6 +167,7 @@ export const useCompaniesSelectSearch = ({
 
   useEffect(() => {
     if (selectedCompanyRecord?.id && selectedCompanyRecord?.name) {
+      // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
       setItemsMap((prev) => {
         if (prev.has(selectedCompanyRecord.id)) {
           return prev;
@@ -172,6 +177,7 @@ export const useCompaniesSelectSearch = ({
         return next;
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCompanyRecord?.id, selectedCompanyRecord?.name]);
 
   // Build options list

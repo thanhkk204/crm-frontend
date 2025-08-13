@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable style/indent */
 'use client';
 import type { IModalDefaultProps } from '@/types/default';

@@ -1,3 +1,4 @@
+'use client';
 import type { TChangeFile, TCheckFileErrorType, TFileListProps } from '@/types/fields';
 import type { ChangeEventHandler, FC } from 'react';
 import type { ImageUploadFieldProps } from '../image-upload-field';
@@ -63,7 +64,7 @@ const InputUploadFileField: FC<InputUploadFileFieldProps> = ({ name, ref, unitSi
             refInput?.current?.click();
           }
         }}
-        onChange={() => {}}
+        onChange={() => { }}
         {...props}
       />
       <input ref={refInput} type="file" className="hidden" onChange={handleChange} />

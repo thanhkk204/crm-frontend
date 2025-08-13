@@ -27,44 +27,44 @@ export default withSentryConfig(
       reactStrictMode: true,
       serverExternalPackages: ['@electric-sql/pglite'],
       // Optimize build performance and memory usage for low-memory servers
-      experimental: {
-        // Optimize CSS handling
-        optimizeCss: true,
-        // Reduce worker threads for low memory
-        workerThreads: false,
-      },
-      // Webpack optimizations for low-memory servers
-      webpack: (config, { dev }) => {
-        // Optimize for production builds
-        if (!dev) {
-          config.optimization = {
-            ...config.optimization,
-            // Reduce memory usage with smaller chunks
-            splitChunks: {
-              chunks: 'all',
-              maxSize: 200000, // Limit chunk size to 200KB
-              cacheGroups: {
-                vendor: {
-                  test: /[\\/]node_modules[\\/]/,
-                  name: 'vendors',
-                  chunks: 'all',
-                  maxSize: 300000, // Vendor chunks max 300KB
-                },
-                common: {
-                  name: 'common',
-                  minChunks: 2,
-                  chunks: 'all',
-                  maxSize: 200000,
-                },
-              },
-            },
-          };
+      // experimental: {
+      //   // Optimize CSS handling
+      //   optimizeCss: true,
+      //   // Reduce worker threads for low memory
+      //   workerThreads: false,
+      // },
+      // // Webpack optimizations for low-memory servers
+      // webpack: (config, { dev }) => {
+      //   // Optimize for production builds
+      //   if (!dev) {
+      //     config.optimization = {
+      //       ...config.optimization,
+      //       // Reduce memory usage with smaller chunks
+      //       splitChunks: {
+      //         chunks: 'all',
+      //         maxSize: 200000, // Limit chunk size to 200KB
+      //         cacheGroups: {
+      //           vendor: {
+      //             test: /[\\/]node_modules[\\/]/,
+      //             name: 'vendors',
+      //             chunks: 'all',
+      //             maxSize: 300000, // Vendor chunks max 300KB
+      //           },
+      //           common: {
+      //             name: 'common',
+      //             minChunks: 2,
+      //             chunks: 'all',
+      //             maxSize: 200000,
+      //           },
+      //         },
+      //       },
+      //     };
 
-          // Reduce parallelism to save memory
-          config.parallelism = 1;
-        }
-        return config;
-      },
+      //     // Reduce parallelism to save memory
+      //     config.parallelism = 1;
+      //   }
+      //   return config;
+      // },
     }),
   ),
   {

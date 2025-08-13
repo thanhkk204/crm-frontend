@@ -21,37 +21,59 @@ const OverviewTab = () => {
       {
         title: 'Tổng đơn hàng',
         value: numberMoneyVND(currentData?.totalOrders ?? 0),
-        percentage: 0,
-        previousValue: '0',
         icon: <FiShoppingCart size={20} />,
         baseColor: 'blue' as const,
       },
       {
         title: 'Tổng doanh thu',
         value: `${numberMoneyVND(currentData?.totalRevenue ?? 0)} đ`,
-        percentage: 0,
-        previousValue: '0',
         icon: <MdAttachMoney size={20} />,
         baseColor: 'green' as const,
       },
       {
         title: 'Chưa thanh toán',
         value: numberMoneyVND(currentData?.unpaidOrders ?? 0),
-        percentage: 0,
-        previousValue: '0',
         icon: <IoWarningOutline size={20} />, // Placeholder icon
         baseColor: 'red' as const,
       },
       {
         title: 'Khách VIP',
         value: numberMoneyVND(currentData?.vipCustomers ?? 0),
-        percentage: 0,
-        previousValue: '0',
         icon: <RiVipLine size={20} />, // Placeholder icon
         baseColor: 'purple' as const,
       },
     ];
   }, [dataFetchOverview]);
+
+  const notableOrders = [
+    {
+      id: 'DH20250611001',
+      customer: 'Nguyễn Văn A',
+      status: ['Quá hạn', 'Chưa thanh toán'],
+    },
+  ];
+
+  const recentActivities = [
+    {
+      type: 'Đơn mới được tạo',
+      orderId: 'DH20250611001',
+      time: '2 giờ trước',
+      baseColor: 'blue' as const,
+    },
+    {
+      type: 'Thanh toán thành công',
+      orderId: 'DH20250610005',
+      time: '4 giờ trước',
+      baseColor: 'green' as const,
+    },
+    {
+      type: 'Nhắc thanh toán lần 2',
+      orderId: 'DH20250609003',
+      time: '6 giờ trước',
+      baseColor: 'yellow' as const,
+    },
+  ];
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">

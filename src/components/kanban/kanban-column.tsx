@@ -1,3 +1,4 @@
+'use client';
 import type { Id, KanbanColumn as KanbanColumnType } from '@/types/kanban';
 import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { useMemo } from 'react';

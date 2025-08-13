@@ -1,3 +1,4 @@
+'use client';
 import { cn } from '@/utils/cn';
 import { Slot } from '@radix-ui/react-slot';
 import { ChevronRight, MoreHorizontal } from 'lucide-react';

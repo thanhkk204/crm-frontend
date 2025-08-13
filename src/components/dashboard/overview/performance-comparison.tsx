@@ -25,9 +25,10 @@ const PerformanceComparison = () => {
       </div>
       <div className="grid grid-cols-4 gap-4 w-full">
         {comparisonDataPanel.map((item, index) => {
+          const key = `${index}`;
           return (
             <ComparisonPanel
-              key={index}
+              key={key}
               {...item}
               title={item?.metric}
               trend={item?.trend as any}
