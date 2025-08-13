@@ -1,6 +1,7 @@
 'use client';
+import ButtonCustom from '@/components/core-ui/button-custom';
+import { Badge } from '@/components/shadcn-ui/badge';
 import { Download, Plus, Target } from 'lucide-react';
-import { Badge } from '../shadcn-ui/badge';
 import { Button } from '../shadcn-ui/button';
 
 type ActionButtonsProps = {
@@ -12,25 +13,25 @@ type ActionButtonsProps = {
 export function ActionButtons({ onExportAction, onRemarketingAction, onAddCustomerAction }: ActionButtonsProps) {
   return (
     <div className="hidden lg:flex items-center gap-3">
-      <Button
-        variant="outline"
+      <ButtonCustom
+        variant="solid"
         onClick={onExportAction}
-        className="text-green-600 border-green-200 hover:bg-green-50 transition-all duration-200"
+        color="green"
       >
         <Download className="w-4 h-4 mr-2" />
         Xuất dữ liệu
-        <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700 hover:!text-green-700">14</Badge>
-      </Button>
+        <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700 hover:!bg-green-100">14</Badge>
+      </ButtonCustom>
 
-      <Button
-        variant="outline"
+      <ButtonCustom
+        variant="solid"
         onClick={onRemarketingAction}
-        className="text-orange-600 border-orange-200 hover:bg-orange-50 transition-all duration-200"
+        color="orange"
       >
         <Target className="w-4 h-4 mr-2" />
         Remarketing
-        <Badge variant="secondary" className="ml-2 bg-orange-100 text-orange-700">8</Badge>
-      </Button>
+        <Badge variant="secondary" className="ml-2 bg-orange-100 text-orange-700 hover:!bg-orange-100">8</Badge>
+      </ButtonCustom>
 
       <Button
         onClick={onAddCustomerAction}
@@ -40,5 +41,6 @@ export function ActionButtons({ onExportAction, onRemarketingAction, onAddCustom
         Thêm khách hàng
       </Button>
     </div>
+
   );
 }

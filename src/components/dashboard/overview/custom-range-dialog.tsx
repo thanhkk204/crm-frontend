@@ -3,13 +3,13 @@
 import { Button } from '@/components/shadcn-ui/button';
 import { DatePicker } from '@/components/shadcn-ui/date-picker';
 import {
-  Dialog,
   DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
 import { addDays, subDays } from 'date-fns';
 import { useState } from 'react';
@@ -56,7 +56,7 @@ export const CustomRangeDialog = ({ open, onOpenChangeAction, onApplyAction }: C
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChangeAction}>
+    <NonModalDialog open={open} onOpenChange={onOpenChangeAction}>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
           <DialogTitle>Chọn khoảng thời gian</DialogTitle>
@@ -109,6 +109,6 @@ export const CustomRangeDialog = ({ open, onOpenChangeAction, onApplyAction }: C
           <Button onClick={handleApplyClick}>Áp dụng</Button>
         </DialogFooter>
       </DialogContent>
-    </Dialog>
+    </NonModalDialog>
   );
 };

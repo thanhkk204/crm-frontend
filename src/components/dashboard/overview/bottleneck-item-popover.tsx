@@ -26,18 +26,18 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
       'Thời gian phản hồi leads': {
         timeMetric: '3.2 giờ',
         comparison: '+25% so với tháng trước',
-        description: 'Số lượng leads tồn đọng ở giai đoạn đàm phán quá lâu',
+        description: 'Thời gian trung bình từ khi nhận lead đến khi có phản hồi đầu tiên',
         causes: [
-          'Khách hàng chưa sẵn sàng quyết định',
-          'Giá cả chưa phù hợp',
-          'Thiếu thông tin sản phẩm',
-          'Competitor can thiệp',
+          'Thiếu nhân sự xử lý leads',
+          'Quy trình phản hồi chưa tự động',
+          'Leads đến ngoài giờ hành chính',
+          'Phân bổ leads không đều',
         ],
         solutions: [
-          'Follow up định kỳ',
-          'Cung cấp thêm ưu đãi',
-          'Demo sản phẩm chi tiết',
-          'Tạo sense of urgency',
+          'Thiết lập auto-response',
+          'Tăng cường đội ngũ',
+          'Phân ca xử lý 24/7',
+          'Sử dung chatbot hỗ trợ',
         ],
       },
       'Giai đoạn "Đàm phán"': {
@@ -115,30 +115,12 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
       >
         <div className="p-4">
           {/* Header */}
-          <div className="flex items-center gap-2 mb-3">
-            <div
-              className="w-3 h-3 rounded-full"
-              style={{ backgroundColor: item.color }}
-            />
-            <h3 className="font-semibold text-gray-900 text-sm">
+          <div className="mb-3">
+            <h3 className="font-semibold text-gray-900 text-sm mb-2">
               {item.title}
             </h3>
-          </div>
-
-          {/* Metrics */}
-          <div className="mb-4">
-            <div className="text-lg font-bold text-gray-900 mb-1">
-              {details.timeMetric}
-            </div>
-            <div className="text-xs text-gray-500">
-              {details.comparison}
-            </div>
-          </div>
-
-          {/* Description */}
-          <div className="mb-4">
-            <p className="text-sm text-gray-600">
-              {details.description}
+            <p className="text-xs text-gray-600">
+              Thời gian trung bình từ khi nhận lead đến khi có phản hồi đầu tiên
             </p>
           </div>
 
@@ -175,18 +157,6 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
                   );
                 })}
               </ul>
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div className="mt-4 pt-3 border-t border-gray-100">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-gray-500">Sản phẩm</span>
-              <span className="text-gray-500">Doanh thu</span>
-              <span className="text-gray-500">Tỷ lệ ưu/ưu</span>
-            </div>
-            <div className="text-blue-600 text-xs mt-1 cursor-pointer hover:underline">
-              Xem báo cáo đầy đủ
             </div>
           </div>
         </div>

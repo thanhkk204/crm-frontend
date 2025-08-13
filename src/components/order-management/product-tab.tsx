@@ -75,32 +75,24 @@ export default function ProductTab() {
         <StatCard
           title={t('order_management.product_tab.total_products')}
           value="2"
-          percentage={0}
-          previousValue="2"
           icon={<GiftIcon size={20} />}
           baseColor="blue"
         />
         <StatCard
           title={t('order_management.product_tab.product_revenue')}
           value="8.000.000 đ"
-          percentage={20}
-          previousValue="6.600.000 đ"
           icon={<MdAttachMoney size={20} />}
           baseColor="green"
         />
         <StatCard
           title={t('order_management.product_tab.best_selling_product')}
           value="Gói Tư Vấn CRM"
-          percentage={10}
-          previousValue="Gói Tư Vấn CRM"
           icon={<BsGraphUpArrow size={20} />}
           baseColor="purple"
         />
         <StatCard
           title={t('order_management.product_tab.conversion_rate')}
           value="60.9%"
-          percentage={-5}
-          previousValue="64.1%"
           icon={<BsGraphDownArrow size={20} />}
           baseColor="red"
         />

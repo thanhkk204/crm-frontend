@@ -1,10 +1,9 @@
 'use client';
 
+import type { ChartPeriod } from '@/generated/graphql';
 import type { ChartDataPoint, RevenueChartSummaryData } from './hooks/useRevenueChart';
 import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
 import TextWithIcon from '@/components/design/text-with-icon';
-import { Button } from '@/components/shadcn-ui/button';
-import { ChartPeriod } from '@/generated/graphql';
 import React from 'react';
 import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CustomRangeDialog } from './custom-range-dialog';
@@ -19,17 +18,15 @@ export type RevenueChartUIProps = {
   loading: boolean;
   selectPeriod: (period: ChartPeriod) => void;
   selectCustomDate: (from: Date, to: Date) => void;
+  isCustomDateRange: boolean;
 };
 
 export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
-  activeFilter,
-  customDateRangeLabel,
   isDialogOpen,
   setIsDialogOpen,
   chartData,
   summaryData,
   loading,
-  selectPeriod,
   selectCustomDate,
 }) => (
   <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm mb-8">
@@ -45,7 +42,8 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
         className="mb-4"
         headingLevel="h2"
       />
-      <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+
+      {/* <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
         <Button
           variant={activeFilter === ChartPeriod.THIS_MONTH ? 'default' : 'outline'}
           onClick={() => selectPeriod(ChartPeriod.THIS_MONTH)}
@@ -58,25 +56,29 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
           onClick={() => selectPeriod(ChartPeriod.LAST_6_MONTHS)}
           className={`${activeFilter === ChartPeriod.LAST_6_MONTHS ? 'bg-blue-600 text-white shadow-[0_8px_20px_-6px_rgba(59,130,246,0.6)] hover:bg-blue-600/90 border-transparent' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300'} rounded-full px-4 py-2 text-sm font-semibold transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50`}
         >
-          6 tháng
+          <span className="block truncate max-w-[180px]">
+            {activeFilter === ChartPeriod.LAST_6_MONTHS && customDateRangeLabel ? customDateRangeLabel : '6 tháng'}
+          </span>
         </Button>
         <Button
           variant={activeFilter === ChartPeriod.LAST_12_MONTHS ? 'default' : 'outline'}
           onClick={() => selectPeriod(ChartPeriod.LAST_12_MONTHS)}
           className={`${activeFilter === ChartPeriod.LAST_12_MONTHS ? 'bg-blue-600 text-white shadow-[0_8px_20px_-6px_rgba(59,130,246,0.6)] hover:bg-blue-600/90 border-transparent' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300'} rounded-full px-4 py-2 text-sm font-semibold transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50`}
         >
-          12 tháng
-        </Button>
-        <Button
-          variant={activeFilter === ChartPeriod.CUSTOM ? 'default' : 'outline'}
-          onClick={() => setIsDialogOpen(true)}
-          className={`${activeFilter === ChartPeriod.CUSTOM ? 'bg-blue-600 text-white shadow-[0_8px_20px_-6px_rgba(59,130,246,0.6)] hover:bg-blue-600/90 border-transparent' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300'} rounded-full px-4 py-2 text-sm font-semibold transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50`}
-        >
           <span className="block truncate max-w-[180px]">
-            {activeFilter === ChartPeriod.CUSTOM && customDateRangeLabel ? customDateRangeLabel : 'Tùy chỉnh'}
+            {activeFilter === ChartPeriod.LAST_12_MONTHS && customDateRangeLabel ? customDateRangeLabel : '12 tháng'}
           </span>
         </Button>
-      </div>
+        <Button
+          variant={isCustomDateRange ? 'default' : 'outline'}
+          onClick={() => setIsDialogOpen(true)}
+          className={`${isCustomDateRange ? 'bg-blue-600 text-white shadow-[0_8px_20px_-6px_rgba(59,130,246,0.6)] hover:bg-blue-600/90 border-transparent' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300'} rounded-full px-4 py-2 text-sm font-semibold transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50`}
+        >
+          <span className="block truncate max-w-[180px]">
+            {isCustomDateRange && customDateRangeLabel ? customDateRangeLabel : 'Tùy chỉnh'}
+          </span>
+        </Button>
+      </div> */}
     </div>
 
     <div className="grid grid-cols-3 gap-6 mb-8">

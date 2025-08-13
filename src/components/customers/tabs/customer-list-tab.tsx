@@ -475,7 +475,7 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
         >
           <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
             <InputFilter
-              classWapper="w-full col-span-1 sm:col-span-2 xl:col-span-2"
+              classWapper="w-full col-span-1"
               placeholder="Tìm kiếm khách hàng"
               value={searchInput}
               onChange={(e) => {

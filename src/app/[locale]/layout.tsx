@@ -64,7 +64,7 @@ export default async function RootLayout({ params, children }: IPayloadParamsPro
           </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>
 
-        <Toaster duration={1000} richColors position="bottom-right" />
+        <Toaster duration={1000} richColors position="top-right" />
       </body>
     </html>
   );

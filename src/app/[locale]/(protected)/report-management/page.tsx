@@ -1,5 +1,6 @@
 'use client';
 
+import CreateReportDialog from '@/components/report-management/create-report-dialog';
 import CancellationReportTab from '@/components/report-management/report-cancellation-tab';
 import ComparisonReportTab from '@/components/report-management/report-comparison-tab';
 import CustomerReportTab from '@/components/report-management/report-customer-tab';
@@ -18,10 +19,15 @@ import { useState } from 'react';
 
 export default function AnalyticsDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [isCreateReportDialogOpen, setIsCreateReportDialogOpen] = useState(false);
+
+  const handleCreateReportClick = () => {
+    setIsCreateReportDialogOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20">
-      <ReportHeader />
+      <ReportHeader onCreateReportClick={handleCreateReportClick} />
       <ReportTabs activeTab={activeTab} setActiveTab={setActiveTab} />
       <Tabs value={activeTab} className="w-full">
         <TabsContent value="customers">
@@ -58,6 +64,12 @@ export default function AnalyticsDashboard() {
           <OverviewReportTab />
         </TabsContent>
       </Tabs>
+
+      {/* Create Report Dialog */}
+      <CreateReportDialog
+        open={isCreateReportDialogOpen}
+        onOpenChange={setIsCreateReportDialogOpen}
+      />
     </div>
   );
 }

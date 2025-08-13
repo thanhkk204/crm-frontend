@@ -113,6 +113,19 @@ export default function Dashboard() {
   const [showAIInsights, setShowAIInsights] = useState(false);
   const [period, setPeriod] = useState<TimePeriod>(TimePeriod.LAST_7_DAYS);
   const [scope, setScope] = useState<string>('all');
+  const [subScope, setSubScope] = useState<string>('');
+
+  // Reset subScope khi scope thay đổi
+  const handleScopeChange = (newScope: string) => {
+    setScope(newScope);
+    // Tìm scope option mới để set subScope mặc định
+    const newScopeOption = scopeOptions.find(option => option.value === newScope);
+    if (newScopeOption?.subSelections && newScopeOption.subSelections.length > 0) {
+      setSubScope(newScopeOption.subSelections[0]?.value || '');
+    } else {
+      setSubScope('');
+    }
+  };
 
   // Gọi API lấy dữ liệu dashboard
   const [getDashboardMetrics, { data, loading }] = useGetDashboardMetricsLazyQuery();
@@ -193,7 +206,9 @@ export default function Dashboard() {
         scope={scope}
         period={period}
         onPeriodChange={setPeriod}
-        onScopeChange={setScope}
+        onScopeChange={handleScopeChange}
+        subScope={subScope}
+        onSubScopeChange={setSubScope}
         showComparison={showComparison}
         onShowComparisonChange={setShowComparison}
         showAIInsights={showAIInsights}
@@ -211,7 +226,7 @@ export default function Dashboard() {
         <TasksAndSchedule />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 overflow-hidden">
         <ConversionFunnel />
         <LeadSources />
       </div>
