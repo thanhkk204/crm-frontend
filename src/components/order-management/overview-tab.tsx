@@ -21,32 +21,24 @@ const OverviewTab = () => {
       {
         title: 'Tổng đơn hàng',
         value: numberMoneyVND(currentData?.totalOrders ?? 0),
-        percentage: 0,
-        previousValue: '0',
         icon: <FiShoppingCart size={20} />,
         baseColor: 'blue' as const,
       },
       {
         title: 'Tổng doanh thu',
         value: `${numberMoneyVND(currentData?.totalRevenue ?? 0)} đ`,
-        percentage: 0,
-        previousValue: '0',
         icon: <MdAttachMoney size={20} />,
         baseColor: 'green' as const,
       },
       {
         title: 'Chưa thanh toán',
         value: numberMoneyVND(currentData?.unpaidOrders ?? 0),
-        percentage: 0,
-        previousValue: '0',
         icon: <IoWarningOutline size={20} />, // Placeholder icon
         baseColor: 'red' as const,
       },
       {
         title: 'Khách VIP',
         value: numberMoneyVND(currentData?.vipCustomers ?? 0),
-        percentage: 0,
-        previousValue: '0',
         icon: <RiVipLine size={20} />, // Placeholder icon
         baseColor: 'purple' as const,
       },

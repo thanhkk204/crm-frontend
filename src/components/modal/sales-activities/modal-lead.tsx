@@ -1,5 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import type { CreateOneLeadReq, Lead, LeadUpdateInput } from '@/generated/graphql';
+import type {
+  CreateOneLeadReq,
+  Lead,
+  LeadUpdateInput,
+} from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -8,7 +12,15 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
 import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { useCreateOneLeadMutation, useUpdateLeadMutation } from '@/generated/graphql';
+import {
+  LeadPriorityEnum,
+
+  LeadSource,
+  LeadStatus,
+  useCreateOneLeadMutation,
+  useUpdateLeadMutation,
+} from '@/generated/graphql';
+
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
 import { z } from 'zod';
@@ -19,36 +31,120 @@ type ModalLeadProps = {
   reload?: () => void;
 } & IModalDefaultProps;
 
+// Form values interface (khác với CreateOneLeadReq ở tags field)
+type LeadFormValues = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string;
+  jobTitle?: string;
+  expectedValue?: number;
+  notes?: string;
+  provinceId?: string;
+  source?: LeadSource;
+  status?: LeadStatus;
+  priority?: LeadPriorityEnum;
+  tags?: string[]; // Array of tag values
+  content?: string;
+  description?: string;
+  leadScore?: number;
+  // position?: number; // Bỏ trường position
+  avatarUrl?: string;
+  assignedAt?: string;
+};
+
 const validateLeadSchema = z.object({
   firstName: z.string({
     required_error: 'Họ và tên đệm không được để trống',
-  }),
+  }).min(1, 'Họ và tên đệm không được để trống'),
   lastName: z.string({
     required_error: 'Tên không được để trống',
-  }),
+  }).min(1, 'Tên không được để trống'),
+  email: z.string({
+    required_error: 'Email không được để trống',
+  }).email('Email không hợp lệ'),
+  phone: z.string().optional(),
+  jobTitle: z.string().optional(),
+  expectedValue: z.number().optional(),
+  notes: z.string().optional(),
+  provinceId: z.string().optional(),
+  source: z.nativeEnum(LeadSource).optional(),
+  status: z.nativeEnum(LeadStatus).optional(),
+  priority: z.nativeEnum(LeadPriorityEnum).optional(),
+  // assigneeId: z.string().optional(), // Tạm thời comment
+  tags: z.array(z.string()).optional(), // Array of tag values
+  // productIds: z.array(z.string()).optional(), // Tạm thời comment
+  content: z.string().optional(),
+  description: z.string().optional(),
+  leadScore: z.number().optional(),
+  position: z.number().optional(),
+  avatarUrl: z.string().optional(),
+  assignedAt: z.string().optional(),
 });
 
 const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const [createLead, { loading: loadingCreate }] = useCreateOneLeadMutation();
   const [updateLead, { loading: loadingUpdate }] = useUpdateLeadMutation();
+
   const isLoading = loadingCreate || loadingUpdate;
   const formId = useId();
 
-  const formik = useFormik<CreateOneLeadReq>({
+  const formik = useFormik<LeadFormValues>({
     initialValues: {
       firstName: '',
       lastName: '',
       email: '',
+      phone: '',
+      jobTitle: '',
+      expectedValue: 0,
+      notes: '',
+      provinceId: '',
+      source: undefined,
+      status: undefined,
+      priority: undefined,
+      // assigneeId: '', // Tạm thời comment
+      tags: [], // Array of tag values
+      // productIds: [], // Tạm thời comment
+      content: '',
+      description: '',
+      leadScore: 0,
+      // position: 0, // Bỏ trường position
+      avatarUrl: '',
+      assignedAt: undefined,
     },
     validationSchema: toFormikValidationSchema(validateLeadSchema),
     onSubmit: (values, { resetForm }) => {
+      // Convert form values to API format - chỉ gửi các trường có giá trị
+      const apiValues: CreateOneLeadReq = {
+        // Required fields
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+
+        // Optional fields - chỉ gửi nếu có giá trị
+        ...(values.phone && values.phone.trim() !== '' && { phone: values.phone }),
+        ...(values.jobTitle && values.jobTitle.trim() !== '' && { jobTitle: values.jobTitle }),
+        ...(values.provinceId && values.provinceId.trim() !== '' && { provinceId: values.provinceId }),
+        ...(values.source && { source: values.source }),
+        ...(values.status && { status: values.status }),
+        ...(values.priority && { priority: values.priority }),
+        ...(values.expectedValue && values.expectedValue > 0 && { expectedValue: values.expectedValue }),
+        ...(values.leadScore && values.leadScore > 0 && { leadScore: values.leadScore }),
+        ...(values.notes && values.notes.trim() !== '' && { notes: values.notes }),
+        ...(values.description && values.description.trim() !== '' && { description: values.description }),
+        ...(values.content && values.content.trim() !== '' && { content: values.content }),
+        ...(values.avatarUrl && values.avatarUrl.trim() !== '' && { avatarUrl: values.avatarUrl }),
+        ...(values.assignedAt && { assignedAt: values.assignedAt }),
+        ...(values.tags && values.tags.length > 0 && { tags: values.tags }),
+      };
+
       if (lead) {
         // Cast values to LeadUpdateInput since the enum values are compatible
         // The main difference is LeadSource vs LeadSourceEnum and LeadStatus vs LeadStatusEnum
         // but they have the same string values
         updateLead({
           variables: {
-            data: values as LeadUpdateInput,
+            data: apiValues as LeadUpdateInput,
             updateLeadId: lead?.id,
           },
           onCompleted: () => {
@@ -60,7 +156,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       }
       createLead({
         variables: {
-          createOneLeadArgs: values,
+          createOneLeadArgs: apiValues,
         },
         onCompleted: () => {
           onClose?.();
@@ -73,7 +169,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
 
   const handleClose = () => {
     onClose?.();
-    !lead && formik?.resetForm();
+    formik?.resetForm();
   };
 
   useEffect(() => {
@@ -86,6 +182,19 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         expectedValue: lead?.expectedValue ?? 0,
         jobTitle: lead?.jobTitle ?? '',
         notes: lead?.notes ?? '',
+        provinceId: lead?.provinceId ?? '',
+        source: lead?.source as unknown as LeadSource,
+        status: lead?.status as unknown as LeadStatus,
+        priority: lead?.priority ?? undefined,
+        // assigneeId: lead?.assigneeId ?? '', // Tạm thời comment
+        tags: lead?.tags?.filter(Boolean).map(String) ?? [],
+        // productIds: lead?.productsOfInterest?.filter(Boolean).map(String) ?? [], // Tạm thời comment
+        content: lead?.content ?? '',
+        description: lead?.description ?? '',
+        leadScore: lead?.leadScore ?? 0,
+        // position: lead?.position ?? 0, // Bỏ trường position
+        avatarUrl: lead?.avatarUrl ?? '',
+        assignedAt: lead?.assignedAt ?? undefined,
       });
     }
   }, [open, lead]);
@@ -142,7 +251,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
             />
 
             <SelectScrollCity
-              name="city"
+              name="provinceId"
               placeholder="Nhập khu vực"
               formik={formik}
               label="Khu vực"
@@ -155,6 +264,34 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               placeholder="Chọn nguồn"
             />
 
+            <SelectField
+              formik={formik}
+              options={[
+                { label: 'Mới', value: LeadStatus.NEW },
+                { label: 'Đã liên hệ', value: LeadStatus.CONTACTED },
+                { label: 'Đã xác thực', value: LeadStatus.QUALIFIED },
+                { label: 'Tiềm năng', value: LeadStatus.POTENTIAL },
+                { label: 'Đã chuyển đổi', value: LeadStatus.CONVERTED },
+                { label: 'Không quan tâm', value: LeadStatus.NOT_INTERESTED },
+              ]}
+              label="Trạng thái"
+              name="status"
+              placeholder="Chọn trạng thái"
+            />
+
+            <SelectField
+              formik={formik}
+              options={[
+                { label: 'Thấp', value: LeadPriorityEnum.LOW },
+                { label: 'Trung bình', value: LeadPriorityEnum.MEDIUM },
+                { label: 'Cao', value: LeadPriorityEnum.HIGH },
+                { label: 'Gấp', value: LeadPriorityEnum.URGENT },
+              ]}
+              label="Mức độ ưu tiên"
+              name="priority"
+              placeholder="Chọn mức độ ưu tiên"
+            />
+
             <InputField
               name="expectedValue"
               label="Giá trị dự kiến"
@@ -163,20 +300,68 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               type="number"
             />
 
-            <SelectField
+            {/* Tạm thời comment - Phân công */}
+            {/* <SelectField
               formik={formik}
               options={[]}
               label="Phân công"
               name="assigneeId"
               placeholder="Chọn phân công"
-            />
+            /> */}
 
             <InputField
-              name="tags"
-              label="Từ khóa"
-              placeholder="Nhập từ khóa"
+              name="leadScore"
+              label="Điểm Lead"
+              placeholder="0"
               formik={formik}
+              type="number"
             />
+
+            <SelectField
+              formik={formik}
+              options={[
+                { label: 'Theo dõi', value: 'FOLLOW_UP' },
+                { label: 'Nóng', value: 'HOT' },
+                { label: 'Đã xác thực', value: 'QUALIFIED' },
+                { label: 'Gấp', value: 'URGENT' },
+                { label: 'VIP', value: 'VIP' },
+              ]}
+              label="Tags"
+              name="tags"
+              placeholder="Chọn tags"
+              isMulti
+            />
+
+            <TextAreaField
+              name="description"
+              formik={formik}
+              placeholder="Nhập mô tả"
+              classWapper="col-span-2"
+              label="Mô tả"
+            />
+
+            <TextAreaField
+              name="content"
+              formik={formik}
+              placeholder="Nhập nội dung"
+              classWapper="col-span-2"
+              label="Nội dung"
+            />
+
+            {/* Tạm thời comment - Sản phẩm quan tâm */}
+            {/* <SelectField
+              formik={formik}
+              options={[
+                { label: 'Sản phẩm A', value: 'PRODUCT_A' },
+                { label: 'Sản phẩm B', value: 'PRODUCT_B' },
+                { label: 'Dịch vụ A', value: 'SERVICE_A' },
+                { label: 'Dịch vụ B', value: 'SERVICE_B' },
+              ]}
+              label="Sản phẩm quan tâm"
+              name="productIds"
+              placeholder="Chọn sản phẩm quan tâm"
+              isMulti
+            /> */}
 
             <TextAreaField
               name="notes"

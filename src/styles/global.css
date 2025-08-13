@@ -164,3 +164,7 @@
     bottom: 0;
   }
 }
+
+.button-blue {
+  @apply bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl transition-all duration-200;
+}
