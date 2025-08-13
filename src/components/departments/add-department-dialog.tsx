@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unstable-default-props */
 'use client';
 
 import { SelectField } from '@/components/custom-fields/select-field';

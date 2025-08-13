@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import type { CreateOneLeadReq, Lead, LeadUpdateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';

@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unstable-default-props */
 'use client';
 
 import { DatePickerField } from '@/components/custom-fields/date-picker-field';

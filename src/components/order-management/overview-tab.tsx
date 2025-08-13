@@ -52,6 +52,36 @@ const OverviewTab = () => {
       },
     ];
   }, [dataFetchOverview]);
+
+  const notableOrders = [
+    {
+      id: 'DH20250611001',
+      customer: 'Nguyễn Văn A',
+      status: ['Quá hạn', 'Chưa thanh toán'],
+    },
+  ];
+
+  const recentActivities = [
+    {
+      type: 'Đơn mới được tạo',
+      orderId: 'DH20250611001',
+      time: '2 giờ trước',
+      baseColor: 'blue' as const,
+    },
+    {
+      type: 'Thanh toán thành công',
+      orderId: 'DH20250610005',
+      time: '4 giờ trước',
+      baseColor: 'green' as const,
+    },
+    {
+      type: 'Nhắc thanh toán lần 2',
+      orderId: 'DH20250609003',
+      time: '6 giờ trước',
+      baseColor: 'yellow' as const,
+    },
+  ];
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">

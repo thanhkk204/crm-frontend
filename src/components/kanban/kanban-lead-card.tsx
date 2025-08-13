@@ -1,3 +1,4 @@
+'use client';
 import type { SalesActivityCardData } from '@/types/kanban';
 import type { FC } from 'react';
 import {

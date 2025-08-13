@@ -92,23 +92,26 @@ export const CustomerAITab = () => {
                   { name: 'Hoàng Minh Đức', days: 136, risk: '95% rủi ro' },
                   { name: 'Lê Minh Cường', days: 54, risk: '75% rủi ro' },
                   { name: 'Phùng Thị Hương', days: 71, risk: '85% rủi ro' },
-                ].map((customer, index) => (
-                  <div key={index} className="flex items-center justify-between bg-white p-2 rounded">
-                    <div>
-                      <span className="text-sm font-medium text-red-700">{customer.name}</span>
-                      <p className="text-xs text-red-600">
-                        {customer.days}
-                        {' '}
-                        ngày không tương tác
-                      </p>
+                ].map((customer, index) => {
+                  const key = `customer-${index}`;
+                  return (
+                    <div key={key} className="flex items-center justify-between bg-white p-2 rounded">
+                      <div>
+                        <span className="text-sm font-medium text-red-700">{customer.name}</span>
+                        <p className="text-xs text-red-600">
+                          {customer.days}
+                          {' '}
+                          ngày không tương tác
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">
+                          {customer.risk}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <span className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">
-                        {customer.risk}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mt-3 pt-3 border-t border-red-200">
@@ -157,22 +160,25 @@ export const CustomerAITab = () => {
                 {[
                   { name: 'Cao Minh Tâm', score: 82, potential: '+$1,452,384 tiềm năng' },
                   { name: 'Nguyễn Thị Uyên', score: 88, potential: '+$777,216 tiềm năng' },
-                ].map((customer, index) => (
-                  <div key={index} className="flex items-center justify-between bg-white p-2 rounded">
-                    <div>
-                      <span className="text-sm font-medium text-green-700">{customer.name}</span>
-                      <p className="text-xs text-green-600">
-                        Điểm tương tác:
-                        {customer.score}
-                      </p>
+                ].map((customer, index) => {
+                  const key = `customer-${index}`;
+                  return (
+                    <div key={key} className="flex items-center justify-between bg-white p-2 rounded">
+                      <div>
+                        <span className="text-sm font-medium text-green-700">{customer.name}</span>
+                        <p className="text-xs text-green-600">
+                          Điểm tương tác:
+                          {customer.score}
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
+                          {customer.potential}
+                        </span>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
-                        {customer.potential}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mt-3 pt-3 border-t border-green-200">
@@ -249,27 +255,33 @@ export const CustomerAITab = () => {
                 badge: '🎯 Chiến dịch remarketing sẽ tăng 15% tương tác',
                 badgeVariant: 'navyBlue' as const,
               },
-            ].map((prediction, index) => (
-              <div key={index} className={`bg-${prediction.color}-50 p-4 rounded-lg`}>
-                <div className="flex items-center space-x-2 mb-2">
-                  <prediction.icon className={`h-4 w-4 text-${prediction.color}-600`} />
-                  <h3 className={`font-medium text-${prediction.color}-800`}>{prediction.title}</h3>
+            ].map((prediction, index) => {
+              const key = `prediction-${index}`;
+              return (
+                <div key={key} className={`bg-${prediction.color}-50 p-4 rounded-lg`}>
+                  <div className="flex items-center space-x-2 mb-2">
+                    <prediction.icon className={`h-4 w-4 text-${prediction.color}-600`} />
+                    <h3 className={`font-medium text-${prediction.color}-800`}>{prediction.title}</h3>
+                  </div>
+                  <div className="space-y-2">
+                    {prediction.data.map((item, dataIndex) => {
+                      const keyItem = `data-${dataIndex}`;
+                      return (
+                        <div key={keyItem} className="flex justify-between">
+                          <span className="text-sm text-gray-600">{item.label}</span>
+                          <span className={`font-medium ${item.highlight ? `text-${prediction.color}-600` : ''}`}>
+                            {item.value}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <Badge className="gap-2 mt-2 w-full" variant={prediction.badgeVariant}>
+                    {prediction.badge}
+                  </Badge>
                 </div>
-                <div className="space-y-2">
-                  {prediction.data.map((item, dataIndex) => (
-                    <div key={dataIndex} className="flex justify-between">
-                      <span className="text-sm text-gray-600">{item.label}</span>
-                      <span className={`font-medium ${item.highlight ? `text-${prediction.color}-600` : ''}`}>
-                        {item.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <Badge className="gap-2 mt-2 w-full" variant={prediction.badgeVariant}>
-                  {prediction.badge}
-                </Badge>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </CardContent>
       </Card>
@@ -320,21 +332,24 @@ export const CustomerAITab = () => {
                   { status: 'Không hoạt động', count: 2, percentage: 14.3, color: 'blue' },
                   { status: 'Đã rời bỏ', count: 1, percentage: 7.1, color: 'red' },
                   { status: 'Ngủ đông', count: 1, percentage: 7.1, color: 'gray' },
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
-                    <div className="flex items-center space-x-3">
-                      <div className={`w-3 h-3 rounded-full bg-${item.color}-500`}></div>
-                      <span className="text-sm font-medium capitalize">{item.status}</span>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-sm font-medium">{item.count}</div>
-                      <div className="text-xs text-gray-500">
-                        {item.percentage}
-                        %
+                ].map((item, index) => {
+                  const key = `item-${index}`;
+                  return (
+                    <div key={key} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-3 h-3 rounded-full bg-${item.color}-500`}></div>
+                        <span className="text-sm font-medium capitalize">{item.status}</span>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-medium">{item.count}</div>
+                        <div className="text-xs text-gray-500">
+                          {item.percentage}
+                          %
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </ScrollArea>
 

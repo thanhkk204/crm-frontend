@@ -1,3 +1,4 @@
+'use client';
 import type { PropsWithChildren } from 'react';
 import type { InputFieldProps } from './input-field';
 import { cn } from '@/utils/cn';

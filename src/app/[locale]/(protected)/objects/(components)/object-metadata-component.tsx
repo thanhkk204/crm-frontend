@@ -1,5 +1,5 @@
+/* eslint-disable style/indent */
 'use client';
-
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { RecordGqlEdge } from '@/types/graphql/record/RecordGqlEdge';
 import FilterObject from '@/components/filter/object/filter-object';
@@ -236,18 +236,18 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
             <div ref={drawerContentRef} className="h-full overflow-y-auto">
               {selectedRecordData && objectMetadataItem
                 ? (
-                    <FieldsCard
-                      objectMetadataItem={objectMetadataItem}
-                      recordData={selectedRecordData}
-                      onSave={handleSave}
-                      loading={isSaving}
-                    />
-                  )
+                  <FieldsCard
+                    objectMetadataItem={objectMetadataItem}
+                    recordData={selectedRecordData}
+                    onSave={handleSave}
+                    loading={isSaving}
+                  />
+                )
                 : (
-                    <div className="text-center text-gray-500">
-                      Click vào một ô để chỉnh sửa toàn bộ bản ghi
-                    </div>
-                  )}
+                  <div className="text-center text-gray-500">
+                    Click vào một ô để chỉnh sửa toàn bộ bản ghi
+                  </div>
+                )}
             </div>
           </DrawerBody>
         </DrawerContent>

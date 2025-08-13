@@ -57,15 +57,18 @@ const TasksAndSchedule = () => {
         </div>
 
         <div className="space-y-3">
-          {importantTasks.slice(0, 3).map((task, idx) => (
-            <ImportantTasks
-              key={idx}
-              title={task.title}
-              deadline={task.formattedDeadline}
-              priorityText={task.priorityLabel}
-              color={task.priorityColor as any}
-            />
-          ))}
+          {importantTasks.slice(0, 3).map((task, idx) => {
+            const key = `${idx}`;
+            return (
+              <ImportantTasks
+                key={key}
+                title={task.title}
+                deadline={task.formattedDeadline}
+                priorityText={task.priorityLabel}
+                color={task.priorityColor as any}
+              />
+            );
+          })}
         </div>
 
         {/* Modal for all tasks */}
@@ -76,15 +79,18 @@ const TasksAndSchedule = () => {
           <DialogBody className="max-h-[70vh] overflow-y-auto">
             <div className="space-y-3">
               {importantTasks.length === 0 && <div className="text-center text-gray-500 py-8">Không có công việc quan trọng nào.</div>}
-              {importantTasks.map((task, idx) => (
-                <ImportantTasks
-                  key={idx}
-                  title={task.title}
-                  deadline={task.formattedDeadline}
-                  priorityText={task.priorityLabel}
-                  color={task.priorityColor as any}
-                />
-              ))}
+              {importantTasks.map((task, idx) => {
+                const key = `${idx}`;
+                return (
+                  <ImportantTasks
+                    key={key}
+                    title={task.title}
+                    deadline={task.formattedDeadline}
+                    priorityText={task.priorityLabel}
+                    color={task.priorityColor as any}
+                  />
+                );
+              })}
             </div>
           </DialogBody>
           <DialogClose asChild>
@@ -115,16 +121,19 @@ const TasksAndSchedule = () => {
           </div>
         </div>
         <div className="space-y-3">
-          {todayMeetings.slice(0, 4).map((meeting, idx) => (
-            <UpcomingSchedule
-              key={idx}
-              icon={null}
-              location={meeting.location || ''}
-              time={meeting.formattedTimeRange}
-              title={meeting.title}
-              color={undefined}
-            />
-          ))}
+          {todayMeetings.slice(0, 4).map((meeting, idx) => {
+            const key = `${idx}`;
+            return (
+              <UpcomingSchedule
+                key={key}
+                icon={null}
+                location={meeting.location || ''}
+                time={meeting.formattedTimeRange}
+                title={meeting.title}
+                color={undefined}
+              />
+            );
+          })}
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+'use client';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react';
 import type { BadgeProps } from '../shadcn-ui/badge';

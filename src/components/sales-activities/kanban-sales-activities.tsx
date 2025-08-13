@@ -1,3 +1,4 @@
+'use client';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type { CSSProperties, FC } from 'react';
 import { cn } from '@/utils/cn';

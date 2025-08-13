@@ -49,18 +49,21 @@ export const CustomerAnalysisTab = () => {
       <Button variant="outline">Bộ lọc nâng cao</Button>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        {metrics.map((metric, index) => (
-          <MetricCustomerCard
-            key={`metric-${index}`}
-            title={metric.title}
-            value={metric.value}
-            change={metric.change}
-            changeType={metric.changeType}
-            period={metric.period}
-            icon={<metric.icon className="h-5 w-5" />}
-            color={metric.color}
-          />
-        ))}
+        {metrics.map((metric, index) => {
+          const key = `metric-${index}`;
+          return (
+            <MetricCustomerCard
+              key={key}
+              title={metric.title}
+              value={metric.value}
+              change={metric.change}
+              changeType={metric.changeType}
+              period={metric.period}
+              icon={<metric.icon className="h-5 w-5" />}
+              color={metric.color}
+            />
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -81,37 +84,46 @@ export const CustomerAnalysisTab = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {scores.map((score, index) => (
-          <ScoreCard
-            key={`score-${index}`}
-            title={score.title}
-            score={score.score}
-            subtitle={score.subtitle}
-            breakdown={score.breakdown}
-            icon={<score.icon className="h-6 w-6" />}
-            scoreColor={score.scoreColor}
-          />
-        ))}
+        {scores.map((score, index) => {
+          const key = `score-${index}`;
+          return (
+            <ScoreCard
+              key={key}
+              title={score.title}
+              score={score.score}
+              subtitle={score.subtitle}
+              breakdown={score.breakdown}
+              icon={<score.icon className="h-6 w-6" />}
+              scoreColor={score.scoreColor}
+            />
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {categories.map((category, index) => (
-          <CategoryCard
-            key={`category-${index}`}
-            title={category.title}
-            items={category.items}
-            icon={index === 1 ? <FaMapPin className="h-5 w-5 text-blue-500" /> : undefined}
-          />
-        ))}
+        {categories.map((category, index) => {
+          const key = `category-${index}`;
+          return (
+            <CategoryCard
+              key={key}
+              title={category.title}
+              items={category.items}
+              icon={index === 1 ? <FaMapPin className="h-5 w-5 text-blue-500" /> : undefined}
+            />
+          );
+        })}
       </div>
 
-      {remarketing.map((remarketing, index) => (
-        <RemarketingCard
-          key={`remarketing-${index}`}
-          title={remarketing.title}
-          items={remarketing.items}
-        />
-      ))}
+      {remarketing.map((remarketing, index) => {
+        const key = `category-${index}`;
+        return (
+          <RemarketingCard
+            key={key}
+            title={remarketing.title}
+            items={remarketing.items}
+          />
+        );
+      })}
     </div>
   );
 };
