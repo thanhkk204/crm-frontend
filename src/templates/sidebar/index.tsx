@@ -1,13 +1,12 @@
+/* eslint-disable style/indent */
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 import type { View } from '@/generated/graphql';
 import type { ISidebar } from '@/types/sidebar';
-import { SelectField } from '@/components/custom-fields/select-field';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import NavToggle from '@/components/ui/nav-toggle';
-import { optionsAccess } from '@/configs/options/access';
 import configSidebar from '@/configs/sidebar-admin';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
@@ -30,14 +29,14 @@ const Sidebar = () => {
   const renderDynamicSidebar = useCallback((views?: View[], path?: string): ISidebar['children'] => {
     const isChildren = (views ?? [])?.length > 1;
     return isChildren
-      ? (views ?? []).map((view) => {
-          const name = view?.name ?? '';
-          const pathView = `${path}?viewId=${view?.id}`;
-          return {
-            title: name,
-            path: pathView,
-          };
-        })
+      ? (views ?? []).filter(view => view?.type === 'kanban').map((view) => {
+        const name = view?.name ?? '';
+        const pathView = `${path}?viewId=${view?.id}`;
+        return {
+          title: name,
+          path: pathView,
+        };
+      })
       : [];
   }, []);
 
@@ -57,9 +56,15 @@ const Sidebar = () => {
         return sidebarItem;
       }
 
+      const length = childrenItems?.length;
+      const isShowChildren = length === 1 && nameSingular;
+      if (isShowChildren) {
+        sidebarItem.path = childrenItems[0]?.path;
+      }
+
       return {
         ...sidebarItem,
-        children: childrenItems,
+        children: isShowChildren ? [] : childrenItems,
       };
     });
   }, [handleFindObjItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
@@ -91,16 +96,6 @@ const Sidebar = () => {
           )}
           <NavToggle />
         </div>
-        {!isCollapsed && (
-          <div className="px-4 py-3 border-b">
-            <SelectField
-              selected="admin"
-              options={optionsAccess}
-              label="Quyền truy cập"
-            />
-          </div>
-        )}
-
         <ScrollArea className="h-[calc(100%_-_16px)] p-4">
           <div className="space-y-1">
             {([...filteredConfigSidebar])?.map((side, index) => {

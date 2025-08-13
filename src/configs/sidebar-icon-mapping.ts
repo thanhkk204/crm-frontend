@@ -161,6 +161,7 @@ import {
   IconFilterCog,
   IconFilterOff,
   IconFlag,
+  IconFlame,
   IconFlask,
   IconFocusCentered,
   IconFolder,
@@ -683,4 +684,5 @@ export const SidebarIconMapping = {
   IconMessageCircle2,
   IconLayoutDashboard,
   IconUserCheck,
+  IconFlame,
 };
