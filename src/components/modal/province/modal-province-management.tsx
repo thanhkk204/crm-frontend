@@ -1,3 +1,4 @@
+/* eslint-disable ts/no-use-before-define */
 'use client';
 import type { Province, ProvinceCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
@@ -11,6 +12,7 @@ import {
   useCreateProvinceMutation,
   useDeleteProvinceMutation,
   useFindManyProvincesQuery,
+  useUpdateProvinceMutation,
 } from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useCallback, useId, useState } from 'react';
@@ -40,12 +42,24 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
     onCompleted: () => {
       toast.success('Thêm tỉnh/thành phố thành công');
       setShowAddForm(false);
-      // eslint-disable-next-line ts/no-use-before-define
       formik.resetForm();
       refetch();
     },
     onError: (error) => {
       toast.error(`Lỗi khi thêm tỉnh/thành phố: ${error.message}`);
+    },
+  });
+
+  const [updateProvince, { loading: loadingUpdate }] = useUpdateProvinceMutation({
+    onCompleted: () => {
+      toast.success('Cập nhật tỉnh/thành phố thành công');
+      setShowAddForm(false);
+      setEditingProvince(null);
+      formik.resetForm();
+      refetch();
+    },
+    onError: (error) => {
+      toast.error(`Lỗi khi cập nhật tỉnh/thành phố: ${error.message}`);
     },
   });
 
@@ -59,12 +73,7 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
     },
   });
 
-  const isLoading = loadingCreate || loadingDelete;
-
-  const handleAddNew = useCallback(() => {
-    setShowAddForm(true);
-    setEditingProvince(null);
-  }, []);
+  const isLoading = loadingCreate || loadingDelete || loadingUpdate;
 
   // Form handling
   const formik = useFormik<ProvinceCreateInput>({
@@ -73,19 +82,42 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
       code: '',
     },
     validationSchema: toFormikValidationSchema(validateProvinceSchema),
-    onSubmit: async (values, { resetForm }) => {
+    onSubmit: async (values) => {
       try {
-        await createProvince({
-          variables: {
-            data: values,
-          },
-        });
-        resetForm();
+        if (editingProvince) {
+          await updateProvince({
+            variables: {
+              updateProvinceId: editingProvince.id,
+              data: values,
+            },
+          });
+        } else {
+          await createProvince({
+            variables: {
+              data: values,
+            },
+          });
+        }
       } catch (error) {
-        console.error('Error creating province:', error);
+        console.error('Error submitting province:', error);
       }
     },
   });
+
+  const handleAddNew = useCallback(() => {
+    setShowAddForm(true);
+    setEditingProvince(null);
+    formik.resetForm();
+  }, []);
+
+  const handleEdit = useCallback((province: Province) => {
+    setShowAddForm(true);
+    setEditingProvince(province);
+    formik.setValues({
+      name: province.name,
+      code: province.code,
+    });
+  }, []);
 
   // Event handlers
   const handleClose = useCallback(() => {
@@ -93,7 +125,7 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
     setShowAddForm(false);
     setEditingProvince(null);
     formik.resetForm();
-  }, [onClose, formik]);
+  }, [onClose]);
 
   const handleDelete = useCallback((id: string) => {
     showConfirmModal({
@@ -117,7 +149,7 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
     setShowAddForm(false);
     setEditingProvince(null);
     formik.resetForm();
-  }, [formik]);
+  }, []);
 
   // Table columns configuration
   const columns = [
@@ -137,6 +169,14 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
       width: 120,
       renderCell: ({ row: { node } }: any) => (
         <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => handleEdit(node)}
+            disabled={isLoading}
+          >
+            Sửa
+          </Button>
           <Button
             variant="destructive"
             size="sm"
@@ -162,7 +202,7 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
         <DialogBody className="space-y-4">
           {/* Add New Button */}
           <div className="flex justify-end">
-            <Button onClick={handleAddNew} disabled={showAddForm} className="mb-3">
+            <Button onClick={handleAddNew} disabled={showAddForm} className="mb-3 button-blue">
               Thêm mới tỉnh/thành phố
             </Button>
           </div>
@@ -200,6 +240,7 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
                   type="submit"
                   form={formId}
                   disabled={isLoading}
+                  className="button-blue"
                 >
                   {editingProvince ? 'Cập nhật' : 'Thêm mới'}
                 </Button>

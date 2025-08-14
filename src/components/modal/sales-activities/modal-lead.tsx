@@ -14,15 +14,17 @@ import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-le
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import {
   LeadPriorityEnum,
-
   LeadSource,
   LeadStatus,
   useCreateOneLeadMutation,
+  useFindManyWorkspaceMembersQuery,
   useUpdateLeadMutation,
 } from '@/generated/graphql';
+import { useProductsSelectSearch } from '@/hooks/products/use-products-select-search';
 
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
+import { toast } from 'sonner';
 import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
@@ -44,7 +46,9 @@ type LeadFormValues = {
   source?: LeadSource;
   status?: LeadStatus;
   priority?: LeadPriorityEnum;
+  assigneeId?: string;
   tags?: string[]; // Array of tag values
+  productIds?: string[]; // Array of product IDs
   content?: string;
   description?: string;
   leadScore?: number;
@@ -71,7 +75,7 @@ const validateLeadSchema = z.object({
   source: z.nativeEnum(LeadSource).optional(),
   status: z.nativeEnum(LeadStatus).optional(),
   priority: z.nativeEnum(LeadPriorityEnum).optional(),
-  // assigneeId: z.string().optional(), // Tạm thời comment
+  assigneeId: z.string().optional(),
   tags: z.array(z.string()).optional(), // Array of tag values
   // productIds: z.array(z.string()).optional(), // Tạm thời comment
   content: z.string().optional(),
@@ -85,6 +89,18 @@ const validateLeadSchema = z.object({
 const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const [createLead, { loading: loadingCreate }] = useCreateOneLeadMutation();
   const [updateLead, { loading: loadingUpdate }] = useUpdateLeadMutation();
+
+  // Sử dụng dynamic import để load hook workspace members
+  const { data: workspaceMembersData, loading: loadingMembers } = useFindManyWorkspaceMembersQuery();
+
+  // Import hook products
+  const { productOptions, loading: loadingProducts } = useProductsSelectSearch();
+
+  // Xử lý data workspace members thành options
+  const workspaceMembersOptions = workspaceMembersData?.workspaceMembers?.edges?.map((edge: any) => ({
+    label: `${edge.node.name.firstName} ${edge.node.name.lastName}`,
+    value: edge.node.id,
+  })) || [];
 
   const isLoading = loadingCreate || loadingUpdate;
   const formId = useId();
@@ -102,9 +118,9 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       source: undefined,
       status: undefined,
       priority: undefined,
-      // assigneeId: '', // Tạm thời comment
+      assigneeId: '',
       tags: [], // Array of tag values
-      // productIds: [], // Tạm thời comment
+      productIds: [], // Array of product IDs
       content: '',
       description: '',
       leadScore: 0,
@@ -134,8 +150,10 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         ...(values.description && values.description.trim() !== '' && { description: values.description }),
         ...(values.content && values.content.trim() !== '' && { content: values.content }),
         ...(values.avatarUrl && values.avatarUrl.trim() !== '' && { avatarUrl: values.avatarUrl }),
+        ...(values.assigneeId && values.assigneeId.trim() !== '' && { assigneeId: values.assigneeId }),
         ...(values.assignedAt && { assignedAt: values.assignedAt }),
         ...(values.tags && values.tags.length > 0 && { tags: values.tags }),
+        ...(values.productIds && values.productIds.length > 0 && { productIds: values.productIds }),
       };
 
       if (lead) {
@@ -148,8 +166,14 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
             updateLeadId: lead?.id,
           },
           onCompleted: () => {
+            toast.success('Cập nhật lead thành công!', {
+              duration: 5000,
+            });
             onClose?.();
             reload?.();
+          },
+          onError: (error) => {
+            toast.error(`Lỗi khi cập nhật lead: ${error.message}`);
           },
         });
         return;
@@ -159,9 +183,13 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
           createOneLeadArgs: apiValues,
         },
         onCompleted: () => {
+          toast.success('Thêm lead thành công!');
           onClose?.();
           reload?.();
           resetForm();
+        },
+        onError: (error) => {
+          toast.error(`Lỗi khi thêm lead: ${error.message}`);
         },
       });
     },
@@ -186,9 +214,9 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         source: lead?.source as unknown as LeadSource,
         status: lead?.status as unknown as LeadStatus,
         priority: lead?.priority ?? undefined,
-        // assigneeId: lead?.assigneeId ?? '', // Tạm thời comment
+        assigneeId: lead?.assigneeId ?? '',
         tags: lead?.tags?.filter(Boolean).map(String) ?? [],
-        // productIds: lead?.productsOfInterest?.filter(Boolean).map(String) ?? [], // Tạm thời comment
+        productIds: lead?.productLeads?.edges?.map((edge: any) => edge.node.id) ?? [],
         content: lead?.content ?? '',
         description: lead?.description ?? '',
         leadScore: lead?.leadScore ?? 0,
@@ -300,14 +328,13 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               type="number"
             />
 
-            {/* Tạm thời comment - Phân công */}
-            {/* <SelectField
+            <SelectField
               formik={formik}
-              options={[]}
+              options={workspaceMembersOptions}
               label="Phân công"
               name="assigneeId"
-              placeholder="Chọn phân công"
-            /> */}
+              placeholder={loadingMembers ? 'Đang tải...' : 'Chọn người phụ trách'}
+            />
 
             <InputField
               name="leadScore"
@@ -332,6 +359,15 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               isMulti
             />
 
+            <SelectField
+              formik={formik}
+              options={productOptions}
+              label="Sản phẩm quan tâm"
+              name="productIds"
+              placeholder={loadingProducts ? 'Đang tải...' : 'Chọn sản phẩm quan tâm'}
+              isMulti
+            />
+
             <TextAreaField
               name="description"
               formik={formik}
@@ -347,21 +383,6 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               classWapper="col-span-2"
               label="Nội dung"
             />
-
-            {/* Tạm thời comment - Sản phẩm quan tâm */}
-            {/* <SelectField
-              formik={formik}
-              options={[
-                { label: 'Sản phẩm A', value: 'PRODUCT_A' },
-                { label: 'Sản phẩm B', value: 'PRODUCT_B' },
-                { label: 'Dịch vụ A', value: 'SERVICE_A' },
-                { label: 'Dịch vụ B', value: 'SERVICE_B' },
-              ]}
-              label="Sản phẩm quan tâm"
-              name="productIds"
-              placeholder="Chọn sản phẩm quan tâm"
-              isMulti
-            /> */}
 
             <TextAreaField
               name="notes"

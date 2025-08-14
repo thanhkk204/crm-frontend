@@ -36,6 +36,7 @@ const formSchema = z.object({
     area: z.string(),
     assignee: z.string(),
   }),
+  assigneeId: z.string().optional(),
   product: z.object({
     name: z.string(),
     budget: z.string(),
@@ -59,6 +60,14 @@ type ModalAddLeadProps = {
 } & IModalDefaultProps;
 
 const ModalAddLead: FC<ModalAddLeadProps> = ({ open, onClose }: ModalAddLeadProps) => {
+  // Tạm thời hardcode options workspace members - cần implement hook sau
+  const workspaceMembersOptions = [
+    { label: 'Nguyễn Văn A', value: '1' },
+    { label: 'Trần Thị B', value: '2' },
+    { label: 'Lê Văn C', value: '3' },
+  ];
+  const loadingMembers = false;
+
   const formik = useFormik<FormValues>({
     initialValues: {
       customer: {
@@ -80,6 +89,7 @@ const ModalAddLead: FC<ModalAddLeadProps> = ({ open, onClose }: ModalAddLeadProp
         area: '',
         assignee: '',
       },
+      assigneeId: '',
       product: {
         name: '',
         budget: '',
@@ -238,6 +248,13 @@ const ModalAddLead: FC<ModalAddLeadProps> = ({ open, onClose }: ModalAddLeadProp
                     { label: 'Đà Nẵng', value: 'danang' },
                     { label: 'Khác', value: 'other' },
                   ]}
+                />
+                <SelectField
+                  formik={formik}
+                  options={workspaceMembersOptions}
+                  label="Phân công"
+                  name="assigneeId"
+                  placeholder={loadingMembers ? 'Đang tải...' : 'Chọn người phụ trách'}
                 />
               </div>
             </WapperField>

@@ -159,7 +159,6 @@ export const columnTableLeads = ({
         return <span>{provinceName || region || '-'}</span>;
       },
     },
-    { name: 'MÃ TỈNH', key: 'node.province.code' },
     // Sản phẩm/dịch vụ
     {
       name: 'SẢN PHẨM/DỊCH VỤ',
@@ -242,42 +241,47 @@ export const columnTableLeads = ({
       key: 'expectedValue',
       renderCell: ({ row: { node: { expectedValue } } }) => <span>{formatCurrencyVND(expectedValue)}</span>,
     },
-    { name: 'VỊ TRÍ', key: 'node.position' },
+    // Tags - hiển thị danh sách tags
     {
-      name: 'THẺ',
-      key: 'node.tagLeads',
+      name: 'TAGS',
+      key: 'node.tags',
       renderCell: ({ row: { node } }) => {
-        const tagNames = node?.tagLeads?.edges?.map((e: any) => e?.node?.tag?.name).filter(Boolean) ?? [];
-        if (!tagNames.length) {
+        const tags = node?.tags?.filter(Boolean) ?? [];
+        if (!tags.length) {
           return <span>-</span>;
         }
 
         return (
           <div className="flex flex-wrap gap-1">
-            {tagNames.map((tagName: string, index: number) => {
-              // Try to match tag name with enum values
-              const tagEnum = Object.entries(VI_TAGS).find(([_, label]) => label === tagName)?.[0] as LeadTagsEnum;
-              const color = tagEnum ? TAG_COLORS[tagEnum] : 'gray';
+            {tags.map((tag: string, index: number) => {
+              // Map tag to Vietnamese if it matches enum values, otherwise use original tag
+              let displayTag = tag;
+              let color: 'green' | 'yellow' | 'red' | 'gray' | 'brown' = 'gray';
+
+              // Try to match with enum values for translation and color
+              const tagEnum = Object.entries(VI_TAGS).find(([key, label]) =>
+                key === tag || label === tag,
+              );
+
+              if (tagEnum) {
+                displayTag = tagEnum[1]; // Use Vietnamese translation
+                color = TAG_COLORS[tagEnum[0] as LeadTagsEnum];
+              }
 
               return (
-                <BadgeStatus key={`${tagName}-${index}`} color={color} hiddenCircle>
-                  {tagName}
+                <BadgeStatus
+                  key={`${tag}-${index}`}
+                  color={color}
+                  hiddenCircle
+                  className="text-xs px-2 py-0.5 h-5"
+                >
+                  {displayTag}
                 </BadgeStatus>
               );
             })}
           </div>
         );
       },
-    },
-    {
-      name: 'SỐ SẢN PHẨM',
-      key: 'node.productLeadsCount',
-      renderCell: ({ row: { node } }) => <span>{node?.productLeads?.edges?.length ?? 0}</span>,
-    },
-    {
-      name: 'SỐ NHIỆM VỤ',
-      key: 'node.tasksCount',
-      renderCell: ({ row: { node } }) => <span>{node?.tasks?.edges?.length ?? 0}</span>,
     },
 
     // Văn bản dài
