@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 import type { Lead } from '@/generated/graphql';
 import TitleWithDescription from '@/components/design/title-with-description';
@@ -10,15 +11,33 @@ import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useDeleteLeadMutation, useFindManyLeadQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { IconPlus } from '@tabler/icons-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 const PageLeads = () => {
   const [isProvinceModalOpen, setIsProvinceModalOpen] = useState(false);
+  const [nameFilter, setNameFilter] = useState('');
+  const [debouncedNameFilter, setDebouncedNameFilter] = useState('');
+
+  // Debounce search input
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedNameFilter(nameFilter);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [nameFilter]);
 
   const { data: dataLead, loading, refetch } = useFindManyLeadQuery({
     variables: {
-      filter: {},
+      filter: debouncedNameFilter
+        ? {
+          or: [
+            { firstName: { ilike: debouncedNameFilter } },
+            { lastName: { ilike: debouncedNameFilter } },
+          ],
+        }
+        : {},
     },
   });
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
@@ -37,6 +56,10 @@ const PageLeads = () => {
             refetch();
             stopFetching();
           },
+          onError: (error) => {
+            toast.error(`Lỗi khi xóa lead: ${error.message}`);
+            stopFetching();
+          },
         });
       },
     });
@@ -50,16 +73,28 @@ const PageLeads = () => {
       title="Danh sách Lead"
       className="w-full space-y-6"
     >
-      <div className="flex items-center justify-end gap-2">
-        <Button onClick={() => setIsProvinceModalOpen(true)} className="button-blue">
-          Hiển thị khu vực
-        </Button>
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            placeholder="Tìm kiếm theo tên..."
+            value={nameFilter}
+            onChange={e => setNameFilter(e.target.value)}
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-80"
+          />
+        </div>
 
-        <Button onClick={() => handleForm(undefined)} className="button-blue">
-          <IconPlus />
-          {' '}
-          Thêm mới lead
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button onClick={() => setIsProvinceModalOpen(true)} className="button-blue">
+            Hiển thị khu vực
+          </Button>
+
+          <Button onClick={() => handleForm(undefined)} className="button-blue">
+            <IconPlus />
+            {' '}
+            Thêm mới lead
+          </Button>
+        </div>
       </div>
 
       <ReactTableGridCustom

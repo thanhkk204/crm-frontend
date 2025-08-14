@@ -6,6 +6,7 @@ import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
+import { ColumnToggleDropdown } from '@/components/customers/column-toggle-dropdown';
 import CustomerDetailModal from '@/components/customers/customer-detail-modal';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { ModalCustomer } from '@/components/modal/customers/modal-customer';
@@ -21,8 +22,8 @@ import { useCustomerFilters } from '@/hooks/customers/use-customer-filters';
 import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
 import { GET_CUSTOMERS_TIER_CONFIG } from '@/services/graphql/customers/queries/get-customers-tier-config';
 import { CoreObjectNameSingular } from '@/types/graphql';
-import { useMutation, useQuery } from '@apollo/client';
 
+import { useMutation, useQuery } from '@apollo/client';
 import { format as formatDate } from 'date-fns';
 import { debounce } from 'lodash-es';
 import { Loader2 } from 'lucide-react';
@@ -65,6 +66,41 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
   const { filters, updateFilter } = useCustomerFilters();
   const { customers, loading, error, totalCount, fetchCustomers } = useCustomerData(filters);
   const [searchInput, setSearchInput] = useState(filters.search);
+
+  // Column visibility state
+  const [visibleColumns, setVisibleColumns] = useState({
+    customer: true,
+    phone: true,
+    company: true,
+    tier: true,
+    behavior: true,
+    status: true,
+    revenue: true,
+    lastOrder: true,
+    lifetime: true,
+    actions: true, // Always visible
+  });
+
+  // Column data for toggle dropdown
+  const columnData = useMemo(() => [
+    { id: 'customer', label: 'Khách hàng', visible: visibleColumns.customer },
+    { id: 'phone', label: 'Điện thoại', visible: visibleColumns.phone },
+    { id: 'company', label: 'Công ty', visible: visibleColumns.company },
+    { id: 'tier', label: 'Hạng', visible: visibleColumns.tier },
+    { id: 'behavior', label: 'Hành vi', visible: visibleColumns.behavior },
+    { id: 'status', label: 'Trạng thái', visible: visibleColumns.status },
+    { id: 'revenue', label: 'Doanh thu', visible: visibleColumns.revenue },
+    { id: 'lastOrder', label: 'Đơn hàng cuối', visible: visibleColumns.lastOrder },
+    { id: 'lifetime', label: 'Thời gian KH', visible: visibleColumns.lifetime },
+  ], [visibleColumns]);
+
+  // Column toggle handler
+  const handleToggleColumn = useCallback((columnId: string, visible: boolean) => {
+    setVisibleColumns(prev => ({
+      ...prev,
+      [columnId]: visible,
+    }));
+  }, []);
 
   // Modal state
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerDisplayData | undefined>();
@@ -187,9 +223,19 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
     onDelete: handleDeleteCustomer,
   }), [handleViewCustomer, handleEditCustomer, handleDeleteCustomer]);
 
-  // Create columns with actions
-  const customerTableColumns = useMemo(() =>
-    createCustomerTableColumns(tableActions), [tableActions]);
+  // Create columns with actions and filter by visibility
+  const customerTableColumns = useMemo(() => {
+    const allColumns = createCustomerTableColumns(tableActions);
+    return allColumns.filter((column) => {
+      // Always show actions column
+      if (column.key === 'actions') {
+        return true;
+      }
+
+      // Filter based on visibility state
+      return visibleColumns[column.key as keyof typeof visibleColumns];
+    });
+  }, [tableActions, visibleColumns]);
 
   // Refetch when other filters change (except search handled by debounce)
   useEffect(() => {
@@ -468,11 +514,22 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
       )}
 
       <Card className="rounded-lg p-4 space-y-5">
-        <TitleWithDescription
-          title={`Danh sách khách hàng (${totalCount || 0})`}
-          headingLevel="h3"
-          classNameHeader="[&>h3]:text-base [&>h3]:mb-3"
-        >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <TitleWithDescription
+            title={`Danh sách khách hàng (${totalCount || 0})`}
+            headingLevel="h3"
+            classNameHeader="[&>h3]:text-base [&>h3]:mb-0"
+            className="mb-0"
+          />
+          <React.Suspense fallback={<div className="h-9 w-32 bg-gray-100 rounded animate-pulse" />}>
+            <ColumnToggleDropdown
+              columns={columnData}
+              onToggleColumn={handleToggleColumn}
+            />
+          </React.Suspense>
+        </div>
+
+        <div className="space-y-4">
           <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
             <InputFilter
               classWapper="w-full col-span-1"
@@ -526,44 +583,44 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
               onChangeSelected={value => updateFilter('behavior', value as string)}
             />
           </div>
-        </TitleWithDescription>
 
-        {/* Loading State */}
-        {loading && (
-          <div className="flex items-center justify-center py-8">
-            <Loader2 className="h-6 w-6 animate-spin" />
-            <span className="ml-2 text-gray-600">Đang tải dữ liệu...</span>
-          </div>
-        )}
+          {/* Loading State */}
+          {loading && (
+            <div className="flex items-center justify-center py-8">
+              <Loader2 className="h-6 w-6 animate-spin" />
+              <span className="ml-2 text-gray-600">Đang tải dữ liệu...</span>
+            </div>
+          )}
 
-        {/* Error State */}
-        {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-            <p className="text-red-800 font-medium">Lỗi khi tải dữ liệu</p>
-            <p className="text-red-600 text-sm mt-1">{error.message}</p>
-            <Button
-              variant="outline"
-              size="sm"
-              className="mt-3"
-              onClick={handleRetry}
-            >
-              Thử lại
-            </Button>
-          </div>
-        )}
+          {/* Error State */}
+          {error && (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+              <p className="text-red-800 font-medium">Lỗi khi tải dữ liệu</p>
+              <p className="text-red-600 text-sm mt-1">{error.message}</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-3"
+                onClick={handleRetry}
+              >
+                Thử lại
+              </Button>
+            </div>
+          )}
 
-        {/* Table */}
-        {!loading && !error && (
-          <ReactTableGridCustom
-            columns={customerTableColumns}
-            data={customers}
-            total={totalCount}
-            page={filters.page}
-            limit={filters.limit}
-            onChange={(page: number) => updateFilter('page', page)}
-            rowKeyGetter="id"
-          />
-        )}
+          {/* Table */}
+          {!loading && !error && (
+            <ReactTableGridCustom
+              columns={customerTableColumns}
+              data={customers}
+              total={totalCount}
+              page={filters.page}
+              limit={filters.limit}
+              onChange={(page: number) => updateFilter('page', page)}
+              rowKeyGetter="id"
+            />
+          )}
+        </div>
       </Card>
 
       {/* Customer Detail Modal */}
