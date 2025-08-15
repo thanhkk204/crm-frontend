@@ -13,7 +13,6 @@ import { AlertTriangle, MessageSquare, Phone } from 'lucide-react';
 
 type ModalPriorityLeadsProps = {
   leads?: HotLead[];
-  totalLeads?: number;
 } & IModalDefaultProps;
 
 const getSourceColor = (source?: string | null) => {
@@ -82,9 +81,9 @@ const formatPriority = (priority?: string) => {
 const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
   open,
   onClose,
-  totalLeads = 67,
 }) => {
   const { data, loading } = useGetHotLeadsQuery({ skip: !open });
+  const totalLeads = data?.getHotLeads?.length ?? 0;
 
   const handleCallLead = (_lead: HotLead) => {
     // Implement call functionality

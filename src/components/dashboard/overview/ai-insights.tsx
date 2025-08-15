@@ -1,6 +1,7 @@
 'use client';
 import LeadActionPanel from '@/components/design/lead-action-panel';
 import TextWithIcon from '@/components/design/text-with-icon';
+import ModalConversionAnalysis from '@/components/modal/leads/modal-conversion-analysis';
 import ModalPriorityLeads from '@/components/modal/leads/modal-priority-leads';
 import { useGetAiInsightsQuery, useGetSmartInsightsQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
@@ -8,6 +9,7 @@ import { useDisclosure } from '@/hooks/client/use-disclosure';
 const AiInsights = () => {
   const { data: smartInsightsData } = useGetSmartInsightsQuery();
   const { isOpen, onClose, onOpen } = useDisclosure();
+  const { isOpen: isOpenAnalysis, onClose: onCloseAnalysis, onOpen: onOpenAnalysis } = useDisclosure();
   const { data } = useGetAiInsightsQuery();
   return (
     <div className="mt-8 space-y-3">
@@ -34,11 +36,18 @@ const AiInsights = () => {
               description={card?.description}
               estimatedTime={card?.estimatedDuration}
               actionText={card?.action ?? ''}
-              onClickAction={onOpen}
+              onClickAction={() => {
+                if (card?.actionType === 'navigate') {
+                  onOpen();
+                } else if (card?.actionType === 'analyze') {
+                  onOpenAnalysis();
+                }
+              }}
               icon={card?.icon}
               colorBadge={card?.priorityBackgroundColor}
               iconBackgroundColor={card?.iconBackgroundColor}
               tags={card?.metadata?.tags}
+              actionType={card?.actionType as any}
             />
           );
         })}
@@ -69,6 +78,8 @@ const AiInsights = () => {
       </div>
 
       <ModalPriorityLeads open={isOpen} onClose={onClose} />
+
+      <ModalConversionAnalysis isOpen={isOpenAnalysis} onClose={onCloseAnalysis} />
     </div>
   );
 };
