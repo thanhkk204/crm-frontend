@@ -2,7 +2,6 @@
 import type {
   CreateOneLeadReq,
   Lead,
-  LeadUpdateInput,
 } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
@@ -18,7 +17,7 @@ import {
   LeadStatus,
   useCreateOneLeadMutation,
   useFindManyWorkspaceMembersQuery,
-  useUpdateLeadMutation,
+  useUpdateOneLeadMutation,
 } from '@/generated/graphql';
 import { useProductsSelectSearch } from '@/hooks/products/use-products-select-search';
 
@@ -35,8 +34,7 @@ type ModalLeadProps = {
 
 // Form values interface (khác với CreateOneLeadReq ở tags field)
 type LeadFormValues = {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone?: string;
   jobTitle?: string;
@@ -58,10 +56,7 @@ type LeadFormValues = {
 };
 
 const validateLeadSchema = z.object({
-  firstName: z.string({
-    required_error: 'Họ và tên đệm không được để trống',
-  }).min(1, 'Họ và tên đệm không được để trống'),
-  lastName: z.string({
+  name: z.string({
     required_error: 'Tên không được để trống',
   }).min(1, 'Tên không được để trống'),
   email: z.string({
@@ -88,12 +83,11 @@ const validateLeadSchema = z.object({
 
 const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const [createLead, { loading: loadingCreate }] = useCreateOneLeadMutation();
-  const [updateLead, { loading: loadingUpdate }] = useUpdateLeadMutation();
+  const [updateLead, { loading: loadingUpdate }] = useUpdateOneLeadMutation();
 
   // Sử dụng dynamic import để load hook workspace members
   const { data: workspaceMembersData, loading: loadingMembers } = useFindManyWorkspaceMembersQuery();
 
-  // Import hook products
   const { productOptions, loading: loadingProducts } = useProductsSelectSearch();
 
   // Xử lý data workspace members thành options
@@ -107,8 +101,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
 
   const formik = useFormik<LeadFormValues>({
     initialValues: {
-      firstName: '',
-      lastName: '',
+      name: '',
       email: '',
       phone: '',
       jobTitle: '',
@@ -133,8 +126,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       // Convert form values to API format - chỉ gửi các trường có giá trị
       const apiValues: CreateOneLeadReq = {
         // Required fields
-        firstName: values.firstName,
-        lastName: values.lastName,
+        name: values.name,
         email: values.email,
 
         // Optional fields - chỉ gửi nếu có giá trị
@@ -160,10 +152,14 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         // Cast values to LeadUpdateInput since the enum values are compatible
         // The main difference is LeadSource vs LeadSourceEnum and LeadStatus vs LeadStatusEnum
         // but they have the same string values
+        const dataUpdate = {
+          id: lead?.id,
+          ...apiValues,
+        };
+        delete (dataUpdate.assignedAt);
         updateLead({
           variables: {
-            data: apiValues as LeadUpdateInput,
-            updateLeadId: lead?.id,
+            input: dataUpdate,
           },
           onCompleted: () => {
             toast.success('Cập nhật lead thành công!', {
@@ -203,8 +199,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   useEffect(() => {
     if (open && lead) {
       formik?.setValues({
-        firstName: lead?.firstName ?? '',
-        lastName: lead?.lastName ?? '',
+        name: lead?.name ?? '',
         email: lead?.email ?? '',
         phone: lead?.phone ?? '',
         expectedValue: lead?.expectedValue ?? 0,
@@ -216,7 +211,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         priority: lead?.priority ?? undefined,
         assigneeId: lead?.assigneeId ?? '',
         tags: lead?.tags?.filter(Boolean).map(String) ?? [],
-        productIds: lead?.productLeads?.edges?.map((edge: any) => edge.node.id) ?? [],
+        productIds: lead?.productLeads?.edges?.map((edge: any) => edge.node.product.id) ?? [],
         content: lead?.content ?? '',
         description: lead?.description ?? '',
         leadScore: lead?.leadScore ?? 0,
@@ -245,14 +240,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
             className="grid grid-cols-2 gap-5"
           >
             <InputField
-              name="firstName"
-              placeholder="Nhập họ và tên đệm"
-              formik={formik}
-              label="Họ và tên đệm"
-              required
-            />
-            <InputField
-              name="lastName"
+              name="name"
               placeholder="Nhập tên"
               formik={formik}
               label="Tên"
@@ -263,6 +251,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               placeholder="Nhập email"
               formik={formik}
               label="Email"
+              required
             />
             <InputField
               name="phone"

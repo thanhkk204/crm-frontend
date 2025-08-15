@@ -127,9 +127,9 @@ export const columnTableLeads = ({
     {
       name: 'KHÁCH HÀNG',
       key: 'customer',
-      renderCell: ({ row: { node: { firstName, lastName, jobTitle } } }) => (
+      renderCell: ({ row: { node: { name, jobTitle } } }) => (
         <TitleWithDescription
-          title={joinFullName({ name: { firstName: firstName ?? '', lastName: lastName ?? '' } })}
+          title={name || ''}
           description={jobTitle || ''}
           classNameTitle="text-sm"
           classNameHeader="[&>p]:text-xs"

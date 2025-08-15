@@ -13,9 +13,9 @@ import { useOrderData } from '@/hooks/order/use-order-data';
 // import { useOrderForm } from '@/hooks/order/use-order-form';
 import { orderSubmission } from '@/hooks/order/use-order-submission';
 import { ORDER_STATE_LABELS, PAYMENT_METHOD_LABELS } from '@/types/order';
-import { joinFullName } from '@/utils/functions';
 import { useFormik } from 'formik';
-import { Plus } from 'lucide-react';
+import { Plus, Zap } from 'lucide-react';
+
 import { useCallback, useMemo } from 'react';
 import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
@@ -141,7 +141,6 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
   const selectedCustomer = useMemo(() => {
     return customers.find(c => c.id === formik.values.customer) ?? null;
   }, [formik.values.customer, customers]);
-
   const suggestedProducts = useMemo(() => {
     if (!selectedCustomer) {
       return [];
@@ -149,13 +148,48 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
     return getSuggestedProducts();
   }, [selectedCustomer, getSuggestedProducts]);
 
+  const handleAddSuggestion = useCallback((product: any, _type: 'upsell' | 'crosssell') => {
+    // Assuming product has id, name, price.
+    // For simplicity, we'll add it as a single item without variants for now.
+    // The quantity will be set to 1, and note to empty.
+    const newItem: ProductItem = {
+      id: `${Date.now()}-${product.id}`, // Unique ID for the item in the list
+      productId: product.id,
+      variantId: '', // No variant selected for suggestions for now
+      name: product.name,
+      variantName: '', // No variant name
+      price: Number(product.price), // Using product.price as basePrice is not available
+      quantity: 1,
+      total: Number(product.price),
+      note: '',
+    };
+
+    formik.setFieldValue('selectedItems', [...(formik.values.selectedItems || []), newItem]);
+
+    // Resetting product selection fields after adding
+    formik.setFieldValue('selectedProduct', '');
+    formik.setFieldValue('productVariant', '');
+    formik.setFieldValue('quantity', 1);
+    formik.setFieldValue('productNote', '');
+
+    // Optionally, you might want to remove the product from suggestions or mark it as added.
+    // For now, we'll just add it to the order.
+  }, [formik.values.selectedItems, formik.setFieldValue]);
+
   if (loading) {
     return null;
   }
 
+  const customerOptions = customers.map((c) => {
+    return ({
+      value: c.id as string,
+      label: c.fullName,
+    });
+  });
+
   return (
     <NonModalDialog open={open} onOpenChange={onOpenChange} modal={false}>
-      <DialogContent size="2xl">
+      <DialogContent size="4xl">
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
           <DialogTitle className="text-lg font-medium">Tạo đơn hàng mới</DialogTitle>
         </DialogHeader>
@@ -165,28 +199,43 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
             {/* Customer Selection */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="customer" className="text-sm font-medium">
-                  Khách hàng
-                  {' '}
-                  <span className="text-red-500">*</span>
-                </Label>
                 <SelectField
                   formik={formik}
                   name="customer"
-                  options={customers.map(c => ({
-                    value: c.id as string,
-                    label: c.name ? `${joinFullName({ name: c.name })}` : 'Không có tên',
-                  }))}
+                  options={customerOptions}
+                  label="Khách hàng"
+                  required
+                  buttonProps={{
+                    className: 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                  }}
                 />
+                {/* Customer Selection Detail */}
+                <div>
+                  {selectedCustomer && (
+                    <div className="mt-2 p-3 bg-gray-50 rounded-lg">
+                      <div className="text-sm">
+                        <div>
+                          <strong>Email:</strong>
+                          {' '}
+                          {selectedCustomer.email}
+                        </div>
+                        {selectedCustomer.companyName && (
+                          <div className="mt-2">
+                            <strong>Công ty:</strong>
+                            {' '}
+                            {selectedCustomer.companyName}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label className="text-sm font-medium text-gray-600">Cài đặt đơn hàng</Label>
                   <div className="space-y-2">
-                    <Label htmlFor="status" className="text-sm">
-                      Trạng thái
-                    </Label>
                     <SelectField
                       formik={formik}
                       name="status"
@@ -194,14 +243,16 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                         value,
                         label,
                       }))}
+                      label="Trạng thái"
+                      required
+                      buttonProps={{
+                        className: 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                      }}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="payment" className="text-sm">
-                    Phương thức thanh toán
-                  </Label>
                   <SelectField
                     formik={formik}
                     name="paymentMethod"
@@ -209,6 +260,11 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                       value,
                       label,
                     }))}
+                    label="Phương thức thanh toán"
+                    required
+                    buttonProps={{
+                      className: 'w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500',
+                    }}
                   />
                 </div>
               </div>
@@ -216,26 +272,59 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
 
             {/* Suggested Products */}
             {suggestedProducts.length > 0 && (
-              <div className="space-y-4">
-                <Label className="text-base font-medium">Sản phẩm đề xuất</Label>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {suggestedProducts.map(product => (
-                    <Button
-                      key={product.id as string}
-                      variant="outline"
-                      className="p-4 h-auto text-left flex flex-col items-start"
-                      onClick={() => {
-                        formik.setFieldValue('selectedProduct', product.id);
-                        formik.setFieldValue('productVariant', '');
-                      }}
-                    >
-                      <span className="font-medium">{product.name as string}</span>
-                      <span className="text-sm text-gray-500">
-                        {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(product.price))}
-                      </span>
-                    </Button>
-                  ))}
+              <div className="border border-blue-200 rounded-lg p-4 bg-blue-50">
+                <h3 className="text-lg font-medium text-blue-900 mb-4">
+                  <Zap className="w-5 h-5 inline mr-2" />
+                  Đề xuất sản phẩm
+                </h3>
+
+                {/* Placeholder for Upsell */}
+                <div className="mb-4">
+                  <h4 className="font-medium text-blue-800 mb-2">Nâng cấp (Upsell)</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {suggestedProducts.map(product => ( // Assuming all are upsell for now
+                      <div key={product.id as string} className="flex items-center justify-between p-3 bg-white rounded border">
+                        <div>
+                          <div className="font-medium text-gray-900">{product.name as string}</div>
+                          <div className="text-sm text-gray-600">
+                            {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(product.price))}
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => handleAddSuggestion(product, 'upsell')}
+                          className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
+                        >
+                          Thêm
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
+
+                {/* Placeholder for Cross-sell - if data structure changes, this can be populated */}
+                {/* {suggestedProducts.length > 0 && ( // Example if cross-sell data was available */}
+                {/*   <div> */}
+                {/*     <h4 className="font-medium text-blue-800 mb-2">Sản phẩm bổ sung (Cross-sell)</h4> */}
+                {/*     <div className="grid grid-cols-1 md:grid-cols-2 gap-3"> */}
+                {/*       {suggestedProducts.map(product => ( // Replace with actual cross-sell products */}
+                {/*         <div key={product.id as string} className="flex items-center justify-between p-3 bg-white rounded border"> */}
+                {/*           <div> */}
+                {/*             <div className="font-medium text-gray-900">{product.name as string}</div> */}
+                {/*             <div className="text-sm text-gray-600"> */}
+                {/*               {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(product.price))} */}
+                {/*             </div> */}
+                {/*           </div> */}
+                {/*           <button */}
+                {/*             onClick={() => handleAddSuggestion(product, 'crosssell')} */}
+                {/*             className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700" */}
+                {/*           > */}
+                {/*             Thêm */}
+                {/*           </button> */}
+                {/*         </div> */}
+                {/*       ))} */}
+                {/*     </div> */}
+                {/*   </div> */}
+                {/* )} */}
               </div>
             )}
 

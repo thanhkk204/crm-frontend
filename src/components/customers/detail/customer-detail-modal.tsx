@@ -2,7 +2,7 @@
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useState } from 'react';
 import CustomerDetailTabs from './customer-detail-tabs';
 import CustomerHeader from './customer-header';
@@ -70,7 +70,7 @@ export default function CustomerDetailModal({
     <NonModalDialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-4 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">Chi tiết khách hàng</h3>
+          <DialogTitle className="text-lg font-semibold text-gray-900">Chi tiết khách hàng</DialogTitle>
         </DialogHeader>
 
         <DialogBody>

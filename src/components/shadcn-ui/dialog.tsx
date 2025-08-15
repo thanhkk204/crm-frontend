@@ -248,7 +248,7 @@ const DialogControl = ({
           disabled={isLoading}
           // isLoading={disabled !== undefined ? undefined : isLoading}
           form={formId}
-          color="primary"
+          className="button-blue"
         >
           {t(isUpdateText ? 'form_action.update' : 'form_action.agree' as any)}
         </Button>
