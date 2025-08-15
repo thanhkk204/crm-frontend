@@ -33,8 +33,7 @@ const PageLeads = () => {
       filter: debouncedNameFilter
         ? {
           or: [
-            { firstName: { ilike: debouncedNameFilter } },
-            { lastName: { ilike: debouncedNameFilter } },
+            { name: { ilike: debouncedNameFilter } },
           ],
         }
         : {},

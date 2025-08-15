@@ -20,12 +20,7 @@ export const formatLeadKanban = (leads?: FindManyLeadQuery['leads']) => {
         },
         company: currentLead?.jobTitle ?? '',
         id: currentLead?.id,
-        title: joinFullName({
-          name: {
-            firstName: currentLead?.firstName ?? '',
-            lastName: currentLead?.lastName ?? '',
-          },
-        }),
+        title: currentLead?.name ?? '',
         product: '',
         value: currentLead?.expectedValue ?? 0,
         phone: currentLead?.phone ?? '',

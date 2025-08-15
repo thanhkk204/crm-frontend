@@ -24,8 +24,7 @@ query FindManyLead($filter: LeadFilterInput) {
         avatarUrl
         position
         id
-        firstName
-        lastName
+        name
         description
         email
         jobTitle

@@ -2,30 +2,23 @@
 'use client';
 
 import type { ObjectRecord, RecordGqlOperationSignature } from '@/types/graphql';
+import type { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
+import { useGetCustomersQuery } from '@/generated/graphql';
 import { useCombinedFindManyRecords } from '@/hooks/multiple-objects/use-combined-find-many-records';
-import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
 import { gql } from '@apollo/client';
 import { useMemo } from 'react';
 
 export const useOrderData = () => {
+  const { data: customerData, loading: customerLoading } = useGetCustomersQuery({
+    variables: {
+      filter: {
+        first: 100,
+      },
+    },
+  });
+
   const operationSignatures = useMemo<RecordGqlOperationSignature[]>(
     () => [
-      {
-        objectNameSingular: CoreObjectNameSingular.People,
-        variables: {
-          limit: 100,
-        },
-        fields: {
-          id: true,
-          name: {
-            fields: {
-              firstName: true,
-              lastName: true,
-            },
-          },
-          email: true,
-        },
-      },
       {
         objectNameSingular: 'product' as CoreObjectNameSingular,
         query: gql`
@@ -57,11 +50,11 @@ export const useOrderData = () => {
     [],
   );
 
-  const { result, loading } = useCombinedFindManyRecords({
+  const { result, loading: productLoading } = useCombinedFindManyRecords({
     operationSignatures,
   });
 
-  const customers = (result?.people as ObjectRecord[]) ?? [];
+  const customers = (customerData?.getCustomers?.customers as ObjectRecord[]) ?? [];
   const products = (result?.products as ObjectRecord[]) ?? [];
 
   const getSuggestedProducts = useMemo(() => () => {
@@ -71,7 +64,7 @@ export const useOrderData = () => {
   return {
     customers,
     products,
-    loading,
+    loading: customerLoading || productLoading,
     getSuggestedProducts,
   };
 };
