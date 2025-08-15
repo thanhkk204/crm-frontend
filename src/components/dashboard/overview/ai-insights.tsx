@@ -1,14 +1,18 @@
 'use client';
 import LeadActionPanel from '@/components/design/lead-action-panel';
 import TextWithIcon from '@/components/design/text-with-icon';
+import ModalConversionAnalysis from '@/components/modal/leads/modal-conversion-analysis';
+import ModalPriorityLeads from '@/components/modal/leads/modal-priority-leads';
 import { useGetAiInsightsQuery, useGetSmartInsightsQuery } from '@/generated/graphql';
+import { useDisclosure } from '@/hooks/client/use-disclosure';
 
 const AiInsights = () => {
   const { data: smartInsightsData } = useGetSmartInsightsQuery();
+  const { isOpen, onClose, onOpen } = useDisclosure();
+  const { isOpen: isOpenAnalysis, onClose: onCloseAnalysis, onOpen: onOpenAnalysis } = useDisclosure();
   const { data } = useGetAiInsightsQuery();
   return (
     <div className="mt-8 space-y-3">
-
       <div className="flex items-center gap-2">
         <TextWithIcon
           title="Gợi ý từ AI"
@@ -30,8 +34,20 @@ const AiInsights = () => {
               title={card?.title}
               textBadge={card?.priority}
               description={card?.description}
-              estimatedTime="2-3 giờ"
+              estimatedTime={card?.estimatedDuration}
               actionText={card?.action ?? ''}
+              onClickAction={() => {
+                if (card?.actionType === 'navigate') {
+                  onOpen();
+                } else if (card?.actionType === 'analyze') {
+                  onOpenAnalysis();
+                }
+              }}
+              icon={card?.icon}
+              colorBadge={card?.priorityBackgroundColor}
+              iconBackgroundColor={card?.iconBackgroundColor}
+              tags={card?.metadata?.tags}
+              actionType={card?.actionType as any}
             />
           );
         })}
@@ -60,6 +76,10 @@ const AiInsights = () => {
           <p className="text-sm text-cyan-700">{smartInsightsData?.getAIInsights?.smartInsights?.teamInsight ?? ''}</p>
         </div>
       </div>
+
+      <ModalPriorityLeads open={isOpen} onClose={onClose} />
+
+      <ModalConversionAnalysis isOpen={isOpenAnalysis} onClose={onCloseAnalysis} />
     </div>
   );
 };

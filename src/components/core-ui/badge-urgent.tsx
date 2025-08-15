@@ -1,3 +1,4 @@
+/* eslint-disable style/indent-binary-ops */
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
 import { cn } from '@/utils/cn';
@@ -45,11 +46,7 @@ const badgeUrgentVariants = cva(
     compoundVariants: [
       {
         variant: 'solid',
-        className: '[&>*]:text-white hover:bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]',
-      },
-      {
-        variant: 'outline',
-        className: 'hover:[&>*]:text-white hover:bg-current',
+        className: '[&>*]:text-white',
       },
     ],
   },
@@ -59,10 +56,13 @@ export type BadgeUrgentProps = {
   isPulse?: boolean;
   disabled?: boolean;
   classNameContent?: string;
+  disableHover?: boolean;
 } & VariantProps<typeof badgeUrgentVariants> &
-HTMLAttributes<HTMLDivElement>;
+  HTMLAttributes<HTMLDivElement>;
 
-const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant, color, className, rounded, disabled, children, classNameContent, opacity, ...props }) => {
+const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant, color, className, rounded, disabled, children, classNameContent, opacity, disableHover, ...props }) => {
+  const isSolid = variant === 'solid';
+  const isOutline = variant === 'outline';
   return (
     <div
       data-hover={false}
@@ -71,6 +71,8 @@ const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant, color, className,
           {
             'animate-pulse': isPulse,
             'pointer-events-none': disabled,
+            'bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]': !disableHover && isSolid,
+            'hover:[&>*]:text-white hover:bg-current': !disableHover && isOutline,
           },
           badgeUrgentVariants({ variant, color, rounded, className, opacity }),
         )
