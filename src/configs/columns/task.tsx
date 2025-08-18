@@ -1,33 +1,167 @@
+/* eslint-disable style/indent */
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { IColumnTask } from '@/types/columns/task';
+import BadgeUrgent from '@/components/core-ui/badge-urgent';
+import TitleWithDescription from '@/components/design/title-with-description';
+import { Progress } from '@/components/shadcn-ui/progress';
 import ActionDelete from '@/components/table-actions/action-delete';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionEye from '@/components/table-actions/action-eye';
 import ActionWapper from '@/components/table-actions/action-wapper';
-import { tableColumnFields } from './default';
+import AvatarChip from '@/components/ui/avatar-chip';
+import { cn } from '@/utils/cn';
+import { formatDate, isBeforeDate } from '@/utils/date/date';
+import { joinFullName } from '@/utils/functions';
+import { IconAlertSquareRounded } from '@tabler/icons-react';
 
 export const columnTableTask = ({
-  fields,
-  objectMetadataItem,
   handleDelete,
   handleForm,
   handleFormView,
 }: IColumnTask): TColumnsTable<any> => [
-  ...tableColumnFields<any>({ fields, objectMetadataItem }),
-  {
-    name: 'Hành động',
-    key: 'actions',
-    maxWidth: 200,
-    width: 200,
-    renderCell: ({ row }) => {
-      const id = row?.node?.id;
-      return (
-        <ActionWapper>
-          <ActionEye values={row?.node} onClick={handleFormView} />
-          <ActionEdit values={row?.node} onClick={handleForm} />
-          <ActionDelete values={id as string} onClick={handleDelete} />
-        </ActionWapper>
-      );
+    {
+      name: 'Công việc',
+      key: 'name',
+      width: 300,
+      renderCell: ({ row: { node: { title, body } } }) => {
+        return (
+          <TitleWithDescription
+            classNameTitle="text-base"
+            title={title}
+            description={body}
+          />
+        );
+      },
     },
-  },
-];
+
+    {
+      name: 'Phân loại',
+      key: 'type',
+      renderCell: ({ row: { node: { type } } }) => {
+        return <BadgeUrgent className="w-fit">{type}</BadgeUrgent>;
+      },
+    },
+
+    {
+      name: 'Liên quan',
+      key: 'type222',
+      renderCell: () => {
+        return <span>-</span>;
+      },
+    },
+
+    {
+      name: 'Người phụ trách',
+      key: 'assignee',
+      renderCell: ({ row: { node: { assignee } } }) => {
+        return (
+          <div>
+            <AvatarChip name={joinFullName(assignee)} />
+          </div>
+        );
+      },
+    },
+
+    {
+      name: 'Thời hạn',
+      key: 'dueAt',
+      renderCell: ({ row: { node: { dueAt } } }) => {
+        const isBefore = isBeforeDate(dueAt, new Date());
+        return (
+          <div className={cn('flex flex-col gap-[2px]')}>
+            <span className={cn('font-semibold', isBefore && 'text-red-500')}>{formatDate(dueAt)}</span>
+            <span className="text-gray-400">{formatDate(dueAt, 'HH:mm')}</span>
+            {isBefore && (
+              <div className="flex items-center gap-1 text-red-500">
+                <IconAlertSquareRounded size={14} />
+                <span className="text-xs">Quá hạn</span>
+              </div>
+            )}
+          </div>
+        );
+      },
+    },
+
+    {
+      name: 'Ưu tiên',
+      key: 'priority',
+      renderCell: ({ row: { node: { priority } } }) => {
+        return (
+          <BadgeUrgent className="w-fit">{priority}</BadgeUrgent>
+        );
+      },
+    },
+
+    {
+      name: 'Tiến độ',
+      key: 'assignee222222',
+      renderCell: () => {
+        return (
+          <div>
+            <div className="flex items-center justify-between gap-5 text-gray-600">
+              <span>Tiến độ</span>
+              <span>10%</span>
+            </div>
+            <Progress value={10} />
+          </div>
+        );
+      },
+    },
+
+    {
+      name: 'Trạng thái',
+      key: 'assignee22222222',
+      renderCell: ({ row: { node: { status } } }) => {
+        return (
+          <BadgeUrgent
+            className="w-fit"
+            color="orange"
+          >
+            {status}
+          </BadgeUrgent>
+        );
+      },
+    },
+
+    {
+      name: 'Tags',
+      key: 'tags',
+      renderCell: ({ row: { node: { assignee } } }) => {
+        return (
+          <div>
+            <AvatarChip name={joinFullName(assignee)} />
+          </div>
+        );
+      },
+    },
+
+    {
+      name: 'Ngày tạo',
+      key: 'createdAt',
+      renderCell: ({ row: { node: { createdAt } } }) => {
+        return (
+          <div className="flex flex-col gap-1">
+            <span className={cn('font-semibold')}>{formatDate(createdAt)}</span>
+            <span className="text-gray-400">{formatDate(createdAt, 'HH:mm')}</span>
+          </div>
+        );
+      },
+    },
+
+    {
+      name: 'Hành động',
+      key: 'actions',
+      maxWidth: 200,
+      width: 200,
+      renderCell: ({ row }) => {
+        const id = row?.node?.id;
+        return (
+          <ActionWapper>
+            <ActionEye values={row?.node} onClick={handleFormView} />
+            <ActionEdit values={row?.node} onClick={handleForm} />
+            <ActionDelete values={id as string} onClick={handleDelete} />
+          </ActionWapper>
+        );
+      },
+    },
+  ];

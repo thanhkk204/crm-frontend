@@ -10,6 +10,7 @@ export type UserProps = {
   desc?: string;
   classWapper?: string;
   content?: ReactNode;
+  classNameAvatar?: string;
 };
 
 const User: FC<UserProps> = ({
@@ -18,11 +19,12 @@ const User: FC<UserProps> = ({
   desc,
   classWapper,
   content,
+  classNameAvatar,
 }) => {
   const fallBackName = useMemo(() => getInitials(name, 2), [name]);
   return (
     <div className={cn('cursor-pointer flex items-center gap-2', classWapper)}>
-      <Avatar className="!size-11 flex-shrink-0">
+      <Avatar className={cn('!size-11 flex-shrink-0', classNameAvatar)}>
         <AvatarImage src={src} />
         <AvatarFallback className="text-xl">{fallBackName}</AvatarFallback>
       </Avatar>

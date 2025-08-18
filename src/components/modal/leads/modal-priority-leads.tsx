@@ -149,7 +149,8 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
       renderCell: ({ row: { leadScore } }) => (
         <span className="text-sm font-medium text-green-600">
           {leadScore ?? 0}
-          /10
+          {' '}
+          / 100
         </span>
       ),
     },

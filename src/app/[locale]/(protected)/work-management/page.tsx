@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 
 import Calendar from '@/components/calendar/calendar';
@@ -5,6 +7,7 @@ import { CalendarProvider } from '@/components/calendar/calendar-context';
 import CardUI from '@/components/core-ui/card-ui';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
+import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-technology';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
@@ -21,6 +24,7 @@ import WorkList from './(components)/work-list';
 const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
   const { isOpen, onClose, onOpen } = useDisclosure();
+  const { isOpen: isOpenDef, onClose: onCloseDef, onOpen: onOpenDef } = useDisclosure();
 
   const tasks = [
     {
@@ -983,6 +987,7 @@ const WorkManagement = () => {
                         <div
                           key={task.id}
                           className="p-4 hover:bg-gray-50 cursor-pointer transition-colors"
+                          onClick={onOpenDef}
                         >
                           <div className="flex items-start justify-between">
                             <div className="flex-1">
@@ -1055,6 +1060,10 @@ const WorkManagement = () => {
         onClose={onClose}
       />
 
+      <ModalTaskDEFTechnology
+        open={isOpenDef}
+        onClose={onCloseDef}
+      />
     </div>
   );
 };

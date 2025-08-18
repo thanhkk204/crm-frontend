@@ -1,4 +1,4 @@
-import type { CreateTaskInput } from '@/generated/graphql';
+import type { TaskCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
@@ -30,7 +30,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
   const [currentStep, setCurrentStep] = useState(0);
   const isLoading = loadingCreate || loadingUpdate;
 
-  const formik = useFormik<CreateTaskInput>({
+  const formik = useFormik<TaskCreateInput>({
     initialValues: {
       title: '',
       assigneeId: '',
@@ -50,7 +50,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
 
       createTask({
         variables: {
-          input: values,
+          data: values,
         },
         onCompleted: () => {
           toast.success('Thêm công việc thành công');
@@ -103,7 +103,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
         modelId: data?.modelId ?? '',
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, open]);
 
   const renderStepContent = () => {
@@ -167,7 +167,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
                 required
                 formik={formik}
               />
-            ) }
+            )}
 
             <SelectScrollMembers
               name="assigneeId"

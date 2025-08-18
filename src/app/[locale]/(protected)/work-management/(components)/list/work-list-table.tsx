@@ -25,7 +25,7 @@ const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMe
     <ReactTableGridCustom
       columns={newColumnTableWorkManagement}
       data={data || []}
-      rowHeight={55}
+      rowHeight={80}
       fetching={loading}
     />
   );
