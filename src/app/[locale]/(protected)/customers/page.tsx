@@ -1,4 +1,5 @@
 'use client';
+import type { ExcelColumn } from '@/utils/exportToExcel';
 import { ActionButtons } from '@/components/customers/action-buttons';
 import { AISuggestionsSection } from '@/components/customers/sections/ai-suggestions-section';
 import { CustomerTierSection } from '@/components/customers/sections/customer-tier-section';
@@ -11,16 +12,54 @@ import { ModalCustomerTier } from '@/components/modal/customers/modal-customer-t
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import { aiSuggestions, tierData } from '@/configs/fake-data/customers-analytics-data';
 import { useCustomerModals } from '@/hooks/customers/use-customer-modals';
-import { useState } from 'react';
+import { exportToExcel } from '@/utils/exportToExcel';
+import { useRef, useState } from 'react';
+import * as XLSX from 'xlsx';
 
 const CustomersPage = () => {
   const { customerModal, tierModal } = useCustomerModals();
   const [refreshKey, setRefreshKey] = useState(0);
+  const [customerCount, setCustomerCount] = useState<number>(0);
+
+  // Ref để lấy dữ liệu export từ CustomerListTab
+  const exportDataRef = useRef<{ customers: any[]; columns: ExcelColumn[] } | null>(null);
 
   const handleCustomerCreated = () => {
-    // Callback sau khi tạo customer thành công
-    // Trigger refresh của CustomerListTab
     setRefreshKey(prev => prev + 1);
+  };
+
+  const handleDataLoaded = (count: number) => {
+    setCustomerCount(count);
+  };
+
+  const handleExportExcel = () => {
+    if (exportDataRef.current) {
+      const { customers, columns } = exportDataRef.current;
+      exportToExcel(customers, columns, 'customers.xlsx');
+    }
+  };
+
+  const handleExportCSV = () => {
+    if (exportDataRef.current) {
+      const { customers, columns } = exportDataRef.current;
+      // Chuyển dữ liệu sang dạng array of array
+      const worksheetData = [
+        columns.map(col => col.label),
+        ...customers.map(row => columns.map(col => row[col.key])),
+      ];
+      // Dùng xlsx để xuất CSV
+      const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+      const csv = XLSX.utils.sheet_to_csv(worksheet, { FS: ',', RS: '\r\n' });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'customers.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
   };
 
   return (
@@ -34,6 +73,9 @@ const CustomersPage = () => {
         />
         <ActionButtons
           onAddCustomerAction={customerModal.onOpen}
+          onExportExcel={handleExportExcel}
+          onExportCSV={handleExportCSV}
+          recordCount={customerCount}
         />
       </div>
 
@@ -60,7 +102,11 @@ const CustomersPage = () => {
         </TabsList>
 
         <TabsContent value="list">
-          <CustomerListTab refreshTrigger={refreshKey} />
+          <CustomerListTab
+            refreshTrigger={refreshKey}
+            exportDataRef={exportDataRef}
+            onDataLoaded={handleDataLoaded}
+          />
         </TabsContent>
 
         <TabsContent value="analysis">

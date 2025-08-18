@@ -1,21 +1,21 @@
+/* eslint-disable style/indent */
 'use client';
 
-import type { OrderState, PaymentMethod } from '@/types/order';
-import { Badge } from '@/components/shadcn-ui/badge';
-import { Button } from '@/components/shadcn-ui/button';
-import {
-  Dialog,
-  DialogBody,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/shadcn-ui/dialog';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
-import { Textarea } from '@/components/shadcn-ui/textarea';
-import { ORDER_STATE_LABELS } from '@/types/order';
-import { Building2, Calendar, Eye, Mail, MessageSquare, Phone, Send, User } from 'lucide-react';
-import { useState } from 'react';
+import type { PaymentMethod } from '@/types/order';
+import { OrderStateEnum, useUpdateOrderMutation } from '@/generated/graphql';
+import { OrderState, PAYMENT_METHOD_LABELS } from '@/types/order';
+import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
+import { OrderDetailTabs } from './components/order-detail-tabs';
+import { OrderHistoryTab } from './components/order-history-tab';
+import { OrderItemsTab } from './components/order-items-tab';
+import { OrderMessagesTab } from './components/order-messages-tab';
+import { OrderNotesTab } from './components/order-notes-tab';
+import { OrderOverviewTab } from './components/order-overview-tab';
+import { Button } from './components/ui/button';
 
+// Types
 type Order = {
   id: string;
   orderNumber: string;
@@ -31,389 +31,650 @@ type Order = {
   note: string;
 };
 
-type OrderDetailDialogProps = {
+type OrderDetailModalProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   order: Order | null;
+  onUpdate?: (orderId: string, updates: any) => void;
+  refetchOrders?: () => void;
 };
 
-export default function OrderDetailDialog({
-  open,
-  onOpenChange,
-  order,
-}: OrderDetailDialogProps) {
-  const [noteText, setNoteText] = useState('');
-  const [messageText, setMessageText] = useState('');
-
-  if (!order) {
+// Dialog Components
+const NonModalDialog = ({ open, children }: { open: boolean; onOpenChange: (_open: boolean) => void; children: React.ReactNode }) => {
+  if (!open) {
     return null;
   }
 
-  // Mock data for demonstration - in real app, this would come from API
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-screen overflow-hidden flex flex-col">
+        {children}
+      </div>
+    </div>
+  );
+};
+
+const DialogContent = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+  return <div className={className}>{children}</div>;
+};
+
+const DialogHeader = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+  return (
+    <div className={`flex items-center justify-between p-6 border-b border-gray-200 ${className || ''}`}>
+      {children}
+    </div>
+  );
+};
+
+const DialogTitle = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+  return <h2 className={`text-xl font-semibold text-gray-900 ${className || ''}`}>{children}</h2>;
+};
+
+const DialogBody = ({ children }: { children: React.ReactNode }) => {
+  return <div className="flex-1 overflow-y-auto">{children}</div>;
+};
+
+const DialogFooter = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <div className="flex items-center justify-end space-x-3 p-6 border-t border-gray-200">
+      {children}
+    </div>
+  );
+};
+
+export default function OrderDetailModal({
+  open,
+  onOpenChange,
+  order,
+  onUpdate,
+}: OrderDetailModalProps) {
+  const [activeTab, setActiveTab] = useState('overview');
+  const [newNote, setNewNote] = useState('');
+  const [newMessage, setNewMessage] = useState('');
+  const [showStatusModal, setShowStatusModal] = useState(false);
+  const [statusChange, setStatusChange] = useState({
+    newStatus: '',
+    reason: '',
+  });
+  const [showRefundModal, setShowRefundModal] = useState(false);
+  const [refundData, setRefundData] = useState({
+    amount: 0,
+    method: 'transfer',
+    reason: '',
+    notes: '',
+  });
+
+  const [orderState, setOrderState] = useState<Order | null>(order);
+
+  // Đồng bộ lại khi prop order thay đổi (mở dialog mới)
+  useEffect(() => {
+    setOrderState(order);
+  }, [order]);
+
+  const [updateOrder] = useUpdateOrderMutation();
+
+  // Create mapping between OrderStateEnum and display labels
+  const ORDER_STATE_ENUM_LABELS: Record<OrderStateEnum, string> = {
+    [OrderStateEnum.DRAFT]: 'Nháp',
+    [OrderStateEnum.PENDING]: 'Chờ xác nhận',
+    [OrderStateEnum.CONFIRMED]: 'Đã xác nhận',
+    [OrderStateEnum.CANCELLED]: 'Đã hủy',
+    [OrderStateEnum.COMPLETED]: 'Hoàn thành',
+  };
+
+  // Derived data from the real order
   const orderDetails = {
-    customerEmail: order.customerEmail,
-    customerCompany: 'ABC Corp',
-    subtotal: 8000000,
-    discount: 800000,
-    vat: 720000,
-    total: 7920000,
-    paymentMethod: 'Transfer',
-    isOverdue: order.dueDate === 'Quá hạn',
+    customerEmail: orderState?.customerEmail || '',
+    customerCompany: 'ABC Corp', // This would come from real data if available
+    subtotal: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
+    discount: 0, // This would come from real data if available
+    tax: 0, // This would come from real data if available
+    total: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
+    paymentMethod: orderState ? PAYMENT_METHOD_LABELS[orderState.paymentStatus] : '',
+    isOverdue: orderState?.dueDate === 'Quá hạn',
+    isVip: false, // This would come from real data if available
+    tags: [], // This would come from real data if available
+    remindersSent: 0, // This would come from real data if available
+    deadline: orderState?.dueDate !== 'Quá hạn' ? new Date().toISOString() : null,
     products: [
       {
-        name: 'Gói Tư Vấn CRM - Nâng cao',
+        name: orderState?.product || 'Sản phẩm không xác định',
         code: 'CRM-001',
         category: 'Tư vấn',
-        price: 8000000,
+        unitPrice: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
         quantity: 1,
-        total: 8000000,
-        note: 'Khách yêu cầu tư vấn online',
+        totalPrice: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
+        notes: orderState?.note || '',
       },
     ],
     notes: [
       {
         id: 1,
-        content: 'Khách hàng yêu cầu gửi hợp đồng qua Zalo',
-        author: 'Nguyễn Sales Manager',
-        time: '10:30:00 11/6/2025',
+        content: orderState?.note || 'Không có ghi chú',
+        type: 'internal' as const,
+        createdAt: new Date().toISOString(),
+        createdBy: 'Nguyễn Sales Manager',
+        isEditable: true,
       },
     ],
-    messages: [
+    zaloMessages: [
       {
         id: 1,
         content: 'Chào anh, em muốn mua gói tư vấn CRM nâng cao',
-        author: 'Nguyễn Văn A',
-        time: '09:00:00 11/6/2025',
-        type: 'customer',
+        direction: 'incoming' as const,
+        timestamp: new Date().toISOString(),
+        sender: orderState?.customerName || 'Khách hàng',
+        isRead: true,
+      },
+    ],
+    history: [
+      {
+        id: 1,
+        action: 'created',
+        timestamp: new Date().toISOString(),
+        performedBy: 'Nguyễn Sales Manager',
+        details: 'Tạo đơn hàng mới',
+      },
+    ],
+    upsellSuggestions: [
+      {
+        name: 'Gói Tư Vấn CRM - Premium',
+        basePrice: 5000000,
+      },
+    ],
+    crosssellSuggestions: [
+      {
+        name: 'Phần Mềm ERP',
+        basePrice: 15000000,
       },
     ],
   };
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+    return `${amount.toLocaleString('vi-VN')} đ`;
   };
 
+  const getStatusColor = (status: OrderState) => {
+    switch (status) {
+      case OrderState.DRAFT: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case OrderState.PENDING: return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case OrderState.CONFIRMED: return 'bg-blue-100 text-blue-800 border-blue-200';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+    }
+  };
+
+  const getPaymentStatusColor = (status: string) => {
+    switch (status) {
+      case 'unpaid': return 'bg-red-100 text-red-800 border-red-200';
+      case 'partial': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case 'paid': return 'bg-green-100 text-green-800 border-green-200';
+      case 'refunded': return 'bg-orange-100 text-orange-800 border-orange-200';
+      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+    }
+  };
+
+  const getPaymentStatusText = (status: string) => {
+    const statusMap: { [key: string]: string } = {
+      unpaid: 'Chưa thanh toán',
+      partial: 'Thanh toán một phần',
+      paid: 'Đã thanh toán',
+      refunded: 'Đã hoàn tiền',
+    };
+    return statusMap[status] || status;
+  };
+
+  const calculateTimeRemaining = (deadline: string) => {
+    const now = new Date();
+    const deadlineDate = new Date(deadline);
+    const diff = deadlineDate.getTime() - now.getTime();
+
+    if (diff <= 0) {
+      return 'Quá hạn';
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    if (days > 0) {
+      return `Còn ${days} ngày ${hours} giờ`;
+    }
+    return `Còn ${hours} giờ`;
+  };
+
+  const handleStatusChange = async () => {
+    if (!statusChange.newStatus || !orderState) {
+      return;
+    }
+
+    try {
+      // Validate that the new status is a valid OrderStateEnum value
+      const validStates = Object.values(OrderStateEnum);
+      if (!validStates.includes(statusChange.newStatus as OrderStateEnum)) {
+        console.error('Invalid order state:', statusChange.newStatus);
+        return;
+      }
+
+      await updateOrder({
+        variables: {
+          updateOrderId: orderState.id,
+          data: {
+            state: statusChange.newStatus as OrderStateEnum,
+            note: statusChange.reason || orderState.note || '',
+          },
+        },
+      });
+
+      // Cập nhật trạng thái mới cho orderState (UI dialog)
+      setOrderState(prev =>
+        prev
+          ? {
+            ...prev,
+            status: statusChange.newStatus as OrderState,
+            note: statusChange.reason || prev.note || '',
+          }
+          : prev,
+      );
+
+      if (onUpdate) {
+        const historyEntry = {
+          id: Date.now(),
+          action: 'status_changed',
+          timestamp: new Date().toISOString(),
+          performedBy: 'Nguyễn Sales Manager',
+          oldValue: orderState.status,
+          newValue: statusChange.newStatus,
+          reason: statusChange.reason,
+        };
+
+        const updates = {
+          status: statusChange.newStatus as OrderState,
+          history: [...orderDetails.history, historyEntry],
+          updatedAt: new Date().toISOString(),
+        };
+
+        onUpdate(orderState.id, updates);
+      }
+
+      // Hiển thị toast thành công
+      toast.success('Cập nhật trạng thái đơn hàng thành công!', {
+        description: `Đã thay đổi từ "${ORDER_STATE_ENUM_LABELS[orderState.status as unknown as OrderStateEnum] || orderState.status}" thành "${ORDER_STATE_ENUM_LABELS[statusChange.newStatus as OrderStateEnum] || statusChange.newStatus}"`,
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error('Error updating order status:', error);
+
+      // Hiển thị toast lỗi
+      toast.error('Có lỗi xảy ra khi cập nhật trạng thái', {
+        description: 'Vui lòng thử lại sau',
+        duration: 4000,
+      });
+    }
+
+    setShowStatusModal(false);
+    setStatusChange({ newStatus: '', reason: '' });
+  };
+
+  const handleAddNote = () => {
+    if (!newNote.trim() || !order || !onUpdate) {
+      return;
+    }
+
+    const note = {
+      id: Date.now(),
+      content: newNote,
+      type: 'internal' as const,
+      createdAt: new Date().toISOString(),
+      createdBy: 'Nguyễn Sales Manager',
+      isEditable: true,
+    };
+
+    const updates = {
+      notes: [...orderDetails.notes, note],
+      updatedAt: new Date().toISOString(),
+    };
+
+    onUpdate(order.id, updates);
+    setNewNote('');
+
+    // Hiển thị toast thành công
+    toast.success('Thêm ghi chú thành công!', {
+      duration: 2000,
+    });
+  };
+
+  const handleSendMessage = () => {
+    if (!newMessage.trim() || !order || !onUpdate) {
+      return;
+    }
+
+    const message = {
+      id: Date.now(),
+      content: newMessage,
+      direction: 'outgoing' as const,
+      timestamp: new Date().toISOString(),
+      sender: 'Nguyễn Sales Manager',
+      isRead: false,
+    };
+
+    const updates = {
+      zaloMessages: [...orderDetails.zaloMessages, message],
+      updatedAt: new Date().toISOString(),
+    };
+
+    onUpdate(order.id, updates);
+    setNewMessage('');
+
+    // Hiển thị toast thành công
+    toast.success('Gửi tin nhắn thành công!', {
+      duration: 2000,
+    });
+  };
+
+  const handleRefund = async () => {
+    if (!order) {
+      return;
+    }
+
+    try {
+      // Update order status to cancelled if full refund
+      if (refundData.amount === orderDetails.total) {
+        await updateOrder({
+          variables: {
+            updateOrderId: order.id,
+            data: { state: 'CANCELLED' as any },
+          },
+        });
+      }
+
+      if (onUpdate) {
+        const historyEntry = {
+          id: Date.now(),
+          action: 'refunded',
+          timestamp: new Date().toISOString(),
+          performedBy: 'Nguyễn Sales Manager',
+          details: `Hoàn ${formatCurrency(refundData.amount)} qua ${refundData.method}`,
+          reason: refundData.reason,
+        };
+
+        const updates = {
+          status: refundData.amount === orderDetails.total ? 'cancelled' : order.status,
+          paymentStatus: refundData.amount === orderDetails.total ? 'refunded' : 'partial',
+          history: [...orderDetails.history, historyEntry],
+          updatedAt: new Date().toISOString(),
+        };
+
+        onUpdate(order.id, updates);
+      }
+
+      // Hiển thị toast thành công
+      toast.success('Xử lý hoàn tiền thành công!', {
+        description: `Đã hoàn ${formatCurrency(refundData.amount)} qua ${refundData.method}`,
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error('Error processing refund:', error);
+
+      // Hiển thị toast lỗi
+      toast.error('Có lỗi xảy ra khi xử lý hoàn tiền', {
+        description: 'Vui lòng thử lại sau',
+        duration: 4000,
+      });
+    }
+
+    setShowRefundModal(false);
+    setRefundData({ amount: 0, method: 'transfer', reason: '', notes: '' });
+  };
+
+  const handleStatusChangeUpdate = (field: 'newStatus' | 'reason', value: string) => {
+    setStatusChange(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleRefundDataChange = (field: keyof typeof refundData, value: string | number) => {
+    setRefundData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'overview':
+        return (
+          <OrderOverviewTab
+            order={order}
+            orderDetails={orderDetails}
+            formatCurrency={formatCurrency}
+            getStatusColor={getStatusColor}
+            getPaymentStatusColor={getPaymentStatusColor}
+            getPaymentStatusText={getPaymentStatusText}
+            calculateTimeRemaining={calculateTimeRemaining}
+            onShowStatusModal={() => setShowStatusModal(true)}
+            onShowRefundModal={() => setShowRefundModal(true)}
+          />
+        );
+      case 'items':
+        return <OrderItemsTab orderDetails={orderDetails} formatCurrency={formatCurrency} />;
+      case 'notes':
+        return (
+          <OrderNotesTab
+            orderDetails={orderDetails}
+            newNote={newNote}
+            onNewNoteChange={setNewNote}
+            onAddNote={handleAddNote}
+          />
+        );
+      case 'messages':
+        return (
+          <OrderMessagesTab
+            orderDetails={orderDetails}
+            newMessage={newMessage}
+            onNewMessageChange={setNewMessage}
+            onSendMessage={handleSendMessage}
+          />
+        );
+      case 'history':
+        return <OrderHistoryTab orderDetails={orderDetails} />;
+      default:
+        return (
+          <OrderOverviewTab
+            order={order}
+            orderDetails={orderDetails}
+            formatCurrency={formatCurrency}
+            getStatusColor={getStatusColor}
+            getPaymentStatusColor={getPaymentStatusColor}
+            getPaymentStatusText={getPaymentStatusText}
+            calculateTimeRemaining={calculateTimeRemaining}
+            onShowStatusModal={() => setShowStatusModal(true)}
+            onShowRefundModal={() => setShowRefundModal(true)}
+          />
+        );
+    }
+  };
+
+  if (!orderState) {
+    return null;
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="5xl" className="max-w-6xl">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-semibold">
-            Chi tiết đơn hàng
-          </DialogTitle>
-          <div className="text-sm text-gray-500">{order.orderNumber}</div>
-        </DialogHeader>
+    <>
+      <NonModalDialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
+          <DialogHeader className="flex-row items-center justify-between space-y-0 pb-4 border-b border-gray-200">
+            <div>
+              <DialogTitle className="text-lg font-semibold text-gray-900">
+                Chi tiết đơn hàng
+              </DialogTitle>
+              <p className="text-sm text-gray-600 mt-1">{order?.orderNumber}</p>
+            </div>
+            <button
+              onClick={() => onOpenChange(false)}
+              className="p-2 hover:bg-gray-100 rounded-lg"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </DialogHeader>
 
-        <DialogBody>
-          <Tabs defaultValue="overview" className="w-full">
-            <TabsList className="grid w-full grid-cols-5">
-              <TabsTrigger value="overview" className="flex items-center gap-2">
-                <Eye size={16} />
-                Tổng quan
-              </TabsTrigger>
-              <TabsTrigger value="products" className="flex items-center gap-2">
-                <Calendar size={16} />
-                Sản phẩm
-              </TabsTrigger>
-              <TabsTrigger value="notes" className="flex items-center gap-2">
-                <MessageSquare size={16} />
-                Ghi chú
-              </TabsTrigger>
-              <TabsTrigger value="messages" className="flex items-center gap-2">
-                <Send size={16} />
-                Tin nhắn
-              </TabsTrigger>
-              <TabsTrigger value="history" className="flex items-center gap-2">
-                <Calendar size={16} />
-                Lịch sử
-              </TabsTrigger>
-            </TabsList>
+          <DialogBody>
+            <OrderDetailTabs activeTab={activeTab} onTabChange={setActiveTab} />
+            <div className="min-h-[400px] overflow-y-auto">{renderTabContent()}</div>
+          </DialogBody>
 
-            <TabsContent value="overview" className="mt-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Thông tin đơn hàng */}
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold">Thông tin đơn hàng</h3>
-                    <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white">
-                      Cập nhật trạng thái
-                    </Button>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Số đơn hàng:</span>
-                      <span className="font-medium">{order.orderNumber}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Trạng thái:</span>
-                      <Badge className="bg-blue-100 text-blue-600">
-                        {ORDER_STATE_LABELS[order.status]}
-                      </Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Thanh toán:</span>
-                      <Badge className="bg-red-100 text-red-600">
-                        Chưa thanh toán
-                      </Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Phương thức:</span>
-                      <span className="font-medium">{orderDetails.paymentMethod}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Tổng tiền:</span>
-                      <span className="font-semibold text-blue-600 text-lg">
-                        {formatCurrency(orderDetails.total)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Thời hạn:</span>
-                      <span className={`font-medium ${orderDetails.isOverdue ? 'text-red-600' : 'text-gray-900'}`}>
-                        {orderDetails.isOverdue ? 'Quá hạn' : order.dueDate}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Thông tin khách hàng */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold">Thông tin khách hàng</h3>
-
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <User size={16} className="text-gray-500" />
-                      <span className="font-medium">{order.customerName}</span>
-                      <Badge className="bg-purple-100 text-purple-600 text-xs">VIP</Badge>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Phone size={16} className="text-gray-500" />
-                      <span>{order.customerPhone}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Mail size={16} className="text-gray-500" />
-                      <span>{orderDetails.customerEmail}</span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Building2 size={16} className="text-gray-500" />
-                      <span>{orderDetails.customerCompany}</span>
-                    </div>
-                  </div>
-                </div>
+          <DialogFooter>
+            <div className="flex items-center w-full justify-between">
+              <div className="flex space-x-2">
+                <Button variant="outline" onClick={() => setShowStatusModal(true)}>
+                  Cập nhật trạng thái
+                </Button>
+                <Button variant="outline">
+                  Xuất hóa đơn
+                </Button>
               </div>
-
-              {/* Nhãn và Actions */}
-              <div className="mt-6 pt-6 border-t">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="font-medium mb-2">Nhãn</h4>
-                    <div className="flex gap-2">
-                      <Badge className="bg-blue-100 text-blue-600">VIP</Badge>
-                      <Badge className="bg-gray-100 text-gray-600">Khẩn cấp</Badge>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm">
-                      <MessageSquare size={16} className="mr-1" />
-                      Gửi tin nhắn
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      <Send size={16} className="mr-1" />
-                      Gắn hóa đơn
-                    </Button>
-                    <Button variant="outline" size="sm">
-                      <Calendar size={16} className="mr-1" />
-                      Gắn nhãn
-                    </Button>
-                    <Button variant="destructive" size="sm">
-                      Hoãn/Hủy
-                    </Button>
-                  </div>
-                </div>
+              <div className="flex space-x-2">
+                <Button variant="outline" onClick={() => onOpenChange(false)}>
+                  Đóng
+                </Button>
+                <Button>
+                  Lưu thay đổi
+                </Button>
               </div>
+            </div>
+          </DialogFooter>
+        </DialogContent>
+      </NonModalDialog>
 
-              {/* Đề xuất bán thêm */}
-              <div className="mt-6 pt-6 border-t">
-                <h4 className="font-medium mb-4 flex items-center gap-2">
-                  <span className="text-blue-500">⚡</span>
-                  Đề xuất bán thêm
-                </h4>
+      {/* Status Change Modal */}
+      {showStatusModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div className="p-6">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Cập nhật trạng thái</h3>
 
-                <div className="space-y-3">
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h5 className="font-medium text-blue-900">Nâng cấp (Upsell)</h5>
-                        <p className="text-sm text-blue-700 mt-1">Gói Tư Vấn CRM</p>
-                        <p className="text-sm text-blue-600">{formatCurrency(5000000)}</p>
-                      </div>
-                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white">
-                        Đề xuất
-                      </Button>
-                    </div>
-                  </div>
-
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h5 className="font-medium text-green-900">Sản phẩm bổ sung (Cross-sell)</h5>
-                        <p className="text-sm text-green-700 mt-1">Phần Mềm ERP</p>
-                        <p className="text-sm text-green-600">{formatCurrency(15000000)}</p>
-                      </div>
-                      <Button size="sm" className="bg-green-500 hover:bg-green-600 text-white">
-                        Đề xuất
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="products" className="mt-6">
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Chi tiết sản phẩm</h3>
-
-                {orderDetails.products.map((product, index) => (
-                  <div key={index} className="border rounded-lg p-4">
-                    <div className="flex justify-between items-start mb-2">
-                      <div>
-                        <h4 className="font-medium">{product.name}</h4>
-                        <p className="text-sm text-gray-600">
-                          Mã:
-                          {product.code}
-                          {' '}
-                          | Danh mục:
-                          {product.category}
-                        </p>
-                        {product.note && (
-                          <p className="text-sm text-blue-600 mt-1">
-                            <span className="text-orange-500">🔗</span>
-                            {' '}
-                            {product.note}
-                          </p>
-                        )}
-                      </div>
-                      <div className="text-right">
-                        <p className="font-semibold">
-                          {formatCurrency(product.price)}
-                          {' '}
-                          x
-                          {' '}
-                          {product.quantity}
-                        </p>
-                        <p className="text-lg font-bold text-blue-600">{formatCurrency(product.total)}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-
-                {/* Tổng kết */}
-                <div className="border-t pt-4 space-y-2">
-                  <div className="flex justify-between">
-                    <span>Tạm tính:</span>
-                    <span>{formatCurrency(orderDetails.subtotal)}</span>
-                  </div>
-                  <div className="flex justify-between text-green-600">
-                    <span>Giảm giá:</span>
-                    <span>
-                      -
-                      {formatCurrency(orderDetails.discount)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Thuế VAT:</span>
-                    <span>{formatCurrency(orderDetails.vat)}</span>
-                  </div>
-                  <div className="flex justify-between text-lg font-bold border-t pt-2">
-                    <span>Tổng cộng:</span>
-                    <span className="text-blue-600">{formatCurrency(orderDetails.total)}</span>
-                  </div>
+                <div>
+                  <label htmlFor="status-select" className="block text-sm font-medium text-gray-700 mb-2">
+                    Trạng thái mới
+                  </label>
+                  <select
+                    id="status-select"
+                    value={statusChange.newStatus}
+                    onChange={e => handleStatusChangeUpdate('newStatus', e.target.value)}
+                    className="w-full border border-gray-300 rounded px-3 py-2"
+                  >
+                    <option value="">Chọn trạng thái</option>
+                    {Object.values(OrderStateEnum).map(state => (
+                      <option key={state} value={state}>
+                        {ORDER_STATE_ENUM_LABELS[state] || state}
+                      </option>
+                    ))}
+                  </select>
                 </div>
-              </div>
-            </TabsContent>
 
-            <TabsContent value="notes" className="mt-6">
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Ghi chú</h3>
-
-                <div className="space-y-4">
-                  <Textarea
-                    placeholder="Thêm ghi chú mới..."
-                    value={noteText}
-                    onChange={e => setNoteText(e.target.value)}
-                    className="min-h-[100px]"
+                <div>
+                  <label htmlFor="status-reason" className="block text-sm font-medium text-gray-700 mb-2">
+                    Lý do thay đổi
+                  </label>
+                  <textarea
+                    id="status-reason"
+                    value={statusChange.reason}
+                    onChange={e => handleStatusChangeUpdate('reason', e.target.value)}
+                    placeholder="Nhập lý do thay đổi trạng thái..."
+                    rows={3}
+                    className="w-full border border-gray-300 rounded px-3 py-2"
                   />
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-500">0/500 ký tự</span>
-                    <Button size="sm" className="bg-gray-500 hover:bg-gray-600 text-white">
-                      <Send size={16} className="mr-1" />
-                      Gửi
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Danh sách ghi chú */}
-                <div className="space-y-3">
-                  {orderDetails.notes.map(note => (
-                    <div key={note.id} className="bg-gray-50 p-3 rounded-lg">
-                      <p className="text-sm">{note.content}</p>
-                      <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
-                        <User size={12} />
-                        <span>{note.author}</span>
-                        <span>•</span>
-                        <span>{note.time}</span>
-                      </div>
-                    </div>
-                  ))}
                 </div>
               </div>
-            </TabsContent>
 
-            <TabsContent value="messages" className="mt-6">
+              <div className="flex items-center justify-end space-x-3 mt-6">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowStatusModal(false)}
+                >
+                  Hủy
+                </Button>
+                <Button
+                  onClick={handleStatusChange}
+                  disabled={!statusChange.newStatus}
+                >
+                  Cập nhật
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Refund Modal */}
+      {showRefundModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
+          <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+            <div className="p-6">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Hoàn tiền/Hủy đơn</h3>
+
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Tin nhắn Zalo/Facebook</h3>
-
-                <div className="space-y-4">
-                  <Textarea
-                    placeholder="Nhập tin nhắn gửi cho khách hàng..."
-                    value={messageText}
-                    onChange={e => setMessageText(e.target.value)}
-                    className="min-h-[100px]"
+                <div>
+                  <label htmlFor="refund-amount" className="block text-sm font-medium text-gray-700 mb-2">
+                    Số tiền hoàn (VNĐ)
+                  </label>
+                  <input
+                    id="refund-amount"
+                    type="number"
+                    min="0"
+                    max={orderDetails.total}
+                    value={refundData.amount}
+                    onChange={e => handleRefundDataChange('amount', Number.parseFloat(e.target.value) || 0)}
+                    className="w-full border border-gray-300 rounded px-3 py-2"
+                    placeholder={`Tối đa: ${formatCurrency(orderDetails.total)}`}
                   />
-                  <div className="flex justify-end">
-                    <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white">
-                      <Send size={16} className="mr-1" />
-                      Gửi
-                    </Button>
-                  </div>
                 </div>
 
-                {/* Danh sách tin nhắn */}
-                <div className="space-y-3">
-                  {orderDetails.messages.map(message => (
-                    <div key={message.id} className="bg-blue-50 p-3 rounded-lg">
-                      <p className="text-sm">{message.content}</p>
-                      <div className="flex items-center gap-2 mt-2 text-xs text-gray-500">
-                        <User size={12} />
-                        <span>{message.author}</span>
-                        <span>•</span>
-                        <span>{message.time}</span>
-                      </div>
-                    </div>
-                  ))}
+                <div>
+                  <label htmlFor="refund-method" className="block text-sm font-medium text-gray-700 mb-2">
+                    Phương thức hoàn
+                  </label>
+                  <select
+                    id="refund-method"
+                    value={refundData.method}
+                    onChange={e => handleRefundDataChange('method', e.target.value)}
+                    className="w-full border border-gray-300 rounded px-3 py-2"
+                  >
+                    <option value="transfer">Chuyển khoản</option>
+                    <option value="cash">Tiền mặt</option>
+                    <option value="voucher">Voucher</option>
+                    <option value="custom">Tùy chỉnh</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="refund-reason" className="block text-sm font-medium text-gray-700 mb-2">
+                    Lý do hoàn/hủy
+                  </label>
+                  <textarea
+                    id="refund-reason"
+                    value={refundData.reason}
+                    onChange={e => handleRefundDataChange('reason', e.target.value)}
+                    placeholder="Khách hủy, Sai hợp đồng, Chưa thanh toán..."
+                    rows={3}
+                    className="w-full border border-gray-300 rounded px-3 py-2"
+                  />
                 </div>
               </div>
-            </TabsContent>
 
-            <TabsContent value="history" className="mt-6">
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Lịch sử</h3>
-                <p className="text-gray-500">Chức năng lịch sử đang được phát triển...</p>
+              <div className="flex items-center justify-end space-x-3 mt-6">
+                <Button
+                  variant="outline"
+                  onClick={() => setShowRefundModal(false)}
+                >
+                  Hủy
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={handleRefund}
+                  disabled={refundData.amount <= 0 || !refundData.reason}
+                >
+                  Xác nhận hoàn tiền
+                </Button>
               </div>
-            </TabsContent>
-          </Tabs>
-        </DialogBody>
-      </DialogContent>
-    </Dialog>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

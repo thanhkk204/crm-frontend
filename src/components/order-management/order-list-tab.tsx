@@ -1,6 +1,7 @@
 /* eslint-disable style/indent-binary-ops */
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
+import type { ExcelColumn } from '@/utils/exportToExcel';
 import type { FC } from 'react';
 import type { Column } from 'react-data-grid';
 import OrderCreationModal from '@/components/order-management/order-creation-modal';
@@ -9,9 +10,9 @@ import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import { Input } from '@/components/shadcn-ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
-import { useFindManyOrderQuery, useUpdateOrderMutation } from '@/generated/graphql';
+import { useFindManyOrderQuery } from '@/generated/graphql';
 import { ORDER_STATE_LABELS, OrderState, PAYMENT_METHOD_LABELS, PaymentMethod } from '@/types/order';
+import { exportToExcel } from '@/utils/exportToExcel';
 import { debounce, get } from 'lodash-es';
 import { Check, Clock, Download, Eye, Plus, Send } from 'lucide-react';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -41,42 +42,6 @@ const statusColorMap: { [key: string]: string } = {
   [PaymentMethod.MOMO]: 'bg-green-100 text-green-600',
   [PaymentMethod.CUSTOM]: 'bg-green-100 text-green-600',
   Overdue: 'bg-red-100 text-red-600',
-};
-
-type OrderStatusDropdownProps = {
-  orderRow: Order;
-  refetchOrders: () => void;
-};
-
-const OrderStatusDropdown: React.FC<OrderStatusDropdownProps> = ({ orderRow, refetchOrders }) => {
-  const [updateOrder, { loading }] = useUpdateOrderMutation();
-
-  const handleChange = async (newState: OrderState) => {
-    await updateOrder({
-      variables: {
-        updateOrderId: orderRow.id,
-        data: { state: newState as any }, // Fix type error, cast to any or OrderStateEnum if available
-      },
-    });
-    refetchOrders();
-  };
-
-  return (
-    <div className="min-w-[120px]">
-      <Select value={orderRow.status} onValueChange={handleChange} disabled={loading}>
-        <SelectTrigger className={`px-2 py-1 text-xs rounded-full w-full ${statusColorMap[orderRow.status]}`}>
-          <SelectValue placeholder="Chọn trạng thái" />
-        </SelectTrigger>
-        <SelectContent>
-          {Object.values(OrderState).map(state => (
-            <SelectItem key={state} value={state}>
-              {ORDER_STATE_LABELS[state]}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
 };
 
 const OrderListTab: FC = () => {
@@ -261,7 +226,14 @@ const OrderListTab: FC = () => {
     {
       key: 'status',
       name: 'TRẠNG THÁI ĐƠN HÀNG',
-      renderCell: ({ row }) => <OrderStatusDropdown orderRow={row as Order} refetchOrders={refetchOrders} />,
+      renderCell: ({ row }) => {
+        const orderRow = row as Order;
+        return (
+          <span className={`px-2 py-1 text-xs rounded-full ${statusColorMap[orderRow.status]}`}>
+            {ORDER_STATE_LABELS[orderRow.status]}
+          </span>
+        );
+      },
     },
     {
       key: 'paymentStatus',
@@ -399,6 +371,28 @@ const OrderListTab: FC = () => {
               <Download size={18} />
               Xuất CSV
             </Button>
+            <Button
+              className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
+              onClick={() => {
+                const columns: ExcelColumn[] = [
+                  { key: 'orderNumber', label: 'SỐ ĐƠN HÀNG' },
+                  { key: 'customerName', label: 'KHÁCH HÀNG' },
+                  { key: 'customerPhone', label: 'SĐT' },
+                  { key: 'customerEmail', label: 'EMAIL' },
+                  { key: 'product', label: 'SẢN PHẨM' },
+                  { key: 'totalAmount', label: 'TỔNG TIỀN' },
+                  { key: 'status', label: 'TRẠNG THÁI ĐƠN HÀNG' },
+                  { key: 'paymentStatus', label: 'PHƯƠNG THỨC THANH TOÁN' },
+                  { key: 'orderDate', label: 'NGÀY ĐẶT HÀNG' },
+                  { key: 'dueDate', label: 'NGÀY ĐẾN HẠN' },
+                  { key: 'note', label: 'GHI CHÚ' },
+                ];
+                exportToExcel(filteredOrders, columns, 'orders.xlsx');
+              }}
+            >
+              <Download size={18} />
+              Xuất Excel
+            </Button>
           </div>
         </div>
       )}
@@ -433,6 +427,7 @@ const OrderListTab: FC = () => {
         open={isDetailDialogOpen}
         onOpenChange={setIsDetailDialogOpen}
         order={selectedOrder}
+        refetchOrders={refetchOrders}
       />
     </div>
   );
