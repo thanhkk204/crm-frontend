@@ -1,11 +1,13 @@
+/* eslint-disable style/indent */
 /* eslint-disable react/no-array-index-key */
 'use client';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
 import StatCard from '@/components/sales-activities/stat-card';
-import { useFetchOrderOverviewQuery } from '@/generated/graphql';
+import { useFetchOrderOverviewQuery, useFindHistoryQuery } from '@/generated/graphql';
 import { numberMoneyVND } from '@/utils/functions';
+import { formatDistance } from 'date-fns';
 import { useMemo } from 'react';
 import { FiShoppingCart } from 'react-icons/fi';
 import { IoWarningOutline } from 'react-icons/io5';
@@ -14,6 +16,8 @@ import { RiVipLine } from 'react-icons/ri';
 
 const OverviewTab = () => {
   const { data: dataFetchOverview } = useFetchOrderOverviewQuery();
+  const { data: dataHistory } = useFindHistoryQuery();
+  console.warn('🚀 ~ OverviewTab ~ dataHistory:', dataHistory);
 
   const stats = useMemo(() => {
     const currentData = dataFetchOverview?.fetchOrderOverview;
@@ -53,27 +57,6 @@ const OverviewTab = () => {
     },
   ];
 
-  const recentActivities = [
-    {
-      type: 'Đơn mới được tạo',
-      orderId: 'DH20250611001',
-      time: '2 giờ trước',
-      baseColor: 'blue' as const,
-    },
-    {
-      type: 'Thanh toán thành công',
-      orderId: 'DH20250610005',
-      time: '4 giờ trước',
-      baseColor: 'green' as const,
-    },
-    {
-      type: 'Nhắc thanh toán lần 2',
-      orderId: 'DH20250609003',
-      time: '6 giờ trước',
-      baseColor: 'yellow' as const,
-    },
-  ];
-
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
@@ -102,9 +85,22 @@ const OverviewTab = () => {
           borderColor="border-gray-100"
         >
           <div className="space-y-2">
-            {recentActivities.map((activity, index) => (
-              <RecentActivityCard key={index} {...activity} />
-            ))}
+            {dataHistory?.orderHistories?.edges?.map((item, index) => {
+              const current = item?.node;
+              return (
+                <RecentActivityCard
+                  key={index}
+                  orderId={current?.order?.orderNumber ?? ''}
+                  baseColor="blue"
+                  type={current?.note ?? ''}
+                  time={current?.createdAt
+                    ? formatDistance(current?.createdAt, new Date(), {
+                      addSuffix: true,
+                    })
+                    : ''}
+                />
+              );
+            })}
           </div>
         </InfoCard>
       </div>

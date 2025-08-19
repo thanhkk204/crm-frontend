@@ -2,11 +2,11 @@
 
 import { CustomersIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { Button } from '@/components/shadcn-ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { useGetAiInsightsQuery } from '@/generated/graphql';
 import React, { useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
+import { SelectField } from '../custom-fields/select-field';
 import AIChatTab from './ai-chat-tab';
 import StatCard from './stat-card';
 import SuggestionDetailCard from './suggestion-detail-card';
@@ -103,26 +103,23 @@ const AISuggestionsDashboard = () => {
             <LuRefreshCw size={16} />
             Cập nhật gợi ý
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline">Tất cả độ ưu tiên</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>Ưu tiên cao</DropdownMenuItem>
-              <DropdownMenuItem>Ưu tiên trung bình</DropdownMenuItem>
-              <DropdownMenuItem>Ưu tiên thấp</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline">Tất cả danh mục</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>Follow-up</DropdownMenuItem>
-              <DropdownMenuItem>Cơ hội</DropdownMenuItem>
-              <DropdownMenuItem>Chưa đọc</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <SelectField
+            options={[
+              { label: 'Ưu tiên cao', value: 'cao' },
+              { label: 'Ưu tiên trung bình', value: 'trung bình' },
+              { label: 'Ưu tiên thấp', value: 'thấp' },
+            ]}
+            placeholder="Tất cả độ ưu tiên"
+          />
+
+          <SelectField
+            options={[
+              { label: 'Follow-up', value: 'Follow-up' },
+              { label: 'Cơ hội', value: 'Cơ hội' },
+              { label: 'Chưa đọc', value: 'Chưa đọc' },
+            ]}
+            placeholder="Tất cả danh mục"
+          />
         </div>
       </div>
 

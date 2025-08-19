@@ -221,6 +221,7 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
 
     // Optionally, you might want to remove the product from suggestions or mark it as added.
     // For now, we'll just add it to the order.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values.selectedItems, formik.setFieldValue]);
 
   if (loading) {
@@ -236,7 +237,7 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
 
   return (
     <NonModalDialog open={open} onOpenChange={onOpenChange} modal={false}>
-      <DialogContent size="4xl">
+      <DialogContent size="4xl" onInteractOutside={e => e.preventDefault()}>
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
           <DialogTitle className="text-lg font-medium">Tạo đơn hàng mới</DialogTitle>
         </DialogHeader>
@@ -457,6 +458,7 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                         )}
                       </div>
                       <button
+                        type="button"
                         onClick={() => {
                           const updated = formik.values.selectedItems.filter(item2 => item2.id !== item.id);
                           formik.setFieldValue('selectedItems', updated);
@@ -494,6 +496,7 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                           </div>
                         </div>
                         <button
+                          type="button"
                           onClick={() => handleAddSuggestion(product, 'upsell')}
                           className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700"
                         >

@@ -3,26 +3,53 @@ import ButtonCustom from '@/components/core-ui/button-custom';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TitleWithDescription from '@/components/design/title-with-description';
-import ModalTaskDetail from '@/components/modal/task/modal-task-detail';
+import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-technology';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import SalesActivitiesKanban from '@/components/sales-activities/sales-activities-kanban';
+import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { OBJECTS_HARD } from '@/constants/object';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
+import { useFindManyTasksQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
-import { useFindManyTask } from '@/services/client/object/use-find-many-task';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
 import WorkListTable from './list/work-list-table';
 
 const WorkList = () => {
-  const { objectMetadataItem, records, loading, refetch } = useFindManyTask();
+  const [configSearch, setConfigSearch] = useState<Record<string, string>>({});
+  const { handleFindObjItems } = useObjectItemsProvider();
+  const objectMetadataItem = handleFindObjItems(OBJECTS_HARD.TASKS);
   const { showConfirmModal } = useConfirmModal();
+  const { data: records, loading, refetch } = useFindManyTasksQuery({
+    variables: {
+      filter: {
+        ...(configSearch?.status) && {
+          status: {
+            in: [configSearch?.status as any],
+          },
+        },
+        ...(configSearch?.priority) && {
+          priority: {
+            in: [configSearch?.priority as any],
+          },
+        },
 
+        ...(configSearch?.assigneeId) && {
+          assigneeId: {
+            in: [configSearch?.assigneeId as any],
+          },
+        },
+      },
+      limit: 20,
+    },
+  });
   const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
@@ -62,9 +89,30 @@ const WorkList = () => {
 
         <div className="ml-auto flex flex-wrap items-center gap-3 [&>*]:w-52">
           <InputFilter className="bg-white" />
-          <SelectField options={[]} placeholder="Tất cả trạng thái" />
-          <SelectField options={[]} placeholder="Trung bình" />
-          <SelectField options={[]} placeholder="Tất cả nhân viên" />
+          <SelectField
+            options={optionsTaskStatus}
+            selected={configSearch?.status}
+            onChangeSelected={(seleted) => {
+              setConfigSearch(prev => ({ ...prev, status: seleted as string }));
+            }}
+            placeholder="Tất cả trạng thái"
+          />
+          <SelectField
+            options={optionsTaskPriority}
+            selected={configSearch?.priority}
+            onChangeSelected={(seleted) => {
+              setConfigSearch(prev => ({ ...prev, priority: seleted as string }));
+            }}
+            placeholder="Tất cả ưu tiên"
+          />
+          <SelectScrollMembers
+            selected={configSearch?.assigneeId}
+            onChangeSelected={(seleted) => {
+              setConfigSearch(prev => ({ ...prev, assigneeId: seleted as string }));
+            }}
+            label=""
+            placeholder="Tất cả nhân viên"
+          />
           <Button className="!w-fit" onClick={() => handleForm(undefined)}>
             <IconPlus />
             Thêm mới
@@ -92,7 +140,7 @@ const WorkList = () => {
 
       <TabsContent value="table">
         <WorkListTable
-          data={records ?? []}
+          data={records?.tasks?.edges ?? []}
           loading={loading}
           fields={visibleFields}
           objectMetadataItem={objectMetadataItem}
@@ -104,7 +152,7 @@ const WorkList = () => {
 
       <TabsContent value="Kanban">
         <SalesActivitiesKanban
-          leads={records}
+          leads={records?.tasks?.edges ?? []}
           objectMetadataItem={objectMetadataItem}
           view={view}
           visibleFields={visibleFields}
@@ -121,7 +169,7 @@ const WorkList = () => {
         data={values}
       />
 
-      <ModalTaskDetail
+      <ModalTaskDEFTechnology
         open={isOpenView}
         onClose={onCloseView}
       />

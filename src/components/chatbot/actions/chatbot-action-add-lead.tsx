@@ -9,8 +9,9 @@ const ChatbotActionAddLead = () => {
     <>
       <BadgeUrgent
         color="purple"
-        className="cursor-pointer"
+        className="cursor-pointer h-8 flex items-center justify-center"
         onClick={onOpen}
+        rounded="sm"
       >
         Tạo nhanh lead
       </BadgeUrgent>

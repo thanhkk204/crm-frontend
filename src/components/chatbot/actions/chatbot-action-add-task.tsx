@@ -9,8 +9,9 @@ const ChatbotActionAddTask = () => {
     <>
       <BadgeUrgent
         color="orange"
-        className="cursor-pointer"
+        className="cursor-pointer h-8 flex items-center justify-center"
         onClick={onOpen}
+        rounded="sm"
       >
         Tạo nhanh task
       </BadgeUrgent>

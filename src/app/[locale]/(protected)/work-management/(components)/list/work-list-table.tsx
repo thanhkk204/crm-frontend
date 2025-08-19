@@ -3,6 +3,7 @@ import type { IColumnTask } from '@/types/columns/task';
 import type { FC } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { columnTableTask } from '@/configs/columns/task';
+import { isBeforeDate } from '@/utils/date/date';
 import { useMemo } from 'react';
 
 type WorkListTableProps = {
@@ -25,8 +26,11 @@ const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMe
     <ReactTableGridCustom
       columns={newColumnTableWorkManagement}
       data={data || []}
-      rowHeight={55}
+      rowHeight={80}
       fetching={loading}
+      rowClass={(row) => {
+        return isBeforeDate(row?.node?.dueAt, new Date()) ? 'bg-[#fef2f2]' : '';
+      }}
     />
   );
 };

@@ -127,7 +127,6 @@ export const DatePickerField: FC<DatePickerFieldProps> = ({
             align="start"
           >
             <Calendar
-              initialFocus
               {...valueDate}
               {...calendarProps}
               numberOfMonths={numberOfMonths}
