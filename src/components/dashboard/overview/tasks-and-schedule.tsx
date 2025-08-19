@@ -15,7 +15,7 @@ import {
 import { useGetDashboardWidgetsQuery } from '@/generated/graphql';
 
 const TasksAndSchedule = () => {
-  const { data, loading } = useGetDashboardWidgetsQuery();
+  const { data } = useGetDashboardWidgetsQuery();
 
   const importantTasksData = data?.getDashboardWidgets?.importantTasks;
   const importantTasks = importantTasksData?.tasks ?? [];
@@ -25,10 +25,6 @@ const TasksAndSchedule = () => {
   const meetingStats = todayMeetingsData;
 
   const upcomingMeetingsCount = todayMeetings.filter(m => m.isUpcoming).length;
-
-  if (loading) {
-    return <div>Đang tải dữ liệu...</div>;
-  }
 
   return (
     <div className="bg-white p-6 rounded-lg shadow">

@@ -1,6 +1,15 @@
 import { useGetCustomersStatsQuery } from '@/generated/graphql';
-import { Activity, AlertTriangle, Award, BarChart3, CheckCircle, DollarSign, Heart, Pause, Shield, Star, TrendingUp, Users, XCircle } from 'lucide-react';
+import { Activity, AlertTriangle, Award, BarChart3, CheckCircle, DollarSign, Pause, Shield, Star, TrendingUp, Users, XCircle } from 'lucide-react';
 import { useMemo } from 'react';
+
+// Type for CustomerTierSection component
+type CustomerTierData = {
+  title: string;
+  count: number;
+  growth: number;
+  type: 'diamond' | 'gold' | 'silver' | 'bronze' | 'new' | 'return';
+  tierName?: string; // Original tier name for filtering
+};
 
 export const useCustomerAnalyticsReal = () => {
   const { data, loading, error } = useGetCustomersStatsQuery();
@@ -46,15 +55,7 @@ export const useCustomerAnalyticsReal = () => {
         icon: BarChart3,
         color: 'blue' as const,
       },
-      {
-        title: 'Tỷ lệ giữ chân',
-        value: `${stats.overview.retentionRate.total.toFixed(1)}%`,
-        change: `${stats.overview.retentionRate.growthPercentage >= 0 ? '+' : ''}${stats.overview.retentionRate.growthPercentage.toFixed(1)}%`,
-        changeType: stats.overview.retentionRate.growthPercentage >= 0 ? 'increase' as const : 'decrease' as const,
-        period: 'so với tháng trước',
-        icon: Heart,
-        color: 'pink' as const,
-      },
+
     ];
   }, [data]);
 
@@ -123,67 +124,6 @@ export const useCustomerAnalyticsReal = () => {
   }, [data]);
 
   // For scores, we'll use the tier classification data to create meaningful scores
-  const scores = useMemo(() => {
-    if (!data?.getCustomersStats?.tierClassification) {
-      return [];
-    }
-
-    const tierData = data.getCustomersStats.tierClassification;
-    const totalCustomers = tierData.reduce((sum, tier) => sum + tier.totalCustomers, 0);
-
-    // Calculate average tier score (weighted by customer count)
-    const weightedTierScore = tierData.reduce((sum, tier) => {
-      return sum + (tier.level * tier.totalCustomers);
-    }, 0) / Math.max(totalCustomers, 1);
-
-    // Convert tier score to percentage for engagement
-    const engagementScore = Math.round((weightedTierScore / 5) * 100);
-
-    // Calculate distribution for breakdown
-    const highTier = tierData.filter(t => t.level >= 4).reduce((sum, t) => sum + t.totalCustomers, 0);
-    const midTier = tierData.filter(t => t.level === 2 || t.level === 3).reduce((sum, t) => sum + t.totalCustomers, 0);
-    const lowTier = tierData.filter(t => t.level === 1).reduce((sum, t) => sum + t.totalCustomers, 0);
-
-    return [
-      {
-        title: 'Điểm tương tác',
-        score: engagementScore,
-        subtitle: 'điểm trung bình / 100',
-        breakdown: [
-          { label: 'Cao (Cấp 4-5)', value: `${highTier} KH`, color: 'green' as const },
-          { label: 'Trung bình (Cấp 2-3)', value: `${midTier} KH`, color: 'yellow' as const },
-          { label: 'Thấp (Cấp 1)', value: `${lowTier} KH`, color: 'red' as const },
-        ],
-        icon: TrendingUp,
-        scoreColor: 'blue' as const,
-      },
-      {
-        title: 'Rủi ro Churn',
-        score: Math.round(100 - data.getCustomersStats.overview.retentionRate.total),
-        subtitle: 'rủi ro trung bình',
-        breakdown: [
-          { label: 'Cao (>70%)', value: `${Math.round(totalCustomers * 0.2)} KH`, color: 'red' as const },
-          { label: 'Trung bình (30-70%)', value: `${Math.round(totalCustomers * 0.3)} KH`, color: 'yellow' as const },
-          { label: 'Thấp (<30%)', value: `${Math.round(totalCustomers * 0.5)} KH`, color: 'green' as const },
-        ],
-        icon: AlertTriangle,
-        scoreColor: 'red' as const,
-      },
-      {
-        title: 'Điểm trung thành',
-        score: Math.round(weightedTierScore * 200), // Scale tier level to loyalty points
-        subtitle: 'điểm trung bình',
-        breakdown: [
-          { label: 'Platinum (>800)', value: `${tierData.filter(t => t.level >= 4).reduce((s, t) => s + t.totalCustomers, 0)} KH`, color: 'purple' as const },
-          { label: 'Gold (400-800)', value: `${tierData.filter(t => t.level === 3).reduce((s, t) => s + t.totalCustomers, 0)} KH`, color: 'yellow' as const },
-          { label: 'Silver (<400)', value: `${tierData.filter(t => t.level <= 2).reduce((s, t) => s + t.totalCustomers, 0)} KH`, color: 'gray' as const },
-        ],
-        icon: Star,
-        scoreColor: 'yellow' as const,
-      },
-    ];
-  }, [data]);
-
   // For categories, we'll create placeholder data since the API doesn't provide industry/region breakdowns
   const categories = useMemo(() => {
     if (!data?.getCustomersStats) {
@@ -273,13 +213,66 @@ export const useCustomerAnalyticsReal = () => {
     return atRiskBehavior?.totalCustomers || 0;
   }, [data]);
 
+  // Transform tierClassification data to CustomerTierData format
+  const tierData = useMemo((): CustomerTierData[] => {
+    if (!data?.getCustomersStats?.tierClassification) {
+      return [];
+    }
+
+    // Helper function to map tier level to type and get display name
+    const mapTierData = (name: string, level: number) => {
+      const lowerName = name.toLowerCase();
+
+      // Map based on level to ensure different colors and icons
+      switch (level) {
+        case 5: // Diamond level - highest tier
+          return {
+            type: 'diamond' as const,
+            displayName: lowerName === 'diamond' ? 'Kim cương' : 'Diamond',
+          };
+        case 4: // Platinum level - use return type for different color (purple)
+          return {
+            type: 'return' as const,
+            displayName: lowerName === 'platinum' ? 'Platinum' : 'Vàng cao cấp',
+          };
+        case 3: // Gold level
+          return {
+            type: 'gold' as const,
+            displayName: lowerName === 'gold' ? 'Vàng' : 'Gold',
+          };
+        case 2: // Silver level
+          return {
+            type: 'silver' as const,
+            displayName: lowerName === 'silver' ? 'Bạc' : 'Silver',
+          };
+        case 1: // Bronze level
+        default:
+          return {
+            type: 'bronze' as const,
+            displayName: lowerName === 'bronze' ? 'Đồng' : 'Bronze',
+          };
+      }
+    };
+
+    return data.getCustomersStats.tierClassification.map((tier) => {
+      const tierInfo = mapTierData(tier.name, tier.level);
+      return {
+        title: `Khách hàng ${tierInfo.displayName}`,
+        count: tier.totalCustomers,
+        growth: Math.round(tier.growthPercentage),
+        type: tierInfo.type,
+        tierName: tier.name, // Keep original name for filtering
+      };
+    });
+  }, [data]);
+
   return {
     metrics,
     statusData,
     typeData,
-    scores,
     categories,
     remarketing,
+    tierData,
     // Derived data
     totalCustomers,
     totalRevenue,

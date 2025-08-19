@@ -10,7 +10,9 @@ import TitleWithDescription from '@/components/design/title-with-description';
 import { ModalCustomer } from '@/components/modal/customers/modal-customer';
 import { ModalCustomerTier } from '@/components/modal/customers/modal-customer-tier';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
-import { aiSuggestions, tierData } from '@/configs/fake-data/customers-analytics-data';
+import { aiSuggestions } from '@/configs/fake-data/customers-analytics-data';
+import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analytics-real';
+import { useCustomerFilters } from '@/hooks/customers/use-customer-filters';
 import { useCustomerModals } from '@/hooks/customers/use-customer-modals';
 import { exportToExcel } from '@/utils/exportToExcel';
 import { useRef, useState } from 'react';
@@ -18,6 +20,8 @@ import * as XLSX from 'xlsx';
 
 const CustomersPage = () => {
   const { customerModal, tierModal } = useCustomerModals();
+  const { tierData } = useCustomerAnalyticsReal();
+  const { filters, updateFilter } = useCustomerFilters();
   const [refreshKey, setRefreshKey] = useState(0);
   const [customerCount, setCustomerCount] = useState<number>(0);
 
@@ -30,6 +34,13 @@ const CustomersPage = () => {
 
   const handleDataLoaded = (count: number) => {
     setCustomerCount(count);
+  };
+
+  const handleTierClick = (tierName: string) => {
+    // Toggle tier filter - if same tier is clicked, clear filter
+    const newTierValue = filters.tier === tierName ? '' : tierName;
+    updateFilter('tier', newTierValue);
+    updateFilter('page', 1); // Reset to first page when filtering
   };
 
   const handleExportExcel = () => {
@@ -82,6 +93,8 @@ const CustomersPage = () => {
       <CustomerTierSection
         tierData={tierData}
         onOpenTierModal={tierModal.onOpen}
+        activeTier={filters.tier}
+        onTierClick={handleTierClick}
       />
 
       <AISuggestionsSection
@@ -106,6 +119,8 @@ const CustomersPage = () => {
             refreshTrigger={refreshKey}
             exportDataRef={exportDataRef}
             onDataLoaded={handleDataLoaded}
+            filters={filters}
+            updateFilter={updateFilter}
           />
         </TabsContent>
 
