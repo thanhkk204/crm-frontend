@@ -1,7 +1,7 @@
+/* eslint-disable style/indent */
 'use client';
 
 import type { OrderState, PaymentMethod } from '@/types/order';
-import { DatePickerField } from '@/components/custom-fields/date-picker-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
@@ -14,13 +14,11 @@ import { useOrderData } from '@/hooks/order/use-order-data';
 import { orderSubmission } from '@/hooks/order/use-order-submission';
 import { ORDER_STATE_LABELS, PAYMENT_METHOD_LABELS } from '@/types/order';
 import { useFormik } from 'formik';
-import { Plus, Zap } from 'lucide-react';
+import { Plus, Trash2, Zap } from 'lucide-react';
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
-import OrderSummary from './order-summary';
-import SelectedProductsList from './selected-products-list';
 
 type OrderModalProps = {
   open: boolean;
@@ -45,8 +43,10 @@ type OrderFormValues = {
   status: string;
   paymentMethod: string;
   orderNote: string;
-  dueDate: Date;
+  dueDate: Date | string;
   discount: number;
+  discountType: 'amount' | 'percent';
+  tags: string[];
   selectedProduct: string;
   productVariant: string;
   quantity: number;
@@ -56,13 +56,21 @@ type OrderFormValues = {
 
 export default function OrderCreationModal({ open, onOpenChange }: OrderModalProps) {
   const { customers, products, loading, getSuggestedProducts } = useOrderData();
+  const [suggestedProductsVisible, setSuggestedProductsVisible] = useState(true);
+
+  const toggleSuggestedProductsVisibility = () => {
+    setSuggestedProductsVisible(!suggestedProductsVisible);
+  };
+
   const initialValues: OrderFormValues = {
     customer: '',
     status: '',
     paymentMethod: '',
     orderNote: '',
-    dueDate: new Date(),
+    dueDate: '',
     discount: 0,
+    discountType: 'amount',
+    tags: [],
     selectedProduct: '',
     productVariant: '',
     quantity: 1,
@@ -75,8 +83,10 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
     status: z.string().min(1, 'Vui lòng chọn trạng thái'),
     paymentMethod: z.string().min(1, 'Vui lòng chọn phương thức thanh toán'),
     orderNote: z.string().max(1000, 'Ghi chú quá dài').optional(),
-    dueDate: z.date(),
+    dueDate: z.union([z.date(), z.string()]).optional(),
     discount: z.number().min(0, 'Giảm giá không hợp lệ').optional(),
+    discountType: z.enum(['amount', 'percent']).optional(),
+    tags: z.array(z.string()).optional(),
     selectedProduct: z.string().optional(),
     productVariant: z.string().optional(),
     quantity: z.number().min(1).optional(),
@@ -147,6 +157,43 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
     }
     return getSuggestedProducts();
   }, [selectedCustomer, getSuggestedProducts]);
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+  };
+
+  const availableTags = ['Ưu tiên', 'Giao gấp', 'Khách VIP', 'Hóa đơn đỏ'];
+
+  const toggleTag = (tag: string) => {
+    const currentTags = formik.values.tags;
+    if (currentTags.includes(tag)) {
+      formik.setFieldValue('tags', currentTags.filter(t => t !== tag));
+    } else {
+      formik.setFieldValue('tags', [...currentTags, tag]);
+    }
+  };
+
+  const totals = useMemo(() => {
+    const subtotal = formik.values.selectedItems.reduce((sum, item) => sum + item.total, 0);
+
+    let discountAmount = 0;
+    if (formik.values.discountType === 'percent') {
+      discountAmount = (subtotal * (formik.values.discount || 0)) / 100;
+    } else {
+      discountAmount = formik.values.discount || 0;
+    }
+
+    const totalAfterDiscount = subtotal - discountAmount;
+    const tax = totalAfterDiscount * 0.1; // 10% VAT
+    const total = totalAfterDiscount + tax;
+
+    return {
+      subtotal,
+      discountAmount,
+      tax,
+      total,
+    };
+  }, [formik.values.selectedItems, formik.values.discount, formik.values.discountType]);
 
   const handleAddSuggestion = useCallback((product: any, _type: 'upsell' | 'crosssell') => {
     // Assuming product has id, name, price.
@@ -271,13 +318,170 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
               </div>
             </div>
 
+            <div className="border border-gray-200 rounded-lg p-4">
+              <h3 className="text-lg font-medium text-gray-900 mb-4">Thêm sản phẩm</h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div>
+                  <Label className="block text-sm font-medium text-gray-700 mb-1">Sản phẩm</Label>
+                  <SelectField
+                    name="selectedProduct"
+                    formik={formik}
+                    options={products.map(product => ({
+                      value: product.id as string,
+                      label: `${product.name}`,
+                    }))}
+                    placeholder="Chọn sản phẩm"
+                    buttonProps={{
+                      className: 'w-full border border-gray-300 rounded px-3 py-2 text-sm h-10',
+                    }}
+                  />
+                </div>
+
+                {formik.values.selectedProduct && (() => {
+                  const selectedProduct = products.find(p => p.id === formik.values.selectedProduct);
+                  return selectedProduct?.variants && selectedProduct.variants.length > 0
+                    ? (
+                      <div>
+                        <Label className="block text-sm font-medium text-gray-700 mb-1">Biến thể</Label>
+                        <SelectField
+                          name="productVariant"
+                          formik={formik}
+                          options={(() => {
+                            const prod = products.find(p => p.id === formik.values.selectedProduct);
+                            return prod?.variants ? (prod.variants as any[]).map(v => ({ value: v.id, label: `${v.name} (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(v.price))})` })) : [];
+                          })()}
+                          placeholder={`Mặc định (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(selectedProduct.basePrice))})`}
+                          disabled={!formik.values.selectedProduct}
+                          buttonProps={{
+                            className: 'w-full border border-gray-300 rounded px-3 py-2 text-sm h-10',
+                          }}
+                        />
+                      </div>
+                    )
+                    : null;
+                })()}
+
+                <div>
+                  <Label className="block text-sm font-medium text-gray-700 mb-1">Số lượng</Label>
+                  <InputField
+                    id="quantity"
+                    name="quantity"
+                    type="number"
+                    min="1"
+                    label=""
+                    formik={formik}
+                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm h-10"
+                  />
+                </div>
+
+                <div className="flex items-end">
+                  <Button
+                    onClick={() => {
+                      const prod = products.find(p => p.id === formik.values.selectedProduct);
+                      if (!prod) {
+                        return;
+                      }
+                      const variant = (prod.variants as any[] | undefined)?.find(v => v.id === formik.values.productVariant);
+                      const price = variant ? Number(variant.price) : Number(prod.price);
+                      const newItem = {
+                        id: `${Date.now()}`,
+                        productId: prod.id,
+                        variantId: variant?.id || '',
+                        name: prod.name as string,
+                        variantName: variant?.name as string || '',
+                        price,
+                        quantity: formik.values.quantity,
+                        total: price * formik.values.quantity,
+                        note: formik.values.productNote,
+                      };
+                      formik.setFieldValue('selectedItems', [...(formik.values.selectedItems || []), newItem]);
+                      // Reset fields
+                      formik.setFieldValue('selectedProduct', '');
+                      formik.setFieldValue('productVariant', '');
+                      formik.setFieldValue('quantity', 1);
+                      formik.setFieldValue('productNote', '');
+                    }}
+                    disabled={!formik.values.selectedProduct}
+                    className="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-sm h-10"
+                  >
+                    <Plus className="w-4 h-4 inline mr-1" />
+                    Thêm
+                  </Button>
+                </div>
+              </div>
+
+              {formik.values.selectedProduct && (
+                <div className="mb-4">
+                  <Label className="block text-sm font-medium text-gray-700 mb-1">Ghi chú cho sản phẩm</Label>
+                  <InputField
+                    type="text"
+                    name="productNote"
+                    formik={formik}
+                    placeholder="Ví dụ: Khách yêu cầu tư vấn online"
+                    className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Selected Products List */}
+            {formik.values.selectedItems && formik.values.selectedItems.length > 0 && (
+              <div className="border border-gray-200 rounded-lg p-4">
+                <h3 className="text-lg font-medium text-gray-900 mb-4">Sản phẩm đã chọn</h3>
+
+                <div className="space-y-3">
+                  {formik.values.selectedItems.map(item => (
+                    <div key={item.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div className="flex-1">
+                        <div className="font-medium text-gray-900">
+                          {item.name}
+                          {item.variantName && (
+                            <span className="text-sm text-gray-600">
+                              &nbsp;-
+                              {item.variantName}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-sm text-gray-600">
+                          {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(item.price))}
+                          &nbsp;x
+                          {item.quantity}
+                          &nbsp;=
+                          {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(item.total))}
+                        </div>
+                        {item.note && (
+                          <div className="text-sm text-blue-600">
+                            📝
+                            {item.note}
+                          </div>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const updated = formik.values.selectedItems.filter(item2 => item2.id !== item.id);
+                          formik.setFieldValue('selectedItems', updated);
+                        }}
+                        className="p-1 text-red-500 hover:text-red-700"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Suggested Products */}
-            {suggestedProducts.length > 0 && (
+            {suggestedProducts.length > 0 && suggestedProductsVisible && (
               <div className="border border-blue-200 rounded-lg p-4 bg-blue-50">
-                <h3 className="text-lg font-medium text-blue-900 mb-4">
-                  <Zap className="w-5 h-5 inline mr-2" />
-                  Đề xuất sản phẩm
-                </h3>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-medium text-blue-900">
+                    <Zap className="w-5 h-5 inline mr-2" />
+                    Đề xuất sản phẩm
+                  </h3>
+                </div>
 
                 {/* Placeholder for Upsell */}
                 <div className="mb-4">
@@ -302,201 +506,177 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                     ))}
                   </div>
                 </div>
-
-                {/* Placeholder for Cross-sell - if data structure changes, this can be populated */}
-                {/* {suggestedProducts.length > 0 && ( // Example if cross-sell data was available */}
-                {/*   <div> */}
-                {/*     <h4 className="font-medium text-blue-800 mb-2">Sản phẩm bổ sung (Cross-sell)</h4> */}
-                {/*     <div className="grid grid-cols-1 md:grid-cols-2 gap-3"> */}
-                {/*       {suggestedProducts.map(product => ( // Replace with actual cross-sell products */}
-                {/*         <div key={product.id as string} className="flex items-center justify-between p-3 bg-white rounded border"> */}
-                {/*           <div> */}
-                {/*             <div className="font-medium text-gray-900">{product.name as string}</div> */}
-                {/*             <div className="text-sm text-gray-600"> */}
-                {/*               {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(product.price))} */}
-                {/*             </div> */}
-                {/*           </div> */}
-                {/*           <button */}
-                {/*             onClick={() => handleAddSuggestion(product, 'crosssell')} */}
-                {/*             className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700" */}
-                {/*           > */}
-                {/*             Thêm */}
-                {/*           </button> */}
-                {/*         </div> */}
-                {/*       ))} */}
-                {/*     </div> */}
-                {/*   </div> */}
-                {/* )} */}
+                <button type="button" onClick={toggleSuggestedProductsVisibility} className="text-blue-800 text-sm block text-center cursor-pointer w-full">
+                  Ẩn đề xuất
+                </button>
+              </div>
+            )}
+            {suggestedProducts.length > 0 && !suggestedProductsVisible && (
+              <div className="flex justify-end">
+                <button type="button" onClick={toggleSuggestedProductsVisibility} className="text-blue-800 text-sm block text-right cursor-pointer">
+                  Hiện đề xuất
+                </button>
               </div>
             )}
 
-            {/* Add Products Section */}
-            <div className="space-y-4">
-              <Label className="text-base font-medium">Thêm sản phẩm</Label>
+            {/* Discount and Totals */}
+            {formik.values.selectedItems.length > 0 && (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  {/* Discount */}
+                  <div className="border border-gray-200 rounded-lg p-4">
+                    <h3 className="text-lg font-medium text-gray-900 mb-3">Giảm giá</h3>
+                    <div className="flex items-center space-x-3">
+                      <InputField
+                        type="number"
+                        min="0"
+                        name="discount"
+                        formik={formik}
+                        className="flex-1 border border-gray-300 rounded px-3 py-2 text-sm h-10"
+                        placeholder="0"
+                      />
+                      <SelectField
+                        name="discountType"
+                        formik={formik}
+                        options={[
+                          { value: 'amount', label: 'VNĐ' },
+                          { value: 'percent', label: '%' },
+                        ]}
+                        buttonProps={{
+                          className: 'border border-gray-300 rounded px-3 py-2 text-sm h-10',
+                        }}
+                      />
+                    </div>
+                    {formik.values.discount > 0 && (
+                      <div className="mt-2 text-sm text-green-600">
+                        Giảm:
+                        {' '}
+                        {formatCurrency(totals.discountAmount)}
+                      </div>
+                    )}
+                  </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-                <div className="space-y-2">
-                  <Label htmlFor="product" className="text-sm">Sản phẩm</Label>
-                  <SelectField
-                    name="selectedProduct"
-                    formik={formik}
-                    options={products.map(p => ({ value: p.id as string, label: p.name as string }))}
-                    placeholder="Chọn sản phẩm"
-                  // Không dùng onChange, rely on Formik default
-                  />
+                  {/* Notes */}
+                  <div>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Ghi chú đơn hàng
+                    </Label>
+                    <Textarea
+                      value={formik.values.orderNote}
+                      onChange={e => formik.setFieldValue('orderNote', e.target.value)}
+                      rows={3}
+                      placeholder="Ví dụ: Gửi hợp đồng qua Zalo, Khách cần hóa đơn gấp"
+                      className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+                      maxLength={500}
+                    />
+                    <div className="mt-1 text-xs text-gray-500">
+                      {formik.values.orderNote.length}
+                      /500 ký tự
+                    </div>
+                  </div>
+
+                  {/* Tags */}
+                  <div>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Nhãn
+                    </Label>
+                    <div className="flex flex-wrap gap-2">
+                      {availableTags.map(tag => (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => toggleTag(tag)}
+                          className={`px-3 py-1 rounded text-sm border ${formik.values.tags.includes(tag)
+                            ? 'bg-blue-100 border-blue-300 text-blue-800'
+                            : 'bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200'
+                            }`}
+                        >
+                          {tag}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Deadline */}
+                  <div>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Thời hạn thanh toán
+                    </Label>
+                    <InputField
+                      type="datetime-local"
+                      name="dueDate"
+                      formik={formik}
+                      className="w-full border border-gray-300 rounded px-3 py-2 text-sm h-10"
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="variant" className="text-sm">Biến thể</Label>
-                  <SelectField
-                    name="productVariant"
-                    formik={formik}
-                    options={(() => {
-                      const prod = products.find(p => p.id === formik.values.selectedProduct);
-                      return prod?.variants ? (prod.variants as any[]).map(v => ({ value: v.id, label: v.name })) : [];
-                    })()}
-                    placeholder="Chọn biến thể"
-                    disabled={!formik.values.selectedProduct}
-                  />
+
+                {/* Order Summary */}
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <h3 className="text-lg font-medium text-gray-900 mb-4">Tổng kết đơn hàng</h3>
+
+                  <div className="space-y-3">
+                    <div className="flex justify-between text-sm">
+                      <span>Tạm tính:</span>
+                      <span>{formatCurrency(totals.subtotal)}</span>
+                    </div>
+
+                    {totals.discountAmount > 0 && (
+                      <div className="flex justify-between text-sm text-green-600">
+                        <span>Giảm giá:</span>
+                        <span>
+                          -
+                          {formatCurrency(totals.discountAmount)}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex justify-between text-sm">
+                      <span>Thuế VAT (10%):</span>
+                      <span>{formatCurrency(totals.tax)}</span>
+                    </div>
+
+                    <div className="border-t border-gray-200 pt-3">
+                      <div className="flex justify-between text-lg font-semibold">
+                        <span>Tổng cộng:</span>
+                        <span className="text-blue-600">{formatCurrency(totals.total)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 text-xs text-gray-500">
+                    <div>Mã đơn sẽ được tự động tạo khi lưu</div>
+                    <div>Người tạo: Nguyễn Sales Manager</div>
+                    <div>
+                      Thời gian:
+                      {new Date().toLocaleString('vi-VN')}
+                    </div>
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="quantity" className="text-sm">Số lượng</Label>
-                  <InputField
-                    id="quantity"
-                    name="quantity"
-                    type="number"
-                    value={formik.values.quantity}
-                    onChange={e => formik.setFieldValue('quantity', Number(e.target.value))}
-                    min="1"
-                    label=""
-                    formik={formik}
-                  />
-                </div>
-                <div className="space-y-2 col-span-1 md:col-span-3">
-                  <Label htmlFor="product-note" className="text-sm">Ghi chú cho sản phẩm</Label>
-                  <Textarea
-                    id="product-note"
-                    value={formik.values.productNote}
-                    onChange={e => formik.setFieldValue('productNote', e.target.value)}
-                    placeholder="Ví dụ: Khách yêu cầu tư vấn online"
-                  />
-                </div>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    const prod = products.find(p => p.id === formik.values.selectedProduct);
-                    if (!prod) {
-                      return;
-                    }
-                    const variant = (prod.variants as any[] | undefined)?.find(v => v.id === formik.values.productVariant);
-                    const price = variant ? Number(variant.price) : Number(prod.price);
-                    const newItem = {
-                      id: `${Date.now()}`,
-                      productId: prod.id,
-                      variantId: variant?.id || '',
-                      name: prod.name as string,
-                      variantName: variant?.name as string || '',
-                      price,
-                      quantity: formik.values.quantity,
-                      total: price * formik.values.quantity,
-                      note: formik.values.productNote,
-                    };
-                    formik.setFieldValue('selectedItems', [...(formik.values.selectedItems || []), newItem]);
-                    // Reset fields
-                    formik.setFieldValue('selectedProduct', '');
-                    formik.setFieldValue('productVariant', '');
-                    formik.setFieldValue('quantity', 1);
-                    formik.setFieldValue('productNote', '');
-                  }}
-                  className="bg-gray-200 hover:bg-gray-300 col-span-1 md:col-span-3"
-                  disabled={!formik.values.selectedProduct}
-                >
-                  <Plus className="h-4 w-4 mr-1" />
-                  Thêm
-                </Button>
               </div>
-
-              {/* Selected Products List */}
-              {formik.values.selectedItems && formik.values.selectedItems.length > 0 && (
-                <SelectedProductsList
-                  items={formik.values.selectedItems}
-                  onUpdateQuantity={(itemId, newQuantity) => {
-                    const updated = formik.values.selectedItems.map(item =>
-                      item.id === itemId ? { ...item, quantity: newQuantity, total: newQuantity * item.price } : item,
-                    );
-                    formik.setFieldValue('selectedItems', updated);
-                  }}
-                  onRemoveItem={(itemId) => {
-                    const updated = formik.values.selectedItems.filter(item => item.id !== itemId);
-                    formik.setFieldValue('selectedItems', updated);
-                  }}
-                  totalAmount={formik.values.selectedItems.reduce((sum, item) => sum + item.total, 0)}
-                />
-              )}
-            </div>
-
-            {/* Additional Fields */}
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="due-date">Thời hạn thanh toán</Label>
-                <DatePickerField
-                  selected={formik.values.dueDate ? new Date(formik.values.dueDate) : new Date()}
-                  onSelect={date => formik.setFieldValue('dueDate', date ?? '')}
-                  mode="single"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="discount">Giảm giá</Label>
-                <InputField
-                  id="discount"
-                  name="discount"
-                  type="number"
-                  label=""
-                  formik={formik}
-                  min="0"
-                />
-              </div>
-            </div>
-
-            {/* Order Note */}
-            <div className="space-y-2">
-              <Label htmlFor="order-note" className="text-sm">
-                Ghi chú đơn hàng
-              </Label>
-              <Textarea
-                id="order-note"
-                value={formik.values.orderNote}
-                onChange={e => formik.setFieldValue('orderNote', e.target.value)}
-                placeholder="Nhập ghi chú cho đơn hàng"
-              />
-            </div>
-
-            {/* Order Summary */}
-            <OrderSummary
-              subtotal={formik.values.selectedItems ? formik.values.selectedItems.reduce((sum, item) => sum + item.total, 0) : 0}
-              discount={formik.values.discount}
-            />
-
-            {/* Quick Order Info */}
-            <div className="text-sm text-gray-600 pt-4">Tạo đơn nhanh từ tin nhắn Zalo/Facebook</div>
+            )}
           </div>
         </DialogBody>
         <DialogFooter>
           {/* Action Buttons */}
-          <form onSubmit={formik.handleSubmit}>
-            <div className="flex justify-end space-x-3">
-              <Button variant="outline" type="button" onClick={() => handleCancel(formik)}>
-                Hủy
-              </Button>
-              <Button variant="outline" type="button" onClick={() => handleSaveDraft(formik)}>
-                Lưu nháp
-              </Button>
-              <Button
-                type="submit"
-                className="bg-blue-600 hover:bg-blue-700"
-                disabled={!formik.values.customer || !formik.values.selectedItems || formik.values.selectedItems.length === 0}
-              >
-                Tạo đơn hàng
-              </Button>
+          <form onSubmit={formik.handleSubmit} className="w-full">
+            <div className="flex justify-between items-center w-full">
+              <p className="text-sm flex-1 text-left block">Tạo đơn nhanh từ tin nhắn Zalo/Facebook</p>
+              <div className="flex justify-end space-x-3">
+                <Button variant="outline" type="button" onClick={() => handleCancel(formik)}>
+                  Hủy
+                </Button>
+                <Button variant="outline" type="button" onClick={() => handleSaveDraft(formik)}>
+                  Lưu nháp
+                </Button>
+                <Button
+                  type="submit"
+                  className="bg-blue-600 hover:bg-blue-700"
+                  disabled={!formik.values.customer || !formik.values.selectedItems || formik.values.selectedItems.length === 0 || formik.isSubmitting}
+                >
+                  {formik.isSubmitting ? 'Đang xử lý...' : 'Tạo đơn hàng'}
+                </Button>
+              </div>
             </div>
           </form>
         </DialogFooter>

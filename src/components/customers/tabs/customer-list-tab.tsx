@@ -2,6 +2,8 @@
 import type { CustomerTableActions } from '@/configs/columns/customer-table-columns';
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import type { IOptionSelect } from '@/types/fields';
+import type { ExcelColumn } from '@/utils/exportToExcel';
+import type { RefObject } from 'react';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -9,24 +11,21 @@ import { InputFilter } from '@/components/custom-fields/text-field/input-filter'
 import { ColumnToggleDropdown } from '@/components/customers/column-toggle-dropdown';
 import CustomerDetailModal from '@/components/customers/customer-detail-modal';
 import TitleWithDescription from '@/components/design/title-with-description';
-import { ModalCustomer } from '@/components/modal/customers/modal-customer';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import { createCustomerTableColumns } from '@/configs/columns/customer-table-columns';
-import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { CustomerBehaviorType, PersonState, useFindManyProductQuery } from '@/generated/graphql';
 import { useCustomerData } from '@/hooks/customers/use-customer-data';
 import { useCustomerFilters } from '@/hooks/customers/use-customer-filters';
-import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
-import { GET_CUSTOMERS_TIER_CONFIG } from '@/services/graphql/customers/queries/get-customers-tier-config';
-import { CoreObjectNameSingular } from '@/types/graphql';
 
-import { useMutation, useQuery } from '@apollo/client';
+import { GET_CUSTOMERS_TIER_CONFIG } from '@/services/graphql/customers/queries/get-customers-tier-config';
+import { useQuery } from '@apollo/client';
 import { format as formatDate } from 'date-fns';
 import { debounce } from 'lodash-es';
 import { Loader2 } from 'lucide-react';
+
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -62,7 +61,13 @@ const behaviorOptions: IOptionSelect[] = [
   { label: 'Khách hàng rời bỏ', value: CustomerBehaviorType.CHURNED_CUSTOMER },
 ];
 
-export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number }) => {
+type CustomerListTabProps = {
+  refreshTrigger?: number;
+  exportDataRef?: RefObject<{ customers: any[]; columns: ExcelColumn[] } | null>;
+  onDataLoaded?: (totalCount: number) => void; // New prop to pass totalCount
+};
+
+export const CustomerListTab = ({ refreshTrigger, exportDataRef, onDataLoaded }: CustomerListTabProps) => {
   const { filters, updateFilter } = useCustomerFilters();
   const { customers, loading, error, totalCount, fetchCustomers } = useCustomerData(filters);
   const [searchInput, setSearchInput] = useState(filters.search);
@@ -105,14 +110,7 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
   // Modal state
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerDisplayData | undefined>();
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [customerToEdit, setCustomerToEdit] = useState<CustomerDisplayData | undefined>();
 
-  // Delete functionality
-  const { showConfirmModal } = useConfirmModal();
-  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({
-    objectNameSingular: CoreObjectNameSingular.Person,
-  });
   // Load products for product filter
   const { data: productsData, loading: loadingProducts, refetch: refetchProducts } = useFindManyProductQuery({
     variables: { productFilterInput: {} },
@@ -122,8 +120,6 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
     () => (productsData?._findManyProduct ?? []).map(p => ({ label: p.name, value: p.id })),
     [productsData],
   );
-
-  const [mutateDeleteRecord] = useMutation(deleteOneRecordMutation);
 
   // Load tier configs and map to options (dynamic tier filter)
   const { data: tierData } = useQuery(GET_CUSTOMERS_TIER_CONFIG, {
@@ -139,6 +135,13 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
   useEffect(() => {
     fetchCustomers();
   }, [fetchCustomers]);
+
+  // Pass totalCount to parent when data is loaded
+  useEffect(() => {
+    if (!loading && !error && onDataLoaded) {
+      onDataLoaded(totalCount);
+    }
+  }, [loading, error, totalCount, onDataLoaded]);
 
   // Refresh when refreshTrigger changes (from parent component after creating customer)
   useEffect(() => {
@@ -170,58 +173,28 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
     setIsDetailModalOpen(true);
   }, []);
 
-  const handleEditCustomer = useCallback((customer: CustomerDisplayData) => {
-    setCustomerToEdit(customer);
-    setIsEditModalOpen(true);
+  const handleCallCustomer = useCallback((phone: string) => {
+    if (phone) {
+      window.open(`tel:${phone}`);
+    } else {
+      toast.info('Khách hàng này chưa có số điện thoại.');
+    }
   }, []);
 
-  const handleDeleteCustomer = useCallback((customer: CustomerDisplayData) => {
-    const customerName = `${customer.firstName || ''} ${customer.lastName || ''}`.trim() || 'khách hàng này';
-
-    showConfirmModal({
-      title: 'Xác nhận xóa khách hàng',
-      body: `Bạn có chắc chắn muốn xóa ${customerName}? Hành động này không thể hoàn tác.`,
-      onSubmit(stopFetching) {
-        mutateDeleteRecord({
-          variables: {
-            idToDelete: customer.id,
-          },
-        }).then(() => {
-          toast.success('Xóa khách hàng thành công');
-          fetchCustomers(); // Refresh data
-          stopFetching();
-        }).catch((error) => {
-          toast.error('Có lỗi xảy ra khi xóa khách hàng');
-          console.error('Delete customer error:', error);
-          stopFetching();
-        });
-      },
-    });
-  }, [showConfirmModal, mutateDeleteRecord, fetchCustomers]);
-
-  const handleViewOrders = useCallback((customer: CustomerDisplayData) => {
-    // TODO: Implement view orders functionality
-    console.warn('customer', customer);
-  }, []);
-
-  // Handle callbacks for modal actions
-  const handleEditSuccess = useCallback(() => {
-    fetchCustomers(); // Refresh data after edit
-    setIsEditModalOpen(false);
-    setCustomerToEdit(undefined);
-  }, [fetchCustomers]);
-
-  const handleEditClose = useCallback(() => {
-    setIsEditModalOpen(false);
-    setCustomerToEdit(undefined);
+  const handleMailCustomer = useCallback((email: string) => {
+    if (email) {
+      window.open(`mailto:${email}`);
+    } else {
+      toast.info('Khách hàng này chưa có email.');
+    }
   }, []);
 
   // Table actions
   const tableActions: CustomerTableActions = useMemo(() => ({
     onView: handleViewCustomer,
-    onEdit: handleEditCustomer,
-    onDelete: handleDeleteCustomer,
-  }), [handleViewCustomer, handleEditCustomer, handleDeleteCustomer]);
+    onCall: handleCallCustomer,
+    onMail: handleMailCustomer,
+  }), [handleViewCustomer, handleCallCustomer, handleMailCustomer]);
 
   // Create columns with actions and filter by visibility
   const customerTableColumns = useMemo(() => {
@@ -236,6 +209,24 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
       return visibleColumns[column.key as keyof typeof visibleColumns];
     });
   }, [tableActions, visibleColumns]);
+
+  // Cập nhật exportDataRef mỗi lần dữ liệu thay đổi
+  React.useEffect(() => {
+    if (exportDataRef) {
+      const columns: ExcelColumn[] = [
+        { key: 'fullName', label: 'Họ tên' },
+        { key: 'phone', label: 'Điện thoại' },
+        { key: 'company', label: 'Công ty' },
+        { key: 'tier', label: 'Hạng' },
+        { key: 'behavior', label: 'Hành vi' },
+        { key: 'status', label: 'Trạng thái' },
+        { key: 'revenue', label: 'Doanh thu' },
+        { key: 'lastOrder', label: 'Đơn hàng cuối' },
+        { key: 'lifetime', label: 'Thời gian KH' },
+      ];
+      exportDataRef.current = { customers, columns };
+    }
+  }, [customers, exportDataRef]);
 
   // Refetch when other filters change (except search handled by debounce)
   useEffect(() => {
@@ -515,12 +506,15 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
 
       <Card className="rounded-lg p-4 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <TitleWithDescription
-            title={`Danh sách khách hàng (${totalCount || 0})`}
-            headingLevel="h3"
-            classNameHeader="[&>h3]:text-base [&>h3]:mb-0"
-            className="mb-0"
-          />
+          <div className="flex items-center gap-2">
+            <TitleWithDescription
+              title={`Danh sách khách hàng (${totalCount || 0})`}
+              headingLevel="h3"
+              classNameHeader="[&>h3]:text-base [&>h3]:mb-0"
+              className="mb-0"
+            />
+
+          </div>
           <React.Suspense fallback={<div className="h-9 w-32 bg-gray-100 rounded animate-pulse" />}>
             <ColumnToggleDropdown
               columns={columnData}
@@ -628,18 +622,6 @@ export const CustomerListTab = ({ refreshTrigger }: { refreshTrigger?: number })
         open={isDetailModalOpen}
         onOpenChange={setIsDetailModalOpen}
         customer={selectedCustomer}
-        onEdit={handleEditCustomer}
-        onDelete={handleDeleteCustomer}
-        onViewOrders={handleViewOrders}
-      />
-
-      {/* Customer Edit Modal */}
-      <ModalCustomer
-        open={isEditModalOpen}
-        onClose={handleEditClose}
-        onSuccess={handleEditSuccess}
-        customer={customerToEdit}
-        isEdit={true}
       />
     </div>
   );

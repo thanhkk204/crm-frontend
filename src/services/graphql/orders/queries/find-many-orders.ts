@@ -11,6 +11,15 @@ query findManyOrder($filter: OrderFilterInput, $limit: Int, $orderBy: [OrderOrde
     }
     edges {
       node {
+        histories {
+          edges {
+            node {
+              type
+              note
+              id
+            }
+          }
+        }
         orderNumber
         orderDate
         totalAmount

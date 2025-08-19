@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import type { Column } from 'react-data-grid';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/shadcn-ui/avatar';
@@ -6,13 +7,14 @@ import { Button } from '@/components/shadcn-ui/button';
 
 import { CustomerBehaviorType } from '@/generated/graphql';
 
-import { BsEye, BsPencil, BsTrash } from 'react-icons/bs';
+import { BsEye, BsFillTelephoneFill } from 'react-icons/bs';
+import { FiMail } from 'react-icons/fi';
 
 // Type for action handlers
 export type CustomerTableActions = {
   onView?: (customer: CustomerDisplayData) => void;
-  onEdit?: (customer: CustomerDisplayData) => void;
-  onDelete?: (customer: CustomerDisplayData) => void;
+  onCall?: (phone: string) => void;
+  onMail?: (email: string) => void;
 };
 
 // Helper function to get tier color
@@ -77,8 +79,8 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
           <Avatar className="h-8 w-8">
             {row.avatarUrl
               ? (
-                  <AvatarImage src={row.avatarUrl} alt={row.fullName} />
-                )
+                <AvatarImage src={row.avatarUrl} alt={row.fullName} />
+              )
               : null}
             <AvatarFallback className="bg-blue-100 text-blue-800 font-medium">
               {initials}
@@ -253,12 +255,15 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     name: 'Thao tác',
     width: 140,
     renderCell: ({ row }) => {
+      const phoneLink = row.phone ? `tel:${row.phone}` : '#';
+      const mailLink = row.email ? `mailto:${row.email}` : '#';
+
       return (
         <div className="flex items-center justify-center gap-1">
           <Button
             variant="ghost"
             size="icon"
-            className="p-1 h-8 w-8 hover:bg-blue-50 hover:text-blue-600"
+            className="p-1 h-8 w-8 bg-blue-500 text-white"
             onClick={() => actions.onView?.(row)}
             title="Xem chi tiết"
           >
@@ -267,20 +272,26 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
           <Button
             variant="ghost"
             size="icon"
-            className="p-1 h-8 w-8 hover:bg-yellow-50 hover:text-yellow-600"
-            onClick={() => actions.onEdit?.(row)}
-            title="Chỉnh sửa"
+            className="p-1 h-8 w-8 bg-green-500 text-white"
+            onClick={() => actions.onCall?.(row.phone || '')}
+            title="Gọi điện"
+            asChild // Render as a link
           >
-            <BsPencil size={14} />
+            <a href={phoneLink}>
+              <BsFillTelephoneFill size={14} />
+            </a>
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="p-1 h-8 w-8 hover:bg-red-50 hover:text-red-600"
-            onClick={() => actions.onDelete?.(row)}
-            title="Xóa"
+            className="p-1 h-8 w-8 bg-purple-500 text-white"
+            onClick={() => actions.onMail?.(row.email || '')}
+            title="Gửi email"
+            asChild // Render as a link
           >
-            <BsTrash size={14} />
+            <a href={mailLink}>
+              <FiMail size={14} />
+            </a>
           </Button>
         </div>
       );
