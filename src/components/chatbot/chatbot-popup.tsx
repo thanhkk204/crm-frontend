@@ -266,11 +266,11 @@ export function ChatbotPopup({
                   className="h-6 bg-gray-100 border hover:bg-gray-200"
                   onClick={() => setIsCollapse(prev => !prev)}
                 >
-                  {isCollapse ? 'Thu gọn' : 'Mở rộng'}
+                  {!isCollapse ? 'Thu gọn' : 'Mở rộng'}
                   {' '}
                   <IconChevronDown
                     size={18}
-                    className={cn('transition-all duration-75', isCollapse && 'rotate-180')}
+                    className={cn('transition-all duration-75', !isCollapse && 'rotate-180')}
                   />
                 </Button>
               </div>

@@ -31,6 +31,7 @@ const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMe
       rowClass={(row) => {
         return isBeforeDate(row?.node?.dueAt, new Date()) ? 'bg-[#fef2f2]' : '';
       }}
+      hiddenPagination
     />
   );
 };

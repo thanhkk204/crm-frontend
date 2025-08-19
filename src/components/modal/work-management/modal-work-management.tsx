@@ -34,30 +34,31 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
     initialValues: {
       title: '',
       assigneeId: '',
-      body: '',
+      bodyV2: { blocknote: '', markdown: '' },
     },
     onSubmit: (values, { resetForm }) => {
+      const callBack = () => {
+        resetForm();
+        onClose?.();
+        reset?.();
+        setCurrentStep(0);
+      };
+
       if (isUpdate) {
         handleUpdateRecord(data?.id, values, () => {
           toast.success('Chỉnh sửa công việc thành công');
-          resetForm();
-          onClose?.();
-          reset?.();
-          setCurrentStep(0);
+          callBack();
         });
         return;
       }
 
       createTask({
         variables: {
-          data: values,
+          data: { ...values, bodyV2: { ...(values?.bodyV2 ?? {}), blocknote: '' } },
         },
         onCompleted: () => {
           toast.success('Thêm công việc thành công');
-          resetForm();
-          onClose?.();
-          reset?.();
-          setCurrentStep(0);
+          callBack();
         },
       });
     },
@@ -92,7 +93,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
   useEffect(() => {
     if (data && open) {
       formik?.setValues({
-        body: data?.body ?? '',
+        bodyV2: data?.bodyV2?.markdown ?? '',
         title: data?.title ?? '',
         dueAt: data?.dueAt ?? '',
         note: data?.note ?? '',
@@ -122,7 +123,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
             <TextAreaField
               label="Mô tả"
               placeholder="Nhập mô tả chi tiết công việc (tối đa 1000 ký tự)"
-              name="body"
+              name="bodyV2.blocknote"
               required
               formik={formik}
             />
