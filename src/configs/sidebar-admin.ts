@@ -35,11 +35,11 @@ const configSidebar: ISidebar[] = [
     nameSingular: OBJECTS_HARD.TASKS,
   },
 
-  {
-    title: 'Quản lý leads',
-    icon: 'IconUsersGroup',
-    path: routerPath.leads,
-  },
+  // {
+  //   title: 'Quản lý leads',
+  //   icon: 'IconUsersGroup',
+  //   path: routerPath.leads,
+  // },
 
   {
     title: 'Báo cáo',

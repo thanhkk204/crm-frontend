@@ -13,6 +13,7 @@ import { cn } from '@/utils/cn';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
 import { IconAlertSquareRounded } from '@tabler/icons-react';
+import { optionsTaskPriority, optionsTaskStatus, optionsTaskType } from '../options/task';
 
 export const columnTableTask = ({
   handleDelete,
@@ -38,7 +39,16 @@ export const columnTableTask = ({
       name: 'Phân loại',
       key: 'type',
       renderCell: ({ row: { node: { type } } }) => {
-        return <BadgeUrgent className="w-fit">{type}</BadgeUrgent>;
+        const currentType = optionsTaskType?.find(opt => opt?.value === type);
+        return (
+          <BadgeUrgent
+            className="w-fit"
+            color={currentType?.color as any}
+            disableHover
+          >
+            {currentType?.label}
+          </BadgeUrgent>
+        );
       },
     },
 
@@ -86,8 +96,15 @@ export const columnTableTask = ({
       name: 'Ưu tiên',
       key: 'priority',
       renderCell: ({ row: { node: { priority } } }) => {
+        const currentPriority = optionsTaskPriority?.find(opt => opt?.value === priority);
         return (
-          <BadgeUrgent className="w-fit">{priority}</BadgeUrgent>
+          <BadgeUrgent
+            className="w-fit"
+            color={currentPriority?.color as any}
+            disableHover
+          >
+            {currentPriority?.label}
+          </BadgeUrgent>
         );
       },
     },
@@ -110,14 +127,16 @@ export const columnTableTask = ({
 
     {
       name: 'Trạng thái',
-      key: 'assignee22222222',
+      key: 'status',
       renderCell: ({ row: { node: { status } } }) => {
+        const currentType = optionsTaskStatus?.find(opt => opt?.value === status);
         return (
           <BadgeUrgent
             className="w-fit"
-            color="orange"
+            color={currentType?.color as any}
+            disableHover
           >
-            {status}
+            {currentType?.label}
           </BadgeUrgent>
         );
       },

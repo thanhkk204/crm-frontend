@@ -8,7 +8,8 @@ const ChatbotActionReport = () => {
     <LinkLanguage href={routerPath.reportManagement}>
       <BadgeUrgent
         color="green"
-        className="cursor-pointer"
+        className="cursor-pointer h-8 flex items-center justify-center"
+        rounded="sm"
       >
         Xem báo cáo
       </BadgeUrgent>

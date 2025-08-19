@@ -39,6 +39,7 @@ const RecentActivityCard: FC<RecentActivityCardProps> = ({ type, orderId, time, 
             {orderId}
             {' '}
             -
+            {' '}
             {time}
           </span>
         </div>

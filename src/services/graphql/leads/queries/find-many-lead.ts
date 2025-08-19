@@ -24,10 +24,7 @@ query FindManyLead($filter: LeadFilterInput) {
         avatarUrl
         position
         id
-<<<<<<< Updated upstream
         name
-=======
->>>>>>> Stashed changes
         description
         email
         jobTitle

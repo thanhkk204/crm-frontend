@@ -4,6 +4,7 @@ import ChatbotSetupPage from './components/chatbot-setup-page';
 import CompanyPage from './components/company-page';
 import HistoryPage from './components/history-page';
 import IntegrationPage from './components/integration-page';
+import LeadPage from './components/lead-page';
 import ProcessPage from './components/process-page';
 import SampleDataPage from './components/sample-data-page';
 import UiPage from './components/ui-page';
@@ -23,11 +24,12 @@ const SettingsNews = () => {
           {/* <TabsTrigger value="security">Bảo mật</TabsTrigger> */}
           <TabsTrigger value="ui">Giao diện</TabsTrigger>
           <TabsTrigger value="integration">Tích hợp</TabsTrigger>
-          <TabsTrigger value="chatbot-setup">Cấu hình chatbot</TabsTrigger>
           <TabsTrigger value="sample-data">Mẫu dữ liệu</TabsTrigger>
           {/* <TabsTrigger value="access">Truy cập</TabsTrigger> */}
           {/* <TabsTrigger value="activity">Hoạt động</TabsTrigger> */}
           <TabsTrigger value="history">Lịch sử</TabsTrigger>
+          <TabsTrigger value="chatbot-setup">Cấu hình chatbot</TabsTrigger>
+          <TabsTrigger value="lead">Leads</TabsTrigger>
         </TabsList>
 
         <TabsContent value="company">
@@ -54,9 +56,7 @@ const SettingsNews = () => {
         {/* <TabsContent value="role">
           <RolePage />
         </TabsContent> */}
-        <TabsContent value="chatbot-setup">
-          <ChatbotSetupPage />
-        </TabsContent>
+
         <TabsContent value="sample-data">
           <SampleDataPage />
         </TabsContent>
@@ -68,6 +68,13 @@ const SettingsNews = () => {
         </TabsContent> */}
         <TabsContent value="history">
           <HistoryPage />
+        </TabsContent>
+
+        <TabsContent value="chatbot-setup">
+          <ChatbotSetupPage />
+        </TabsContent>
+        <TabsContent value="lead">
+          <LeadPage />
         </TabsContent>
       </Tabs>
     </TitleWithDescription>

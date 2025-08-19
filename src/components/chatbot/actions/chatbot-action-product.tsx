@@ -8,7 +8,9 @@ const ChatbotActionProduct = () => {
     <LinkLanguage href={routerPath.settings}>
       <BadgeUrgent
         color="blue"
-        className="cursor-pointer"
+        className="cursor-pointer h-8 flex items-center justify-center "
+        rounded="sm"
+        disabled
       >
         Sản phẩm
       </BadgeUrgent>

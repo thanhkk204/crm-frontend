@@ -10,7 +10,7 @@ import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
 import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
-import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import {
   LeadPriorityEnum,
   LeadSource,
@@ -223,7 +223,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   }, [open, lead]);
 
   return (
-    <NonModalDialog open={open} onOpenChange={handleClose}>
+    <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -390,7 +390,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
           isUpdateText={!!lead}
         />
       </DialogContent>
-    </NonModalDialog>
+    </Dialog>
 
   );
 };

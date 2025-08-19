@@ -6,6 +6,7 @@ import TitleWithDescription from '@/components/design/title-with-description';
 import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-technology';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import SalesActivitiesKanban from '@/components/sales-activities/sales-activities-kanban';
+import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
@@ -37,6 +38,12 @@ const WorkList = () => {
         ...(configSearch?.priority) && {
           priority: {
             in: [configSearch?.priority as any],
+          },
+        },
+
+        ...(configSearch?.assigneeId) && {
+          assigneeId: {
+            in: [configSearch?.assigneeId as any],
           },
         },
       },
@@ -96,9 +103,16 @@ const WorkList = () => {
             onChangeSelected={(seleted) => {
               setConfigSearch(prev => ({ ...prev, priority: seleted as string }));
             }}
-            placeholder="Trung bình"
+            placeholder="Tất cả ưu tiên"
           />
-          <SelectField options={[]} placeholder="Tất cả nhân viên" />
+          <SelectScrollMembers
+            selected={configSearch?.assigneeId}
+            onChangeSelected={(seleted) => {
+              setConfigSearch(prev => ({ ...prev, assigneeId: seleted as string }));
+            }}
+            label=""
+            placeholder="Tất cả nhân viên"
+          />
           <Button className="!w-fit" onClick={() => handleForm(undefined)}>
             <IconPlus />
             Thêm mới

@@ -42,7 +42,7 @@ const Sidebar = () => {
 
   // Filter sidebar items based on isAdvanced property
   const filteredConfigSidebar = useMemo(() => {
-    return configSidebar.map((sidebarItem) => {
+    return [...configSidebar].map((sidebarItem) => {
       let childrenItems = sidebarItem?.children || [];
       const nameSingular = sidebarItem?.nameSingular ?? '';
       if (nameSingular) {

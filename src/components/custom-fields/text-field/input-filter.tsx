@@ -1,8 +1,11 @@
 'use client';
+import type { ChangeEvent } from 'react';
 import type { InputFieldProps } from './input-field';
+import { useInputDebounced } from '@/hooks/client/use-input-debounced';
 import { cn } from '@/utils/cn';
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useCallback } from 'react';
 import { InputField } from './input-field';
 
 type InputFilterProps = {
@@ -12,6 +15,17 @@ type InputFilterProps = {
 
 const InputFilter = ({ ref, onChangeValue, className, ...props }: InputFilterProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
   const t = useTranslations();
+
+  const { inputValue, handleChange } = useInputDebounced({
+    value: '',
+    onValueChange: onChangeValue,
+  });
+  const handleChangeValue = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => {
+      handleChange(e.target.value);
+    },
+    [handleChange],
+  );
 
   return (
     <InputField
@@ -23,8 +37,8 @@ const InputFilter = ({ ref, onChangeValue, className, ...props }: InputFilterPro
           className="text-muted-foreground absolute left-2 top-1/2 -translate-y-1/2"
         />
       )}
-      value={props.value}
-      onChange={e => onChangeValue?.(e.target.value)}
+      value={inputValue}
+      onChange={handleChangeValue}
       ref={ref}
       {...props}
     />

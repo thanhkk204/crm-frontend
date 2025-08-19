@@ -19,6 +19,10 @@ const badgeUrgentVariants = cva(
         purple: 'text-purple-600',
         blue: 'text-blue-600',
         gay: 'text-gray-600',
+        violet: 'text-violet-600',
+        teal: 'text-teal-600',
+        yellow: 'text-yellow-600',
+        pink: 'text-pink-600',
       },
       rounded: {
         'none': '',
@@ -60,7 +64,7 @@ export type BadgeUrgentProps = {
 } & VariantProps<typeof badgeUrgentVariants> &
   HTMLAttributes<HTMLDivElement>;
 
-const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant, color, className, rounded, disabled, children, classNameContent, opacity, disableHover, ...props }) => {
+const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant = 'outline', color, className, rounded, disabled, children, classNameContent, opacity, disableHover, ...props }) => {
   const isSolid = variant === 'solid';
   const isOutline = variant === 'outline';
   return (
@@ -70,9 +74,9 @@ const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant, color, className,
         cn(
           {
             'animate-pulse': isPulse,
-            'pointer-events-none': disabled,
+            'pointer-events-none opacity-50': disabled,
             'bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]': !disableHover && isSolid,
-            'hover:[&>*]:text-white hover:bg-current': !disableHover && isOutline,
+            'hover:bg-current': !disableHover && isOutline,
           },
           badgeUrgentVariants({ variant, color, rounded, className, opacity }),
         )
@@ -83,6 +87,7 @@ const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant, color, className,
         className={
           cn('flex items-center justify-center gap-1 px-2.5 py-0.5', classNameContent, {
             '!text-current': !!opacity && variant === 'solid',
+            'group-hover:text-white': !disableHover && isOutline,
           })
         }
       >

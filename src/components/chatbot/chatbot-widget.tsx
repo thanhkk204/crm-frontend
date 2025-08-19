@@ -21,22 +21,8 @@ export function ChatbotWidget() {
     } // Prevent interaction during closing animation
 
     setIsAnimating(true);
-
-    if (!isOpen) {
-      // Opening chat
-      setIsOpen(true);
-      setIsMinimized(false);
-      setUnreadCount(0);
-    } else if (isMinimized) {
-      // Expanding from minimized
-      setIsMinimized(false);
-      setUnreadCount(0);
-    } else {
-      // Minimizing
-      setIsMinimized(true);
-    }
-
-    // Reset animation state after transition
+    setIsOpen(prev => !prev);
+    setUnreadCount(0);
     setTimeout(() => setIsAnimating(false), 300);
   };
 
@@ -46,19 +32,7 @@ export function ChatbotWidget() {
     }
     // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setMounted(true);
-
-    // Add keyboard shortcut
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.key === 'q') {
-        e.preventDefault();
-        handleToggle();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [mounted]);
 
   const handleClose = async () => {
     if (isClosing) {
@@ -83,27 +57,6 @@ export function ChatbotWidget() {
         setIsAnimating(false);
       }, 200);
     }
-  };
-
-  const handleMinimize = () => {
-    if (isClosing) {
-      return;
-    }
-
-    setIsAnimating(true);
-    setIsMinimized(true);
-    setTimeout(() => setIsAnimating(false), 300);
-  };
-
-  const handleMaximize = () => {
-    if (isClosing) {
-      return;
-    }
-
-    setIsAnimating(true);
-    setIsMinimized(false);
-    setUnreadCount(0);
-    setTimeout(() => setIsAnimating(false), 300);
   };
 
   const handleNewMessage = () => {
@@ -136,8 +89,6 @@ export function ChatbotWidget() {
           isAnimating={isAnimating}
           isClosing={isClosing}
           onCloseAction={handleClose}
-          onMinimizeAction={handleMinimize}
-          onMaximizeAction={handleMaximize}
           onNewMessageAction={handleNewMessage}
           unreadCount={unreadCount}
         />

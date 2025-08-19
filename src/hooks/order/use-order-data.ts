@@ -12,7 +12,8 @@ export const useOrderData = () => {
   const { data: customerData, loading: customerLoading } = useGetCustomersQuery({
     variables: {
       filter: {
-        first: 100,
+        first: 1,
+        last: 60,
       },
     },
   });

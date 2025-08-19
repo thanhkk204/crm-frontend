@@ -13,13 +13,19 @@ import { useChatWithAgentMutation } from '@/generated/graphql';
 import { randomUUID } from '@/utils/clients/functions';
 import { getChatBotSessionId } from '@/utils/clients/session';
 import { cn } from '@/utils/cn';
+import { IconChevronDown } from '@tabler/icons-react';
 import { unionBy } from 'lodash-es';
-import { Bot, ChevronDown, Minimize2, Send, Sparkles, X } from 'lucide-react';
+import { Bot, Send, Sparkles, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ChatbotActionAddLead from './actions/chatbot-action-add-lead';
 import ChatbotActionAddTask from './actions/chatbot-action-add-task';
+import ChatbotActionContractAi from './actions/chatbot-action-contract-ai';
+import ChatbotActionLeadDistribution from './actions/chatbot-action-lead-distribution';
+import ChatbotActionMessage from './actions/chatbot-action-message';
 import ChatbotActionProduct from './actions/chatbot-action-product';
+import ChatbotActionRemind from './actions/chatbot-action-remind';
 import ChatbotActionReport from './actions/chatbot-action-report';
+import ChatbotActionSendOffers from './actions/chatbot-action-send-offers';
 import ChatbotMessage from './chatbot-message';
 import ChatbotTyping from './chatbot-typing';
 import ChatbotWrapper from './chatbot-wrapper';
@@ -30,8 +36,6 @@ type ChatbotPopupProps = {
   isAnimating: boolean;
   isClosing: boolean;
   onCloseAction: () => void;
-  onMinimizeAction: () => void;
-  onMaximizeAction: () => void;
   onNewMessageAction: () => void;
   unreadCount: number;
 };
@@ -41,8 +45,6 @@ export function ChatbotPopup({
   isAnimating,
   isClosing,
   onCloseAction,
-  onMinimizeAction,
-  onMaximizeAction,
   onNewMessageAction,
   unreadCount,
 }: ChatbotPopupProps) {
@@ -54,28 +56,13 @@ export function ChatbotPopup({
   const [chatWithAI, { loading }] = useChatWithAgentMutation();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [lastMessageCount, setLastMessageCount] = useState(1);
-  const [showContent, setShowContent] = useState(!isMinimized);
+  const [isCollapse, setIsCollapse] = useState(false);
 
   // State for messages and input, replacing useChat
   const [messages, setMessages] = useState<ChatResponseType[]>([]);
   const [input, setInput] = useState('');
 
   const isDisabled = !input || !agentId || loading;
-
-  // Handle content visibility with animation timing
-  useEffect(() => {
-    let timer: NodeJS.Timeout | undefined;
-    if (isMinimized || isClosing) {
-      timer = setTimeout(() => setShowContent(false), 0);
-    } else {
-      timer = setTimeout(() => setShowContent(true), 150);
-    }
-    return () => {
-      if (timer) {
-        clearTimeout(timer);
-      }
-    };
-  }, [isMinimized, isClosing]);
 
   // Set default agent when data is loaded
   useEffect(() => {
@@ -156,6 +143,18 @@ export function ChatbotPopup({
     });
   }, [isDisabled, chatWithAI, input, agentId, sessionId, handleSetMessage]);
 
+  useEffect(() => {
+    const keydownFuc = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.key === 'q') {
+        setIsCollapse(prev => !prev);
+      }
+    };
+    document.addEventListener('keydown', keydownFuc);
+    return () => {
+      document.removeEventListener('keydown', keydownFuc);
+    };
+  }, []);
+
   return (
     <ChatbotWrapper className="w-96 max-w-[calc(100vw-2rem)] z-40">
       <Card
@@ -164,7 +163,6 @@ export function ChatbotPopup({
           'transform transition-all duration-300 ease-out',
           !isClosing && 'animate-in slide-in-from-bottom-4 fade-in-0',
           isClosing && 'animate-out slide-out-to-bottom-4 fade-out-0',
-          isMinimized ? 'h-20 scale-95' : 'h-[37rem] scale-100',
           isAnimating && 'transition-all duration-300',
         )}
       >
@@ -176,7 +174,6 @@ export function ChatbotPopup({
             isMinimized && !isClosing && 'cursor-pointer hover:from-blue-600 hover:to-purple-700',
             isClosing && 'opacity-75',
           )}
-          onClick={isMinimized && !isClosing ? onMaximizeAction : undefined}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -217,31 +214,6 @@ export function ChatbotPopup({
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              {isMinimized && !isClosing && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onMaximizeAction();
-                  }}
-                  className="text-white hover:bg-white/20 h-8 w-8 p-0 animate-in zoom-in-50"
-                  type="button"
-                >
-                  <ChevronDown className="h-4 w-4 rotate-180" />
-                </Button>
-              )}
-              {!isMinimized && !isClosing && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={onMinimizeAction}
-                  className="text-white hover:bg-white/20 h-8 w-8 p-0"
-                  type="button"
-                >
-                  <Minimize2 className="h-4 w-4" />
-                </Button>
-              )}
               <Button
                 variant="ghost"
                 size="sm"
@@ -257,7 +229,7 @@ export function ChatbotPopup({
         </CardHeader>
 
         {/* Content with fade animation */}
-        {showContent && !isMinimized && !isClosing && (
+        {!isClosing && (
           <CardContent
             className={cn(
               'p-0 flex flex-col h-[calc(37rem-5rem)]',
@@ -286,12 +258,37 @@ export function ChatbotPopup({
             </ScrollArea>
 
             <div className="p-4 border-t bg-gray-50/80 backdrop-blur-sm animate-in fade-in-0 slide-in-from-bottom-2">
-              <p className="text-xs text-gray-500 mb-2">Hành động nhanh:</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex justify-between gap-5 items-center mb-2">
+                <p className="text-xs text-gray-500">Hành động nhanh:</p>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="h-6 bg-gray-100 border hover:bg-gray-200"
+                  onClick={() => setIsCollapse(prev => !prev)}
+                >
+                  {isCollapse ? 'Thu gọn' : 'Mở rộng'}
+                  {' '}
+                  <IconChevronDown
+                    size={18}
+                    className={cn('transition-all duration-75', isCollapse && 'rotate-180')}
+                  />
+                </Button>
+              </div>
+              <div
+                className={cn(
+                  'grid gap-2 transition-all duration-300 ease-in-out',
+                  isCollapse ? 'h-8 overflow-hidden grid-cols-2' : 'grid-cols-3',
+                )}
+              >
                 <ChatbotActionAddLead />
                 <ChatbotActionAddTask />
                 <ChatbotActionReport />
+                <ChatbotActionMessage />
+                <ChatbotActionRemind />
                 <ChatbotActionProduct />
+                <ChatbotActionContractAi />
+                <ChatbotActionLeadDistribution />
+                <ChatbotActionSendOffers />
               </div>
             </div>
 

@@ -197,7 +197,9 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
 
   return (
     <NonModalDialog open={open} onOpenChange={handleClose}>
-      <DialogContent>
+      <DialogContent
+        onInteractOutside={e => e.preventDefault()}
+      >
         <DialogHeader>
           <DialogTitle>
             {isUpdate ? 'Chỉnh sửa' : 'Tạo'}
