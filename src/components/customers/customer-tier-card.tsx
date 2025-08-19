@@ -12,6 +12,8 @@ type CustomerTierCardProps = {
   growth: number;
   type: 'diamond' | 'gold' | 'silver' | 'bronze' | 'new' | 'return';
   className?: string;
+  isActive?: boolean;
+  onClick?: () => void;
 };
 
 const tierConfig = {
@@ -71,15 +73,30 @@ const tierConfig = {
   },
 };
 
-export function CustomerTierCard({ title, count, growth, type, className }: CustomerTierCardProps) {
+export function CustomerTierCard({ title, count, growth, type, className, isActive, onClick }: CustomerTierCardProps) {
   const config = tierConfig[type];
 
   return (
-    <div className={cn(
-      'relative overflow-hidden transition-all duration-300 hover:shadow-lg group cursor-pointer rounded-lg border border-gray-200 min-w-0',
-      config.bgColor,
-      className,
-    )}
+    <div
+      className={cn(
+        'relative overflow-hidden transition-all duration-300 hover:shadow-lg group cursor-pointer rounded-lg border min-w-0',
+        config.bgColor,
+        isActive
+          ? 'border-blue-500 ring-2 ring-blue-200 shadow-lg'
+          : 'border-gray-200 hover:border-gray-300',
+        className,
+      )}
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick?.();
+        }
+      }}
+      aria-pressed={isActive}
+      aria-label={`Filter by ${title}`}
     >
       {/* Top border */}
       <div className={cn('absolute h-1 left-0 right-0 top-0', config.borderColor)}></div>

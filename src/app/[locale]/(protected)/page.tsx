@@ -128,7 +128,7 @@ export default function Dashboard() {
   };
 
   // Gọi API lấy dữ liệu dashboard
-  const [getDashboardMetrics, { data, loading }] = useGetDashboardMetricsLazyQuery();
+  const [getDashboardMetrics, { data }] = useGetDashboardMetricsLazyQuery();
   const [getTopPerformers, { data: topPerformersData }] = useGetTopPerformersWidgetsLazyQuery();
 
   useEffect(() => {
@@ -188,11 +188,6 @@ export default function Dashboard() {
   //     target: data?.getDashboardMetrics?.revenue?.formattedKpiAchievement || 0,
   //   },
   // ];
-
-  // Hiển thị trạng thái loading/error/data
-  if (loading) {
-    return <div>Đang tải dữ liệu...</div>;
-  }
 
   return (
     <TitleWithDescription

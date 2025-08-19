@@ -1,7 +1,7 @@
 'use client';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import { Badge } from '@/components/shadcn-ui/badge';
-import { Download, Plus, Target } from 'lucide-react';
+import { Download, Plus } from 'lucide-react';
 import { Button } from '../shadcn-ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../shadcn-ui/dropdown-menu';
 
@@ -13,7 +13,7 @@ type ActionButtonsProps = {
   recordCount?: number;
 };
 
-export function ActionButtons({ onExportExcel, onExportCSV, onRemarketingAction, onAddCustomerAction, recordCount }: ActionButtonsProps) {
+export function ActionButtons({ onExportExcel, onExportCSV, onAddCustomerAction, recordCount }: ActionButtonsProps) {
   return (
     <div className="hidden lg:flex items-center gap-3">
       <DropdownMenu>
@@ -37,16 +37,6 @@ export function ActionButtons({ onExportExcel, onExportCSV, onRemarketingAction,
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <ButtonCustom
-        variant="solid"
-        onClick={onRemarketingAction}
-        color="orange"
-      >
-        <Target className="w-4 h-4 mr-2" />
-        Remarketing
-        <Badge variant="secondary" className="ml-2 bg-orange-100 text-orange-700 hover:!bg-orange-100">8</Badge>
-      </ButtonCustom>
 
       <Button
         onClick={onAddCustomerAction}

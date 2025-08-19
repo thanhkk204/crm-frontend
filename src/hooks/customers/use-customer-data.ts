@@ -7,7 +7,7 @@ import {
 
   useGetCustomersLazyQuery,
 } from '@/generated/graphql';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 // Extended customer type for UI display
 export type CustomerDisplayData = {
@@ -35,6 +35,14 @@ export const useCustomerData = (filters: CustomerFilters) => {
     startCursor: null,
     endCursor: null,
   });
+
+  // Use ref to store current filters to avoid stale closure
+  const filtersRef = useRef(filters);
+
+  // Update ref when filters change
+  useEffect(() => {
+    filtersRef.current = filters;
+  }, [filters]);
 
   const [getCustomers, { loading, error, data }] = useGetCustomersLazyQuery({
     errorPolicy: 'all',
@@ -197,11 +205,12 @@ export const useCustomerData = (filters: CustomerFilters) => {
   // Fetch customers with filters
   const fetchCustomers = useCallback(async (customFilters?: Partial<CustomerFilters>) => {
     try {
-      const activeFilters = customFilters ? { ...filters, ...customFilters } : filters;
-      const graphqlFilter = buildGraphQLFilter(activeFilters);
+      // Use current filters from ref to avoid stale closure
+      const currentFilters = customFilters ? { ...filtersRef.current, ...customFilters } : filtersRef.current;
+      const graphqlFilter = buildGraphQLFilter(currentFilters);
 
       // Update pagination filter
-      graphqlFilter.first = activeFilters.limit;
+      graphqlFilter.first = currentFilters.limit;
 
       await getCustomers({
         variables: { filter: graphqlFilter },
@@ -209,7 +218,7 @@ export const useCustomerData = (filters: CustomerFilters) => {
     } catch (err) {
       console.error('Error fetching customers:', err);
     }
-  }, [getCustomers, buildGraphQLFilter, filters]);
+  }, [getCustomers, buildGraphQLFilter]); // Remove filters dependency
 
   // Load more data for pagination
   const loadMore = useCallback(async () => {

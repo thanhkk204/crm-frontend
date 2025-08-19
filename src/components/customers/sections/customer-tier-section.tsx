@@ -8,14 +8,46 @@ type CustomerTierData = {
   count: number;
   growth: number;
   type: 'diamond' | 'gold' | 'silver' | 'bronze' | 'new' | 'return';
+  tierName?: string; // Original tier name for filtering
 };
 
 type CustomerTierSectionProps = {
   tierData: CustomerTierData[];
   onOpenTierModal: () => void;
+  activeTier?: string; // Currently active tier filter
+  onTierClick?: (tierName: string) => void; // Callback when tier is clicked
 };
 
-export const CustomerTierSection = ({ tierData, onOpenTierModal }: CustomerTierSectionProps) => {
+export const CustomerTierSection = ({ tierData, onOpenTierModal, activeTier, onTierClick }: CustomerTierSectionProps) => {
+  // Determine grid columns based on number of items
+  const getGridCols = (itemCount: number) => {
+    if (itemCount === 0) {
+      return 'grid-cols-1';
+    }
+    if (itemCount === 1) {
+      return 'grid-cols-1 sm:grid-cols-1';
+    }
+    if (itemCount === 2) {
+      return 'grid-cols-1 sm:grid-cols-2';
+    }
+    if (itemCount === 3) {
+      return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3';
+    }
+    if (itemCount === 4) {
+      return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-4';
+    }
+    if (itemCount === 5) {
+      return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5';
+    }
+    if (itemCount === 6) {
+      return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6';
+    }
+    // For more than 6 items, use 3 columns on larger screens
+    return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3';
+  };
+
+  const gridColsClass = getGridCols(tierData.length);
+
   return (
     <>
       <TitleWithDescription
@@ -44,14 +76,18 @@ export const CustomerTierSection = ({ tierData, onOpenTierModal }: CustomerTierS
         </div>
       </TitleWithDescription>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 min-w-0">
+      <div className={`grid ${gridColsClass} gap-4 min-w-0`}>
         {tierData.map((tier, index) => {
           const keyTier = `tier-${index}`;
+          const isActive = activeTier === tier.tierName;
+
           return (
             <CustomerTierCard
               key={keyTier}
               {...tier}
               className="animate-slide-in-up"
+              isActive={isActive}
+              onClick={() => onTierClick?.(tier.tierName || tier.title)}
             />
           );
         })}
