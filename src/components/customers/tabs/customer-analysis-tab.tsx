@@ -1,8 +1,6 @@
 'use client';
 import { CategoryCard } from '@/components/customers/category-card';
 import { MetricCustomerCard } from '@/components/customers/metric-customer-card';
-import { RemarketingCard } from '@/components/customers/remarketing-card';
-import { ScoreCard } from '@/components/customers/score-card';
 import { StatusCard } from '@/components/customers/status-customer-card';
 import { Button } from '@/components/shadcn-ui/button';
 import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analytics-real';
@@ -13,9 +11,7 @@ export const CustomerAnalysisTab = () => {
     metrics,
     statusData,
     typeData,
-    scores,
     categories,
-    remarketing,
     loading,
     error,
   } = useCustomerAnalyticsReal();
@@ -48,7 +44,7 @@ export const CustomerAnalysisTab = () => {
     <div className="mt-5 space-y-5">
       <Button variant="outline">Bộ lọc nâng cao</Button>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {metrics.map((metric, index) => {
           const key = `metric-${index}`;
           return (
@@ -83,23 +79,6 @@ export const CustomerAnalysisTab = () => {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {scores.map((score, index) => {
-          const key = `score-${index}`;
-          return (
-            <ScoreCard
-              key={key}
-              title={score.title}
-              score={score.score}
-              subtitle={score.subtitle}
-              breakdown={score.breakdown}
-              icon={<score.icon className="h-6 w-6" />}
-              scoreColor={score.scoreColor}
-            />
-          );
-        })}
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {categories.map((category, index) => {
           const key = `category-${index}`;
@@ -113,17 +92,6 @@ export const CustomerAnalysisTab = () => {
           );
         })}
       </div>
-
-      {remarketing.map((remarketing, index) => {
-        const key = `category-${index}`;
-        return (
-          <RemarketingCard
-            key={key}
-            title={remarketing.title}
-            items={remarketing.items}
-          />
-        );
-      })}
     </div>
   );
 };

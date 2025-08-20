@@ -1,4 +1,4 @@
-import { Activity, AlertTriangle, Award, BarChart3, CheckCircle, DollarSign, Heart, Pause, Shield, Star, TrendingUp, Users, XCircle } from 'lucide-react';
+import { Activity, AlertTriangle, Award, BarChart3, CheckCircle, DollarSign, Pause, Shield, Star, Users, XCircle } from 'lucide-react';
 
 export const analysisMetrics = [
   {
@@ -28,15 +28,7 @@ export const analysisMetrics = [
     icon: BarChart3,
     color: 'blue' as const,
   },
-  {
-    title: 'Tỷ lệ giữ chân',
-    value: '93%',
-    change: '+2.1%',
-    changeType: 'increase' as const,
-    period: 'so với tháng trước',
-    icon: Heart,
-    color: 'pink' as const,
-  },
+
 ];
 
 export const statusDistribution = {
@@ -59,45 +51,6 @@ export const customerTypeDistribution = {
     { label: 'Đồng', value: 2, percentage: 14.3, color: 'orange' as const, icon: Award },
   ],
 };
-
-export const scoreBreakdowns = [
-  {
-    title: 'Điểm tương tác',
-    score: 59,
-    subtitle: 'điểm trung bình / 100',
-    breakdown: [
-      { label: 'Cao (80-100)', value: '4 KH', color: 'green' as const },
-      { label: 'Trung bình (50-79)', value: '4 KH', color: 'yellow' as const },
-      { label: 'Thấp (<50)', value: '6 KH', color: 'red' as const },
-    ],
-    icon: TrendingUp,
-    scoreColor: 'blue' as const,
-  },
-  {
-    title: 'Rủi ro Churn',
-    score: 42,
-    subtitle: 'rủi ro trung bình',
-    breakdown: [
-      { label: 'Cao (>70%)', value: '4 KH', color: 'red' as const },
-      { label: 'Trung bình (30-70%)', value: '2 KH', color: 'yellow' as const },
-      { label: 'Thấp (<30%)', value: '8 KH', color: 'green' as const },
-    ],
-    icon: AlertTriangle,
-    scoreColor: 'red' as const,
-  },
-  {
-    title: 'Điểm trung thành',
-    score: 878,
-    subtitle: 'điểm trung bình',
-    breakdown: [
-      { label: 'Platinum (>2000)', value: '2 KH', color: 'purple' as const },
-      { label: 'Gold (1000-2000)', value: '3 KH', color: 'yellow' as const },
-      { label: 'Silver (<1000)', value: '9 KH', color: 'gray' as const },
-    ],
-    icon: Star,
-    scoreColor: 'yellow' as const,
-  },
-];
 
 export const categoryAnalysis = [
   {

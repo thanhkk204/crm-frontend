@@ -1,3 +1,5 @@
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
 'use client';
 import { Button } from '@/components/shadcn-ui/button';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
@@ -40,19 +42,18 @@ export const ColumnToggleDropdown = ({ columns, onToggleColumn }: ColumnTogglePr
           {columns.map(column => (
             <div
               key={column.id}
-              className="flex items-center space-x-2 py-2 px-1 hover:bg-gray-50 rounded"
+              className="flex items-center space-x-2 py-2 px-1 hover:bg-gray-50 rounded cursor-pointer"
+              onClick={() => {
+                onToggleColumn(column.id, !column.visible);
+              }}
             >
               <Checkbox
                 id={column.id}
                 checked={column.visible}
-                onCheckedChange={(checked) => {
-                  onToggleColumn(column.id, checked as boolean);
-                }}
-                className="h-4 w-4"
+                className="h-4 w-4 pointer-events-none"
               />
               <label
-                htmlFor={column.id}
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1"
+                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1 pointer-events-none"
               >
                 {column.label}
               </label>

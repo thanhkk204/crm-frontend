@@ -397,7 +397,6 @@ const OrderListTab: FC = () => {
         </div>
       )}
 
-      {loading && <p>Đang tải...</p>}
       {error && (
         <p>
           Lỗi khi tải đơn hàng:

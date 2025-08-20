@@ -147,7 +147,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
           id: lead?.id,
           ...apiValues,
         };
-        delete (dataUpdate.assignedAt);
+        // delete (dataUpdate.assignedAt);
         updateLead({
           variables: {
             input: dataUpdate,

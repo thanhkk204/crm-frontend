@@ -3,7 +3,6 @@ import {
   categoryAnalysis,
   customerTypeDistribution,
   remarketingData,
-  scoreBreakdowns,
   statusDistribution,
 } from '@/configs/fake-data/customers-metrics-data';
 import { useMemo } from 'react';
@@ -14,8 +13,6 @@ export const useCustomerAnalytics = () => {
   const statusData = useMemo(() => statusDistribution, []);
 
   const typeData = useMemo(() => customerTypeDistribution, []);
-
-  const scores = useMemo(() => scoreBreakdowns, []);
 
   const categories = useMemo(() => categoryAnalysis, []);
 
@@ -45,7 +42,6 @@ export const useCustomerAnalytics = () => {
     metrics,
     statusData,
     typeData,
-    scores,
     categories,
     remarketing,
     // Derived data

@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 /* eslint-disable react/no-array-index-key */
 'use client';
 
@@ -12,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui
 import { KpiCategory } from '@/generated/graphql';
 import { useKpiData } from '@/hooks/kpi/use-kpi-data';
 import { getKpiStatusLabel, KPI_CATEGORY_LABELS } from '@/utils/kpi-enum-mappings';
-import { AlertTriangle, CheckCircle, ChevronDown, Loader2, Minus, Plus, Search, Target, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle, ChevronDown, Minus, Plus, Search, Target, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
 
 import { useMemo, useState } from 'react';
 import { KpiDetailDialog } from './kpi-detail-dialog';
@@ -28,7 +29,6 @@ export default function KpisReportTab() {
     kpiReport,
     kpiOverviewSummary,
     filteredKpiList,
-    loading,
     error,
     refetch,
   } = useKpiData({
@@ -228,13 +228,12 @@ export default function KpisReportTab() {
                           Phụ trách:
                           {kpi.responsible || 'Chưa phân công'}
                         </span>
-                        <span className={`px-2 py-1 rounded ${
-                          kpi.status === 'ACTIVE'
-                            ? 'bg-green-100 text-green-600'
-                            : kpi.status === 'COMPLETED'
-                              ? 'bg-blue-100 text-blue-600'
-                              : 'bg-gray-100 text-gray-600'
-                        }`}
+                        <span className={`px-2 py-1 rounded ${kpi.status === 'ACTIVE'
+                          ? 'bg-green-100 text-green-600'
+                          : kpi.status === 'COMPLETED'
+                            ? 'bg-blue-100 text-blue-600'
+                            : 'bg-gray-100 text-gray-600'
+                          }`}
                         >
                           {getKpiStatusLabel(kpi.status)}
                         </span>
@@ -287,14 +286,6 @@ export default function KpisReportTab() {
               </DropdownMenu>
             </div>
 
-            {/* Loading state */}
-            {loading && (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
-                <span className="ml-2 text-slate-600">Đang tải dữ liệu KPI...</span>
-              </div>
-            )}
-
             {/* Error state */}
             {error && (
               <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
@@ -332,17 +323,16 @@ export default function KpisReportTab() {
                           {kpi.category}
                         </span>
                         {/* Status badge */}
-                        <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${
-                          kpi.status === 'ACTIVE'
-                            ? 'bg-green-100 text-green-800'
-                            : kpi.status === 'COMPLETED'
-                              ? 'bg-blue-100 text-blue-800'
-                              : kpi.status === 'CANCELLED'
-                                ? 'bg-red-100 text-red-800'
-                                : kpi.status === 'OVERDUE'
-                                  ? 'bg-orange-100 text-orange-800'
-                                  : 'bg-gray-100 text-gray-800'
-                        }`}
+                        <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${kpi.status === 'ACTIVE'
+                          ? 'bg-green-100 text-green-800'
+                          : kpi.status === 'COMPLETED'
+                            ? 'bg-blue-100 text-blue-800'
+                            : kpi.status === 'CANCELLED'
+                              ? 'bg-red-100 text-red-800'
+                              : kpi.status === 'OVERDUE'
+                                ? 'bg-orange-100 text-orange-800'
+                                : 'bg-gray-100 text-gray-800'
+                          }`}
                         >
                           {getKpiStatusLabel(kpi.status)}
                         </span>
@@ -485,70 +475,69 @@ export default function KpisReportTab() {
                   <h3 className="text-sm font-semibold text-green-600 mb-2">Top Performers</h3>
                   {kpiReport.detailedAnalysis.topPerformers.length > 0
                     ? (
-                        <div className="space-y-2">
-                          {kpiReport.detailedAnalysis.topPerformers.map((item, index) => (
-                            <div key={index} className="flex items-center justify-between">
-                              <p className="text-sm text-slate-700">{item.title}</p>
-                              <span className="text-sm font-medium text-slate-700">
-                                {item.progress}
-                                %
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      )
+                      <div className="space-y-2">
+                        {kpiReport.detailedAnalysis.topPerformers.map((item, index) => (
+                          <div key={index} className="flex items-center justify-between">
+                            <p className="text-sm text-slate-700">{item.title}</p>
+                            <span className="text-sm font-medium text-slate-700">
+                              {item.progress}
+                              %
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )
                     : (
-                        <p className="text-sm text-slate-600">Không có dữ liệu.</p>
-                      )}
+                      <p className="text-sm text-slate-600">Không có dữ liệu.</p>
+                    )}
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-orange-600 mb-2">Needs Attention</h3>
                   {kpiReport.detailedAnalysis.underPerformers && kpiReport.detailedAnalysis.underPerformers.length > 0
                     ? (
-                        <div className="space-y-2">
-                          {kpiReport.detailedAnalysis.underPerformers.map((item, index) => (
-                            <div key={index} className="flex items-center justify-between">
-                              <p className="text-sm text-slate-700">{item.title}</p>
-                              <span className="text-sm font-medium text-slate-700">
-                                {item.progress}
-                                %
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      )
+                      <div className="space-y-2">
+                        {kpiReport.detailedAnalysis.underPerformers.map((item, index) => (
+                          <div key={index} className="flex items-center justify-between">
+                            <p className="text-sm text-slate-700">{item.title}</p>
+                            <span className="text-sm font-medium text-slate-700">
+                              {item.progress}
+                              %
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )
                     : (
-                        <p className="text-sm text-slate-600">Không có dữ liệu.</p>
-                      )}
+                      <p className="text-sm text-slate-600">Không có dữ liệu.</p>
+                    )}
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-red-600 mb-2">Critical Issues</h3>
                   {kpiReport.detailedAnalysis.trends && kpiReport.detailedAnalysis.trends.length > 0
                     ? (
-                        <div className="space-y-2">
-                          {kpiReport.detailedAnalysis.trends.map((item, index) => (
-                            <div key={index} className="flex items-center justify-between">
-                              <p className="text-sm text-slate-700">{item.category}</p>
-                              <div className="flex items-center space-x-2">
-                                <span className={`text-sm font-medium ${
-                                  item.trend === 'improving'
-                                    ? 'text-green-600'
-                                    : item.trend === 'declining' ? 'text-red-600' : 'text-slate-600'
+                      <div className="space-y-2">
+                        {kpiReport.detailedAnalysis.trends.map((item, index) => (
+                          <div key={index} className="flex items-center justify-between">
+                            <p className="text-sm text-slate-700">{item.category}</p>
+                            <div className="flex items-center space-x-2">
+                              <span className={`text-sm font-medium ${item.trend === 'improving'
+                                ? 'text-green-600'
+                                : item.trend === 'declining' ? 'text-red-600' : 'text-slate-600'
                                 }`}
-                                >
-                                  {item.trend === 'improving' ? '↗' : item.trend === 'declining' ? '↘' : '→'}
-                                  {item.changePercent > 0 ? '+' : ''}
-                                  {item.changePercent}
-                                  %
-                                </span>
-                              </div>
+                              >
+                                {item.trend === 'improving' ? '↗' : item.trend === 'declining' ? '↘' : '→'}
+                                {item.changePercent > 0 ? '+' : ''}
+                                {item.changePercent}
+                                %
+                              </span>
                             </div>
-                          ))}
-                        </div>
-                      )
+                          </div>
+                        ))}
+                      </div>
+                    )
                     : (
-                        <p className="text-sm text-slate-600">Không có dữ liệu.</p>
-                      )}
+                      <p className="text-sm text-slate-600">Không có dữ liệu.</p>
+                    )}
                 </div>
               </CardContent>
             </Card>

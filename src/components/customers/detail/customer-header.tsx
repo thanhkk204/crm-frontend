@@ -35,12 +35,11 @@ export default function CustomerHeader({
 
       {/* Customer Info */}
       <div className="flex-1">
-        <h4 className="text-xl font-semibold">{customer.fullName || 'N/A'}</h4>
+        <h4 className="text-xl font-semibold">{customer.fullName}</h4>
         <p className="text-gray-600">
-          {customer.jobTitle || 'N/A'}
+          {customer.jobTitle || ''}
           {' '}
-          tại
-          {customer.companyName || 'N/A'}
+          {customer.companyName ? `tại ${customer.companyName}` : ''}
         </p>
 
         {/* Badges */}

@@ -13,27 +13,11 @@ type EmployeeListStatesProps = {
 };
 
 const EmployeeListStates = ({
-  loading = false,
   error = null,
   isEmpty = false,
   onRetry,
   onAddEmployee,
 }: EmployeeListStatesProps) => {
-  // Loading state
-  if (loading) {
-    return (
-      <Card className="p-8">
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-          <div className="text-center">
-            <h3 className="text-lg font-medium text-gray-900">Đang tải dữ liệu</h3>
-            <p className="text-sm text-gray-500 mt-1">Vui lòng chờ trong giây lát...</p>
-          </div>
-        </div>
-      </Card>
-    );
-  }
-
   // Error state
   if (error) {
     return (
