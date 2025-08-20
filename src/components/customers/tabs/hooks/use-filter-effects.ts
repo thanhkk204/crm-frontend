@@ -26,6 +26,8 @@ export const useFilterEffects = (
         maxOrderValue: filters.maxOrderValue,
         lastOrderAfter: filters.lastOrderAfter,
         lastOrderBefore: filters.lastOrderBefore,
+        joinedAfter: filters.joinedAfter,
+        joinedBefore: filters.joinedBefore,
       });
     }, 100),
     [fetchCustomers, filters],
@@ -33,6 +35,7 @@ export const useFilterEffects = (
 
   // Initial fetch
   useEffect(() => {
+    console.warn('🎯 Initial fetch triggered');
     fetchCustomers();
   }, [fetchCustomers]);
 
@@ -52,6 +55,7 @@ export const useFilterEffects = (
 
   // Refetch when filters change (debounced)
   useEffect(() => {
+    console.warn('🔄 Filter change detected, refetching...');
     debouncedFetchFilters();
     return () => {
       debouncedFetchFilters.cancel();
@@ -68,6 +72,8 @@ export const useFilterEffects = (
     filters.maxOrderValue,
     filters.lastOrderAfter,
     filters.lastOrderBefore,
+    filters.joinedAfter,
+    filters.joinedBefore,
     debouncedFetchFilters,
   ]);
 };

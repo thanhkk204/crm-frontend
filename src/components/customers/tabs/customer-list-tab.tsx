@@ -170,6 +170,7 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
       <Card className="rounded-lg p-4 space-y-5">
         <CustomerTableHeader
           totalCount={totalCount}
+          customersCount={customers.length}
           columnData={columnData}
           onToggleColumn={handleToggleColumn}
         />

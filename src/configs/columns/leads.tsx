@@ -3,7 +3,7 @@ import type {
   Lead,
   LeadInteractionLevelEnum,
   LeadPriorityEnum,
-  LeadProductsOfInterestEnum,
+  // LeadProductsOfInterestEnum,
   LeadRegionEnum,
   LeadSourceEnum,
   LeadStatusEnum,
@@ -57,7 +57,7 @@ const VI_SOURCE: Record<LeadSourceEnum, string> = {
   ZALO: 'Zalo',
 };
 
-const VI_PRODUCTS: Record<LeadProductsOfInterestEnum, string> = {
+const VI_PRODUCTS: Record<any, string> = {
   CONSULTING: 'Gói tư vấn',
   PRODUCT_A: 'Sản phẩm A',
   PRODUCT_B: 'Sản phẩm B',
@@ -167,7 +167,7 @@ export const columnTableLeads = ({
         const productNames = node?.productLeads?.edges?.map((e: any) => e?.node?.product?.name).filter(Boolean) ?? [];
         const interest = (node?.productsOfInterest || [])
           .filter(Boolean)
-          .map((p: LeadProductsOfInterestEnum) => VI_PRODUCTS[p]);
+          .map((p: any) => VI_PRODUCTS[p]);
         const display = productNames.length > 0 ? productNames.join(', ') : interest.join(', ');
         return <span>{display || '-'}</span>;
       },

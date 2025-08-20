@@ -265,6 +265,7 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                       name="firstName"
                       placeholder="Nguyễn"
                       formik={formik}
+                      required
                     />
                   </div>
                   <div>
@@ -275,6 +276,7 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                       placeholder="Văn An"
                       formik={formik}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
+                      required
                     />
                   </div>
                 </div>
@@ -288,6 +290,7 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     placeholder="email@company.com"
                     formik={formik}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
+                    required
                   />
                 </div>
 
@@ -299,6 +302,7 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     placeholder="0987654321"
                     formik={formik}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
+                    required
                   />
                 </div>
 
@@ -394,27 +398,6 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     label=""
                   />
                 </div>
-
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Phân loại khách hàng</Label>
-                  <SelectField
-                    name="customerTier"
-                    placeholder="Chọn phân loại khách hàng"
-                    options={[
-                      { value: 'bronze', label: 'Đồng' },
-                      { value: 'silver', label: 'Bạc' },
-                      { value: 'gold', label: 'Vàng' },
-                      { value: 'diamond', label: 'Kim cương' },
-                    ]}
-                    formik={formik}
-                    selected={formik.values.customerTier || ''}
-                    onChangeSelected={(value) => {
-                      formik.setFieldValue('customerTier', value || '');
-                    }}
-                    label=""
-                  />
-                </div>
-
                 <div>
                   <Label className="block text-sm font-medium text-gray-700 mb-2">Trạng thái</Label>
                   <SelectField
