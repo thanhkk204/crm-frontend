@@ -2,6 +2,7 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 'use client';
 import type { FC, ReactNode } from 'react';
+import { cn } from '@/utils/cn';
 import { BsGraphDownArrow, BsGraphUpArrow } from 'react-icons/bs';
 import CardIcon from './card-icon';
 
@@ -63,22 +64,23 @@ const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, 
 
   return (
     <div
-      className={`p-4 rounded-lg shadow-sm flex-1 transition-all duration-200 cursor-pointer hover:shadow-md
-        bg-gradient-to-br ${bgGradient}
-        ${isHighlighted ? 'border-2 border-blue-500 shadow-lg' : `border ${borderColor} hover:border-blue-300`}
-      `}
+      className={cn(
+        `p-4 rounded-lg shadow-sm flex-1 transition-all duration-200 cursor-pointer hover:shadow-md bg-gradient-to-br`,
+        bgGradient,
+        isHighlighted ? 'border-2 border-blue-500 shadow-lg' : `border ${borderColor} hover:border-blue-300`,
+      )}
       onClick={onClick}
     >
       <div className="flex justify-between items-start">
         <div>
           <p className={`${textColor}`}>{title}</p>
-          <p className={`text-2xl font-bold ${textColor}`}>{value}</p>
+          <p className={cn(`text-2xl font-bold`, textColor)}>{value}</p>
         </div>
         <CardIcon icon={icon} color={iconColor} />
       </div>
-      {percentage && (
+      {typeof percentage === 'number' && (
         <div className="flex items-center mt-4 text-sm">
-          <span className={`${percentageColor} font-semibold flex items-center gap-1`}>
+          <span className={cn(`font-semibold flex items-center gap-1`, percentageColor)}>
             <ArrowIcon size={14} />
             {percentageSign}
             {percentage}
@@ -87,9 +89,10 @@ const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, 
           <span className="text-gray-500 ml-2">vs tháng trước</span>
         </div>
       )}
-      {previousValue && (
+      {typeof previousValue === 'number' && (
         <p className="text-gray-400 text-xs mt-1">
           Tháng trước:
+          {' '}
           {previousValue}
         </p>
       )}

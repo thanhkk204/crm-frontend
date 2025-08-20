@@ -7,48 +7,53 @@ import MainTabs from '@/components/sales-activities/main-tabs';
 import SalesActivitiesHeader from '@/components/sales-activities/sales-activities-header';
 import StatCard from '@/components/sales-activities/stat-card';
 import SuggestionItem from '@/components/sales-activities/suggestion-item';
-import { useState } from 'react';
+import { useGetLeadOverviewStatsQuery } from '@/generated/graphql';
+import { useMemo, useState } from 'react';
 import { MdAttachMoney } from 'react-icons/md';
 import { toast } from 'sonner';
 
 const SalesActivities = () => {
   const [selectedCard, setSelectedCard] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('leads');
+  const { data: dataLeadOverview } = useGetLeadOverviewStatsQuery();
 
-  const stats = [
-    {
-      title: 'Tổng Leads',
-      value: '18',
-      percentage: 50,
-      previousValue: '12',
-      icon: <CustomersIcon size={20} />,
-      baseColor: 'blue' as const,
-    },
-    {
-      title: 'Tỷ Lệ Chuyển Đổi',
-      value: '11%',
-      percentage: -27,
-      previousValue: '15%',
-      icon: <ReportIcon size={20} />,
-      baseColor: 'green' as const,
-    },
-    {
-      title: 'Gợi ý AI',
-      value: '12',
-      percentage: 100,
-      previousValue: '6',
-      icon: <HelphoneIcon size={20} />,
-      baseColor: 'yellow' as const,
-    },
-    {
-      title: 'Tổng Giá Trị Dự Kiến',
-      value: '1068M',
-      percentage: 26,
-      previousValue: '850',
-      icon: <MdAttachMoney size={20} />,
-      baseColor: 'purple' as const,
-    },
-  ];
+  const stats = useMemo(() => {
+    const currentData = dataLeadOverview?.getLeadOverviewStats;
+    return [
+      {
+        title: 'Tổng Leads',
+        value: (currentData?.totalLead?.cuurentValue ?? 0)?.toString(),
+        percentage: (currentData?.totalLead?.percentChange ?? 0),
+        previousValue: (currentData?.totalLead?.prevValue ?? 0)?.toString(),
+        icon: <CustomersIcon size={20} />,
+        baseColor: 'blue' as const,
+      },
+      {
+        title: 'Tỷ Lệ Chuyển Đổi',
+        value: (currentData?.conversionRate?.cuurentValue ?? 0)?.toString(),
+        percentage: (currentData?.conversionRate?.percentChange ?? 0),
+        previousValue: (currentData?.conversionRate?.prevValue ?? 0)?.toString(),
+        icon: <ReportIcon size={20} />,
+        baseColor: 'green' as const,
+      },
+      {
+        title: 'Gợi ý AI',
+        value: (currentData?.ai?.cuurentValue ?? 0)?.toString(),
+        percentage: (currentData?.ai?.percentChange ?? 0),
+        previousValue: (currentData?.ai?.prevValue ?? 0)?.toString(),
+        icon: <HelphoneIcon size={20} />,
+        baseColor: 'yellow' as const,
+      },
+      {
+        title: 'Tổng Giá Trị Dự Kiến',
+        value: (currentData?.expectedValue?.cuurentValue ?? 0)?.toString(),
+        percentage: (currentData?.expectedValue?.percentChange ?? 0),
+        previousValue: (currentData?.expectedValue?.prevValue ?? 0)?.toString(),
+        icon: <MdAttachMoney size={20} />,
+        baseColor: 'purple' as const,
+      },
+    ];
+  }, [dataLeadOverview]);
 
   const highPriorityLeads = [
     'Nguyễn Văn A (Enterprise) - Chưa liên hệ 3 ngày',

@@ -89,7 +89,7 @@ const LeadPage = () => {
 
       <ReactTableGridCustom
         data={dataLead?.leads?.edges ?? []}
-        columns={newColumnTableLeads}
+        columns={newColumnTableLeads as any}
         hiddenPagination
         fetching={loading}
         rowKeyGetter={(row: any) => {

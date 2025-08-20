@@ -17,7 +17,6 @@ import { RiVipLine } from 'react-icons/ri';
 const OverviewTab = () => {
   const { data: dataFetchOverview } = useFetchOrderOverviewQuery();
   const { data: dataHistory } = useFindHistoryQuery();
-  console.warn('🚀 ~ OverviewTab ~ dataHistory:', dataHistory);
 
   const stats = useMemo(() => {
     const currentData = dataFetchOverview?.fetchOrderOverview;

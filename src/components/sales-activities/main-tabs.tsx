@@ -2,20 +2,23 @@
 'use client';
 
 import type { Lead } from '@/generated/graphql';
-import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
+import { IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
+import { optionsStatusLead } from '@/configs/options/lead';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
+import { useFindManyLeadQuery, useGetLeadPinelineQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
 import { useFindManyOpportunities } from '@/services/client/object/use-find-many-opportunities';
+import { cn } from '@/utils/cn';
 import React, { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { toast } from 'sonner';
-import FilterObject from '../filter/object/filter-object';
-import ModalAddLead from '../modal/sales-activities/modal-add-lead';
 import ModalConfirmLeadConversion from '../modal/sales-activities/modal-confirm-lead-conversion';
+import ModalLead from '../modal/sales-activities/modal-lead';
 import ModalLeadDetail from '../modal/sales-activities/modal-lead-detail';
+import IconMapping from '../ui/icon-mapping';
 import AISuggestionsDashboard from './ai-suggestions-dashboard';
 import LeadsActionBar from './leads-action-bar';
 import LeadsTable from './leads-table';
@@ -29,11 +32,32 @@ type MainTabsProps = {
 };
 
 const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps = {}) => {
-  const { applyRecordFilter, setApplyRecordFilter, records, loading, objectMetadataItem, refetch, totalCount, hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
+  const [configSearch, setConfigSearch] = useState<Record<string, any>>({});
+  const { records, objectMetadataItem, refetch, hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
   const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
   const { showConfirmModal } = useConfirmModal();
   const { handleOneRecord } = useDeleteOneOpportunities();
-
+  const { data: dataLead, loading: loadingLead } = useFindManyLeadQuery({
+    variables: {
+      filter: {
+        ...(configSearch?.status && {
+          status: {
+            in: [configSearch?.status],
+          },
+        }),
+        ...(configSearch?.provinceId && {
+          provinceId: {
+            in: [configSearch?.provinceId],
+          },
+        }),
+        ...(configSearch?.source && {
+          source: {
+            in: [configSearch?.source],
+          },
+        }),
+      },
+    },
+  });
   const [internalActiveTab, setInternalActiveTab] = useState('leads');
   const activeTab = externalActiveTab || internalActiveTab;
   const setActiveTab = onTabChange || setInternalActiveTab;
@@ -41,15 +65,8 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleFormConversion, isOpen: isOpenConversion, onClose: onCloseConversion } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleFormDetail, isOpen: isOpenDetail, onClose: onCloseDetail } = useInitModal<Lead | undefined>(undefined);
-
-  const pipelineStages = [
-    { title: 'Mới', count: 3, previousCount: 1, percentage: 200, icon: <CustomersIcon size={16} />, color: 'bg-gray-100' },
-    { title: 'Đã liên hệ', count: 3, previousCount: 2, percentage: 50, icon: <HelphoneIcon size={16} />, color: 'bg-blue-100' },
-    { title: 'Đã xác định', count: 4, previousCount: 2, percentage: 100, icon: <IconIllustrationStar size={16} />, color: 'bg-green-100' },
-    { title: 'Báo giá', count: 3, previousCount: 2, percentage: 50, icon: <IconIllustrationCalendarEvent size={16} />, color: 'bg-yellow-100' },
-    { title: 'Đàm phán', count: 3, previousCount: 4, percentage: -25, icon: <ReportIcon size={16} />, color: 'bg-orange-100' },
-    { title: 'Đã chuyển đổi', count: 2, previousCount: 1, percentage: 100, icon: <IconIllustrationStar size={16} />, color: 'bg-purple-100' },
-  ];
+  const { data: dataLeadPineline } = useGetLeadPinelineQuery();
+  const currentLeadPineline = dataLeadPineline?.getLeadPineline;
 
   const handleDelete = useCallback((id: string) => {
     showConfirmModal({
@@ -94,13 +111,30 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
       </Tabs>
       <div className="p-4">
         {activeTab === 'leads' && (
-          <div>
+          <>
             <SalesPipeline>
-              {pipelineStages.map((stage, index) => {
-                const indexPipeline = pipelineStages.length - 1;
+              {optionsStatusLead.map(({ value, icon, color, bg, label }, index) => {
+                const indexPipeline = optionsStatusLead.length - 1;
+                const currentValue = currentLeadPineline?.find(lead => lead?.status === value);
+                const isActive = value === configSearch?.status;
                 return (
-                  <React.Fragment key={stage.title}>
-                    <PipelineStageCard {...stage} />
+                  <React.Fragment key={value}>
+                    <PipelineStageCard
+                      color={bg}
+                      title={label}
+                      icon={(
+                        <IconMapping
+                          className={color}
+                          size={18}
+                          icon={icon as any}
+                        />
+                      )}
+                      percentage={currentValue?.changePercent ?? 0}
+                      previousCount={currentValue?.prevCount ?? 0}
+                      count={currentValue?.currentCount ?? 0}
+                      onClickAction={() => setConfigSearch(prev => ({ ...prev, status: value }))}
+                      className={cn('border border-transparent cursor-pointer', isActive && 'border-blue-500')}
+                    />
                     {index < indexPipeline && (
                       <div className="text-gray-400">
                         <FaArrowRight />
@@ -114,55 +148,51 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
               handleAddLead={() => handleForm(undefined)}
               activeView={activeView}
               setActiveView={setActiveView}
+              configSearch={configSearch}
+              setConfigSearch={setConfigSearch}
             />
             <div className="mt-6">
-              {objectMetadataItem && (
-                <FilterObject
-                  objectMetadataItem={objectMetadataItem}
-                  totalCount={totalCount}
-                  applyRecordFilter={applyRecordFilter}
-                  setApplyRecordFilter={setApplyRecordFilter}
-                />
-              )}
-
-              <div className="bg-white p-2 border">
-                {activeView === 'table'
-                  ? (
-                    <LeadsTable
-                      data={records}
-                      handleForm={handleForm}
-                      handleDelete={handleDelete}
-                      fields={visibleFields}
-                      loading={loading}
-                      objectMetadataItem={objectMetadataItem}
-                      hasNextPage={hasNextPage}
-                      handleScrollBottom={handleScrollBottom}
-                      handleFormConversion={handleFormConversion}
-                      handleFormDetail={handleFormDetail}
-                    />
-                  )
-                  : (
-                    <SalesActivitiesKanban
-                      leads={records}
-                      handleForm={handleForm}
-                      objectMetadataItem={objectMetadataItem}
-                      view={view}
-                      visibleFields={visibleFields}
-                      reload={refetch}
-                    />
-                  )}
-              </div>
+              {activeView === 'table'
+                ? (
+                  <LeadsTable
+                    data={dataLead?.leads?.edges ?? []}
+                    handleForm={handleForm}
+                    handleDelete={handleDelete}
+                    fields={visibleFields}
+                    loading={loadingLead}
+                    objectMetadataItem={objectMetadataItem}
+                    hasNextPage={hasNextPage}
+                    handleScrollBottom={handleScrollBottom}
+                    handleFormConversion={handleFormConversion}
+                    handleFormDetail={handleFormDetail}
+                  />
+                )
+                : (
+                  <SalesActivitiesKanban
+                    leads={records}
+                    handleForm={handleForm}
+                    objectMetadataItem={objectMetadataItem}
+                    view={view}
+                    visibleFields={visibleFields}
+                    reload={refetch}
+                  />
+                )}
             </div>
-          </div>
+          </>
         )}
         {activeTab === 'ai' && (
           <AISuggestionsDashboard />
         )}
       </div>
 
-      <ModalAddLead open={isOpen} onClose={onClose} lead={values} />
       <ModalConfirmLeadConversion open={isOpenConversion} onClose={onCloseConversion} />
       <ModalLeadDetail open={isOpenDetail} onClose={onCloseDetail} />
+      <ModalLead
+        onClose={onClose}
+        open={isOpen}
+        lead={values}
+        reload={refetch}
+      />
     </div>
   );
 };

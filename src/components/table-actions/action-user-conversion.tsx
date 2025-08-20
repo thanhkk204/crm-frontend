@@ -10,7 +10,11 @@ const ActionUserConversion = <T,>({
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
-    <ActionBase variant="blue" content={content} {...props}>
+    <ActionBase
+      variant="green"
+      content={content}
+      {...props}
+    >
       <IconUser onClick={() => onClick?.(values)} size={20} />
     </ActionBase>
   );

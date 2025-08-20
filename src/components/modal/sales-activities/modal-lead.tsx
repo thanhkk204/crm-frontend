@@ -5,22 +5,24 @@ import type {
 } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
-import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
+import SelectScrollPriorityLead from '@/components/selects-scroll/select-scoll-priority-lead';
 import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
+import SelectScrollStatusLead from '@/components/selects-scroll/select-scoll-status-lead';
+
+import SelectScrollTagsLead from '@/components/selects-scroll/select-scoll-tags-lead';
+import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
+import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
 import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import {
   LeadPriorityEnum,
   LeadSource,
   LeadStatus,
   useCreateOneLeadMutation,
-  useFindManyWorkspaceMembersQuery,
   useUpdateOneLeadMutation,
 } from '@/generated/graphql';
-import { useProductsSelectSearch } from '@/hooks/products/use-products-select-search';
-
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
 import { toast } from 'sonner';
@@ -84,17 +86,6 @@ const validateLeadSchema = z.object({
 const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const [createLead, { loading: loadingCreate }] = useCreateOneLeadMutation();
   const [updateLead, { loading: loadingUpdate }] = useUpdateOneLeadMutation();
-
-  // Sử dụng dynamic import để load hook workspace members
-  const { data: workspaceMembersData, loading: loadingMembers } = useFindManyWorkspaceMembersQuery();
-
-  const { productOptions, loading: loadingProducts } = useProductsSelectSearch();
-
-  // Xử lý data workspace members thành options
-  const workspaceMembersOptions = workspaceMembersData?.workspaceMembers?.edges?.map((edge: any) => ({
-    label: `${edge.node.name.firstName} ${edge.node.name.lastName}`,
-    value: edge.node.id,
-  })) || [];
 
   const isLoading = loadingCreate || loadingUpdate;
   const formId = useId();
@@ -281,32 +272,18 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               placeholder="Chọn nguồn"
             />
 
-            <SelectField
-              formik={formik}
-              options={[
-                { label: 'Mới', value: LeadStatus.NEW },
-                { label: 'Đã liên hệ', value: LeadStatus.CONTACTED },
-                { label: 'Đã xác thực', value: LeadStatus.QUALIFIED },
-                { label: 'Tiềm năng', value: LeadStatus.POTENTIAL },
-                { label: 'Đã chuyển đổi', value: LeadStatus.CONVERTED },
-                { label: 'Không quan tâm', value: LeadStatus.NOT_INTERESTED },
-              ]}
+            <SelectScrollStatusLead
               label="Trạng thái"
               name="status"
               placeholder="Chọn trạng thái"
+              formik={formik}
             />
 
-            <SelectField
-              formik={formik}
-              options={[
-                { label: 'Thấp', value: LeadPriorityEnum.LOW },
-                { label: 'Trung bình', value: LeadPriorityEnum.MEDIUM },
-                { label: 'Cao', value: LeadPriorityEnum.HIGH },
-                { label: 'Gấp', value: LeadPriorityEnum.URGENT },
-              ]}
+            <SelectScrollPriorityLead
               label="Mức độ ưu tiên"
               name="priority"
               placeholder="Chọn mức độ ưu tiên"
+              formik={formik}
             />
 
             <InputField
@@ -317,12 +294,11 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               type="number"
             />
 
-            <SelectField
+            <SelectScrollMembers
               formik={formik}
-              options={workspaceMembersOptions}
               label="Phân công"
               name="assigneeId"
-              placeholder={loadingMembers ? 'Đang tải...' : 'Chọn người phụ trách'}
+              placeholder="Chọn người phụ trách"
             />
 
             <InputField
@@ -333,27 +309,19 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
               type="number"
             />
 
-            <SelectField
+            <SelectScrollTagsLead
               formik={formik}
-              options={[
-                { label: 'Theo dõi', value: 'FOLLOW_UP' },
-                { label: 'Nóng', value: 'HOT' },
-                { label: 'Đã xác thực', value: 'QUALIFIED' },
-                { label: 'Gấp', value: 'URGENT' },
-                { label: 'VIP', value: 'VIP' },
-              ]}
               label="Tags"
               name="tags"
               placeholder="Chọn tags"
               isMulti
             />
 
-            <SelectField
+            <SelectScrollProduct
               formik={formik}
-              options={productOptions}
               label="Sản phẩm quan tâm"
               name="productIds"
-              placeholder={loadingProducts ? 'Đang tải...' : 'Chọn sản phẩm quan tâm'}
+              placeholder="Chọn sản phẩm quan tâm"
               isMulti
             />
 
