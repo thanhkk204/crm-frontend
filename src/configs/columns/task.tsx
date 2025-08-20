@@ -24,12 +24,12 @@ export const columnTableTask = ({
       name: 'Công việc',
       key: 'name',
       width: 300,
-      renderCell: ({ row: { node: { title, body } } }) => {
+      renderCell: ({ row: { node: { title, bodyV2 } } }) => {
         return (
           <TitleWithDescription
-            classNameTitle="text-base"
+            classNameTitle="text-sm"
             title={title}
-            description={body}
+            description={bodyV2?.markdown ?? '-'}
           />
         );
       },

@@ -91,7 +91,7 @@ const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
               <div className="flex items-center gap-3 mb-2">
                 <BadgeUrgent
                   variant="outline"
-                  color="gay"
+                  color="gray"
                   disableHover
                 >
                   {task.status}

@@ -50,7 +50,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
 
             <BadgeUrgent
               className="flex items-center gap-1 w-fit rounded-full absolute right-1.5 top-0"
-              color="gay"
+              color="gray"
               variant="solid"
             >
               <IconCrown size={16} />

@@ -13,7 +13,7 @@ import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { OBJECTS_HARD } from '@/constants/object';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
-import { useFindManyTasksQuery } from '@/generated/graphql';
+import { OrderByDirection, useFindManyTasksQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
@@ -48,6 +48,9 @@ const WorkList = () => {
         },
       },
       limit: 20,
+      orderBy: {
+        createdAt: OrderByDirection.DescNullsFirst,
+      },
     },
   });
   const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);

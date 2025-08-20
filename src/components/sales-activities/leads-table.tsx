@@ -1,7 +1,7 @@
 'use client';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import type { FC } from 'react';
-import { columnSalesActivities } from '@/configs/columns/sales-activities';
+import { columnTableLeads } from '@/configs/columns/leads';
 import { useMemo } from 'react';
 import ReactTableGridCustom from '../react-table-grid-custom';
 
@@ -12,9 +12,9 @@ type LeadsTableProps = {
   handleScrollBottom?: () => void;
 } & Pick<IColumnSalesActivities, 'handleDelete' | 'handleForm' | 'fields' | 'objectMetadataItem' | 'handleFormConversion' | 'handleFormDetail'>;
 
-const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, fields, loading, objectMetadataItem, hasNextPage, handleScrollBottom, handleFormConversion, handleFormDetail }) => {
+const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, loading, hasNextPage, handleScrollBottom, handleFormConversion, handleFormDetail }) => {
   const newColumnTableLeads
-    = useMemo(() => columnSalesActivities({ handleDelete, handleForm, fields, objectMetadataItem, handleFormConversion, handleFormDetail }), [handleDelete, handleForm, fields, objectMetadataItem, handleFormConversion, handleFormDetail]);
+    = useMemo(() => columnTableLeads({ handleDelete, handleForm, handleFormConversion, handleFormDetail }), [handleDelete, handleForm, handleFormConversion, handleFormDetail]);
 
   return (
     <ReactTableGridCustom

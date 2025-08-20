@@ -1,23 +1,23 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { useAuth } from '@/contexts/auth-provider';
+import { useFindManyWorkspaceMembersQuery } from '@/generated/graphql';
 import { joinFullName } from '@/utils/functions';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 
 const SelectScrollMembers = <T extends boolean,>({ name = 'assigneeId', placeholder = 'Chọn thành viên', label = 'Thành viên', ...props }: SelectScrollBaseProps<T>) => {
-  const { workspaceMembers } = useAuth();
+  const { data: workspaceMembersData } = useFindManyWorkspaceMembersQuery();
 
   const options = useMemo(() => {
-    return (workspaceMembers ?? [])?.map((member) => {
+    return (workspaceMembersData?.workspaceMembers?.edges ?? [])?.map(({ node: member }) => {
       return {
         label: joinFullName(member),
         value: member?.id,
         originValue: member,
-        avatarUrl: member?.avatarUrl ?? '',
+        avatarUrl: (member as any)?.avatarUrl ?? '',
       };
     });
-  }, [workspaceMembers]);
+  }, [workspaceMembersData]);
 
   return (
     <SelectField

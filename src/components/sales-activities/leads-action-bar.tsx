@@ -1,8 +1,14 @@
 'use client';
 
+import type { Dispatch, SetStateAction } from 'react';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
+import { cn } from '@/utils/cn';
 import { IconLayoutKanban, IconTable } from '@tabler/icons-react';
 import ButtonCustom from '../core-ui/button-custom';
+import { InputFilter } from '../custom-fields/text-field/input-filter';
+import SelectScrollCity from '../selects-scroll/select-scoll-city';
+import SelectSourceLead from '../selects-scroll/select-scoll-source-lead';
+import SelectScrollStatusLead from '../selects-scroll/select-scoll-status-lead';
 import AutoAssignLeadsModal from './auto-assign-leads-modal';
 
 type LeadsActionBarProps = {
@@ -10,9 +16,11 @@ type LeadsActionBarProps = {
   setActiveView: (view: 'table' | 'kanban') => void;
   handleAddLead?: () => void;
   isLoadingCreate?: boolean;
+  configSearch?: Record<string, any>;
+  setConfigSearch?: Dispatch<SetStateAction<Record<string, any>>>;
 };
 
-const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCreate }: LeadsActionBarProps) => {
+const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCreate, setConfigSearch, configSearch }: LeadsActionBarProps) => {
   const { isOpen, onClose, onOpen } = useDisclosure();
 
   return (
@@ -22,9 +30,7 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
           <div className="flex rounded-md overflow-hidden border border-gray-200">
             <button
               type="button"
-              className={`px-4 py-2 flex items-center gap-2 ${
-                activeView === 'table' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600'
-              }`}
+              className={cn(`px-4 py-2 flex items-center gap-2`, activeView === 'table' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600')}
               onClick={() => setActiveView('table')}
             >
               <IconTable size={20} />
@@ -32,9 +38,7 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
             </button>
             <button
               type="button"
-              className={`px-4 py-2 flex items-center gap-2 ${
-                activeView === 'kanban' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600'
-              }`}
+              className={cn(`px-4 py-2 flex items-center gap-2`, activeView === 'kanban' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600')}
               onClick={() => setActiveView('kanban')}
             >
               <IconLayoutKanban size={20} />
@@ -42,11 +46,29 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
             </button>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 [&>*]:w-52">
+          <InputFilter placeholder="Tìm kiếm" className="h-10" />
+          <SelectScrollStatusLead
+            selected={configSearch?.status}
+            onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, status: selected }))}
+            placeholder="Chọn trạng thái"
+          />
+          <SelectScrollCity
+            placeholder="Chọn khu vực"
+            selected={configSearch?.provinceId}
+            onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, provinceId: selected }))}
+          />
+          <SelectSourceLead
+            placeholder="Chọn nguồn"
+            selected={configSearch?.source}
+            onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, source: selected }))}
+          />
+
           <ButtonCustom
             color="purple"
             startIcon="Bot"
             onClick={onOpen}
+            className="!w-fit"
           >
             Phân leads tự động
           </ButtonCustom>
@@ -55,6 +77,7 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
             startIcon="IconPlus"
             onClick={handleAddLead}
             disabled={isLoadingCreate}
+            className="!w-fit"
           >
             Thêm Lead
           </ButtonCustom>

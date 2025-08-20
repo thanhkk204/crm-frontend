@@ -276,6 +276,32 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
         title
         type
         updatedAt
+        lead {
+          name
+          email
+          phone
+          id
+        }
+        order {
+          orderNumber
+          id
+        }
+        customer {
+          id
+          name {
+            firstName
+            lastName
+          }
+          phones {
+            primaryPhoneNumber
+            primaryPhoneCountryCode
+            primaryPhoneCallingCode
+            additionalPhones
+          }
+        }
+        leadId
+        orderId
+        customerId
       }
       cursor
       __typename

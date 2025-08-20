@@ -10,6 +10,7 @@ import { useFetchOverviewReportLazyQuery } from '@/generated/graphql';
 import { AlertTriangle, BarChart3, DollarSign, MessageCircle, RefreshCw, Settings, ShoppingCart, Target, TrendingUp, Users } from 'lucide-react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
+import { useOrderProvider } from '../order-management/components/order-provider';
 import RecentReports from './report-recent-reports';
 
 // Helper function to format currency
@@ -32,6 +33,8 @@ const getPercentageColor = (percentage: number) => {
 };
 
 export default function OverviewReportTab() {
+  const { handleActiveTab } = useOrderProvider();
+
   // Initialize the lazy query
   const [fetchOverviewReport, { data, loading, error }] = useFetchOverviewReportLazyQuery({
     fetchPolicy: 'cache-and-network',
@@ -216,26 +219,48 @@ export default function OverviewReportTab() {
             desc: 'Theo dõi doanh thu và hiệu quả bán hàng',
             icon: BarChart3,
             color: 'blue',
+            value: 'revenue',
           },
           {
             title: 'Hiệu suất Sales',
             desc: 'Đánh giá hiệu quả bán hàng của từng sales',
             icon: Users,
             color: 'green',
+            value: 'performance',
           },
-          { title: 'Quy trình Bán hàng', desc: 'Phân tích funnel chuyển đổi', icon: TrendingUp, color: 'purple' },
-          { title: 'Nguồn Lead', desc: 'Hiệu quả các kênh marketing', icon: MessageCircle, color: 'orange' },
+          {
+            title: 'Quy trình Bán hàng',
+            desc: 'Phân tích funnel chuyển đổi',
+            icon: TrendingUp,
+            color: 'purple',
+            value: 'process',
+          },
+          {
+            title: 'Nguồn Lead',
+            desc: 'Hiệu quả các kênh marketing',
+            icon: MessageCircle,
+            color: 'orange',
+            value: 'leads',
+          },
           {
             title: 'Tỷ lệ Hủy đơn',
             desc: 'Phân tích đơn hàng bị hủy và nguyên nhân',
             icon: AlertTriangle,
             color: 'red',
+            value: 'cancellation',
           },
-          { title: 'Báo cáo Tùy chỉnh', desc: 'Tạo và lưu báo cáo riêng', icon: Settings, color: 'blue' },
+          {
+            title: 'Báo cáo Tùy chỉnh',
+            desc: 'Tạo và lưu báo cáo riêng',
+            icon: Settings,
+            color: 'blue',
+            value: 'settings',
+          },
         ].map((category, index) => (
           <Card
             key={index}
             className={`border-0 shadow-lg shadow-${category.color}-500/10 bg-gradient-to-br from-white to-${category.color}-50/30 hover:shadow-xl hover:shadow-${category.color}-500/15 transition-all duration-300 cursor-pointer group`}
+            onClick={() => handleActiveTab(category?.value)}
           >
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">

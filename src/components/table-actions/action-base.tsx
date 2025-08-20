@@ -16,6 +16,8 @@ const actionVariants = cva(
         orange: 'text-orange-500',
         primary: 'text-primary-foreground',
         green: 'text-green-500',
+        indigo: 'text-indigo-500',
+        purple: 'text-purple-500',
       },
     },
   },

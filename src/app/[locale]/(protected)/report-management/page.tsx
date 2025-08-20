@@ -1,5 +1,6 @@
 'use client';
 
+import { useOrderProvider } from '@/components/order-management/components/order-provider';
 import CreateReportDialog from '@/components/report-management/create-report-dialog';
 import CancellationReportTab from '@/components/report-management/report-cancellation-tab';
 import ComparisonReportTab from '@/components/report-management/report-comparison-tab';
@@ -18,7 +19,7 @@ import { Tabs, TabsContent } from '@/components/shadcn-ui/tabs';
 import { useState } from 'react';
 
 export default function AnalyticsDashboard() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const { activeTab, handleActiveTab } = useOrderProvider();
   const [isCreateReportDialogOpen, setIsCreateReportDialogOpen] = useState(false);
 
   const handleCreateReportClick = () => {
@@ -28,7 +29,7 @@ export default function AnalyticsDashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20">
       <ReportHeader onCreateReportClick={handleCreateReportClick} />
-      <ReportTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+      <ReportTabs activeTab={activeTab} setActiveTab={handleActiveTab} />
       <Tabs value={activeTab} className="w-full">
         <TabsContent value="customers">
           <CustomerReportTab />
