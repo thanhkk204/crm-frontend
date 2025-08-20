@@ -178,6 +178,14 @@ export const useCustomerData = (filters: CustomerFilters) => {
       graphqlFilter.lastOrderBefore = filters.lastOrderBefore as unknown as string;
     }
 
+    // Joined date filters (ISO strings) - map to createdAfter/createdBefore
+    if (filters.joinedAfter) {
+      graphqlFilter.createdAfter = filters.joinedAfter as unknown as string;
+    }
+    if (filters.joinedBefore) {
+      graphqlFilter.createdBefore = filters.joinedBefore as unknown as string;
+    }
+
     if (filters.sortBy) {
       // Expecting values like name_asc, name_desc, last_asc, value_desc, created_asc ...
       const [keyRaw, dirRaw] = filters.sortBy.split('_');
@@ -212,6 +220,8 @@ export const useCustomerData = (filters: CustomerFilters) => {
       // Update pagination filter
       graphqlFilter.first = currentFilters.limit;
 
+      console.warn('🚀 Fetching customers with filter:', graphqlFilter);
+
       await getCustomers({
         variables: { filter: graphqlFilter },
       });
@@ -219,6 +229,12 @@ export const useCustomerData = (filters: CustomerFilters) => {
       console.error('Error fetching customers:', err);
     }
   }, [getCustomers, buildGraphQLFilter]); // Remove filters dependency
+
+  // Initial fetch on mount
+  useEffect(() => {
+    console.warn('🏁 useCustomerData mounted, triggering initial fetch');
+    fetchCustomers();
+  }, [fetchCustomers]);
 
   // Load more data for pagination
   const loadMore = useCallback(async () => {
@@ -244,6 +260,14 @@ export const useCustomerData = (filters: CustomerFilters) => {
   useMemo(() => {
     if (data?.getCustomers) {
       const { customers: rawCustomers, pageInfo: newPageInfo, totalCount: newTotalCount } = data.getCustomers;
+
+      // Debug logging
+      console.warn('🔍 Customer data received:', {
+        customersCount: rawCustomers?.length || 0,
+        totalCount: newTotalCount,
+        pageInfo: newPageInfo,
+        rawData: data.getCustomers,
+      });
 
       setCustomers(transformCustomerData(rawCustomers));
       setPageInfo({

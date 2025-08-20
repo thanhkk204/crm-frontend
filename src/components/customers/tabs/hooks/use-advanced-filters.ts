@@ -40,6 +40,8 @@ export const useAdvancedFilters = (
     maxOrderValue: filters.maxOrderValue,
     lastOrderAfter: filters.lastOrderAfter ? new Date(filters.lastOrderAfter) : undefined,
     lastOrderBefore: filters.lastOrderBefore ? new Date(filters.lastOrderBefore) : undefined,
+    joinedAfter: filters.joinedAfter ? new Date(filters.joinedAfter) : undefined,
+    joinedBefore: filters.joinedBefore ? new Date(filters.joinedBefore) : undefined,
   }));
 
   const updateLocalFilter = useCallback(<K extends keyof AdvancedFiltersState>(
@@ -57,6 +59,8 @@ export const useAdvancedFilters = (
     updateFilter('maxOrderValue', localFilters.maxOrderValue || '');
     updateFilter('lastOrderAfter', localFilters.lastOrderAfter ? localFilters.lastOrderAfter.toISOString() : '');
     updateFilter('lastOrderBefore', localFilters.lastOrderBefore ? localFilters.lastOrderBefore.toISOString() : '');
+    updateFilter('joinedAfter', localFilters.joinedAfter ? localFilters.joinedAfter.toISOString() : '');
+    updateFilter('joinedBefore', localFilters.joinedBefore ? localFilters.joinedBefore.toISOString() : '');
     updateFilter('page', 1);
 
     fetchCustomers({
@@ -64,6 +68,8 @@ export const useAdvancedFilters = (
       maxOrderValue: localFilters.maxOrderValue,
       lastOrderAfter: localFilters.lastOrderAfter ? localFilters.lastOrderAfter.toISOString() : '',
       lastOrderBefore: localFilters.lastOrderBefore ? localFilters.lastOrderBefore.toISOString() : '',
+      joinedAfter: localFilters.joinedAfter ? localFilters.joinedAfter.toISOString() : '',
+      joinedBefore: localFilters.joinedBefore ? localFilters.joinedBefore.toISOString() : '',
       page: 1,
     });
   }, [localFilters, updateFilter, fetchCustomers]);
@@ -74,6 +80,8 @@ export const useAdvancedFilters = (
     updateFilter('maxOrderValue', '');
     updateFilter('lastOrderAfter', '');
     updateFilter('lastOrderBefore', '');
+    updateFilter('joinedAfter', '');
+    updateFilter('joinedBefore', '');
     updateFilter('page', 1);
 
     fetchCustomers({
@@ -81,6 +89,8 @@ export const useAdvancedFilters = (
       maxOrderValue: '',
       lastOrderAfter: '',
       lastOrderBefore: '',
+      joinedAfter: '',
+      joinedBefore: '',
       page: 1,
     });
   }, [updateFilter, fetchCustomers]);
@@ -113,8 +123,21 @@ export const useAdvancedFilters = (
       }
     }
 
+    if (filters.joinedAfter || filters.joinedBefore) {
+      const fmt = (iso: string) => formatDate(new Date(iso), 'dd/MM/yyyy');
+      const after = filters.joinedAfter ? fmt(filters.joinedAfter) : '';
+      const before = filters.joinedBefore ? fmt(filters.joinedBefore) : '';
+      if (after && before) {
+        chips.push({ label: `Tham gia: ${after} – ${before}`, value: 'joined' });
+      } else if (after) {
+        chips.push({ label: `Tham gia: sau ${after}`, value: 'joined' });
+      } else if (before) {
+        chips.push({ label: `Tham gia: trước ${before}`, value: 'joined' });
+      }
+    }
+
     return chips;
-  }, [filters.minOrderValue, filters.maxOrderValue, filters.lastOrderAfter, filters.lastOrderBefore]);
+  }, [filters.minOrderValue, filters.maxOrderValue, filters.lastOrderAfter, filters.lastOrderBefore, filters.joinedAfter, filters.joinedBefore]);
 
   return {
     showAdvanced,
