@@ -108,5 +108,9 @@ export default withSentryConfig(
 
     // Disable Sentry telemetry
     telemetry: false,
+
+    sourcemaps: {
+      disable: true,
+    },
   },
 );
