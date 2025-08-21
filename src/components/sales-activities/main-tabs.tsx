@@ -6,10 +6,8 @@ import { IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { optionsStatusLead } from '@/configs/options/lead';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useFindManyLeadQuery, useGetLeadPinelineQuery } from '@/generated/graphql';
+import { useDeleteLeadMutation, useFindManyLeadQuery, useGetLeadPinelineQuery, useUpdateOneLeadMutation } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
-import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
 import { useFindManyOpportunities } from '@/services/client/object/use-find-many-opportunities';
 import { cn } from '@/utils/cn';
 import React, { useCallback, useState } from 'react';
@@ -20,10 +18,10 @@ import ModalLead from '../modal/sales-activities/modal-lead';
 import ModalLeadDetail from '../modal/sales-activities/modal-lead-detail';
 import IconMapping from '../ui/icon-mapping';
 import AISuggestionsDashboard from './ai-suggestions-dashboard';
+import KanbanSales from './kanban/kanban-sales';
 import LeadsActionBar from './leads-action-bar';
 import LeadsTable from './leads-table';
 import PipelineStageCard from './pipeline-stage-card';
-import SalesActivitiesKanban from './sales-activities-kanban';
 import SalesPipeline from './sales-pipeline';
 
 type MainTabsProps = {
@@ -33,11 +31,11 @@ type MainTabsProps = {
 
 const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps = {}) => {
   const [configSearch, setConfigSearch] = useState<Record<string, any>>({});
-  const { records, objectMetadataItem, refetch, hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
-  const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
+  const { hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
   const { showConfirmModal } = useConfirmModal();
-  const { handleOneRecord } = useDeleteOneOpportunities();
-  const { data: dataLead, loading: loadingLead } = useFindManyLeadQuery({
+  const [deleteLead] = useDeleteLeadMutation();
+  const [updateOneLead] = useUpdateOneLeadMutation();
+  const { data: dataLead, loading: loadingLead, refetch } = useFindManyLeadQuery({
     variables: {
       filter: {
         ...(configSearch?.status && {
@@ -64,21 +62,40 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleFormConversion, isOpen: isOpenConversion, onClose: onCloseConversion } = useInitModal<Lead | undefined>(undefined);
-  const { handleForm: handleFormDetail, isOpen: isOpenDetail, onClose: onCloseDetail } = useInitModal<Lead | undefined>(undefined);
+  const { handleForm: handleFormDetail, isOpen: isOpenDetail, onClose: onCloseDetail, values: leadDetail } = useInitModal<Lead | undefined>(undefined);
   const { data: dataLeadPineline } = useGetLeadPinelineQuery();
   const currentLeadPineline = dataLeadPineline?.getLeadPineline;
 
   const handleDelete = useCallback((id: string) => {
     showConfirmModal({
       onSubmit: (stop) => {
-        handleOneRecord(id, () => {
-          toast.success('Xóa thành công');
-          refetch();
-          stop();
+        deleteLead({
+          variables: {
+            deleteLeadId: id,
+          },
+          onCompleted: () => {
+            toast.success('Xóa thành công');
+            refetch();
+            stop();
+          },
         });
       },
     });
-  }, [showConfirmModal, handleOneRecord, refetch]);
+  }, [showConfirmModal, deleteLead, refetch]);
+
+  const handleExportLead = (lead: Lead) => {
+    const leadData = JSON.stringify(lead, null, 2);
+    const blob = new Blob([leadData], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lead_${(lead?.name ?? '').replace(/\s+/g, '_')}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success(`Đã xuất dữ liệu lead "${lead.name}"`);
+  };
 
   const handleScrollBottom = useCallback(() => {
     if (!lastCursor) {
@@ -158,23 +175,34 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
                     data={dataLead?.leads?.edges ?? []}
                     handleForm={handleForm}
                     handleDelete={handleDelete}
-                    fields={visibleFields}
                     loading={loadingLead}
-                    objectMetadataItem={objectMetadataItem}
                     hasNextPage={hasNextPage}
                     handleScrollBottom={handleScrollBottom}
                     handleFormConversion={handleFormConversion}
                     handleFormDetail={handleFormDetail}
+                    handleExportLead={handleExportLead}
                   />
                 )
                 : (
-                  <SalesActivitiesKanban
-                    leads={records}
+                  <KanbanSales
+                    data={dataLead?.leads?.edges ?? []}
+                    loading={loadingLead}
                     handleForm={handleForm}
-                    objectMetadataItem={objectMetadataItem}
-                    view={view}
-                    visibleFields={visibleFields}
-                    reload={refetch}
+                    handleDelete={handleDelete}
+                    handleScrollBottom={handleScrollBottom}
+                    handleFormConversion={handleFormConversion}
+                    handleFormDetail={handleFormDetail}
+                    handleExportLead={handleExportLead}
+                    uploadPosition={(saleId, newValue) => {
+                      updateOneLead({
+                        variables: {
+                          input: {
+                            id: saleId,
+                            status: newValue as any,
+                          },
+                        },
+                      });
+                    }}
                   />
                 )}
             </div>
@@ -186,7 +214,7 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
       </div>
 
       <ModalConfirmLeadConversion open={isOpenConversion} onClose={onCloseConversion} />
-      <ModalLeadDetail open={isOpenDetail} onClose={onCloseDetail} />
+      <ModalLeadDetail open={isOpenDetail} onClose={onCloseDetail} lead={leadDetail} />
       <ModalLead
         onClose={onClose}
         open={isOpen}

@@ -7,7 +7,7 @@ import { IconLayoutKanban, IconTable } from '@tabler/icons-react';
 import ButtonCustom from '../core-ui/button-custom';
 import { InputFilter } from '../custom-fields/text-field/input-filter';
 import SelectScrollCity from '../selects-scroll/select-scoll-city';
-import SelectSourceLead from '../selects-scroll/select-scoll-source-lead';
+import SelectScrollSourceLead from '../selects-scroll/select-scoll-source-lead';
 import SelectScrollStatusLead from '../selects-scroll/select-scoll-status-lead';
 import AutoAssignLeadsModal from './auto-assign-leads-modal';
 
@@ -58,7 +58,7 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
             selected={configSearch?.provinceId}
             onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, provinceId: selected }))}
           />
-          <SelectSourceLead
+          <SelectScrollSourceLead
             placeholder="Chọn nguồn"
             selected={configSearch?.source}
             onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, source: selected }))}

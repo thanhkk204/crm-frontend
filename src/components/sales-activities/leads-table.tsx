@@ -5,16 +5,28 @@ import { columnTableLeads } from '@/configs/columns/leads';
 import { useMemo } from 'react';
 import ReactTableGridCustom from '../react-table-grid-custom';
 
-type LeadsTableProps = {
+export type LeadsTableProps = {
   data?: any[];
   loading?: boolean;
   hasNextPage?: boolean;
   handleScrollBottom?: () => void;
-} & Pick<IColumnSalesActivities, 'handleDelete' | 'handleForm' | 'fields' | 'objectMetadataItem' | 'handleFormConversion' | 'handleFormDetail'>;
+} & Pick<IColumnSalesActivities, 'handleDelete' | 'handleForm' | 'fields' | 'objectMetadataItem' | 'handleFormConversion' | 'handleFormDetail' | 'handleExportLead'>;
 
-const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, loading, hasNextPage, handleScrollBottom, handleFormConversion, handleFormDetail }) => {
+const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, loading, hasNextPage, handleScrollBottom, handleFormConversion, handleFormDetail, handleExportLead }) => {
   const newColumnTableLeads
-    = useMemo(() => columnTableLeads({ handleDelete, handleForm, handleFormConversion, handleFormDetail }), [handleDelete, handleForm, handleFormConversion, handleFormDetail]);
+    = useMemo(() => columnTableLeads({
+      handleDelete,
+      handleForm,
+      handleFormConversion,
+      handleFormDetail,
+      handleExportLead,
+    }), [
+      handleDelete,
+      handleForm,
+      handleFormConversion,
+      handleFormDetail,
+      handleExportLead,
+    ]);
 
   return (
     <ReactTableGridCustom
@@ -27,6 +39,8 @@ const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, loadi
       }}
       nextPage={hasNextPage}
       handleScrollBottom={handleScrollBottom}
+      rowHeight={80}
+      headerRowHeight={50}
     />
   );
 };

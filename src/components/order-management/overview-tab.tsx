@@ -13,10 +13,11 @@ import { FiShoppingCart } from 'react-icons/fi';
 import { IoWarningOutline } from 'react-icons/io5';
 import { MdAttachMoney } from 'react-icons/md';
 import { RiVipLine } from 'react-icons/ri';
+import EmtyCard from '../core-ui/emty-card';
 
 const OverviewTab = () => {
   const { data: dataFetchOverview } = useFetchOrderOverviewQuery();
-  const { data: dataHistory } = useFindHistoryQuery();
+  const { data: dataHistory, loading: loadingHistory } = useFindHistoryQuery();
 
   const stats = useMemo(() => {
     const currentData = dataFetchOverview?.fetchOrderOverview;
@@ -56,6 +57,8 @@ const OverviewTab = () => {
     },
   ];
 
+  const orderHistories = dataHistory?.orderHistories?.edges ?? [];
+
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
@@ -84,7 +87,7 @@ const OverviewTab = () => {
           borderColor="border-gray-100"
         >
           <div className="space-y-2">
-            {dataHistory?.orderHistories?.edges?.map((item, index) => {
+            {orderHistories?.map((item, index) => {
               const current = item?.node;
               return (
                 <RecentActivityCard
@@ -100,6 +103,7 @@ const OverviewTab = () => {
                 />
               );
             })}
+            {orderHistories?.length <= 0 && !loadingHistory && <EmtyCard />}
           </div>
         </InfoCard>
       </div>

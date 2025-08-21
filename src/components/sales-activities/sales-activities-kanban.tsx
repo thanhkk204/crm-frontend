@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 import type { View } from '@/generated/graphql';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
@@ -327,28 +328,28 @@ const SalesActivitiesKanban: FC<SalesActivitiesKanbanProps> = ({
               >
                 {ids.length > 0
                   ? (
-                      ids.map((itemId, index) => {
-                        const item = items?.get(itemId);
-                        // Ensure unique key by combining itemId with container and index
-                        const uniqueKey = `${opt.value}-${itemId}-${index}`;
-                        return (
-                          <KanbanSalesActivities
-                            key={uniqueKey}
-                            item={item}
-                            visibleFields={visibleFields}
-                            objectMetadataItem={objectMetadataItem}
-                            containerId={opt.value}
-                            isChecked={selectedRows.has(itemId)}
-                            onChecked={() => handleCheckboxChange(itemId)}
-                          />
-                        );
-                      })
-                    )
+                    ids.map((itemId, index) => {
+                      const item = items?.get(itemId);
+                      // Ensure unique key by combining itemId with container and index
+                      const uniqueKey = `${opt.value}-${itemId}-${index}`;
+                      return (
+                        <KanbanSalesActivities
+                          key={uniqueKey}
+                          item={item}
+                          visibleFields={visibleFields}
+                          objectMetadataItem={objectMetadataItem}
+                          containerId={opt.value}
+                          isChecked={selectedRows.has(itemId)}
+                          onChecked={() => handleCheckboxChange(itemId)}
+                        />
+                      );
+                    })
+                  )
                   : (
-                      <div className="min-h-[40px] px-2 py-2 text-gray-400 text-sm italic opacity-50">
-                        Kéo vào đây
-                      </div>
-                    )}
+                    <div className="min-h-[40px] px-2 py-2 text-gray-400 text-sm italic opacity-50">
+                      Kéo vào đây
+                    </div>
+                  )}
               </SortableContext>
             </KanbanSalesActivitiesWrapper>
           );
