@@ -35,13 +35,13 @@ const VI_REGION: Record<LeadRegionEnum, string> = {
   SOUTH: 'Miền Nam',
 };
 
-const VI_PRODUCTS: Record<any, string> = {
-  CONSULTING: 'Gói tư vấn',
-  PRODUCT_A: 'Sản phẩm A',
-  PRODUCT_B: 'Sản phẩm B',
-  SERVICE_A: 'Dịch vụ A',
-  SERVICE_B: 'Dịch vụ B',
-};
+// const VI_PRODUCTS: Record<any, string> = {
+//   CONSULTING: 'Gói tư vấn',
+//   PRODUCT_A: 'Sản phẩm A',
+//   PRODUCT_B: 'Sản phẩm B',
+//   SERVICE_A: 'Dịch vụ A',
+//   SERVICE_B: 'Dịch vụ B',
+// };
 
 const VI_TAGS: Record<LeadTagsEnum, string> = {
   FOLLOW_UP: 'Theo dõi',
@@ -114,18 +114,18 @@ export const columnTableLeads = ({
       },
     },
 
-    {
-      name: 'Sản phẩm/Dịch vụ',
-      key: 'node.productLeads',
-      renderCell: ({ row: { node } }) => {
-        const productNames = node?.productLeads?.edges?.map((e: any) => e?.node?.product?.name).filter(Boolean) ?? [];
-        const interest = (node?.productsOfInterest || [])
-          .filter(Boolean)
-          .map((p: any) => (VI_PRODUCTS as any)?.[p] as any);
-        const display = productNames.length > 0 ? productNames.join(', ') : interest.join(', ');
-        return <span>{display || '-'}</span>;
-      },
-    },
+    // {
+    //   name: 'Sản phẩm/Dịch vụ',
+    //   key: 'node.productLeads',
+    //   renderCell: ({ row: { node } }) => {
+    //     const productNames = node?.productLeads?.edges?.map((e: any) => e?.node?.product?.name).filter(Boolean) ?? [];
+    //     const interest = (node?.productsOfInterest || [])
+    //       .filter(Boolean)
+    //       .map((p: any) => (VI_PRODUCTS as any)?.[p] as any);
+    //     const display = productNames.length > 0 ? productNames.join(', ') : interest.join(', ');
+    //     return <span>{display || '-'}</span>;
+    //   },
+    // },
 
     {
       name: 'Nguồn',
