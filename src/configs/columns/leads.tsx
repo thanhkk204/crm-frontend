@@ -2,8 +2,6 @@ import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type {
   Lead,
   LeadPriorityEnum,
-  LeadProductsOfInterestEnum,
-  // LeadProductsOfInterestEnum,
   LeadRegionEnum,
   LeadTagsEnum,
 } from '@/generated/graphql';
@@ -37,7 +35,7 @@ const VI_REGION: Record<LeadRegionEnum, string> = {
   SOUTH: 'Miền Nam',
 };
 
-const VI_PRODUCTS: Record<LeadProductsOfInterestEnum, string> = {
+const VI_PRODUCTS: Record<any, string> = {
   CONSULTING: 'Gói tư vấn',
   PRODUCT_A: 'Sản phẩm A',
   PRODUCT_B: 'Sản phẩm B',
