@@ -16,6 +16,8 @@ import { exportToExcel } from '@/utils/exportToExcel';
 import { debounce, get } from 'lodash-es';
 import { Check, Clock, Download, Eye, Plus, Send } from 'lucide-react';
 import React, { useCallback, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import * as XLSX from 'xlsx';
 
 type Order = {
   id: string;
@@ -157,10 +159,161 @@ const OrderListTab: FC = () => {
     }
     return PAYMENT_METHOD_LABELS[paymentStatus as PaymentMethod] || paymentStatus;
   }, []);
+
+  // Helper function to get orders to export
+  const getOrdersToExport = (): Order[] => {
+    if (selectedRows.size === 0) {
+      // No selection - export all filtered orders
+      return filteredOrders;
+    } else {
+      // Export only selected orders
+      return filteredOrders.filter(order => selectedRows.has(order.id));
+    }
+  };
+
+  // Export to Excel function
+  const handleExportExcel = () => {
+    const ordersToExport = getOrdersToExport();
+
+    if (ordersToExport.length === 0) {
+      toast.warning('⚠️ Không có đơn hàng để xuất', {
+        description: 'Vui lòng kiểm tra lại danh sách đơn hàng',
+        duration: 3000,
+      });
+      return;
+    }
+
+    try {
+      const columns: ExcelColumn[] = [
+        { key: 'orderNumber', label: 'SỐ ĐƠN HÀNG' },
+        { key: 'customerName', label: 'KHÁCH HÀNG' },
+        { key: 'customerPhone', label: 'SĐT' },
+        { key: 'customerEmail', label: 'EMAIL' },
+        { key: 'product', label: 'SẢN PHẨM' },
+        { key: 'totalAmount', label: 'TỔNG TIỀN' },
+        { key: 'status', label: 'TRẠNG THÁI ĐƠN HÀNG' },
+        { key: 'paymentStatus', label: 'PHƯƠNG THỨC THANH TOÁN' },
+        { key: 'orderDate', label: 'NGÀY ĐẶT HÀNG' },
+        { key: 'dueDate', label: 'NGÀY ĐẾN HẠN' },
+        { key: 'note', label: 'GHI CHÚ' },
+      ];
+
+      exportToExcel(ordersToExport, columns, 'orders.xlsx');
+
+      const selectionText = selectedRows.size === 0
+        ? 'tất cả đơn hàng'
+        : `${selectedRows.size} đơn hàng đã chọn`;
+
+      toast.success(`📊 Đã xuất ${ordersToExport.length} đơn hàng`, {
+        description: `Xuất ${selectionText} thành file Excel thành công`,
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error('Error exporting to Excel:', error);
+      toast.error('❌ Lỗi xuất file Excel', {
+        description: 'Không thể xuất dữ liệu. Vui lòng thử lại sau.',
+        duration: 4000,
+      });
+    }
+  };
+
+  // Export to CSV function
+  const handleExportCSV = () => {
+    const ordersToExport = getOrdersToExport();
+
+    if (ordersToExport.length === 0) {
+      toast.warning('⚠️ Không có đơn hàng để xuất', {
+        description: 'Vui lòng kiểm tra lại danh sách đơn hàng',
+        duration: 3000,
+      });
+      return;
+    }
+
+    try {
+      const headers = [
+        'SỐ ĐƠN HÀNG',
+        'KHÁCH HÀNG',
+        'SĐT',
+        'EMAIL',
+        'SẢN PHẨM',
+        'TỔNG TIỀN',
+        'TRẠNG THÁI ĐƠN HÀNG',
+        'PHƯƠNG THỨC THANH TOÁN',
+        'NGÀY ĐẶT HÀNG',
+        'NGÀY ĐẾN HẠN',
+        'GHI CHÚ',
+      ];
+
+      const worksheetData = [
+        headers,
+        ...ordersToExport.map(order => [
+          order.orderNumber,
+          order.customerName,
+          order.customerPhone,
+          order.customerEmail,
+          order.product,
+          order.totalAmount,
+          order.status,
+          order.paymentStatus,
+          order.orderDate,
+          order.dueDate,
+          order.note,
+        ]),
+      ];
+
+      const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+
+      // Set column widths for better CSV formatting (moderate sizes)
+      const columnWidths = [
+        { wch: 18 }, // SỐ ĐƠN HÀNG - giảm từ 20 xuống 18
+        { wch: 30 }, // KHÁCH HÀNG - giảm từ 35 xuống 30
+        { wch: 16 }, // SĐT - giảm từ 18 xuống 16
+        { wch: 35 }, // EMAIL - giảm từ 40 xuống 35
+        { wch: 38 }, // SẢN PHẨM - giảm từ 45 xuống 38
+        { wch: 18 }, // TỔNG TIỀN - giảm từ 20 xuống 18
+        { wch: 22 }, // TRẠNG THÁI ĐƠN HÀNG - giảm từ 25 xuống 22
+        { wch: 22 }, // PHƯƠNG THỨC THANH TOÁN - giảm từ 25 xuống 22
+        { wch: 16 }, // NGÀY ĐẶT HÀNG - giảm từ 18 xuống 16
+        { wch: 16 }, // NGÀY ĐẾN HẠN - giảm từ 18 xuống 16
+        { wch: 35 }, // GHI CHÚ - giảm từ 40 xuống 35
+      ];
+      worksheet['!cols'] = columnWidths;
+
+      const csv = XLSX.utils.sheet_to_csv(worksheet, { FS: ',', RS: '\r\n' });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'orders.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      const selectionText = selectedRows.size === 0
+        ? 'tất cả đơn hàng'
+        : `${selectedRows.size} đơn hàng đã chọn`;
+
+      toast.success(`📄 Đã xuất ${ordersToExport.length} đơn hàng`, {
+        description: `Xuất ${selectionText} thành file CSV thành công`,
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error('CSV export error:', error);
+      toast.error('❌ Lỗi xuất file CSV', {
+        description: 'Không thể xuất dữ liệu. Vui lòng thử lại.',
+        duration: 4000,
+      });
+    }
+  };
+
   const columns = useMemo((): Column<Order>[] => [
     {
       key: 'orderNumber',
       name: 'SỐ ĐƠN HÀNG',
+      width: 180,
+      minWidth: 180,
+      maxWidth: 250,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -174,6 +327,9 @@ const OrderListTab: FC = () => {
     {
       key: 'customerName',
       name: 'KHÁCH HÀNG',
+      width: 220,
+      minWidth: 220,
+      maxWidth: 300,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -187,6 +343,9 @@ const OrderListTab: FC = () => {
     {
       key: 'customerEmail',
       name: 'EMAIL',
+      width: 200,
+      minWidth: 200,
+      maxWidth: 280,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -199,6 +358,9 @@ const OrderListTab: FC = () => {
     {
       key: 'product',
       name: 'SẢN PHẨM',
+      width: 250,
+      minWidth: 250,
+      maxWidth: 350,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -214,6 +376,9 @@ const OrderListTab: FC = () => {
     {
       key: 'totalAmount',
       name: 'TỔNG TIỀN',
+      width: 150,
+      minWidth: 150,
+      maxWidth: 200,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -226,6 +391,9 @@ const OrderListTab: FC = () => {
     {
       key: 'status',
       name: 'TRẠNG THÁI ĐƠN HÀNG',
+      width: 180,
+      minWidth: 180,
+      maxWidth: 220,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -238,6 +406,9 @@ const OrderListTab: FC = () => {
     {
       key: 'paymentStatus',
       name: 'PHƯƠNG THỨC THANH TOÁN',
+      width: 200,
+      minWidth: 200,
+      maxWidth: 250,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -250,6 +421,9 @@ const OrderListTab: FC = () => {
     {
       key: 'dueDate',
       name: 'NGÀY ĐẾN HẠN',
+      width: 160,
+      minWidth: 160,
+      maxWidth: 200,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         const today = new Date();
@@ -270,6 +444,9 @@ const OrderListTab: FC = () => {
     {
       key: 'actions',
       name: 'THAO TÁC',
+      width: 120,
+      minWidth: 120,
+      maxWidth: 150,
       renderCell: ({ row }) => {
         const orderRow = row as Order;
         return (
@@ -287,6 +464,42 @@ const OrderListTab: FC = () => {
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-sm">
+      {/* Custom CSS for column widths */}
+      <style jsx>
+        {`
+        :global(.order-list-table table) {
+          table-layout: fixed !important;
+          width: 100% !important;
+        }
+        :global(.order-list-table th:nth-child(2)) { width: 180px !important; min-width: 180px !important; max-width: 180px !important; } /* SỐ ĐƠN HÀNG */
+        :global(.order-list-table th:nth-child(3)) { width: 220px !important; min-width: 220px !important; max-width: 220px !important; } /* KHÁCH HÀNG */
+        :global(.order-list-table th:nth-child(4)) { width: 200px !important; min-width: 200px !important; max-width: 200px !important; } /* EMAIL */
+        :global(.order-list-table th:nth-child(5)) { width: 250px !important; min-width: 250px !important; max-width: 250px !important; } /* SẢN PHẨM */
+        :global(.order-list-table th:nth-child(6)) { width: 150px !important; min-width: 150px !important; max-width: 150px !important; } /* TỔNG TIỀN */
+        :global(.order-list-table th:nth-child(7)) { width: 180px !important; min-width: 180px !important; max-width: 180px !important; } /* TRẠNG THÁI ĐƠN HÀNG */
+        :global(.order-list-table th:nth-child(8)) { width: 200px !important; min-width: 200px !important; max-width: 200px !important; } /* PHƯƠNG THỨC THANH TOÁN */
+        :global(.order-list-table th:nth-child(9)) { width: 160px !important; min-width: 160px !important; max-width: 160px !important; } /* NGÀY ĐẾN HẠN */
+        :global(.order-list-table th:nth-child(10)) { width: 120px !important; min-width: 120px !important; max-width: 120px !important; } /* THAO TÁC */
+
+        :global(.order-list-table td:nth-child(2)) { width: 180px !important; min-width: 180px !important; max-width: 180px !important; }
+        :global(.order-list-table td:nth-child(3)) { width: 220px !important; min-width: 220px !important; max-width: 220px !important; }
+        :global(.order-list-table td:nth-child(4)) { width: 200px !important; min-width: 200px !important; max-width: 200px !important; }
+        :global(.order-list-table td:nth-child(5)) { width: 250px !important; min-width: 250px !important; max-width: 250px !important; }
+        :global(.order-list-table td:nth-child(6)) { width: 150px !important; min-width: 150px !important; max-width: 150px !important; }
+        :global(.order-list-table td:nth-child(7)) { width: 180px !important; min-width: 180px !important; max-width: 180px !important; }
+        :global(.order-list-table td:nth-child(8)) { width: 200px !important; min-width: 200px !important; max-width: 200px !important; }
+        :global(.order-list-table td:nth-child(9)) { width: 160px !important; min-width: 160px !important; max-width: 160px !important; }
+        :global(.order-list-table td:nth-child(10)) { width: 120px !important; min-width: 120px !important; max-width: 120px !important; }
+
+        /* Force text wrapping and overflow handling */
+        :global(.order-list-table td) {
+          word-wrap: break-word !important;
+          overflow-wrap: break-word !important;
+          white-space: normal !important;
+        }
+      `}
+      </style>
+
       <div className="flex justify-between items-center mb-4 gap-4">
         <h2 className="text-xl font-bold whitespace-nowrap">Quản lý Đơn hàng</h2>
 
@@ -354,7 +567,7 @@ const OrderListTab: FC = () => {
             </span>
             <Button variant="link" onClick={() => setSelectedRows(new Set())}>Bỏ chọn tất cả</Button>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
             <Button className="bg-green-500 hover:bg-green-600 text-white flex items-center gap-2">
               <Check size={18} />
               Đánh dấu đã thanh toán
@@ -367,31 +580,21 @@ const OrderListTab: FC = () => {
               <Send size={18} />
               Gửi nhắc nhở
             </Button>
-            <Button className="bg-gray-500 hover:bg-gray-600 text-white flex items-center gap-2">
+            <Button
+              className="bg-gray-500 hover:bg-gray-600 text-white flex items-center gap-2"
+              onClick={handleExportCSV}
+              title={selectedRows.size === 0 ? 'Xuất tất cả đơn hàng' : `Xuất ${selectedRows.size} đơn hàng đã chọn`}
+            >
               <Download size={18} />
-              Xuất CSV
+              {selectedRows.size === 0 ? 'Xuất CSV (Tất cả)' : `Xuất CSV (${selectedRows.size})`}
             </Button>
             <Button
               className="bg-green-600 hover:bg-green-700 text-white flex items-center gap-2"
-              onClick={() => {
-                const columns: ExcelColumn[] = [
-                  { key: 'orderNumber', label: 'SỐ ĐƠN HÀNG' },
-                  { key: 'customerName', label: 'KHÁCH HÀNG' },
-                  { key: 'customerPhone', label: 'SĐT' },
-                  { key: 'customerEmail', label: 'EMAIL' },
-                  { key: 'product', label: 'SẢN PHẨM' },
-                  { key: 'totalAmount', label: 'TỔNG TIỀN' },
-                  { key: 'status', label: 'TRẠNG THÁI ĐƠN HÀNG' },
-                  { key: 'paymentStatus', label: 'PHƯƠNG THỨC THANH TOÁN' },
-                  { key: 'orderDate', label: 'NGÀY ĐẶT HÀNG' },
-                  { key: 'dueDate', label: 'NGÀY ĐẾN HẠN' },
-                  { key: 'note', label: 'GHI CHÚ' },
-                ];
-                exportToExcel(filteredOrders, columns, 'orders.xlsx');
-              }}
+              onClick={handleExportExcel}
+              title={selectedRows.size === 0 ? 'Xuất tất cả đơn hàng' : `Xuất ${selectedRows.size} đơn hàng đã chọn`}
             >
               <Download size={18} />
-              Xuất Excel
+              {selectedRows.size === 0 ? 'Xuất Excel (Tất cả)' : `Xuất Excel (${selectedRows.size})`}
             </Button>
           </div>
         </div>
@@ -404,21 +607,36 @@ const OrderListTab: FC = () => {
         </p>
       )}
       {!loading && !error && (
-        <ReactTableGridCustom
-          columns={columns}
-          data={filteredOrders}
-          rowKeyGetter={(row: Order) => row.id}
-          selectedRows={selectedRows}
-          onSelectedRowsChange={setSelectedRows}
-          // Add custom renderers for checkbox if needed, but SelectColumn handles it
-          defaultColumnOptions={{
-            renderCell: ({ column, row }) => {
-              const value = get(row, column.key);
-              return [null, undefined, ''].includes(value as any) ? '-' : value;
-            },
-          }}
-        // hiddenSTT={true} // Hide default STT column if SelectColumn is used
-        />
+        <div style={{
+          '--col-orderNumber-width': '180px',
+          '--col-customerName-width': '220px',
+          '--col-customerEmail-width': '200px',
+          '--col-product-width': '250px',
+          '--col-totalAmount-width': '150px',
+          '--col-status-width': '180px',
+          '--col-paymentStatus-width': '200px',
+          '--col-dueDate-width': '160px',
+          '--col-actions-width': '120px',
+        } as React.CSSProperties}
+        >
+          <ReactTableGridCustom
+            className="order-list-table"
+            columns={columns}
+            data={filteredOrders}
+            rowKeyGetter={(row: Order) => row.id}
+            selectedRows={selectedRows}
+            onSelectedRowsChange={setSelectedRows}
+            // Override default column options to respect our custom widths
+            defaultColumnOptions={{
+              minWidth: 120, // Lower default minWidth
+              renderCell: ({ column, row }) => {
+                const value = get(row, column.key);
+                return [null, undefined, ''].includes(value as any) ? '-' : value;
+              },
+            }}
+          // hiddenSTT={true} // Hide default STT column if SelectColumn is used
+          />
+        </div>
       )}
 
       {/* Order Detail Dialog */}
