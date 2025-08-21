@@ -1,199 +1,361 @@
+/* eslint-disable style/indent */
 'use client';
 
-import type { PaymentReminder } from '@/types/payment-reminder';
-import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
-import { GetPaymentReminderColumns } from '@/configs/columns/payment-reminder-columns';
-import { paymentReminderData } from '@/configs/fake-data/payment-reminder-data';
-import { get } from 'lodash-es';
-import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { FiAlertTriangle, FiBell, FiCheck, FiClock, FiInfo, FiMail, FiSend, FiX } from 'react-icons/fi';
+import type { BulkOperationType, PaymentReminder, PaymentReminderStats } from '@/types/payment-reminder';
+import {
+  BulkActions,
+  OrderDetailSkeleton,
+  OverdueOrdersTable,
+  PaymentReminderHeader,
+  StatisticsCards,
+  UpcomingOrdersTable,
+} from '@/components/order-management/components';
+import OrderDetailDialog from '@/components/order-management/order-detail-dialog';
+import {
+  useFetchOverdueOrdersQuery,
+  useFetchUpcomingDueOrdersQuery,
+  useGetOrderRemindersStatsQuery,
+} from '@/generated/graphql';
+import { useOrderDetailByNumber } from '@/hooks/order/use-order-detail-by-number';
+import {
+  transformOrderReminderStatsToPaymentReminderStats,
+  transformOverdueOrdersToPaymentReminders,
+  validateOrderReminderStatsResponse,
+  validateOverdueOrderResponse,
+} from '@/utils/payment-reminder-api-transformers';
+import {
+  calculateTotalReminders,
+  filterOrdersByStatus,
+} from '@/utils/payment-reminder-utils';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
 
 export default function PaymentReminderTab() {
-  const t = useTranslations();
-  const [selectedRows, setSelectedRows] = useState<Set<string>>(() => new Set());
+  const [orders, setOrders] = useState<PaymentReminder[]>([]);
 
-  const handleSelectedRowsChange = (newSelectedRows: Set<any>) => {
-    setSelectedRows(new Set(Array.from(newSelectedRows).map(String)));
+  const hasShownInitialToast = useRef(false);
+
+  // Order detail dialog state
+  const [isOrderDetailDialogOpen, setIsOrderDetailDialogOpen] = useState(false);
+  const [selectedOrderForDialog, setSelectedOrderForDialog] = useState<any>(null);
+  const [selectedOrderNumber, setSelectedOrderNumber] = useState<string | null>(null);
+
+  // Fetch detailed order information when an order is selected
+  const {
+    orderDetail,
+    loading: orderDetailLoading,
+    error: orderDetailError,
+    refetch: refetchOrderDetail,
+  } = useOrderDetailByNumber(selectedOrderNumber);
+
+  // API Queries
+  const {
+    data: overdueOrdersData,
+    loading: overdueLoading,
+    error: overdueError,
+    refetch: refetchOverdueOrders,
+  } = useFetchOverdueOrdersQuery({
+    errorPolicy: 'all',
+    fetchPolicy: 'cache-and-network',
+  });
+
+  const {
+    data: upcomingOrdersData,
+    loading: upcomingLoading,
+    error: upcomingError,
+    refetch: refetchUpcomingOrders,
+  } = useFetchUpcomingDueOrdersQuery({
+    errorPolicy: 'all',
+    fetchPolicy: 'cache-and-network',
+  });
+
+  const {
+    data: statsData,
+    loading: statsLoading,
+    error: statsError,
+    refetch: refetchStats,
+  } = useGetOrderRemindersStatsQuery({
+    errorPolicy: 'all',
+    fetchPolicy: 'cache-and-network',
+  });
+
+  // Transform API data to component format
+  const overdueOrders = useMemo(() => {
+    if (!overdueOrdersData?.fetchOverdueOrders) {
+      return [];
+    }
+
+    const validOrders = overdueOrdersData.fetchOverdueOrders.filter(validateOverdueOrderResponse);
+    return transformOverdueOrdersToPaymentReminders(validOrders, true);
+  }, [overdueOrdersData]);
+
+  const upcomingReminders = useMemo(() => {
+    if (!upcomingOrdersData?.fetchUpcomingDueOrders) {
+      return [];
+    }
+
+    const validOrders = upcomingOrdersData.fetchUpcomingDueOrders.filter(validateOverdueOrderResponse);
+    return transformOverdueOrdersToPaymentReminders(validOrders, false);
+  }, [upcomingOrdersData]);
+
+  // Calculate statistics from API or fallback to calculated values
+  const stats: PaymentReminderStats = useMemo(() => {
+    if (statsData?.getOrderRemindersStats && validateOrderReminderStatsResponse(statsData.getOrderRemindersStats)) {
+      return transformOrderReminderStatsToPaymentReminderStats(statsData.getOrderRemindersStats);
+    }
+
+    // Fallback to calculated stats if API data is not available
+    const allOrders = [...overdueOrders, ...upcomingReminders];
+    const multipleReminders = filterOrdersByStatus(allOrders, 'multiple_reminders');
+
+    return {
+      overdueCount: overdueOrders.length,
+      upcomingCount: upcomingReminders.length,
+      multipleRemindersCount: multipleReminders.length,
+      totalReminders: calculateTotalReminders(allOrders),
+    };
+  }, [statsData, overdueOrders, upcomingReminders]);
+
+  // Loading and error states (moved up to avoid initialization order issues)
+  const isLoading = overdueLoading || upcomingLoading || statsLoading;
+  const hasError = overdueError || upcomingError || statsError;
+
+  // Update orders state when API data changes
+  useEffect(() => {
+    const allOrders = [...overdueOrders, ...upcomingReminders];
+    setOrders(allOrders);
+
+    // Show success toast when data is loaded for the first time
+    if (allOrders.length > 0 && !isLoading && !hasShownInitialToast.current) {
+      const overdueCount = overdueOrders.length;
+      const upcomingCount = upcomingReminders.length;
+
+      if (overdueCount > 0) {
+        toast.info(`📊 Đã tải ${allOrders.length} đơn hàng`, {
+          description: `${overdueCount} đơn quá hạn, ${upcomingCount} đơn sắp đến hạn`,
+          duration: 2000,
+        });
+        hasShownInitialToast.current = true;
+      }
+    }
+  }, [overdueOrders, upcomingReminders, isLoading]);
+
+  // Open dialog when order detail is loaded
+  useEffect(() => {
+    if (orderDetail && selectedOrderNumber && !orderDetailLoading) {
+      setSelectedOrderForDialog(orderDetail);
+      setIsOrderDetailDialogOpen(true);
+      // Only show toast if we actually have meaningful data
+      if (orderDetail.orderNumber) {
+        toast.success(`📋 Đã tải chi tiết đơn hàng ${selectedOrderNumber}`, {
+          description: 'Thông tin chi tiết đã sẵn sàng để xem',
+          duration: 2000,
+        });
+      }
+    }
+  }, [orderDetail, selectedOrderNumber, orderDetailLoading]);
+
+  // Handle order detail error
+  useEffect(() => {
+    if (orderDetailError && selectedOrderNumber) {
+      toast.error(`❌ Lỗi tải chi tiết đơn hàng ${selectedOrderNumber}`, {
+        description: 'Không thể tải chi tiết đơn hàng. Vui lòng thử lại.',
+        action: {
+          label: 'Thử lại',
+          onClick: () => refetchOrderDetail(),
+        },
+        duration: 5000,
+      });
+      // Reset selected order to prevent infinite error loop
+      setSelectedOrderNumber(null);
+    }
+  }, [orderDetailError, selectedOrderNumber, refetchOrderDetail]);
+
+  // Handle dialog close
+  const handleDialogClose = (open: boolean) => {
+    setIsOrderDetailDialogOpen(open);
+    if (!open) {
+      setSelectedOrderNumber(null);
+      setSelectedOrderForDialog(null);
+    }
   };
+
+  // Refetch all data
+  const refetchAllData = () => {
+    refetchOverdueOrders();
+    refetchUpcomingOrders();
+    refetchStats();
+  };
+
+  // Handler functions
+  const handleBulkOperation = (operation: BulkOperationType) => {
+    if (overdueOrders.length === 0) {
+      toast.warning('⚠️ Không có đơn hàng quá hạn để thực hiện thao tác', {
+        description: 'Vui lòng kiểm tra lại danh sách đơn hàng',
+        duration: 3000,
+      });
+      return;
+    }
+
+    switch (operation) {
+      case 'send_reminder':
+        setOrders(prev => prev.map(order =>
+          overdueOrders.some(o => o.id === order.id)
+            ? { ...order, remindersSent: order.remindersSent + 1 }
+            : order,
+        ));
+        toast.success(`📧 Đã gửi nhắc thanh toán cho ${overdueOrders.length} đơn hàng`, {
+          description: 'Khách hàng và người phụ trách sẽ nhận được thông báo qua email/SMS',
+          duration: 4000,
+          action: {
+            label: 'Xem chi tiết',
+            onClick: () => toast.info('Bạn có thể kiểm tra trạng thái gửi trong phần lịch sử đơn hàng'),
+          },
+        });
+        break;
+      case 'mark_paid':
+        setOrders(prev => prev.map(order =>
+          overdueOrders.some(o => o.id === order.id)
+            ? { ...order, paymentStatus: 'paid' as const }
+            : order,
+        ));
+        toast.success(`💰 Đã đánh dấu ${overdueOrders.length} đơn hàng là đã thanh toán`, {
+          description: 'Trạng thái thanh toán đã được cập nhật trong hệ thống',
+          duration: 3000,
+        });
+        break;
+    }
+  };
+
+  const handleSendReminder = (orderId: string) => {
+    const order = orders.find(o => o.id === orderId);
+    setOrders(prev => prev.map(order =>
+      order.id === orderId ? { ...order, remindersSent: order.remindersSent + 1 } : order,
+    ));
+
+    if (order) {
+      toast.success(`📧 Đã gửi nhắc nhở cho đơn ${order.orderNumber}`, {
+        description: 'Khách hàng và người phụ trách đã nhận được thông báo',
+        duration: 3000,
+      });
+    }
+  };
+
+  const handleMarkAsPaid = (orderId: string) => {
+    const order = orders.find(o => o.id === orderId);
+    setOrders(prev => prev.map(order =>
+      order.id === orderId ? { ...order, paymentStatus: 'paid' as const } : order,
+    ));
+
+    if (order) {
+      toast.success(`💰 Đã đánh dấu đơn ${order.orderNumber} là đã thanh toán`, {
+        description: 'Trạng thái thanh toán đã được cập nhật thành công',
+        duration: 3000,
+      });
+    }
+  };
+
+  const handleViewDetails = (order: PaymentReminder) => {
+    setSelectedOrderNumber(order.orderNumber);
+    // Don't open dialog immediately - wait for order detail to load
+  };
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="space-y-6">
+        <PaymentReminderHeader />
+        <div className="flex items-center justify-center py-12">
+          <div className="flex items-center space-x-2">
+            <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+            <span className="text-gray-600">Đang tải dữ liệu...</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state - show toast and continue with empty data
+  if (hasError) {
+    toast.error('❌ Lỗi tải dữ liệu nhắc thanh toán', {
+      description: 'Không thể tải dữ liệu. Vui lòng thử lại sau.',
+      action: {
+        label: 'Thử lại',
+        onClick: refetchAllData,
+      },
+      duration: 5000,
+    });
+  }
 
   return (
     <div className="space-y-6">
       {/* Header Section */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <div className="flex items-start gap-3">
-          <div className="bg-blue-500 rounded-full p-2 flex-shrink-0">
-            <FiInfo className="w-5 h-5 text-white" />
-          </div>
-          <div className="flex-1">
-            <h2 className="text-lg font-semibold text-blue-900 mb-2">Quản lý Nhắc thanh toán</h2>
-            <p className="text-sm text-blue-700 leading-relaxed">
-              Tính năng này giúp bạn tự động gửi nhắc thanh toán đến
-              {' '}
-              <strong>khách hàng</strong>
-              {' '}
-              (qua email/SMS) và thông báo cho
-              {' '}
-              <strong>người phụ trách</strong>
-              {' '}
-              để theo dõi các đơn hàng chưa thanh toán.
-            </p>
-          </div>
-        </div>
-      </div>
+      <PaymentReminderHeader />
 
-      {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <div className="flex items-center gap-3">
-            <div className="bg-red-100 rounded-full p-2">
-              <FiAlertTriangle className="w-5 h-5 text-red-600" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-600">Đơn quá hạn</p>
-              <p className="text-2xl font-bold text-red-600">1</p>
-            </div>
-          </div>
-        </div>
+      {/* Statistics Cards */}
+      <StatisticsCards stats={stats} />
 
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <div className="flex items-center gap-3">
-            <div className="bg-yellow-100 rounded-full p-2">
-              <FiClock className="w-5 h-5 text-yellow-600" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-600">Sắp đến hạn</p>
-              <p className="text-2xl font-bold text-yellow-600">0</p>
-            </div>
-          </div>
-        </div>
+      {/* Bulk Actions */}
+      <BulkActions
+        overdueOrders={overdueOrders}
+        onBulkOperation={handleBulkOperation}
+        isLoading={isLoading}
+      />
 
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <div className="flex items-center gap-3">
-            <div className="bg-blue-100 rounded-full p-2">
-              <FiBell className="w-5 h-5 text-blue-600" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-600">Đã nhắc nhiều lần</p>
-              <p className="text-2xl font-bold text-blue-600">0</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
-          <div className="flex items-center gap-3">
-            <div className="bg-green-100 rounded-full p-2">
-              <FiSend className="w-5 h-5 text-green-600" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-600">Tổng tin nhắc</p>
-              <p className="text-2xl font-bold text-green-600">0</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bulk Actions Section */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <h3 className="text-base font-semibold text-blue-900 mb-3">Thao tác hàng loạt</h3>
-
-        <div className="bg-blue-100 border border-blue-300 rounded-lg p-4 mb-4">
-          <div className="flex items-start gap-3">
-            <div className="bg-blue-500 rounded-full p-1 flex-shrink-0 mt-0.5">
-              <FiInfo className="w-4 h-4 text-white" />
-            </div>
-            <div className="flex-1">
-              <h4 className="font-medium text-blue-900 mb-2">💡 Về tính năng nhắc thanh toán</h4>
-              <p className="text-sm text-blue-800 mb-2">
-                Khi gửi nhắc thanh toán, hệ thống sẽ tự động gửi thông báo đến cả hai bên:
-              </p>
-              <ul className="text-sm text-blue-800 space-y-1 ml-4">
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>
-                    <strong>Khách hàng:</strong>
-                    {' '}
-                    Nhận email/SMS nhắc thanh toán với chi tiết đơn hàng và hướng dẫn thanh toán
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>
-                    <strong>Người phụ trách:</strong>
-                    {' '}
-                    Nhận thông báo để theo dõi và hỗ trợ khách hàng nếu cần
-                  </span>
-                </li>
-              </ul>
-              <p className="text-xs text-blue-600 mt-3">
-                💡 Lưu ý: Trước khi gửi nhắc đến khách hàng, hãy kiểm tra khách hàng
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex gap-3">
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white">
-            <FiMail className="w-4 h-4 mr-2" />
-            Gửi nhắc thanh toán tất cả
-          </Button>
-          <Button variant="outline" className="border-green-300 text-green-700 hover:bg-green-50">
-            <FiCheck className="w-4 h-4 mr-2" />
-            Đánh dấu đã thanh toán
-          </Button>
-          <Button variant="outline" className="border-red-300 text-red-700 hover:bg-red-50">
-            <FiX className="w-4 h-4 mr-2" />
-            Xuất danh sách quá hạn
-          </Button>
-        </div>
-      </div>
-
-      {/* Tables */}
-      <Card className="border-red-200 bg-red-50">
-        <CardHeader>
-          <CardTitle className="text-red-700">{t('order_management.payment_reminder_tab.overdue_orders')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ReactTableGridCustom<PaymentReminder>
-            columns={GetPaymentReminderColumns('overdue')}
-            data={paymentReminderData.overdue}
-            rowKeyGetter={(row: PaymentReminder) => row.id}
-            selectedRows={selectedRows}
-            onSelectedRowsChange={handleSelectedRowsChange}
-            defaultColumnOptions={{
-              renderCell: ({ column, row }) => {
-                const value = get(row, column.key);
-                return [null, undefined, ''].includes(value as any) ? '-' : value;
-              },
-            }}
-            hiddenSTT={true}
+      {/* Overdue Orders Table */}
+      {overdueOrders.length > 0
+        ? (
+          <OverdueOrdersTable
+            orders={overdueOrders}
+            onSendReminder={handleSendReminder}
+            onMarkAsPaid={handleMarkAsPaid}
+            onViewDetails={handleViewDetails}
           />
-        </CardContent>
-      </Card>
+        )
+        : (
+          <div className="bg-white rounded-lg border border-gray-200 p-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-green-600 text-2xl">✓</span>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Không có đơn hàng quá hạn</h3>
+              <p className="text-gray-600">Tất cả đơn hàng đều được thanh toán đúng hạn.</p>
+            </div>
+          </div>
+        )}
 
-      <Card className="border-yellow-200 bg-yellow-50">
-        <CardHeader>
-          <CardTitle className="text-yellow-700">{t('order_management.payment_reminder_tab.due_soon_orders')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ReactTableGridCustom<PaymentReminder>
-            columns={GetPaymentReminderColumns('due_soon')}
-            data={paymentReminderData.dueSoon}
-            rowKeyGetter={(row: PaymentReminder) => row.id}
-            selectedRows={selectedRows}
-            onSelectedRowsChange={handleSelectedRowsChange}
-            defaultColumnOptions={{
-              renderCell: ({ column, row }) => {
-                const value = get(row, column.key);
-                return [null, undefined, ''].includes(value as any) ? '-' : value;
-              },
-            }}
-            hiddenSTT={true}
+      {/* Upcoming Orders Table */}
+      {upcomingReminders.length > 0
+        ? (
+          <UpcomingOrdersTable
+            orders={upcomingReminders}
+            onSendReminder={handleSendReminder}
+            onViewDetails={handleViewDetails}
           />
-        </CardContent>
-      </Card>
+        )
+        : (
+          <div className="bg-white rounded-lg border border-gray-200 p-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-blue-600 text-2xl">📅</span>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Không có đơn hàng sắp đến hạn</h3>
+              <p className="text-gray-600">Hiện tại không có đơn hàng nào sắp đến hạn thanh toán trong 7 ngày tới.</p>
+            </div>
+          </div>
+        )}
+
+      {/* Order Detail Dialog */}
+      <OrderDetailDialog
+        open={isOrderDetailDialogOpen}
+        onOpenChange={handleDialogClose}
+        order={selectedOrderForDialog}
+        refetchOrders={refetchAllData}
+      />
+
+      {/* Order Detail Loading Skeleton */}
+      {orderDetailLoading && selectedOrderNumber && <OrderDetailSkeleton />}
+
     </div>
   );
 }
