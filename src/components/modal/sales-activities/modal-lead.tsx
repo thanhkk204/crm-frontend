@@ -2,86 +2,37 @@
 import type {
   CreateOneLeadReq,
   Lead,
+  LeadSource,
 } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
+import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
+import WapperField from '@/components/custom-fields/wapper-field';
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
-import SelectScrollPriorityLead from '@/components/selects-scroll/select-scoll-priority-lead';
-import SelectSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
-import SelectScrollStatusLead from '@/components/selects-scroll/select-scoll-status-lead';
 
-import SelectScrollTagsLead from '@/components/selects-scroll/select-scoll-tags-lead';
+import SelectScrollPriorityLead from '@/components/selects-scroll/select-scoll-priority-lead';
+import SelectScrollSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
 import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import { optionsCompanySize, optionsIndustry, optionsPreferredContactMethod, optionsPreferredTime, optionsTimeline } from '@/configs/options/lead';
 import {
-  LeadPriorityEnum,
-  LeadSource,
-  LeadStatus,
   useCreateOneLeadMutation,
   useUpdateOneLeadMutation,
 } from '@/generated/graphql';
+import { diffObjects } from '@/utils/clients/functions';
+import { validateLeadSchema } from '@/validations/lead-schema';
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
 import { toast } from 'sonner';
-import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalLeadProps = {
   lead?: Lead;
   reload?: () => void;
 } & IModalDefaultProps;
-
-// Form values interface (khác với CreateOneLeadReq ở tags field)
-type LeadFormValues = {
-  name: string;
-  email: string;
-  phone?: string;
-  jobTitle?: string;
-  expectedValue?: number;
-  notes?: string;
-  provinceId?: string;
-  source?: LeadSource;
-  status?: LeadStatus;
-  priority?: LeadPriorityEnum;
-  assigneeId?: string;
-  tags?: string[]; // Array of tag values
-  productIds?: string[]; // Array of product IDs
-  content?: string;
-  description?: string;
-  leadScore?: number;
-  // position?: number; // Bỏ trường position
-  avatarUrl?: string;
-  assignedAt?: string;
-};
-
-const validateLeadSchema = z.object({
-  name: z.string({
-    required_error: 'Tên không được để trống',
-  }).min(1, 'Tên không được để trống'),
-  email: z.string({
-    required_error: 'Email không được để trống',
-  }).email('Email không hợp lệ'),
-  phone: z.string().optional(),
-  jobTitle: z.string().optional(),
-  expectedValue: z.number().optional(),
-  notes: z.string().optional(),
-  provinceId: z.string().optional(),
-  source: z.nativeEnum(LeadSource).optional(),
-  status: z.nativeEnum(LeadStatus).optional(),
-  priority: z.nativeEnum(LeadPriorityEnum).optional(),
-  assigneeId: z.string().optional(),
-  tags: z.array(z.string()).optional(), // Array of tag values
-  // productIds: z.array(z.string()).optional(), // Tạm thời comment
-  content: z.string().optional(),
-  description: z.string().optional(),
-  leadScore: z.number().optional(),
-  position: z.number().optional(),
-  avatarUrl: z.string().optional(),
-  assignedAt: z.string().optional(),
-});
 
 const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const [createLead, { loading: loadingCreate }] = useCreateOneLeadMutation();
@@ -90,7 +41,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   const isLoading = loadingCreate || loadingUpdate;
   const formId = useId();
 
-  const formik = useFormik<LeadFormValues>({
+  const formik = useFormik<CreateOneLeadReq>({
     initialValues: {
       name: '',
       email: '',
@@ -100,7 +51,6 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       notes: '',
       provinceId: '',
       source: undefined,
-      status: undefined,
       priority: undefined,
       assigneeId: '',
       tags: [], // Array of tag values
@@ -108,75 +58,36 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       content: '',
       description: '',
       leadScore: 0,
-      // position: 0, // Bỏ trường position
       avatarUrl: '',
-      assignedAt: undefined,
     },
     validationSchema: toFormikValidationSchema(validateLeadSchema),
     onSubmit: (values, { resetForm }) => {
-      // Convert form values to API format - chỉ gửi các trường có giá trị
-      const apiValues: CreateOneLeadReq = {
-        // Required fields
-        name: values.name,
-        email: values.email,
-
-        // Optional fields - chỉ gửi nếu có giá trị
-        ...(values.phone && values.phone.trim() !== '' && { phone: values.phone }),
-        ...(values.jobTitle && values.jobTitle.trim() !== '' && { jobTitle: values.jobTitle }),
-        ...(values.provinceId && values.provinceId.trim() !== '' && { provinceId: values.provinceId }),
-        ...(values.source && { source: values.source }),
-        ...(values.status && { status: values.status }),
-        ...(values.priority && { priority: values.priority }),
-        ...(values.expectedValue && values.expectedValue > 0 && { expectedValue: values.expectedValue }),
-        ...(values.leadScore && values.leadScore > 0 && { leadScore: values.leadScore }),
-        ...(values.notes && values.notes.trim() !== '' && { notes: values.notes }),
-        ...(values.description && values.description.trim() !== '' && { description: values.description }),
-        ...(values.content && values.content.trim() !== '' && { content: values.content }),
-        ...(values.avatarUrl && values.avatarUrl.trim() !== '' && { avatarUrl: values.avatarUrl }),
-        ...(values.assigneeId && values.assigneeId.trim() !== '' && { assigneeId: values.assigneeId }),
-        ...(values.assignedAt && { assignedAt: values.assignedAt }),
-        ...(values.tags && values.tags.length > 0 && { tags: values.tags }),
-        ...(values.productIds && values.productIds.length > 0 && { productIds: values.productIds }),
-      };
-
       if (lead) {
-        // Cast values to LeadUpdateInput since the enum values are compatible
-        // The main difference is LeadSource vs LeadSourceEnum and LeadStatus vs LeadStatusEnum
-        // but they have the same string values
         const dataUpdate = {
           id: lead?.id,
-          ...apiValues,
+          ...(diffObjects(lead, values)),
         };
-        // delete (dataUpdate.assignedAt);
         updateLead({
           variables: {
             input: dataUpdate,
           },
           onCompleted: () => {
-            toast.success('Cập nhật lead thành công!', {
-              duration: 5000,
-            });
+            toast.success('Cập nhật lead thành công!');
             onClose?.();
             reload?.();
-          },
-          onError: (error) => {
-            toast.error(`Lỗi khi cập nhật lead: ${error.message}`);
           },
         });
         return;
       }
       createLead({
         variables: {
-          createOneLeadArgs: apiValues,
+          createOneLeadArgs: values,
         },
         onCompleted: () => {
           toast.success('Thêm lead thành công!');
           onClose?.();
           reload?.();
           resetForm();
-        },
-        onError: (error) => {
-          toast.error(`Lỗi khi thêm lead: ${error.message}`);
         },
       });
     },
@@ -193,12 +104,22 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         name: lead?.name ?? '',
         email: lead?.email ?? '',
         phone: lead?.phone ?? '',
-        expectedValue: lead?.expectedValue ?? 0,
         jobTitle: lead?.jobTitle ?? '',
+        company: lead?.company ?? '',
+        address: lead?.address ?? '',
+        bestContactTime: lead?.bestContactTime as any,
+        companySize: lead?.companySize as any,
+        expectedTimeline: lead?.expectedTimeline as any,
+        facebook: lead?.facebook ?? '',
+        website: lead?.website ?? '',
+        industry: lead?.industry as any,
+        linkedin: lead?.linkedin ?? '',
+        preferredContactMethod: lead?.preferredContactMethod as any,
+        sourceDetail: lead?.sourceDetail ?? '',
+        expectedValue: lead?.expectedValue ?? 0,
         notes: lead?.notes ?? '',
         provinceId: lead?.provinceId ?? '',
         source: lead?.source as unknown as LeadSource,
-        status: lead?.status as unknown as LeadStatus,
         priority: lead?.priority ?? undefined,
         assigneeId: lead?.assigneeId ?? '',
         tags: lead?.tags?.filter(Boolean).map(String) ?? [],
@@ -206,9 +127,6 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         content: lead?.content ?? '',
         description: lead?.description ?? '',
         leadScore: lead?.leadScore ?? 0,
-        // position: lead?.position ?? 0, // Bỏ trường position
-        avatarUrl: lead?.avatarUrl ?? '',
-        assignedAt: lead?.assignedAt ?? undefined,
       });
     }
   }, [open, lead]);
@@ -228,126 +146,199 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
           <form
             onSubmit={formik.handleSubmit}
             id={formId}
-            className="grid grid-cols-2 gap-5"
+            className="space-y-6"
           >
-            <InputField
-              name="name"
-              placeholder="Nhập tên"
-              formik={formik}
-              label="Tên"
-              required
-            />
-            <InputField
-              name="email"
-              placeholder="Nhập email"
-              formik={formik}
-              label="Email"
-              required
-            />
-            <InputField
-              name="phone"
-              placeholder="Nhập số điện thoại"
-              formik={formik}
-              label="Số điện thoại"
-            />
+            <WapperField label="Thông tin khách hàng">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mt-4">
+                <InputField
+                  formik={formik}
+                  name="name"
+                  label="Tên khách hàng"
+                  placeholder="Nhập tên khách hàng"
+                  required
+                />
+                <InputField
+                  formik={formik}
+                  name="phone"
+                  label="Số điện thoại"
+                  placeholder="Nhập số điện thoại"
+                  required
+                />
+                <InputField
+                  name="email"
+                  label="Email"
+                  placeholder="Nhập email"
+                  formik={formik}
+                  classWapper="col-span-2"
+                  required
+                />
+              </div>
+            </WapperField>
 
-            <InputField
-              name="jobTitle"
-              placeholder="Nhập tên công việc"
-              formik={formik}
-              label="Tên công việc"
-            />
+            <WapperField label="Thông tin công ty">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mt-5">
+                <InputField
+                  name="company"
+                  label="Công ty"
+                  placeholder="Nhập tên công ty"
+                  formik={formik}
+                />
+                <InputField
+                  name="jobTitle"
+                  label="Chức vụ"
+                  placeholder="CEO, Manager, Developer..."
+                  formik={formik}
+                />
+                <SelectField
+                  name="industry"
+                  label="Ngành nghề"
+                  formik={formik}
+                  options={optionsIndustry}
+                  placeholder="Chọn ngành nghề"
+                />
+                <SelectField
+                  name="companySize"
+                  label="Quy mô công ty"
+                  formik={formik}
+                  options={optionsCompanySize}
+                  placeholder="Chọn quy mô công ty"
+                />
+                <InputField
+                  name="website"
+                  label="Website"
+                  placeholder="https://domain.com"
+                  formik={formik}
+                />
+                <InputField
+                  name="address"
+                  label="Địa chỉ"
+                  placeholder="Địa chỉ công ty"
+                  formik={formik}
+                />
+              </div>
+            </WapperField>
 
-            <SelectScrollCity
-              name="provinceId"
-              placeholder="Nhập khu vực"
-              formik={formik}
-              label="Khu vực"
-            />
+            <WapperField label="Nguồn lead & Phân công">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mt-5">
+                <SelectScrollSourceLead
+                  name="source"
+                  label="Nguồn"
+                  formik={formik}
+                  placeholder="Chọn nguồn"
+                />
+                <InputField
+                  name="sourceDetail"
+                  label="Chi tiết nguồn"
+                  placeholder="Landing page cụ thể, campaign..."
+                  formik={formik}
+                />
+                <SelectScrollCity
+                  name="provinceId"
+                  label="Khu vực"
+                  placeholder="Chọn khu vực"
+                  formik={formik}
+                />
 
-            <SelectSourceLead
-              name="source"
-              formik={formik}
-              label="Nguồn"
-              placeholder="Chọn nguồn"
-            />
+                <SelectScrollMembers
+                  formik={formik}
+                  name="assigneeId"
+                  label="Phân công"
+                  placeholder="Chọn người phụ trách"
+                />
+              </div>
+            </WapperField>
 
-            <SelectScrollStatusLead
-              label="Trạng thái"
-              name="status"
-              placeholder="Chọn trạng thái"
-              formik={formik}
-            />
+            <WapperField label="Thông tin sản phẩm & Bán hàng">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mt-5">
+                <SelectScrollProduct
+                  name="productIds"
+                  label="Sản phẩm quan tâm"
+                  placeholder="Chọn sản phẩm"
+                  formik={formik}
+                  isMulti
+                />
 
-            <SelectScrollPriorityLead
-              label="Mức độ ưu tiên"
-              name="priority"
-              placeholder="Chọn mức độ ưu tiên"
-              formik={formik}
-            />
+                <InputField
+                  name="expectedValue"
+                  label="Ngân sách ước tính (VNĐ)"
+                  placeholder="50000000"
+                  formik={formik}
+                />
+                <SelectField
+                  name="expectedTimeline"
+                  label="Timeline dự kiến"
+                  formik={formik}
+                  options={optionsTimeline}
+                  placeholder="Chọn timeline dự kiến"
+                />
+                <SelectScrollPriorityLead
+                  name="priority"
+                  label="Độ ưu tiên"
+                  formik={formik}
+                  placeholder="Chọn độ ưu tiên"
+                />
 
-            <InputField
-              name="expectedValue"
-              label="Giá trị dự kiến"
-              placeholder="0"
-              formik={formik}
-              type="number"
-            />
+                <InputField
+                  label="Lead Score (0-100)"
+                  name="leadScore"
+                  type="range"
+                  formik={formik}
+                  className="h-4 px-0"
+                  classWapper="md:col-span-2 [&>div]:flex [&>div]:items-center [&>div]:gap-2"
+                  endContent={<div className="w-8">{formik?.values?.leadScore ?? 0}</div>}
+                />
+              </div>
+            </WapperField>
 
-            <SelectScrollMembers
-              formik={formik}
-              label="Phân công"
-              name="assigneeId"
-              placeholder="Chọn người phụ trách"
-            />
+            {/* Mạng xã hội & Tùy chọn liên hệ */}
+            <WapperField label="Mạng xã hội & Tùy chọn liên hệ">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 mt-5">
+                <InputField
+                  name="linkedin"
+                  label="LinkedIn"
+                  placeholder="https://linkedin.com/in/username"
+                  formik={formik}
+                />
+                <InputField
+                  name="facebook"
+                  label="Facebook"
+                  placeholder="https://facebook.com/username"
+                  formik={formik}
+                />
+                <SelectField
+                  name="preferredContactMethod"
+                  label="Phương thức liên hệ ưa thích"
+                  formik={formik}
+                  options={optionsPreferredContactMethod}
+                  placeholder="Chọn phương thức liên hệ ưu thích"
+                />
+                <SelectField
+                  name="bestContactTime"
+                  label="Thời gian liên hệ tốt nhất"
+                  formik={formik}
+                  options={optionsPreferredTime}
+                  placeholder="Chọn thời gian liên hệ tốt nhất"
+                />
+              </div>
+            </WapperField>
 
-            <InputField
-              name="leadScore"
-              label="Điểm Lead"
-              placeholder="0"
-              formik={formik}
-              type="number"
-            />
-
-            <SelectScrollTagsLead
-              formik={formik}
-              label="Tags"
-              name="tags"
-              placeholder="Chọn tags"
-              isMulti
-            />
-
-            <SelectScrollProduct
-              formik={formik}
-              label="Sản phẩm quan tâm"
-              name="productIds"
-              placeholder="Chọn sản phẩm quan tâm"
-              isMulti
-            />
-
-            <TextAreaField
-              name="description"
-              formik={formik}
-              placeholder="Nhập mô tả"
-              classWapper="col-span-2"
-              label="Mô tả"
-            />
-
-            <TextAreaField
-              name="content"
-              formik={formik}
-              placeholder="Nhập nội dung"
-              classWapper="col-span-2"
-              label="Nội dung"
-            />
-
-            <TextAreaField
-              name="notes"
-              formik={formik}
-              placeholder="Nhập ghi chú"
-              classWapper="col-span-2"
-              label="Ghi chú"
-            />
+            {/* Mô tả & Ghi chú */}
+            <WapperField label="Mô tả & Ghi chú">
+              <div className="space-y-4 mt-5">
+                <TextAreaField
+                  name="description"
+                  label="Nội dung quan tâm"
+                  placeholder="Mô tả nhu cầu, yêu cầu của khách hàng..."
+                  formik={formik}
+                />
+                <TextAreaField
+                  name="note"
+                  label="Ghi chú"
+                  placeholder="Ghi chú thêm về lead này..."
+                  formik={formik}
+                />
+              </div>
+            </WapperField>
           </form>
         </DialogBody>
 

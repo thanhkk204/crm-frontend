@@ -2,9 +2,9 @@
 'use client';
 
 import type { PaymentMethod } from '@/types/order';
+import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { OrderStateEnum, useUpdateOrderMutation } from '@/generated/graphql';
 import { OrderState, PAYMENT_METHOD_LABELS } from '@/types/order';
-import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { OrderDetailTabs } from './components/order-detail-tabs';
@@ -39,48 +39,7 @@ type OrderDetailModalProps = {
   refetchOrders?: () => void;
 };
 
-// Dialog Components
-const NonModalDialog = ({ open, children }: { open: boolean; onOpenChange: (_open: boolean) => void; children: React.ReactNode }) => {
-  if (!open) {
-    return null;
-  }
-
-  return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-6xl w-full max-h-screen overflow-hidden flex flex-col">
-        {children}
-      </div>
-    </div>
-  );
-};
-
-const DialogContent = ({ children, className }: { children: React.ReactNode; className?: string }) => {
-  return <div className={className}>{children}</div>;
-};
-
-const DialogHeader = ({ children, className }: { children: React.ReactNode; className?: string }) => {
-  return (
-    <div className={`flex items-center justify-between p-6 border-b border-gray-200 ${className || ''}`}>
-      {children}
-    </div>
-  );
-};
-
-const DialogTitle = ({ children, className }: { children: React.ReactNode; className?: string }) => {
-  return <h2 className={`text-xl font-semibold text-gray-900 ${className || ''}`}>{children}</h2>;
-};
-
-const DialogBody = ({ children }: { children: React.ReactNode }) => {
-  return <div className="flex-1 overflow-y-auto">{children}</div>;
-};
-
-const DialogFooter = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <div className="flex items-center justify-end space-x-3 p-6 border-t border-gray-200">
-      {children}
-    </div>
-  );
-};
+// Using shadcn-ui dialog components
 
 export default function OrderDetailModal({
   open,
@@ -495,20 +454,12 @@ export default function OrderDetailModal({
   return (
     <>
       <NonModalDialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
-          <DialogHeader className="flex-row items-center justify-between space-y-0 pb-4 border-b border-gray-200">
-            <div>
-              <DialogTitle className="text-lg font-semibold text-gray-900">
-                Chi tiết đơn hàng
-              </DialogTitle>
-              <p className="text-sm text-gray-600 mt-1">{order?.orderNumber}</p>
-            </div>
-            <button
-              onClick={() => onOpenChange(false)}
-              className="p-2 hover:bg-gray-100 rounded-lg"
-            >
-              <X className="w-5 h-5" />
-            </button>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-hidden">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-lg font-semibold text-gray-900">
+              Chi tiết đơn hàng
+            </DialogTitle>
+            <p className="text-sm text-gray-600 mt-1">{order?.orderNumber}</p>
           </DialogHeader>
 
           <DialogBody>
@@ -517,15 +468,7 @@ export default function OrderDetailModal({
           </DialogBody>
 
           <DialogFooter>
-            <div className="flex items-center w-full justify-between">
-              <div className="flex space-x-2">
-                <Button variant="outline" onClick={() => setShowStatusModal(true)}>
-                  Cập nhật trạng thái
-                </Button>
-                <Button variant="outline">
-                  Xuất hóa đơn
-                </Button>
-              </div>
+            <div className="flex items-center w-full justify-end">
               <div className="flex space-x-2">
                 <Button variant="outline" onClick={() => onOpenChange(false)}>
                   Đóng

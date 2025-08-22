@@ -1,15 +1,12 @@
 'use client';
 
-import type { ProductDetailData } from '@/components/order-management/product-detail-dialog';
-
-import ProductDetailDialog from '@/components/order-management/product-detail-dialog';
 import {
   useGetProductDashboardStatsQuery,
   useGetProductsPerformanceQuery,
   useGetProductVersionPerformanceQuery,
 } from '@/generated/graphql';
 import { DollarSign, Download, Package, TrendingUp } from 'lucide-react';
-import { useState } from 'react';
+import React from 'react';
 
 type ProductMetricCardProps = {
   title: string;
@@ -39,9 +36,6 @@ const formatCurrency = (amount: number): string => {
 };
 
 export default function ProductTab() {
-  const [selectedProduct, setSelectedProduct] = useState<ProductDetailData | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-
   // GraphQL queries
   const { data: dashboardStats, loading: dashboardLoading, error: dashboardError } = useGetProductDashboardStatsQuery();
   const { data: productsPerformance, loading: performanceLoading, error: performanceError } = useGetProductsPerformanceQuery();
@@ -72,25 +66,6 @@ export default function ProductTab() {
       avgOrderValue,
     };
   });
-
-  const handleViewDetails = (product: any) => {
-    // Transform the product data to include additional details
-    const productDetail: ProductDetailData = {
-      ...product,
-      productName: product.name,
-      description: `Mô tả chi tiết cho ${product.name}. Đây là sản phẩm chất lượng cao được thiết kế để đáp ứng nhu cầu của khách hàng.`,
-      price: product.totalRevenue === 0 ? 'Liên hệ' : formatCurrency(product.totalRevenue),
-      category: product.category,
-      status: 'active' as const,
-      createdDate: '15/01/2024',
-      lastOrderDate: product.orderCount > 0 ? '10/06/2024' : 'Chưa có đơn hàng',
-      totalCustomers: product.orderCount,
-      averageOrderValue: product.orderCount > 0 ? formatCurrency(product.avgOrderValue) : 'N/A',
-    };
-
-    setSelectedProduct(productDetail);
-    setIsDialogOpen(true);
-  };
 
   const handleExportReport = () => {
     // In a real application, this would trigger the export functionality
@@ -205,7 +180,6 @@ export default function ProductTab() {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Đã bán</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Doanh thu</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">GT TB/Đơn</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Thao tác</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -226,31 +200,6 @@ export default function ProductTab() {
                   <td className="px-6 py-4 text-sm text-gray-900">{product.totalQuantity}</td>
                   <td className="px-6 py-4 text-sm font-medium text-gray-900">{formatCurrency(product.totalRevenue)}</td>
                   <td className="px-6 py-4 text-sm text-gray-900">{formatCurrency(product.avgOrderValue)}</td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center space-x-2">
-                      <button
-                        type="button"
-                        onClick={() => handleViewDetails(product)}
-                        className="p-1 text-gray-400 hover:text-blue-600 transition-colors"
-                        title="Xem chi tiết"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { /* Edit functionality would be implemented here */ }}
-                        className="p-1 text-gray-400 hover:text-green-600 transition-colors"
-                        title="Chỉnh sửa"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                      </button>
-                    </div>
-                  </td>
                 </tr>
               ))}
             </tbody>
@@ -298,12 +247,6 @@ export default function ProductTab() {
         </div>
       </div>
 
-      {/* Product Detail Dialog */}
-      <ProductDetailDialog
-        open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
-        product={selectedProduct}
-      />
     </div>
   );
 }

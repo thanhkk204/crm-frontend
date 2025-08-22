@@ -6,6 +6,7 @@ import {
   IconActivity,
   IconActivityHeartbeat,
   IconAdCircle,
+  IconAddressBook,
   IconAlertCircle,
   IconAlertTriangle,
   IconApi,
@@ -687,4 +688,5 @@ export const SidebarIconMapping = {
   IconFlame,
   IconIllustrationStar,
   IconIllustrationCalendarEvent,
+  IconAddressBook,
 };

@@ -4,4 +4,5 @@ import type { IConfigTableDefault, IHandleFunc, ITableColumnFields } from './def
 export type IColumnSalesActivities = {
   handleFormDetail?: IHandleFunc<Lead | undefined>;
   handleFormConversion?: IHandleFunc<Lead | undefined>;
+  handleExportLead?: (lead: Lead) => void;
 } & IConfigTableDefault<Lead | undefined> & Pick<ITableColumnFields, 'fields' | 'objectMetadataItem'>;
