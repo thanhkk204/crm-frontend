@@ -28,6 +28,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
     initialValues: {
       name: '',
       credentials: '',
+      isEnabled: false,
     },
     validationSchema: toFormikValidationSchema(provider ? chatbotProviderSchema.omit({ credentials: true }) : chatbotProviderSchema),
     onSubmit: ({ credentials, name }, { resetForm }) => {
@@ -141,7 +142,11 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
 
             <SwitchField
               name="isEnabled"
-              formik={formik}
+              checked={!!formik?.values?.isEnabled}
+              onCheckedChange={checked => formik?.setFieldValue('isEnabled', checked)}
+              labelProps={{
+                onClick: () => formik?.setFieldValue('isEnabled', !formik?.values?.isEnabled),
+              }}
               label="Trạng thái"
               position="right"
             />

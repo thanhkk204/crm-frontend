@@ -12,7 +12,7 @@ import ActionDelete from '@/components/table-actions/action-delete';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteAiProviderMutation, useGetAiProvidersQuery, useUpdateAiProviderMutation } from '@/generated/graphql';
+import { useAutoFetchAndSaveModelsMutation, useDeleteAiProviderMutation, useGetAiProvidersQuery, useUpdateAiProviderMutation } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 const ChatbotProvidersPage = () => {
   const { data, loading, refetch } = useGetAiProvidersQuery();
   const { isOpen, onClose, handleForm, values } = useInitModal<AiProvider | undefined>(undefined);
+  const [autoFetchAndSaveModels] = useAutoFetchAndSaveModelsMutation();
   const [updateAiProvider, { loading: loadingUpdate }] = useUpdateAiProviderMutation();
   const { showConfirmModal } = useConfirmModal();
   const [delteKnowledgeBase] = useDeleteAiProviderMutation();
@@ -52,8 +53,15 @@ const ChatbotProvidersPage = () => {
         },
         updateAiProviderId: id,
       },
+      onCompleted: () => {
+        autoFetchAndSaveModels({
+          variables: {
+            providerId: id,
+          },
+        });
+      },
     });
-  }, [loadingUpdate, updateAiProvider]);
+  }, [loadingUpdate, updateAiProvider, autoFetchAndSaveModels]);
 
   return (
     <Card className="p-4 flex flex-col gap-4">
