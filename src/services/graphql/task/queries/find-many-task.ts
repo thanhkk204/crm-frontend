@@ -91,12 +91,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 employees
                 id
                 idealCustomerProfile
-                introVideo {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
                 linkedinLink {
                   primaryLinkUrl
                   primaryLinkLabel
@@ -105,10 +99,7 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 }
                 name
                 position
-                tagline
                 updatedAt
-                visaSponsorship
-                workPolicy
                 xLink {
                   primaryLinkUrl
                   primaryLinkLabel
@@ -169,7 +160,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 }
                 id
                 interactionScore
-                intro
                 jobTitle
                 lastInteractionAt
                 linkedinLink {
@@ -183,7 +173,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                   lastName
                   __typename
                 }
-                performanceRating
                 phones {
                   primaryPhoneNumber
                   primaryPhoneCountryCode
@@ -194,14 +183,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 position
                 state
                 updatedAt
-                whatsapp {
-                  primaryPhoneNumber
-                  primaryPhoneCountryCode
-                  primaryPhoneCallingCode
-                  additionalPhones
-                  __typename
-                }
-                workPreference
                 xLink {
                   primaryLinkUrl
                   primaryLinkLabel
@@ -210,29 +191,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 }
               }
               personId
-              surveyResult {
-                __typename
-                averageEstimatedNumberOfAtomsInTheUniverse
-                comments
-                createdAt
-                createdBy {
-                  source
-                  workspaceMemberId
-                  name
-                  context
-                  __typename
-                }
-                deletedAt
-                id
-                name
-                participants
-                percentageOfCompletion
-                position
-                score
-                shortNotes
-                updatedAt
-              }
-              surveyResultId
               task {
                 __typename
                 assigneeId
