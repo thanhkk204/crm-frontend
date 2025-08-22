@@ -8,8 +8,11 @@ import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import { useGetHotLeadsQuery } from '@/generated/graphql';
+import { cn } from '@/utils/cn';
 import { joinFullName } from '@/utils/functions';
 import { AlertTriangle, MessageSquare, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { useMemo } from 'react';
 
 type ModalPriorityLeadsProps = {
   leads?: HotLead[];
@@ -85,14 +88,6 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
   const { data, loading } = useGetHotLeadsQuery({ skip: !open });
   const totalLeads = data?.getHotLeads?.length ?? 0;
 
-  const handleCallLead = (_lead: HotLead) => {
-    // Implement call functionality
-  };
-
-  const handleSmsLead = (_lead: HotLead) => {
-    // Implement SMS functionality
-  };
-
   const handleExportExcel = () => {
     // Implement export functionality
   };
@@ -102,84 +97,107 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
   };
 
   // Columns configuration for ReactTableGridCustom
-  const columns: TColumnsTable<HotLead> = [
-    {
-      name: 'Lead',
-      key: 'name',
-      renderCell: ({ row: { firstName, lastName, phone, email } }) => (
-        <div>
-          <div className="font-medium text-gray-900">
-            {joinFullName({ name: { firstName, lastName } })}
+  const columns: TColumnsTable<HotLead> = useMemo(() => {
+    return [
+      {
+        name: 'Lead',
+        key: 'name',
+        renderCell: ({ row: { firstName, lastName, phone, email } }) => (
+          <div>
+            <div className="font-medium text-gray-900">
+              {joinFullName({ name: { firstName, lastName } })}
+            </div>
+            <div className="text-sm text-gray-500">{phone}</div>
+            <div className="text-xs text-gray-400">{email}</div>
           </div>
-          <div className="text-sm text-gray-500">{phone}</div>
-          <div className="text-xs text-gray-400">{email}</div>
-        </div>
-      ),
-    },
-    {
-      name: 'Nguồn',
-      key: 'source',
-      renderCell: ({ row: { source } }) => (
-        <Badge className={getSourceColor(source)}>
-          {source}
-        </Badge>
-      ),
-    },
-    {
-      name: 'Thời gian nhận',
-      key: 'createdAt',
-      renderCell: ({ row: { createdAt } }) => (
-        <span className="text-sm font-medium text-orange-600">
-          {formatTimeAgo(createdAt)}
-        </span>
-      ),
-    },
-    {
-      name: 'Độ ưu tiên',
-      key: 'priority',
-      renderCell: ({ row: { priority } }) => (
-        <Badge className={getPriorityColor(priority)}>
-          {formatPriority(priority)}
-        </Badge>
-      ),
-    },
-    {
-      name: 'Điểm chất lượng',
-      key: 'leadScore',
-      renderCell: ({ row: { leadScore } }) => (
-        <span className="text-sm font-medium text-green-600">
-          {leadScore ?? 0}
-          {' '}
-          / 100
-        </span>
-      ),
-    },
-    {
-      name: 'Hành động',
-      key: 'actions',
-      renderCell: ({ row }) => (
-        <div className="flex gap-2">
-          <Button
-            size="sm"
-            className="bg-green-600 hover:bg-green-700 text-white"
-            onClick={() => handleCallLead(row)}
-          >
-            <Phone className="h-3 w-3 mr-1" />
-            Gọi ngay
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            className="border-blue-300 text-blue-600 hover:bg-blue-50"
-            onClick={() => handleSmsLead(row)}
-          >
-            <MessageSquare className="h-3 w-3 mr-1" />
-            SMS
-          </Button>
-        </div>
-      ),
-    },
-  ];
+        ),
+      },
+      {
+        name: 'Nguồn',
+        key: 'source',
+        renderCell: ({ row: { source } }) => (
+          <Badge className={getSourceColor(source)}>
+            {source}
+          </Badge>
+        ),
+      },
+      {
+        name: 'Thời gian nhận',
+        key: 'createdAt',
+        renderCell: ({ row: { createdAt } }) => (
+          <span className="text-sm font-medium text-orange-600">
+            {formatTimeAgo(createdAt)}
+          </span>
+        ),
+      },
+      {
+        name: 'Độ ưu tiên',
+        key: 'priority',
+        renderCell: ({ row: { priority } }) => (
+          <Badge className={getPriorityColor(priority)}>
+            {formatPriority(priority)}
+          </Badge>
+        ),
+      },
+      {
+        name: 'Điểm chất lượng',
+        key: 'leadScore',
+        renderCell: ({ row: { leadScore } }) => (
+          <span className="text-sm font-medium text-green-600">
+            {leadScore ?? 0}
+            {' '}
+            / 100
+          </span>
+        ),
+      },
+      {
+        name: 'Hành động',
+        key: 'actions',
+        renderCell: ({ row }) => {
+          const phone = row?.phone;
+          return (
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                className="bg-green-600 hover:bg-green-700 text-white"
+                disabled={!phone}
+                asChild
+              >
+                <Link
+                  href={`tel:${phone}`}
+                  className={cn(!phone && 'pointer-events-none')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Phone className="h-3 w-3 mr-1" />
+                  Gọi ngay
+                </Link>
+
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={!phone}
+                className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                asChild
+              >
+                <Link
+                  href={`sms:${phone}`}
+                  className={cn(!phone && 'pointer-events-none')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageSquare className="h-3 w-3 mr-1" />
+                  SMS
+                </Link>
+
+              </Button>
+            </div>
+          );
+        },
+      },
+    ];
+  }, []);
 
   return (
     <Dialog open={open} onOpenChange={onClose}>

@@ -71,28 +71,33 @@ export function ChatbotWidget() {
 
   return createPortal(
     <>
-      {/* Button shows when closed or minimized */}
-      {(!isOpen || isMinimized) && (
-        <ChatbotButton
-          onClickAction={handleToggle}
-          unreadCount={unreadCount}
-          isMinimized={isMinimized}
-          isAnimating={isAnimating}
-          isClosing={isClosing}
-        />
+      {widgetAgent?.isWidgetEnabled && (
+        <>
+          {/* Button shows when closed or minimized */}
+          {(!isOpen || isMinimized) && (
+            <ChatbotButton
+              onClickAction={handleToggle}
+              unreadCount={unreadCount}
+              isMinimized={isMinimized}
+              isAnimating={isAnimating}
+              isClosing={isClosing}
+            />
+          )}
+
+          {/* Popup shows when open and not closing from minimized state */}
+          {isOpen && !(isMinimized && isClosing) && (
+            <ChatbotPopup
+              isMinimized={isMinimized}
+              isAnimating={isAnimating}
+              isClosing={isClosing}
+              onCloseAction={handleClose}
+              onNewMessageAction={handleNewMessage}
+              unreadCount={unreadCount}
+            />
+          )}
+        </>
       )}
 
-      {/* Popup shows when open and not closing from minimized state */}
-      {isOpen && !(isMinimized && isClosing) && (
-        <ChatbotPopup
-          isMinimized={isMinimized}
-          isAnimating={isAnimating}
-          isClosing={isClosing}
-          onCloseAction={handleClose}
-          onNewMessageAction={handleNewMessage}
-          unreadCount={unreadCount}
-        />
-      )}
     </>,
     document.body,
   );

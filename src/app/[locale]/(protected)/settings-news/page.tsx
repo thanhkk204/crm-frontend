@@ -4,7 +4,6 @@ import ChatbotSetupPage from './components/chatbot-setup-page';
 import CompanyPage from './components/company-page';
 import HistoryPage from './components/history-page';
 import IntegrationPage from './components/integration-page';
-import LeadPage from './components/lead-page';
 import ProcessPage from './components/process-page';
 import SampleDataPage from './components/sample-data-page';
 import UiPage from './components/ui-page';
@@ -17,7 +16,7 @@ const SettingsNews = () => {
       headingLevel="h1"
     >
       <Tabs className="mt-5 [&>div[role=tabpanel]]:mt-6" defaultValue="company">
-        <TabsList className="[&>div]:px-3">
+        <TabsList className="[&>div]:px-3 w-full [&>*]:w-full">
           <TabsTrigger value="company">Công ty</TabsTrigger>
           {/* <TabsTrigger value="user">Người dùng</TabsTrigger> */}
           <TabsTrigger value="process">Quy trình</TabsTrigger>
@@ -29,7 +28,6 @@ const SettingsNews = () => {
           {/* <TabsTrigger value="activity">Hoạt động</TabsTrigger> */}
           <TabsTrigger value="history">Lịch sử</TabsTrigger>
           <TabsTrigger value="chatbot-setup">Cấu hình chatbot</TabsTrigger>
-          <TabsTrigger value="lead">Leads</TabsTrigger>
         </TabsList>
 
         <TabsContent value="company">
@@ -72,9 +70,6 @@ const SettingsNews = () => {
 
         <TabsContent value="chatbot-setup">
           <ChatbotSetupPage />
-        </TabsContent>
-        <TabsContent value="lead">
-          <LeadPage />
         </TabsContent>
       </Tabs>
     </TitleWithDescription>

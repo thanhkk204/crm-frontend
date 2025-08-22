@@ -3,11 +3,13 @@ import LeadActionPanel from '@/components/design/lead-action-panel';
 import TextWithIcon from '@/components/design/text-with-icon';
 import ModalConversionAnalysis from '@/components/modal/leads/modal-conversion-analysis';
 import ModalPriorityLeads from '@/components/modal/leads/modal-priority-leads';
+import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { useGetAiInsightsQuery, useGetSmartInsightsQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
+import { ACTION_INSIGHTS } from '@/types/ai';
 
 const AiInsights = () => {
-  const { data: smartInsightsData } = useGetSmartInsightsQuery();
+  const { data: smartInsightsData, loading: isLoadingSmart } = useGetSmartInsightsQuery();
   const { isOpen, onClose, onOpen } = useDisclosure();
   const { isOpen: isOpenAnalysis, onClose: onCloseAnalysis, onOpen: onOpenAnalysis } = useDisclosure();
   const { data } = useGetAiInsightsQuery();
@@ -37,9 +39,9 @@ const AiInsights = () => {
               estimatedTime={card?.estimatedDuration}
               actionText={card?.action ?? ''}
               onClickAction={() => {
-                if (card?.actionType === 'navigate') {
+                if (card?.actionType === ACTION_INSIGHTS.VIEW_HOT_LEADS) {
                   onOpen();
-                } else if (card?.actionType === 'analyze') {
+                } else if (card?.actionType === ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS) {
                   onOpenAnalysis();
                 }
               }}
@@ -64,7 +66,8 @@ const AiInsights = () => {
             </svg>
             <h5 className="text-sm font-semibold text-purple-900">Insight thông minh</h5>
           </div>
-          <p className="text-sm text-purple-700">{smartInsightsData?.getAIInsights?.smartInsights?.channelInsight ?? ''}</p>
+          {!isLoadingSmart && <p className="text-sm text-purple-700">{smartInsightsData?.getAIInsights?.smartInsights?.channelInsight ?? ''}</p>}
+          {isLoadingSmart && <Skeleton className="h-5 w-[90%]" />}
         </div>
         <div className="bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-200 rounded-xl p-4">
           <div className="flex items-center mb-2">
@@ -73,13 +76,14 @@ const AiInsights = () => {
             </svg>
             <h5 className="text-sm font-semibold text-cyan-900">Hiệu suất team</h5>
           </div>
-          <p className="text-sm text-cyan-700">{smartInsightsData?.getAIInsights?.smartInsights?.teamInsight ?? ''}</p>
+          {!isLoadingSmart && <p className="text-sm text-cyan-700">{smartInsightsData?.getAIInsights?.smartInsights?.teamInsight ?? ''}</p>}
+          {isLoadingSmart && <Skeleton className="h-5 w-[90%]" />}
         </div>
       </div>
 
       <ModalPriorityLeads open={isOpen} onClose={onClose} />
 
-      <ModalConversionAnalysis isOpen={isOpenAnalysis} onClose={onCloseAnalysis} />
+      <ModalConversionAnalysis open={isOpenAnalysis} onClose={onCloseAnalysis} />
     </div>
   );
 };
