@@ -1,73 +1,23 @@
-/* eslint-disable style/indent */
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import type { View } from '@/generated/graphql';
-import type { ISidebar } from '@/types/sidebar';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import NavToggle from '@/components/ui/nav-toggle';
 import configSidebar from '@/configs/sidebar-admin';
-import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
-import { useViews } from '@/contexts/views-provider';
 import { cn } from '@/utils/cn';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
 import { usePathname } from 'next/navigation';
-import { Fragment, useCallback, useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import SidebarAccordion from './sidebar-accordion';
 import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';
 
 const Sidebar = () => {
   const { handleToggle, isCollapsed, size } = useSidebarToggle();
-  const { handleFindObjItems } = useObjectItemsProvider();
-  const { handleFilterViewByObjectItem } = useViews();
   const pathName = usePathname();
   const arrayListSidebar = useMemo(() => renderListSidebar(), []);
-
-  const renderDynamicSidebar = useCallback((views?: View[], path?: string): ISidebar['children'] => {
-    const isChildren = (views ?? [])?.length > 1;
-    return isChildren
-      ? (views ?? []).filter(view => view?.type === 'kanban').map((view) => {
-        const name = view?.name ?? '';
-        const pathView = `${path}?viewId=${view?.id}`;
-        return {
-          title: name,
-          path: pathView,
-        };
-      })
-      : [];
-  }, []);
-
-  // Filter sidebar items based on isAdvanced property
-  const filteredConfigSidebar = useMemo(() => {
-    return [...configSidebar].map((sidebarItem) => {
-      let childrenItems = sidebarItem?.children || [];
-      const nameSingular = sidebarItem?.nameSingular ?? '';
-      if (nameSingular) {
-        const objectItem = handleFindObjItems(nameSingular);
-        const viewChildren = handleFilterViewByObjectItem(objectItem?.id) ?? [];
-        const childrenDynamic = renderDynamicSidebar(viewChildren, sidebarItem?.path) ?? [];
-        childrenItems = [...childrenItems, ...childrenDynamic];
-      }
-
-      if (childrenItems?.length <= 0) {
-        return sidebarItem;
-      }
-
-      const length = childrenItems?.length;
-      const isShowChildren = length === 1 && nameSingular;
-      if (isShowChildren) {
-        sidebarItem.path = childrenItems[0]?.path;
-      }
-
-      return {
-        ...sidebarItem,
-        children: isShowChildren ? [] : childrenItems,
-      };
-    });
-  }, [handleFindObjItems, handleFilterViewByObjectItem, renderDynamicSidebar]);
 
   const currentActiveSidebar = useMemo(
     () =>
@@ -98,7 +48,7 @@ const Sidebar = () => {
         </div>
         <ScrollArea className="h-[calc(100%_-_16px)] p-4">
           <div className="space-y-1">
-            {([...filteredConfigSidebar])?.map((side, index) => {
+            {(configSidebar)?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
               const activeParent = currentActiveSidebar?.position?.[0] === index;
