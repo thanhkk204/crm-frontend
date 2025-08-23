@@ -1,5 +1,5 @@
-import { useGetCustomersStatsQuery } from '@/generated/graphql';
-import { Activity, AlertTriangle, Award, BarChart3, CheckCircle, DollarSign, Pause, Shield, Star, TrendingUp, Users, XCircle } from 'lucide-react';
+import { useGetCustomerStatsTierQuery } from '@/generated/graphql';
+import { Activity, AlertTriangle, Award, CheckCircle, Pause, Shield, Star, TrendingUp, Users, XCircle } from 'lucide-react';
 import { useMemo } from 'react';
 
 // Type for CustomerTierSection component
@@ -12,55 +12,31 @@ type CustomerTierData = {
 };
 
 export const useCustomerAnalyticsReal = () => {
-  const { data, loading, error } = useGetCustomersStatsQuery();
+  const { data, loading, error } = useGetCustomerStatsTierQuery();
 
+  // Tổng khách hàng: tổng số khách hàng của tất cả tiers
   const metrics = useMemo(() => {
-    if (!data?.getCustomersStats) {
+    if (!data?.getCustomerStatsTier?.tiers) {
       return [];
     }
-
-    const stats = data.getCustomersStats;
-
+    const totalCustomers = data.getCustomerStatsTier.tiers.reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
+    const totalCustomersPrev = data.getCustomerStatsTier.tiers.reduce((sum, t) => sum + (t.totalCustomersPrev || 0), 0);
+    const growth = totalCustomersPrev === 0 ? 0 : ((totalCustomers - totalCustomersPrev) / totalCustomersPrev) * 100;
     return [
       {
         title: 'Tổng khách hàng',
-        value: stats.overview.totalCustomers.total.toString(),
-        change: `${stats.overview.totalCustomers.growthPercentage >= 0 ? '+' : ''}${stats.overview.totalCustomers.growthPercentage.toFixed(1)}%`,
-        changeType: stats.overview.totalCustomers.growthPercentage >= 0 ? 'increase' as const : 'decrease' as const,
-        period: 'so với tháng trước',
+        value: totalCustomers.toString(),
+        change: `${growth >= 0 ? '+' : ''}${growth.toFixed(1)}%`,
+        changeType: growth >= 0 ? 'increase' : 'decrease',
+        period: 'so với kỳ trước',
         icon: Users,
-        color: 'blue' as const,
+        color: 'blue',
       },
-      {
-        title: 'Tổng doanh thu',
-        value: new Intl.NumberFormat('vi-VN', {
-          style: 'currency',
-          currency: 'VND',
-        }).format(stats.overview.totalRevenue.total),
-        change: `${stats.overview.totalRevenue.growthPercentage >= 0 ? '+' : ''}${stats.overview.totalRevenue.growthPercentage.toFixed(1)}%`,
-        changeType: stats.overview.totalRevenue.growthPercentage >= 0 ? 'increase' as const : 'decrease' as const,
-        period: 'so với tháng trước',
-        icon: DollarSign,
-        color: 'green' as const,
-      },
-      {
-        title: 'Doanh thu trung bình/KH',
-        value: new Intl.NumberFormat('vi-VN', {
-          style: 'currency',
-          currency: 'VND',
-        }).format(stats.overview.averageRevenue.total),
-        change: `${stats.overview.averageRevenue.growthPercentage >= 0 ? '+' : ''}${stats.overview.averageRevenue.growthPercentage.toFixed(1)}%`,
-        changeType: stats.overview.averageRevenue.growthPercentage >= 0 ? 'increase' as const : 'decrease' as const,
-        period: 'so với tháng trước',
-        icon: BarChart3,
-        color: 'blue' as const,
-      },
-
     ];
   }, [data]);
 
   const statusData = useMemo(() => {
-    if (!data?.getCustomersStats?.behaviorDistribution) {
+    if (!data?.getCustomerStatsTier?.behaviors) {
       return {
         title: 'Phân bố theo trạng thái',
         items: [],
@@ -78,12 +54,12 @@ export const useCustomerAnalyticsReal = () => {
       POTENTIAL: { color: 'orange', icon: TrendingUp },
     };
 
-    const items = data.getCustomersStats.behaviorDistribution.map(behavior => ({
+    const items = data.getCustomerStatsTier.behaviors.map(behavior => ({
       label: behavior.name,
       value: behavior.totalCustomers,
-      percentage: behavior.percentage,
-      color: behaviorTypeMap[behavior.behaviorType]?.color || 'gray',
-      icon: behaviorTypeMap[behavior.behaviorType]?.icon || Activity,
+      percentage: behavior.percentageChange, // Adjust if needed
+      color: behaviorTypeMap[behavior.name?.toUpperCase()]?.color || 'gray',
+      icon: behaviorTypeMap[behavior.name?.toUpperCase()]?.icon || Activity,
     }));
 
     return {
@@ -93,7 +69,7 @@ export const useCustomerAnalyticsReal = () => {
   }, [data]);
 
   const typeData = useMemo(() => {
-    if (!data?.getCustomersStats?.tierDistribution) {
+    if (!data?.getCustomerStatsTier?.tiers) {
       return {
         title: 'Phân bố theo cấp độ khách hàng',
         items: [],
@@ -109,12 +85,12 @@ export const useCustomerAnalyticsReal = () => {
       5: { color: 'blue', icon: Star }, // Platinum
     };
 
-    const items = data.getCustomersStats.tierDistribution.map(tier => ({
+    const items = data.getCustomerStatsTier.tiers.map((tier, idx) => ({
       label: tier.name,
       value: tier.totalCustomers,
-      percentage: tier.percentage,
-      color: tierLevelMap[tier.level]?.color || 'gray',
-      icon: tierLevelMap[tier.level]?.icon || Shield,
+      percentage: tier.percentageChange, // Adjust if needed
+      color: tierLevelMap[idx + 1]?.color || 'gray',
+      icon: tierLevelMap[idx + 1]?.icon || Shield,
     }));
 
     return {
@@ -123,147 +99,45 @@ export const useCustomerAnalyticsReal = () => {
     };
   }, [data]);
 
-  // For scores, we'll use the tier classification data to create meaningful scores
-  // For categories, we'll create placeholder data since the API doesn't provide industry/region breakdowns
-  const categories = useMemo(() => {
-    if (!data?.getCustomersStats) {
-      return [];
-    }
+  // Không còn categories vì API mới không cung cấp dữ liệu này
+  const categories = useMemo(() => [], []);
 
-    const totalCustomers = data.getCustomersStats.overview.totalCustomers.total;
-    const totalRevenue = data.getCustomersStats.overview.totalRevenue.total;
-    const avgRevenue = totalRevenue / Math.max(totalCustomers, 1);
+  // Không còn remarketing vì API mới không cung cấp dữ liệu này
+  const remarketing = useMemo(() => [], []);
 
-    return [
-      {
-        title: 'Phân tích theo ngành nghề',
-        items: [
-          { label: 'Công nghệ', value: `${Math.round(totalCustomers * 0.3)} KH (30.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 1.2) },
-          { label: 'Thương mại', value: `${Math.round(totalCustomers * 0.25)} KH (25.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 0.9) },
-          { label: 'Dịch vụ', value: `${Math.round(totalCustomers * 0.2)} KH (20.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 1.1) },
-          { label: 'Sản xuất', value: `${Math.round(totalCustomers * 0.15)} KH (15.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 0.8) },
-          { label: 'Khác', value: `${Math.round(totalCustomers * 0.1)} KH (10.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 0.7) },
-        ],
-      },
-      {
-        title: 'Phân tích theo khu vực',
-        items: [
-          { label: 'TP.HCM', value: `${Math.round(totalCustomers * 0.4)} KH (40.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 1.1) },
-          { label: 'Hà Nội', value: `${Math.round(totalCustomers * 0.3)} KH (30.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 1.05) },
-          { label: 'Đà Nẵng', value: `${Math.round(totalCustomers * 0.15)} KH (15.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 0.95) },
-          { label: 'Khác', value: `${Math.round(totalCustomers * 0.15)} KH (15.0%)`, revenue: new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(avgRevenue * 0.8) },
-        ],
-      },
-    ];
-  }, [data]);
-
-  // Create remarketing data based on customer behavior and stats
-  const remarketing = useMemo(() => {
-    if (!data?.getCustomersStats) {
-      return [];
-    }
-
-    const totalCustomers = data.getCustomersStats.overview.totalCustomers.total;
-    const retentionRate = data.getCustomersStats.overview.retentionRate.total;
-
-    return [
-      {
-        title: 'Phản hồi và Tương tác',
-        items: [
-          { label: 'Ưa thích Email', value: Math.round(totalCustomers * 0.4), percentage: 40.0, priority: 'high' as const },
-          { label: 'Ưa thích Điện thoại', value: Math.round(totalCustomers * 0.3), subtitle: 'Cần xử lý ngay', priority: 'high' as const },
-          { label: 'Ưa thích Chat', value: Math.round(totalCustomers * 0.2), subtitle: 'Theo dõi thường xuyên', priority: 'medium' as const },
-          { label: 'Tương tác gần đây', value: Math.round(retentionRate), subtitle: 'Tỷ lệ tương tác', priority: 'info' as const, isPercentage: true },
-        ],
-      },
-      {
-        title: 'Thông tin Remarketing',
-        items: [
-          { label: 'Cần Remarketing', value: Math.round(totalCustomers * (100 - retentionRate) / 100), percentage: 100 - retentionRate, priority: 'high' as const },
-          { label: 'Ưu tiên cao', value: Math.round(totalCustomers * 0.2), subtitle: 'Cần xử lý ngay', priority: 'high' as const },
-          { label: 'Ưu tiên trung bình', value: Math.round(totalCustomers * 0.3), subtitle: 'Theo dõi thường xuyên', priority: 'medium' as const },
-          { label: 'Tỷ lệ mở TB', value: Math.round(retentionRate * 0.6), subtitle: 'Campaigns gần đây', priority: 'info' as const, isPercentage: true },
-        ],
-      },
-    ];
-  }, [data]);
-
-  // Calculate derived analytics
+  // Derived analytics from new API
   const totalCustomers = useMemo(() => {
-    return data?.getCustomersStats?.overview.totalCustomers.total || 0;
-  }, [data]);
-
-  const totalRevenue = useMemo(() => {
-    return data?.getCustomersStats?.overview.totalRevenue.total || 0;
-  }, [data]);
-
-  const averageRevenuePerCustomer = useMemo(() => {
-    return data?.getCustomersStats?.overview.averageRevenue.total || 0;
-  }, [data]);
-
-  const highRiskCustomers = useMemo(() => {
-    if (!data?.getCustomersStats?.behaviorDistribution) {
+    if (!data?.getCustomerStatsTier?.tiers) {
       return 0;
     }
-
-    // Count customers with AT_RISK behavior
-    const atRiskBehavior = data.getCustomersStats.behaviorDistribution.find(
-      behavior => behavior.behaviorType === 'AT_RISK',
-    );
-    return atRiskBehavior?.totalCustomers || 0;
+    return data.getCustomerStatsTier.tiers.reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
   }, [data]);
 
-  // Transform tierClassification data to CustomerTierData format
+  // Không còn totalRevenue, averageRevenuePerCustomer vì API mới không cung cấp
+  const totalRevenue = 0;
+  const averageRevenuePerCustomer = 0;
+
+  // Số khách hàng có tăng trưởng âm (giảm) ở bất kỳ tier nào
+  const highRiskCustomers = useMemo(() => {
+    if (!data?.getCustomerStatsTier?.tiers) {
+      return 0;
+    }
+    return data.getCustomerStatsTier.tiers.filter(t => t.percentageChange < 0).reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
+  }, [data]);
+
+  // Chuyển đổi dữ liệu tier sang CustomerTierData (dùng name và index làm type)
   const tierData = useMemo((): CustomerTierData[] => {
-    if (!data?.getCustomersStats?.tierClassification) {
+    if (!data?.getCustomerStatsTier?.tiers) {
       return [];
     }
-
-    // Helper function to map tier level to type and get display name
-    const mapTierData = (name: string, level: number) => {
-      const lowerName = name.toLowerCase();
-
-      // Map based on level to ensure different colors and icons
-      switch (level) {
-        case 5: // Diamond level - highest tier
-          return {
-            type: 'diamond' as const,
-            displayName: lowerName === 'diamond' ? 'Kim cương' : 'Diamond',
-          };
-        case 4: // Platinum level - use return type for different color (purple)
-          return {
-            type: 'return' as const,
-            displayName: lowerName === 'platinum' ? 'Platinum' : 'Vàng cao cấp',
-          };
-        case 3: // Gold level
-          return {
-            type: 'gold' as const,
-            displayName: lowerName === 'gold' ? 'Vàng' : 'Gold',
-          };
-        case 2: // Silver level
-          return {
-            type: 'silver' as const,
-            displayName: lowerName === 'silver' ? 'Bạc' : 'Silver',
-          };
-        case 1: // Bronze level
-        default:
-          return {
-            type: 'bronze' as const,
-            displayName: lowerName === 'bronze' ? 'Đồng' : 'Bronze',
-          };
-      }
-    };
-
-    return data.getCustomersStats.tierClassification.map((tier) => {
-      const tierInfo = mapTierData(tier.name, tier.level);
-      return {
-        title: `Khách hàng ${tierInfo.displayName}`,
-        count: tier.totalCustomers,
-        growth: Math.round(tier.growthPercentage),
-        type: tierInfo.type,
-        tierName: tier.name, // Keep original name for filtering
-      };
-    });
+    return data.getCustomerStatsTier.tiers.map((tier, idx) => ({
+      // ...existing code...
+      title: `Khách hàng ${tier.displayName || tier.name}`,
+      count: tier.totalCustomers,
+      growth: Math.round(tier.percentageChange),
+      type: ['bronze', 'silver', 'gold', 'diamond', 'return'][idx] as CustomerTierData['type'],
+      tierName: tier.id, // Sử dụng id để lọc
+    }));
   }, [data]);
 
   return {

@@ -1,11 +1,8 @@
 import type { Customer, CustomerFilterInput } from '@/generated/graphql';
 import type { CustomerFilters } from './use-customer-filters';
 import {
-
-  CustomerBehaviorType,
-  PersonState,
-
-  useGetCustomersLazyQuery,
+  // CustomerBehaviorType, (no longer exists)
+  useGetCustomersWithTiersAndBehaviorsLazyQuery,
 } from '@/generated/graphql';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -44,7 +41,7 @@ export const useCustomerData = (filters: CustomerFilters) => {
     filtersRef.current = filters;
   }, [filters]);
 
-  const [getCustomers, { loading, error, data }] = useGetCustomersLazyQuery({
+  const [getCustomers, { loading, error, data }] = useGetCustomersWithTiersAndBehaviorsLazyQuery({
     errorPolicy: 'all',
     notifyOnNetworkStatusChange: true,
     fetchPolicy: 'no-cache',
@@ -82,110 +79,113 @@ export const useCustomerData = (filters: CustomerFilters) => {
     return `${Math.floor(days / 365)} năm`;
   }, []);
 
-  // Transform raw customer data for display
-  const transformCustomerData = useCallback((rawCustomers: Customer[]): CustomerDisplayData[] => {
-    return rawCustomers.map(customer => ({
-      ...customer,
-      statusDisplay: customer.currentBehavior?.isActive ? 'Hoạt động' : 'Không hoạt động',
-      tierDisplay: customer.currentTier?.displayName || 'Chưa phân hạng',
-      // eslint-disable-next-line ts/no-use-before-define
-      behaviorDisplay: getBehaviorDisplayName(customer.currentBehavior?.behaviorType),
-      formattedRevenue: formatCurrency(customer.totalOrderValue),
-      formattedAverageRevenue: formatCurrency(customer.averageOrderValue),
-      daysSinceLastOrderDisplay: formatDaysDisplay(customer.daysSinceLastOrder),
-      lifetimeDaysDisplay: formatDaysDisplay(customer.customerLifetimeDays),
-    }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formatCurrency, formatDaysDisplay]);
-
   // Helper function to get behavior display name
-  const getBehaviorDisplayName = useCallback((behaviorType?: CustomerBehaviorType): string => {
+  const getBehaviorDisplayName = useCallback((behaviorType?: string): string => {
     switch (behaviorType) {
-      case CustomerBehaviorType.NEW_CUSTOMER:
+      case 'NEW_CUSTOMER':
         return 'Khách hàng mới';
-      case CustomerBehaviorType.RETAINED_CUSTOMER:
+      case 'RETAINED_CUSTOMER':
         return 'Khách hàng trung thành';
-      case CustomerBehaviorType.GROWING_CUSTOMER:
+      case 'GROWING_CUSTOMER':
         return 'Khách hàng tăng trưởng';
-      case CustomerBehaviorType.RETURNING_CUSTOMER:
+      case 'RETURNING_CUSTOMER':
         return 'Khách hàng quay lại';
-      case CustomerBehaviorType.CHURNED_CUSTOMER:
+      case 'CHURNED_CUSTOMER':
         return 'Khách hàng rời bỏ';
       default:
         return 'Chưa phân loại';
     }
   }, []);
 
+  // Transform raw customer data for display
+  const transformCustomerData = useCallback((edges: any[]): CustomerDisplayData[] => {
+    if (!edges) {
+      return [];
+    }
+    return edges.map((edge) => {
+      const customer = edge.node;
+      return {
+        ...customer,
+        statusDisplay: customer.behavior?.isActive ? 'Hoạt động' : 'Không hoạt động',
+        tierDisplay: customer.tier?.displayName || 'Chưa phân hạng',
+        behaviorDisplay: getBehaviorDisplayName(customer.behavior?.behaviorType),
+        formattedRevenue: formatCurrency(customer.totalOrderValue),
+        formattedAverageRevenue: formatCurrency(customer.averageOrderValue),
+        daysSinceLastOrderDisplay: formatDaysDisplay(customer.daysSinceLastOrder),
+        lifetimeDaysDisplay: formatDaysDisplay(customer.customerLifetimeDays),
+      };
+    });
+  }, [formatCurrency, formatDaysDisplay, getBehaviorDisplayName]);
+
   // Convert UI filters to GraphQL filter
   const buildGraphQLFilter = useCallback((filters: CustomerFilters): CustomerFilterInput => {
     const graphqlFilter: CustomerFilterInput = {};
 
-    // Search filter - direct mapping
+    // Search filter
     if (filters.search) {
       graphqlFilter.search = filters.search;
     }
 
-    // Status filter - direct mapping to PersonState
+    // Status filter (array)
     if (filters.status) {
-      const upper = (filters.status || '').toUpperCase() as keyof typeof PersonState;
-      if (upper && PersonState[upper]) {
-        graphqlFilter.status = PersonState[upper];
-      } else {
-        console.warn(`Unknown status filter (expects PersonState): ${filters.status}`);
-      }
+      graphqlFilter.statuses = [filters.status];
     }
 
-    // Tier filter - use tierName (single)
+    // Tier filter (array)
     if (filters.tier) {
-      graphqlFilter.tierName = filters.tier;
+      graphqlFilter.tierConfigIds = [filters.tier];
     }
 
-    // Explicit behavior filter (takes precedence over status if both provided)
+    // Behavior filter (array)
     if (filters.behavior) {
-      try {
-        graphqlFilter.behaviorType = filters.behavior as unknown as CustomerBehaviorType;
-        // eslint-disable-next-line unused-imports/no-unused-vars
-      } catch (_) {
-        // ignore invalid behavior values
-      }
+      graphqlFilter.behaviorConfigIds = [filters.behavior];
     }
 
-    // Product filter - use productId (string)
+    // Product filter (array)
     if (filters.product) {
-      graphqlFilter.productId = filters.product;
+      graphqlFilter.productIds = [filters.product];
     }
 
-    // Advanced filters - map only existing backend fields
     // Financial filters
-    if (filters.minOrderValue) {
-      const val = Number.parseFloat(filters.minOrderValue);
-      if (!Number.isNaN(val)) {
-        graphqlFilter.minOrderValue = val;
+    if (filters.minOrderValue || filters.maxOrderValue) {
+      graphqlFilter.totalOrderValue = {};
+      if (filters.minOrderValue) {
+        const min = Number.parseFloat(filters.minOrderValue);
+        if (!Number.isNaN(min)) {
+          graphqlFilter.totalOrderValue.min = min;
+        }
+      }
+      if (filters.maxOrderValue) {
+        const max = Number.parseFloat(filters.maxOrderValue);
+        if (!Number.isNaN(max)) {
+          graphqlFilter.totalOrderValue.max = max;
+        }
       }
     }
-    if (filters.maxOrderValue) {
-      const val = Number.parseFloat(filters.maxOrderValue);
-      if (!Number.isNaN(val)) {
-        graphqlFilter.maxOrderValue = val;
+
+    // Last order date filters
+    if (filters.lastOrderAfter || filters.lastOrderBefore) {
+      graphqlFilter.lastOrderDate = {};
+      if (filters.lastOrderAfter) {
+        graphqlFilter.lastOrderDate.after = filters.lastOrderAfter;
+      }
+      if (filters.lastOrderBefore) {
+        graphqlFilter.lastOrderDate.before = filters.lastOrderBefore;
       }
     }
 
-    // Last order date filters (ISO strings)
-    if (filters.lastOrderAfter) {
-      graphqlFilter.lastOrderAfter = filters.lastOrderAfter as unknown as string;
-    }
-    if (filters.lastOrderBefore) {
-      graphqlFilter.lastOrderBefore = filters.lastOrderBefore as unknown as string;
-    }
-
-    // Joined date filters (ISO strings) - map to createdAfter/createdBefore
-    if (filters.joinedAfter) {
-      graphqlFilter.createdAfter = filters.joinedAfter as unknown as string;
-    }
-    if (filters.joinedBefore) {
-      graphqlFilter.createdBefore = filters.joinedBefore as unknown as string;
+    // Joined date filters
+    if (filters.joinedAfter || filters.joinedBefore) {
+      graphqlFilter.createdAt = {};
+      if (filters.joinedAfter) {
+        graphqlFilter.createdAt.after = filters.joinedAfter;
+      }
+      if (filters.joinedBefore) {
+        graphqlFilter.createdAt.before = filters.joinedBefore;
+      }
     }
 
+    // Sorting
     if (filters.sortBy) {
       // Expecting values like name_asc, name_desc, last_asc, value_desc, created_asc ...
       const [keyRaw, dirRaw] = filters.sortBy.split('_');
@@ -199,13 +199,15 @@ export const useCustomerData = (filters: CustomerFilters) => {
       };
       const mapped = sortMapping[key as keyof typeof sortMapping];
       if (mapped) {
-        graphqlFilter.sortBy = mapped;
-        graphqlFilter.sortOrder = dir === 'asc' ? 'ASC' : 'DESC';
+        graphqlFilter.sort = {
+          field: mapped,
+          direction: dir === 'asc' ? 'ASC' : 'DESC',
+        } as any; // 'as any' if Sort type is not imported, otherwise use correct type
       }
     }
 
-    // Default pagination
-    graphqlFilter.first = 20;
+    // Pagination
+    graphqlFilter.first = filters.limit || 20;
 
     return graphqlFilter;
   }, []);
@@ -258,18 +260,18 @@ export const useCustomerData = (filters: CustomerFilters) => {
 
   // Update state when data changes
   useMemo(() => {
-    if (data?.getCustomers) {
-      const { customers: rawCustomers, pageInfo: newPageInfo, totalCount: newTotalCount } = data.getCustomers;
+    if (data?.getCustomersWithTiersAndBehaviors) {
+      const { edges, pageInfo: newPageInfo, totalCount: newTotalCount } = data.getCustomersWithTiersAndBehaviors;
 
       // Debug logging
       console.warn('🔍 Customer data received:', {
-        customersCount: rawCustomers?.length || 0,
+        customersCount: edges?.length || 0,
         totalCount: newTotalCount,
         pageInfo: newPageInfo,
-        rawData: data.getCustomers,
+        rawData: data.getCustomersWithTiersAndBehaviors,
       });
 
-      setCustomers(transformCustomerData(rawCustomers));
+      setCustomers(transformCustomerData(edges));
       setPageInfo({
         hasNextPage: newPageInfo?.hasNextPage || false,
         hasPreviousPage: newPageInfo?.hasPreviousPage || false,
