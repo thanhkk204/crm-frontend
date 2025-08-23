@@ -7,7 +7,7 @@ type ActiveFiltersDisplayProps = {
   totalCount: number;
   tierOptions: IOptionSelect[];
   statusOptions: IOptionSelect[];
-  behaviorOptions: IOptionSelect[];
+  // behaviorOptions: IOptionSelect[];
   productOptions: IOptionSelect[];
   onResetFilters: () => void;
 };
@@ -17,7 +17,7 @@ export const ActiveFiltersDisplay: React.FC<ActiveFiltersDisplayProps> = React.m
   totalCount,
   tierOptions,
   statusOptions,
-  behaviorOptions,
+  // behaviorOptions,
   productOptions,
   onResetFilters,
 }) => {
@@ -40,11 +40,11 @@ export const ActiveFiltersDisplay: React.FC<ActiveFiltersDisplayProps> = React.m
       activeFilters.push(`trạng thái ${statusName}`);
     }
 
-    if (filters.behavior) {
-      const behaviorOption = behaviorOptions.find(option => option.value === filters.behavior);
-      const behaviorName = behaviorOption?.label || filters.behavior;
-      activeFilters.push(`hành vi ${behaviorName}`);
-    }
+    // if (filters.behavior) {
+    //   const behaviorOption = behaviorOptions.find(option => option.value === filters.behavior);
+    //   const behaviorName = behaviorOption?.label || filters.behavior;
+    //   activeFilters.push(`hành vi ${behaviorName}`);
+    // }
 
     if (filters.product) {
       const productOption = productOptions.find(option => option.value === filters.product);

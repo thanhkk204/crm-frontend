@@ -36,4 +36,5 @@ export enum CoreObjectNameSingular {
   WorkflowVersion = 'workflowVersion',
   WorkflowRun = 'workflowRun',
   People = 'people',
+  CustomerTierConfigs = 'customerTierConfigs',
 }

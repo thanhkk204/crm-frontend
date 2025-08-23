@@ -91,12 +91,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 employees
                 id
                 idealCustomerProfile
-                introVideo {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
                 linkedinLink {
                   primaryLinkUrl
                   primaryLinkLabel
@@ -105,10 +99,7 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 }
                 name
                 position
-                tagline
                 updatedAt
-                visaSponsorship
-                workPolicy
                 xLink {
                   primaryLinkUrl
                   primaryLinkLabel
@@ -147,92 +138,6 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
                 updatedAt
               }
               opportunityId
-              person {
-                __typename
-                avatarUrl
-                birthday
-                city
-                companyId
-                createdAt
-                createdBy {
-                  source
-                  workspaceMemberId
-                  name
-                  context
-                  __typename
-                }
-                deletedAt
-                emails {
-                  primaryEmail
-                  additionalEmails
-                  __typename
-                }
-                id
-                interactionScore
-                intro
-                jobTitle
-                lastInteractionAt
-                linkedinLink {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
-                name {
-                  firstName
-                  lastName
-                  __typename
-                }
-                performanceRating
-                phones {
-                  primaryPhoneNumber
-                  primaryPhoneCountryCode
-                  primaryPhoneCallingCode
-                  additionalPhones
-                  __typename
-                }
-                position
-                state
-                updatedAt
-                whatsapp {
-                  primaryPhoneNumber
-                  primaryPhoneCountryCode
-                  primaryPhoneCallingCode
-                  additionalPhones
-                  __typename
-                }
-                workPreference
-                xLink {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
-              }
-              personId
-              surveyResult {
-                __typename
-                averageEstimatedNumberOfAtomsInTheUniverse
-                comments
-                createdAt
-                createdBy {
-                  source
-                  workspaceMemberId
-                  name
-                  context
-                  __typename
-                }
-                deletedAt
-                id
-                name
-                participants
-                percentageOfCompletion
-                position
-                score
-                shortNotes
-                updatedAt
-              }
-              surveyResultId
               task {
                 __typename
                 assigneeId

@@ -21,10 +21,10 @@ export default function CompanyInfoSection({ customer }: CompanyInfoSectionProps
           <span className="block text-sm font-medium text-gray-700 mb-1">Chức vụ</span>
           <p className="text-sm text-gray-900">{customer.jobTitle || 'N/A'}</p>
         </div>
-        <div>
+        {/* <div>
           <span className="block text-sm font-medium text-gray-700 mb-1">Website</span>
-          <p className="text-sm text-gray-900">{customer.companyWebsite || 'N/A'}</p>
-        </div>
+          <p className="text-sm text-gray-900">{customer.com || 'N/A'}</p>
+        </div> */}
       </div>
     </div>
   );

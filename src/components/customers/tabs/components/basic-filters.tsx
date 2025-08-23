@@ -3,7 +3,7 @@ import type { IOptionSelect } from '@/types/fields';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import React from 'react';
-import { behaviorOptions, sortOptions, statusOptions } from '../constants/filter-options';
+import { sortOptions, statusOptions } from '../constants/filter-options';
 
 type BasicFiltersProps = {
   filters: CustomerFilters;
@@ -70,14 +70,6 @@ export const BasicFilters: React.FC<BasicFiltersProps> = React.memo(({
           const term = (v || '').trim();
           onProductFilter(term);
         }}
-      />
-
-      <SelectField
-        classWapper="w-full"
-        options={behaviorOptions}
-        placeholder="Tất cả hành vi"
-        selected={filters.behavior}
-        onChangeSelected={value => onFilterChange('behavior', value as string)}
       />
     </div>
   );

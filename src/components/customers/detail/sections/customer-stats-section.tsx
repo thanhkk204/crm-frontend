@@ -14,9 +14,9 @@ export default function CustomerStatsSection({ customer }: CustomerStatsSectionP
       </h5>
       <div className="grid grid-cols-3 gap-4">
         <div className="text-center p-4 bg-white rounded-lg border border-blue-200 shadow-sm">
-          <div className="text-2xl font-bold text-blue-600">
+          {/* <div className="text-2xl font-bold text-blue-600">
             {customer.customerLifetimeDays || 0}
-          </div>
+          </div> */}
           <div className="text-sm text-blue-700 mt-1">Ngày khách hàng</div>
         </div>
         <div className="text-center p-4 bg-white rounded-lg border border-green-200 shadow-sm">
