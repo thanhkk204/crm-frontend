@@ -4,8 +4,9 @@ import type { FC } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
+import SelectScrollProviderType from '@/components/selects-scroll/select-scoll-provider-type';
 import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { useAutoFetchAndSaveModelsMutation, useCreateAiProviderMutation, useUpdateAiProviderMutation } from '@/generated/graphql';
+import { AiProviderProviderTypeEnum, useAutoFetchAndSaveModelsMutation, useCreateAiProviderMutation, useUpdateAiProviderMutation } from '@/generated/graphql';
 import { chatbotProviderSchema } from '@/validations/chatbot-provider-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
@@ -28,14 +29,16 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
     initialValues: {
       name: '',
       credentials: '',
+      isEnabled: false,
+      providerType: AiProviderProviderTypeEnum.OPENAI,
     },
     validationSchema: toFormikValidationSchema(provider ? chatbotProviderSchema.omit({ credentials: true }) : chatbotProviderSchema),
-    onSubmit: ({ credentials, name }, { resetForm }) => {
+    onSubmit: (values, { resetForm }) => {
       if (provider) {
         updateAiProvider({
           variables: {
             updateAiProviderId: provider?.id,
-            data: { name },
+            data: values,
           },
           onCompleted: () => {
             onClose?.();
@@ -53,7 +56,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
       }
 
       createAiProvider({
-        variables: { data: { name, credentials } },
+        variables: { data: values },
         onCompleted: (data) => {
           const providerId = data?.createAiProvider?.id;
           onClose?.();
@@ -80,8 +83,9 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
     if (provider && open) {
       formik?.setValues({
         name: provider?.name ?? '',
-        credentials: provider?.credentials ?? '{}',
+        credentials: provider?.credentials ?? {},
         isEnabled: provider?.isEnabled ?? false,
+        providerType: provider?.providerType ?? AiProviderProviderTypeEnum.OPENAI,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -112,36 +116,46 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
               required
             />
 
-            {!provider && (
-              <>
-                <InputPasswordField
-                  name="credentials.apiKey"
-                  placeholder="Nhập apikey"
-                  label="Apikey"
-                  formik={formik}
-                  required
-                />
+            <SelectScrollProviderType
+              name="providerType"
+              placeholder="Chọn loại cấu hình"
+              label="Loại cấu hình"
+              formik={formik}
+              required
+              hiddenClearable
+              hiddenInput
+            />
 
-                <InputField
-                  name="credentials.baseUrl"
-                  placeholder="Nhập đường dẫn"
-                  label="Đường dẫn"
-                  formik={formik}
-                  required
-                />
+            <InputPasswordField
+              name="credentials.apiKey"
+              placeholder="Nhập apikey"
+              label="Apikey"
+              formik={formik}
+              required
+            />
 
-                <InputField
-                  name="credentials.organization"
-                  placeholder="Nhập tổ chức"
-                  label="Tổ chức"
-                  formik={formik}
-                />
-              </>
-            )}
+            <InputField
+              name="credentials.baseUrl"
+              placeholder="Nhập đường dẫn"
+              label="Đường dẫn"
+              formik={formik}
+              required
+            />
+
+            <InputField
+              name="credentials.organization"
+              placeholder="Nhập tổ chức"
+              label="Tổ chức"
+              formik={formik}
+            />
 
             <SwitchField
               name="isEnabled"
-              formik={formik}
+              checked={!!formik?.values?.isEnabled}
+              onCheckedChange={checked => formik?.setFieldValue('isEnabled', checked)}
+              labelProps={{
+                onClick: () => formik?.setFieldValue('isEnabled', !formik?.values?.isEnabled),
+              }}
               label="Trạng thái"
               position="right"
             />

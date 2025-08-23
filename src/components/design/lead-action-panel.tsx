@@ -1,13 +1,12 @@
 import type { FC } from 'react';
 import type { BadgeUrgentProps } from '../core-ui/badge-urgent';
+import { ACTION_INSIGHTS } from '@/types/ai';
 import { randomColorArr } from '@/utils/clients/ai-insights';
 import { cn } from '@/utils/cn';
 import BadgeUrgent from '../core-ui/badge-urgent';
 import ButtonCustom from '../core-ui/button-custom';
 import IconMapping from '../ui/icon-mapping';
 import TextTitle from './text-title';
-
-type ActionType = 'analyze' | 'navigate' | 'accelerate_deals';
 
 type LeadActionPanelProps = {
   icon?: string;
@@ -20,27 +19,41 @@ type LeadActionPanelProps = {
   colorBadge?: string;
   iconBackgroundColor?: string;
   tags?: string[];
-  actionType?: ActionType;
+  actionType?: ACTION_INSIGHTS;
 } & Pick<BadgeUrgentProps, 'isPulse'>;
 
-const objectActionType: Record<ActionType, { gradient: string; color: string; bgcolor: string; border: string }> = {
-  analyze: {
+const objectActionType: Record<ACTION_INSIGHTS, { gradient: string; color: string; bgcolor: string; border: string }> = {
+  [ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS]: {
     gradient: 'from-green-500 to-green-600',
     bgcolor: 'bg-green-500',
     color: 'green',
     border: 'border-green-200 hover:border-green-300',
   },
-  navigate: {
+  [ACTION_INSIGHTS.SEND_MAIL_CUSTOMERS]: {
     gradient: 'from-orange-500 to-orange-600',
     bgcolor: 'bg-orange-500',
     color: 'orange',
     border: 'border-orange-200 hover:border-orange-300',
   },
-  accelerate_deals: {
+  [ACTION_INSIGHTS.VIEW_HOT_LEADS]: {
+    gradient: 'from-red-500 to-red-600',
+    bgcolor: 'bg-red-500',
+    color: 'red',
+    border: 'border-red-200 hover:border-red-300',
+  },
+
+  [ACTION_INSIGHTS.VIEW_OVERDUE_TASKS]: {
     gradient: 'from-blue-500 to-blue-600',
     bgcolor: 'bg-blue-500',
     color: 'blue',
     border: 'border-blue-200 hover:border-blue-300',
+  },
+
+  [ACTION_INSIGHTS.VIEW_SALE_REPORT]: {
+    gradient: 'from-cyan-500 to-cyan-600',
+    bgcolor: 'bg-cyan-500',
+    color: 'cyan',
+    border: 'border-cyan-200 hover:border-cyan-300',
   },
 };
 const LeadActionPanel: FC<LeadActionPanelProps> = ({
@@ -53,7 +66,7 @@ const LeadActionPanel: FC<LeadActionPanelProps> = ({
   actionText = 'Bắt đầu gọi',
   icon,
   tags,
-  actionType = 'analyze',
+  actionType = ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS,
 }) => {
   const { gradient, color, bgcolor, border } = objectActionType[actionType] ?? {};
 
@@ -78,6 +91,7 @@ const LeadActionPanel: FC<LeadActionPanelProps> = ({
             <BadgeUrgent
               color={color as any}
               isPulse={isPulse}
+              disableHover
             >
               {textBadge}
             </BadgeUrgent>

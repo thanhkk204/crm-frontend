@@ -10,13 +10,6 @@ import CompanyTeam from './company/company-team';
 import DepartmentManagement from './department-management';
 import EmployeeManagement from './employee-management';
 
-// const stats: StatisticsCardProps[] = [
-//   { title: 'Tổng nhân viên', value: 5, icon: 'IconUsers', color: 'blue' },
-//   { title: 'Phòng ban', value: 4, icon: 'IconBuilding', color: 'green' },
-//   { title: 'Sản phẩm', value: 3, icon: 'IconPackage', color: 'purple' },
-//   { title: 'Tổng doanh thu', value: '192.000.000 đ', icon: 'IconCurrencyDollar', color: 'yellow' },
-// ];
-
 export const latestEmployees = [
   {
     initials: 'NVA',
@@ -191,7 +184,7 @@ const CompanyPage = () => {
       classNameTitle="text-xl"
     >
       <Tabs defaultValue="employee" className="[&>div[role=tabpanel]]:mt-6 mt-6">
-        <TabsList>
+        <TabsList className="[&>div]:px-3 w-full [&>*]:w-full">
           {/* <TabsTrigger value="overview">Tổng quan</TabsTrigger> */}
           <TabsTrigger value="employee">Nhân viên</TabsTrigger>
           <TabsTrigger value="department">Phòng ban</TabsTrigger>

@@ -1,5 +1,6 @@
 'use client';
 
+import type { IModalDefaultProps } from '@/types/default';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import {
@@ -11,41 +12,14 @@ import {
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
 import { Progress } from '@/components/shadcn-ui/progress';
+import { useGetConversionBySourceQuery } from '@/generated/graphql';
 import { IconFileExport, IconX } from '@tabler/icons-react';
 import { Lightbulb, LineChart, Timer } from 'lucide-react';
 
-type ModalConversionAnalysisProps = {
-  isOpen: boolean;
-  onClose: () => void;
-};
+type ModalConversionAnalysisProps = {} & IModalDefaultProps;
 
-const ModalConversionAnalysis = ({ isOpen, onClose }: ModalConversionAnalysisProps) => {
-  const conversionChannels = [
-    {
-      name: 'Facebook Ads',
-      leads: 156,
-      rate: 24.3,
-      change: '+3.2%',
-    },
-    {
-      name: 'Google Ads',
-      leads: 134,
-      rate: 21.7,
-      change: '+1.8%',
-    },
-    {
-      name: 'Website Organic',
-      leads: 98,
-      rate: 19.2,
-      change: '+2.1%',
-    },
-    {
-      name: 'Referral',
-      leads: 43,
-      rate: 31.5,
-      change: '+5.4%',
-    },
-  ];
+const ModalConversionAnalysis = ({ open, onClose }: ModalConversionAnalysisProps) => {
+  const { data: dataConversionBy } = useGetConversionBySourceQuery({ skip: !open });
 
   const timeFrames = [
     { label: 'Trong 24h đầu', value: 45 },
@@ -54,29 +28,8 @@ const ModalConversionAnalysis = ({ isOpen, onClose }: ModalConversionAnalysisPro
     { label: 'Sau 1 tuần', value: 11 },
   ];
 
-  const optimizationTips = [
-    {
-      title: 'Tăng budget Referral',
-      description: 'Conversion rate cao nhất (31.5%) nhưng volume thấp',
-      color: 'bg-green-500',
-      icon: LineChart,
-    },
-    {
-      title: 'Tối ưu Facebook Ads',
-      description: 'Volume cao nhưng có thể cải thiện chất lượng leads',
-      color: 'bg-blue-500',
-      icon: Lightbulb,
-    },
-    {
-      title: 'Follow-up nhanh hơn',
-      description: '45% conversion trong 24h đầu',
-      color: 'bg-orange-500',
-      icon: Timer,
-    },
-  ];
-
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={onClose}>
       <DialogContent size="5xl">
         <DialogHeader>
           <div className="flex items-center justify-between">
@@ -96,28 +49,40 @@ const ModalConversionAnalysis = ({ isOpen, onClose }: ModalConversionAnalysisPro
                 Kênh conversion cao nhất
               </h3>
               <div className="space-y-4">
-                {conversionChannels.map(channel => (
-                  <div key={channel.name} className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">{channel.name}</span>
+                {(dataConversionBy?.getConversionBySource?.sources ?? []).map((channel, index) => {
+                  const key = `${index}`;
+                  const conversionRate = channel?.conversionRate ?? 0;
+                  const convertedLeads = channel?.convertedLeads ?? 0;
+                  const source = channel?.source ?? '';
+                  const totalLeads = channel?.totalLeads ?? 0;
+                  const leadRate = totalLeads > 0 ? Math.round((convertedLeads / totalLeads) * 100) : 0;
+
+                  return (
+                    <div key={key} className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">{source}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-medium">
+                            {conversionRate}
+                            %
+                          </span>
+                          <span className="text-xs text-green-500">
+                            {leadRate}
+                            %
+                          </span>
+                        </div>
+                      </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium">
-                          {channel.rate}
-                          %
+                        <Progress value={conversionRate} className="h-2 flex-1" />
+                        <span className="text-xs text-gray-500 truncate">
+                          {totalLeads}
+                          {' '}
+                          leads
                         </span>
-                        <span className="text-xs text-green-500">{channel.change}</span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Progress value={channel.rate} className="h-2" />
-                      <span className="text-xs text-gray-500">
-                        {channel.leads}
-                        {' '}
-                        leads
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </Card>
 
@@ -127,20 +92,17 @@ const ModalConversionAnalysis = ({ isOpen, onClose }: ModalConversionAnalysisPro
                 Gợi ý tối ưu
               </h3>
               <div className="space-y-3">
-                {optimizationTips.map(tip => (
-                  <div
-                    key={tip.title}
-                    className="flex items-start gap-3 p-3 rounded-lg border"
-                  >
-                    <div className={`${tip.color} p-2 rounded-lg`}>
-                      <tip.icon className="h-4 w-4 text-white" />
+                {dataConversionBy?.getConversionBySource?.recommendations.map((tip, index) => {
+                  const key = `${index}`;
+                  return (
+                    <div
+                      key={key}
+                      className="flex items-start gap-3 p-3 rounded-lg border"
+                    >
+                      <p className="text-sm text-gray-600">{tip}</p>
                     </div>
-                    <div>
-                      <h4 className="font-medium">{tip.title}</h4>
-                      <p className="text-sm text-gray-600">{tip.description}</p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </Card>
 

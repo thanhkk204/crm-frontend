@@ -263,6 +263,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   label="Ngân sách ước tính (VNĐ)"
                   placeholder="50000000"
                   formik={formik}
+                  type="number"
                 />
                 <SelectField
                   name="expectedTimeline"
@@ -332,7 +333,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   formik={formik}
                 />
                 <TextAreaField
-                  name="note"
+                  name="notes"
                   label="Ghi chú"
                   placeholder="Ghi chú thêm về lead này..."
                   formik={formik}

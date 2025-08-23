@@ -9,6 +9,7 @@ export const GET_AI_PROVIDERS = gql`
           name
           isEnabled
           createdAt
+          credentials
         }
       }
     }
