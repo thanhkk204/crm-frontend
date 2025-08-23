@@ -1,5 +1,10 @@
 import type { IOptionSelect } from '@/types/fields';
-import { ChunkingStrategy, KnowledgeBaseAccessLevelEnum, KnowledgeBaseDepartmentEnum, KnowledgeBaseTagsEnum, KnowledgeBaseTypeEnum } from '@/generated/graphql';
+import { AiProviderProviderTypeEnum, ChunkingStrategy, KnowledgeBaseAccessLevelEnum, KnowledgeBaseDepartmentEnum, KnowledgeBaseTagsEnum, KnowledgeBaseTypeEnum } from '@/generated/graphql';
+
+export const optionsProviderType: IOptionSelect[] = Object.values(AiProviderProviderTypeEnum)?.map((value): IOptionSelect => ({
+  label: value,
+  value,
+}));
 
 export const chatbotProviderOptions: IOptionSelect[] = [
   {

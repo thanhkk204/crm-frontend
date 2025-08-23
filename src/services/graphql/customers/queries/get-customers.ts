@@ -1,81 +1,72 @@
 import { gql } from '@apollo/client';
 
 export const GET_CUSTOMERS = gql`
-query GetCustomers($filter: CustomerFilterInput) {
-  getCustomers(filter: $filter) {
-    customers {
-      id
-      firstName
-      lastName
-      fullName
-      email
-      phone
-      city
-      address
-      country
-      postalCode
-      jobTitle
-      companyName
-      companyWebsite
-      birthday
-      age
-      avatarUrl
-      linkedinUrl
-      currentTier {
-        id
-        name
-        displayName
-        level
-        minOrderValue
-        maxOrderValue
-        color
-        description
-      }
-      currentBehavior {
-        id
-        displayName
-        behaviorType
-        calculatedAt
-        totalOrderValue
-        totalOrders
-        averageOrderValue
-        lastOrderDate
-        firstOrderDate
-        isActive
-      }
-      productOrders {
-        id
-        productName
-        quantity
-        unitPrice
-        totalPrice
-        orderDate
-      }
-      totalOrderValue
-      totalOrders
-      averageOrderValue
-      firstOrderDate
-      lastOrderDate
-      daysSinceLastOrder
-      customerLifetimeDays
-      createdAt
-      updatedAt
-    }
-    edges {
-      node {
-        id
-        fullName
-        email
-      }
-      cursor
-    }
+query GetCustomersWithTiersAndBehaviors($filter: CustomerFilterInput) {
+  getCustomersWithTiersAndBehaviors(filter: $filter) {
+    totalCount
     pageInfo {
       hasNextPage
       hasPreviousPage
       startCursor
       endCursor
     }
-    totalCount
+    edges {
+      cursor
+      node {
+        id
+        firstName
+        lastName
+        fullName
+        primaryEmail
+        primaryPhoneNumber
+        jobTitle
+        companyName
+        birthday
+        age
+        avatarUrl
+        linkedinUrl
+        address
+        city
+        province
+        zipCode
+        gender
+        profession
+        companySize
+        status
+        favorCommunicationChannel
+        notes
+        receiveEmailMarketing
+        receiveSMSMarketing
+        lastInteractionAt
+        interactionScore
+        createdAt
+        updatedAt
+        deletedAt
+        totalOrderValue
+        totalOrders
+        averageOrderValue
+        firstOrderDate
+        lastOrderDate
+        daysSinceLastOrder
+        fullAddress
+        tier {
+          id
+          displayName
+          icon
+          color
+        }
+        behavior {
+          id
+          displayName
+          icon
+          color
+        }
+        products {
+          id
+          name
+        }
+      }
+    }
   }
 }
 `;

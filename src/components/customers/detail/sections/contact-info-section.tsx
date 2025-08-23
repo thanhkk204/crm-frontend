@@ -15,11 +15,11 @@ export default function ContactInfoSection({ customer }: ContactInfoSectionProps
       <div className="grid grid-cols-1 gap-4">
         <div className="border-b border-gray-200 pb-3">
           <span className="block text-sm font-medium text-gray-700 mb-1">Email chính</span>
-          <p className="text-sm text-gray-900">{customer.email || 'N/A'}</p>
+          <p className="text-sm text-gray-900">{customer.primaryEmail || 'N/A'}</p>
         </div>
         <div className="border-b border-gray-200 pb-3">
           <span className="block text-sm font-medium text-gray-700 mb-1">Điện thoại</span>
-          <p className="text-sm text-gray-900">{customer.phone || 'N/A'}</p>
+          <p className="text-sm text-gray-900">{customer.primaryPhoneNumber || 'N/A'}</p>
         </div>
         <div>
           <span className="block text-sm font-medium text-gray-700 mb-1">Địa chỉ</span>
@@ -27,9 +27,9 @@ export default function ContactInfoSection({ customer }: ContactInfoSectionProps
           <p className="text-sm text-gray-500">
             {customer.city}
             {customer.city ? ', ' : ''}
-            {customer.country}
+            {customer.address}
             {' '}
-            {customer.postalCode}
+            {customer.zipCode}
           </p>
         </div>
       </div>

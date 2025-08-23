@@ -6,9 +6,8 @@ import { AdvancedFilters } from '@/components/customers/tabs';
 import { Card } from '@/components/shadcn-ui/card';
 import { useFindManyProductQuery } from '@/generated/graphql';
 import { useCustomerData } from '@/hooks/customers/use-customer-data';
-import { GET_CUSTOMERS_TIER_CONFIG } from '@/services/graphql/customers/queries/get-customers-tier-config';
-
-import { useQuery } from '@apollo/client';
+import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
+import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
 import React, { useCallback, useMemo } from 'react';
 // Import refactored components
 import { ActiveFiltersDisplay } from './components/active-filters-display';
@@ -17,7 +16,7 @@ import { CustomerTable } from './components/customer-table';
 
 import { CustomerTableHeader } from './components/customer-table-header';
 import { FilterChips } from './components/filter-chips';
-import { behaviorOptions, statusOptions } from './constants/filter-options';
+import { statusOptions } from './constants/filter-options';
 import { useAdvancedFilters } from './hooks/use-advanced-filters';
 // Import custom hooks
 import { useColumnVisibility } from './hooks/use-column-visibility';
@@ -82,16 +81,22 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
     [productsData],
   );
 
-  // Load tier configs
-  const { data: tierData } = useQuery(GET_CUSTOMERS_TIER_CONFIG, {
-    variables: { filter: {} },
+  // Load tier configs using useFindManyRecords
+  const { data: tierData } = useFindManyRecords({
+    objectNameSingular: CoreObjectNameSingular.CustomerTierConfigs,
+    filter: {},
+    limit: 100,
   });
 
   const tierOptions = useMemo(() => {
-    const items = (tierData?.getCustomerTierConfigs ?? []).map((t: any) => ({
-      label: t.name,
-      value: t.displayName || t.name,
-    }));
+    const edges = tierData?.customerTierConfigs?.edges ?? [];
+    const items = edges
+      .map((edge: any) => edge?.node)
+      .filter(Boolean)
+      .map((t: any) => ({
+        label: t.displayName || t.name,
+        value: t.id, // Use id for filtering
+      }));
     return [{ label: 'Tất cả hạng', value: '' }, ...items];
   }, [tierData]);
 
@@ -145,7 +150,7 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
         totalCount={totalCount}
         tierOptions={tierOptions}
         statusOptions={statusOptions}
-        behaviorOptions={behaviorOptions}
+        // behaviorOptions={behaviorOptions}
         productOptions={productOptions}
         onResetFilters={handleResetFilters}
       />

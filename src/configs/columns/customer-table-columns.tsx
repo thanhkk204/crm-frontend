@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/shadcn-ui/avat
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 
-import { CustomerBehaviorType } from '@/generated/graphql';
+// import { CustomerBehaviorType } from '@/generated/graphql';
 
 import { BsEye, BsFillTelephoneFill } from 'react-icons/bs';
 import { FiMail } from 'react-icons/fi';
@@ -38,22 +38,22 @@ const getTierColor = (tier?: string): string => {
 };
 
 // Helper function to get behavior color
-const getBehaviorColor = (behaviorType?: CustomerBehaviorType): string => {
-  switch (behaviorType) {
-    case CustomerBehaviorType.NEW_CUSTOMER:
-      return 'bg-blue-100 text-blue-800';
-    case CustomerBehaviorType.RETAINED_CUSTOMER:
-      return 'bg-green-100 text-green-800';
-    case CustomerBehaviorType.GROWING_CUSTOMER:
-      return 'bg-purple-100 text-purple-800';
-    case CustomerBehaviorType.RETURNING_CUSTOMER:
-      return 'bg-indigo-100 text-indigo-800';
-    case CustomerBehaviorType.CHURNED_CUSTOMER:
-      return 'bg-red-100 text-red-800';
-    default:
-      return 'bg-gray-100 text-gray-600';
-  }
-};
+// const getBehaviorColor = (behaviorType?: CustomerBehaviorType): string => {
+//   switch (behaviorType) {
+//     case CustomerBehaviorType.NEW_CUSTOMER:
+//       return 'bg-blue-100 text-blue-800';
+//     case CustomerBehaviorType.RETAINED_CUSTOMER:
+//       return 'bg-green-100 text-green-800';
+//     case CustomerBehaviorType.GROWING_CUSTOMER:
+//       return 'bg-purple-100 text-purple-800';
+//     case CustomerBehaviorType.RETURNING_CUSTOMER:
+//       return 'bg-indigo-100 text-indigo-800';
+//     case CustomerBehaviorType.CHURNED_CUSTOMER:
+//       return 'bg-red-100 text-red-800';
+//     default:
+//       return 'bg-gray-100 text-gray-600';
+//   }
+// };
 
 // Helper function to get status color
 const getStatusColor = (isActive?: boolean): string => {
@@ -88,7 +88,7 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
           </Avatar>
           <div className="flex flex-col">
             <span className="font-medium text-gray-900">{row.fullName}</span>
-            <span className="text-sm text-gray-500">{row.email}</span>
+            <span className="text-sm text-gray-500">{row.primaryEmail}</span>
 
           </div>
         </div>
@@ -105,10 +105,10 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
       return (
         <div className="flex items-center">
 
-          {row.phone && (
-            <span>{row.phone}</span>
+          {row.primaryPhoneNumber && (
+            <span>{row.primaryPhoneNumber}</span>
           )}
-          {!row.phone && (
+          {!row.primaryPhoneNumber && (
             <span>Chưa có số điện thoại</span>
           )}
         </div>
@@ -138,35 +138,90 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     },
   },
 
+  // Products Column
+  {
+    key: 'products',
+    name: 'Sản phẩm đã mua',
+    width: 220,
+    renderCell: ({ row }) => {
+      if (!row.products || row.products.length === 0) {
+        return <span className="text-gray-400">Chưa có</span>;
+      }
+      return (
+        <span className="text-gray-900">
+          {row.products.map((p: any) => p.name).join(', ')}
+        </span>
+      );
+    },
+  },
+
+  // Birthday Column
+  {
+    key: 'birthday',
+    name: 'Sinh nhật',
+    width: 120,
+    renderCell: ({ row }) => {
+      if (!row.birthday) {
+        return <span className="text-gray-400">-</span>;
+      }
+      const date = new Date(row.birthday).toLocaleDateString('vi-VN');
+      return <span>{date}</span>;
+    },
+  },
+
+  // First Order Column
+  {
+    key: 'firstOrder',
+    name: 'Mua đầu tiên',
+    width: 140,
+    renderCell: ({ row }) => {
+      if (!row.firstOrderDate) {
+        return <span className="text-gray-400">-</span>;
+      }
+      const date = new Date(row.firstOrderDate).toLocaleDateString('vi-VN');
+      return <span>{date}</span>;
+    },
+  },
+
+  // Address Column
+  {
+    key: 'address',
+    name: 'Địa chỉ',
+    width: 220,
+    renderCell: ({ row }) => {
+      return <span>{row.fullAddress || row.address || 'Chưa có'}</span>;
+    },
+  },
+
   // Tier Column
   {
     key: 'tier',
     name: 'Hạng',
     width: 120,
     renderCell: ({ row }) => {
-      const tier = row.currentTier;
+      // Now tierDisplay is a string, not an object
       return (
-        <Badge className={`${getTierColor(tier?.displayName)} font-medium hover:bg-inherit hover:text-inherit`}>
-          {tier?.displayName || 'Chưa phân hạng'}
+        <Badge className={`${getTierColor(row.tierDisplay)} font-medium hover:bg-inherit hover:text-inherit`}>
+          {row.tierDisplay || 'Chưa phân hạng'}
         </Badge>
       );
     },
   },
 
   // Behavior Column
-  {
-    key: 'behavior',
-    name: 'Hành vi',
-    width: 140,
-    renderCell: ({ row }) => {
-      const behavior = row.currentBehavior;
-      return (
-        <Badge className={`${getBehaviorColor(behavior?.behaviorType)} font-medium hover:bg-inherit hover:text-inherit`}>
-          {row.behaviorDisplay}
-        </Badge>
-      );
-    },
-  },
+  // {
+  //   key: 'behavior',
+  //   name: 'Hành vi',
+  //   width: 140,
+  //   renderCell: ({ row }) => {
+  //     const behavior = row.currentBehavior;
+  //     return (
+  //       <Badge className={`${getBehaviorColor(behavior?.behaviorType)} font-medium hover:bg-inherit hover:text-inherit`}>
+  //         {row.behaviorDisplay}
+  //       </Badge>
+  //     );
+  //   },
+  // },
 
   // Status Column
   {
@@ -174,9 +229,8 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     name: 'Trạng thái',
     width: 120,
     renderCell: ({ row }) => {
-      const isActive = row.currentBehavior?.isActive;
       return (
-        <Badge className={`${getStatusColor(isActive)} font-medium hover:bg-inherit hover:text-inherit`}>
+        <Badge className={`${getStatusColor(row.statusDisplay === 'Hoạt động')} font-medium hover:bg-inherit hover:text-inherit`}>
           {row.statusDisplay}
         </Badge>
       );
@@ -255,8 +309,10 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     name: 'Thao tác',
     width: 140,
     renderCell: ({ row }) => {
-      const phoneLink = row.phone ? `tel:${row.phone}` : '#';
-      const mailLink = row.email ? `mailto:${row.email}` : '#';
+      const phone = row.primaryPhoneNumber;
+      const email = row.primaryEmail;
+      const phoneLink = phone ? `tel:${phone}` : '#';
+      const mailLink = email ? `mailto:${email}` : '#';
 
       return (
         <div className="flex items-center justify-center gap-1">
@@ -273,7 +329,7 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
             variant="ghost"
             size="icon"
             className="p-1 h-8 w-8 bg-green-500 text-white"
-            onClick={() => actions.onCall?.(row.phone || '')}
+            onClick={() => actions.onCall?.(row.primaryPhoneNumber || '')}
             title="Gọi điện"
             asChild // Render as a link
           >
@@ -285,7 +341,7 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
             variant="ghost"
             size="icon"
             className="p-1 h-8 w-8 bg-purple-500 text-white"
-            onClick={() => actions.onMail?.(row.email || '')}
+            onClick={() => actions.onMail?.(row.primaryEmail || '')}
             title="Gửi email"
             asChild // Render as a link
           >

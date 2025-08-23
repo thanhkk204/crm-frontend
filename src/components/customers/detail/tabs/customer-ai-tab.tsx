@@ -2,8 +2,7 @@
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import { Button } from '@/components/shadcn-ui/button';
-import { CustomerBehaviorType } from '@/generated/graphql';
-import { AlertTriangle, BarChart3, RefreshCw, TrendingUp, Zap } from 'lucide-react';
+import { AlertTriangle, BarChart3, RefreshCw, Zap } from 'lucide-react';
 
 type CustomerAiTabProps = {
   customer: CustomerDisplayData;
@@ -37,20 +36,26 @@ export default function CustomerAiTab({
           </div>
           <div className="flex-1">
             <h6 className="font-medium text-blue-900">Đánh giá tổng thể</h6>
-            <p className="text-sm text-blue-700 mt-1">
-              Khách hàng
-              {' '}
-              {customer.currentBehavior?.isActive ? 'đang hoạt động' : 'không hoạt động'}
-              .
-              Hạng khách hàng:
-              {' '}
-              {customer.currentTier?.displayName || 'Chưa phân hạng'}
-              .
-              Hành vi:
-              {' '}
-              {customer.behaviorDisplay}
-              .
-            </p>
+            <div className="text-sm text-blue-700 mt-1 space-y-0.5">
+              <span>
+                Khách hàng
+                {' '}
+                {customer.statusDisplay === 'Hoạt động' ? 'đang hoạt động' : 'không hoạt động'}
+                .
+              </span>
+              <span>
+                Hạng khách hàng:
+                {' '}
+                {customer.tierDisplay || 'Chưa phân hạng'}
+                .
+              </span>
+              <span>
+                Hành vi:
+                {' '}
+                {customer.behaviorDisplay}
+                .
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -59,7 +64,7 @@ export default function CustomerAiTab({
       <div className="space-y-3">
         <h6 className="font-medium text-gray-900">Gợi ý hành động</h6>
 
-        {!customer.currentBehavior?.isActive && (
+        {customer.statusDisplay !== 'Hoạt động' && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-4">
             <div className="flex items-start space-x-3">
               <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
@@ -83,7 +88,7 @@ export default function CustomerAiTab({
           </div>
         )}
 
-        {customer.currentBehavior?.behaviorType === CustomerBehaviorType.NEW_CUSTOMER && (
+        {/* {customer.currentBehavior?.behaviorType === CustomerBehaviorType.NEW_CUSTOMER && (
           <div className="bg-green-50 border border-green-200 rounded-lg p-4">
             <div className="flex items-start space-x-3">
               <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
@@ -105,7 +110,7 @@ export default function CustomerAiTab({
               </div>
             </div>
           </div>
-        )}
+        )} */}
       </div>
 
       {/* AI Insights */}

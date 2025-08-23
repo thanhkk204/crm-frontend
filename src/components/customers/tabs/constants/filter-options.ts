@@ -1,5 +1,4 @@
 import type { IOptionSelect } from '@/types/fields';
-import { CustomerBehaviorType, PersonState } from '@/generated/graphql';
 
 export const sortOptions: IOptionSelect[] = [
   { label: 'Tên A-Z', value: 'name_asc' },
@@ -12,23 +11,29 @@ export const sortOptions: IOptionSelect[] = [
   { label: 'Ngày tạo cũ nhất', value: 'created_asc' },
 ];
 
+export enum CustomerStatus {
+  ACTIVE = 'active',
+  INACTIVE = 'inactive',
+  AT_RISK = 'at_risk',
+  VIP = 'vip',
+}
+
 export const statusOptions: IOptionSelect[] = [
   { label: 'Tất cả trạng thái', value: '' },
-  { label: 'Đang hoạt động', value: PersonState.ACTIVE },
-  { label: 'Không hoạt động', value: PersonState.INACTIVE },
-  { label: 'Rủi ro', value: PersonState.RISK },
-  { label: 'Tạm khóa', value: PersonState.SUSPENDED },
-  { label: 'VIP', value: PersonState.VIP },
+  { label: 'Đang hoạt động', value: CustomerStatus.ACTIVE },
+  { label: 'Không hoạt động', value: CustomerStatus.INACTIVE },
+  { label: 'Rủi ro', value: CustomerStatus.AT_RISK },
+  { label: 'VIP', value: CustomerStatus.VIP },
 ];
 
-export const behaviorOptions: IOptionSelect[] = [
-  { label: 'Tất cả hành vi', value: '' },
-  { label: 'Khách hàng mới', value: CustomerBehaviorType.NEW_CUSTOMER },
-  { label: 'Khách hàng trung thành', value: CustomerBehaviorType.RETAINED_CUSTOMER },
-  { label: 'Khách hàng phát triển', value: CustomerBehaviorType.GROWING_CUSTOMER },
-  { label: 'Khách hàng quay lại', value: CustomerBehaviorType.RETURNING_CUSTOMER },
-  { label: 'Khách hàng rời bỏ', value: CustomerBehaviorType.CHURNED_CUSTOMER },
-];
+// export const behaviorOptions: IOptionSelect[] = [
+//   { label: 'Tất cả hành vi', value: '' },
+//   { label: 'Khách hàng mới', value: CustomerBehaviorType.NEW_CUSTOMER },
+//   { label: 'Khách hàng trung thành', value: CustomerBehaviorType.RETAINED_CUSTOMER },
+//   { label: 'Khách hàng phát triển', value: CustomerBehaviorType.GROWING_CUSTOMER },
+//   { label: 'Khách hàng quay lại', value: CustomerBehaviorType.RETURNING_CUSTOMER },
+//   { label: 'Khách hàng rời bỏ', value: CustomerBehaviorType.CHURNED_CUSTOMER },
+// ];
 
 export const defaultColumnVisibility = {
   customer: true,

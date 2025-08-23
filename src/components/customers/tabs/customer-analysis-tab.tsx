@@ -1,17 +1,14 @@
 'use client';
-import { CategoryCard } from '@/components/customers/category-card';
 import { MetricCustomerCard } from '@/components/customers/metric-customer-card';
 import { StatusCard } from '@/components/customers/status-customer-card';
 import { Button } from '@/components/shadcn-ui/button';
 import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analytics-real';
-import { FaMapPin } from 'react-icons/fa6';
 
 export const CustomerAnalysisTab = () => {
   const {
     metrics,
     statusData,
     typeData,
-    categories,
     loading,
     error,
   } = useCustomerAnalyticsReal();
@@ -53,10 +50,10 @@ export const CustomerAnalysisTab = () => {
               title={metric.title}
               value={metric.value}
               change={metric.change}
-              changeType={metric.changeType}
+              changeType={metric.changeType as 'increase' | 'decrease'}
               period={metric.period}
               icon={<metric.icon className="h-5 w-5" />}
-              color={metric.color}
+              color={metric.color as 'blue' | 'green' | 'yellow' | 'red' | 'pink' | 'purple'}
             />
           );
         })}
@@ -79,7 +76,8 @@ export const CustomerAnalysisTab = () => {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* categories hiện là mảng rỗng, nếu có dữ liệu thì cần định nghĩa type phù hợp */}
+      {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {categories.map((category, index) => {
           const key = `category-${index}`;
           return (
@@ -91,7 +89,7 @@ export const CustomerAnalysisTab = () => {
             />
           );
         })}
-      </div>
+      </div> */}
     </div>
   );
 };

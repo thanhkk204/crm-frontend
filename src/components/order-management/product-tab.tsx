@@ -78,7 +78,7 @@ export default function ProductTab() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[...Array.from({ length: 3 })].map((_, i) => (
-            <div key={i} className="bg-gray-50 p-6 border rounded-lg animate-pulse">
+            <div key={`metric-skeleton-${i}`} className="bg-gray-50 p-6 border rounded-lg animate-pulse">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
@@ -94,7 +94,7 @@ export default function ProductTab() {
             <div className="h-6 bg-gray-200 rounded w-48 mb-4"></div>
             <div className="space-y-3">
               {[...Array.from({ length: 3 })].map((_, i) => (
-                <div key={i} className="h-4 bg-gray-200 rounded"></div>
+                <div key={`table-skeleton-${i}`} className="h-4 bg-gray-200 rounded"></div>
               ))}
             </div>
           </div>
@@ -219,19 +219,19 @@ export default function ProductTab() {
               <div key={product.productId} className="border border-gray-200 rounded-lg p-4">
                 <h4 className="font-medium text-gray-900 mb-3">{product.productName}</h4>
                 <div className="space-y-2">
-                  {product.variants.map((variant) => {
-                    // Calculate variant revenue (mock calculation for now)
-                    const variantRevenue = variant.productOrderCount * variant.variantPrice;
-
+                  {product.variants?.map((variant) => {
+                    const orderCount = variant.productOrderCount ?? 0;
+                    const price = variant.variantPrice ?? 0;
+                    const variantRevenue = orderCount * price;
                     return (
-                      <div key={variant.variantId} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <div key={variant.variantId || variant.variantName} className="flex items-center justify-between p-2 bg-gray-50 rounded">
                         <div>
                           <div className="font-medium text-sm">{variant.variantName}</div>
-                          <div className="text-xs text-gray-500">{formatCurrency(variant.variantPrice)}</div>
+                          <div className="text-xs text-gray-500">{formatCurrency(price)}</div>
                         </div>
                         <div className="text-right">
                           <div className="text-sm font-medium">
-                            {variant.productOrderCount}
+                            {orderCount}
                             {' '}
                             đơn
                           </div>

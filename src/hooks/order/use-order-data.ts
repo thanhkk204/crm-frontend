@@ -3,17 +3,16 @@
 
 import type { ObjectRecord, RecordGqlOperationSignature } from '@/types/graphql';
 import type { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import { useGetCustomersQuery } from '@/generated/graphql';
+import { useGetCustomersWithTiersAndBehaviorsQuery } from '@/generated/graphql';
 import { useCombinedFindManyRecords } from '@/hooks/multiple-objects/use-combined-find-many-records';
 import { gql } from '@apollo/client';
 import { useMemo } from 'react';
 
 export const useOrderData = () => {
-  const { data: customerData, loading: customerLoading } = useGetCustomersQuery({
+  const { data: customerData, loading: customerLoading } = useGetCustomersWithTiersAndBehaviorsQuery({
     variables: {
       filter: {
-        first: 1,
-        last: 60,
+        first: 60,
       },
     },
   });
@@ -55,7 +54,7 @@ export const useOrderData = () => {
     operationSignatures,
   });
 
-  const customers = (customerData?.getCustomers?.customers as ObjectRecord[]) ?? [];
+  const customers = (customerData?.getCustomersWithTiersAndBehaviors?.edges?.map(edge => edge.node) as ObjectRecord[]) ?? [];
   const products = (result?.products as ObjectRecord[]) ?? [];
 
   const getSuggestedProducts = useMemo(() => () => {

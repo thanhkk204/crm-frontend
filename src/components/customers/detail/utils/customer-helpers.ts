@@ -1,5 +1,3 @@
-import { CustomerBehaviorType } from '@/generated/graphql';
-
 // Helper function to get tier color
 export const getTierColor = (tier?: string): string => {
   switch (tier?.toLowerCase()) {
@@ -21,22 +19,22 @@ export const getTierColor = (tier?: string): string => {
 };
 
 // Helper function to get behavior color
-export const getBehaviorColor = (behaviorType?: CustomerBehaviorType): string => {
-  switch (behaviorType) {
-    case CustomerBehaviorType.NEW_CUSTOMER:
-      return 'bg-blue-100 text-blue-800';
-    case CustomerBehaviorType.RETAINED_CUSTOMER:
-      return 'bg-green-100 text-green-800';
-    case CustomerBehaviorType.GROWING_CUSTOMER:
-      return 'bg-purple-100 text-purple-800';
-    case CustomerBehaviorType.RETURNING_CUSTOMER:
-      return 'bg-indigo-100 text-indigo-800';
-    case CustomerBehaviorType.CHURNED_CUSTOMER:
-      return 'bg-red-100 text-red-800';
-    default:
-      return 'bg-gray-100 text-gray-600';
-  }
-};
+// export const getBehaviorColor = (behaviorType?: CustomerBehaviorType): string => {
+//   switch (behaviorType) {
+//     case CustomerBehaviorType.NEW_CUSTOMER:
+//       return 'bg-blue-100 text-blue-800';
+//     case CustomerBehaviorType.RETAINED_CUSTOMER:
+//       return 'bg-green-100 text-green-800';
+//     case CustomerBehaviorType.GROWING_CUSTOMER:
+//       return 'bg-purple-100 text-purple-800';
+//     case CustomerBehaviorType.RETURNING_CUSTOMER:
+//       return 'bg-indigo-100 text-indigo-800';
+//     case CustomerBehaviorType.CHURNED_CUSTOMER:
+//       return 'bg-red-100 text-red-800';
+//     default:
+//       return 'bg-gray-100 text-gray-600';
+//   }
+// };
 
 // Helper function to get status color
 export const getStatusColor = (isActive?: boolean): string => {
