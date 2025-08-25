@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 import type { ObjectMetadataItem, RecordGqlOperationGqlRecordFields } from '@/types/graphql';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { capitalize } from '@/utils/capitalize';
@@ -20,28 +21,27 @@ export const useFindOneRecordQuery = ({
 
   const findOneRecordQuery = gql`
       query FindOne${capitalize(
-        objectMetadataItem.nameSingular,
-      )}($objectRecordId: ID!) {
+    objectMetadataItem.nameSingular,
+  )}($objectRecordId: UUID) {
         ${objectMetadataItem.nameSingular}(filter: {
-        ${
-          withSoftDeleted
-            ? `
+        ${withSoftDeleted
+      ? `
           or: [
             { deletedAt: { is: NULL } },
             { deletedAt: { is: NOT_NULL } }
           ],
         `
-            : ''
-        }
+      : ''
+    }
           id: {
             eq: $objectRecordId
           }
         })${mapObjectMetadataToGraphQLQuery({
-          objectMetadataItems: objectItems,
-          objectMetadataItem,
-          recordGqlFields,
-          objectPermissionsByObjectMetadataId,
-        })}
+      objectMetadataItems: objectItems,
+      objectMetadataItem,
+      recordGqlFields,
+      objectPermissionsByObjectMetadataId,
+    })}
       },
   `;
 

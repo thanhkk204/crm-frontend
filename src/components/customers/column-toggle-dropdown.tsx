@@ -13,7 +13,7 @@ import {
 import { Settings2 } from 'lucide-react';
 import { useState } from 'react';
 
-type ColumnToggleProps = {
+export type ColumnToggleProps = {
   columns: Array<{
     id: string;
     label: string;

@@ -28,10 +28,6 @@ const iconMap = {
 export const CustomerAITab = () => {
   return (
     <div className="mt-5 space-y-5">
-      <Button variant="outline" size="sm" className="text-sm">
-        Bộ lọc nâng cao
-      </Button>
-
       {/* AI Insights Header */}
       <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg shadow-sm border border-purple-200 p-6 space-y-4">
         <TextWithIcon

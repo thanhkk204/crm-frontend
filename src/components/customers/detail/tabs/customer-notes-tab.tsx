@@ -1,13 +1,31 @@
 'use client';
 
+import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import { Button } from '@/components/shadcn-ui/button';
+import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
+import { CoreObjectNameSingular } from '@/types/graphql';
 import { FileText, Plus } from 'lucide-react';
 
 type CustomerNotesTabProps = {
   onAddNote?: () => void;
+  customer: CustomerDisplayData;
 };
 
-export default function CustomerNotesTab({ onAddNote }: CustomerNotesTabProps) {
+export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesTabProps) {
+  const { data } = useFindManyRecords({
+    objectNameSingular: CoreObjectNameSingular.NoteTarget,
+    filter: {
+      personId: {
+        eq: customer.id,
+      },
+    },
+    recordGqlFields: {
+      note: true,
+    },
+  });
+
+  console.warn('datasadasd', data);
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between bg-gradient-to-r from-orange-50 to-yellow-50 p-4 rounded-lg border border-orange-200">

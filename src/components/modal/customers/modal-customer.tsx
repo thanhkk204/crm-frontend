@@ -37,18 +37,19 @@ const customerSchema = z.object({
   jobTitle: z.string().optional(),
   city: z.string().optional(),
   avatarUrl: z.string().url('URL không hợp lệ').optional().or(z.literal('')),
-  companyId: z.string().optional(), // Company association field
-  // Các trường bổ sung (không gửi lên BE)
-  industry: z.string().optional(),
+  // Các trường bổ sung
+  gender: z.string().optional(),
+  companyName: z.string().optional(),
+  profession: z.string().optional(),
   companySize: z.string().optional(),
-  customerTier: z.string().optional(),
   status: z.string().optional(),
-  preferredChannel: z.string().optional(),
+  favorCommunicationChannel: z.string().optional(),
   address: z.string().optional(),
   postalCode: z.string().optional(),
   notes: z.string().optional(),
   emailMarketing: z.boolean().optional(),
   smsMarketing: z.boolean().optional(),
+  birthday: z.string().optional(),
 });
 
 type CustomerFormValues = z.infer<typeof customerSchema>;
@@ -70,10 +71,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
   const loading = createLoading || updateLoading;
 
   // Hook to fetch companies for dropdown with server-side search & pagination
-  const { options: companyOptions, loading: companiesLoading, setSearchTerm, loadMore } = useCompaniesSelectSearch({
+  const { options: companyOptions, loading: companiesLoading } = useCompaniesSelectSearch({
     pageSize: 100,
     minChars: 2,
-    selectedCompanyId: customer?.companyId || customer?.company?.id,
     initialFetch: true,
     initialLimit: 1000,
     resetKey: `${open}-${customer?.id ?? 'new'}`,
@@ -84,23 +84,24 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
     initialValues: {
       firstName: customer?.name?.firstName || customer?.firstName || '',
       lastName: customer?.name?.lastName || customer?.lastName || '',
-      primaryPhone: customer?.phones?.primaryPhoneNumber || customer?.primaryPhone || customer?.phone || '',
+      primaryPhone: customer?.phones?.primaryPhoneNumber || customer?.primaryPhone || customer?.primaryPhoneNumber || '',
       primaryEmail: customer?.emails?.primaryEmail || customer?.email || '',
       jobTitle: customer?.jobTitle || customer?.job || '',
       city: customer?.city || '',
       avatarUrl: customer?.avatarUrl || customer?.avatar || '',
-      companyId: customer?.companyId || customer?.company?.id || '',
-      // Các trường bổ sung (không gửi lên BE)
-      industry: customer?.industry || '',
+      // Các trường bổ sung
+      gender: customer?.gender || '',
+      companyName: customer?.companyName || '',
+      profession: customer?.profession || '',
       companySize: customer?.companySize || 'small',
-      customerTier: customer?.customerTier || 'bronze',
       status: customer?.status || 'active',
-      preferredChannel: customer?.preferredChannel || 'email',
+      favorCommunicationChannel: customer?.favorCommunicationChannel || 'email',
       address: customer?.address || '',
       postalCode: customer?.postalCode || '',
       notes: customer?.notes || '',
       emailMarketing: customer?.emailMarketing || false,
       smsMarketing: customer?.smsMarketing || false,
+      birthday: customer?.birthday || '',
     },
     enableReinitialize: true, // Cho phép reinitialize khi customer data thay đổi
     validationSchema: toFormikValidationSchema(customerSchema),
@@ -134,7 +135,7 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 ...(values.jobTitle && { jobTitle: values.jobTitle }),
                 ...(values.city && { city: values.city }),
                 ...(values.avatarUrl && { avatarUrl: values.avatarUrl }),
-                ...(values.companyId && { companyId: values.companyId }),
+
               },
             },
           });
@@ -178,8 +179,41 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
             input.avatarUrl = values.avatarUrl;
           }
 
-          if (values.companyId) {
-            input.companyId = values.companyId;
+          if (values.companyName) {
+            input.companyName = values.companyName;
+          }
+          if (values.gender) {
+            input.gender = values.gender;
+          }
+          if (values.profession) {
+            input.profession = values.profession;
+          }
+          if (values.companySize) {
+            input.companySize = values.companySize;
+          }
+          if (values.status) {
+            input.status = values.status;
+          }
+          if (values.favorCommunicationChannel) {
+            input.favorCommunicationChannel = values.favorCommunicationChannel;
+          }
+          if (values.address) {
+            input.address = values.address;
+          }
+          if (values.postalCode) {
+            input.zipCode = values.postalCode;
+          }
+          if (values.notes) {
+            input.notes = values.notes;
+          }
+          if (values.emailMarketing !== undefined) {
+            input.receiveEmailMarketing = values.emailMarketing;
+          }
+          if (values.smsMarketing !== undefined) {
+            input.receiveSMSMarketing = values.smsMarketing;
+          }
+          if (values.birthday) {
+            input.birthday = values.birthday;
           }
 
           await mutateCreateRecord({
@@ -204,20 +238,6 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
   useEffect(() => {
     if (customer && companyOptions.length > 0 && !companiesLoading && isEdit) {
       // Try to get company ID from customer data
-      let companyId = customer.companyId || customer.company?.id || '';
-
-      // If we have a company name but no ID, try to find the ID from options
-      if (!companyId && customer.companyName) {
-        const foundCompany = companyOptions.find(option =>
-          option.label === customer.companyName,
-        );
-        companyId = foundCompany?.value || '';
-      }
-
-      // Only update if we have a valid companyId and it's different from current value
-      if (companyId && companyId !== formik.values.companyId) {
-        formik.setFieldValue('companyId', companyId);
-      }
     }
   }, [customer?.id, companyOptions.length, companiesLoading, isEdit]); // Remove formik from dependencies
 
@@ -307,34 +327,13 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Công ty</Label>
-                  <SelectField
-                    key={`company-select-${customer?.id || 'new'}`}
-                    name="companyId"
-                    placeholder="Chọn công ty..."
-                    options={companyOptions}
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">Tên công ty</Label>
+                  <InputField
+                    id="companyName"
+                    name="companyName"
+                    placeholder="Nhập tên công ty..."
                     formik={formik}
-                    selected={formik.values.companyId || ''}
-                    onChangeSelected={(value) => {
-                      formik.setFieldValue('companyId', value || '');
-                    }}
-                    label=""
-                    disabled={companiesLoading}
-                    placeholderInput={companiesLoading ? 'Đang tải...' : 'Tìm kiếm công ty...'}
-                    handleFilter={(value) => {
-                      // Enforce min 2 chars per requirement; empty resets results
-                      setSearchTerm?.(value && value.trim().length >= 2 ? value : '');
-                    }}
-                    handleScrollPagination={() => {
-                      // Infinite scroll fetch more
-                      loadMore?.();
-                    }}
-                    renderValue={(selectedOption) => {
-                      if (!selectedOption) {
-                        return 'Chọn công ty...';
-                      }
-                      return selectedOption.label;
-                    }}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
                   />
                 </div>
 
@@ -348,6 +347,38 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
                   />
                 </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">Giới tính</Label>
+                    <SelectField
+                      name="gender"
+                      placeholder="Chọn giới tính"
+                      options={[
+                        { value: 'male', label: 'Nam' },
+                        { value: 'female', label: 'Nữ' },
+                        { value: 'other', label: 'Khác' },
+                      ]}
+                      formik={formik}
+                      selected={formik.values.gender || ''}
+                      onChangeSelected={(value) => {
+                        formik.setFieldValue('gender', value || '');
+                      }}
+                      label=""
+                    />
+                  </div>
+                  <div>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">Ngày sinh</Label>
+                    <InputField
+                      id="birthday"
+                      name="birthday"
+                      type="date"
+                      placeholder="Chọn ngày sinh"
+                      formik={formik}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-base"
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Business Information */}
@@ -357,23 +388,23 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 <div>
                   <Label className="block text-sm font-medium text-gray-700 mb-2">Ngành nghề</Label>
                   <SelectField
-                    name="industry"
+                    name="profession"
                     placeholder="Chọn ngành nghề"
                     options={[
                       { value: '', label: 'Chọn ngành nghề' },
-                      { value: 'Công nghệ', label: 'Công nghệ' },
-                      { value: 'Tài chính', label: 'Tài chính' },
-                      { value: 'Y tế', label: 'Y tế' },
-                      { value: 'Bán lẻ', label: 'Bán lẻ' },
-                      { value: 'Sản xuất', label: 'Sản xuất' },
-                      { value: 'Giáo dục', label: 'Giáo dục' },
-                      { value: 'Bất động sản', label: 'Bất động sản' },
-                      { value: 'Khác', label: 'Khác' },
+                      { value: 'technology', label: 'Công nghệ' },
+                      { value: 'finance', label: 'Tài chính' },
+                      { value: 'healthcare', label: 'Y tế' },
+                      { value: 'retail', label: 'Bán lẻ' },
+                      { value: 'manufacturing', label: 'Sản xuất' },
+                      { value: 'education', label: 'Giáo dục' },
+                      { value: 'real_estate', label: 'Bất động sản' },
+                      { value: 'other', label: 'Khác' },
                     ]}
                     formik={formik}
-                    selected={formik.values.industry || ''}
+                    selected={formik.values.profession || ''}
                     onChangeSelected={(value) => {
-                      formik.setFieldValue('industry', value || '');
+                      formik.setFieldValue('profession', value || '');
                     }}
                     label=""
                   />
@@ -421,23 +452,24 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 <div>
                   <Label className="block text-sm font-medium text-gray-700 mb-2">Kênh liên lạc ưa thích</Label>
                   <SelectField
-                    name="preferredChannel"
+                    name="favorCommunicationChannel"
                     placeholder="Chọn kênh liên lạc"
                     options={[
                       { value: 'email', label: 'Email' },
-                      { value: 'phone', label: 'Điện thoại' },
+                      { value: 'phone', label: 'Phone' },
                       { value: 'chat', label: 'Chat' },
-                      { value: 'in-person', label: 'Trực tiếp' },
-                      { value: 'social', label: 'Mạng xã hội' },
+                      { value: 'in_person', label: 'In Person' },
+                      { value: 'social', label: 'Social' },
                     ]}
                     formik={formik}
-                    selected={formik.values.preferredChannel || ''}
+                    selected={formik.values.favorCommunicationChannel || ''}
                     onChangeSelected={(value) => {
-                      formik.setFieldValue('preferredChannel', value || '');
+                      formik.setFieldValue('favorCommunicationChannel', value || '');
                     }}
                     label=""
                   />
                 </div>
+
               </div>
 
               {/* Address Information */}
