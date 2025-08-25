@@ -82,13 +82,13 @@ const SelectMenuList = <T extends boolean = false>({
   );
 
   const changeValue = useCallback(
-    (newValues: any) => {
+    (newValues: any, originValue?: any) => {
       if (!isMulti) {
         setOpen?.(false);
       }
       setSearch?.('');
       setFieldValueForm(newValues);
-      onChangeSelected?.(newValues);
+      onChangeSelected?.(newValues, originValue);
     },
     [setFieldValueForm, isMulti, onChangeSelected, setOpen, setSearch],
   );

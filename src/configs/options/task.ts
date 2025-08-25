@@ -12,6 +12,13 @@ export const optionsTaskStatus = [
   { label: 'Hoàn tất', value: TaskStatusEnum.DONE, color: 'green' },
 ];
 
+export const optionsTaskStatusNew = [
+  { label: 'Tổng công việc', value: 'all', color: 'blue' },
+  { label: 'Chưa làm', value: TaskStatusEnum.TODO, color: 'gray' },
+  { label: 'Đang làm', value: TaskStatusEnum.IN_PROGRESS, color: 'yellow' },
+  { label: 'Hoàn tất', value: TaskStatusEnum.DONE, color: 'green' },
+];
+
 export const optionsTaskType = [
   { label: 'Lead', value: TaskTypeEnum.LEAD, color: 'blue' },
   { label: 'Đơn hàng', value: TaskTypeEnum.ORDER, color: 'green' },

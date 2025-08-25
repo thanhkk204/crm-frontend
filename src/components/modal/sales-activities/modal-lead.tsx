@@ -61,11 +61,15 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       avatarUrl: '',
     },
     validationSchema: toFormikValidationSchema(validateLeadSchema),
-    onSubmit: (values, { resetForm }) => {
+    onSubmit: ({ assigneeId, provinceId, ...values }, { resetForm }) => {
+      const newValues = Object.assign(values, {
+        ...(assigneeId && { assigneeId }),
+        ...(provinceId && { provinceId }),
+      });
       if (lead) {
         const dataUpdate = {
           id: lead?.id,
-          ...(diffObjects(lead, values)),
+          ...(diffObjects(lead, newValues)),
         };
         updateLead({
           variables: {
@@ -81,7 +85,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       }
       createLead({
         variables: {
-          createOneLeadArgs: values,
+          createOneLeadArgs: newValues,
         },
         onCompleted: () => {
           toast.success('Thêm lead thành công!');

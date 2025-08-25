@@ -1,7 +1,5 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type {
-  Lead,
-} from '@/generated/graphql';
+import type { Lead } from '@/generated/graphql';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import type { ReactNode } from 'react';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
@@ -12,6 +10,10 @@ import ActionEdit from '@/components/table-actions/action-edit';
 import ActionEye from '@/components/table-actions/action-eye';
 import ActionUserConversion from '@/components/table-actions/action-user-conversion';
 import ActionWapper from '@/components/table-actions/action-wapper';
+import {
+
+  LeadStatusEnum,
+} from '@/generated/graphql';
 import { formatDate } from '@/utils/date/date';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { optionSourceLead, optionsPriorityLead, optionsStatusLead, optionsTagsLead } from '../options/lead';
@@ -227,15 +229,22 @@ export const columnTableLeads = ({
       name: 'Hành động',
       key: 'actions',
       width: 180,
-      renderCell: ({ row: { node } }) => (
-        <ActionWapper>
-          <ActionEye values={node} onClick={handleFormDetail} />
-          <ActionEdit values={node} onClick={handleForm} />
-          <ActionDownload values={node} onClick={handleExportLead} />
-          <ActionUserConversion values={node} onClick={handleFormConversion} />
-          <ActionDelete values={node.id as string} onClick={handleDelete} />
-        </ActionWapper>
-      ),
+      renderCell: ({ row: { node } }) => {
+        const disabledUser = node?.status === LeadStatusEnum.CONVERTED;
+        return (
+          <ActionWapper>
+            <ActionEye values={node} onClick={handleFormDetail} />
+            <ActionEdit values={node} onClick={handleForm} />
+            <ActionDownload values={node} onClick={handleExportLead} />
+            <ActionUserConversion
+              disabled={disabledUser}
+              values={node}
+              onClick={handleFormConversion}
+            />
+            <ActionDelete values={node.id as string} onClick={handleDelete} />
+          </ActionWapper>
+        );
+      },
     },
   ];
 };

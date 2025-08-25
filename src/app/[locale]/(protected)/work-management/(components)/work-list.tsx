@@ -5,27 +5,21 @@ import { InputFilter } from '@/components/custom-fields/text-field/input-filter'
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-technology';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
-import SalesActivitiesKanban from '@/components/sales-activities/sales-activities-kanban';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import { Button } from '@/components/shadcn-ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
-import { OBJECTS_HARD } from '@/constants/object';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useObjectItemsProvider } from '@/contexts/object-items-provider';
-import { OrderByDirection, useFindManyTasksQuery } from '@/generated/graphql';
+import { OrderByDirection, useDeleteTaskMutation, useFindManyTasksQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
-import { useDeleteOneOpportunities } from '@/services/client/object/use-delete-one-opportunities';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
 import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
+import KanbanSales from './kanban/kanban-sales';
 import WorkListTable from './list/work-list-table';
 
 const WorkList = () => {
   const [configSearch, setConfigSearch] = useState<Record<string, string>>({});
-  const { handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(OBJECTS_HARD.TASKS);
   const { showConfirmModal } = useConfirmModal();
   const { data: records, loading, refetch } = useFindManyTasksQuery({
     variables: {
@@ -53,23 +47,26 @@ const WorkList = () => {
       },
     },
   });
-  const { visibleFields, view } = useViewFieldMetadata(objectMetadataItem);
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
-
-  const { handleOneRecord } = useDeleteOneOpportunities();
+  const [deleteTask] = useDeleteTaskMutation();
 
   const handleDelete = useCallback((id: string) => {
     showConfirmModal({
       onSubmit(stopFetching) {
-        handleOneRecord(id, () => {
-          toast.success('Xóa công việc thành công');
-          refetch();
-          stopFetching();
+        deleteTask({
+          variables: {
+            deleteTaskId: id,
+          },
+          onCompleted: () => {
+            toast.success('Xóa công việc thành công');
+            refetch();
+            stopFetching();
+          },
         });
       },
     });
-  }, [showConfirmModal, refetch, handleOneRecord]);
+  }, [showConfirmModal, refetch, deleteTask]);
 
   return (
     <Tabs defaultValue="table" className="space-y-5">
@@ -145,8 +142,7 @@ const WorkList = () => {
         <WorkListTable
           data={records?.tasks?.edges ?? []}
           loading={loading}
-          fields={visibleFields}
-          objectMetadataItem={objectMetadataItem}
+          // fields={visibleFields}
           handleDelete={handleDelete}
           handleFormView={handleFormView}
           handleForm={handleForm}
@@ -154,7 +150,13 @@ const WorkList = () => {
       </TabsContent>
 
       <TabsContent value="Kanban">
-        <SalesActivitiesKanban
+        <KanbanSales
+          data={records?.tasks?.edges ?? []}
+          handleDelete={handleDelete}
+          handleForm={handleForm}
+          loading={loading}
+        />
+        {/* <SalesActivitiesKanban
           leads={records?.tasks?.edges ?? []}
           objectMetadataItem={objectMetadataItem}
           view={view}
@@ -162,7 +164,7 @@ const WorkList = () => {
           reload={refetch}
           nameSingular={OBJECTS_HARD.TASKS}
           isLoading={loading}
-        />
+        /> */}
       </TabsContent>
 
       <ModalWorkManagement

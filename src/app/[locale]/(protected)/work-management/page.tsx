@@ -1,30 +1,52 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 
 import Calendar from '@/components/calendar/calendar';
 import { CalendarProvider } from '@/components/calendar/calendar-context';
 import CardUI from '@/components/core-ui/card-ui';
+import EmtyCard from '@/components/core-ui/emty-card';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-technology';
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import { Button } from '@/components/shadcn-ui/button';
+import { Progress } from '@/components/shadcn-ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
+import RenderLoopChildren from '@/components/ui/render-loop-chilren';
+import { optionsTaskPriority, optionsTaskStatusNew } from '@/configs/options/task';
+import { OrderByDirection, useFindManyTasksQuery, useGetTaskClassificationDtoQuery, useGetTaskOverviewQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
-import { IconCheck, IconCircle, IconClock, IconDownload, IconFileDownload, IconPlaylist, IconPlus, IconUser } from '@tabler/icons-react';
+import { joinFullName, numberMoneyVND } from '@/utils/functions';
+import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
 import {
   AlertTriangle,
   Sparkles,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import RecentTask from './(components)/recent-task';
 import WorkList from './(components)/work-list';
 
 const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
+  const { data } = useGetTaskOverviewQuery();
+  const { data: dataTaskClassification } = useGetTaskClassificationDtoQuery();
+  const { data: dataTask, loading: loadingTask } = useFindManyTasksQuery({
+    variables: {
+      limit: 5,
+      orderBy: {
+        createdAt: OrderByDirection.DescNullsFirst,
+      },
+    },
+  });
+
   const { isOpen, onClose, onOpen } = useDisclosure();
   const { isOpen: isOpenDef, onClose: onCloseDef, onOpen: onOpenDef } = useDisclosure();
+
+  const totalCountPriorities = useMemo(() => {
+    return (dataTaskClassification?.getTaskClassificationDto?.priorities ?? [])?.reduce((total, current) => {
+      return total + (current?.count ?? 0);
+    }, 0);
+  }, [dataTaskClassification]);
 
   const tasks = [
     {
@@ -323,73 +345,6 @@ const WorkManagement = () => {
 
   const overdueTasks = tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed');
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'pending':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'in_progress':
-        return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'completed':
-        return 'bg-green-100 text-green-800 border-green-200';
-      default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
-    }
-  };
-
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case 'pending':
-        return 'Chưa làm';
-      case 'in_progress':
-        return 'Đang làm';
-      case 'completed':
-        return 'Hoàn tất';
-      default:
-        return 'Không xác định';
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('vi-VN');
-  };
-
-  const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case 'high':
-        return 'bg-red-100 text-red-800 border-red-200';
-      case 'medium':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'low':
-        return 'bg-green-100 text-green-800 border-green-200';
-      default:
-        return 'bg-gray-100 text-gray-800 border-gray-200';
-    }
-  };
-
-  const getPriorityText = (priority: string) => {
-    switch (priority) {
-      case 'high':
-        return 'Cao';
-      case 'medium':
-        return 'Trung bình';
-      case 'low':
-        return 'Thấp';
-      default:
-        return 'Không xác định';
-    }
-  };
-
-  const employees = [
-    { id: '1', name: 'Nguyễn Văn An', email: 'an@company.com', phone: '0123456789', role: 'Sales', team: 'Team A', isActive: true },
-    { id: '2', name: 'Trần Thị Bình', email: 'binh@company.com', phone: '0123456790', role: 'Sales Manager', team: 'Team B', isActive: true },
-    { id: '3', name: 'Lê Văn Cường', email: 'cuong@company.com', phone: '0123456791', role: 'Support', team: 'Team A', isActive: true },
-    { id: '4', name: 'Phạm Thị Dung', email: 'dung@company.com', phone: '0123456792', role: 'Sales', team: 'Team B', isActive: true },
-    { id: '5', name: 'Hoàng Văn Em', email: 'em@company.com', phone: '0123456793', role: 'Marketing', team: 'Team A', isActive: true },
-    { id: '6', name: 'Võ Thị Phương', email: 'phuong@company.com', phone: '0123456794', role: 'Account Manager', team: 'Team B', isActive: true },
-    { id: '7', name: 'Đặng Văn Giang', email: 'giang@company.com', phone: '0123456795', role: 'Technical Support', team: 'Team A', isActive: true },
-    { id: '8', name: 'Bùi Thị Hồng', email: 'hong@company.com', phone: '0123456796', role: 'Customer Success', team: 'Team B', isActive: true },
-  ];
-
   return (
     <div>
       <TitleWithDescription
@@ -438,61 +393,27 @@ const WorkManagement = () => {
 
               {/* Statistics Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-                <StatisticsCard
-                  title="Tổng công việc"
-                  color="blue"
-                  icon="IconFileText"
-                  value={tasks.length}
-                  active={selectedStatsFilter === 'total'}
-                  rato={(
-                    <>
-                      {tasks.length > 15 ? '+' : ''}
-                      {Math.abs(tasks.length - 15)}
-                    </>
-                  )}
-                />
-
-                <StatisticsCard
-                  title="Chưa làm"
-                  color="gray"
-                  icon="IconFileText"
-                  value={tasks.filter(t => t.status === 'pending').length}
-                  active={selectedStatsFilter === 'pending'}
-                  rato={(
-                    <>
-                      {tasks.filter(t => t.status === 'pending').length > 3 ? '+' : ''}
-                      {Math.abs(tasks.filter(t => t.status === 'pending').length - 3)}
-                    </>
-                  )}
-                />
-
-                <StatisticsCard
-                  title="Đang làm"
-                  color="yellow"
-                  icon="IconFileText"
-                  value={tasks.filter(t => t.status === 'in_progress').length}
-                  active={selectedStatsFilter === 'in_progress'}
-                  rato={(
-                    <>
-                      {tasks.filter(t => t.status === 'in_progress').length > 3 ? '+' : ''}
-                      {Math.abs(tasks.filter(t => t.status === 'in_progress').length - 3)}
-                    </>
-                  )}
-                />
-
-                <StatisticsCard
-                  title="Đang làm"
-                  color="green"
-                  icon="IconFileText"
-                  value={tasks.filter(t => t.status === 'completed').length}
-                  active={selectedStatsFilter === 'completed'}
-                  rato={(
-                    <>
-                      +
-                      {Math.max(0, tasks.filter(t => t.status === 'completed').length - 8)}
-                    </>
-                  )}
-                />
+                {optionsTaskStatusNew?.map((opt) => {
+                  const currentValue = data?.getTaskOverview?.find(item => item?.status === opt?.value);
+                  const count = currentValue?.count ?? 0;
+                  const changeCount = currentValue?.changeCount ?? 0;
+                  return (
+                    <StatisticsCard
+                      key={opt?.value}
+                      title={opt?.label}
+                      color={opt?.color as any}
+                      icon="IconFileText"
+                      value={numberMoneyVND(count)}
+                      active={selectedStatsFilter === 'total'}
+                      rato={(
+                        <>
+                          {changeCount > 0 ? '+' : ''}
+                          {changeCount}
+                        </>
+                      )}
+                    />
+                  );
+                })}
 
                 <StatisticsCard
                   title="Quá hạn"
@@ -879,71 +800,27 @@ const WorkManagement = () => {
                     <div>
                       <h4 className="text-sm font-medium text-gray-700 mb-3">Theo mức độ ưu tiên</h4>
                       <div className="space-y-3">
-                        {/* High Priority */}
-                        <div className="bg-red-50 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-4 h-4 bg-red-500 rounded-full"></div>
-                              <span className="text-sm font-medium text-gray-700">Cao</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-24 h-2 bg-gray-200 rounded-full">
-                                <div
-                                  className="h-2 bg-red-500 rounded-full transition-all duration-1000 ease-out"
-                                  style={{ width: `${tasks.length > 0 ? (tasks.filter(t => t.priority === 'high').length / tasks.length) * 100 : 0}%` }}
-                                >
+                        {optionsTaskPriority?.map((task) => {
+                          const current = dataTaskClassification?.getTaskClassificationDto?.priorities?.find(item => item?.type === task?.value);
+                          const count = current?.count ?? 0;
+                          const ratio = totalCountPriorities > 0 ? Math.round((count / totalCountPriorities) * 100) : 0;
+                          return (
+                            <div key={task?.value} className="bg-red-50 rounded-lg p-3">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                  <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                                  <span className="text-sm font-medium text-gray-700">{task?.label ?? ''}</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Progress value={ratio} className="bg-gray-200 [&>*]:bg-red-500 w-36" />
+                                  <span className="text-lg font-bold text-red-600 min-w-14 text-right">
+                                    {numberMoneyVND(current?.count ?? 0)}
+                                  </span>
                                 </div>
                               </div>
-                              <span className="text-lg font-bold text-red-600 min-w-[2rem]">
-                                {tasks.filter(t => t.priority === 'high').length}
-                              </span>
                             </div>
-                          </div>
-                        </div>
-
-                        {/* Medium Priority */}
-                        <div className="bg-yellow-50 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-4 h-4 bg-yellow-500 rounded-full"></div>
-                              <span className="text-sm font-medium text-gray-700">Trung bình</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-24 h-2 bg-gray-200 rounded-full">
-                                <div
-                                  className="h-2 bg-yellow-500 rounded-full transition-all duration-1000 ease-out"
-                                  style={{ width: `${tasks.length > 0 ? (tasks.filter(t => t.priority === 'medium').length / tasks.length) * 100 : 0}%` }}
-                                >
-                                </div>
-                              </div>
-                              <span className="text-lg font-bold text-yellow-600 min-w-[2rem]">
-                                {tasks.filter(t => t.priority === 'medium').length}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Low Priority */}
-                        <div className="bg-gray-50 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-4 h-4 bg-gray-500 rounded-full"></div>
-                              <span className="text-sm font-medium text-gray-700">Thấp</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-24 h-2 bg-gray-200 rounded-full">
-                                <div
-                                  className="h-2 bg-gray-500 rounded-full transition-all duration-1000 ease-out"
-                                  style={{ width: `${tasks.length > 0 ? (tasks.filter(t => t.priority === 'low').length / tasks.length) * 100 : 0}%` }}
-                                >
-                                </div>
-                              </div>
-                              <span className="text-lg font-bold text-gray-600 min-w-[2rem]">
-                                {tasks.filter(t => t.priority === 'low').length}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -981,56 +858,30 @@ const WorkManagement = () => {
                     />
                   </div>
                   <div className="divide-y divide-gray-100 max-h-96 overflow-y-auto">
-                    {tasks.slice(0, 5).map((task) => {
-                      const assignee = employees.find(e => e.id === task.assignedTo);
-                      return (
-                        <div
-                          key={task.id}
-                          className="p-4 hover:bg-gray-50 cursor-pointer transition-colors"
-                          onClick={onOpenDef}
-                        >
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center space-x-3">
-                                {task.status === 'completed'
-                                  ? <IconCheck className="w-4 h-4 text-green-500 flex-shrink-0" />
-                                  : task.status === 'in_progress'
-                                    ? <IconPlaylist className="w-4 h-4 text-blue-500 flex-shrink-0" />
-                                    : <IconCircle className="w-4 h-4 text-gray-400 flex-shrink-0" />}
-                                <div className="min-w-0 flex-1">
-                                  <div className="font-medium text-gray-900 text-sm truncate">{task.title}</div>
-                                  <div className="text-xs text-gray-500 truncate">{task.description}</div>
-                                </div>
-                              </div>
+                    <RenderLoopChildren
+                      loading={loadingTask}
+                      renderLoading={<RecentTask isSkeleton />}
+                    >
+                      {(dataTask?.tasks?.edges ?? [])?.map((item) => {
+                        const task = item?.node;
+                        return (
+                          <RecentTask
+                            key={task?.id ?? ''}
+                            title={task?.title ?? ''}
+                            description={task?.bodyV2?.markdown ?? ''}
+                            dueDate={task?.dueAt ?? undefined}
+                            assigneeName={joinFullName(task?.assignee)}
+                            priority={task?.priority}
+                            status={task?.status}
+                            onClickAction={onOpenDef}
+                          />
+                        );
+                      })}
 
-                              <div className="mt-2 flex items-center space-x-3 text-xs text-gray-500">
-                                <span className="flex items-center space-x-1">
-                                  <IconClock className="w-3 h-3" />
-                                  <span>{formatDate(task.dueDate)}</span>
-                                </span>
-                                {assignee && (
-                                  <span className="flex items-center space-x-1">
-                                    <IconUser className="w-3 h-3" />
-                                    <span className="truncate">{assignee.name}</span>
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            <div className="flex flex-col items-end space-y-1 ml-3">
-                              <span className={`px-2 py-1 text-xs font-medium rounded-full ${getPriorityColor(task.priority)}`}>
-                                {getPriorityText(task.priority)}
-                              </span>
-                              <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(task.status)}`}>
-                                {getStatusText(task.status)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
+                      {(dataTask?.tasks?.edges ?? [])?.length <= 0 && <EmtyCard />}
+                    </RenderLoopChildren>
                   </div>
-                  <div className="p-4 bg-gray-50 border-t border-gray-100">
+                  <div className="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
                     <button
                       type="button"
                       className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-medium"
