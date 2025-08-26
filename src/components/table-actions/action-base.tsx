@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import Tooltip from '../ui/tooltip';
 
 const actionVariants = cva(
-  'data-[disabled]:opacity-50 cursor-pointer select-none',
+  'data-[disabled=true]:opacity-50 cursor-pointer select-none',
   {
     variants: {
       variant: {

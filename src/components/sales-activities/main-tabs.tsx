@@ -6,9 +6,8 @@ import { IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { optionsStatusLead } from '@/configs/options/lead';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteLeadMutation, useFindManyLeadQuery, useGetLeadPinelineQuery, useUpdateOneLeadMutation } from '@/generated/graphql';
+import { OrderByDirection, useDeleteLeadMutation, useFindManyLeadQuery, useGetLeadPinelineQuery, useUpdateOneLeadMutation } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useFindManyOpportunities } from '@/services/client/object/use-find-many-opportunities';
 import { cn } from '@/utils/cn';
 import React, { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
@@ -31,7 +30,6 @@ type MainTabsProps = {
 
 const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps = {}) => {
   const [configSearch, setConfigSearch] = useState<Record<string, any>>({});
-  const { hasNextPage, lastCursor, fetchMore } = useFindManyOpportunities();
   const { showConfirmModal } = useConfirmModal();
   const [deleteLead] = useDeleteLeadMutation();
   const [updateOneLead] = useUpdateOneLeadMutation();
@@ -54,6 +52,9 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
           },
         }),
       },
+      orderBy: {
+        createdAt: OrderByDirection.DescNullsLast,
+      },
     },
   });
   const [internalActiveTab, setInternalActiveTab] = useState('leads');
@@ -61,7 +62,7 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
   const setActiveTab = onTabChange || setInternalActiveTab;
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
-  const { handleForm: handleFormConversion, isOpen: isOpenConversion, onClose: onCloseConversion } = useInitModal<Lead | undefined>(undefined);
+  const { handleForm: handleFormConversion, isOpen: isOpenConversion, onClose: onCloseConversion, values: leadConversion } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleFormDetail, isOpen: isOpenDetail, onClose: onCloseDetail, values: leadDetail } = useInitModal<Lead | undefined>(undefined);
   const { data: dataLeadPineline } = useGetLeadPinelineQuery();
   const currentLeadPineline = dataLeadPineline?.getLeadPineline;
@@ -96,17 +97,6 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
     URL.revokeObjectURL(url);
     toast.success(`Đã xuất dữ liệu lead "${lead.name}"`);
   };
-
-  const handleScrollBottom = useCallback(() => {
-    if (!lastCursor) {
-      return;
-    }
-    fetchMore({
-      variables: {
-        lastCursor,
-      },
-    });
-  }, [fetchMore, lastCursor]);
 
   return (
     <div className="mt-6 bg-white py-2 rounded-md border">
@@ -176,8 +166,6 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
                     handleForm={handleForm}
                     handleDelete={handleDelete}
                     loading={loadingLead}
-                    hasNextPage={hasNextPage}
-                    handleScrollBottom={handleScrollBottom}
                     handleFormConversion={handleFormConversion}
                     handleFormDetail={handleFormDetail}
                     handleExportLead={handleExportLead}
@@ -189,7 +177,6 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
                     loading={loadingLead}
                     handleForm={handleForm}
                     handleDelete={handleDelete}
-                    handleScrollBottom={handleScrollBottom}
                     handleFormConversion={handleFormConversion}
                     handleFormDetail={handleFormDetail}
                     handleExportLead={handleExportLead}
@@ -213,8 +200,19 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
         )}
       </div>
 
-      <ModalConfirmLeadConversion open={isOpenConversion} onClose={onCloseConversion} />
-      <ModalLeadDetail open={isOpenDetail} onClose={onCloseDetail} lead={leadDetail} />
+      <ModalConfirmLeadConversion
+        open={isOpenConversion}
+        onClose={onCloseConversion}
+        lead={leadConversion}
+        reload={refetch}
+      />
+
+      <ModalLeadDetail
+        open={isOpenDetail}
+        onClose={onCloseDetail}
+        lead={leadDetail}
+      />
+
       <ModalLead
         onClose={onClose}
         open={isOpen}

@@ -7,15 +7,17 @@ const ActionUserConversion = <T,>({
   content = 'Chuyển thành khách hàng',
   onClick,
   values,
+  disabled,
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
     <ActionBase
       variant="green"
       content={content}
+      disabled={disabled}
       {...props}
     >
-      <IconUser onClick={() => onClick?.(values)} size={20} />
+      <IconUser onClick={() => !disabled && onClick?.(values)} size={20} />
     </ActionBase>
   );
 };
