@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { CreditCard, FileText, History, User, Zap } from 'lucide-react';
+import { CreditCard, FileText, User } from 'lucide-react';
 
 type TabItem = {
   id: string;
@@ -21,11 +21,11 @@ const tabs: TabItem[] = [
     label: 'Chi tiết khách hàng',
     icon: User,
   },
-  {
-    id: 'interactions',
-    label: 'Lịch sử tương tác',
-    icon: History,
-  },
+  // {
+  //   id: 'interactions',
+  //   label: 'Lịch sử tương tác',
+  //   icon: History,
+  // },
   {
     id: 'orders',
     label: 'Lịch sử mua hàng',
@@ -36,11 +36,11 @@ const tabs: TabItem[] = [
     label: 'Ghi chú',
     icon: FileText,
   },
-  {
-    id: 'ai-suggestions',
-    label: 'AI gợi ý',
-    icon: Zap,
-  },
+  // {
+  //   id: 'ai-suggestions',
+  //   label: 'AI gợi ý',
+  //   icon: Zap,
+  // },
 ];
 
 export default function CustomerDetailTabs({

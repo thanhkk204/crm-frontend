@@ -1,8 +1,7 @@
 'use client';
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
-import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import { DialogBody, DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useState } from 'react';
 import CustomerDetailTabs from './customer-detail-tabs';
 import CustomerHeader from './customer-header';
@@ -25,8 +24,6 @@ export default function CustomerDetailModal({
   open,
   onOpenChange,
   customer,
-  onEdit,
-  onDelete,
 }: CustomerDetailModalProps) {
   const [activeTab, setActiveTab] = useState('details');
 
@@ -58,7 +55,7 @@ export default function CustomerDetailModal({
       case 'orders':
         return <CustomerOrdersTab customer={customer} />;
       case 'notes':
-        return <CustomerNotesTab onAddNote={handleAddNote} />;
+        return <CustomerNotesTab onAddNote={handleAddNote} customer={customer} />;
       case 'ai-suggestions':
         return <CustomerAiTab customer={customer} onRefreshSuggestions={handleRefreshSuggestions} />;
       default:
@@ -82,7 +79,7 @@ export default function CustomerDetailModal({
 
           <div className="min-h-[400px]">{renderTabContent()}</div>
         </DialogBody>
-
+        {/*
         <DialogFooter>
           <div className="flex items-center w-full">
             <div className="flex space-x-2">
@@ -94,7 +91,7 @@ export default function CustomerDetailModal({
               </Button>
             </div>
           </div>
-        </DialogFooter>
+        </DialogFooter> */}
       </DialogContent>
     </NonModalDialog>
   );
