@@ -13,9 +13,10 @@ import { Progress } from '@/components/shadcn-ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
-import { optionsTaskPriority, optionsTaskStatusNew } from '@/configs/options/task';
+import { optionsTaskPriority, optionsTaskStatusNew, optionsTaskStatusProgress, optionsTaskType } from '@/configs/options/task';
 import { OrderByDirection, useFindManyTasksQuery, useGetTaskClassificationDtoQuery, useGetTaskOverviewQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
+import { cn } from '@/utils/cn';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
 import {
@@ -28,6 +29,9 @@ import WorkList from './(components)/work-list';
 
 const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
+  const [activeTask, setActiveTask] = useState('overview');
+  const { isOpen, onClose, onOpen } = useDisclosure();
+  const { isOpen: isOpenDef, onClose: onCloseDef, onOpen: onOpenDef } = useDisclosure();
   const { data } = useGetTaskOverviewQuery();
   const { data: dataTaskClassification } = useGetTaskClassificationDtoQuery();
   const { data: dataTask, loading: loadingTask } = useFindManyTasksQuery({
@@ -38,9 +42,6 @@ const WorkManagement = () => {
       },
     },
   });
-
-  const { isOpen, onClose, onOpen } = useDisclosure();
-  const { isOpen: isOpenDef, onClose: onCloseDef, onOpen: onOpenDef } = useDisclosure();
 
   const totalCountPriorities = useMemo(() => {
     return (dataTaskClassification?.getTaskClassificationDto?.priorities ?? [])?.reduce((total, current) => {
@@ -343,8 +344,6 @@ const WorkManagement = () => {
     },
   ];
 
-  const overdueTasks = tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed');
-
   return (
     <div>
       <TitleWithDescription
@@ -352,7 +351,7 @@ const WorkManagement = () => {
         description="Hệ thống quản lý công việc thông minh với AI"
         headingLevel="h1"
       >
-        <Tabs defaultValue="overview" className="w-full mt-5">
+        <Tabs value={activeTask} onValueChange={setActiveTask} className="w-full mt-5">
           <TabsList>
             <TabsTrigger
               value="overview"
@@ -414,32 +413,6 @@ const WorkManagement = () => {
                     />
                   );
                 })}
-
-                <StatisticsCard
-                  title="Quá hạn"
-                  color="red"
-                  icon="IconFileText"
-                  value={overdueTasks.length}
-                  active={selectedStatsFilter === 'overdue'}
-                  rato={(
-                    <>
-                      {overdueTasks.length > 2 ? '+' : '-'}
-                      {Math.max(0, overdueTasks.length - 2)}
-                    </>
-                  )}
-                />
-
-                <StatisticsCard
-                  title="Cần ưu tiên"
-                  color="orange"
-                  icon="IconFileText"
-                  value={tasks.filter(t =>
-                    (t.priority === 'high')
-                    || (new Date(t.dueDate) <= new Date(Date.now() + 24 * 60 * 60 * 1000) && t.status !== 'completed'),
-                  ).length}
-                  active={selectedStatsFilter === 'overdue'}
-                  suffix="Khẩn cấp + hết hạn sớm"
-                />
               </div>
 
               {/* AI Suggestions Row */}
@@ -728,71 +701,27 @@ const WorkManagement = () => {
                     <div>
                       <h4 className="text-sm font-medium text-gray-700 mb-3">Theo loại công việc</h4>
                       <div className="space-y-3">
-                        {/* Lead & Customer Tasks */}
-                        <div className="bg-blue-50 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
-                              <span className="text-sm font-medium text-gray-700">Lead & KH</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-24 h-2 bg-gray-200 rounded-full">
-                                <div
-                                  className="h-2 bg-blue-500 rounded-full transition-all duration-1000 ease-out"
-                                  style={{ width: `${tasks.length > 0 ? (tasks.filter(t => t.relatedType === 'lead' || t.relatedType === 'customer').length / tasks.length) * 100 : 0}%` }}
-                                >
+                        {(optionsTaskType?.slice(0, 3))?.map((opt) => {
+                          const current = dataTaskClassification?.getTaskClassificationDto?.task?.find(item => item?.type === opt?.value);
+                          const count = current?.count ?? 0;
+                          const ratio = totalCountPriorities > 0 ? Math.round((count / totalCountPriorities) * 100) : 0;
+                          return (
+                            <div key={opt?.value} className={cn('rounded-lg p-3', opt?.bgColor)}>
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-3">
+                                  <div className={cn('w-4 h-4 bg-current rounded-full', opt?.text)}></div>
+                                  <span className="text-sm font-medium text-gray-700">{opt?.label ?? ''}</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Progress value={ratio} className={cn('bg-gray-200 [&>*]:bg-current w-36', opt?.text)} />
+                                  <span className={cn('text-lg font-bold min-w-14 text-right', opt?.text)}>
+                                    {numberMoneyVND(current?.count ?? 0)}
+                                  </span>
                                 </div>
                               </div>
-                              <span className="text-lg font-bold text-blue-600 min-w-[2rem]">
-                                {tasks.filter(t => t.relatedType === 'lead' || t.relatedType === 'customer').length}
-                              </span>
                             </div>
-                          </div>
-                        </div>
-
-                        {/* Order Tasks */}
-                        <div className="bg-green-50 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-4 h-4 bg-green-500 rounded-full"></div>
-                              <span className="text-sm font-medium text-gray-700">Đơn hàng</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-24 h-2 bg-gray-200 rounded-full">
-                                <div
-                                  className="h-2 bg-green-500 rounded-full transition-all duration-1000 ease-out"
-                                  style={{ width: `${tasks.length > 0 ? (tasks.filter(t => t.relatedType === 'order').length / tasks.length) * 100 : 0}%` }}
-                                >
-                                </div>
-                              </div>
-                              <span className="text-lg font-bold text-green-600 min-w-[2rem]">
-                                {tasks.filter(t => t.relatedType === 'order').length}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* General Tasks */}
-                        <div className="bg-purple-50 rounded-lg p-3">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center space-x-3">
-                              <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
-                              <span className="text-sm font-medium text-gray-700">Nội bộ & Khác</span>
-                            </div>
-                            <div className="flex items-center space-x-3">
-                              <div className="w-24 h-2 bg-gray-200 rounded-full">
-                                <div
-                                  className="h-2 bg-purple-500 rounded-full transition-all duration-1000 ease-out"
-                                  style={{ width: `${tasks.length > 0 ? (tasks.filter(t => t.relatedType === 'general' || !t.relatedType).length / tasks.length) * 100 : 0}%` }}
-                                >
-                                </div>
-                              </div>
-                              <span className="text-lg font-bold text-purple-600 min-w-[2rem]">
-                                {tasks.filter(t => t.relatedType === 'general' || !t.relatedType).length}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
+                          );
+                        })}
                       </div>
                     </div>
 
@@ -805,15 +734,15 @@ const WorkManagement = () => {
                           const count = current?.count ?? 0;
                           const ratio = totalCountPriorities > 0 ? Math.round((count / totalCountPriorities) * 100) : 0;
                           return (
-                            <div key={task?.value} className="bg-red-50 rounded-lg p-3">
+                            <div key={task?.value} className={cn('rounded-lg p-3', task?.bgColor)}>
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-3">
-                                  <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                                  <div className={cn('w-4 h-4 bg-current rounded-full', task?.text)}></div>
                                   <span className="text-sm font-medium text-gray-700">{task?.label ?? ''}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Progress value={ratio} className="bg-gray-200 [&>*]:bg-red-500 w-36" />
-                                  <span className="text-lg font-bold text-red-600 min-w-14 text-right">
+                                  <Progress value={ratio} className={cn('bg-gray-200 [&>*]:bg-current w-36', task?.text)} />
+                                  <span className={cn('text-lg font-bold min-w-14 text-right', task?.text)}>
                                     {numberMoneyVND(current?.count ?? 0)}
                                   </span>
                                 </div>
@@ -829,18 +758,15 @@ const WorkManagement = () => {
                   <div>
                     <h4 className="text-sm font-medium text-gray-700 mb-3">Tình trạng tiến độ</h4>
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="text-center p-3 bg-red-50 rounded-lg">
-                        <div className="text-lg font-bold text-red-600">{tasks.filter(t => t.progress < 30).length}</div>
-                        <div className="text-xs text-red-600">Chậm tiến độ</div>
-                      </div>
-                      <div className="text-center p-3 bg-yellow-50 rounded-lg">
-                        <div className="text-lg font-bold text-yellow-600">{tasks.filter(t => t.progress >= 30 && t.progress < 70).length}</div>
-                        <div className="text-xs text-yellow-600">Đang tiến hành</div>
-                      </div>
-                      <div className="text-center p-3 bg-green-50 rounded-lg">
-                        <div className="text-lg font-bold text-green-600">{tasks.filter(t => t.progress >= 70).length}</div>
-                        <div className="text-xs text-green-600">Sắp hoàn thành</div>
-                      </div>
+                      {optionsTaskStatusProgress.map((opt) => {
+                        const current = dataTaskClassification?.getTaskClassificationDto?.status?.find(st => st?.type === opt?.value);
+                        return (
+                          <div className={cn('text-center p-3 rounded-lg', opt?.bgColor, opt?.color)} key={opt?.value}>
+                            <div className="text-lg font-bold text-current">{current?.count ?? 0}</div>
+                            <div className="text-xs text-current">{opt?.label}</div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -861,6 +787,7 @@ const WorkManagement = () => {
                     <RenderLoopChildren
                       loading={loadingTask}
                       renderLoading={<RecentTask isSkeleton />}
+                      loop={5}
                     >
                       {(dataTask?.tasks?.edges ?? [])?.map((item) => {
                         const task = item?.node;
@@ -885,6 +812,7 @@ const WorkManagement = () => {
                     <button
                       type="button"
                       className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-medium"
+                      onClick={() => setActiveTask('list')}
                     >
                       Xem tất cả công việc →
                     </button>

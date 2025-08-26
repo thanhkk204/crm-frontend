@@ -2,19 +2,22 @@
 import type { LeadsTableProps } from '@/components/sales-activities/leads-table';
 import type { Lead, Task } from '@/generated/graphql';
 import type { CSSProperties, FC } from 'react';
+import { SelectDisplay } from '@/components/settings/fields/display/select-display';
+import TextDisplay from '@/components/settings/fields/display/text-display';
 import { Card, CardContent, CardFooter } from '@/components/shadcn-ui/card';
 import ActionDelete from '@/components/table-actions/action-delete';
-import ActionDownload from '@/components/table-actions/action-download';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionEye from '@/components/table-actions/action-eye';
-import ActionUserConversion from '@/components/table-actions/action-user-conversion';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import AvatarChip from '@/components/ui/avatar-chip';
 import IconMapping from '@/components/ui/icon-mapping';
+import { optionsTaskPriority } from '@/configs/options/task';
 import { cn } from '@/utils/cn';
+import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { IconAlertSquareRounded } from '@tabler/icons-react';
 
 type KanbanSaleItemProps = {
   item?: Task;
@@ -22,9 +25,9 @@ type KanbanSaleItemProps = {
   containerId?: string;
   isChecked?: boolean;
   onChecked?: () => void;
-} & Pick<LeadsTableProps, 'handleDelete' | 'handleExportLead' | 'handleForm' | 'handleFormConversion' | 'handleFormDetail'>;
+} & Pick<LeadsTableProps, 'handleDelete' | 'handleForm' | 'handleFormDetail'>;
 
-const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, handleDelete, handleExportLead, handleForm, handleFormConversion, handleFormDetail }) => {
+const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, handleDelete, handleForm, handleFormDetail }) => {
   const {
     isDragging,
     attributes,
@@ -33,6 +36,8 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
     transform,
     transition,
   } = useSortable({ id: item?.id ?? '', data: { item, type: 'Item', containerId } });
+  const currentPriority = optionsTaskPriority?.find(opt => opt?.value === item?.priority);
+  const isDueAt = item?.dueAt ? isBeforeDate(item?.dueAt, new Date()) : false;
 
   const style: CSSProperties = {
     transform: CSS.Translate.toString(transform),
@@ -68,85 +73,18 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
               // avatarUrl={item?.avatarUrl ?? ''}
               limit={1}
             />
-            {/* <SelectDisplay color={currentPriority?.color} label={currentPriority?.label ?? ''} /> */}
+            <SelectDisplay color={currentPriority?.color} label={currentPriority?.label ?? ''} />
           </div>
 
           <div className="space-y-2 mt-3">
-
-            {/* <div className="flex items-center gap-2">
-              <IconMapping
-                className="text-gray-400 flex-shrink-0"
-                icon="IconBriefcase"
-                size={16}
-              />
-              <TextDisplay text={currentIndustry?.label ?? '-'} />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <IconMapping
-                className="text-gray-400 flex-shrink-0"
-                icon="IconAddressBook"
-                size={16}
-              />
-              <TextDisplay text={item?.jobTitle ?? '-'} />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <IconMapping
-                className="text-gray-400 flex-shrink-0"
-                icon="IconPhone"
-                size={16}
-              />
-              <TextDisplay text={item?.phone ?? '-'} />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <IconMapping
-                className="text-gray-400 flex-shrink-0"
-                icon="IconMail"
-                size={16}
-              />
-              <TextDisplay text={item?.email ?? '-'} />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <IconMapping
-                className="text-gray-400 flex-shrink-0"
-                icon="IconCurrencyDong"
-                size={16}
-              />
-              <CurrencyDisplay currencyValue={{ amountMicros: item?.expectedValue ?? 0 }} />
-            </div>
-
-            <div className="flex items-center gap-2">
-              <IconMapping
-                className="text-gray-400 flex-shrink-0"
-                icon="IconTags"
-                size={16}
-              />
-              <div className="flex items-center flex-wrap gap-1">
-                {(item?.tags ?? [])?.map((item) => {
-                  const currentTag = optionsTagsLead?.find(tag => tag?.value === item);
-                  return (
-                    <SelectDisplay
-                      key={item}
-                      label={currentTag?.label ?? ''}
-                      color={currentTag?.color}
-                    />
-                  );
-                })}
-                {(item?.tags ?? [])?.length <= 0 && '-'}
-              </div>
-            </div>
-
             <div className="flex items-center gap-2">
               <IconMapping
                 className="text-gray-400 flex-shrink-0"
                 icon="IconCalendarEvent"
                 size={16}
               />
-              <TextDisplay text={item?.createdAt ? formatDate(item?.createdAt) : '-'} />
-            </div> */}
+              <TextDisplay text={item?.dueAt ? formatDate(item?.dueAt) : '-'} />
+            </div>
 
             <div className="flex items-center gap-2">
               <IconMapping
@@ -167,14 +105,19 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
 
             </div>
           </div>
+
+          {isDueAt && (
+            <div className="flex items-center gap-1 text-red-500">
+              <IconAlertSquareRounded size={14} />
+              <span className="text-xs">Quá hạn</span>
+            </div>
+          )}
         </CardContent>
 
         <CardFooter className="p-2 border-t">
           <ActionWapper>
             <ActionEye values={item as Lead} onClick={handleFormDetail} />
             <ActionEdit values={item as Lead} onClick={handleForm} />
-            <ActionDownload values={item as Lead} onClick={handleExportLead} />
-            <ActionUserConversion values={item as Lead} onClick={handleFormConversion} />
             <ActionDelete values={item?.id as string} onClick={handleDelete} />
           </ActionWapper>
         </CardFooter>

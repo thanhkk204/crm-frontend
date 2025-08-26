@@ -91,7 +91,7 @@ const dropAnimation: DropAnimation = {
   }),
 };
 
-const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, uploadPosition, handleDelete, handleExportLead, handleForm, handleFormConversion, handleFormDetail }) => {
+const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, uploadPosition, handleDelete, handleForm, handleFormDetail }) => {
   const [sales, setSales] = useState<ITypeSales>(() => new Map());
   const [currentActiveLead, setCurrentActiveLead] = useState<any | null>(null);
   // Optimized sensors with better activation constraints
@@ -277,9 +277,7 @@ const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, up
                           item={item}
                           containerId={containerId}
                           handleDelete={handleDelete}
-                          handleExportLead={handleExportLead}
                           handleForm={handleForm}
-                          handleFormConversion={handleFormConversion}
                           handleFormDetail={handleFormDetail}
                         />
                       );

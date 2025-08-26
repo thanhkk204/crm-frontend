@@ -12,6 +12,7 @@ import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { OrderByDirection, useDeleteTaskMutation, useFindManyTasksQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
 import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
@@ -49,6 +50,7 @@ const WorkList = () => {
   });
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
+  const { handleUpdateRecord } = useUpdateOneTask();
   const [deleteTask] = useDeleteTaskMutation();
 
   const handleDelete = useCallback((id: string) => {
@@ -142,7 +144,6 @@ const WorkList = () => {
         <WorkListTable
           data={records?.tasks?.edges ?? []}
           loading={loading}
-          // fields={visibleFields}
           handleDelete={handleDelete}
           handleFormView={handleFormView}
           handleForm={handleForm}
@@ -154,17 +155,14 @@ const WorkList = () => {
           data={records?.tasks?.edges ?? []}
           handleDelete={handleDelete}
           handleForm={handleForm}
+          handleFormDetail={handleFormView as any}
           loading={loading}
+          uploadPosition={(saleId, newValue) => {
+            handleUpdateRecord(saleId, {
+              status: newValue as any,
+            });
+          }}
         />
-        {/* <SalesActivitiesKanban
-          leads={records?.tasks?.edges ?? []}
-          objectMetadataItem={objectMetadataItem}
-          view={view}
-          visibleFields={visibleFields}
-          reload={refetch}
-          nameSingular={OBJECTS_HARD.TASKS}
-          isLoading={loading}
-        /> */}
       </TabsContent>
 
       <ModalWorkManagement
