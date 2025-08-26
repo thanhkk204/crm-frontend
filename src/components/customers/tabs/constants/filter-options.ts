@@ -3,12 +3,8 @@ import type { IOptionSelect } from '@/types/fields';
 export const sortOptions: IOptionSelect[] = [
   { label: 'Tên A-Z', value: 'name_asc' },
   { label: 'Tên Z-A', value: 'name_desc' },
-  { label: 'Tương tác gần nhất', value: 'last_desc' },
-  { label: 'Tương tác lâu nhất', value: 'last_asc' },
   { label: 'Giá trị cao nhất', value: 'value_desc' },
   { label: 'Giá trị thấp nhất', value: 'value_asc' },
-  { label: 'Ngày tạo mới nhất', value: 'created_desc' },
-  { label: 'Ngày tạo cũ nhất', value: 'created_asc' },
 ];
 
 export enum CustomerStatus {
@@ -53,7 +49,6 @@ export const columnLabels = [
   { id: 'phone', label: 'Điện thoại' },
   { id: 'company', label: 'Công ty' },
   { id: 'tier', label: 'Hạng' },
-  { id: 'behavior', label: 'Hành vi' },
   { id: 'status', label: 'Trạng thái' },
   { id: 'revenue', label: 'Doanh thu' },
   { id: 'lastOrder', label: 'Đơn hàng cuối' },
@@ -65,7 +60,6 @@ export const exportColumns = [
   { key: 'phone', label: 'Điện thoại' },
   { key: 'company', label: 'Công ty' },
   { key: 'tier', label: 'Hạng' },
-  { key: 'behavior', label: 'Hành vi' },
   { key: 'status', label: 'Trạng thái' },
   { key: 'revenue', label: 'Doanh thu' },
   { key: 'lastOrder', label: 'Đơn hàng cuối' },

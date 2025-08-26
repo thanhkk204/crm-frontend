@@ -176,8 +176,6 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
         <CustomerTableHeader
           totalCount={totalCount}
           customersCount={customers.length}
-          columnData={columnData}
-          onToggleColumn={handleToggleColumn}
         />
 
         <div className="space-y-4">
@@ -190,6 +188,8 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
             onSearchChange={handleSearchChange}
             onFilterChange={handleFilterChange}
             onProductFilter={handleProductFilter}
+            columnData={columnData}
+            onToggleColumn={handleToggleColumn}
           />
 
           <CustomerTable

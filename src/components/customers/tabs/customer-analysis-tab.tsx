@@ -1,7 +1,6 @@
 'use client';
 import { MetricCustomerCard } from '@/components/customers/metric-customer-card';
 import { StatusCard } from '@/components/customers/status-customer-card';
-import { Button } from '@/components/shadcn-ui/button';
 import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analytics-real';
 
 export const CustomerAnalysisTab = () => {
@@ -39,8 +38,6 @@ export const CustomerAnalysisTab = () => {
 
   return (
     <div className="mt-5 space-y-5">
-      <Button variant="outline">Bộ lọc nâng cao</Button>
-
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {metrics.map((metric, index) => {
           const key = `metric-${index}`;
