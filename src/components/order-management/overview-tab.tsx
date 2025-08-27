@@ -5,8 +5,9 @@ import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
 import StatCard from '@/components/sales-activities/stat-card';
-import { useFetchOrderOverviewQuery, useFindHistoryQuery } from '@/generated/graphql';
-import { numberMoneyVND } from '@/utils/functions';
+import { OrderStateEnum, useFetchOrderOverviewQuery, useFindHistoryQuery, useFindManyOrderQuery } from '@/generated/graphql';
+import { isBeforeDate } from '@/utils/date/date';
+import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { formatDistance } from 'date-fns';
 import { useMemo } from 'react';
 import { FiShoppingCart } from 'react-icons/fi';
@@ -14,10 +15,21 @@ import { IoWarningOutline } from 'react-icons/io5';
 import { MdAttachMoney } from 'react-icons/md';
 import { RiVipLine } from 'react-icons/ri';
 import EmtyCard from '../core-ui/emty-card';
+import { ScrollArea } from '../shadcn-ui/scroll-area';
 
 const OverviewTab = () => {
   const { data: dataFetchOverview } = useFetchOrderOverviewQuery();
   const { data: dataHistory, loading: loadingHistory } = useFindHistoryQuery();
+  const { data: dataOrder, loading: loadingOrder } = useFindManyOrderQuery({
+    variables: {
+      limit: 5,
+      filter: {
+        state: {
+          in: [OrderStateEnum.PENDING],
+        },
+      },
+    },
+  });
 
   const stats = useMemo(() => {
     const currentData = dataFetchOverview?.fetchOrderOverview;
@@ -49,15 +61,8 @@ const OverviewTab = () => {
     ];
   }, [dataFetchOverview]);
 
-  const notableOrders = [
-    {
-      id: 'DH20250611001',
-      customer: 'Nguyễn Văn A',
-      status: ['Quá hạn', 'Chưa thanh toán'],
-    },
-  ];
-
   const orderHistories = dataHistory?.orderHistories?.edges ?? [];
+  const orders = dataOrder?.orders?.edges ?? [];
 
   return (
     <>
@@ -74,11 +79,26 @@ const OverviewTab = () => {
           bgColor="bg-white"
           borderColor="border-gray-100"
         >
-          <div className="space-y-2">
-            {notableOrders.map((order, index) => (
-              <NotableOrderCard key={index} {...order} />
-            ))}
-          </div>
+          <ScrollArea className="max-h-60">
+            <div className="space-y-2">
+              {(orders).map((order, index) => {
+                const currentOrder = order?.node;
+                const isDue = currentOrder?.dueDate ? isBeforeDate(currentOrder?.dueDate, new Date()) : false;
+                return (
+                  <NotableOrderCard
+                    key={index}
+                    id={currentOrder?.orderNumber ?? ''}
+                    customer={joinFullName((currentOrder?.person as any) ?? {})}
+                    status={(currentOrder?.state ?? '') as any}
+                    isDue={isDue}
+                  />
+                );
+              })}
+
+              {orders?.length <= 0 && !loadingOrder && <EmtyCard />}
+            </div>
+          </ScrollArea>
+
         </InfoCard>
         <InfoCard
           title="Hoạt động gần đây"
@@ -86,25 +106,28 @@ const OverviewTab = () => {
           bgColor="bg-white"
           borderColor="border-gray-100"
         >
-          <div className="space-y-2">
-            {orderHistories?.map((item, index) => {
-              const current = item?.node;
-              return (
-                <RecentActivityCard
-                  key={index}
-                  orderId={current?.order?.orderNumber ?? ''}
-                  baseColor="blue"
-                  type={current?.note ?? ''}
-                  time={current?.createdAt
-                    ? formatDistance(current?.createdAt, new Date(), {
-                      addSuffix: true,
-                    })
-                    : ''}
-                />
-              );
-            })}
-            {orderHistories?.length <= 0 && !loadingHistory && <EmtyCard />}
-          </div>
+          <ScrollArea className="max-h-60">
+            <div className="space-y-2">
+              {orderHistories?.map((item, index) => {
+                const current = item?.node;
+                return (
+                  <RecentActivityCard
+                    key={index}
+                    orderId={current?.order?.orderNumber ?? ''}
+                    baseColor="blue"
+                    type={current?.note ?? ''}
+                    time={current?.createdAt
+                      ? formatDistance(current?.createdAt, new Date(), {
+                        addSuffix: true,
+                      })
+                      : ''}
+                  />
+                );
+              })}
+              {orderHistories?.length <= 0 && !loadingHistory && <EmtyCard />}
+            </div>
+          </ScrollArea>
+
         </InfoCard>
       </div>
     </>

@@ -1,14 +1,18 @@
-/* eslint-disable react/no-array-index-key */
 'use client';
+import type { OrderState } from '@/generated/graphql';
 import type { FC } from 'react';
+import { ORDER_STATE_LABELS } from '@/types/order';
+import BadgeUrgent from '../core-ui/badge-urgent';
 
 type NotableOrderCardProps = {
   id: string;
   customer: string;
-  status: string[];
+  status: OrderState;
+  isDue?: boolean;
 };
 
-const NotableOrderCard: FC<NotableOrderCardProps> = ({ id, customer, status }) => {
+const NotableOrderCard: FC<NotableOrderCardProps> = ({ id, customer, isDue, status }) => {
+  const currentOption = (ORDER_STATE_LABELS as any)?.[status as any] ?? '';
   return (
     <div className="p-4 rounded-lg shadow-sm bg-red-50">
       {' '}
@@ -23,16 +27,24 @@ const NotableOrderCard: FC<NotableOrderCardProps> = ({ id, customer, status }) =
           {/* Slightly lighter red for customer */}
         </div>
         <div className="flex gap-2">
-          {status.map((s, sIndex) => (
-            <span
-              key={sIndex}
-              className={`px-2 py-1 text-xs rounded-full ${
-                s === 'Quá hạn' ? 'bg-red-200 text-red-800' : 'bg-orange-200 text-orange-800' // Darker shades for status tags
-              }`}
+          {isDue && (
+            <BadgeUrgent
+              variant="solid"
+              color="red"
+              disableHover
             >
-              {s}
-            </span>
-          ))}
+              Quá hạn
+            </BadgeUrgent>
+          )}
+          {currentOption && (
+            <BadgeUrgent
+              variant="solid"
+              color="red"
+              disableHover
+            >
+              {currentOption}
+            </BadgeUrgent>
+          )}
         </div>
       </div>
     </div>

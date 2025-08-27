@@ -32,7 +32,7 @@ const RenderValueOption = <T extends boolean = false>({
       return renderValue(originValue);
     }
     if (isMulti && Array.isArray(originValue)) {
-      return originValue.map(item => item.label).join(', ');
+      return originValue.map(item => item?.label)?.join(', ');
     }
     return (originValue as IOptionSelect)?.label || t(`${placeholder}` as any);
   }, [placeholder, isActiveValue, isMulti, originValue, t, renderValue]);

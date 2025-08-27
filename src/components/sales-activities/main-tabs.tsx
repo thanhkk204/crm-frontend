@@ -51,6 +51,18 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
             in: [configSearch?.source],
           },
         }),
+        ...(configSearch?.email && {
+          email: {
+            in: [configSearch?.email],
+          },
+        }),
+
+        ...(configSearch?.phoneNumber && {
+          phone: {
+            in: [configSearch?.phoneNumber],
+          },
+        }),
+
       },
       orderBy: {
         createdAt: OrderByDirection.DescNullsLast,
@@ -62,7 +74,7 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
   const setActiveTab = onTabChange || setInternalActiveTab;
   const [activeView, setActiveView] = useState<'table' | 'kanban'>('table');
   const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
-  const { handleForm: handleFormConversion, isOpen: isOpenConversion, onClose: onCloseConversion, values: leadConversion } = useInitModal<Lead | undefined>(undefined);
+  const { handleForm: handleFormConversions, isOpen: isOpenConversion, onClose: onCloseConversion, values: leadConversion } = useInitModal<Lead | undefined>(undefined);
   const { handleForm: handleFormDetail, isOpen: isOpenDetail, onClose: onCloseDetail, values: leadDetail } = useInitModal<Lead | undefined>(undefined);
   const { data: dataLeadPineline } = useGetLeadPinelineQuery();
   const currentLeadPineline = dataLeadPineline?.getLeadPineline;
@@ -166,7 +178,7 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
                     handleForm={handleForm}
                     handleDelete={handleDelete}
                     loading={loadingLead}
-                    handleFormConversion={handleFormConversion}
+                    handleFormConversion={handleFormConversions}
                     handleFormDetail={handleFormDetail}
                     handleExportLead={handleExportLead}
                   />
@@ -177,7 +189,7 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
                     loading={loadingLead}
                     handleForm={handleForm}
                     handleDelete={handleDelete}
-                    handleFormConversion={handleFormConversion}
+                    handleFormConversion={handleFormConversions}
                     handleFormDetail={handleFormDetail}
                     handleExportLead={handleExportLead}
                     uploadPosition={(saleId, newValue) => {

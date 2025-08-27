@@ -3,6 +3,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
+import { emailSchema } from '@/utils/fields/guards/is-field-emails-value';
 import { IconLayoutKanban, IconTable } from '@tabler/icons-react';
 import ButtonCustom from '../core-ui/button-custom';
 import { InputFilter } from '../custom-fields/text-field/input-filter';
@@ -47,7 +48,18 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
           </div>
         </div>
         <div className="flex items-center gap-2 [&>*]:w-52">
-          <InputFilter placeholder="Tìm kiếm" className="h-10" />
+          <InputFilter
+            placeholder="Tìm kiếm email hoặc số điện thoại"
+            className="h-10"
+            onChangeValue={(value) => {
+              const { success } = emailSchema?.safeParse(value);
+              if (success) {
+                setConfigSearch?.(prev => ({ ...prev, email: value, phoneNumber: '' }));
+              } else {
+                setConfigSearch?.(prev => ({ ...prev, phoneNumber: value, email: '' }));
+              }
+            }}
+          />
           <SelectScrollStatusLead
             selected={configSearch?.status}
             onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, status: selected }))}

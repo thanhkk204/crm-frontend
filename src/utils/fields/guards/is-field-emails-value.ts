@@ -9,3 +9,7 @@ export const emailsSchema = z.object({
 export const isFieldEmailsValue = (
   fieldValue: unknown,
 ): fieldValue is FieldEmailsValue => emailsSchema.safeParse(fieldValue).success;
+
+export const emailSchema = z.string().trim().toLowerCase().email({
+  message: 'Email không hợp lệ',
+});

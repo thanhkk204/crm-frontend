@@ -49,7 +49,7 @@ export const useProductsSelectSearch = () => {
   // Transform data to options
   useEffect(() => {
     if (data?._findManyProduct) {
-      const options = data._findManyProduct.map((product: any) => ({
+      const options = (data._findManyProduct ?? []).map((product: any) => ({
         label: product.name,
         value: product.id,
       }));
