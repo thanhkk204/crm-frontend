@@ -1,92 +1,130 @@
 'use client';
-import { MetricCustomerCard } from '@/components/customers/metric-customer-card';
-import { StatusCard } from '@/components/customers/status-customer-card';
-import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analytics-real';
+import { useGetCustomerAnalyticQuery } from '@/generated/graphql';
+import {
+  BarChart3,
+  DollarSign,
+  Users,
+} from 'lucide-react';
+import {
+  AnalyticsCard,
+  DistributionCard,
+  ErrorState,
+  LoadingState,
+  OverviewCard,
+} from './components';
+import { formatCurrency, getIconComponent, getStatusConfig } from './utils/customer-analysis-utils';
 
 export const CustomerAnalysisTab = () => {
-  const {
-    metrics,
-    statusData,
-    typeData,
-    loading,
-    error,
-  } = useCustomerAnalyticsReal();
+  const { data, loading, error } = useGetCustomerAnalyticQuery();
+  const analytic = data?.getCustomerAnalytic;
 
   if (loading) {
-    return (
-      <div className="mt-5 space-y-5">
-        <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-          <span className="ml-2 text-gray-600">Đang tải dữ liệu...</span>
-        </div>
-      </div>
-    );
+    return <LoadingState />;
   }
 
-  if (error) {
-    return (
-      <div className="mt-5 space-y-5">
-        <div className="flex items-center justify-center py-12">
-          <div className="text-center">
-            <div className="text-red-600 mb-2">❌ Có lỗi xảy ra khi tải dữ liệu</div>
-            <div className="text-gray-600 text-sm">Vui lòng thử lại sau</div>
-          </div>
-        </div>
-      </div>
-    );
+  if (error || !analytic) {
+    return <ErrorState />;
   }
+
+  // Overview Cards
+  const overview = analytic.overview;
+  // Status Distribution
+  const statusDistributions = analytic.statusDistributions;
+  // Tiers Distribution
+  const tiersDistributions = analytic.tiersDistributions;
+  // Industry
+  const professionAnalytics = analytic.professionAnalytics;
+  // Region
+  const regionAnalytics = analytic.regionAnalytics;
 
   return (
-    <div className="mt-5 space-y-5">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {metrics.map((metric, index) => {
-          const key = `metric-${index}`;
-          return (
-            <MetricCustomerCard
-              key={key}
-              title={metric.title}
-              value={metric.value}
-              change={metric.change}
-              changeType={metric.changeType as 'increase' | 'decrease'}
-              period={metric.period}
-              icon={<metric.icon className="h-5 w-5" />}
-              color={metric.color as 'blue' | 'green' | 'yellow' | 'red' | 'pink' | 'purple'}
-            />
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <StatusCard
-          title={statusData.title}
-          items={statusData.items.map(item => ({
-            ...item,
-            icon: <item.icon className="h-4 w-4" />,
-          }))}
+    <div className="space-y-6">
+      {/* Overview Cards - 3 columns */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <OverviewCard
+          title="Tổng khách hàng"
+          value={overview.customers.total}
+          percentageChange={overview.customers.percentageChange}
+          icon={<Users className="w-8 h-8 text-blue-600" />}
         />
-        <StatusCard
-          title={typeData.title}
-          items={typeData.items.map(item => ({
-            ...item,
-            icon: <item.icon className="h-4 w-4" />,
-          }))}
+        <OverviewCard
+          title="Tổng doanh thu"
+          value={formatCurrency(overview.totalOrderValue.total)}
+          percentageChange={overview.totalOrderValue.percentageChange}
+          icon={<DollarSign className="w-8 h-8 text-green-600" />}
+          valueColor="text-green-600"
+          suffix="VNĐ"
+        />
+        <OverviewCard
+          title="Doanh thu trung bình/KH"
+          value={formatCurrency(overview.averageOrderValue.total)}
+          percentageChange={overview.averageOrderValue.percentageChange}
+          icon={<BarChart3 className="w-8 h-8 text-blue-600" />}
+          valueColor="text-blue-600"
+          suffix="VNĐ"
         />
       </div>
 
-      {/* categories hiện là mảng rỗng, nếu có dữ liệu thì cần định nghĩa type phù hợp */}
-      {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {categories.map((category, index) => {
-          const key = `category-${index}`;
-          return (
-            <CategoryCard
-              key={key}
-              title={category.title}
-              items={category.items}
-              icon={index === 1 ? <FaMapPin className="h-5 w-5 text-blue-500" /> : undefined}
-            />
-          );
-        })}
-      </div> */}
+      {/* Status Distribution */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <DistributionCard
+          title="Phân bố theo trạng thái"
+          items={statusDistributions.map(({ status, count, percentage }) => {
+            const config = getStatusConfig(status);
+            return {
+              key: status,
+              label: config.label,
+              count,
+              percentage: percentage.toString(),
+              icon: config.icon,
+              textColor: config.textColor,
+            };
+          })}
+        />
+        <DistributionCard
+          title="Phân bố theo loại khách hàng"
+          items={tiersDistributions.map(({ name, displayName, color, icon, count, percentage }) => {
+            const IconComp = getIconComponent(icon);
+            return {
+              key: name,
+              label: displayName,
+              count,
+              percentage: percentage.toString(),
+              icon: IconComp ? <IconComp className="w-4 h-4" /> : null,
+              textColor: color ? `text-[${color}]` : '',
+            };
+          })}
+        />
+      </div>
+
+      {/* ...bỏ Performance Metrics... */}
+
+      {/* Industry & Geographic Analysis */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <AnalyticsCard
+          title="Phân tích theo ngành nghề"
+          items={professionAnalytics.map(({ profession, totalCustomer, averageRevenue, percentage }) => ({
+            name: profession,
+            totalCustomer,
+            averageRevenue,
+            percentage: percentage.toString(),
+          }))}
+        />
+        <AnalyticsCard
+          title="Phân tích theo khu vực"
+          items={regionAnalytics.map(({ province, totalCustomer, averageRevenue, percentage }) => ({
+            name: province,
+            totalCustomer,
+            averageRevenue,
+            percentage: percentage.toString(),
+          }))}
+          showIcon={true}
+        />
+      </div>
+
+      {/* ...bỏ Communication Preferences... */}
+
+      {/* ...bỏ Remarketing Insights... */}
     </div>
   );
 };
