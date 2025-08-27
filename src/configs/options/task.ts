@@ -1,3 +1,4 @@
+import type { IOptionTasks } from '@/types/localization/task';
 import { TaskPriorityEnum, TaskStatusEnum, TaskTypeEnum } from '@/generated/graphql';
 
 export const optionsTaskPriority = [
@@ -46,5 +47,118 @@ export const optionsTaskStatusProgress = [
     value: TaskStatusEnum.DONE,
     bgColor: 'bg-green-50',
     color: 'text-green-500',
+  },
+];
+
+export const optionTasks: IOptionTasks[] = [
+  {
+    label: 'Công việc cần ưu tiên',
+    desc: 'Phân tích độ ưu tiên và thời hạn',
+    key: 'priorityTaskAnalysis',
+    icon: 'IconTarget',
+    gradientTo: 'orange',
+    gradientForm: 'red',
+    border: 'red',
+    color: 'red',
+    options: [
+      {
+        label: 'Quá hạn',
+        desc: '_ leads, _ khách hàng',
+        key: 'overdue.total',
+        arrDynamic: ['overdue.lead', 'overdue.customer'],
+        border: 'border-red-100',
+        color: 'text-red-600',
+      },
+
+      {
+        label: 'Hết hạn hôm nay',
+        desc: 'Cần hoàn thành trong ngày hôm nay',
+        key: 'dueToday',
+        border: 'border-orange-100',
+        color: 'text-orange-600',
+      },
+
+      {
+        label: 'Hết hạn ngày mai',
+        desc: 'Cần chuẩn bị và lên kế hoạch',
+        key: 'dueTomorrow',
+        border: 'border-yellow-100',
+        color: 'text-yellow-600',
+      },
+    ],
+  },
+
+  {
+    label: 'Công việc Khách hàng',
+    desc: 'Theo dõi và chăm sóc khách hàng',
+    key: 'customerTaskSummary',
+    icon: 'IconUser',
+    gradientTo: 'indigo',
+    gradientForm: 'blue',
+    border: 'blue',
+    color: 'blue',
+    options: [
+      {
+        label: 'Tổng CV khách hàng',
+        desc: '_ hoàn thành, _ đang xử lý',
+        key: 'total',
+        arrDynamic: ['done', 'inProgress'],
+        border: 'border-blue-100',
+        color: 'text-blue-600',
+      },
+
+      {
+        label: 'KH ưu tiên cao',
+        desc: 'Khách hàng VIP và quan trọng',
+        key: 'vipCustomer',
+        border: 'border-purple-100',
+        color: 'text-purple-600',
+      },
+
+      {
+        label: 'Follow-up cần làm',
+        desc: 'Chăm sóc và theo dõi khách hàng',
+        key: 'followUp',
+        border: 'border-green-100',
+        color: 'text-green-600',
+      },
+    ],
+  },
+
+  {
+    label: 'Công việc Leads',
+    desc: 'Chuyển đổi khách hàng tiềm năng',
+    key: 'leadTaskSummary',
+    icon: 'IconUsers',
+    gradientTo: 'cyan',
+    gradientForm: 'teal',
+    border: 'teal',
+    color: 'teal',
+    options: [
+      {
+        label: 'Tổng CV leads',
+        desc: '_ hoàn thành, _ đang xử lý',
+        key: 'total',
+        arrDynamic: ['done', 'inProgress'],
+        border: 'border-teal-100',
+        color: 'text-teal-600',
+      },
+
+      {
+        label: 'Leads nóng',
+        desc: 'Cần xử lý ngay để chuyển đổi',
+        key: 'hot',
+        border: 'border-orange-100',
+        color: 'text-orange-600',
+      },
+
+      {
+        label: 'Tư vấn & Demo',
+        desc: 'Hẹn demo và tư vấn sản phẩm',
+        key: 'demo',
+        border: 'border-blue-100',
+        color: 'text-blue-600',
+      },
+    ],
   },
 ];

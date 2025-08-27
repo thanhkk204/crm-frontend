@@ -24,6 +24,7 @@ const formColor: Record<Exclude<IconWapperProps['color'], undefined>, string> = 
   yellow: 'from-yellow-50',
   cyan: 'from-cyan-50',
   red: 'from-red-50',
+  teal: 'from-teal-50',
 };
 
 const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, revenue = 0, title, color, lastMonth }) => {

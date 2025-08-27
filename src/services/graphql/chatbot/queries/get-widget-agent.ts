@@ -16,6 +16,7 @@ export const GET_WIDGET_AGENT = gql`
       openingMessageBlocknote
       openingMessageMarkdown
       openingQuestions
+      isWidgetEnabled
     }
   }
 `;
