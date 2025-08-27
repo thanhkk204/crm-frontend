@@ -25,6 +25,7 @@ import {
 import { diffObjects } from '@/utils/clients/functions';
 import { validateLeadSchema } from '@/validations/lead-schema';
 import { useFormik } from 'formik';
+import { omit } from 'lodash-es';
 import { useEffect, useId } from 'react';
 import { toast } from 'sonner';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
@@ -71,9 +72,10 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
           id: lead?.id,
           ...(diffObjects(lead, newValues)),
         };
+
         updateLead({
           variables: {
-            input: dataUpdate,
+            input: omit(dataUpdate, ['company', 'facebook', 'website', 'linkedin', 'sourceDetail']) as any,
           },
           onCompleted: () => {
             toast.success('Cập nhật lead thành công!');
@@ -186,6 +188,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   label="Công ty"
                   placeholder="Nhập tên công ty"
                   formik={formik}
+                  readOnly={!!lead}
                 />
                 <InputField
                   name="jobTitle"
@@ -212,6 +215,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   label="Website"
                   placeholder="https://domain.com"
                   formik={formik}
+                  readOnly={!!lead}
                 />
                 <InputField
                   name="address"
@@ -235,6 +239,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   label="Chi tiết nguồn"
                   placeholder="Landing page cụ thể, campaign..."
                   formik={formik}
+                  readOnly={!!lead}
                 />
                 <SelectScrollCity
                   name="provinceId"
@@ -303,12 +308,14 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   label="LinkedIn"
                   placeholder="https://linkedin.com/in/username"
                   formik={formik}
+                  readOnly={!!lead}
                 />
                 <InputField
                   name="facebook"
                   label="Facebook"
                   placeholder="https://facebook.com/username"
                   formik={formik}
+                  readOnly={!!lead}
                 />
                 <SelectField
                   name="preferredContactMethod"

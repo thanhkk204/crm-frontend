@@ -13,12 +13,14 @@ import { Progress } from '@/components/shadcn-ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
-import { optionsTaskPriority, optionsTaskStatusNew, optionsTaskStatusProgress, optionsTaskType } from '@/configs/options/task';
-import { OrderByDirection, useFindManyTasksQuery, useGetTaskClassificationDtoQuery, useGetTaskOverviewQuery } from '@/generated/graphql';
+import { optionsTaskPriority, optionsTaskStatusNew, optionsTaskStatusProgress, optionsTaskType, optionTasks } from '@/configs/options/task';
+import { OrderByDirection, useFindManyTasksQuery, useGetDashboardTasksQuery, useGetTaskClassificationDtoQuery, useGetTaskOverviewQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
+import { formatReplaceKey } from '@/utils/join-url';
 import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
+import { get } from 'lodash-es';
 import {
   AlertTriangle,
   Sparkles,
@@ -42,307 +44,13 @@ const WorkManagement = () => {
       },
     },
   });
+  const { data: datatDashboardTasks } = useGetDashboardTasksQuery();
 
   const totalCountPriorities = useMemo(() => {
     return (dataTaskClassification?.getTaskClassificationDto?.priorities ?? [])?.reduce((total, current) => {
       return total + (current?.count ?? 0);
     }, 0);
   }, [dataTaskClassification]);
-
-  const tasks = [
-    {
-      id: '1',
-      title: 'Gọi lead Công ty ABC',
-      description: 'Liên hệ tư vấn gói phần mềm quản lý nhân sự',
-      dueDate: '2025-07-15T10:00:00',
-      priority: 'high',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '1',
-      tags: ['Khẩn cấp', 'VIP'],
-      relatedType: 'lead',
-      relatedId: '1',
-      relatedName: 'Công ty ABC',
-      relatedInfo: { phone: '0987654321' },
-      internalNotes: 'Khách quan tâm đến tính năng chấm công tự động',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-07-01T09:00:00',
-      createdBy: '2',
-      updatedAt: '2025-07-01T09:00:00',
-      history: [],
-    },
-    {
-      id: '2',
-      title: 'Gửi hợp đồng ORD-001',
-      description: 'Gửi hợp đồng phần mềm CRM cho Công ty ABC',
-      dueDate: '2025-07-10T15:00:00',
-      priority: 'medium',
-      status: 'in_progress',
-      progress: 50,
-      assignedTo: '1',
-      tags: ['Hợp đồng'],
-      relatedType: 'order',
-      relatedId: '1',
-      relatedName: 'ORD-001',
-      relatedInfo: { orderNumber: 'ORD-001', orderStatus: 'confirmed' },
-      internalNotes: 'Đã trao đổi với khách về điều khoản thanh toán',
-      progressNotes: [],
-      isAutoCreated: true,
-      autoTrigger: 'order_confirmed',
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-06-28T16:00:00',
-      createdBy: 'system',
-      updatedAt: '2025-07-01T14:00:00',
-      history: [],
-    },
-    {
-      id: '3',
-      title: 'Chăm sóc khách hàng VIP',
-      description: 'Liên hệ chăm sóc và tư vấn sản phẩm mới',
-      dueDate: '2025-07-20T14:00:00',
-      priority: 'high',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '2',
-      tags: ['VIP', 'Chăm sóc'],
-      relatedType: 'customer',
-      relatedId: '1',
-      relatedName: 'Công ty ABC',
-      relatedInfo: { phone: '0987654321' },
-      internalNotes: 'Khách hàng đã mua sản phẩm 6 tháng trước',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-07-01T08:30:00',
-      createdBy: '1',
-      updatedAt: '2025-07-01T08:30:00',
-      history: [],
-    },
-    {
-      id: '4',
-      title: 'Demo sản phẩm cho DEF Technology',
-      description: 'Thực hiện demo tính năng quản lý dự án và báo cáo',
-      dueDate: '2025-07-03T15:00:00',
-      priority: 'high',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '4',
-      tags: ['Demo', 'Tech', 'Hot'],
-      relatedType: 'lead',
-      relatedId: '3',
-      relatedName: 'Công ty DEF Technology',
-      relatedInfo: { phone: '0987654324' },
-      internalNotes: 'Khách yêu cầu demo chi tiết về API integration',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-07-01T10:15:00',
-      createdBy: '1',
-      updatedAt: '2025-07-01T10:15:00',
-      history: [],
-    },
-    {
-      id: '5',
-      title: 'Follow up lead Lê Thị Mai',
-      description: 'Gọi điện follow up sau khi gửi proposal',
-      dueDate: '2025-07-02T09:30:00',
-      priority: 'medium',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '1',
-      tags: ['Follow up', 'SME'],
-      relatedType: 'lead',
-      relatedId: '4',
-      relatedName: 'Lê Thị Mai',
-      relatedInfo: { phone: '0987654325' },
-      internalNotes: 'Đã gửi proposal vào ngày 30/6, cần follow up',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-07-01T11:00:00',
-      createdBy: '3',
-      updatedAt: '2025-07-01T11:00:00',
-      history: [],
-    },
-    {
-      id: '6',
-      title: 'Chuẩn bị hợp đồng GHI Solutions',
-      description: 'Soạn thảo hợp đồng enterprise cho GHI Solutions',
-      dueDate: '2025-07-05T17:00:00',
-      priority: 'high',
-      status: 'in_progress',
-      progress: 30,
-      assignedTo: '6',
-      tags: ['Hợp đồng', 'Enterprise', 'VIP'],
-      relatedType: 'lead',
-      relatedId: '5',
-      relatedName: 'Công ty GHI Solutions',
-      relatedInfo: { phone: '0987654326' },
-      internalNotes: 'Khách yêu cầu customization đặc biệt, cần thỏa thuận thêm',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-06-30T14:00:00',
-      createdBy: '2',
-      updatedAt: '2025-07-01T16:00:00',
-      history: [],
-    },
-    {
-      id: '7',
-      title: 'Technical support cho order ORD-003',
-      description: 'Hỗ trợ setup và training cho DEF Technology',
-      dueDate: '2025-07-08T10:00:00',
-      priority: 'medium',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '7',
-      tags: ['Support', 'Training'],
-      relatedType: 'order',
-      relatedId: '3',
-      relatedName: 'ORD-003',
-      relatedInfo: { orderNumber: 'ORD-003', orderStatus: 'delivered' },
-      internalNotes: 'Khách yêu cầu training cho 20 users',
-      progressNotes: [],
-      isAutoCreated: true,
-      autoTrigger: 'order_delivered',
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-06-29T09:00:00',
-      createdBy: 'system',
-      updatedAt: '2025-06-29T09:00:00',
-      history: [],
-    },
-    {
-      id: '8',
-      title: 'Check-in với MNO Group',
-      description: 'Gọi điện check tình hình sử dụng sản phẩm',
-      dueDate: '2025-07-10T14:00:00',
-      priority: 'low',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '8',
-      tags: ['Check-in', 'Customer Success'],
-      relatedType: 'customer',
-      relatedId: '6',
-      relatedName: 'Công ty MNO Group',
-      relatedInfo: { phone: '0987654329' },
-      internalNotes: 'Khách hàng mới sử dụng 1 tháng, cần check satisfaction',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-07-01T08:00:00',
-      createdBy: '6',
-      updatedAt: '2025-07-01T08:00:00',
-      history: [],
-    },
-    {
-      id: '9',
-      title: 'Tư vấn upgrade cho Startup JKL',
-      description: 'Thuyết trình các gói upgrade và add-ons',
-      dueDate: '2025-07-12T11:00:00',
-      priority: 'medium',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '5',
-      tags: ['Upgrade', 'Upsell'],
-      relatedType: 'customer',
-      relatedId: '5',
-      relatedName: 'Startup JKL',
-      relatedInfo: { phone: '0987654328' },
-      internalNotes: 'Startup đang phát triển nhanh, có nhu cầu mở rộng',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-07-01T13:30:00',
-      createdBy: '2',
-      updatedAt: '2025-07-01T13:30:00',
-      history: [],
-    },
-    {
-      id: '10',
-      title: 'Xử lý complaint từ khách hàng XYZ',
-      description: 'Giải quyết vấn đề về hiệu năng hệ thống',
-      dueDate: '2025-07-02T16:00:00',
-      priority: 'high',
-      status: 'in_progress',
-      progress: 70,
-      assignedTo: '3',
-      tags: ['Urgent', 'Bug Fix', 'Support'],
-      relatedType: 'customer',
-      relatedId: '2',
-      relatedName: 'Công ty XYZ',
-      relatedInfo: { phone: '0987654323' },
-      internalNotes: 'Đã identify root cause, đang implement fix',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-06-30T18:00:00',
-      createdBy: '8',
-      updatedAt: '2025-07-01T15:00:00',
-      history: [],
-    },
-    {
-      id: '11',
-      title: 'Báo giá cho Doanh nghiệp PQR',
-      description: 'Chuẩn bị báo giá chi tiết cho gói Standard',
-      dueDate: '2025-07-04T12:00:00',
-      priority: 'medium',
-      status: 'completed',
-      progress: 100,
-      assignedTo: '2',
-      tags: ['Báo giá', 'Standard'],
-      relatedType: 'lead',
-      relatedId: '7',
-      relatedName: 'Doanh nghiệp PQR',
-      relatedInfo: { phone: '0987654330' },
-      internalNotes: 'Đã gửi báo giá và đang chờ phản hồi',
-      progressNotes: [],
-      isAutoCreated: false,
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-06-28T10:00:00',
-      createdBy: '1',
-      updatedAt: '2025-07-01T09:00:00',
-      completedAt: '2025-07-01T09:00:00',
-      history: [],
-    },
-    {
-      id: '12',
-      title: 'Onboarding Tập đoàn STU',
-      description: 'Hướng dẫn setup và training cho enterprise customer',
-      dueDate: '2025-07-15T09:00:00',
-      priority: 'high',
-      status: 'pending',
-      progress: 0,
-      assignedTo: '8',
-      tags: ['Onboarding', 'Enterprise', 'Training'],
-      relatedType: 'customer',
-      relatedId: '8',
-      relatedName: 'Tập đoàn STU',
-      relatedInfo: { phone: '0987654331' },
-      internalNotes: 'Enterprise customer với 500+ users, cần plan cẩn thận',
-      progressNotes: [],
-      isAutoCreated: true,
-      autoTrigger: 'enterprise_signup',
-      reminders: [],
-      customReminders: [],
-      createdAt: '2025-06-30T20:00:00',
-      createdBy: 'system',
-      updatedAt: '2025-06-30T20:00:00',
-      history: [],
-    },
-  ];
 
   return (
     <div>
@@ -491,195 +199,53 @@ const WorkManagement = () => {
 
               {/* Detailed Priority Insights */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {/* Priority Tasks Analysis */}
-                <CardUI gradientForm="red" gradientTo="orange" border="red" rounded="lg" shadow="md" className="p-6">
-                  <TextWithIcon
-                    color="red"
-                    icon="IconTarget"
-                    title="Phân tích độ ưu tiên và thời hạn"
-                    description="Phân tích thông minh từ dữ liệu công việc"
-                    classNameTitle="text-base font-bold"
-                    className="mb-4"
-                  />
+                {optionTasks?.map((task) => {
+                  const values = get(datatDashboardTasks?.getDashboardTasks, task?.key);
+                  return (
+                    <CardUI
+                      key={task?.key}
+                      gradientForm={task?.gradientForm}
+                      gradientTo={task?.gradientTo}
+                      border={task?.border}
+                      rounded="lg"
+                      shadow="md"
+                      className="p-6"
+                    >
+                      <TextWithIcon
+                        color={task?.color}
+                        icon={task?.icon}
+                        title={task?.label}
+                        description={task?.desc}
+                        classNameTitle="text-base font-bold"
+                        className="mb-4"
+                      />
 
-                  <div className="space-y-3">
-                    <div className="bg-white rounded-lg p-4 border border-red-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Quá hạn</span>
-                        <span className="text-lg font-bold text-red-600">
-                          {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed').length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed' && t.relatedType === 'lead').length}
-                        {' '}
-                        leads,
-                        {' '}
-                        {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed' && t.relatedType === 'customer').length}
-                        {' '}
-                        khách hàng
-                      </div>
-                    </div>
+                      <div className="space-y-3">
+                        {task?.options?.map((opt, index) => {
+                          const key = `${index}`;
+                          const value = get(values, opt?.key);
+                          const arrDynamic = (opt?.arrDynamic ?? []);
+                          const isDynamic = arrDynamic?.length > 0;
+                          const desc = isDynamic ? formatReplaceKey(opt?.desc ?? '', ...(arrDynamic?.map(key => get(values, key)))) : opt?.desc;
 
-                    <div className="bg-white rounded-lg p-4 border border-orange-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Hết hạn hôm nay</span>
-                        <span className="text-lg font-bold text-orange-600">
-                          {tasks.filter((t) => {
-                            const taskDate = new Date(t.dueDate).toDateString();
-                            const today = new Date().toDateString();
-                            return taskDate === today && t.status !== 'completed';
-                          }).length}
-                        </span>
+                          return (
+                            <div key={key} className={cn('bg-white rounded-lg p-4 border', opt?.border)}>
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-medium text-gray-700">{opt?.label}</span>
+                                <span className={cn('text-lg font-bold', opt?.color)}>
+                                  {numberMoneyVND(value ?? 0)}
+                                </span>
+                              </div>
+                              <div className="text-xs text-gray-500">
+                                {desc}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
-                      <div className="text-xs text-gray-500">
-                        Cần hoàn thành trong ngày hôm nay
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-lg p-4 border border-yellow-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Hết hạn ngày mai</span>
-                        <span className="text-lg font-bold text-yellow-600">
-                          {tasks.filter((t) => {
-                            const taskDate = new Date(t.dueDate).toDateString();
-                            const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toDateString();
-                            return taskDate === tomorrow && t.status !== 'completed';
-                          }).length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Cần chuẩn bị và lên kế hoạch
-                      </div>
-                    </div>
-                  </div>
-                </CardUI>
-
-                <CardUI gradientForm="blue" gradientTo="indigo" border="blue" rounded="lg" shadow="md" className="p-6">
-                  <TextWithIcon
-                    color="blue"
-                    icon="IconUser"
-                    title="Công việc Khách hàng"
-                    description="Theo dõi và chăm sóc khách hàng"
-                    classNameTitle="text-base font-bold"
-                    className="mb-4"
-                  />
-
-                  <div className="space-y-3">
-                    <div className="bg-white rounded-lg p-4 border border-red-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Quá hạn</span>
-                        <span className="text-lg font-bold text-red-600">
-                          {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed').length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed' && t.relatedType === 'lead').length}
-                        {' '}
-                        leads,
-                        {' '}
-                        {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed' && t.relatedType === 'customer').length}
-                        {' '}
-                        khách hàng
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-lg p-4 border border-orange-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Hết hạn hôm nay</span>
-                        <span className="text-lg font-bold text-orange-600">
-                          {tasks.filter((t) => {
-                            const taskDate = new Date(t.dueDate).toDateString();
-                            const today = new Date().toDateString();
-                            return taskDate === today && t.status !== 'completed';
-                          }).length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Cần hoàn thành trong ngày hôm nay
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-lg p-4 border border-yellow-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Hết hạn ngày mai</span>
-                        <span className="text-lg font-bold text-yellow-600">
-                          {tasks.filter((t) => {
-                            const taskDate = new Date(t.dueDate).toDateString();
-                            const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toDateString();
-                            return taskDate === tomorrow && t.status !== 'completed';
-                          }).length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Cần chuẩn bị và lên kế hoạch
-                      </div>
-                    </div>
-                  </div>
-                </CardUI>
-
-                <CardUI gradientForm="teal" gradientTo="cyan" border="teal" rounded="lg" shadow="md" className="p-6">
-                  <TextWithIcon
-                    color="red"
-                    icon="IconTarget"
-                    title="Phân tích độ ưu tiên và thời hạn"
-                    description="Phân tích thông minh từ dữ liệu công việc"
-                    classNameTitle="text-base font-bold"
-                    className="mb-4"
-                  />
-
-                  <div className="space-y-3">
-                    <div className="bg-white rounded-lg p-4 border border-red-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Quá hạn</span>
-                        <span className="text-lg font-bold text-red-600">
-                          {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed').length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed' && t.relatedType === 'lead').length}
-                        {' '}
-                        leads,
-                        {' '}
-                        {tasks.filter(t => new Date(t.dueDate) < new Date() && t.status !== 'completed' && t.relatedType === 'customer').length}
-                        {' '}
-                        khách hàng
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-lg p-4 border border-orange-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Hết hạn hôm nay</span>
-                        <span className="text-lg font-bold text-orange-600">
-                          {tasks.filter((t) => {
-                            const taskDate = new Date(t.dueDate).toDateString();
-                            const today = new Date().toDateString();
-                            return taskDate === today && t.status !== 'completed';
-                          }).length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Cần hoàn thành trong ngày hôm nay
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-lg p-4 border border-yellow-100">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-gray-700">Hết hạn ngày mai</span>
-                        <span className="text-lg font-bold text-yellow-600">
-                          {tasks.filter((t) => {
-                            const taskDate = new Date(t.dueDate).toDateString();
-                            const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toDateString();
-                            return taskDate === tomorrow && t.status !== 'completed';
-                          }).length}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        Cần chuẩn bị và lên kế hoạch
-                      </div>
-                    </div>
-                  </div>
-                </CardUI>
+                    </CardUI>
+                  );
+                })}
               </div>
 
               {/* Charts Section */}

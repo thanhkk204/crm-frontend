@@ -16,6 +16,7 @@ const colorStyle: Record<Exclude<MetricCardProps['color'], undefined>, string> =
   gray: 'bg-gray-500',
   red: 'bg-red-500',
   yellow: 'bg-yellow-500',
+  teal: 'bg-teal-500',
 };
 
 const ProgressBar: FC<ProgressBarProps> = ({ color, value, disabled, className }) => {

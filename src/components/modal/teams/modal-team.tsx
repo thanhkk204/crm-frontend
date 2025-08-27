@@ -9,11 +9,19 @@ import { useCreateOneTeamMutation, useUpdateOneTeamMutation } from '@/generated/
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalTeamProps = {
   onReload?: () => void;
   team?: Team;
 } & IModalDefaultProps;
+
+const validateSchemaTeam = z.object({
+  name: z.string({
+    required_error: 'Vui lòng nhập tên đội nhóm',
+  }),
+});
 
 const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
   const formId = useId();
@@ -29,6 +37,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
       departmentId: '',
       teamLeaderId: '',
     },
+    validationSchema: toFormikValidationSchema(validateSchemaTeam),
     onSubmit: (values, { resetForm }) => {
       const onCompleted = (isUpdate: boolean) => {
         onClose?.();
@@ -60,7 +69,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
   const handleClose = useCallback(() => {
     onClose?.();
     formik?.resetForm();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
 
   useEffect(() => {
@@ -72,7 +81,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
         teamLeaderId: team.teamLeadId ?? '',
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [team, open]);
 
   return (

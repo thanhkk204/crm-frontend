@@ -19,6 +19,7 @@ export const iconWapperVariants = cva(
         gray: 'bg-gray-100 text-gray-600',
         cyan: 'bg-cyan-100 text-cyan-600',
         red: 'bg-red-100 text-red-600',
+        teal: 'bg-teal-100 text-teal-600',
       },
       rounded: {
         lg: 'rounded-lg',
