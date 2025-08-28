@@ -3,6 +3,7 @@ import type { Product } from '@/generated/graphql';
 import { CardProduct } from '@/components/core-ui/card-product';
 import EmtyCard from '@/components/core-ui/emty-card';
 import TitleWithDescription from '@/components/design/title-with-description';
+import ModalAddPackage from '@/components/modal/packages/modal-add-package';
 import ModalProducts from '@/components/modal/products/modal-products';
 import { Button } from '@/components/shadcn-ui/button';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
@@ -10,13 +11,22 @@ import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useDeleteProductMutation, useFindManyProductQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { IconDownload, IconPlus } from '@tabler/icons-react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
 
 const CompanyProduct = () => {
   const [deleteProduct] = useDeleteProductMutation();
   const { showConfirmModal } = useConfirmModal();
   const { handleForm, isOpen, onClose, values } = useInitModal<Product | undefined>(undefined);
+  const [isAddPackageModalOpen, setIsAddPackageModalOpen] = useState(false);
+
+  const handleOpenAddPackageModal = () => {
+    setIsAddPackageModalOpen(true);
+  };
+
+  const handleCloseAddPackageModal = () => {
+    setIsAddPackageModalOpen(false);
+  };
 
   const { data, refetch, loading } = useFindManyProductQuery({
     variables: {
@@ -59,6 +69,11 @@ const CompanyProduct = () => {
             <IconPlus size={16} />
             Thêm sản phẩm
           </Button>
+
+          <Button onClick={handleOpenAddPackageModal}>
+            <IconPlus size={16} />
+            Thêm gói
+          </Button>
         </div>
       </TitleWithDescription>
 
@@ -99,6 +114,10 @@ const CompanyProduct = () => {
         onClose={onClose}
         product={values}
         handleRefetch={refetch}
+      />
+      <ModalAddPackage
+        open={isAddPackageModalOpen}
+        onClose={handleCloseAddPackageModal}
       />
     </>
   );
