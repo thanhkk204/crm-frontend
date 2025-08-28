@@ -1,20 +1,25 @@
 // Modal chi tiết task: Demo sản phẩm cho DEF Technology
 'use client';
 
+import type { Task } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import EmtyCard from '@/components/core-ui/emty-card';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import WapperField from '@/components/custom-fields/wapper-field';
 import TextTitle from '@/components/design/text-title';
-import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import { Progress } from '@/components/shadcn-ui/progress';
 import { TabItem, Tabs } from '@/components/ui/tabs';
-import { useState } from 'react';
+import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
+import { formatDate, isBeforeDate } from '@/utils/date/date';
+import { joinFullName } from '@/utils/functions';
+import { useMemo, useState } from 'react';
 
-type ModalTaskDEFProps = {} & IModalDefaultProps;
+type ModalTaskDEFProps = {
+  workData?: Task;
+} & IModalDefaultProps;
 
 const TAB_TECH = {
   overview: 'overview',
@@ -42,9 +47,15 @@ const ARRAY_TAG_DEF = [
   },
 ];
 
-const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
+const ModalTaskDEFTechnology = ({ open, onClose, workData }: ModalTaskDEFProps) => {
   const [tab, setTab] = useState(TAB_TECH.overview);
   const [progress] = useState(0);
+  const isDue = useMemo(() => workData?.dueAt ? isBeforeDate(workData?.dueAt, new Date()) : false, [workData]);
+  const currentStatus = useMemo(() => optionsTaskStatus?.find(item => item?.value === workData?.status), [workData]);
+  const currentPriority = useMemo(() => optionsTaskPriority?.find(item => item?.value === workData?.priority), [workData]);
+  const roleName = workData?.assignee?.roles?.[0]?.label;
+
+  const tags = ['Demo', 'Tech', 'Hot'];
   const task = {
     title: 'Demo sản phẩm cho DEF Technology',
     description: 'Thực hiện demo tính năng quản lý dự án và báo cáo',
@@ -66,7 +77,7 @@ const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent size="4xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-semibold">{task.title}</DialogTitle>
+          <DialogTitle className="text-2xl font-semibold">{workData?.title}</DialogTitle>
         </DialogHeader>
 
         {/* Tabs giả lập */}
@@ -90,20 +101,14 @@ const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <BadgeUrgent
-                  variant="outline"
-                  color="gray"
+                  color={currentStatus?.color as any}
                   disableHover
                 >
-                  {task.status}
+                  {currentStatus?.label}
                 </BadgeUrgent>
-                {task.overdue && (
-                  <BadgeUrgent
-                    color="red"
-                    disableHover
-                  >
-                    Quá hạn
-                  </BadgeUrgent>
-                )}
+
+                {isDue && <BadgeUrgent variant="solid" className="w-fit">Quá hạn</BadgeUrgent>}
+
                 <Button
                   variant="default"
                   size="sm"
@@ -123,40 +128,40 @@ const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
               <div className="grid grid-cols-2 gap-6 mb-4">
                 <div className="space-y-6">
                   <WapperField label="Tiêu đề">
-                    <div className="text-sm font-semibold">{task.title}</div>
+                    <div className="text-sm font-semibold">{workData?.title}</div>
                   </WapperField>
 
                   <WapperField label="Mô tả">
-                    <div className="text-sm text-gray-500">{task.description}</div>
+                    <div className="text-sm text-gray-500">{workData?.bodyV2?.markdown || '-'}</div>
                   </WapperField>
 
                   <WapperField label="Thời hạn">
                     <div className="flex items-center gap-3">
-                      <div className="text-sm text-gray-500">{task.deadline}</div>
-                      {task.overdue && <Badge variant="destructive" className="w-fit">Quá hạn</Badge>}
+                      <div className="text-sm text-gray-500">{workData?.dueAt ? formatDate(workData?.dueAt, 'dd/MM/yyyy HH:mm:ss') : '-'}</div>
+                      {isDue && <BadgeUrgent variant="solid" className="w-fit">Quá hạn</BadgeUrgent>}
                     </div>
                   </WapperField>
 
                   <WapperField label="Ưu tiên">
                     <BadgeUrgent
-                      color="red"
+                      color={currentPriority?.color as any}
                       className="w-fit"
                     >
-                      {task.priority}
+                      {currentPriority?.label}
                     </BadgeUrgent>
                   </WapperField>
                 </div>
                 <div className="space-y-6">
                   <WapperField label="Người phụ trách">
                     <div className="text-sm font-semibold">
-                      {' '}
-                      {task.assignee}
-                      {' '}
-                      <span className="text-xs text-gray-400">
-                        (
-                        {task.assigneeRole}
-                        )
-                      </span>
+                      {workData?.assignee ? joinFullName(workData?.assignee) : '-'}
+                      {roleName && (
+                        <span className="text-xs text-gray-400">
+                          (
+                          {roleName}
+                          )
+                        </span>
+                      )}
                     </div>
                   </WapperField>
 
@@ -177,7 +182,7 @@ const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
 
                   <WapperField label="Nhãn">
                     <div className="flex gap-2">
-                      {task.tags.map(tag => (
+                      {tags.map(tag => (
                         <BadgeUrgent
                           key={tag}
                           variant="outline"
@@ -192,13 +197,13 @@ const ModalTaskDEFTechnology = ({ open, onClose }: ModalTaskDEFProps) => {
 
                   <WapperField label="Tạo lúc">
                     <div className="text-sm text-gray-500">
-                      {task.createdAt}
+                      {workData?.createdAt ? formatDate(workData?.createdAt, 'dd/MM/yyyy HH:mm:ss') : '-'}
                     </div>
                   </WapperField>
                 </div>
 
                 <WapperField label="Ghi chú nội bộ" classWapper="col-span-2">
-                  <div className="bg-yellow-50 border border-yellow-200 rounded px-3 py-2 text-sm text-yellow-800">{task.note}</div>
+                  <div className="bg-yellow-50 border border-yellow-200 rounded px-3 py-2 text-sm text-yellow-800">{workData?.note || 'Chưa có ghi chú nào'}</div>
                 </WapperField>
               </div>
             </div>

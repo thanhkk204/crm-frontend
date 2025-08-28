@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 import type { View } from '@/generated/graphql';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
@@ -194,24 +195,24 @@ const WorkListKanban: FC<SalesActivitiesKanbanProps> = ({ leads, objectMetadataI
               >
                 {ids.length > 0
                   ? (
-                      ids.map((itemId) => {
-                        const item = items?.get(itemId);
-                        return (
-                          <KanbanSalesActivities
-                            key={itemId}
-                            item={item}
-                            visibleFields={visibleFields}
-                            objectMetadataItem={objectMetadataItem}
-                            containerId={opt.value}
-                          />
-                        );
-                      })
-                    )
+                    ids.map((itemId) => {
+                      const item = items?.get(itemId);
+                      return (
+                        <KanbanSalesActivities
+                          key={itemId}
+                          item={item}
+                          visibleFields={visibleFields}
+                          objectMetadataItem={objectMetadataItem}
+                          containerId={opt.value}
+                        />
+                      );
+                    })
+                  )
                   : (
-                      <div className="min-h-[40px] px-2 py-2 text-gray-400 text-sm italic opacity-50">
-                        Kéo vào đây
-                      </div>
-                    )}
+                    <div className="min-h-[40px] px-2 py-2 text-gray-400 text-sm italic opacity-50">
+                      Kéo vào đây
+                    </div>
+                  )}
               </SortableContext>
             </KanbanSalesActivitiesWrapper>
           );

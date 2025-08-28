@@ -1,12 +1,15 @@
 import type { TaskCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
+import type { ZodError } from 'zod';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
+import SelectScrollCustomer from '@/components/selects-scroll/select-scroll-customer';
 import SelectScrollLead from '@/components/selects-scroll/select-scroll-lead';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
+import SelectScrollOrder from '@/components/selects-scroll/select-scroll-order';
 import { Button } from '@/components/shadcn-ui/button';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { Steps } from '@/components/ui/steps';
@@ -16,11 +19,54 @@ import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { useFormik } from 'formik';
 import { useEffect, useId, useState } from 'react';
 import { toast } from 'sonner';
+import { z } from 'zod';
 
 type ModalWorkManagementProps = {
   reset?: () => void;
   data?: any;
 } & IModalDefaultProps;
+
+const validateSchemaTaskStep1 = z.object({
+  title: z.string().min(1, {
+    message: 'Vui lòng nhập tên công việc',
+  }),
+  bodyV2: z.object({
+    markdown: z.string().min(1, {
+      message: 'Vui lòng nhập mô tả',
+    }),
+  }),
+});
+
+const validateSchemaTaskStep2 = z.object({
+  type: z.string().min(1, {
+    message: 'Vui lòng chọn loại',
+  }),
+  assigneeId: z.string().min(1, { message: 'Vui lòng chọn người phụ trách' }),
+  modelId: z.string().min(1, {
+    message: 'Vui lòng chọn',
+  }),
+});
+
+const arrSchema = [validateSchemaTaskStep1, validateSchemaTaskStep2];
+
+function zodErrorToFormik<T>(error: ZodError<T>) {
+  const errors: Record<string, string> = {};
+  error.issues.forEach((issue) => {
+    if (issue.path.length > 0) {
+      const field = issue.path.join('.');
+      errors[field] = issue.message;
+    }
+  });
+  return errors;
+}
+
+const initialTouched = {
+  title: true,
+  bodyV2: true,
+  type: true,
+  assigneeId: true,
+  modelId: true,
+};
 
 const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, reset, data }) => {
   const formId = useId();
@@ -35,7 +81,10 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
       title: '',
       assigneeId: '',
       bodyV2: { blocknote: '', markdown: '' },
+      type: TaskTypeEnum.LEAD,
+      modelId: '',
     },
+    initialTouched,
     onSubmit: (values, { resetForm }) => {
       const callBack = () => {
         resetForm();
@@ -78,7 +127,16 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
 
   const handleNext = () => {
     if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
+      const schema = arrSchema?.[currentStep];
+      const validate = schema?.safeParse(formik?.values);
+      if (schema && !!validate?.error) {
+        formik?.setErrors(zodErrorToFormik(validate?.error as any));
+        return;
+      }
+
+      if (validate?.success) {
+        setCurrentStep(currentStep + 1);
+      }
     } else {
       formik.submitForm();
     }
@@ -123,14 +181,13 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
             <TextAreaField
               label="Mô tả"
               placeholder="Nhập mô tả chi tiết công việc (tối đa 1000 ký tự)"
-              name="bodyV2.blocknote"
+              name="bodyV2.markdown"
               required
               formik={formik}
             />
 
             <DatePickerV2Field
               label="Ngày đến hạn"
-              required
               placeholder="Chọn ngày đến hạn"
               selected={formik?.values?.dueAt ? new Date(formik?.values?.dueAt) : undefined}
               onSelect={(date) => {
@@ -164,6 +221,22 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
 
             {(formik?.values as any)?.type === TaskTypeEnum?.LEAD && (
               <SelectScrollLead
+                name="modelId"
+                required
+                formik={formik}
+              />
+            )}
+
+            {(formik?.values as any)?.type === TaskTypeEnum?.ORDER && (
+              <SelectScrollOrder
+                name="modelId"
+                required
+                formik={formik}
+              />
+            )}
+
+            {(formik?.values as any)?.type === TaskTypeEnum?.CUSTOMER && (
+              <SelectScrollCustomer
                 name="modelId"
                 required
                 formik={formik}

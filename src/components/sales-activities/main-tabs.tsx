@@ -200,6 +200,9 @@ const MainTabs = ({ activeTab: externalActiveTab, onTabChange }: MainTabsProps =
                             status: newValue as any,
                           },
                         },
+                        onCompleted: () => {
+                          refetch();
+                        },
                       });
                     }}
                   />
