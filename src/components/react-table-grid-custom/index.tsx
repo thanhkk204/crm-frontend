@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 import type {
   JSX,
@@ -73,9 +74,9 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     () =>
       !hiddenPagination
         ? calculatorTotalPage({
-            total,
-            limit,
-          })
+          total,
+          limit,
+        })
         : 0,
     [limit, total, hiddenPagination],
   );
@@ -250,11 +251,11 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
               {paginationText
                 ? paginationText({ ...toInPagination, total })
                 : total
-                  ? t('partial.pagination' as any, {
-                      from: toInPagination?.from ?? 0,
-                      to: toInPagination?.to ?? 0,
-                      total,
-                    })
+                  ? t('' as any, {
+                    from: toInPagination?.from ?? 0,
+                    to: toInPagination?.to ?? 0,
+                    total,
+                  })
                   : '...'}
             </div>
           )}
