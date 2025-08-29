@@ -362,7 +362,7 @@ const WorkManagement = () => {
                           <RecentTask
                             key={task?.id ?? ''}
                             title={task?.title ?? ''}
-                            description={task?.bodyV2?.markdown ?? ''}
+                            description={task?.body ?? ''}
                             dueDate={task?.dueAt ?? undefined}
                             assigneeName={joinFullName(task?.assignee)}
                             priority={task?.priority}

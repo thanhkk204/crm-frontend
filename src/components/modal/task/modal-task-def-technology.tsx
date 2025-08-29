@@ -8,11 +8,13 @@ import EmtyCard from '@/components/core-ui/emty-card';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import WapperField from '@/components/custom-fields/wapper-field';
 import TextTitle from '@/components/design/text-title';
+import TitleWithDescription from '@/components/design/title-with-description';
 import { Button } from '@/components/shadcn-ui/button';
 import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import { Progress } from '@/components/shadcn-ui/progress';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
+import { getValueTask } from '@/utils/clients/get-value-task';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
 import { useMemo, useState } from 'react';
@@ -54,24 +56,9 @@ const ModalTaskDEFTechnology = ({ open, onClose, workData }: ModalTaskDEFProps) 
   const currentStatus = useMemo(() => optionsTaskStatus?.find(item => item?.value === workData?.status), [workData]);
   const currentPriority = useMemo(() => optionsTaskPriority?.find(item => item?.value === workData?.priority), [workData]);
   const roleName = workData?.assignee?.roles?.[0]?.label;
+  const { title, description } = getValueTask(workData ?? {});
 
   const tags = ['Demo', 'Tech', 'Hot'];
-  const task = {
-    title: 'Demo sản phẩm cho DEF Technology',
-    description: 'Thực hiện demo tính năng quản lý dự án và báo cáo',
-    status: 'Chưa làm',
-    overdue: true,
-    deadline: '15:00:00 3/7/2025',
-    priority: 'Cao',
-    assignee: 'Phạm Thị Dung',
-    assigneeRole: 'Sales',
-    related: 'Công ty DEF Technology',
-    relatedType: 'Lead',
-    phone: '0987654324',
-    tags: ['Demo', 'Tech', 'Hot'],
-    createdAt: '10:15:00 1/7/2025',
-    note: 'Khách yêu cầu demo chi tiết về API integration',
-  };
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -132,7 +119,7 @@ const ModalTaskDEFTechnology = ({ open, onClose, workData }: ModalTaskDEFProps) 
                   </WapperField>
 
                   <WapperField label="Mô tả">
-                    <div className="text-sm text-gray-500">{workData?.bodyV2?.markdown || '-'}</div>
+                    <div className="text-sm text-gray-500">{workData?.body || '-'}</div>
                   </WapperField>
 
                   <WapperField label="Thời hạn">
@@ -166,18 +153,11 @@ const ModalTaskDEFTechnology = ({ open, onClose, workData }: ModalTaskDEFProps) 
                   </WapperField>
 
                   <WapperField label="Liên quan">
-                    <div className="text-sm font-semibold space-y-1">
-                      <div>
-                        {task.related}
-                        {' '}
-                        <span className="text-xs text-gray-400">
-                          (
-                          {task.relatedType}
-                          )
-                        </span>
-                      </div>
-                      <span className="text-xs text-gray-500 block">{task.phone}</span>
-                    </div>
+                    <TitleWithDescription
+                      title={title}
+                      classNameTitle="text-sm font-medium"
+                      description={description}
+                    />
                   </WapperField>
 
                   <WapperField label="Nhãn">

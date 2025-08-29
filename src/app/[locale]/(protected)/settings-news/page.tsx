@@ -1,5 +1,7 @@
+'use client';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import { useActiveTabProvider } from '@/contexts/active-tab-provider';
 import ChatbotSetupPage from './components/chatbot-setup-page';
 import CompanyPage from './components/company-page';
 import HistoryPage from './components/history-page';
@@ -9,13 +11,19 @@ import SampleDataPage from './components/sample-data-page';
 import UiPage from './components/ui-page';
 
 const SettingsNews = () => {
+  const { tab, handleTab } = useActiveTabProvider();
+
   return (
     <TitleWithDescription
       title="Cài đặt hệ thống"
       description="Quản lý cấu hình và bảo mật hệ thống CRM"
       headingLevel="h1"
     >
-      <Tabs className="mt-5 [&>div[role=tabpanel]]:mt-6" defaultValue="company">
+      <Tabs
+        value={tab}
+        onValueChange={handleTab}
+        className="mt-5 [&>div[role=tabpanel]]:mt-6"
+      >
         <TabsList className="[&>div]:px-3 w-full [&>*]:w-full">
           <TabsTrigger value="company">Công ty</TabsTrigger>
           {/* <TabsTrigger value="user">Người dùng</TabsTrigger> */}

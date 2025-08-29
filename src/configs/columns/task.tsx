@@ -9,6 +9,7 @@ import ActionEdit from '@/components/table-actions/action-edit';
 import ActionEye from '@/components/table-actions/action-eye';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import AvatarChip from '@/components/ui/avatar-chip';
+import { getValueTask } from '@/utils/clients/get-value-task';
 import { cn } from '@/utils/cn';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
@@ -24,12 +25,12 @@ export const columnTableTask = ({
       name: 'Công việc',
       key: 'name',
       width: 300,
-      renderCell: ({ row: { node: { title, bodyV2 } } }) => {
+      renderCell: ({ row: { node: { title, body } } }) => {
         return (
           <TitleWithDescription
             classNameTitle="text-sm"
             title={title}
-            description={bodyV2?.markdown ?? '-'}
+            description={body ?? '-'}
           />
         );
       },
@@ -55,8 +56,15 @@ export const columnTableTask = ({
     {
       name: 'Liên quan',
       key: 'type222',
-      renderCell: () => {
-        return <span>-</span>;
+      renderCell: ({ row: { node } }) => {
+        const { title, description } = getValueTask(node);
+        return (
+          <TitleWithDescription
+            title={title}
+            classNameTitle="text-sm"
+            description={description}
+          />
+        );
       },
     },
 
@@ -64,9 +72,10 @@ export const columnTableTask = ({
       name: 'Người phụ trách',
       key: 'assignee',
       renderCell: ({ row: { node: { assignee } } }) => {
+        const fullName = joinFullName(assignee);
         return (
           <div>
-            <AvatarChip name={joinFullName(assignee)} />
+            {fullName ? <AvatarChip name={joinFullName(assignee)} /> : '-'}
           </div>
         );
       },

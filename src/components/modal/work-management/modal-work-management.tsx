@@ -1,4 +1,4 @@
-import type { TaskCreateInput } from '@/generated/graphql';
+import type { CreateTaskInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import type { ZodError } from 'zod';
@@ -14,7 +14,7 @@ import { Button } from '@/components/shadcn-ui/button';
 import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { Steps } from '@/components/ui/steps';
 import { optionsTaskPriority, optionsTaskType } from '@/configs/options/task';
-import { TaskTypeEnum, useCreateTaskMutation } from '@/generated/graphql';
+import { TaskType, TaskTypeEnum, useCreateTaskMutation } from '@/generated/graphql';
 import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { useFormik } from 'formik';
 import { useEffect, useId, useState } from 'react';
@@ -30,10 +30,8 @@ const validateSchemaTaskStep1 = z.object({
   title: z.string().min(1, {
     message: 'Vui lòng nhập tên công việc',
   }),
-  bodyV2: z.object({
-    markdown: z.string().min(1, {
-      message: 'Vui lòng nhập mô tả',
-    }),
+  body: z.string().min(1, {
+    message: 'Vui lòng nhập mô tả',
   }),
 });
 
@@ -62,7 +60,7 @@ function zodErrorToFormik<T>(error: ZodError<T>) {
 
 const initialTouched = {
   title: true,
-  bodyV2: true,
+  body: true,
   type: true,
   assigneeId: true,
   modelId: true,
@@ -76,12 +74,12 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
   const [currentStep, setCurrentStep] = useState(0);
   const isLoading = loadingCreate || loadingUpdate;
 
-  const formik = useFormik<TaskCreateInput>({
+  const formik = useFormik<CreateTaskInput>({
     initialValues: {
       title: '',
       assigneeId: '',
-      bodyV2: { blocknote: '', markdown: '' },
-      type: TaskTypeEnum.LEAD,
+      body: '',
+      type: TaskType.LEAD,
       modelId: '',
     },
     initialTouched,
@@ -103,7 +101,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
 
       createTask({
         variables: {
-          data: { ...values, bodyV2: { ...(values?.bodyV2 ?? {}), blocknote: '' } },
+          input: values,
         },
         onCompleted: () => {
           toast.success('Thêm công việc thành công');
@@ -151,7 +149,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
   useEffect(() => {
     if (data && open) {
       formik?.setValues({
-        bodyV2: data?.bodyV2?.markdown ?? '',
+        body: data?.body ?? '',
         title: data?.title ?? '',
         dueAt: data?.dueAt ?? '',
         note: data?.note ?? '',
@@ -181,7 +179,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
             <TextAreaField
               label="Mô tả"
               placeholder="Nhập mô tả chi tiết công việc (tối đa 1000 ký tự)"
-              name="bodyV2.markdown"
+              name="body"
               required
               formik={formik}
             />
