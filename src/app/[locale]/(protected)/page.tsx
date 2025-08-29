@@ -13,10 +13,10 @@ import TopPerformersAndProducts from '@/components/dashboard/overview/top-perfor
 import TitleWithDescription from '@/components/design/title-with-description';
 import {
   TimePeriod,
-  useGetDashboardMetricsLazyQuery,
-  useGetTopPerformersWidgetsLazyQuery,
+  useDashboardQuery,
+  useDashboardTopPerformersQuery,
 } from '@/generated/graphql';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 type MetricCardsItemsItem = {
   lastMonth?: number;
@@ -111,14 +111,13 @@ const scopeOptions = [{
 export default function Dashboard() {
   const [showComparison, setShowComparison] = useState(false);
   const [showAIInsights, setShowAIInsights] = useState(false);
-  const [period, setPeriod] = useState<TimePeriod>(TimePeriod.LAST_7_DAYS);
+  // Không cần period cho dashboard metrics nữa
   const [scope, setScope] = useState<string>('all');
   const [subScope, setSubScope] = useState<string>('');
 
   // Reset subScope khi scope thay đổi
   const handleScopeChange = (newScope: string) => {
     setScope(newScope);
-    // Tìm scope option mới để set subScope mặc định
     const newScopeOption = scopeOptions.find(option => option.value === newScope);
     if (newScopeOption?.subSelections && newScopeOption.subSelections.length > 0) {
       setSubScope(newScopeOption.subSelections[0]?.value || '');
@@ -127,56 +126,46 @@ export default function Dashboard() {
     }
   };
 
-  // Gọi API lấy dữ liệu dashboard
-  const [getDashboardMetrics, { data }] = useGetDashboardMetricsLazyQuery();
-  const [getTopPerformers, { data: topPerformersData }] = useGetTopPerformersWidgetsLazyQuery();
-
-  useEffect(() => {
-    getDashboardMetrics({
-      variables: {
-        period,
-      },
-    });
-    getTopPerformers({
-      variables: {
-        period,
-      },
-    });
-  }, [period, getDashboardMetrics, getTopPerformers]);
+  // Gọi API lấy dữ liệu dashboard (không truyền biến lọc thời gian)
+  const { data } = useDashboardQuery();
+  // Nếu vẫn cần lọc thời gian cho top performers thì giữ lại period cho phần đó
+  const [period, setPeriod] = useState<TimePeriod>(TimePeriod.LAST_7_DAYS);
+  const { data: topPerformersData } = useDashboardTopPerformersQuery();
 
   // Chuẩn bị dữ liệu cho các thẻ metric
+  // Chuẩn bị dữ liệu cho các thẻ metric từ BE mới (overview)
   const metricCardsItems: MetricCardsItemsItem[] = [
     {
       title: 'Doanh thu',
       icon: 'IconTrendingUp',
-      revenue: data?.getDashboardMetrics?.revenue?.formattedValue || '0',
-      kpi: data?.getDashboardMetrics?.revenue?.formattedKpiAchievement || '0',
+      revenue: data?.overview?.revenue?.thisMonthValue?.toLocaleString() || '0',
+      kpi: data?.overview?.revenue?.kpiProgress?.toString() || '0',
       color: 'blue',
-      lastMonth: 20000,
+      lastMonth: data?.overview?.revenue?.lastMonthValue,
     },
     {
       title: 'Số lượng leads',
       icon: 'IconUsers',
-      revenue: String(data?.getDashboardMetrics?.leadCount?.currentValue || 0),
-      kpi: data?.getDashboardMetrics?.leadCount?.formattedKpiAchievement || '0',
+      revenue: data?.overview?.leads?.thisMonthValue?.toLocaleString() || '0',
+      kpi: data?.overview?.leads?.kpiProgress?.toString() || '0',
       color: 'purple',
-      lastMonth: 20000,
+      lastMonth: data?.overview?.leads?.lastMonthValue,
     },
     {
       title: 'Tỷ lệ chuyển đổi',
       icon: 'IconPercentage',
-      revenue: data?.getDashboardMetrics?.conversionRate?.formattedValue || '0%',
-      kpi: data?.getDashboardMetrics?.conversionRate?.formattedKpiAchievement || '0',
+      revenue: data?.overview?.conversionRate?.thisMonthValue !== undefined ? `${data.overview.conversionRate.thisMonthValue.toLocaleString()}%` : '0%',
+      kpi: data?.overview?.conversionRate?.kpiProgress?.toString() || '0',
       color: 'orange',
-      lastMonth: 20000,
+      lastMonth: data?.overview?.conversionRate?.lastMonthValue,
     },
     {
       title: 'Số lượng công việc',
       icon: 'IconTarget',
-      revenue: String(data?.getDashboardMetrics?.taskCount?.currentValue || 0),
-      kpi: data?.getDashboardMetrics?.taskCount?.formattedKpiAchievement || '0',
+      revenue: data?.overview?.tasks?.thisMonthValue?.toLocaleString() || '0',
+      kpi: data?.overview?.tasks?.kpiProgress?.toString() || '0',
       color: 'green',
-      lastMonth: 20000,
+      lastMonth: data?.overview?.tasks?.lastMonthValue,
     },
   ];
 
@@ -226,7 +215,10 @@ export default function Dashboard() {
         <LeadSources />
       </div>
 
-      <TopPerformersAndProducts topPerformersData={topPerformersData} />
+      <TopPerformersAndProducts
+        topEmployees={topPerformersData?.performance?.topEmployees || []}
+        topProducts={topPerformersData?.performance?.topProducts || []}
+      />
 
     </TitleWithDescription>
   );

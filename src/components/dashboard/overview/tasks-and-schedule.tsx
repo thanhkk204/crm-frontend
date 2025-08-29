@@ -12,19 +12,26 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/shadcn-ui/dialog';
-import { useGetDashboardWidgetsQuery } from '@/generated/graphql';
+import { useDashboardTaskMeetingQuery } from '@/generated/graphql';
 
 const TasksAndSchedule = () => {
-  const { data } = useGetDashboardWidgetsQuery();
+  const { data } = useDashboardTaskMeetingQuery();
 
-  const importantTasksData = data?.getDashboardWidgets?.importantTasks;
-  const importantTasks = importantTasksData?.tasks ?? [];
-
-  const todayMeetingsData = data?.getDashboardWidgets?.todayMeetings;
-  const todayMeetings = todayMeetingsData?.meetings ?? [];
-  const meetingStats = todayMeetingsData;
-
-  const upcomingMeetingsCount = todayMeetings.filter(m => m.isUpcoming).length;
+  const importantTasks = data?.events?.tasks ?? [];
+  const todayMeetings = data?.events?.meetings ?? [];
+  // meetingStats: tổng số, sắp diễn ra, cuộc họp tiếp theo (tùy logic FE, vì API mới chỉ trả mảng meetings)
+  const meetingStats = {
+    totalTodayMeetings: todayMeetings.length,
+    nextMeetingIn: todayMeetings[0]?.startsAt ? todayMeetings[0].startsAt : '-',
+  };
+  const upcomingMeetingsCount = todayMeetings.filter((m) => {
+    if (!m.startsAt) {
+      return false;
+    }
+    const now = new Date();
+    const start = new Date(m.startsAt);
+    return start > now;
+  }).length;
 
   return (
     <div className="bg-white p-6 rounded-lg shadow">
@@ -43,13 +50,15 @@ const TasksAndSchedule = () => {
         <div className="space-y-2">
           {importantTasks.slice(0, 4).map((task, idx) => {
             const key = `${idx}`;
+            // Map lại props cho đúng API mới
+            // deadline: dùng dueAt, priorityText: dùng priority, color: dùng priority (hoặc status)
             return (
               <ImportantTasks
                 key={key}
                 title={task.title}
-                deadline={task.formattedDeadline}
-                priorityText={task.priorityLabel}
-                color={task.priorityColor as any}
+                deadline={task.dueAt}
+                priorityText={task.priority}
+                color={task.priority as any}
               />
             );
           })}
@@ -69,9 +78,9 @@ const TasksAndSchedule = () => {
                   <ImportantTasks
                     key={key}
                     title={task.title}
-                    deadline={task.formattedDeadline}
-                    priorityText={task.priorityLabel}
-                    color={task.priorityColor as any}
+                    deadline={task.dueAt}
+                    priorityText={task.priority}
+                    color={task.priority as any}
                   />
                 );
               })}
@@ -108,7 +117,7 @@ const TasksAndSchedule = () => {
           {todayMeetings.length > 0 ? (
             todayMeetings.slice(0, 4).map((meeting, idx) => {
               const key = `${idx}`;
-              // Xác định meetingType dựa trên title hoặc location
+              // Xác định meetingType dựa trên title hoặc description
               let meetingType: 'meeting' | 'demo' | 'call' | 'review' = 'meeting';
               let icon = (
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -134,12 +143,28 @@ const TasksAndSchedule = () => {
                 meetingType = 'review';
               }
 
+              // location: không có thì fallback 'Phòng họp A', time: dùng startsAt-endsAt
+              let location = 'Phòng họp A';
+              if (meeting.description) {
+                location = meeting.description;
+              }
+              let time = '';
+              if (meeting.startsAt && meeting.endsAt) {
+                // Nếu là kiểu string chứa số (timestamp dạng string), parse về number
+                const startNum = typeof meeting.startsAt === 'string' ? Number(meeting.startsAt) : meeting.startsAt;
+                const endNum = typeof meeting.endsAt === 'string' ? Number(meeting.endsAt) : meeting.endsAt;
+                const start = new Date(startNum);
+                const end = new Date(endNum);
+                const pad = (n: number) => n.toString().padStart(2, '0');
+                time = `${pad(start.getHours())}:${pad(start.getMinutes())} - ${pad(end.getHours())}:${pad(end.getMinutes())}`;
+              }
+
               return (
                 <UpcomingSchedule
                   key={key}
                   icon={icon}
-                  location={meeting.location || 'Phòng họp A'}
-                  time={meeting.formattedTimeRange}
+                  location={location}
+                  time={time}
                   title={meeting.title}
                   meetingType={meetingType}
                 />

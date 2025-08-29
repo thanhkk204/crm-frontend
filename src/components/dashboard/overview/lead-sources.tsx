@@ -7,10 +7,50 @@ import TextTitle from '@/components/design/text-title';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { Button } from '@/components/shadcn-ui/button';
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import { useDashboardFunnelQuery } from '@/generated/graphql';
 import { useState } from 'react';
+import { FaFacebookF, FaGlobe, FaRobot, FaUserEdit } from 'react-icons/fa';
+import { SiZalo } from 'react-icons/si';
 
 const LeadSources = () => {
   const [open, setOpen] = useState(false);
+  const [showCalculationGuide, setShowCalculationGuide] = useState(false);
+  const { data } = useDashboardFunnelQuery();
+  const sources = data?.leadAnalytic?.sourceAnalytics || [];
+
+  // Config màu sắc và icon cho từng nguồn lead
+  const LEAD_SOURCE_CONFIG: Record<string, { color: string; bg: string; border: string; icon: React.ReactNode }> = {
+    ZALO: {
+      color: 'bg-[#0084ff]',
+      bg: 'bg-blue-50',
+      border: 'border-blue-200',
+      icon: <SiZalo className="w-4 h-4 text-white" />, // Zalo icon
+    },
+    FACEBOOK: {
+      color: 'bg-[#1877f3]',
+      bg: 'bg-blue-50',
+      border: 'border-blue-200',
+      icon: <FaFacebookF className="w-4 h-4 text-white" />, // Facebook icon
+    },
+    MANUAL: {
+      color: 'bg-[#6366f1]',
+      bg: 'bg-purple-50',
+      border: 'border-purple-200',
+      icon: <FaUserEdit className="w-4 h-4 text-white" />, // Manual icon
+    },
+    API: {
+      color: 'bg-[#10b981]',
+      bg: 'bg-green-50',
+      border: 'border-green-200',
+      icon: <FaRobot className="w-4 h-4 text-white" />, // API icon
+    },
+    WEBSITE: {
+      color: 'bg-[#f59e42]',
+      bg: 'bg-orange-50',
+      border: 'border-orange-200',
+      icon: <FaGlobe className="w-4 h-4 text-white" />, // Website icon
+    },
+  };
   return (
     <div className="bg-white p-6 rounded-lg shadow">
       <div className="flex items-center justify-between mb-4">
@@ -26,73 +66,228 @@ const LeadSources = () => {
 
       {/* Lead Sources Performance */}
       <div className="space-y-4 mb-6">
-        <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg border border-blue-200 hover:shadow-md transition-shadow">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-              </svg>
+        {sources.map((src, idx) => {
+          // config luôn tồn tại vì fallback MANUAL
+          const fallbackConfig = {
+            color: 'bg-[#6366f1]',
+            bg: 'bg-purple-50',
+            border: 'border-purple-200',
+            icon: <FaUserEdit className="w-4 h-4 text-white" />,
+          };
+          const config = LEAD_SOURCE_CONFIG[src.source as keyof typeof LEAD_SOURCE_CONFIG] || fallbackConfig;
+          return (
+            <div
+              key={src.source || idx}
+              className={`flex items-center justify-between p-3 ${config.bg} rounded-lg border ${config.border} hover:shadow-md transition-shadow`}
+            >
+              <div className="flex items-center space-x-3">
+                <div className={`w-8 h-8 ${config.color} rounded-full flex items-center justify-center`}>
+                  {config.icon}
+                </div>
+                <div>
+                  <div className="font-semibold text-blue-900">{src.label}</div>
+                  <div className="text-sm text-blue-700">
+                    {src.count}
+                    {' '}
+                    leads •
+                    {' '}
+                    {src.percentage}
+                    %
+                  </div>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-lg font-bold text-blue-900">
+                  {src.percentage}
+                  %
+                </div>
+                <div className="text-xs text-green-600">&nbsp;</div>
+              </div>
             </div>
-            <div>
-              <div className="font-semibold text-blue-900">Facebook Ads</div>
-              <div className="text-sm text-blue-700">245 leads • 24.5%</div>
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="text-lg font-bold text-blue-900">92%</div>
-            <div className="text-xs text-green-600">Chất lượng cao</div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-green-100 rounded-lg border border-green-200 hover:shadow-md transition-shadow">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-              </svg>
-            </div>
-            <div>
-              <div className="font-semibold text-green-900">Google Ads</div>
-              <div className="text-sm text-green-700">182 leads • 18.2%</div>
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="text-lg font-bold text-green-900">88%</div>
-            <div className="text-xs text-green-600">Ổn định</div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-orange-100 rounded-lg border border-orange-200 hover:shadow-md transition-shadow">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M7.8 2.4L6.4 1L1 6.4l1.4 1.4L7.8 2.4zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.14-7-7 3.14-7 7-7z" />
-              </svg>
-            </div>
-            <div>
-              <div className="font-semibold text-orange-900">Website</div>
-              <div className="text-sm text-orange-700">153 leads • 15.3%</div>
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="text-lg font-bold text-orange-900">95%</div>
-            <div className="text-xs text-orange-600">ROI cao</div>
-          </div>
-        </div>
+          );
+        })}
       </div>
 
       {/* Bottleneck Analysis */}
       <div className="border-t pt-4">
-        <TextWithIcon
-          color="red"
-          icon="IconAlertTriangle"
-          title="Điểm tắc nghẽn"
-          className="mb-3"
-          classNameTitle="text-base font-bold"
-        />
+        <div className="flex items-center justify-between mb-3">
+          <TextWithIcon
+            color="red"
+            icon="IconAlertTriangle"
+            title="Điểm tắc nghẽn"
+            className="mr-2"
+            classNameTitle="text-base font-bold"
+          />
+          <button
+            onClick={() => setShowCalculationGuide(!showCalculationGuide)}
+            className="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 transition-colors"
+            type="button"
+          >
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Cách tính
+          </button>
+        </div>
+        {showCalculationGuide && (
+          <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <h5 className="font-semibold text-blue-900 mb-3 flex items-center">
+              <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Hướng dẫn tính điểm tắc nghẽn
+            </h5>
+            <div className="space-y-4 text-sm">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* Response Time Calculation */}
+                <div className="bg-white p-3 rounded border border-red-100">
+                  <h6 className="font-medium text-red-700 mb-2 flex items-center">
+                    <div className="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
+                    Thời gian phản hồi
+                  </h6>
+                  <div className="text-xs text-gray-600 space-y-1">
+                    <div className="bg-blue-50 p-2 rounded mb-2 border-l-2 border-blue-400">
+                      <p className="font-medium text-blue-800 mb-1">📋 Định nghĩa:</p>
+                      <p className="text-blue-700">
+                        Thời gian từ khi
+                        {' '}
+                        <strong>nhận lead</strong>
+                        {' '}
+                        cho tới khi
+                        {' '}
+                        <strong>liên hệ</strong>
+                        {' '}
+                        (gọi điện, nhắn tin, email) lần đầu tiên
+                      </p>
+                    </div>
+                    <p><strong>Công thức:</strong></p>
+                    <p>Tổng thời gian phản hồi ÷ Số leads</p>
+                    <div className="bg-gray-50 p-2 rounded mt-2">
+                      <p><strong>Ví dụ:</strong></p>
+                      <p>• Lead A: Nhận 9:00 → Gọi 11:30 = 2.5h</p>
+                      <p>• Lead B: Nhận 14:00 → SMS 17:00 = 3h</p>
+                      <p>• Lead C: Nhận 16:00 → Gọi 18:30 = 2.5h</p>
+                      <p className="mt-1 font-medium">➜ Trung bình: 8h ÷ 3 = 2.67h</p>
+                    </div>
+                    <div className="mt-2">
+                      <p className="text-red-600"><strong>Mức độ nghiêm trọng:</strong></p>
+                      <p>🟢 &lt; 1 giờ: Tốt</p>
+                      <p>🟡 1-3 giờ: Chấp nhận</p>
+                      <p>🔴 &gt; 3 giờ: Nghiêm trọng</p>
+                    </div>
+                    <div className="mt-2 text-xs bg-yellow-50 p-2 rounded border border-yellow-200">
+                      <p className="font-medium text-yellow-800">⚠️ Lưu ý:</p>
+                      <p className="text-yellow-700">Chỉ tính trong giờ làm việc (8:00-17:30). Leads cuối tuần được tính từ thứ 2.</p>
+                    </div>
+                  </div>
+                </div>
+                {/* Negotiation Stage Calculation */}
+                <div className="bg-white p-3 rounded border border-yellow-100">
+                  <h6 className="font-medium text-yellow-700 mb-2 flex items-center">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
+                    Giai đoạn đàm phán
+                  </h6>
+                  <div className="text-xs text-gray-600 space-y-1">
+                    <p><strong>Công thức:</strong></p>
+                    <p>Số leads tồn đọng × Số ngày trung bình</p>
+                    <div className="bg-gray-50 p-2 rounded mt-2">
+                      <p><strong>Ví dụ:</strong></p>
+                      <p>124 leads × 5 ngày = 620 điểm tắc nghẽn</p>
+                    </div>
+                    <div className="mt-2">
+                      <p className="text-yellow-600"><strong>Mức độ nghiêm trọng:</strong></p>
+                      <p>🟢 &lt; 200: Tốt</p>
+                      <p>🟡 200-500: Chú ý</p>
+                      <p>🔴 &gt; 500: Nghiêm trọng</p>
+                    </div>
+                  </div>
+                </div>
+                {/* Assignment Calculation */}
+                <div className="bg-white p-3 rounded border border-blue-100">
+                  <h6 className="font-medium text-blue-700 mb-2 flex items-center">
+                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+                    Phân bổ leads
+                  </h6>
+                  <div className="text-xs text-gray-600 space-y-1">
+                    <p><strong>Công thức:</strong></p>
+                    <p>(Leads chưa assign ÷ Tổng leads) × 100%</p>
+                    <div className="bg-gray-50 p-2 rounded mt-2">
+                      <p><strong>Ví dụ:</strong></p>
+                      <p>(67 ÷ 335) × 100% = 20%</p>
+                    </div>
+                    <div className="mt-2">
+                      <p className="text-blue-600"><strong>Mức độ nghiêm trọng:</strong></p>
+                      <p>🟢 &lt; 5%: Tốt</p>
+                      <p>🟡 5-15%: Chấp nhận</p>
+                      <p>🔴 &gt; 15%: Nghiêm trọng</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Overall Scoring */}
+              <div className="border-t pt-3">
+                <h6 className="font-medium text-gray-800 mb-2">📊 Tính điểm tổng thể:</h6>
+                <div className="bg-gray-50 p-3 rounded">
+                  <p className="text-xs text-gray-600 mb-2">
+                    <strong>Điểm tắc nghẽn tổng thể</strong>
+                    {' '}
+                    = (Điểm phản hồi × 40%) + (Điểm đàm phán × 35%) + (Điểm phân bổ × 25%)
+                  </p>
+                  <div className="grid grid-cols-4 gap-2 text-xs">
+                    <div className="text-center p-2 bg-green-100 rounded">
+                      <div className="font-semibold text-green-700">Tốt</div>
+                      <div className="text-green-600">0-30 điểm</div>
+                    </div>
+                    <div className="text-center p-2 bg-yellow-100 rounded">
+                      <div className="font-semibold text-yellow-700">Chú ý</div>
+                      <div className="text-yellow-600">31-60 điểm</div>
+                    </div>
+                    <div className="text-center p-2 bg-orange-100 rounded">
+                      <div className="font-semibold text-orange-700">Cảnh báo</div>
+                      <div className="text-orange-600">61-80 điểm</div>
+                    </div>
+                    <div className="text-center p-2 bg-red-100 rounded">
+                      <div className="font-semibold text-red-700">Nghiêm trọng</div>
+                      <div className="text-red-600">81-100 điểm</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Tips */}
+              <div className="border-t pt-3">
+                <h6 className="font-medium text-gray-800 mb-2 flex items-center">
+                  💡 Mẹo tối ưu hóa:
+                </h6>
+                <ul className="text-xs text-gray-600 space-y-1">
+                  <li>
+                    {'• '}
+                    <strong>Theo dõi hàng ngày:</strong>
+                    {' '}
+                    Kiểm tra điểm tắc nghẽn mỗi sáng để phát hiện sớm vấn đề
+                  </li>
+                  <li>
+                    {'• '}
+                    <strong>Thiết lập cảnh báo:</strong>
+                    {' '}
+                    Tự động thông báo khi điểm vượt ngưỡng cho phép
+                  </li>
+                  <li>
+                    {'• '}
+                    <strong>Phân tích xu hướng:</strong>
+                    {' '}
+                    So sánh với tuần/tháng trước để đánh giá cải thiện
+                  </li>
+                  <li>
+                    {'• '}
+                    <strong>Hành động nhanh:</strong>
+                    {' '}
+                    Ưu tiên xử lý các tắc nghẽn có điểm cao nhất trước
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
         <div className="space-y-3">
           <BottleneckItemPopover
             item={{

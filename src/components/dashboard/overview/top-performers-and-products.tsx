@@ -1,19 +1,33 @@
 'use client';
 
-import type { GetTopPerformersWidgetsQuery } from '@/generated/graphql';
+// Không cần import type cũ nữa
 import TitleWithDescription from '@/components/design/title-with-description';
 import { Button } from '@/components/shadcn-ui/button';
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
 import { useState } from 'react';
 
+type TopEmployee = {
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  revenue: string;
+  rate: string;
+  deal: string;
+};
+type TopProduct = {
+  id: string;
+  name: string;
+  category: string;
+  revenue: string;
+  rate: string;
+  deal: string;
+};
 type TopPerformersAndProductsProps = {
-  topPerformersData?: GetTopPerformersWidgetsQuery;
+  topEmployees: TopEmployee[];
+  topProducts: TopProduct[];
 };
 
-const TopPerformersAndProducts = ({ topPerformersData }: TopPerformersAndProductsProps) => {
-  // Lấy data từ API thay vì sử dụng data mẫu
-  const topProducts = topPerformersData?.getTopPerformersWidgets?.topProducts?.products || [];
-  const topEmployees = topPerformersData?.getTopPerformersWidgets?.topSalesEmployees?.employees || [];
+const TopPerformersAndProducts = ({ topEmployees, topProducts }: TopPerformersAndProductsProps) => {
   const [openEmployees, setOpenEmployees] = useState(false);
   const [openProducts, setOpenProducts] = useState(false);
 
@@ -39,8 +53,8 @@ const TopPerformersAndProducts = ({ topPerformersData }: TopPerformersAndProduct
               </tr>
             </thead>
             <tbody>
-              {topPerformersData?.getTopPerformersWidgets?.topSalesEmployees.employees?.map(performer => (
-                <tr key={`${performer.rank}-${performer.fullName}`} className="border-b hover:bg-gray-50">
+              {topEmployees.map(performer => (
+                <tr key={performer.fullName} className="border-b hover:bg-gray-50">
                   <td className="py-3">
                     <div className="flex items-center space-x-3">
                       <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
@@ -49,11 +63,11 @@ const TopPerformersAndProducts = ({ topPerformersData }: TopPerformersAndProduct
                       <span className="font-medium text-sm">{performer.fullName}</span>
                     </div>
                   </td>
-                  <td className="text-right py-3 font-medium text-sm">{performer.formattedRevenue}</td>
-                  <td className="text-right py-3 text-sm">{performer.totalDeals}</td>
+                  <td className="text-right py-3 font-medium text-sm">{performer.revenue}</td>
+                  <td className="text-right py-3 text-sm">{performer.deal}</td>
                   <td className="text-right py-3">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${(performer.totalDeals ?? 0) >= 50 ? 'bg-green-100 text-green-800' : (performer.totalDeals ?? 0) >= 30 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}`}>
-                      {performer.formattedConversionRate}
+                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      {performer.rate}
                     </span>
                   </td>
                 </tr>
@@ -84,26 +98,23 @@ const TopPerformersAndProducts = ({ topPerformersData }: TopPerformersAndProduct
             </thead>
             <tbody>
               {topProducts.map(product => (
-                <tr key={`${product.rank}-${product.productName}`} className="border-b hover:bg-gray-50">
+                <tr key={product.id} className="border-b hover:bg-gray-50">
                   <td className="py-3">
                     <div className="flex items-center space-x-3">
                       <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-500 rounded-lg flex items-center justify-center text-white text-xs font-bold">
-                        {product.productName?.charAt(0)}
+                        {product.name?.charAt(0)}
                       </div>
                       <div>
-                        <span className="font-medium text-sm">{product.productName}</span>
-                        <p className="text-xs text-gray-500">
-                          #
-                          {product.rank}
-                        </p>
+                        <span className="font-medium text-sm">{product.name}</span>
+                        <p className="text-xs text-gray-500">{product.category}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="text-right py-3 font-medium text-sm">{product.formattedRevenue}</td>
-                  <td className="text-right py-3 text-sm">{product.quantitySold}</td>
+                  <td className="text-right py-3 font-medium text-sm">{product.revenue}</td>
+                  <td className="text-right py-3 text-sm">{product.deal}</td>
                   <td className="text-right py-3">
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${product.growthDirection === 'UP' ? 'bg-green-100 text-green-800' : product.growthDirection === 'DOWN' ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-800'}`}>
-                      {product.formattedGrowth}
+                    <span className="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                      {product.rate}
                     </span>
                   </td>
                 </tr>
@@ -131,11 +142,11 @@ const TopPerformersAndProducts = ({ topPerformersData }: TopPerformersAndProduct
                         </thead>
                         <tbody>
                           {topEmployees.map(emp => (
-                            <tr key={`${emp.rank}-${emp.fullName}`} className="border-t">
+                            <tr key={emp.fullName} className="border-t">
                               <td className="py-3 px-4 font-medium text-gray-800">{emp.fullName}</td>
-                              <td className="py-3 px-4 text-right">{emp.formattedRevenue}</td>
-                              <td className="py-3 px-4 text-right">{emp.totalDeals}</td>
-                              <td className="py-3 px-4 text-right">{emp.formattedConversionRate}</td>
+                              <td className="py-3 px-4 text-right">{emp.revenue}</td>
+                              <td className="py-3 px-4 text-right">{emp.deal}</td>
+                              <td className="py-3 px-4 text-right">{emp.rate}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -164,11 +175,11 @@ const TopPerformersAndProducts = ({ topPerformersData }: TopPerformersAndProduct
                         </thead>
                         <tbody>
                           {topProducts.map(p => (
-                            <tr key={`${p.rank}-${p.productName}`} className="border-t">
-                              <td className="py-3 px-4 font-medium text-gray-800">{p.productName}</td>
-                              <td className="py-3 px-4 text-right">{p.formattedRevenue}</td>
-                              <td className="py-3 px-4 text-right">{p.quantitySold}</td>
-                              <td className="py-3 px-4 text-right">{p.formattedGrowth}</td>
+                            <tr key={p.id} className="border-t">
+                              <td className="py-3 px-4 font-medium text-gray-800">{p.name}</td>
+                              <td className="py-3 px-4 text-right">{p.revenue}</td>
+                              <td className="py-3 px-4 text-right">{p.deal}</td>
+                              <td className="py-3 px-4 text-right">{p.rate}</td>
                             </tr>
                           ))}
                         </tbody>
