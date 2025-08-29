@@ -1,40 +1,20 @@
 import FunnelStagePopover from '@/components/dashboard/overview/funnel-stage-popover';
 import TextTitle from '@/components/design/text-title';
-import { FunnelPeriod, useGetConversionFunnelDataQuery } from '@/generated/graphql';
-import { useState } from 'react';
+import { useDashboardFunnelQuery } from '@/generated/graphql';
 
-const periodOptions = [
-  { value: FunnelPeriod.LAST_7_DAYS, label: '7 ngày qua' },
-  { value: FunnelPeriod.THIS_MONTH, label: 'Tháng này' },
-  { value: FunnelPeriod.LAST_MONTH, label: 'Tháng trước' },
-  { value: FunnelPeriod.THIS_QUARTER, label: 'Quý này' },
-  { value: FunnelPeriod.THIS_YEAR, label: 'Năm này' },
-  { value: FunnelPeriod.TODAY, label: 'Hôm nay' },
-  { value: FunnelPeriod.YESTERDAY, label: 'Hôm qua' },
-];
+// Đã bỏ period filter, API mới không hỗ trợ filter period
 
 const ConversionFunnel = () => {
-  const [period, setPeriod] = useState<FunnelPeriod>(FunnelPeriod.LAST_7_DAYS);
-  const { data, loading, error } = useGetConversionFunnelDataQuery({
-    variables: { period },
-  });
-
-  const stages = data?.getConversionFunnelData?.stages || [];
-  const summary = data?.getConversionFunnelData?.summary;
+  const { data, loading, error } = useDashboardFunnelQuery();
+  const stages = data?.leadAnalytic?.conversionFunnel || [];
+  // API mới không có summary, chỉ có conversionFunnel (các stage) và sourceAnalytics
+  // Nếu cần summary, có thể tính toán từ stages hoặc bỏ phần summary UI nếu không còn phù hợp
+  // Tạm thời bỏ phần summary UI
 
   return (
     <div className="bg-white p-6 rounded-lg shadow overflow-hidden">
       <div className="flex items-center justify-between mb-6">
         <TextTitle className="text-base">Phễu chuyển đổi</TextTitle>
-        <select
-          className="border rounded px-2 py-1 text-sm"
-          value={period}
-          onChange={e => setPeriod(e.target.value as FunnelPeriod)}
-        >
-          {periodOptions.map(opt => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
-          ))}
-        </select>
       </div>
       {loading && <div>Đang tải dữ liệu...</div>}
 
@@ -43,7 +23,7 @@ const ConversionFunnel = () => {
           <div className="space-y-4 overflow-hidden">
             {(() => {
               // Tìm trạng thái có phần trăm cao nhất
-              const maxPercentage = Math.max(...stages.map(stage => Number.parseFloat(stage.formattedPercentage) || 0));
+              const maxPercentage = Math.max(...stages.map(stage => Number(stage.percentage) || 0));
 
               return stages.map((stage, index) => {
                 const key = `${index}`;
@@ -51,7 +31,7 @@ const ConversionFunnel = () => {
                 const dropoffRate = nextStage ? (((stage.count - nextStage.count) / stage.count) * 100).toFixed(1) : '0';
 
                 // Tính toán width dựa trên tỷ lệ so với trạng thái có phần trăm cao nhất
-                const percentage = Number.parseFloat(stage.formattedPercentage) || 0;
+                const percentage = Number(stage.percentage) || 0;
                 const relativeWidth = maxPercentage > 0 ? (percentage / maxPercentage) * 100 : 100;
                 const safeWidth = Math.min(Math.max(relativeWidth, 20), 100);
                 const safeMarginLeft = Math.max((100 - safeWidth) / 2, 0);
@@ -59,7 +39,12 @@ const ConversionFunnel = () => {
                 return (
                   <FunnelStagePopover
                     key={key}
-                    stage={stage}
+                    stage={{
+                      statusLabel: stage.label,
+                      formattedPercentage: `${stage.percentage}%`,
+                      statusColor: '#3182ce',
+                      ...stage,
+                    }}
                     dropoffRate={dropoffRate}
                   >
                     <div className="relative group overflow-hidden">
@@ -68,16 +53,24 @@ const ConversionFunnel = () => {
                         <div className="flex items-center space-x-3 min-w-0 flex-1">
                           <div
                             className="w-3 h-3 rounded-full flex-shrink-0"
-                            style={{ backgroundColor: stage.statusColor }}
+                            style={{
+                              backgroundColor: (() => {
+                                const total = stages.length;
+                                const minAlpha = 0.3;
+                                const maxAlpha = 0.98;
+                                const blueAlpha = total > 1 ? maxAlpha - (index / (total - 1)) * (maxAlpha - minAlpha) : maxAlpha;
+                                return `rgba(37,99,235,${blueAlpha.toFixed(2)})`;
+                              })(),
+                            }}
                           />
-                          <span className="text-sm font-medium text-gray-900 truncate">{stage.statusLabel}</span>
+                          <span className="text-sm font-medium text-gray-900 truncate">{stage.label}</span>
                         </div>
                         <div className="flex items-center space-x-3 flex-shrink-0">
                           <span className="text-lg font-bold text-gray-900">{stage.count}</span>
                           <span className="text-sm text-gray-500">
                             (
-                            {stage.formattedPercentage}
-                            )
+                            {stage.percentage}
+                            %)
                           </span>
                           {Number.parseFloat(dropoffRate) > 0 && (
                             <span className="text-xs text-red-500 bg-red-50 px-2 py-1 rounded whitespace-nowrap">
@@ -95,11 +88,23 @@ const ConversionFunnel = () => {
                           style={{
                             width: `${safeWidth}%`,
                             marginLeft: `${safeMarginLeft}%`,
-                            background: `linear-gradient(to top, #fff, ${stage.statusColor})`,
+                            // Tạo gradient nhạt dần: item đầu blue nhiều, các item sau blue giảm dần
+                            background: (() => {
+                              // Số lượng stage
+                              const total = stages.length;
+                              // Tăng alpha: item đầu alpha ~0.98, cuối 0.3
+                              const minAlpha = 0.3;
+                              const maxAlpha = 0.98;
+                              const blueAlpha = total > 1 ? maxAlpha - (index / (total - 1)) * (maxAlpha - minAlpha) : maxAlpha;
+                              // Blue đậm hơn: #2563eb (rgb(37,99,235))
+                              const blue = `rgba(37,99,235,${blueAlpha.toFixed(2)})`;
+                              return `linear-gradient(to top, #fff, ${blue})`;
+                            })(),
                           }}
                         >
                           <span className="text-white text-sm font-semibold truncate">
-                            {stage.formattedPercentage}
+                            {stage.percentage}
+                            %
                           </span>
                           <span className="text-white text-xs whitespace-nowrap">
                             {stage.count}
@@ -122,29 +127,7 @@ const ConversionFunnel = () => {
               });
             })()}
           </div>
-          {/* Summary */}
-          {summary && (
-            <div className="grid grid-cols-3 gap-4 text-center mt-6">
-              <div>
-                <div className="text-lg font-bold text-blue-600">
-                  {summary.successfulDeals}
-                </div>
-                <div className="text-xs text-gray-500">Deals thành công</div>
-              </div>
-              <div>
-                <div className="text-lg font-bold text-green-600">
-                  {summary.formattedConversionRate}
-                </div>
-                <div className="text-xs text-gray-500">Tỷ lệ chuyển đổi</div>
-              </div>
-              <div>
-                <div className="text-lg font-bold text-orange-600">
-                  {summary.lostLeads}
-                </div>
-                <div className="text-xs text-gray-500">Leads bị mất</div>
-              </div>
-            </div>
-          )}
+          {/* Summary đã bỏ vì API mới không trả về */}
         </>
       )}
     </div>

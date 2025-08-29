@@ -1,22 +1,23 @@
 import { gql } from '@apollo/client';
 
 export const CONVERSION_FUNNEL_QUERY = gql`
-  query GetConversionFunnelData($period: FunnelPeriod!) {
-    getConversionFunnelData(filter: { period: $period }) {
-      stages {
-        statusLabel
-        count
-        formattedPercentage
-        statusColor
-        isBaseStage
-      }
-      summary {
-        successfulDeals
-        formattedConversionRate
-        lostLeads
-        totalQualified
-      }
-      periodLabel
+  query DashboardFunnel {
+  leadAnalytic {
+    conversionFunnel {
+            status
+            label
+            count
+            total
+            percentage
+            dropPercent
     }
-  }
+    sourceAnalytics {
+
+            source
+            label
+            count
+            total
+            percentage
+    }
+}}
 `;
