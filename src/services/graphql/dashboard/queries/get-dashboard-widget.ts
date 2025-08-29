@@ -1,30 +1,21 @@
 import { gql } from '@apollo/client';
 
 export const GET_DASHBOARD_WIDGET = gql`
-query GetDashboardWidgets {
-  getDashboardWidgets {
-    importantTasks {
-      tasks {
+query DashboardTaskMeeting {
+  events {
+    tasks {
+        id
         title
-        formattedDeadline
-        priorityLabel
-        priorityColor
-        timeRemaining
-        isOverdue
-      }
-      totalImportantTasks
-      overdueTasks
+        dueAt
+        priority
+        status
     }
-    todayMeetings {
-      meetings {
+    meetings{
+        id
         title
-        formattedTimeRange
-        location
-        timeUntilStart
-        isUpcoming
-      }
-      totalTodayMeetings
-      nextMeetingIn
+        description
+        startsAt
+        endsAt
     }
-  }
+}
 }`;

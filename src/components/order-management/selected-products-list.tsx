@@ -28,7 +28,7 @@ const SelectedProductsList = memo(({
               <div className="font-medium">{item.name}</div>
               {item.variantName && (
                 <div className="text-sm text-gray-500">
-                  Biến thể:
+                  Gói:
                   {' '}
                   {item.variantName}
                 </div>

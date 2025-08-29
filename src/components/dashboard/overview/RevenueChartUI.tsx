@@ -9,32 +9,32 @@ import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, 
 import { CustomRangeDialog } from './custom-range-dialog';
 
 export type RevenueChartUIProps = {
-  activeFilter: ChartPeriod;
-  customDateRangeLabel: string;
-  isDialogOpen: boolean;
-  setIsDialogOpen: (open: boolean) => void;
-  chartData: ChartDataPoint[];
-  summaryData: RevenueChartSummaryData | null;
-  loading: boolean;
-  selectPeriod: (period: ChartPeriod) => void;
-  selectCustomDate: (from: Date, to: Date) => void;
-  isCustomDateRange: boolean;
+  activeFilter?: ChartPeriod;
+  customDateRangeLabel?: string;
+  isDialogOpen?: boolean;
+  setIsDialogOpen?: (open: boolean) => void;
+  chartData?: ChartDataPoint[];
+  summaryData?: RevenueChartSummaryData | null;
+  loading?: boolean;
+  selectPeriod?: (period: ChartPeriod) => void;
+  selectCustomDate?: (from: Date, to: Date) => void;
+  isCustomDateRange?: boolean;
 };
 
 export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
-  isDialogOpen,
-  setIsDialogOpen,
+  isDialogOpen = false,
+  setIsDialogOpen = () => { },
   chartData,
   summaryData,
   loading,
-  selectCustomDate,
+  selectCustomDate = () => { },
 }) => (
   <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm mb-8">
     <div className="flex items-center justify-between">
       <TextWithIcon
         icon="IconTrendingUp"
         title="Doanh thu theo tháng (năm)"
-        description={summaryData?.periodLabel || 'Theo dõi xu hướng tăng trưởng • Cập nhật realtime'}
+        description="Theo dõi xu hướng tăng trưởng • Cập nhật realtime"
         classNameTitle="tracking-tight font-black text-2xl font-bold"
         rounded="lg"
         classNameIcon="p-3 bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg text-white"
@@ -84,21 +84,21 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
     <div className="grid grid-cols-3 gap-6 mb-8">
       <EnhancedSummaryCards
         cardType="revenue"
-        value={summaryData?.currentRevenue?.formattedValue || '310.000.000'}
-        growth={summaryData?.currentRevenue?.formattedGrowth || '+5.5%'}
-        growthDirection="up"
+        value={summaryData?.thisMonthRevenue?.toLocaleString('vi-VN') || '0'}
+        growth={summaryData?.revenueGrowthPct !== undefined ? `${summaryData.revenueGrowthPct}%` : '+0%'}
+        growthDirection={summaryData?.revenueGrowthPct && summaryData.revenueGrowthPct >= 0 ? 'up' : 'down'}
         isLoading={loading}
       />
       <EnhancedSummaryCards
         cardType="target"
-        value={summaryData?.periodTarget?.formattedValue || '150.000.000'}
-        completion={summaryData?.periodTarget?.formattedCompletion || '206.7% hoàn thành'}
+        value={summaryData?.thisMonthKpiTarget?.toLocaleString('vi-VN') || '0'}
+        completion={summaryData?.kpiProgress !== undefined ? `${summaryData.kpiProgress}% hoàn thành` : '0% hoàn thành'}
         isLoading={loading}
       />
       <EnhancedSummaryCards
         cardType="growth"
-        value={summaryData?.averageGrowth?.formattedValue || '+5.5 %'}
-        subtitle="Trung bình hàng ngày"
+        value={summaryData?.avgGrowthPct !== undefined ? `${summaryData.avgGrowthPct}%` : '+0%'}
+        subtitle="Tăng trưởng trung bình"
         isLoading={loading}
       />
     </div>
@@ -115,7 +115,7 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" strokeOpacity={0.5} />
             <XAxis
-              dataKey="label"
+              dataKey="date"
               stroke="#64748b"
               fontSize={12}
               fontWeight="500"
@@ -128,7 +128,7 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
               fontWeight="500"
               tickLine={false}
               axisLine={{ stroke: '#cbd5e1', strokeWidth: 1 }}
-              tickFormatter={value => `${(Number(value) * 1000000).toLocaleString('vi-VN')}`}
+              tickFormatter={value => `${Number(value).toLocaleString('vi-VN')}`}
               width={120}
             />
             <Tooltip
@@ -145,10 +145,8 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
                 fontSize: '14px',
                 marginBottom: '4px',
               }}
-              formatter={(value: number, name: string, props: any) => {
-                const { payload } = props;
-                const formattedValue = (value * 1000000).toLocaleString('vi-VN');
-                const formattedTarget = (payload.target * 1000000).toLocaleString('vi-VN');
+              formatter={(value: number, name: string) => {
+                const formattedValue = Number(value).toLocaleString('vi-VN');
                 if (name === 'revenue') {
                   return [
                     <div key="tooltip-content" className="space-y-1">
@@ -160,7 +158,7 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
                         <span className="text-[14px] font-medium text-green-600">
                           🎯 KPI:
                           <br />
-                          {`${formattedTarget} VND`}
+                          {`${summaryData?.thisMonthKpiTarget?.toLocaleString('vi-VN') || '0'} VND`}
                         </span>
                       </div>
                     </div>,
@@ -173,13 +171,14 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
             />
             <Line
               type="monotone"
-              dataKey="target"
+              dataKey={() => summaryData?.thisMonthKpiTarget || 0}
               stroke="#10b981"
               strokeWidth={3}
               strokeDasharray="8 4"
               dot={false}
               activeDot={{ r: 6, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }}
-              name="target"
+              name="KPI"
+              isAnimationActive={false}
             />
             <Bar
               dataKey="revenue"

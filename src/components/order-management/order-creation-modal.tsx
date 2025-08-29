@@ -343,7 +343,7 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                   return selectedProduct?.variants && selectedProduct.variants.length > 0
                     ? (
                       <div>
-                        <Label className="block text-sm font-medium text-gray-700 mb-1">Biến thể</Label>
+                        <Label className="block text-sm font-medium text-gray-700 mb-1">Chọn gói</Label>
                         <SelectField
                           name="productVariant"
                           formik={formik}
@@ -351,7 +351,7 @@ export default function OrderCreationModal({ open, onOpenChange }: OrderModalPro
                             const prod = products.find(p => p.id === formik.values.selectedProduct);
                             return prod?.variants ? (prod.variants as any[]).map(v => ({ value: v.id, label: `${v.name} (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(v.price))})` })) : [];
                           })()}
-                          placeholder={`Mặc định (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(selectedProduct.basePrice))})`}
+                          placeholder="Mặc định"
                           disabled={!formik.values.selectedProduct}
                           buttonProps={{
                             className: 'w-full border border-gray-300 rounded px-3 py-2 text-sm h-10',
