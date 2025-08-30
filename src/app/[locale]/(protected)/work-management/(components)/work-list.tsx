@@ -54,7 +54,6 @@ const WorkList = () => {
             in: [configSearch?.assigneeId as any],
           },
         }),
-
         ...(configSearch?.title && {
           title: {
             ilike: `%${configSearch?.title}%`,
@@ -200,7 +199,7 @@ const WorkList = () => {
           handleFormDetail={handleFormView as any}
           loading={loading}
           uploadPosition={(saleId, newValue) => {
-            handleUpdateRecord(
+          handleUpdateRecord(
               saleId,
               {
                 status: newValue as any,

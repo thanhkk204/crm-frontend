@@ -51,7 +51,7 @@ const ActiveTabProvider: FC<ActiveTabProviderProps> = ({
     };
   }, [tab, subTab, handleTab, handleSubTab]);
 
-  return <ActiveTabContext value={values}>{children}</ActiveTabContext>;
+ return <ActiveTabContext value={values}>{children}</ActiveTabContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

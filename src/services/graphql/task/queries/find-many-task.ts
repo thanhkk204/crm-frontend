@@ -46,7 +46,7 @@ export const GET_MANY_TASK = gql`
           createdAt
           updatedAt
           deletedAt
-          assigneeId
+assigneeId
           assignee {
             id
             name {
@@ -120,6 +120,14 @@ export const GET_MANY_TASK = gql`
               primaryLinkUrl
               secondaryLinks
             }
+          }
+          city
+          avatarUrl
+          jobTitle
+          xLink {
+            primaryLinkLabel
+            primaryLinkUrl
+            secondaryLinks
           }
         }
       }

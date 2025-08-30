@@ -249,6 +249,22 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({
               <SelectScrollCustomer name="modelId" required formik={formik} />
             )}
 
+            {(formik?.values as any)?.type === TaskTypeEnum?.ORDER && (
+              <SelectScrollOrder
+                name="modelId"
+                required
+                formik={formik}
+              />
+            )}
+
+            {(formik?.values as any)?.type === TaskTypeEnum?.CUSTOMER && (
+              <SelectScrollCustomer
+                name="modelId"
+                required
+                formik={formik}
+              />
+            )}
+
             <SelectScrollMembers
               name="assigneeId"
               label="Người phụ trách"
