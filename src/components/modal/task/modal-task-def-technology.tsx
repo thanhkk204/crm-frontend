@@ -110,7 +110,7 @@ const ModalTaskDEFTechnology = ({
           {tab === TAB_TECH.overview && (
             <div>
               <div className="flex items-center gap-3 mb-2">
-               <BadgeUrgent color={currentStatus?.color as any} disableHover>
+                <BadgeUrgent color={currentStatus?.color as any} disableHover>
                   {currentStatus?.label}
                 </BadgeUrgent>
 
@@ -135,7 +135,7 @@ const ModalTaskDEFTechnology = ({
               <div className="grid grid-cols-2 gap-6 mb-4">
                 <div className="space-y-6">
                   <WapperField label="Tiêu đề">
-                 <div className="text-sm font-semibold">
+                    <div className="text-sm font-semibold">
                       {workData?.title}
                     </div>
                   </WapperField>
@@ -148,7 +148,7 @@ const ModalTaskDEFTechnology = ({
 
                   <WapperField label="Thời hạn">
                     <div className="flex items-center gap-3">
-          <div className="text-sm text-gray-500">
+                      <div className="text-sm text-gray-500">
                         {workData?.dueAt
                           ? formatDate(workData?.dueAt, 'dd/MM/yyyy HH:mm:ss')
                           : '-'}
