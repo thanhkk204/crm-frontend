@@ -15,7 +15,9 @@ export const StatisticsCards = ({ stats }: StatisticsCardsProps) => {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm text-gray-600">Đơn quá hạn</div>
-            <div className="text-2xl font-bold text-red-600">{stats.overdueCount}</div>
+            <div className="text-2xl font-bold text-red-600">
+              {stats.overdueCount}
+            </div>
           </div>
           <AlertTriangle className="w-8 h-8 text-red-600" />
         </div>
@@ -26,7 +28,9 @@ export const StatisticsCards = ({ stats }: StatisticsCardsProps) => {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm text-gray-600">Sắp đến hạn</div>
-            <div className="text-2xl font-bold text-yellow-600">{stats.upcomingCount}</div>
+            <div className="text-2xl font-bold text-yellow-600">
+              {stats.upcomingCount}
+            </div>
           </div>
           <Clock className="w-8 h-8 text-yellow-600" />
         </div>
@@ -37,7 +41,9 @@ export const StatisticsCards = ({ stats }: StatisticsCardsProps) => {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm text-gray-600">Đã nhắc nhiều lần</div>
-            <div className="text-2xl font-bold text-blue-600">{stats.multipleRemindersCount}</div>
+            <div className="text-2xl font-bold text-blue-600">
+              {stats.multipleRemindersCount}
+            </div>
           </div>
           <Bell className="w-8 h-8 text-blue-600" />
         </div>
@@ -48,7 +54,9 @@ export const StatisticsCards = ({ stats }: StatisticsCardsProps) => {
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm text-gray-600">Tổng lần nhắc</div>
-            <div className="text-2xl font-bold text-green-600">{stats.totalReminders}</div>
+            <div className="text-2xl font-bold text-green-600">
+              {stats.totalReminders}
+            </div>
           </div>
           <Send className="w-8 h-8 text-green-600" />
         </div>

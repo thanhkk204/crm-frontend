@@ -4,7 +4,12 @@
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import { DepartmentStatusEnum } from '@/generated/graphql';
 import { useFormik } from 'formik';
@@ -19,7 +24,12 @@ type AddDepartmentDialogProps = {
   loading?: boolean;
   department?: any; // Department data for editing
   mode?: 'create' | 'edit';
-  employeeOptions?: Array<{ value: string; label: string; employeeCode?: string; email?: string }>;
+  employeeOptions?: Array<{
+    value: string;
+    label: string;
+    employeeCode?: string;
+    email?: string;
+  }>;
   employeesLoading?: boolean;
   employeesError?: any;
 };
@@ -32,13 +42,15 @@ export type DepartmentFormValues = {
   budget?: number;
 };
 
-const validationSchema = toFormikValidationSchema(z.object({
-  name: z.string().min(1, 'Tên phòng ban là bắt buộc'),
-  description: z.string().optional().or(z.literal('')),
-  managerId: z.string().optional().or(z.literal('')),
-  status: z.nativeEnum(DepartmentStatusEnum).optional(),
-  budget: z.number().min(0, 'Ngân sách phải >= 0').optional(),
-}));
+const validationSchema = toFormikValidationSchema(
+  z.object({
+    name: z.string().min(1, 'Tên phòng ban là bắt buộc'),
+    description: z.string().optional().or(z.literal('')),
+    managerId: z.string().optional().or(z.literal('')),
+    status: z.nativeEnum(DepartmentStatusEnum).optional(),
+    budget: z.number().min(0, 'Ngân sách phải >= 0').optional(),
+  }),
+);
 
 const AddDepartmentDialog = ({
   open,
@@ -57,22 +69,31 @@ const AddDepartmentDialog = ({
   ];
 
   // Function to get initial values based on department data
-  const getInitialValues = useCallback((departmentData?: any): DepartmentFormValues => ({
-    name: departmentData?.name || '',
-    description: departmentData?.description || '',
-    managerId: departmentData?.managerId || '',
-    status: departmentData?.status || DepartmentStatusEnum.ACTIVE,
-    budget: departmentData?.budget || undefined,
-  }), []);
+  const getInitialValues = useCallback(
+    (departmentData?: any): DepartmentFormValues => ({
+      name: departmentData?.name || '',
+      description: departmentData?.description || '',
+      managerId: departmentData?.managerId || '',
+      status: departmentData?.status || DepartmentStatusEnum.ACTIVE,
+      budget: departmentData?.budget || undefined,
+    }),
+    [],
+  );
 
-  const handleClose = useCallback((formikInstance: typeof formik) => {
-    formikInstance.resetForm();
-    onOpenChange(false);
-  }, [onOpenChange]);
+  const handleClose = useCallback(
+    (formikInstance: typeof formik) => {
+      formikInstance.resetForm();
+      onOpenChange(false);
+    },
+    [onOpenChange],
+  );
 
-  const handleCancel = useCallback((formikInstance: typeof formik) => {
-    handleClose(formikInstance);
-  }, [handleClose]);
+  const handleCancel = useCallback(
+    (formikInstance: typeof formik) => {
+      handleClose(formikInstance);
+    },
+    [handleClose],
+  );
 
   const formik = useFormik<DepartmentFormValues>({
     initialValues: getInitialValues(department),
@@ -106,7 +127,11 @@ const AddDepartmentDialog = ({
           </div>
         </DialogHeader>
 
-        <form key={formKey} onSubmit={formik.handleSubmit} className="space-y-5 mt-6">
+        <form
+          key={formKey}
+          onSubmit={formik.handleSubmit}
+          className="space-y-5 mt-6"
+        >
           {/* Row 1: Tên phòng ban */}
           <div className="space-y-2">
             <Label htmlFor="name" className="text-sm font-medium">
@@ -158,12 +183,18 @@ const AddDepartmentDialog = ({
               <SelectField
                 name="managerId"
                 options={employeeOptions}
-                placeholder={employeesLoading ? 'Đang tải nhân viên...' : 'Chọn trưởng phòng'}
+                placeholder={
+                  employeesLoading
+                    ? 'Đang tải nhân viên...'
+                    : 'Chọn trưởng phòng'
+                }
                 formik={formik}
                 disabled={employeesLoading}
                 buttonProps={{
                   'aria-label': 'Chọn trưởng phòng cho phòng ban',
-                  'aria-describedby': employeesError ? 'managerId-error' : undefined,
+                  'aria-describedby': employeesError
+                    ? 'managerId-error'
+                    : undefined,
                 }}
               />
               {employeesError && (
@@ -209,8 +240,12 @@ const AddDepartmentDialog = ({
               className="bg-blue-600 hover:bg-blue-700 px-6"
             >
               {loading
-                ? (mode === 'edit' ? 'Đang cập nhật...' : 'Đang thêm...')
-                : (mode === 'edit' ? 'Cập nhật phòng ban' : 'Thêm phòng ban')}
+                ? mode === 'edit'
+                  ? 'Đang cập nhật...'
+                  : 'Đang thêm...'
+                : mode === 'edit'
+                  ? 'Cập nhật phòng ban'
+                  : 'Thêm phòng ban'}
             </Button>
           </div>
         </form>

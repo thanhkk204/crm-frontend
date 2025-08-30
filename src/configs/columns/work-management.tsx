@@ -41,48 +41,48 @@ export type WorkManagementRow = {
   actions: Record<string, unknown>;
 };
 
-export const columnTableWorkManagement = (): TColumnsTable<WorkManagementRow> => {
-  return [
-    {
-      key: 'name',
-      name: 'CÔNG VIỆC',
-    },
-    {
-      key: 'category',
-      name: 'PHÂN LOẠI',
-    },
-    {
-      key: 'related',
-      name: 'LIÊN QUAN',
-    },
-    {
-      key: 'assignee',
-      name: 'NGƯỜI PHỤ TRÁCH',
-    },
-    {
-      key: 'deadline',
-      name: 'THỜI HẠN',
-    },
-    {
-      key: 'priority',
-      name: 'ƯU TIÊN',
-    },
-    {
-      key: 'progress',
-      name: 'TIẾN ĐỘ',
-    },
-    {
-      key: 'status',
-      name: 'TRẠNG THÁI',
-    },
-    {
-      key: 'tags',
-      name: 'TAGS',
-
-    },
-    {
-      key: 'createdAt',
-      name: 'NGÀY TẠO',
-    },
-  ];
-};
+export const columnTableWorkManagement
+  = (): TColumnsTable<WorkManagementRow> => {
+    return [
+      {
+        key: 'name',
+        name: 'CÔNG VIỆC',
+      },
+      {
+        key: 'category',
+        name: 'PHÂN LOẠI',
+      },
+      {
+        key: 'related',
+        name: 'LIÊN QUAN',
+      },
+      {
+        key: 'assignee',
+        name: 'NGƯỜI PHỤ TRÁCH',
+      },
+      {
+        key: 'deadline',
+        name: 'THỜI HẠN',
+      },
+      {
+        key: 'priority',
+        name: 'ƯU TIÊN',
+      },
+      {
+        key: 'progress',
+        name: 'TIẾN ĐỘ',
+      },
+      {
+        key: 'status',
+        name: 'TRẠNG THÁI',
+      },
+      {
+        key: 'tags',
+        name: 'TAGS',
+      },
+      {
+        key: 'createdAt',
+        name: 'NGÀY TẠO',
+      },
+    ];
+  };

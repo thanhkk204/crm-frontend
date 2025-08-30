@@ -29,9 +29,14 @@ export function CategoryCard({ title, items, icon }: CategoryCardProps) {
           {items.map((item, index) => {
             const key = `card-${index}`;
             return (
-              <div key={key} className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+              <div
+                key={key}
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors duration-200"
+              >
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{item.label}</p>
+                  <p className="text-sm font-medium text-gray-900">
+                    {item.label}
+                  </p>
                   <p className="text-xs text-gray-500 mt-1">
                     Doanh thu TB:
                     {item.revenue}

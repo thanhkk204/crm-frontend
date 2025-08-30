@@ -3,7 +3,8 @@ import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-fil
 import { RATING_VALUES } from '@/types/record-fields/FieldMetadata';
 
 const ObjectFilterDropdownRatingInput = () => {
-  const { applyOneRecordFilter, handleSetApplyRecordFilter } = useApplyOneRecordFilterProvider();
+  const { applyOneRecordFilter, handleSetApplyRecordFilter }
+    = useApplyOneRecordFilterProvider();
   const value = applyOneRecordFilter?.value;
   const newValue = !value ? undefined : RATING_VALUES[+value];
   return (

@@ -16,15 +16,30 @@ type AvatarChipProps = {
   limit?: number;
 };
 
-const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl, avatarType, LeftIcon, isIconInverted, className, limit }) => {
+const AvatarChip: FC<AvatarChipProps> = ({
+  name,
+  placeholderColorSeed,
+  avatarUrl,
+  avatarType,
+  LeftIcon,
+  isIconInverted,
+  className,
+  limit,
+}) => {
   const isRounded = avatarType === 'rounded';
   return (
     <HoverItem
-      className={cn('bg-[#0000000a] w-fit flex items-center gap-1 px-1 py-[2px] text-333333 text-sm hover:!bg-[#0000000a] rounded-md truncate', className)}
+      className={cn(
+        'bg-[#0000000a] w-fit flex items-center gap-1 px-1 py-[2px] text-333333 text-sm hover:!bg-[#0000000a] rounded-md truncate',
+        className,
+      )}
     >
       {!isIconInverted && (
         <div
-          className={cn('flex items-center justify-center size-4 overflow-hidden flex-shrink-0', isRounded ? 'rounded-full' : 'rounded-sm')}
+          className={cn(
+            'flex items-center justify-center size-4 overflow-hidden flex-shrink-0',
+            isRounded ? 'rounded-full' : 'rounded-sm',
+          )}
         >
           <Avatar
             src={avatarUrl}
@@ -38,7 +53,6 @@ const AvatarChip: FC<AvatarChipProps> = ({ name, placeholderColorSeed, avatarUrl
       )}
       <span className="truncate block">{name}</span>
     </HoverItem>
-
   );
 };
 

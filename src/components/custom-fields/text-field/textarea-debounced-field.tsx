@@ -9,7 +9,8 @@ import { useCallback, useMemo } from 'react';
 import WapperField from '../wapper-field';
 import TextAreaField from './textarea-field';
 
-type TextareaDebouncedFieldProps = { } & Omit<TextAreaFieldProps, 'value'> & useInputDebouncedPayload;
+type TextareaDebouncedFieldProps = {} & Omit<TextAreaFieldProps, 'value'> &
+  useInputDebouncedPayload;
 
 const TextareaDebouncedField: FC<TextareaDebouncedFieldProps> = ({
   value,

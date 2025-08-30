@@ -1,6 +1,13 @@
 'use client';
 
-import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/shadcn-ui/alert-dialog';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/shadcn-ui/alert-dialog';
 import { Button } from '@/components/shadcn-ui/button';
 import { AlertTriangle } from 'lucide-react';
 
@@ -32,7 +39,9 @@ export function DeleteEmployeeConfirmation({
   };
 
   const employeeName = employee
-    ? `${employee.firstName || ''} ${employee.lastName || ''}`.trim() || employee.employeeCode || 'Nhân viên'
+    ? `${employee.firstName || ''} ${employee.lastName || ''}`.trim()
+    || employee.employeeCode
+    || 'Nhân viên'
     : 'Nhân viên';
 
   return (
@@ -62,11 +71,7 @@ export function DeleteEmployeeConfirmation({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="sm:justify-end gap-2 mt-4">
-          <Button
-            variant="outline"
-            onClick={onClose}
-            disabled={loading}
-          >
+          <Button variant="outline" onClick={onClose} disabled={loading}>
             Hủy
           </Button>
           <Button

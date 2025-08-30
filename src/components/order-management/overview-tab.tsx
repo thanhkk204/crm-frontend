@@ -1,11 +1,15 @@
-/* eslint-disable style/indent */
 /* eslint-disable react/no-array-index-key */
 'use client';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
 import StatCard from '@/components/sales-activities/stat-card';
-import { OrderStateEnum, useFetchOrderOverviewQuery, useFindHistoryQuery, useFindManyOrderQuery } from '@/generated/graphql';
+import {
+  OrderStateEnum,
+  useFetchOrderOverviewQuery,
+  useFindHistoryQuery,
+  useFindManyOrderQuery,
+} from '@/generated/graphql';
 import { isBeforeDate } from '@/utils/date/date';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { formatDistance } from 'date-fns';
@@ -81,9 +85,11 @@ const OverviewTab = () => {
         >
           <ScrollArea className="max-h-60">
             <div className="space-y-2">
-              {(orders).map((order, index) => {
+              {orders.map((order, index) => {
                 const currentOrder = order?.node;
-                const isDue = currentOrder?.dueDate ? isBeforeDate(currentOrder?.dueDate, new Date()) : false;
+                const isDue = currentOrder?.dueDate
+                  ? isBeforeDate(currentOrder?.dueDate, new Date())
+                  : false;
                 return (
                   <NotableOrderCard
                     key={index}
@@ -98,7 +104,6 @@ const OverviewTab = () => {
               {orders?.length <= 0 && !loadingOrder && <EmtyCard />}
             </div>
           </ScrollArea>
-
         </InfoCard>
         <InfoCard
           title="Hoạt động gần đây"
@@ -116,18 +121,19 @@ const OverviewTab = () => {
                     orderId={current?.order?.orderNumber ?? ''}
                     baseColor="blue"
                     type={current?.note ?? ''}
-                    time={current?.createdAt
-                      ? formatDistance(current?.createdAt, new Date(), {
-                        addSuffix: true,
-                      })
-                      : ''}
+                    time={
+                      current?.createdAt
+                        ? formatDistance(current?.createdAt, new Date(), {
+                            addSuffix: true,
+                          })
+                        : ''
+                    }
                   />
                 );
               })}
               {orderHistories?.length <= 0 && !loadingHistory && <EmtyCard />}
             </div>
           </ScrollArea>
-
         </InfoCard>
       </div>
     </>

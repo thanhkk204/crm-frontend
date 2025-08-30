@@ -28,5 +28,4 @@ export const RELATION_TYPES: Record<
     imageSrc: imagePath.oneToMany,
     isImageFlipped: true,
   },
-
 };

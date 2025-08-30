@@ -20,7 +20,8 @@ import { useState } from 'react';
 
 export default function AnalyticsDashboard() {
   const { activeTab, handleActiveTab } = useOrderProvider();
-  const [isCreateReportDialogOpen, setIsCreateReportDialogOpen] = useState(false);
+  const [isCreateReportDialogOpen, setIsCreateReportDialogOpen]
+    = useState(false);
 
   const handleCreateReportClick = () => {
     setIsCreateReportDialogOpen(true);

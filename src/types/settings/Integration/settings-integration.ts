@@ -1,6 +1,9 @@
 import type { IntegrationBoxProps } from '@/components/settings/integrations/integration-box';
 
-export type IIntegrationItem = Pick<IntegrationBoxProps, 'href' | 'images' | 'type' | 'title' | 'textBtn'> & {
+export type IIntegrationItem = Pick<
+  IntegrationBoxProps,
+  'href' | 'images' | 'type' | 'title' | 'textBtn'
+> & {
   key: string;
 };
 

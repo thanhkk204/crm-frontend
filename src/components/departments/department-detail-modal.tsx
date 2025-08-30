@@ -1,7 +1,14 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import BadgeStatus from '@/components/ui/badge-status';
 import { DepartmentStatusEnum } from '@/generated/graphql';
@@ -80,19 +87,33 @@ const DepartmentDetailModal = ({
           <div className="space-y-6 py-4">
             {/* Basic Information */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Thông tin cơ bản</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Thông tin cơ bản
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-500">Tên phòng ban</Label>
+                  <Label className="text-sm font-medium text-gray-500">
+                    Tên phòng ban
+                  </Label>
                   <p className="text-sm text-gray-900">{department.name}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-500">Trạng thái</Label>
+                  <Label className="text-sm font-medium text-gray-500">
+                    Trạng thái
+                  </Label>
                   <div>
-                    <BadgeStatus color={department.status === DepartmentStatusEnum.ACTIVE ? 'green' : 'gray'}>
-                      {department.status === DepartmentStatusEnum.ACTIVE ? 'Hoạt động' : 'Không hoạt động'}
+                    <BadgeStatus
+                      color={
+                        department.status === DepartmentStatusEnum.ACTIVE
+                          ? 'green'
+                          : 'gray'
+                      }
+                    >
+                      {department.status === DepartmentStatusEnum.ACTIVE
+                        ? 'Hoạt động'
+                        : 'Không hoạt động'}
                     </BadgeStatus>
                   </div>
                 </div>
@@ -100,24 +121,34 @@ const DepartmentDetailModal = ({
 
               {department.description && (
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-500">Mô tả</Label>
-                  <p className="text-sm text-gray-900">{department.description}</p>
+                  <Label className="text-sm font-medium text-gray-500">
+                    Mô tả
+                  </Label>
+                  <p className="text-sm text-gray-900">
+                    {department.description}
+                  </p>
                 </div>
               )}
             </div>
 
             {/* Manager Information */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Trưởng phòng</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Trưởng phòng
+              </h3>
 
               <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
                 <div className="p-2 bg-white rounded-full">
                   <IconUser size={16} className="text-gray-600" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{managerName}</p>
+                  <p className="text-sm font-medium text-gray-900">
+                    {managerName}
+                  </p>
                   {department.manager?.email && (
-                    <p className="text-xs text-gray-500">{department.manager.email}</p>
+                    <p className="text-xs text-gray-500">
+                      {department.manager.email}
+                    </p>
                   )}
                   {department.manager?.employeeCode && (
                     <p className="text-xs text-gray-500">
@@ -139,8 +170,12 @@ const DepartmentDetailModal = ({
                     <IconUsers size={16} className="text-blue-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-900">Số nhân viên</p>
-                    <p className="text-lg font-semibold text-blue-600">{department.employeeCount || 0}</p>
+                    <p className="text-sm font-medium text-gray-900">
+                      Số nhân viên
+                    </p>
+                    <p className="text-lg font-semibold text-blue-600">
+                      {department.employeeCount || 0}
+                    </p>
                   </div>
                 </div>
 
@@ -166,7 +201,9 @@ const DepartmentDetailModal = ({
             {department.employees && department.employees.length > 0 && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-medium text-gray-900">Nhân viên</h3>
+                  <h3 className="text-lg font-medium text-gray-900">
+                    Nhân viên
+                  </h3>
                   <Button
                     variant="outline"
                     size="sm"
@@ -178,11 +215,18 @@ const DepartmentDetailModal = ({
 
                 <div className="space-y-2 max-h-60 overflow-y-auto">
                   {department.employees.slice(0, 8).map((employee) => {
-                    const fullName = `${employee.firstName || ''} ${employee.lastName || ''}`.trim();
-                    const displayName = fullName || (employee as any).email || 'Nhân viên không xác định';
+                    const fullName
+                      = `${employee.firstName || ''} ${employee.lastName || ''}`.trim();
+                    const displayName
+                      = fullName
+                        || (employee as any).email
+                        || 'Nhân viên không xác định';
 
                     return (
-                      <div key={employee.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                      <div
+                        key={employee.id}
+                        className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                      >
                         <div className="flex items-center space-x-3">
                           <div className="p-2 bg-white rounded-full">
                             <IconUser size={14} className="text-gray-600" />
@@ -216,24 +260,30 @@ const DepartmentDetailModal = ({
 
                         <div className="flex items-center space-x-2">
                           {(employee as any).status && (
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                              (employee as any).status === 'ACTIVE'
-                                ? 'bg-green-100 text-green-800'
-                                : 'bg-gray-100 text-gray-800'
-                            }`}
+                            <span
+                              className={`px-2 py-1 rounded-full text-xs font-medium ${
+                                (employee as any).status === 'ACTIVE'
+                                  ? 'bg-green-100 text-green-800'
+                                  : 'bg-gray-100 text-gray-800'
+                              }`}
                             >
-                              {(employee as any).status === 'ACTIVE' ? 'Hoạt động' : 'Không hoạt động'}
+                              {(employee as any).status === 'ACTIVE'
+                                ? 'Hoạt động'
+                                : 'Không hoạt động'}
                             </span>
                           )}
                           {(employee as any).employmentType && (
                             <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-medium">
                               {(employee as any).employmentType === 'FULL_TIME'
                                 ? 'Toàn thời gian'
-                                : (employee as any).employmentType === 'PART_TIME'
+                                : (employee as any).employmentType
+                                  === 'PART_TIME'
                                     ? 'Bán thời gian'
-                                    : (employee as any).employmentType === 'CONTRACT'
+                                    : (employee as any).employmentType
+                                      === 'CONTRACT'
                                         ? 'Hợp đồng'
-                                        : (employee as any).employmentType === 'INTERN'
+                                        : (employee as any).employmentType
+                                          === 'INTERN'
                                             ? 'Thực tập'
                                             : (employee as any).employmentType}
                             </span>
@@ -282,10 +332,7 @@ const DepartmentDetailModal = ({
             </div>
 
             <div className="flex space-x-2">
-              <Button
-                variant="outline"
-                onClick={() => onEdit?.(department)}
-              >
+              <Button variant="outline" onClick={() => onEdit?.(department)}>
                 Chỉnh sửa
               </Button>
               <Button

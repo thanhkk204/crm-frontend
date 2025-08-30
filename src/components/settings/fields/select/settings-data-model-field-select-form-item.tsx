@@ -3,11 +3,22 @@ import type { FieldMetadataItemOption } from '@/types/graphql';
 import type { useInputDebouncedPayload } from '@/types/hooks';
 import type { FC } from 'react';
 import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
 import HoverItem from '@/components/ui/hover-item';
 import { cn } from '@/utils/cn';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
-import { IconCheck, IconDotsVertical, IconGripVertical, IconTrash, IconX } from '@tabler/icons-react';
+import {
+  IconCheck,
+  IconDotsVertical,
+  IconGripVertical,
+  IconTrash,
+  IconX,
+} from '@tabler/icons-react';
 import SettingsSelectColor from './settings-select-color';
 
 type SettingsDataModelFieldSelectFormItemProps = {
@@ -17,9 +28,21 @@ type SettingsDataModelFieldSelectFormItemProps = {
   handleSetDefault?: (option: FieldMetadataItemOption) => void;
 } & Pick<useInputDebouncedPayload, 'onValueChange' | 'timer'>;
 
-const SettingsDataModelFieldSelectFormItem: FC<SettingsDataModelFieldSelectFormItemProps> = ({ option, handleRemove, defaultValue, handleSetDefault, onValueChange, timer }) => {
+const SettingsDataModelFieldSelectFormItem: FC<
+  SettingsDataModelFieldSelectFormItemProps
+> = ({
+  option,
+  handleRemove,
+  defaultValue,
+  handleSetDefault,
+  onValueChange,
+  timer,
+}) => {
   const valueOption = applySimpleQuotesToString(option?.value);
-  const isCheck = typeof defaultValue === 'string' ? defaultValue === valueOption : defaultValue?.includes(valueOption);
+  const isCheck
+    = typeof defaultValue === 'string'
+      ? defaultValue === valueOption
+      : defaultValue?.includes(valueOption);
   return (
     <div className="flex items-center gap-4">
       <IconGripVertical size={16} className="text-cccccc" />
@@ -33,7 +56,12 @@ const SettingsDataModelFieldSelectFormItem: FC<SettingsDataModelFieldSelectFormI
         timer={timer}
         endContent={(
           <>
-            {isCheck && <IconCheck size={16} className="absolute right-2 top-1/2 -translate-y-1/2 text-cccccc" /> }
+            {isCheck && (
+              <IconCheck
+                size={16}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-cccccc"
+              />
+            )}
           </>
         )}
       />
@@ -65,7 +93,6 @@ const SettingsDataModelFieldSelectFormItem: FC<SettingsDataModelFieldSelectFormI
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-
     </div>
   );
 };

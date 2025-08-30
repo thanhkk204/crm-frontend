@@ -3,7 +3,11 @@ import { TEXT_DATA_MODEL_SELECT_OPTIONS } from '@/constants/text-data-model-sele
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollDataModelText = <T extends boolean>({ name = 'settings.displayedMaxRows', placeholder = 'Select', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollDataModelText = <T extends boolean>({
+  name = 'settings.displayedMaxRows',
+  placeholder = 'Select',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const OPTIONS = useMemo(() => {
     return TEXT_DATA_MODEL_SELECT_OPTIONS.map(option => ({
       ...option,

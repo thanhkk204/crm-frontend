@@ -6,7 +6,10 @@ const OverviewCEOStatusLead = () => {
   return (
     <Paper className="space-y-4">
       <PaperHeading title="Danh sách lead theo trạng thái" hiddenBorder />
-      <ReactTableGridCustom columns={columnTableDashboardLead({})} data={[] as any} />
+      <ReactTableGridCustom
+        columns={columnTableDashboardLead({})}
+        data={[] as any}
+      />
     </Paper>
   );
 };

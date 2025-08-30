@@ -47,7 +47,8 @@ export const useDepartmentsList = () => {
       const searchLower = searchText.toLowerCase().trim();
       filtered = filtered.filter((dept) => {
         const nameMatch = dept.name.toLowerCase().includes(searchLower);
-        const descriptionMatch = dept.description?.toLowerCase().includes(searchLower) || false;
+        const descriptionMatch
+          = dept.description?.toLowerCase().includes(searchLower) || false;
         return nameMatch || descriptionMatch;
       });
     }
@@ -63,19 +64,24 @@ export const useDepartmentsList = () => {
   }, [filteredDepartments, page, limit]);
 
   // Transform departments for display
-  const departmentCards = useMemo(() =>
-    paginatedDepartments.map(dept => ({
-      id: dept.id,
-      name: dept.name,
-      description: dept.description || 'Không có mô tả',
-      manager: dept.manager ? `${dept.manager.firstName || ''} ${dept.manager.lastName || ''}`.trim() : 'Chưa có trưởng phòng',
-      employeeCount: dept.employeeCount || 0,
-      isActive: dept.status === DepartmentStatusEnum.ACTIVE,
-      status: dept.status,
-      budget: dept.budget,
-      managerId: dept.managerId,
-      employees: dept.employees || [], // Include employees data from backend
-    })), [paginatedDepartments]);
+  const departmentCards = useMemo(
+    () =>
+      paginatedDepartments.map(dept => ({
+        id: dept.id,
+        name: dept.name,
+        description: dept.description || 'Không có mô tả',
+        manager: dept.manager
+          ? `${dept.manager.firstName || ''} ${dept.manager.lastName || ''}`.trim()
+          : 'Chưa có trưởng phòng',
+        employeeCount: dept.employeeCount || 0,
+        isActive: dept.status === DepartmentStatusEnum.ACTIVE,
+        status: dept.status,
+        budget: dept.budget,
+        managerId: dept.managerId,
+        employees: dept.employees || [], // Include employees data from backend
+      })),
+    [paginatedDepartments],
+  );
 
   // Filter change handler
   const handleFilterChange = (newFilters: Partial<DepartmentFilters>) => {
@@ -94,8 +100,9 @@ export const useDepartmentsList = () => {
 
   // Check if filters are active
   const hasActiveFilters = useMemo(() => {
-    return searchText.trim() !== ''
-      || filters.status !== DepartmentStatusEnum.ACTIVE;
+    return (
+      searchText.trim() !== '' || filters.status !== DepartmentStatusEnum.ACTIVE
+    );
   }, [searchText, filters]);
 
   return {

@@ -13,21 +13,44 @@ const AccountsPage = () => {
 
   return (
     <>
-      <HeadingForm title="Connected accounts" description="Manage your internet accounts.">
+      <HeadingForm
+        title="Connected accounts"
+        description="Manage your internet accounts."
+      >
         {data?.connectedAccounts?.edges?.map((item) => {
           const current = item?.node;
-          return <ProviderBox calendarChannels={current?.calendarChannels} messageChannels={current?.messageChannels} key={current?.id} email={current?.handle} type={current?.provider} />;
+          return (
+            <ProviderBox
+              calendarChannels={current?.calendarChannels}
+              messageChannels={current?.messageChannels}
+              key={current?.id}
+              email={current?.handle}
+              type={current?.provider}
+            />
+          );
         })}
       </HeadingForm>
 
       <SettingsAccountsBlockListSection />
 
-      <HeadingForm title="Settings" description="Configure your emails and calendar settings." classNameContent="grid grid-cols-2 gap-4">
+      <HeadingForm
+        title="Settings"
+        description="Configure your emails and calendar settings."
+        classNameContent="grid grid-cols-2 gap-4"
+      >
         <LinkLanguage href={routerPath.settingsAccountEmails}>
-          <SelectorAccountsBox title="Emails" description="Set email visibility, manage your blocklist and more." icon={IconMailCog} />
+          <SelectorAccountsBox
+            title="Emails"
+            description="Set email visibility, manage your blocklist and more."
+            icon={IconMailCog}
+          />
         </LinkLanguage>
         <LinkLanguage href={routerPath.settingsAccountCalendars}>
-          <SelectorAccountsBox title="Calendar" description="Configure and customize your calendar preferences." icon={IconCalendarEvent} />
+          <SelectorAccountsBox
+            title="Calendar"
+            description="Configure and customize your calendar preferences."
+            icon={IconCalendarEvent}
+          />
         </LinkLanguage>
       </HeadingForm>
     </>

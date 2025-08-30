@@ -24,7 +24,9 @@ const OPTIONS = Object.entries(SETTINGS_FIELD_CURRENCY_CODES).map(
   }),
 );
 
-export const SettingsDataModelFieldCurrencyForm = ({ disabled }: SettingsDataModelFieldCurrencyFormProps) => {
+export const SettingsDataModelFieldCurrencyForm = ({
+  disabled,
+}: SettingsDataModelFieldCurrencyFormProps) => {
   const { formik } = useFormFieldsProvider();
   return (
     <SelectorDefaultBox
@@ -42,7 +44,10 @@ export const SettingsDataModelFieldCurrencyForm = ({ disabled }: SettingsDataMod
         renderValue={RenderWithIcon as any}
         renderItem={RenderWithIcon}
         onChangeSelected={(selected) => {
-          formik?.setFieldValue('defaultValue.currencyCode', selected as string);
+          formik?.setFieldValue(
+            'defaultValue.currencyCode',
+            selected as string,
+          );
         }}
       />
     </SelectorDefaultBox>

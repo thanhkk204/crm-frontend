@@ -5,7 +5,12 @@ import { DatePickerField } from '@/components/custom-fields/date-picker-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import {
   EmployeeLevelEnum,
@@ -46,23 +51,36 @@ export type EmployeeFormValues = {
   officialDate: string;
 };
 
-const validationSchema = toFormikValidationSchema(z.object({
-  firstName: z.string().min(1, 'Tên là bắt buộc'),
-  lastName: z.string().min(1, 'Họ là bắt buộc'),
-  email: z.string().email('Email không hợp lệ').min(1, 'Email là bắt buộc'),
-  phone: z.string().min(1, 'Số điện thoại là bắt buộc'),
-  jobTitle: z.string().optional(),
-  departmentId: z.string().optional(),
-  salary: z.number().min(0, 'Lương phải lớn hơn 0').optional(),
-  hireDate: z.date().nullable().optional(),
-  status: z.nativeEnum(EmployeeStatusEnum, { required_error: 'Trạng thái là bắt buộc' }),
-  employmentType: z.nativeEnum(EmploymentTypeEnum, { required_error: 'Loại hợp đồng là bắt buộc' }),
-  notes: z.string().optional(),
-  level: z.nativeEnum(EmployeeLevelEnum, { required_error: 'Cấp bậc là bắt buộc' }),
-  position: z.nativeEnum(EmployeePositionEnum, { required_error: 'Chức vụ là bắt buộc' }),
-  performance: z.number().min(0, 'Hiệu suất phải từ 0 trở lên').max(100, 'Hiệu suất không được vượt quá 100'),
-  officialDate: z.string().optional(),
-}));
+const validationSchema = toFormikValidationSchema(
+  z.object({
+    firstName: z.string().min(1, 'Tên là bắt buộc'),
+    lastName: z.string().min(1, 'Họ là bắt buộc'),
+    email: z.string().email('Email không hợp lệ').min(1, 'Email là bắt buộc'),
+    phone: z.string().min(1, 'Số điện thoại là bắt buộc'),
+    jobTitle: z.string().optional(),
+    departmentId: z.string().optional(),
+    salary: z.number().min(0, 'Lương phải lớn hơn 0').optional(),
+    hireDate: z.date().nullable().optional(),
+    status: z.nativeEnum(EmployeeStatusEnum, {
+      required_error: 'Trạng thái là bắt buộc',
+    }),
+    employmentType: z.nativeEnum(EmploymentTypeEnum, {
+      required_error: 'Loại hợp đồng là bắt buộc',
+    }),
+    notes: z.string().optional(),
+    level: z.nativeEnum(EmployeeLevelEnum, {
+      required_error: 'Cấp bậc là bắt buộc',
+    }),
+    position: z.nativeEnum(EmployeePositionEnum, {
+      required_error: 'Chức vụ là bắt buộc',
+    }),
+    performance: z
+      .number()
+      .min(0, 'Hiệu suất phải từ 0 trở lên')
+      .max(100, 'Hiệu suất không được vượt quá 100'),
+    officialDate: z.string().optional(),
+  }),
+);
 
 const AddEmployeeDialog = ({
   open,
@@ -104,60 +122,68 @@ const AddEmployeeDialog = ({
   };
 
   // Function to get initial values based on employee data
-  const getInitialValues = useCallback((employeeData?: any): EmployeeFormValues => {
-    const departmentId = employeeData?.departmentId || employeeData?.department?.id || '';
+  const getInitialValues = useCallback(
+    (employeeData?: any): EmployeeFormValues => {
+      const departmentId
+        = employeeData?.departmentId || employeeData?.department?.id || '';
 
-    // Debug: Log the values to understand the issue
-    if (mode === 'edit' && employeeData) {
-      console.warn('Debug - Employee data:', {
-        employeeData,
-        extractedDepartmentId: departmentId,
-        departmentOptions,
-        optionValues: departmentOptions.map(opt => opt.value),
-        hireDate: employeeData?.hireDate,
-        officialDate: employeeData?.officialDate,
-      });
-    }
+      // Debug: Log the values to understand the issue
+      if (mode === 'edit' && employeeData) {
+        console.warn('Debug - Employee data:', {
+          employeeData,
+          extractedDepartmentId: departmentId,
+          departmentOptions,
+          optionValues: departmentOptions.map(opt => opt.value),
+          hireDate: employeeData?.hireDate,
+          officialDate: employeeData?.officialDate,
+        });
+      }
 
-    // Don't validate against departmentOptions here as they might not be loaded yet
-    // Let the SelectField handle the validation
-    return {
-      firstName: employeeData?.firstName || '',
-      lastName: employeeData?.lastName || '',
-      email: employeeData?.email || '',
-      phone: employeeData?.phone || '',
-      jobTitle: employeeData?.jobTitle || '',
-      departmentId,
-      salary: employeeData?.salary || 0,
-      hireDate: parseDate(employeeData?.hireDate),
-      status: employeeData?.status || EmployeeStatusEnum.ACTIVE,
-      employmentType: employeeData?.employmentType || EmploymentTypeEnum.FULL_TIME,
-      notes: employeeData?.notes || '',
-      level: employeeData?.level || EmployeeLevelEnum.JUNIOR,
-      position: employeeData?.position || EmployeePositionEnum.STAFF,
-      performance: employeeData?.performance || 0,
-      officialDate: employeeData?.officialDate || '',
-    };
-  }, [departmentOptions, mode]);
+      // Don't validate against departmentOptions here as they might not be loaded yet
+      // Let the SelectField handle the validation
+      return {
+        firstName: employeeData?.firstName || '',
+        lastName: employeeData?.lastName || '',
+        email: employeeData?.email || '',
+        phone: employeeData?.phone || '',
+        jobTitle: employeeData?.jobTitle || '',
+        departmentId,
+        salary: employeeData?.salary || 0,
+        hireDate: parseDate(employeeData?.hireDate),
+        status: employeeData?.status || EmployeeStatusEnum.ACTIVE,
+        employmentType:
+          employeeData?.employmentType || EmploymentTypeEnum.FULL_TIME,
+        notes: employeeData?.notes || '',
+        level: employeeData?.level || EmployeeLevelEnum.JUNIOR,
+        position: employeeData?.position || EmployeePositionEnum.STAFF,
+        performance: employeeData?.performance || 0,
+        officialDate: employeeData?.officialDate || '',
+      };
+    },
+    [departmentOptions, mode],
+  );
 
   // Get default empty values for form reset
-  const getEmptyValues = useCallback((): EmployeeFormValues => ({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    jobTitle: '',
-    departmentId: '',
-    salary: 0,
-    hireDate: null,
-    status: EmployeeStatusEnum.ACTIVE,
-    employmentType: EmploymentTypeEnum.FULL_TIME,
-    notes: '',
-    level: EmployeeLevelEnum.JUNIOR,
-    position: EmployeePositionEnum.STAFF,
-    performance: 0,
-    officialDate: '',
-  }), []);
+  const getEmptyValues = useCallback(
+    (): EmployeeFormValues => ({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      jobTitle: '',
+      departmentId: '',
+      salary: 0,
+      hireDate: null,
+      status: EmployeeStatusEnum.ACTIVE,
+      employmentType: EmploymentTypeEnum.FULL_TIME,
+      notes: '',
+      level: EmployeeLevelEnum.JUNIOR,
+      position: EmployeePositionEnum.STAFF,
+      performance: 0,
+      officialDate: '',
+    }),
+    [],
+  );
 
   const handleClose = useCallback(() => {
     onOpenChange(false);
@@ -219,7 +245,11 @@ const AddEmployeeDialog = ({
             </p>
           </div>
         </DialogHeader>
-        <form key={formKey} onSubmit={formik.handleSubmit} className="space-y-5 mt-6">
+        <form
+          key={formKey}
+          onSubmit={formik.handleSubmit}
+          className="space-y-5 mt-6"
+        >
           {/* Row 1: Họ tên và Email */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
@@ -317,7 +347,8 @@ const AddEmployeeDialog = ({
               </Label>
               <DatePickerField
                 selected={formik.values.hireDate || undefined}
-                onSelect={date => formik.setFieldValue('hireDate', date || null)}
+                onSelect={date =>
+                  formik.setFieldValue('hireDate', date || null)}
                 mode="single"
                 placeholder="dd/mm/yyyy"
               />
@@ -327,8 +358,16 @@ const AddEmployeeDialog = ({
                 Ngày chính thức
               </Label>
               <DatePickerField
-                selected={formik.values.officialDate ? parseDate(formik.values.officialDate) || undefined : undefined}
-                onSelect={date => formik.setFieldValue('officialDate', date ? date.toISOString().split('T')[0] : '')}
+                selected={
+                  formik.values.officialDate
+                    ? parseDate(formik.values.officialDate) || undefined
+                    : undefined
+                }
+                onSelect={date =>
+                  formik.setFieldValue(
+                    'officialDate',
+                    date ? date.toISOString().split('T')[0] : '',
+                  )}
                 mode="single"
                 placeholder="dd/mm/yyyy"
               />
@@ -378,12 +417,23 @@ const AddEmployeeDialog = ({
             </Button>
             <Button
               type="submit"
-              disabled={loading || !formik.values.lastName || !formik.values.email || !formik.values.phone || !formik.values.departmentId || !formik.values.status}
+              disabled={
+                loading
+                || !formik.values.lastName
+                || !formik.values.email
+                || !formik.values.phone
+                || !formik.values.departmentId
+                || !formik.values.status
+              }
               className="bg-blue-600 hover:bg-blue-700 px-6"
             >
               {loading
-                ? (mode === 'edit' ? 'Đang cập nhật...' : 'Đang thêm...')
-                : (mode === 'edit' ? 'Cập nhật nhân viên' : 'Thêm nhân viên')}
+                ? mode === 'edit'
+                  ? 'Đang cập nhật...'
+                  : 'Đang thêm...'
+                : mode === 'edit'
+                  ? 'Cập nhật nhân viên'
+                  : 'Thêm nhân viên'}
             </Button>
           </div>
         </form>

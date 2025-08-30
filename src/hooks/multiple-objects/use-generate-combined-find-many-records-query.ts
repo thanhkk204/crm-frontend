@@ -14,7 +14,8 @@ export const useGenerateCombinedFindManyRecordsQuery = ({
 }: {
   operationSignatures: RecordGqlOperationSignature[];
 }) => {
-  const { objectItems: objectMetadataItems, handleFindObjItems } = useObjectItemsProvider();
+  const { objectItems: objectMetadataItems, handleFindObjItems }
+    = useObjectItemsProvider();
   const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
   if (!isNonEmptyArray(operationSignatures)) {
@@ -23,7 +24,9 @@ export const useGenerateCombinedFindManyRecordsQuery = ({
 
   const queryOperationSignatureWithObjectMetadataItemArray = operationSignatures
     .map((operationSignature) => {
-      const objectMetadataItem = handleFindObjItems(operationSignature.objectNameSingular);
+      const objectMetadataItem = handleFindObjItems(
+        operationSignature.objectNameSingular,
+      );
 
       if (isUndefined(objectMetadataItem)) {
         throw new Error(
@@ -95,10 +98,10 @@ export const useGenerateCombinedFindManyRecordsQuery = ({
               objectMetadataItems,
               objectMetadataItem,
               recordGqlFields:
-              operationSignature.fields
-              ?? generateDepthOneRecordGqlFields({
-                objectMetadataItem,
-              }),
+                operationSignature.fields
+                ?? generateDepthOneRecordGqlFields({
+                  objectMetadataItem,
+                }),
               objectPermissionsByObjectMetadataId,
             })}
             cursor

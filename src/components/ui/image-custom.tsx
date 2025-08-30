@@ -8,7 +8,8 @@ import Image from 'next/image';
 export type ImageCustomProps = {
   isLocal?: boolean;
   fallbackSrc?: string;
-} & Omit<ImageProps, 'src'> & Partial<Pick<ImageProps, 'src'>>;
+} & Omit<ImageProps, 'src'> &
+Partial<Pick<ImageProps, 'src'>>;
 
 const ImageCustom: FC<ImageCustomProps> = ({
   alt,

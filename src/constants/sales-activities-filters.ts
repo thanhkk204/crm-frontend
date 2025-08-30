@@ -26,9 +26,4 @@ export const SOURCE_OPTIONS = [
   'Referral',
 ];
 
-export const PRIORITY_OPTIONS = [
-  'Tất cả mức độ',
-  'Cao',
-  'Trung bình',
-  'Thấp',
-];
+export const PRIORITY_OPTIONS = ['Tất cả mức độ', 'Cao', 'Trung bình', 'Thấp'];

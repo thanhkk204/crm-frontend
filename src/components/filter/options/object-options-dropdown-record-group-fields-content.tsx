@@ -1,6 +1,14 @@
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/shadcn-ui/dropdown-menu';
+import {
+  FilterBackButtonHeader,
+  FilterDropdownMenuItem,
+} from '@/components/ui/filter-dropdown';
 import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon } from '@/components/ui/selector';
@@ -14,9 +22,13 @@ import { IconCheck } from '@tabler/icons-react';
 import { useState } from 'react';
 
 const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
-  const { objectMetadataItem, view, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
+  const { objectMetadataItem, view, recordGroupFieldMetadata }
+    = useObjectOptionsDropdownViewProvider();
   const [inputText, setInputText] = useState('');
-  const { filteredRecordGroupFieldMetadataItems } = useSearchRecordGroupField({ input: inputText, fields: objectMetadataItem?.fields });
+  const { filteredRecordGroupFieldMetadataItems } = useSearchRecordGroupField({
+    input: inputText,
+    fields: objectMetadataItem?.fields,
+  });
   const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   // const { deleteViewGroupRecords } = usePersistViewGroupRecords();
 
@@ -50,7 +62,8 @@ const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
         )}
 
         {filteredRecordGroupFieldMetadataItems?.map((fieldMetadataItem) => {
-          const isActive = fieldMetadataItem?.id === recordGroupFieldMetadata?.id;
+          const isActive
+            = fieldMetadataItem?.id === recordGroupFieldMetadata?.id;
           return (
             <HoverItem
               key={fieldMetadataItem?.id}
@@ -70,7 +83,6 @@ const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
             </HoverItem>
           );
         })}
-
       </DropdownMenuGroup>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuItem className="m-1">

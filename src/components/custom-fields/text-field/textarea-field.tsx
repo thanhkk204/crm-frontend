@@ -7,11 +7,25 @@ import { get } from 'lodash-es';
 import { useMemo } from 'react';
 import WapperField from '../wapper-field';
 
-export type TextAreaFieldProps = { } & ComponentProps<'textarea'> & IFormDefault<any> & FieldWapperOmit;
+export type TextAreaFieldProps = {} & ComponentProps<'textarea'> &
+  IFormDefault<any> &
+  FieldWapperOmit;
 
-const TextAreaField = (
-  { ref, label, required, labelProps, msgError, formik, name, value, className, classWapper, ...props }: TextAreaFieldProps & { ref?: React.RefObject<HTMLTextAreaElement | null> },
-) => {
+const TextAreaField = ({
+  ref,
+  label,
+  required,
+  labelProps,
+  msgError,
+  formik,
+  name,
+  value,
+  className,
+  classWapper,
+  ...props
+}: TextAreaFieldProps & {
+  ref?: React.RefObject<HTMLTextAreaElement | null>;
+}) => {
   const values = useMemo(
     () => (formik && name ? get(formik?.values, name) : value),
     // eslint-disable-next-line react-hooks/exhaustive-deps

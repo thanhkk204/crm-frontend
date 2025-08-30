@@ -57,10 +57,7 @@ const EmployeeManagement = () => {
   });
 
   // Use the update employee hook
-  const {
-    updateEmployee,
-    loading: updateLoading,
-  } = useEmployeeUpdate(() => {
+  const { updateEmployee, loading: updateLoading } = useEmployeeUpdate(() => {
     // Refetch employees list after successful update
     refetch();
     setIsDialogOpen(false);
@@ -69,10 +66,7 @@ const EmployeeManagement = () => {
   });
 
   // Use the delete employee hook
-  const {
-    deleteEmployee,
-    loading: deleteLoading,
-  } = useEmployeeDelete(() => {
+  const { deleteEmployee, loading: deleteLoading } = useEmployeeDelete(() => {
     // Refetch employees list after successful deletion
     refetch();
     setDeleteConfirmOpen(false);
@@ -138,7 +132,6 @@ const EmployeeManagement = () => {
       // If there's a validation error, keep the dialog open
       if (error instanceof Error && error.message.includes('Required fields')) {
         // Dialog stays open for user to fix validation errors
-
       }
     }
   };
@@ -188,7 +181,7 @@ const EmployeeManagement = () => {
       />
 
       {/* Show loading, error, or empty states */}
-      {(loading || error || (employees.length === 0 && !loading))
+      {loading || error || (employees.length === 0 && !loading)
         ? (
             <EmployeeListStates
               loading={loading}

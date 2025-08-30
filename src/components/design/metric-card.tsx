@@ -15,7 +15,10 @@ export type MetricCardProps = {
 } & Pick<IconWapperProps, 'icon' | 'color'>;
 
 // Use the type of 'color' property directly as the key type
-const formColor: Record<Exclude<IconWapperProps['color'], undefined>, string> = {
+const formColor: Record<
+  Exclude<IconWapperProps['color'], undefined>,
+  string
+> = {
   blue: 'from-blue-50',
   green: 'from-green-50',
   orange: 'from-orange-50',
@@ -27,13 +30,24 @@ const formColor: Record<Exclude<IconWapperProps['color'], undefined>, string> = 
   teal: 'from-teal-50',
 };
 
-const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, revenue = 0, title, color, lastMonth }) => {
+const MetricCard: FC<MetricCardProps> = ({
+  childrenWrapper,
+  icon,
+  kpi = 0,
+  revenue = 0,
+  title,
+  color,
+  lastMonth,
+}) => {
   // const newRevenue = numberMoneyVND(revenue);
   // const newLastMonth = numberMoneyVND(lastMonth ?? 0);
   const currentForm = color ? formColor?.[color] : undefined;
   return (
     <div
-      className={cn('bg-gradient-to-br to-white p-4 rounded-lg shadow hover:shadow-lg transition-all duration-300 transform border flex flex-col gap-1', currentForm)}
+      className={cn(
+        'bg-gradient-to-br to-white p-4 rounded-lg shadow hover:shadow-lg transition-all duration-300 transform border flex flex-col gap-1',
+        currentForm,
+      )}
     >
       <TextWithIcon
         color={color}
@@ -45,7 +59,9 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
       />
       <div>
         <div className="flex items-baseline justify-between mb-3">
-          <h2 className="text-[#151D48] text-[24px] font-semibold">{revenue}</h2>
+          <h2 className="text-[#151D48] text-[24px] font-semibold">
+            {revenue}
+          </h2>
           <div className="group relative">
             <Tooltip
               delayDuration={0}
@@ -74,9 +90,7 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
         <div className="relative">
           <div className="flex items-center justify-between text-xs mb-1">
             <span className="text-gray-500 font-medium">KPI</span>
-            <span className="text-gray-900 font-semibold">
-              {kpi}
-            </span>
+            <span className="text-gray-900 font-semibold">{kpi}</span>
           </div>
           <ProgressBar color={color} value={kpi} />
         </div>

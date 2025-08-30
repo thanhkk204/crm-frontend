@@ -17,11 +17,16 @@ export type IPaginationText = {
   to?: number;
 };
 export type ISetConfigPagination = {} & IPaginationParams & IObjectDynamic;
-export type IPaginationTextFunc = {} & IPaginationText & Pick<ICalculatorTotalPage, 'total'>;
+export type IPaginationTextFunc = {} & IPaginationText &
+  Pick<ICalculatorTotalPage, 'total'>;
 //
 
 // table
-export type IReactTableGridCustom<T = unknown, SR = unknown, K extends Key = Key> = {
+export type IReactTableGridCustom<
+  T = unknown,
+  SR = unknown,
+  K extends Key = Key,
+> = {
   classNameWapperTable?: string;
   classNamePaginationTable?: string;
   hiddenPagination?: boolean;
@@ -41,9 +46,10 @@ export type IReactTableGridCustom<T = unknown, SR = unknown, K extends Key = Key
   rankSTT?: boolean;
   handleScrollBottom?: () => void;
   nextPage?: boolean;
-} & Omit<DataGridProps<T, SR, K>, 'rows' | 'rowKeyGetter'> & ICalculatorTotalPage;
+} & Omit<DataGridProps<T, SR, K>, 'rows' | 'rowKeyGetter'> &
+ICalculatorTotalPage;
 
-export type TColumnsTable<T = unknown, SR = unknown> = readonly ColumnOrColumnGroup<
-  NoInfer<T>,
-  NoInfer<SR>
->[];
+export type TColumnsTable<
+  T = unknown,
+  SR = unknown,
+> = readonly ColumnOrColumnGroup<NoInfer<T>, NoInfer<SR>>[];

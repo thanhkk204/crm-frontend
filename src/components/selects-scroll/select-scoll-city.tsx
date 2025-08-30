@@ -3,7 +3,12 @@ import { useFindManyProvincesQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollCity = <T extends boolean>({ name, label, placeholder, ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollCity = <T extends boolean>({
+  name,
+  label,
+  placeholder,
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data: dataProvince } = useFindManyProvincesQuery({
     variables: {
       filter: {},

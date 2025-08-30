@@ -35,7 +35,6 @@ export const getColorStyle = (text?: ColorStyleType) => {
         subtext: 'text-purple-700',
         badge: 'bg-purple-100 text-purple-800',
         bgFrom: 'from-purple-50',
-
       };
     case ColorStyleType.INDIGO:
       return {
@@ -47,7 +46,6 @@ export const getColorStyle = (text?: ColorStyleType) => {
         subtext: 'text-indigo-700',
         badge: 'bg-indigo-100 text-indigo-800',
         bgFrom: 'from-indigo-50',
-
       };
 
     case ColorStyleType.YELLOW:
@@ -60,7 +58,6 @@ export const getColorStyle = (text?: ColorStyleType) => {
         subtext: 'text-yellow-700',
         badge: 'bg-yellow-100 text-yellow-800',
         bgFrom: 'from-yellow-50',
-
       };
 
     case ColorStyleType.ORANGE:
@@ -73,7 +70,6 @@ export const getColorStyle = (text?: ColorStyleType) => {
         subtext: 'text-orange-700',
         badge: 'bg-orange-100 text-orange-800',
         bgFrom: 'from-orange-50',
-
       };
     case ColorStyleType.BLUE:
       return {
@@ -85,7 +81,6 @@ export const getColorStyle = (text?: ColorStyleType) => {
         subtext: 'text-blue-700',
         badge: 'bg-blue-100 text-blue-800',
         bgFrom: 'from-blue-50',
-
       };
     default:
       return {};

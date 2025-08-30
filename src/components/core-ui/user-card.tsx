@@ -12,7 +12,8 @@ type UserCardProps = {
   limit?: number;
   classNameIcon?: string;
   textIcon?: ReactNode;
-} & TitleWithDescriptionProps & Pick<IconWapperProps, 'rounded' | 'color'>;
+} & TitleWithDescriptionProps &
+Pick<IconWapperProps, 'rounded' | 'color'>;
 
 const UserCard: FC<UserCardProps> = ({
   classNameWrapper,
@@ -38,7 +39,10 @@ const UserCard: FC<UserCardProps> = ({
         <IconWapper
           rounded={rounded}
           color={color}
-          className={cn('size-10 text-sm font-bold flex items-center justify-center', classNameIcon)}
+          className={cn(
+            'size-10 text-sm font-bold flex items-center justify-center',
+            classNameIcon,
+          )}
         >
           {newName}
         </IconWapper>

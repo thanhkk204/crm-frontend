@@ -73,7 +73,15 @@ const tierConfig = {
   },
 };
 
-export function CustomerTierCard({ title, count, growth, type, className, isActive, onClick }: CustomerTierCardProps) {
+export function CustomerTierCard({
+  title,
+  count,
+  growth,
+  type,
+  className,
+  isActive,
+  onClick,
+}: CustomerTierCardProps) {
   const config = tierConfig[type];
 
   return (
@@ -99,22 +107,30 @@ export function CustomerTierCard({ title, count, growth, type, className, isActi
       aria-label={`Filter by ${title}`}
     >
       {/* Top border */}
-      <div className={cn('absolute h-1 left-0 right-0 top-0', config.borderColor)}></div>
+      <div
+        className={cn('absolute h-1 left-0 right-0 top-0', config.borderColor)}
+      >
+      </div>
 
       <div className="p-4">
         {/* Header with icon and title */}
         <div className="flex items-center gap-3 mb-3">
-          <div className={cn('w-10 h-10 rounded-full flex items-center justify-center', config.iconBg)}>
+          <div
+            className={cn(
+              'w-10 h-10 rounded-full flex items-center justify-center',
+              config.iconBg,
+            )}
+          >
             <config.icon className={config.iconColor} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className={cn('text-sm font-medium truncate', config.textColor)}>
+            <h3
+              className={cn('text-sm font-medium truncate', config.textColor)}
+            >
               {title}
             </h3>
             <div className="mb-3">
-              <p className="text-2xl font-bold text-gray-900">
-                {count}
-              </p>
+              <p className="text-2xl font-bold text-gray-900">{count}</p>
             </div>
           </div>
         </div>
@@ -123,8 +139,19 @@ export function CustomerTierCard({ title, count, growth, type, className, isActi
 
         {/* Growth indicator */}
         <div className="flex items-center gap-1">
-          <span className={cn('text-xs font-medium flex items-center gap-2', growth > 0 ? 'text-green-600' : 'text-red-600')}>
-            {growth > 0 ? <LuMoveUpRight /> : <LuMoveUpRight className="rotate-180" />}
+          <span
+            className={cn(
+              'text-xs font-medium flex items-center gap-2',
+              growth > 0 ? 'text-green-600' : 'text-red-600',
+            )}
+          >
+            {growth > 0
+              ? (
+                  <LuMoveUpRight />
+                )
+              : (
+                  <LuMoveUpRight className="rotate-180" />
+                )}
             {growth}
             % so với tháng trước
           </span>

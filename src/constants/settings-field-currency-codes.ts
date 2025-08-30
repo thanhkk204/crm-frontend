@@ -1,11 +1,66 @@
 import type { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import type { Icon, IconProps } from '@tabler/icons-react';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
-import { IconCoins, IconCurrencyAfghani, IconCurrencyBahraini, IconCurrencyBaht, IconCurrencyDinar, IconCurrencyDirham, IconCurrencyDollar, IconCurrencyDollarAustralian, IconCurrencyDollarBrunei, IconCurrencyDollarCanadian, IconCurrencyDollarGuyanese, IconCurrencyDollarSingapore, IconCurrencyDong, IconCurrencyDram, IconCurrencyEuro, IconCurrencyFlorin, IconCurrencyForint, IconCurrencyFrank, IconCurrencyGuarani, IconCurrencyHryvnia, IconCurrencyIranianRial, IconCurrencyKip, IconCurrencyKroneCzech, IconCurrencyKroneDanish, IconCurrencyKroneSwedish, IconCurrencyLari, IconCurrencyLeu, IconCurrencyLira, IconCurrencyLyd, IconCurrencyManat, IconCurrencyNaira, IconCurrencyPaanga, IconCurrencyPeso, IconCurrencyPound, IconCurrencyQuetzal, IconCurrencyReal, IconCurrencyRenminbi, IconCurrencyRiyal, IconCurrencyRubel, IconCurrencyRufiyaa, IconCurrencyRupee, IconCurrencyRupeeNepalese, IconCurrencyShekel, IconCurrencySom, IconCurrencyTaka, IconCurrencyTenge, IconCurrencyTugrik, IconCurrencyWon, IconCurrencyYen, IconCurrencyYuan, IconCurrencyZloty } from '@tabler/icons-react';
+import {
+  IconCoins,
+  IconCurrencyAfghani,
+  IconCurrencyBahraini,
+  IconCurrencyBaht,
+  IconCurrencyDinar,
+  IconCurrencyDirham,
+  IconCurrencyDollar,
+  IconCurrencyDollarAustralian,
+  IconCurrencyDollarBrunei,
+  IconCurrencyDollarCanadian,
+  IconCurrencyDollarGuyanese,
+  IconCurrencyDollarSingapore,
+  IconCurrencyDong,
+  IconCurrencyDram,
+  IconCurrencyEuro,
+  IconCurrencyFlorin,
+  IconCurrencyForint,
+  IconCurrencyFrank,
+  IconCurrencyGuarani,
+  IconCurrencyHryvnia,
+  IconCurrencyIranianRial,
+  IconCurrencyKip,
+  IconCurrencyKroneCzech,
+  IconCurrencyKroneDanish,
+  IconCurrencyKroneSwedish,
+  IconCurrencyLari,
+  IconCurrencyLeu,
+  IconCurrencyLira,
+  IconCurrencyLyd,
+  IconCurrencyManat,
+  IconCurrencyNaira,
+  IconCurrencyPaanga,
+  IconCurrencyPeso,
+  IconCurrencyPound,
+  IconCurrencyQuetzal,
+  IconCurrencyReal,
+  IconCurrencyRenminbi,
+  IconCurrencyRiyal,
+  IconCurrencyRubel,
+  IconCurrencyRufiyaa,
+  IconCurrencyRupee,
+  IconCurrencyRupeeNepalese,
+  IconCurrencyShekel,
+  IconCurrencySom,
+  IconCurrencyTaka,
+  IconCurrencyTenge,
+  IconCurrencyTugrik,
+  IconCurrencyWon,
+  IconCurrencyYen,
+  IconCurrencyYuan,
+  IconCurrencyZloty,
+} from '@tabler/icons-react';
 
 export const SETTINGS_FIELD_CURRENCY_CODES: Record<
   CurrencyCode,
-  { label: string; Icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>> }
+  {
+    label: string;
+    Icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>;
+  }
 > = {
   AED: { label: 'UAE dirham', Icon: IconCurrencyDirham },
   AFN: { label: 'Afghan afghani', Icon: IconCurrencyAfghani },

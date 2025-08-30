@@ -4,7 +4,9 @@ import { useGetRolesQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollRoles = <T extends boolean,>({ ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollRoles = <T extends boolean>({
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useGetRolesQuery();
   const options = useMemo(() => {
     return (data?.getRoles ?? [])?.map((role): IOptionSelect => {
@@ -16,7 +18,7 @@ const SelectScrollRoles = <T extends boolean,>({ ...props }: SelectScrollBasePro
     });
   }, [data]);
 
-  return (<SelectField options={options} {...props} />);
+  return <SelectField options={options} {...props} />;
 };
 
 export default SelectScrollRoles;

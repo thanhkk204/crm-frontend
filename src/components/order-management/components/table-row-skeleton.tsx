@@ -1,4 +1,3 @@
-/* eslint-disable style/multiline-ternary */
 'use client';
 
 type TableRowSkeletonProps = {
@@ -6,7 +5,10 @@ type TableRowSkeletonProps = {
   rows?: number;
 };
 
-export const TableRowSkeleton = ({ columns, rows = 3 }: TableRowSkeletonProps) => {
+export const TableRowSkeleton = ({
+  columns,
+  rows = 3,
+}: TableRowSkeletonProps) => {
   return (
     <>
       {Array.from({ length: rows }).map((_, rowIndex) => (
@@ -78,7 +80,10 @@ export const TableSkeleton = ({
           <thead className="bg-gray-50">
             <tr>
               {headers.map((_, index) => (
-                <th key={index} className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th
+                  key={index}
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase"
+                >
                   <div className="w-20 h-3 bg-gray-200 rounded animate-pulse"></div>
                 </th>
               ))}

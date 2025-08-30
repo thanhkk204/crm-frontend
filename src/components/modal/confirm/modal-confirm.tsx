@@ -3,7 +3,16 @@ import type { IModalDefaultProps } from '@/types/default';
 import type { FC, ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../../shadcn-ui/alert-dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '../../shadcn-ui/alert-dialog';
 
 export type ModalConfirmProps = {
   title?: string;

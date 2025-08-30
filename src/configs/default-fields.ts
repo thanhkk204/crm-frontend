@@ -89,7 +89,5 @@ export const defaultFields: IDefaultFields = {
     },
   },
 
-  [FieldMetadataType.RELATION]: {
-
-  },
+  [FieldMetadataType.RELATION]: {},
 };

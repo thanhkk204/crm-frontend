@@ -7,7 +7,9 @@ test.describe('Visual testing', () => {
       await page.goto('/');
 
       await expect(
-        page.getByRole('heading', { name: 'Boilerplate Code for Your Next.js Project with Tailwind CSS' }),
+        page.getByRole('heading', {
+          name: 'Boilerplate Code for Your Next.js Project with Tailwind CSS',
+        }),
       ).toBeVisible();
 
       await percySnapshot(page, 'Homepage');
@@ -16,9 +18,7 @@ test.describe('Visual testing', () => {
     test('should take screenshot of the about page', async ({ page }) => {
       await page.goto('/about');
 
-      await expect(
-        page.getByRole('link', { name: 'About' }),
-      ).toBeVisible();
+      await expect(page.getByRole('link', { name: 'About' })).toBeVisible();
 
       await percySnapshot(page, 'About');
     });
@@ -33,7 +33,9 @@ test.describe('Visual testing', () => {
       await percySnapshot(page, 'Portfolio');
     });
 
-    test('should take screenshot of the portfolio details page', async ({ page }) => {
+    test('should take screenshot of the portfolio details page', async ({
+      page,
+    }) => {
       await page.goto('/portfolio');
 
       await page.getByRole('link', { name: 'Portfolio 2' }).click();
@@ -49,7 +51,9 @@ test.describe('Visual testing', () => {
       await page.goto('/fr');
 
       await expect(
-        page.getByRole('heading', { name: 'Code de démarrage pour Next.js avec Tailwind CSS' }),
+        page.getByRole('heading', {
+          name: 'Code de démarrage pour Next.js avec Tailwind CSS',
+        }),
       ).toBeVisible();
 
       await percySnapshot(page, 'Homepage - French');

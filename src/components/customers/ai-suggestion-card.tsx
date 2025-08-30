@@ -1,6 +1,12 @@
 'use client';
 import { cn } from '@/utils/cn';
-import { AlertTriangle, ArrowRight, Clock, Eye, TrendingUp } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Clock,
+  Eye,
+  TrendingUp,
+} from 'lucide-react';
 import { Badge } from '../shadcn-ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../shadcn-ui/card';
 
@@ -48,30 +54,40 @@ const priorityConfig = {
   },
 };
 
-export function AISuggestionCard({ type, customers, className }: AISuggestionCardProps) {
+export function AISuggestionCard({
+  type,
+  customers,
+  className,
+}: AISuggestionCardProps) {
   const config = priorityConfig[type];
   const Icon = config.icon;
 
   return (
-    <Card className={cn(
-      'transition-all duration-300 hover:shadow-lg hover:-translate-y-1 border group',
-      config.bgColor,
-      config.borderColor,
-      className,
-    )}
+    <Card
+      className={cn(
+        'transition-all duration-300 hover:shadow-lg hover:-translate-y-1 border group',
+        config.bgColor,
+        config.borderColor,
+        className,
+      )}
     >
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-3">
-          <div className={cn(
-            'p-2 rounded-lg transition-all duration-300 group-hover:scale-110',
-            config.iconBg,
-          )}
+          <div
+            className={cn(
+              'p-2 rounded-lg transition-all duration-300 group-hover:scale-110',
+              config.iconBg,
+            )}
           >
             <Icon className={cn('w-5 h-5', config.iconColor)} />
           </div>
           <div className="flex-1">
-            <div className="font-semibold text-gray-900 text-sm">{config.title}</div>
-            <div className="text-xs text-gray-600 mt-0.5">{config.description}</div>
+            <div className="font-semibold text-gray-900 text-sm">
+              {config.title}
+            </div>
+            <div className="text-xs text-gray-600 mt-0.5">
+              {config.description}
+            </div>
           </div>
           <Badge className={cn('text-xs border', config.badge)}>
             {customers.filter(c => !c.isLink).length}
@@ -94,12 +110,13 @@ export function AISuggestionCard({ type, customers, className }: AISuggestionCar
                 )}
               >
                 <div className="flex-1">
-                  <div className={cn(
-                    'text-sm font-medium transition-colors duration-200',
-                    customer.isLink
-                      ? 'text-blue-600 hover:text-blue-800 flex items-center gap-2'
-                      : 'text-gray-900',
-                  )}
+                  <div
+                    className={cn(
+                      'text-sm font-medium transition-colors duration-200',
+                      customer.isLink
+                        ? 'text-blue-600 hover:text-blue-800 flex items-center gap-2'
+                        : 'text-gray-900',
+                    )}
                   >
                     {customer.name}
                     {customer.isLink && <ArrowRight className="w-3 h-3" />}

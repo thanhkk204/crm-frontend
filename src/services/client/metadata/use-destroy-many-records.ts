@@ -27,13 +27,14 @@ export type DestroyManyRecordsProps = {
 export const useDestroyManyRecords = ({
   objectNameSingular,
 }: useDestroyManyRecordProps) => {
-  const mutationPageSize
-    = DEFAULT_MUTATION_BATCH_SIZE;
+  const mutationPageSize = DEFAULT_MUTATION_BATCH_SIZE;
 
   const apolloClient = useApolloClient();
 
   const { objectItems, handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  ) as ObjectMetadataItem;
   const namePlural = objectMetadataItem?.namePlural ?? '';
   const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
@@ -47,9 +48,8 @@ export const useDestroyManyRecords = ({
     objectMetadataNamePlural: namePlural,
   });
 
-  const mutationResponseField = getDestroyManyRecordsMutationResponseField(
-    namePlural,
-  );
+  const mutationResponseField
+    = getDestroyManyRecordsMutationResponseField(namePlural);
 
   const destroyManyRecords = async ({
     recordIdsToDestroy,

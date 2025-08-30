@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 import React from 'react';
 import * as FaIcons from 'react-icons/fa';
 import * as FiIcons from 'react-icons/fi';
@@ -6,14 +5,19 @@ import * as LuIcons from 'react-icons/lu';
 import * as RiIcons from 'react-icons/ri';
 
 // Icon mapping for dynamic icon rendering
-export const Icons: Record<string, React.ComponentType<{ className?: string }>> = {
+export const Icons: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
   ...FaIcons,
   ...FiIcons,
   ...RiIcons,
   ...LuIcons,
 };
 
-export function getIconComponent(iconName: string): React.ComponentType<{ className?: string }> | null {
+export function getIconComponent(
+  iconName: string,
+): React.ComponentType<{ className?: string }> | null {
   return Icons[iconName] || null;
 }
 
@@ -30,13 +34,16 @@ export const formatCurrency = (amount: number | string) => {
 };
 
 // Status mapping for customer status distribution
-export const statusMap: Record<string, {
-  label: string;
-  color: string;
-  textColor: string;
-  iconName: string;
-  iconColor: string;
-}> = {
+export const statusMap: Record<
+  string,
+  {
+    label: string;
+    color: string;
+    textColor: string;
+    iconName: string;
+    iconColor: string;
+  }
+> = {
   active: {
     label: 'Hoạt động',
     color: 'bg-green-500',
@@ -100,8 +107,8 @@ export const getStatusConfig = (status: string) => {
     textColor: config.textColor,
     icon: IconComponent
       ? React.createElement(IconComponent, {
-        className: `w-4 h-4 ${config.iconColor}`,
-      })
+          className: `w-4 h-4 ${config.iconColor}`,
+        })
       : null,
   };
 };

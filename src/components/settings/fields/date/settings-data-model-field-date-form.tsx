@@ -24,10 +24,7 @@ export const SettingsDataModelFieldDateForm = ({
         title="Display Format"
         description="Choose the format used to display date value"
       >
-        <SelectScrollDataModelDate
-          disabled={disabled}
-          formik={formik}
-        />
+        <SelectScrollDataModelDate disabled={disabled} formik={formik} />
       </SelectorDefaultBox>
     </>
   );

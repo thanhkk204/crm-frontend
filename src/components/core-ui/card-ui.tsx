@@ -91,25 +91,47 @@ export type CardUIProps<T extends ElementType = 'div'> = {
   shadow?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
   interactive?: boolean;
   disabled?: boolean;
-} & VariantProps<typeof cardUIVariants> & PropsWithChildren & HTMLAttributes<HTMLDivElement>;
+} & VariantProps<typeof cardUIVariants> &
+PropsWithChildren &
+HTMLAttributes<HTMLDivElement>;
 
-const CardUI = <T extends ElementType = 'div'>(
-  { as, hiddenBorder, border, gradientForm, gradientTo, rounded, shadow, interactive, disabled, children, className, bg, ...props }: CardUIProps<T>,
-) => {
+const CardUI = <T extends ElementType = 'div'>({
+  as,
+  hiddenBorder,
+  border,
+  gradientForm,
+  gradientTo,
+  rounded,
+  shadow,
+  interactive,
+  disabled,
+  children,
+  className,
+  bg,
+  ...props
+}: CardUIProps<T>) => {
   const Component = as || 'div';
   return (
     <Component
       {...props}
-      className={
-        cn(
-          {
-            'bg-gradient-to-br': gradientForm || gradientTo,
-            'border': !hiddenBorder,
-            'to-white': gradientForm && !gradientTo,
-          },
-          cardUIVariants({ border, gradientForm, gradientTo, rounded, shadow, interactive, disabled, className, bg }),
-        )
-      }
+      className={cn(
+        {
+          'bg-gradient-to-br': gradientForm || gradientTo,
+          'border': !hiddenBorder,
+          'to-white': gradientForm && !gradientTo,
+        },
+        cardUIVariants({
+          border,
+          gradientForm,
+          gradientTo,
+          rounded,
+          shadow,
+          interactive,
+          disabled,
+          className,
+          bg,
+        }),
+      )}
     >
       {children}
     </Component>

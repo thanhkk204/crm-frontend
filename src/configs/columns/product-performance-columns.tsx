@@ -18,7 +18,6 @@ export const GetProductPerformanceColumns = (): Column<any>[] => {
             {row.productCode}
             {' '}
             •
-            {' '}
             {row.productType}
           </p>
         </div>
@@ -32,7 +31,10 @@ export const GetProductPerformanceColumns = (): Column<any>[] => {
       name: t('order_management.product_tab.conversion_rate_short'),
       renderCell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <Progress value={Number.parseFloat(row.conversionRate)} className="w-[60%]" />
+          <Progress
+            value={Number.parseFloat(row.conversionRate)}
+            className="w-[60%]"
+          />
           <span className="text-sm text-muted-foreground">
             {row.conversionRate}
             %
@@ -40,6 +42,5 @@ export const GetProductPerformanceColumns = (): Column<any>[] => {
         </div>
       ),
     },
-
   ];
 };

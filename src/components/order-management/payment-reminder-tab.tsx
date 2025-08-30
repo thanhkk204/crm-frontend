@@ -1,7 +1,10 @@
-/* eslint-disable style/indent */
 'use client';
 
-import type { BulkOperationType, PaymentReminder, PaymentReminderStats } from '@/types/payment-reminder';
+import type {
+  BulkOperationType,
+  PaymentReminder,
+  PaymentReminderStats,
+} from '@/types/payment-reminder';
 import {
   BulkActions,
   OrderDetailSkeleton,
@@ -37,8 +40,11 @@ export default function PaymentReminderTab() {
 
   // Order detail dialog state
   const [isOrderDetailDialogOpen, setIsOrderDetailDialogOpen] = useState(false);
-  const [selectedOrderForDialog, setSelectedOrderForDialog] = useState<any>(null);
-  const [selectedOrderNumber, setSelectedOrderNumber] = useState<string | null>(null);
+  const [selectedOrderForDialog, setSelectedOrderForDialog]
+    = useState<any>(null);
+  const [selectedOrderNumber, setSelectedOrderNumber] = useState<string | null>(
+    null,
+  );
 
   // Fetch detailed order information when an order is selected
   const {
@@ -85,7 +91,9 @@ export default function PaymentReminderTab() {
       return [];
     }
 
-    const validOrders = overdueOrdersData.fetchOverdueOrders.filter(validateOverdueOrderResponse);
+    const validOrders = overdueOrdersData.fetchOverdueOrders.filter(
+      validateOverdueOrderResponse,
+    );
     return transformOverdueOrdersToPaymentReminders(validOrders, true);
   }, [overdueOrdersData]);
 
@@ -94,19 +102,29 @@ export default function PaymentReminderTab() {
       return [];
     }
 
-    const validOrders = upcomingOrdersData.fetchUpcomingDueOrders.filter(validateOverdueOrderResponse);
+    const validOrders = upcomingOrdersData.fetchUpcomingDueOrders.filter(
+      validateOverdueOrderResponse,
+    );
     return transformOverdueOrdersToPaymentReminders(validOrders, false);
   }, [upcomingOrdersData]);
 
   // Calculate statistics from API or fallback to calculated values
   const stats: PaymentReminderStats = useMemo(() => {
-    if (statsData?.getOrderRemindersStats && validateOrderReminderStatsResponse(statsData.getOrderRemindersStats)) {
-      return transformOrderReminderStatsToPaymentReminderStats(statsData.getOrderRemindersStats);
+    if (
+      statsData?.getOrderRemindersStats
+      && validateOrderReminderStatsResponse(statsData.getOrderRemindersStats)
+    ) {
+      return transformOrderReminderStatsToPaymentReminderStats(
+        statsData.getOrderRemindersStats,
+      );
     }
 
     // Fallback to calculated stats if API data is not available
     const allOrders = [...overdueOrders, ...upcomingReminders];
-    const multipleReminders = filterOrdersByStatus(allOrders, 'multiple_reminders');
+    const multipleReminders = filterOrdersByStatus(
+      allOrders,
+      'multiple_reminders',
+    );
 
     return {
       overdueCount: overdueOrders.length,
@@ -199,39 +217,58 @@ export default function PaymentReminderTab() {
 
     switch (operation) {
       case 'send_reminder':
-        setOrders(prev => prev.map(order =>
-          overdueOrders.some(o => o.id === order.id)
-            ? { ...order, remindersSent: order.remindersSent + 1 }
-            : order,
-        ));
-        toast.success(`📧 Đã gửi nhắc thanh toán cho ${overdueOrders.length} đơn hàng`, {
-          description: 'Khách hàng và người phụ trách sẽ nhận được thông báo qua email/SMS',
-          duration: 4000,
-          action: {
-            label: 'Xem chi tiết',
-            onClick: () => toast.info('Bạn có thể kiểm tra trạng thái gửi trong phần lịch sử đơn hàng'),
+        setOrders(prev =>
+          prev.map(order =>
+            overdueOrders.some(o => o.id === order.id)
+              ? { ...order, remindersSent: order.remindersSent + 1 }
+              : order,
+          ),
+        );
+        toast.success(
+          `📧 Đã gửi nhắc thanh toán cho ${overdueOrders.length} đơn hàng`,
+          {
+            description:
+              'Khách hàng và người phụ trách sẽ nhận được thông báo qua email/SMS',
+            duration: 4000,
+            action: {
+              label: 'Xem chi tiết',
+              onClick: () =>
+                toast.info(
+                  'Bạn có thể kiểm tra trạng thái gửi trong phần lịch sử đơn hàng',
+                ),
+            },
           },
-        });
+        );
         break;
       case 'mark_paid':
-        setOrders(prev => prev.map(order =>
-          overdueOrders.some(o => o.id === order.id)
-            ? { ...order, paymentStatus: 'paid' as const }
-            : order,
-        ));
-        toast.success(`💰 Đã đánh dấu ${overdueOrders.length} đơn hàng là đã thanh toán`, {
-          description: 'Trạng thái thanh toán đã được cập nhật trong hệ thống',
-          duration: 3000,
-        });
+        setOrders(prev =>
+          prev.map(order =>
+            overdueOrders.some(o => o.id === order.id)
+              ? { ...order, paymentStatus: 'paid' as const }
+              : order,
+          ),
+        );
+        toast.success(
+          `💰 Đã đánh dấu ${overdueOrders.length} đơn hàng là đã thanh toán`,
+          {
+            description:
+              'Trạng thái thanh toán đã được cập nhật trong hệ thống',
+            duration: 3000,
+          },
+        );
         break;
     }
   };
 
   const handleSendReminder = (orderId: string) => {
     const order = orders.find(o => o.id === orderId);
-    setOrders(prev => prev.map(order =>
-      order.id === orderId ? { ...order, remindersSent: order.remindersSent + 1 } : order,
-    ));
+    setOrders(prev =>
+      prev.map(order =>
+        order.id === orderId
+          ? { ...order, remindersSent: order.remindersSent + 1 }
+          : order,
+      ),
+    );
 
     if (order) {
       toast.success(`📧 Đã gửi nhắc nhở cho đơn ${order.orderNumber}`, {
@@ -243,15 +280,22 @@ export default function PaymentReminderTab() {
 
   const handleMarkAsPaid = (orderId: string) => {
     const order = orders.find(o => o.id === orderId);
-    setOrders(prev => prev.map(order =>
-      order.id === orderId ? { ...order, paymentStatus: 'paid' as const } : order,
-    ));
+    setOrders(prev =>
+      prev.map(order =>
+        order.id === orderId
+          ? { ...order, paymentStatus: 'paid' as const }
+          : order,
+      ),
+    );
 
     if (order) {
-      toast.success(`💰 Đã đánh dấu đơn ${order.orderNumber} là đã thanh toán`, {
-        description: 'Trạng thái thanh toán đã được cập nhật thành công',
-        duration: 3000,
-      });
+      toast.success(
+        `💰 Đã đánh dấu đơn ${order.orderNumber} là đã thanh toán`,
+        {
+          description: 'Trạng thái thanh toán đã được cập nhật thành công',
+          duration: 3000,
+        },
+      );
     }
   };
 
@@ -305,45 +349,54 @@ export default function PaymentReminderTab() {
       {/* Overdue Orders Table */}
       {overdueOrders.length > 0
         ? (
-          <OverdueOrdersTable
-            orders={overdueOrders}
-            onSendReminder={handleSendReminder}
-            onMarkAsPaid={handleMarkAsPaid}
-            onViewDetails={handleViewDetails}
-          />
-        )
+            <OverdueOrdersTable
+              orders={overdueOrders}
+              onSendReminder={handleSendReminder}
+              onMarkAsPaid={handleMarkAsPaid}
+              onViewDetails={handleViewDetails}
+            />
+          )
         : (
-          <div className="bg-white rounded-lg border border-gray-200 p-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-green-600 text-2xl">✓</span>
+            <div className="bg-white rounded-lg border border-gray-200 p-8">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-green-600 text-2xl">✓</span>
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                  Không có đơn hàng quá hạn
+                </h3>
+                <p className="text-gray-600">
+                  Tất cả đơn hàng đều được thanh toán đúng hạn.
+                </p>
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Không có đơn hàng quá hạn</h3>
-              <p className="text-gray-600">Tất cả đơn hàng đều được thanh toán đúng hạn.</p>
             </div>
-          </div>
-        )}
+          )}
 
       {/* Upcoming Orders Table */}
       {upcomingReminders.length > 0
         ? (
-          <UpcomingOrdersTable
-            orders={upcomingReminders}
-            onSendReminder={handleSendReminder}
-            onViewDetails={handleViewDetails}
-          />
-        )
+            <UpcomingOrdersTable
+              orders={upcomingReminders}
+              onSendReminder={handleSendReminder}
+              onViewDetails={handleViewDetails}
+            />
+          )
         : (
-          <div className="bg-white rounded-lg border border-gray-200 p-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-blue-600 text-2xl">📅</span>
+            <div className="bg-white rounded-lg border border-gray-200 p-8">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-blue-600 text-2xl">📅</span>
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                  Không có đơn hàng sắp đến hạn
+                </h3>
+                <p className="text-gray-600">
+                  Hiện tại không có đơn hàng nào sắp đến hạn thanh toán trong 7 ngày
+                  tới.
+                </p>
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Không có đơn hàng sắp đến hạn</h3>
-              <p className="text-gray-600">Hiện tại không có đơn hàng nào sắp đến hạn thanh toán trong 7 ngày tới.</p>
             </div>
-          </div>
-        )}
+          )}
 
       {/* Order Detail Dialog */}
       <OrderDetailDialog
@@ -355,7 +408,6 @@ export default function PaymentReminderTab() {
 
       {/* Order Detail Loading Skeleton */}
       {orderDetailLoading && selectedOrderNumber && <OrderDetailSkeleton />}
-
     </div>
   );
 }

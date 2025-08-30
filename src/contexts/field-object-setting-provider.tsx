@@ -23,7 +23,10 @@ export type FieldObjectSettingProviderProps = PropsWithChildren & {
   isReadOnly: boolean;
 };
 
-export type FieldObjectSettingProviderValue = Omit<FieldObjectSettingProviderProps, 'children'>;
+export type FieldObjectSettingProviderValue = Omit<
+  FieldObjectSettingProviderProps,
+  'children'
+>;
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const FieldContext = createContext<FieldObjectSettingProviderValue>({
@@ -45,9 +48,12 @@ export const FieldContext = createContext<FieldObjectSettingProviderValue>({
   isReadOnly: false,
 });
 
-const FieldObjectSettingProvider: FC<FieldObjectSettingProviderProps> = ({ children, ...props }) => {
+const FieldObjectSettingProvider: FC<FieldObjectSettingProviderProps> = ({
+  children,
+  ...props
+}) => {
   const values = useMemo(() => props, [props]);
-  return (<FieldContext value={values}>{children}</FieldContext>);
+  return <FieldContext value={values}>{children}</FieldContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

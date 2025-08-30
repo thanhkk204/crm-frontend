@@ -4,7 +4,9 @@ import { useGetAiModelsQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollChatbotModel = <T extends boolean,>({ ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollChatbotModel = <T extends boolean>({
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useGetAiModelsQuery();
   const options = useMemo(() => {
     return (data?.aiModels?.edges ?? [])?.map(({ node }): IOptionSelect => {
@@ -16,7 +18,7 @@ const SelectScrollChatbotModel = <T extends boolean,>({ ...props }: SelectScroll
     });
   }, [data]);
 
-  return (<SelectField options={options} {...props} />);
+  return <SelectField options={options} {...props} />;
 };
 
 export default SelectScrollChatbotModel;

@@ -6,7 +6,10 @@ import { exportColumns } from '../constants/filter-options';
 
 export const useExportData = (
   customers: CustomerDisplayData[],
-  exportDataRef?: RefObject<{ customers: any[]; columns: ExcelColumn[] } | null>,
+  exportDataRef?: RefObject<{
+    customers: any[];
+    columns: ExcelColumn[];
+  } | null>,
 ) => {
   useEffect(() => {
     if (exportDataRef) {

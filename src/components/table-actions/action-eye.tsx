@@ -10,11 +10,7 @@ const ActionEye = <T,>({
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
-    <ActionBase
-      variant="purple"
-      content={content}
-      {...props}
-    >
+    <ActionBase variant="purple" content={content} {...props}>
       <TbEye onClick={() => onClick?.(values)} size={20} />
     </ActionBase>
   );

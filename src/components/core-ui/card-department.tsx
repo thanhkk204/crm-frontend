@@ -39,21 +39,18 @@ export const CardDepartment = ({
         <User size={16} />
         {' '}
         Trưởng phòng:
-        {' '}
         {leader}
       </div>
       <div className="flex items-center gap-2">
         <DollarSign size={16} />
         {' '}
         Ngân sách:
-        {' '}
         {budget}
       </div>
     </div>
     <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
       <span>
         Tạo:
-        {' '}
         {createdAt}
       </span>
       <div className="flex gap-2">

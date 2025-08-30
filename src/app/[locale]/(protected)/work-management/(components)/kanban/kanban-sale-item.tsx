@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 import type { LeadsTableProps } from '@/components/sales-activities/leads-table';
 import type { Lead, Task } from '@/generated/graphql';
 import type { CSSProperties, FC } from 'react';
@@ -27,7 +26,14 @@ type KanbanSaleItemProps = {
   onChecked?: () => void;
 } & Pick<LeadsTableProps, 'handleDelete' | 'handleForm' | 'handleFormDetail'>;
 
-const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, handleDelete, handleForm, handleFormDetail }) => {
+const KanbanSaleItem: FC<KanbanSaleItemProps> = ({
+  item,
+  containerId,
+  isCursor,
+  handleDelete,
+  handleForm,
+  handleFormDetail,
+}) => {
   const {
     isDragging,
     attributes,
@@ -35,8 +41,13 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
     setNodeRef,
     transform,
     transition,
-  } = useSortable({ id: item?.id ?? '', data: { item, type: 'Item', containerId } });
-  const currentPriority = optionsTaskPriority?.find(opt => opt?.value === item?.priority);
+  } = useSortable({
+    id: item?.id ?? '',
+    data: { item, type: 'Item', containerId },
+  });
+  const currentPriority = optionsTaskPriority?.find(
+    opt => opt?.value === item?.priority,
+  );
   const isDueAt = item?.dueAt ? isBeforeDate(item?.dueAt, new Date()) : false;
 
   const style: CSSProperties = {
@@ -50,12 +61,8 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
     <div
       ref={setNodeRef}
       style={style}
-      className={cn(
-        'kanban-item',
-        isDragging && 'is-dragging',
-      )}
+      className={cn('kanban-item', isDragging && 'is-dragging')}
       {...attributes}
-
     >
       <Card
         key={item?.id}
@@ -73,7 +80,10 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
               // avatarUrl={item?.avatarUrl ?? ''}
               limit={1}
             />
-            <SelectDisplay color={currentPriority?.color} label={currentPriority?.label ?? ''} />
+            <SelectDisplay
+              color={currentPriority?.color}
+              label={currentPriority?.label ?? ''}
+            />
           </div>
 
           <div className="space-y-2 mt-3">
@@ -94,15 +104,16 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
               />
               {item?.assignee
                 ? (
-                  <AvatarChip
-                    name={joinFullName(item?.assignee)}
-                    placeholderColorSeed={item?.id}
-                    avatarUrl={item?.assignee?.avatarUrl ?? ''}
-                    limit={1}
-                  />
-                )
-                : '-'}
-
+                    <AvatarChip
+                      name={joinFullName(item?.assignee)}
+                      placeholderColorSeed={item?.id}
+                      avatarUrl={item?.assignee?.avatarUrl ?? ''}
+                      limit={1}
+                    />
+                  )
+                : (
+                    '-'
+                  )}
             </div>
           </div>
 

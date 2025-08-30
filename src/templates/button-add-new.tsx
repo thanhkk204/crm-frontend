@@ -6,7 +6,15 @@ import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
 import OrderCreationModal from '@/components/order-management/order-creation-modal';
 import { Button } from '@/components/shadcn-ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { useInitModal } from '@/hooks/client/use-init-modal';
@@ -14,13 +22,26 @@ import { cn } from '@/utils/cn';
 import dynamic from 'next/dynamic';
 import { useMemo } from 'react';
 
-const ModalLead = dynamic(() => import('@/components/modal/sales-activities/modal-lead'));
-const ModalWorkManagement = dynamic(() => import('@/components/modal/work-management/modal-work-management'));
+const ModalLead = dynamic(
+  () => import('@/components/modal/sales-activities/modal-lead'),
+);
+const ModalWorkManagement = dynamic(
+  () => import('@/components/modal/work-management/modal-work-management'),
+);
 
 const ButtonAddNew = () => {
-  const { handleForm: handleLead, isOpen: isOpenLead, onClose: onCloseLead } = useInitModal<Lead | undefined>(undefined);
-  const { handleForm: handleTask, isOpen: isOpenTask, onClose: onCloseTask } = useInitModal<Task | undefined>(undefined);
-  const { isOpen: isOpenOrder, onOpenChange: onOpenChangeOrder } = useDisclosure(undefined);
+  const {
+    handleForm: handleLead,
+    isOpen: isOpenLead,
+    onClose: onCloseLead,
+  } = useInitModal<Lead | undefined>(undefined);
+  const {
+    handleForm: handleTask,
+    isOpen: isOpenTask,
+    onClose: onCloseTask,
+  } = useInitModal<Task | undefined>(undefined);
+  const { isOpen: isOpenOrder, onOpenChange: onOpenChangeOrder }
+    = useDisclosure(undefined);
 
   const QuickActions = useMemo(() => {
     return [
@@ -72,15 +93,28 @@ const ButtonAddNew = () => {
                       return (
                         <DropdownMenuItem
                           key={quick?.title}
-                          className={cn('cursor-pointer p-3 rounded-lg border border-gray-200 transition-all', quick?.className)}
+                          className={cn(
+                            'cursor-pointer p-3 rounded-lg border border-gray-200 transition-all',
+                            quick?.className,
+                          )}
                           onClick={() => {
                             quick?.onClick?.(undefined);
                           }}
                         >
                           <div className="flex flex-col items-center text-center w-full">
-                            <IconWapper icon={quick?.icon as any} color={quick?.color as any} rounded="full" iconProps={{ size: 16 }} className="mb-2" />
-                            <div className="font-medium text-sm">{quick?.title}</div>
-                            <div className="text-xs text-gray-500">{quick?.description}</div>
+                            <IconWapper
+                              icon={quick?.icon as any}
+                              color={quick?.color as any}
+                              rounded="full"
+                              iconProps={{ size: 16 }}
+                              className="mb-2"
+                            />
+                            <div className="font-medium text-sm">
+                              {quick?.title}
+                            </div>
+                            <div className="text-xs text-gray-500">
+                              {quick?.description}
+                            </div>
                           </div>
                         </DropdownMenuItem>
                       );
@@ -146,24 +180,14 @@ const ButtonAddNew = () => {
               </DropdownMenuGroup>
             </ScrollArea>
           </TitleWithDescription>
-
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <ModalLead
-        open={isOpenLead}
-        onClose={onCloseLead}
-      />
+      <ModalLead open={isOpenLead} onClose={onCloseLead} />
 
-      <ModalWorkManagement
-        open={isOpenTask}
-        onClose={onCloseTask}
-      />
+      <ModalWorkManagement open={isOpenTask} onClose={onCloseTask} />
 
-      <OrderCreationModal
-        open={isOpenOrder}
-        onOpenChange={onOpenChangeOrder}
-      />
+      <OrderCreationModal open={isOpenOrder} onOpenChange={onOpenChangeOrder} />
     </>
   );
 };

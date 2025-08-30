@@ -14,7 +14,9 @@ import WapperControl from '../wapper-control';
 
 export type CheckboxFieldProps = {
   value?: number | string | boolean;
-} & IFormDefault<any> & Omit<CheckboxProps, 'value'> & FieldWapperControlOmit;
+} & IFormDefault<any> &
+Omit<CheckboxProps, 'value'> &
+FieldWapperControlOmit;
 
 const CheckboxField: FC<CheckboxFieldProps> = ({
   formik,

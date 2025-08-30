@@ -58,8 +58,7 @@ export const LinksDisplay = ({ value }: LinksDisplayProps) => {
                 )}
           </Fragment>
         );
-      },
-      )}
+      })}
     </div>
   );
 };

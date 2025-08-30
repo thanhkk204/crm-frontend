@@ -2,7 +2,12 @@
 
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
 import { routerPath } from '@/configs/router-path';
@@ -130,7 +135,9 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
     const now = new Date();
 
     // Check if it's far in the future (more than 50 years from now) - treat as "Never"
-    const fiftyYearsFromNow = new Date(now.getTime() + 50 * 365 * 24 * 60 * 60 * 1000);
+    const fiftyYearsFromNow = new Date(
+      now.getTime() + 50 * 365 * 24 * 60 * 60 * 1000,
+    );
     if (expirationDate > fiftyYearsFromNow) {
       return 'Never';
     }
@@ -270,7 +277,8 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
               </Button>
             </div>
             <p className="text-sm text-red-600 font-medium">
-              ⚠️ This token will only be displayed once. Make sure to copy it now!
+              ⚠️ This token will only be displayed once. Make sure to copy it
+              now!
             </p>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -311,7 +319,10 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
         <CardContent className="space-y-4">
           {/* Name */}
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-base font-medium text-gray-900">
+            <Label
+              htmlFor="name"
+              className="text-base font-medium text-gray-900"
+            >
               Name
             </Label>
             <p className="text-sm text-gray-500">Name of your API key</p>
@@ -341,11 +352,7 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
                 )
               : (
                   <div className="flex items-center justify-between">
-                    <Input
-                      value={apiKey.name}
-                      readOnly
-                      className="flex-1 mr-2"
-                    />
+                    <Input value={apiKey.name} readOnly className="flex-1 mr-2" />
                     <Button
                       variant="outline"
                       onClick={() => {
@@ -365,7 +372,9 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
             <Label className="text-base font-medium text-gray-900">
               Expiration
             </Label>
-            <p className="text-sm text-gray-500">When the key will be disabled</p>
+            <p className="text-sm text-gray-500">
+              When the key will be disabled
+            </p>
             <div className="flex items-center">
               {formatExpiration(apiKey.expiresAt) === 'Never'
                 ? (
@@ -386,7 +395,9 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
             <Label className="text-base font-medium text-gray-900">
               Created
             </Label>
-            <p className="text-sm text-gray-900">{formatDate(apiKey.createdAt)}</p>
+            <p className="text-sm text-gray-900">
+              {formatDate(apiKey.createdAt)}
+            </p>
           </div>
 
           {/* Last Updated */}
@@ -394,7 +405,9 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
             <Label className="text-base font-medium text-gray-900">
               Last Updated
             </Label>
-            <p className="text-sm text-gray-900">{formatDate(apiKey.updatedAt)}</p>
+            <p className="text-sm text-gray-900">
+              {formatDate(apiKey.updatedAt)}
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -410,7 +423,9 @@ export default function ApiKeyDetailPage({ params }: ApiKeyDetailProps) {
             ? (
                 <div className="space-y-4">
                   <p className="text-sm text-gray-700">
-                    Are you sure you want to delete this API key? This action cannot be undone and will revoke access for applications using this key.
+                    Are you sure you want to delete this API key? This action cannot
+                    be undone and will revoke access for applications using this
+                    key.
                   </p>
                   <div className="flex gap-2">
                     <Button

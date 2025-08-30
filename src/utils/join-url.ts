@@ -36,9 +36,14 @@ export const getLanguagePathName = (pathName: string | null) => {
   return AppConfig.locales.includes(locale) ? locale : AppConfig.defaultLocale;
 };
 
-export const removeLanguagePathName = (pathName: string | null, locale?: string) => {
+export const removeLanguagePathName = (
+  pathName: string | null,
+  locale?: string,
+) => {
   const genLocale = locale || getLanguagePathName(pathName);
-  const paths = (pathName ?? '').split('/')?.slice(genLocale === AppConfig.defaultLocale ? 1 : 2);
+  const paths = (pathName ?? '')
+    .split('/')
+    ?.slice(genLocale === AppConfig.defaultLocale ? 1 : 2);
   paths.unshift('');
   return paths.join('/');
 };

@@ -9,7 +9,10 @@ import ActionDelete from '@/components/table-actions/action-delete';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteAiAgentMutation, useListAllAiAgentsQuery } from '@/generated/graphql';
+import {
+  useDeleteAiAgentMutation,
+  useListAllAiAgentsQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
@@ -21,22 +24,25 @@ const ChatbotAgentPage = () => {
   const { showConfirmModal } = useConfirmModal();
   const [delteKnowledgeBase] = useDeleteAiAgentMutation();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stop) {
-        delteKnowledgeBase({
-          variables: {
-            deleteAiAgentId: id,
-          },
-          onCompleted: () => {
-            refetch();
-            stop();
-            toast.success('Xóa agent thành công');
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, delteKnowledgeBase, refetch]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stop) {
+          delteKnowledgeBase({
+            variables: {
+              deleteAiAgentId: id,
+            },
+            onCompleted: () => {
+              refetch();
+              stop();
+              toast.success('Xóa agent thành công');
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, delteKnowledgeBase, refetch],
+  );
 
   return (
     <Card className="p-4 flex flex-col gap-4">

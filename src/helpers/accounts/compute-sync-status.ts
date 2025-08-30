@@ -1,4 +1,8 @@
-import { CalendarChannelSyncStatus, MessageChannelSyncStatus, SyncStatus } from '@/types/graphql';
+import {
+  CalendarChannelSyncStatus,
+  MessageChannelSyncStatus,
+  SyncStatus,
+} from '@/types/graphql';
 
 export const computeSyncStatus = (
   messageChannelSyncStatus: MessageChannelSyncStatus,

@@ -21,7 +21,6 @@ const ChatbotSetupPage = () => {
         </div>
         <ChatbotAsSidebar />
       </div>
-
     </TitleWithDescription>
   );
 };

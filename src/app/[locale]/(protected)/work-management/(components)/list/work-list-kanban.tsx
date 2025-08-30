@@ -2,7 +2,12 @@
 import type { View } from '@/generated/graphql';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
-import type { Active, DragEndEvent, DragStartEvent, DropAnimation } from '@dnd-kit/core';
+import type {
+  Active,
+  DragEndEvent,
+  DragStartEvent,
+  DropAnimation,
+} from '@dnd-kit/core';
 import type { FC } from 'react';
 import KanbanSalesActivities from '@/components/sales-activities/kanban-sales-activities';
 import KanbanSalesActivitiesWrapper from '@/components/sales-activities/kanban-sales-activities-wrapper';
@@ -33,12 +38,12 @@ export type SalesActivitiesKanbanProps = {
   reload?: () => void;
 } & Pick<IColumnSalesActivities, 'handleDelete' | 'handleForm'>;
 
-export type ITypeSales = Map<string, { items: Map<string, any>; itemIds: string[] }>;
+export type ITypeSales = Map<
+  string,
+  { items: Map<string, any>; itemIds: string[] }
+>;
 
-const formatItems = (
-  leads?: any[],
-  nameRecordIndexKanban?: string,
-) => {
+const formatItems = (leads?: any[], nameRecordIndexKanban?: string) => {
   return (leads ?? []).reduce((total: ITypeSales, current) => {
     const currentLead = current?.node;
     const status = get(currentLead, nameRecordIndexKanban ?? '');
@@ -67,13 +72,21 @@ const dropAnimation: DropAnimation = {
   }),
 };
 
-const WorkListKanban: FC<SalesActivitiesKanbanProps> = ({ leads, objectMetadataItem, reload, view, visibleFields }) => {
+const WorkListKanban: FC<SalesActivitiesKanbanProps> = ({
+  leads,
+  objectMetadataItem,
+  reload,
+  view,
+  visibleFields,
+}) => {
   const [sales, setSales] = useState<ITypeSales>(() => new Map());
   const [currentActiveLead, setCurrentActiveLead] = useState<any | null>(null);
   const [updateOneObject, { loading }] = updateOneRecord('opportunities');
 
   const recordIndexKanbanFieldMetadataItem = useMemo(() => {
-    return objectMetadataItem?.fields?.find(f => f.id === view?.kanbanFieldMetadataId);
+    return objectMetadataItem?.fields?.find(
+      f => f.id === view?.kanbanFieldMetadataId,
+    );
   }, [objectMetadataItem?.fields, view?.kanbanFieldMetadataId]);
 
   const nameRecordIndexKanban = recordIndexKanbanFieldMetadataItem?.name ?? '';
@@ -90,7 +103,9 @@ const WorkListKanban: FC<SalesActivitiesKanbanProps> = ({ leads, objectMetadataI
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 1 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
   const getContainerId = (item?: Active['data']) => item?.current?.containerId;
@@ -186,7 +201,11 @@ const WorkListKanban: FC<SalesActivitiesKanbanProps> = ({ leads, objectMetadataI
           const items = current?.items;
 
           return (
-            <KanbanSalesActivitiesWrapper key={opt.id} opt={opt} size={items?.size ?? 0}>
+            <KanbanSalesActivitiesWrapper
+              key={opt.id}
+              opt={opt}
+              size={items?.size ?? 0}
+            >
               <SortableContext
                 strategy={verticalListSortingStrategy}
                 items={ids.length > 0 ? ids : ['__placeholder__']}

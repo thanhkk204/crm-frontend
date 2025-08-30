@@ -39,7 +39,7 @@ export type useShowHideColumnReturn<T, SR> = {
   locationColumns: string[];
   handleFindLocation: (
     filterColumns: TColumnsTable<T, SR>,
-    locationColumns?: string[]
+    locationColumns?: string[],
   ) => TColumnsTable<T, SR>;
   handleChangeLocation?: (arr: string[]) => void;
 };

@@ -3,8 +3,18 @@ import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import SelectScrollChatbotProvider from '@/components/selects-scroll/select-scroll-chatbot-provider';
-import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { useCreateAiModelMutation, useUpdateAiModelMutation } from '@/generated/graphql';
+import {
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
+import {
+  useCreateAiModelMutation,
+  useUpdateAiModelMutation,
+} from '@/generated/graphql';
 import { chatbotModelSchema } from '@/validations/chatbot-model-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
@@ -16,10 +26,17 @@ type ModalConfigProviderProps = {
   model?: AiModel;
 } & IModalDefaultProps;
 
-const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReload, model }) => {
+const ModalConfigModel: FC<ModalConfigProviderProps> = ({
+  open,
+  onClose,
+  onReload,
+  model,
+}) => {
   const formId = useId();
-  const [createAiModel, { loading: loadingCreate }] = useCreateAiModelMutation();
-  const [updateAiModel, { loading: loadingUpdate }] = useUpdateAiModelMutation();
+  const [createAiModel, { loading: loadingCreate }]
+    = useCreateAiModelMutation();
+  const [updateAiModel, { loading: loadingUpdate }]
+    = useUpdateAiModelMutation();
   const isLoading = loadingCreate || loadingUpdate;
 
   const formik = useFormik<AiModelCreateInput>({
@@ -102,10 +119,7 @@ const ModalConfigModel: FC<ModalConfigProviderProps> = ({ open, onClose, onReloa
               required
             />
 
-            <SelectScrollChatbotProvider
-              required
-              formik={formik}
-            />
+            <SelectScrollChatbotProvider required formik={formik} />
           </form>
         </DialogBody>
 

@@ -33,20 +33,23 @@ const initialFormData: OrderFormData = {
 export const useOrderForm = () => {
   const [formData, setFormData] = useState<OrderFormData>(initialFormData);
 
-  const updateFormField = useCallback(<K extends keyof OrderFormData>(
-    field: K,
-    value: OrderFormData[K],
-  ) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  }, []);
+  const updateFormField = useCallback(
+    <K extends keyof OrderFormData>(field: K, value: OrderFormData[K]) => {
+      setFormData(prev => ({ ...prev, [field]: value }));
+    },
+    [],
+  );
 
-  const updateCustomer = useCallback((customerId: string, customerData: ObjectRecord | null) => {
-    setFormData(prev => ({
-      ...prev,
-      customer: customerId,
-      selectedCustomer: customerData,
-    }));
-  }, []);
+  const updateCustomer = useCallback(
+    (customerId: string, customerData: ObjectRecord | null) => {
+      setFormData(prev => ({
+        ...prev,
+        customer: customerId,
+        selectedCustomer: customerData,
+      }));
+    },
+    [],
+  );
 
   const updateCustomerVip = useCallback((isVip: boolean) => {
     setFormData((prev) => {
@@ -70,14 +73,17 @@ export const useOrderForm = () => {
     }));
   }, []);
 
-  const updateSelectedItem = useCallback((itemId: string, updates: Partial<SelectedItem>) => {
-    setFormData(prev => ({
-      ...prev,
-      selectedItems: prev.selectedItems.map(item =>
-        item.id === itemId ? { ...item, ...updates } : item,
-      ),
-    }));
-  }, []);
+  const updateSelectedItem = useCallback(
+    (itemId: string, updates: Partial<SelectedItem>) => {
+      setFormData(prev => ({
+        ...prev,
+        selectedItems: prev.selectedItems.map(item =>
+          item.id === itemId ? { ...item, ...updates } : item,
+        ),
+      }));
+    },
+    [],
+  );
 
   const removeSelectedItem = useCallback((itemId: string) => {
     setFormData(prev => ({

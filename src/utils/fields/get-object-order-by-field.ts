@@ -1,4 +1,8 @@
-import type { ObjectMetadataItem, OrderBy, RecordGqlOperationOrderBy } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  OrderBy,
+  RecordGqlOperationOrderBy,
+} from '@/types/graphql';
 import { getLabelIdentifierFieldMetadataItem } from '@/helpers/object-metadata/get-label-identifier-field-metadata-item';
 import { isDefined } from '../isDefined';
 import { getOrderByForFieldMetadataType } from './get-order-by-for-field-metadata-type';

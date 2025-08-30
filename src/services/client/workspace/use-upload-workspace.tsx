@@ -9,17 +9,20 @@ export const useUploadWorkspace = () => {
     = useUploadWorkspaceLogoMutation();
   const loading = isUploading;
 
-  const handleUploadPicture = useCallback(async (file?: File) => {
-    if (isUploading) {
-      return;
-    }
-    await uploadPicture({
-      variables: {
-        file,
-      },
-    });
-    router.refresh();
-  }, [isUploading, uploadPicture, router]);
+  const handleUploadPicture = useCallback(
+    async (file?: File) => {
+      if (isUploading) {
+        return;
+      }
+      await uploadPicture({
+        variables: {
+          file,
+        },
+      });
+      router.refresh();
+    },
+    [isUploading, uploadPicture, router],
+  );
 
   return {
     handleUploadPicture,

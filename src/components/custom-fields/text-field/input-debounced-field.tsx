@@ -9,7 +9,8 @@ import { useCallback, useMemo } from 'react';
 import WapperField from '../wapper-field';
 import { InputField } from './input-field';
 
-type InputDebouncedFieldProps = { } & Omit<InputFieldProps, 'value'> & useInputDebouncedPayload;
+type InputDebouncedFieldProps = {} & Omit<InputFieldProps, 'value'> &
+  useInputDebouncedPayload;
 
 const InputDebouncedField: FC<InputDebouncedFieldProps> = ({
   value,

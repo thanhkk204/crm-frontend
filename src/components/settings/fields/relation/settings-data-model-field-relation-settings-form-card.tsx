@@ -10,10 +10,16 @@ import SettingsDataModelFieldPreviewCard from '../../objects/settings-data-model
 import SettingsDataModelPreviewFormCard from '../../objects/settings-data-model-preview-form-card';
 import { SettingsDataModelFieldRelationForm } from './settings-data-model-field-relation-form';
 
-const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem, onFormChange }) => {
+const SettingsDataModelFieldRelationSettingsFormCard: FC<
+  SettingsDataModelFieldSettingsFormCardProps
+> = ({ fieldMetadataItem, objectMetadataItem, onFormChange }) => {
   const { findObjectMetadataItemById } = useFilteredObjectMetadataItems();
-  const currentObjectMetadata = findObjectMetadataItemById(fieldMetadataItem?.relation?.targetObjectMetadata?.id);
-  const currentField = currentObjectMetadata?.fields?.find(item => item?.id === fieldMetadataItem?.relation?.targetFieldMetadata?.id);
+  const currentObjectMetadata = findObjectMetadataItemById(
+    fieldMetadataItem?.relation?.targetObjectMetadata?.id,
+  );
+  const currentField = currentObjectMetadata?.fields?.find(
+    item => item?.id === fieldMetadataItem?.relation?.targetFieldMetadata?.id,
+  );
   const type = fieldMetadataItem?.relation?.type ?? RelationType.ONE_TO_MANY;
   const currentRelationTypes = RELATION_TYPES?.[type];
 
@@ -33,7 +39,10 @@ const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldS
             alt={currentRelationTypes?.label ?? ''}
             width={60}
             height={350}
-            className={cn('h-auto', currentRelationTypes?.isImageFlipped && '-scale-x-[1]')}
+            className={cn(
+              'h-auto',
+              currentRelationTypes?.isImageFlipped && '-scale-x-[1]',
+            )}
           />
           <SelectorWrapper resetFlex className="space-y-2 flex-1">
             <SettingsDataModelFieldPreviewCard
@@ -43,7 +52,6 @@ const SettingsDataModelFieldRelationSettingsFormCard: FC<SettingsDataModelFieldS
           </SelectorWrapper>
         </div>
       )}
-
       form={(
         <SettingsDataModelFieldRelationForm
           objectMetadataItem={objectMetadataItem}

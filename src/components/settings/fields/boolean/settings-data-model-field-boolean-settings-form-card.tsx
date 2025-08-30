@@ -5,7 +5,9 @@ import SettingsDataModelFieldPreviewCard from '../../objects/settings-data-model
 import SettingsDataModelPreviewFormCard from '../../objects/settings-data-model-preview-form-card';
 import { SettingsDataModelFieldBooleanForm } from './settings-data-model-field-boolean-form';
 
-const SettingsDataModelFieldBooleanSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ objectMetadataItem }) => {
+const SettingsDataModelFieldBooleanSettingsFormCard: FC<
+  SettingsDataModelFieldSettingsFormCardProps
+> = ({ objectMetadataItem }) => {
   const { fieldMetadataItem } = useFormFieldsProvider();
   return (
     <SettingsDataModelPreviewFormCard

@@ -22,9 +22,13 @@ export const sliceString = (str: string, length = 15, h = '...') => {
 };
 
 export const diffObjects = (obj1: object, obj2: object) => {
-  return transform(obj2, (result, value, key) => {
-    if (!isEqual(value, obj1[key])) {
-      result[key] = value;
-    }
-  }, {});
+  return transform(
+    obj2,
+    (result, value, key) => {
+      if (!isEqual(value, obj1[key])) {
+        result[key] = value;
+      }
+    },
+    {},
+  );
 };

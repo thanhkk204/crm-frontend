@@ -12,7 +12,13 @@ type KanbanSalesWapperProps = {
   size?: number;
 } & PropsWithChildren;
 
-const KanbanSalesWapper: FC<KanbanSalesWapperProps> = ({ color, label, size, value, children }) => {
+const KanbanSalesWapper: FC<KanbanSalesWapperProps> = ({
+  color,
+  label,
+  size,
+  value,
+  children,
+}) => {
   const { setNodeRef: setDroppableRef, isOver } = useDroppable({
     id: value ?? '',
     data: {
@@ -23,7 +29,9 @@ const KanbanSalesWapper: FC<KanbanSalesWapperProps> = ({ color, label, size, val
     <Card className="min-w-[250px] max-w-[200px] p-2 pb-0 rounded h-auto flex flex-col kanban-container">
       <CardTitle className="pb-2 border-b flex items-center gap-2">
         <SelectDisplay color={color} label={label ?? ''} />
-        <TitleWithDescription className="text-xs">{size ?? 0}</TitleWithDescription>
+        <TitleWithDescription className="text-xs">
+          {size ?? 0}
+        </TitleWithDescription>
       </CardTitle>
 
       <CardContent className="p-0 py-2 flex-1">
@@ -31,7 +39,8 @@ const KanbanSalesWapper: FC<KanbanSalesWapperProps> = ({ color, label, size, val
           ref={setDroppableRef}
           className={cn(
             'space-y-2 h-full min-h-[100px] drop-zone transition-all duration-200',
-            isOver && 'is-over bg-blue-50/50 border-2 border-dashed border-blue-300',
+            isOver
+            && 'is-over bg-blue-50/50 border-2 border-dashed border-blue-300',
           )}
         >
           {children}

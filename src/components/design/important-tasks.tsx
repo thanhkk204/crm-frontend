@@ -1,12 +1,20 @@
 import type { ColorStyleType } from '@/types/color-style';
 import type { FC } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { cn } from '@/utils/cn';
 import { hexToRgba } from '@/utils/color';
 import { useState } from 'react';
 
 function isHexColor(color?: string): boolean {
-  return !!color && color.startsWith('#') && (color.length === 7 || color.length === 4);
+  return (
+    !!color
+    && color.startsWith('#')
+    && (color.length === 7 || color.length === 4)
+  );
 }
 
 type ImportantTasksProps = {
@@ -17,7 +25,12 @@ type ImportantTasksProps = {
   hiddenBold?: boolean;
 };
 
-const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText, color }) => {
+const ImportantTasks: FC<ImportantTasksProps> = ({
+  title,
+  deadline,
+  priorityText,
+  color,
+}) => {
   const [open, setOpen] = useState(false);
   const isHex = isHexColor(color);
 
@@ -90,17 +103,24 @@ const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText
   const borderColor = isHex ? color : getBorderColor(priorityText || '');
   const bgClass = isHex ? '' : getBackgroundColor(priorityText || '');
   const textClass = isHex ? 'text-gray-900' : getTextColor(priorityText || '');
-  const subtextClass = isHex ? 'text-gray-600' : getSubtextColor(priorityText || '');
+  const subtextClass = isHex
+    ? 'text-gray-600'
+    : getSubtextColor(priorityText || '');
   const badgeClass = isHex ? '' : getBadgeColor(priorityText || '');
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <div
-          className={cn('p-4 rounded-lg border-l-4 relative cursor-pointer hover:shadow-md transition-shadow', bgClass)}
+          className={cn(
+            'p-4 rounded-lg border-l-4 relative cursor-pointer hover:shadow-md transition-shadow',
+            bgClass,
+          )}
           style={{
             borderLeftColor: borderColor,
-            backgroundColor: isHex ? hexToRgba(color as string, 0.05) : undefined,
+            backgroundColor: isHex
+              ? hexToRgba(color as string, 0.05)
+              : undefined,
           }}
           onMouseEnter={() => setOpen(true)}
           onMouseLeave={() => setOpen(false)}
@@ -113,12 +133,25 @@ const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText
               />
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-start mb-1 gap-2">
-                  <p className={cn('text-sm font-semibold ', textClass)} title={title}>
+                  <p
+                    className={cn('text-sm font-semibold ', textClass)}
+                    title={title}
+                  >
                     {title}
                   </p>
                   <span
-                    className={cn('px-2 py-1 text-xs rounded font-medium flex-shrink-0 max-w-20 truncate text-center', badgeClass)}
-                    style={isHex ? { backgroundColor: hexToRgba(color as string, 0.2), color } : undefined}
+                    className={cn(
+                      'px-2 py-1 text-xs rounded font-medium flex-shrink-0 max-w-20 truncate text-center',
+                      badgeClass,
+                    )}
+                    style={
+                      isHex
+                        ? {
+                            backgroundColor: hexToRgba(color as string, 0.2),
+                            color,
+                          }
+                        : undefined
+                    }
                     title={priorityText}
                   >
                     {priorityText}
@@ -161,8 +194,15 @@ const ImportantTasks: FC<ImportantTasksProps> = ({ title, deadline, priorityText
               </p>
             </div>
             <span
-              className={cn('px-2 py-1 text-xs rounded font-medium', badgeClass)}
-              style={isHex ? { backgroundColor: hexToRgba(color as string, 0.2), color } : undefined}
+              className={cn(
+                'px-2 py-1 text-xs rounded font-medium',
+                badgeClass,
+              )}
+              style={
+                isHex
+                  ? { backgroundColor: hexToRgba(color as string, 0.2), color }
+                  : undefined
+              }
             >
               {priorityText}
             </span>

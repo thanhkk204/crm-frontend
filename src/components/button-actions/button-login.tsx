@@ -19,7 +19,11 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
 }) => {
   return (
     <button
-      className={cn(`relative h-12 overflow-hidden rounded-md text-white font-bold px-4`, disabled && 'opacity-50 pointer-events-none', className)}
+      className={cn(
+        `relative h-12 overflow-hidden rounded-md text-white font-bold px-4`,
+        disabled && 'opacity-50 pointer-events-none',
+        className,
+      )}
       type="button"
       disabled={disabled}
       {...restProps}

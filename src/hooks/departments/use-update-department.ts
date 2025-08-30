@@ -6,19 +6,23 @@ import { use_UpdateOneDepartmentMutation } from '@/generated/graphql';
 import { toast } from 'sonner';
 
 export const useUpdateDepartment = (onSuccess?: () => void) => {
-  const [updateDepartmentMutation, { loading, error }] = use_UpdateOneDepartmentMutation({
-    onCompleted: () => {
-      toast.success('Cập nhật phòng ban thành công!');
-      onSuccess?.();
-    },
-    onError: (error) => {
-      toast.error(`Lỗi khi cập nhật phòng ban: ${error.message}`);
-    },
-    // Refetch queries after successful mutation
-    refetchQueries: ['_GetAllDepartment'],
-  });
+  const [updateDepartmentMutation, { loading, error }]
+    = use_UpdateOneDepartmentMutation({
+      onCompleted: () => {
+        toast.success('Cập nhật phòng ban thành công!');
+        onSuccess?.();
+      },
+      onError: (error) => {
+        toast.error(`Lỗi khi cập nhật phòng ban: ${error.message}`);
+      },
+      // Refetch queries after successful mutation
+      refetchQueries: ['_GetAllDepartment'],
+    });
 
-  const updateDepartment = async (departmentId: string, values: DepartmentFormValues) => {
+  const updateDepartment = async (
+    departmentId: string,
+    values: DepartmentFormValues,
+  ) => {
     try {
       const result = await updateDepartmentMutation({
         variables: {

@@ -1,7 +1,10 @@
 'use client';
 import type { SelectMenuListProps } from '@/components/custom-fields/select-field/select-menu-list';
 import type { IOptionSelect } from '@/types/fields';
-import { filterOptionSelect, getValues } from '@/utils/clients/control-form-selected';
+import {
+  filterOptionSelect,
+  getValues,
+} from '@/utils/clients/control-form-selected';
 import { get } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
 

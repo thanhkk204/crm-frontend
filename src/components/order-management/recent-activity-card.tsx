@@ -26,7 +26,12 @@ const colorMap = {
   },
 };
 
-const RecentActivityCard: FC<RecentActivityCardProps> = ({ type, orderId, time, baseColor }) => {
+const RecentActivityCard: FC<RecentActivityCardProps> = ({
+  type,
+  orderId,
+  time,
+  baseColor,
+}) => {
   const { bgColor, dotColor, textColor } = colorMap[baseColor];
 
   return (
@@ -39,7 +44,6 @@ const RecentActivityCard: FC<RecentActivityCardProps> = ({ type, orderId, time, 
             {orderId}
             {' '}
             -
-            {' '}
             {time}
           </span>
         </div>

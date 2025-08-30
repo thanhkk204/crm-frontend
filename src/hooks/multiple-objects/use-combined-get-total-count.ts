@@ -1,4 +1,8 @@
-import type { CombinedFindManyRecordsQueryResult, ObjectMetadataItem, RecordGqlOperationSignature } from '@/types/graphql';
+import type {
+  CombinedFindManyRecordsQueryResult,
+  ObjectMetadataItem,
+  RecordGqlOperationSignature,
+} from '@/types/graphql';
 import { EMPTY_QUERY } from '@/constants/empty-query';
 import { useQuery } from '@apollo/client';
 import { useGenerateCombinedFindManyRecordsQuery } from './use-generate-combined-find-many-records-query';

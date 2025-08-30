@@ -1,5 +1,12 @@
 import type { KpiCategory, KpiHistory } from '@/generated/graphql';
-import type { KpiHistoryItem, KpiNode, KpiOverviewData, KpiReportData, TransformedKpiData, TransformedKpiHistoryData } from '@/types/kpi';
+import type {
+  KpiHistoryItem,
+  KpiNode,
+  KpiOverviewData,
+  KpiReportData,
+  TransformedKpiData,
+  TransformedKpiHistoryData,
+} from '@/types/kpi';
 import { KpiType } from '@/generated/graphql';
 import {
   getKpiStatusLabel,
@@ -10,7 +17,10 @@ import {
 /**
  * Format currency value for display
  */
-export const formatCurrencyValue = (value: number | null | undefined, unit: string | null | undefined): string => {
+export const formatCurrencyValue = (
+  value: number | null | undefined,
+  unit: string | null | undefined,
+): string => {
   if (value === null || value === undefined) {
     return 'N/A';
   }
@@ -28,7 +38,9 @@ export const formatCurrencyValue = (value: number | null | undefined, unit: stri
   }
 
   // For other units or no unit, just format the number
-  return new Intl.NumberFormat('vi-VN').format(value) + (unit ? ` ${unit}` : '');
+  return (
+    new Intl.NumberFormat('vi-VN').format(value) + (unit ? ` ${unit}` : '')
+  );
 };
 
 /**
@@ -54,7 +66,12 @@ export const formatDate = (dateString: string | null | undefined): string => {
 /**
  * Get person's full name
  */
-export const getPersonFullName = (person: { name: { firstName?: string | null; lastName?: string | null } } | null | undefined): string => {
+export const getPersonFullName = (
+  person:
+    | { name: { firstName?: string | null; lastName?: string | null } }
+    | null
+    | undefined,
+): string => {
   if (!person) {
     return 'Chưa phân công';
   }
@@ -72,7 +89,9 @@ export const getPersonFullName = (person: { name: { firstName?: string | null; l
 /**
  * Get trend type based on progress
  */
-export const getTrendType = (progress: number | null | undefined): 'up' | 'neutral' | 'down' => {
+export const getTrendType = (
+  progress: number | null | undefined,
+): 'up' | 'neutral' | 'down' => {
   if (progress === null || progress === undefined) {
     return 'neutral';
   }
@@ -89,7 +108,9 @@ export const getTrendType = (progress: number | null | undefined): 'up' | 'neutr
 /**
  * Transform a single KPI node to UI data structure
  */
-export const transformKpiNode = (kpiNode: KpiNode): TransformedKpiData | null => {
+export const transformKpiNode = (
+  kpiNode: KpiNode,
+): TransformedKpiData | null => {
   if (!kpiNode) {
     return null;
   }
@@ -125,7 +146,9 @@ export const transformKpiNode = (kpiNode: KpiNode): TransformedKpiData | null =>
   return {
     id: kpiNode.id || '',
     title: kpiNode.name || 'Không có tên',
-    category: kpiNode.category ? KPI_CATEGORY_LABELS[kpiNode.category as KpiCategory] : 'Chưa phân loại',
+    category: kpiNode.category
+      ? KPI_CATEGORY_LABELS[kpiNode.category as KpiCategory]
+      : 'Chưa phân loại',
     description: kpiNode.description || 'Không có mô tả',
     current: currentValue,
     target: targetValue,
@@ -149,25 +172,32 @@ export const transformKpiNode = (kpiNode: KpiNode): TransformedKpiData | null =>
 /**
  * Transform KPI nodes array to UI data structure
  */
-export const transformKpiNodes = (kpiNodes: (KpiNode | null | undefined)[]): TransformedKpiData[] => {
+export const transformKpiNodes = (
+  kpiNodes: (KpiNode | null | undefined)[],
+): TransformedKpiData[] => {
   return kpiNodes
-    .map(node => node ? transformKpiNode(node) : null)
+    .map(node => (node ? transformKpiNode(node) : null))
     .filter((item): item is TransformedKpiData => item !== null);
 };
 
 /**
  * Transform KPI data for history view
  */
-export const transformKpiHistory = (kpiData: TransformedKpiData[]): TransformedKpiHistoryData[] => {
+export const transformKpiHistory = (
+  kpiData: TransformedKpiData[],
+): TransformedKpiHistoryData[] => {
   // Group KPIs by category for history view
-  const groupedByCategory = kpiData.reduce((acc, kpi) => {
-    const category = kpi.category;
-    if (!acc[category]) {
-      acc[category] = [];
-    }
-    acc[category].push(kpi);
-    return acc;
-  }, {} as Record<string, TransformedKpiData[]>);
+  const groupedByCategory = kpiData.reduce(
+    (acc, kpi) => {
+      const category = kpi.category;
+      if (!acc[category]) {
+        acc[category] = [];
+      }
+      acc[category].push(kpi);
+      return acc;
+    },
+    {} as Record<string, TransformedKpiData[]>,
+  );
 
   return Object.entries(groupedByCategory).map(([category, kpis]) => ({
     title: kpis[0]?.title || 'Không có tên',
@@ -187,7 +217,9 @@ export const transformKpiHistory = (kpiData: TransformedKpiData[]): TransformedK
 /**
  * Transform KPI data for overview cards
  */
-export const transformKpiOverview = (kpiData: TransformedKpiData[]): KpiOverviewData[] => {
+export const transformKpiOverview = (
+  kpiData: TransformedKpiData[],
+): KpiOverviewData[] => {
   // Take top performing KPIs for overview
   return kpiData
     .sort((a, b) => b.progress - a.progress)
@@ -212,29 +244,48 @@ export const transformKpiOverview = (kpiData: TransformedKpiData[]): KpiOverview
 /**
  * Transform KPI data for report analytics
  */
-export const transformKpiReport = (kpiData: TransformedKpiData[]): KpiReportData => {
+export const transformKpiReport = (
+  kpiData: TransformedKpiData[],
+): KpiReportData => {
   const totalKpis = kpiData.length;
   const completedKpis = kpiData.filter(kpi => kpi.progress >= 100).length;
-  const averageProgress = totalKpis > 0 ? Math.round(kpiData.reduce((sum, kpi) => sum + kpi.progress, 0) / totalKpis) : 0;
+  const averageProgress
+    = totalKpis > 0
+      ? Math.round(
+          kpiData.reduce((sum, kpi) => sum + kpi.progress, 0) / totalKpis,
+        )
+      : 0;
   const onTrackKpis = kpiData.filter(kpi => kpi.progress >= 80).length;
 
   // Group by category for performance analysis
-  const categoryStats = kpiData.reduce((acc, kpi) => {
-    const category = kpi.category;
-    if (!acc[category]) {
-      acc[category] = { kpis: [], totalProgress: 0, categoryBg: kpi.categoryBg };
-    }
-    acc[category].kpis.push(kpi);
-    acc[category].totalProgress += kpi.progress;
-    return acc;
-  }, {} as Record<string, { kpis: TransformedKpiData[]; totalProgress: number; categoryBg: string }>);
+  const categoryStats = kpiData.reduce(
+    (acc, kpi) => {
+      const category = kpi.category;
+      if (!acc[category]) {
+        acc[category] = {
+          kpis: [],
+          totalProgress: 0,
+          categoryBg: kpi.categoryBg,
+        };
+      }
+      acc[category].kpis.push(kpi);
+      acc[category].totalProgress += kpi.progress;
+      return acc;
+    },
+    {} as Record<
+      string,
+      { kpis: TransformedKpiData[]; totalProgress: number; categoryBg: string }
+    >,
+  );
 
-  const performanceByCategory = Object.entries(categoryStats).map(([category, stats]) => ({
-    category,
-    kpiCount: stats.kpis.length,
-    progress: Math.round(stats.totalProgress / stats.kpis.length),
-    categoryBg: stats.categoryBg,
-  }));
+  const performanceByCategory = Object.entries(categoryStats).map(
+    ([category, stats]) => ({
+      category,
+      kpiCount: stats.kpis.length,
+      progress: Math.round(stats.totalProgress / stats.kpis.length),
+      categoryBg: stats.categoryBg,
+    }),
+  );
 
   // Get top and under performers
   const sortedKpis = [...kpiData].sort((a, b) => b.progress - a.progress);
@@ -243,10 +294,13 @@ export const transformKpiReport = (kpiData: TransformedKpiData[]): KpiReportData
     progress: kpi.progress,
   }));
 
-  const underPerformers = sortedKpis.slice(-3).reverse().map(kpi => ({
-    title: kpi.title,
-    progress: kpi.progress,
-  }));
+  const underPerformers = sortedKpis
+    .slice(-3)
+    .reverse()
+    .map(kpi => ({
+      title: kpi.title,
+      progress: kpi.progress,
+    }));
 
   return {
     performanceOverview: [
@@ -272,7 +326,12 @@ export const transformKpiReport = (kpiData: TransformedKpiData[]): KpiReportData
       underPerformers,
       trends: performanceByCategory.map(cat => ({
         category: cat.category,
-        trend: cat.progress >= 90 ? 'improving' : cat.progress >= 70 ? 'stable' : 'declining',
+        trend:
+          cat.progress >= 90
+            ? 'improving'
+            : cat.progress >= 70
+              ? 'stable'
+              : 'declining',
         changePercent: cat.progress,
       })),
     },
@@ -282,7 +341,9 @@ export const transformKpiReport = (kpiData: TransformedKpiData[]): KpiReportData
 /**
  * Transform KPI histories from backend to UI format
  */
-export const transformKpiHistories = (histories: KpiHistory[] | undefined | null): KpiHistoryItem[] => {
+export const transformKpiHistories = (
+  histories: KpiHistory[] | undefined | null,
+): KpiHistoryItem[] => {
   if (!histories || histories.length === 0) {
     return [];
   }
@@ -291,7 +352,9 @@ export const transformKpiHistories = (histories: KpiHistory[] | undefined | null
     .filter((history): history is NonNullable<KpiHistory> => history != null)
     .map((history): KpiHistoryItem => {
       // Get action display text in Vietnamese
-      const getActionDisplayText = (action: string | null | undefined): string => {
+      const getActionDisplayText = (
+        action: string | null | undefined,
+      ): string => {
         switch (action) {
           case 'CREATED':
             return 'Tạo KPI mới';
@@ -325,7 +388,9 @@ export const transformKpiHistories = (histories: KpiHistory[] | undefined | null
           if ('priority' in value && value.priority !== undefined) {
             return value.priority === 'HIGH'
               ? 'Cao'
-              : value.priority === 'MEDIUM' ? 'Trung bình' : 'Thấp';
+              : value.priority === 'MEDIUM'
+                ? 'Trung bình'
+                : 'Thấp';
           }
           if ('name' in value && value.name !== undefined) {
             return value.name;
@@ -333,7 +398,10 @@ export const transformKpiHistories = (histories: KpiHistory[] | undefined | null
           if ('description' in value && value.description !== undefined) {
             return value.description;
           }
-          if ('completionPercentage' in value && value.completionPercentage !== undefined) {
+          if (
+            'completionPercentage' in value
+            && value.completionPercentage !== undefined
+          ) {
             return `${value.completionPercentage}%`;
           }
 
@@ -370,11 +438,12 @@ export const transformKpiHistories = (histories: KpiHistory[] | undefined | null
         action: getActionDisplayText(history.action),
         oldValue: formatHistoryValue(history.oldValue),
         newValue: formatHistoryValue(history.newValue),
-        changedBy: typeof history.changedBy === 'string'
-          ? history.changedBy
-          : history.changedBy?.name
-            ? `${history.changedBy.name.firstName} ${history.changedBy.name.lastName}`
-            : 'System',
+        changedBy:
+          typeof history.changedBy === 'string'
+            ? history.changedBy
+            : history.changedBy?.name
+              ? `${history.changedBy.name.firstName} ${history.changedBy.name.lastName}`
+              : 'System',
         changeReason: history.changeReason || 'Không có lý do',
         date: formatDate(history.createdAt),
         autoGenerated: history.autoGenerated || false,

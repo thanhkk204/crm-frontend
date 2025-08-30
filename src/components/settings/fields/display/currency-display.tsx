@@ -13,7 +13,9 @@ export const CurrencyDisplay = ({ currencyValue }: CurrencyDisplayProps) => {
   const shouldDisplayCurrency = isDefined(currencyValue?.currencyCode);
 
   const CurrencyIcon = isDefined(currencyValue?.currencyCode)
-    ? SETTINGS_FIELD_CURRENCY_CODES[currencyValue?.currencyCode as keyof typeof SETTINGS_FIELD_CURRENCY_CODES]?.Icon
+    ? SETTINGS_FIELD_CURRENCY_CODES[
+      currencyValue?.currencyCode as keyof typeof SETTINGS_FIELD_CURRENCY_CODES
+    ]?.Icon
     : null;
 
   const amountToDisplay = isUndefinedOrNull(currencyValue?.amountMicros)

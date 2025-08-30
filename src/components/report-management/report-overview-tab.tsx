@@ -1,13 +1,24 @@
 /* eslint-disable react/no-array-index-key */
 /* eslint-disable react-dom/no-missing-button-type */
 /* eslint-disable react/no-nested-component-definitions */
-/* eslint-disable style/multiline-ternary */
+
 'use client';
 
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { useFetchOverviewReportLazyQuery } from '@/generated/graphql';
-import { AlertTriangle, BarChart3, DollarSign, MessageCircle, RefreshCw, Settings, ShoppingCart, Target, TrendingUp, Users } from 'lucide-react';
+import {
+  AlertTriangle,
+  BarChart3,
+  DollarSign,
+  MessageCircle,
+  RefreshCw,
+  Settings,
+  ShoppingCart,
+  Target,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { useOrderProvider } from '../order-management/components/order-provider';
@@ -36,14 +47,15 @@ export default function OverviewReportTab() {
   const { handleActiveTab } = useOrderProvider();
 
   // Initialize the lazy query
-  const [fetchOverviewReport, { data, loading, error }] = useFetchOverviewReportLazyQuery({
-    fetchPolicy: 'cache-and-network',
-    errorPolicy: 'all',
-    onError: (error) => {
-      console.error('Overview report fetch error:', error);
-      toast.error('Không thể tải dữ liệu báo cáo tổng quan');
-    },
-  });
+  const [fetchOverviewReport, { data, loading, error }]
+    = useFetchOverviewReportLazyQuery({
+      fetchPolicy: 'cache-and-network',
+      errorPolicy: 'all',
+      onError: (error) => {
+        console.error('Overview report fetch error:', error);
+        toast.error('Không thể tải dữ liệu báo cáo tổng quan');
+      },
+    });
 
   // Fetch data when component mounts
   useEffect(() => {
@@ -108,13 +120,21 @@ export default function OverviewReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tổng doanh số</p>
-                  <p className="text-3xl font-bold text-green-600">
-                    {overviewData?.totalRevenue ? formatCurrency(overviewData.totalRevenue) : '0 đ'}
+                  <p className="text-sm font-medium text-slate-600">
+                    Tổng doanh số
                   </p>
-                  <p className={`text-sm ${getPercentageColor(overviewData?.percentageTotalRevenueChange || 0)}`}>
+                  <p className="text-3xl font-bold text-green-600">
+                    {overviewData?.totalRevenue
+                      ? formatCurrency(overviewData.totalRevenue)
+                      : '0 đ'}
+                  </p>
+                  <p
+                    className={`text-sm ${getPercentageColor(overviewData?.percentageTotalRevenueChange || 0)}`}
+                  >
                     {overviewData?.percentageTotalRevenueChange !== undefined
-                      ? formatPercentageChange(overviewData.percentageTotalRevenueChange)
+                      ? formatPercentageChange(
+                          overviewData.percentageTotalRevenueChange,
+                        )
                       : 'Không có dữ liệu'}
                   </p>
                 </div>
@@ -136,13 +156,19 @@ export default function OverviewReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Số đơn bán</p>
+                  <p className="text-sm font-medium text-slate-600">
+                    Số đơn bán
+                  </p>
                   <p className="text-3xl font-bold text-blue-600">
                     {overviewData?.orders || 0}
                   </p>
-                  <p className={`text-sm ${getPercentageColor(overviewData?.percentageOrdersChange || 0)}`}>
+                  <p
+                    className={`text-sm ${getPercentageColor(overviewData?.percentageOrdersChange || 0)}`}
+                  >
                     {overviewData?.percentageOrdersChange !== undefined
-                      ? formatPercentageChange(overviewData.percentageOrdersChange)
+                      ? formatPercentageChange(
+                          overviewData.percentageOrdersChange,
+                        )
                       : 'Không có dữ liệu'}
                   </p>
                 </div>
@@ -164,13 +190,21 @@ export default function OverviewReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tỷ lệ chốt TB</p>
-                  <p className="text-3xl font-bold text-purple-600">
-                    {overviewData?.currentConversionStats ? `${overviewData.currentConversionStats.toFixed(1)}%` : '0%'}
+                  <p className="text-sm font-medium text-slate-600">
+                    Tỷ lệ chốt TB
                   </p>
-                  <p className={`text-sm ${getPercentageColor(overviewData?.percentageConversionStats || 0)}`}>
+                  <p className="text-3xl font-bold text-purple-600">
+                    {overviewData?.currentConversionStats
+                      ? `${overviewData.currentConversionStats.toFixed(1)}%`
+                      : '0%'}
+                  </p>
+                  <p
+                    className={`text-sm ${getPercentageColor(overviewData?.percentageConversionStats || 0)}`}
+                  >
                     {overviewData?.percentageConversionStats !== undefined
-                      ? formatPercentageChange(overviewData.percentageConversionStats)
+                      ? formatPercentageChange(
+                          overviewData.percentageConversionStats,
+                        )
                       : 'Không có dữ liệu'}
                   </p>
                 </div>
@@ -192,13 +226,22 @@ export default function OverviewReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tỷ lệ chuyển đổi TB</p>
-                  <p className="text-3xl font-bold text-orange-600">
-                    {overviewData?.averageConversionRateChange ? `${overviewData.averageConversionRateChange.toFixed(1)}%` : '0%'}
+                  <p className="text-sm font-medium text-slate-600">
+                    Tỷ lệ chuyển đổi TB
                   </p>
-                  <p className={`text-sm ${getPercentageColor(overviewData?.percentageAverageConversionRateChange || 0)}`}>
-                    {overviewData?.percentageAverageConversionRateChange !== undefined
-                      ? formatPercentageChange(overviewData.percentageAverageConversionRateChange)
+                  <p className="text-3xl font-bold text-orange-600">
+                    {overviewData?.averageConversionRateChange
+                      ? `${overviewData.averageConversionRateChange.toFixed(1)}%`
+                      : '0%'}
+                  </p>
+                  <p
+                    className={`text-sm ${getPercentageColor(overviewData?.percentageAverageConversionRateChange || 0)}`}
+                  >
+                    {overviewData?.percentageAverageConversionRateChange
+                      !== undefined
+                      ? formatPercentageChange(
+                          overviewData.percentageAverageConversionRateChange,
+                        )
                       : 'Không có dữ liệu'}
                   </p>
                 </div>
@@ -270,7 +313,9 @@ export default function OverviewReportTab() {
                   <category.icon className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-slate-900">{category.title}</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    {category.title}
+                  </h3>
                   <p className="text-sm text-slate-600">{category.desc}</p>
                 </div>
               </div>

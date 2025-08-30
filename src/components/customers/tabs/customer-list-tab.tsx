@@ -34,10 +34,12 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
   updateFilter,
 }) => {
   // Data fetching
-  const { customers, loading, error, totalCount, fetchCustomers } = useCustomerData(filters);
+  const { customers, loading, error, totalCount, fetchCustomers }
+    = useCustomerData(filters);
 
   // Custom hooks for different concerns
-  const { visibleColumns, columnData, handleToggleColumn } = useColumnVisibility();
+  const { visibleColumns, columnData, handleToggleColumn }
+    = useColumnVisibility();
   const {
     selectedCustomer,
     isDetailModalOpen,
@@ -69,15 +71,31 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
   useExportData(customers, exportDataRef);
 
   // Filter effects management
-  useFilterEffects(filters, fetchCustomers, refreshTrigger, onDataLoaded, totalCount, loading, error);
+  useFilterEffects(
+    filters,
+    fetchCustomers,
+    refreshTrigger,
+    onDataLoaded,
+    totalCount,
+    loading,
+    error,
+  );
 
   // Load products for product filter
-  const { data: productsData, loading: loadingProducts, refetch: refetchProducts } = useFindManyProductQuery({
+  const {
+    data: productsData,
+    loading: loadingProducts,
+    refetch: refetchProducts,
+  } = useFindManyProductQuery({
     variables: { productFilterInput: {} },
   });
 
   const productOptions = useMemo(
-    () => (productsData?._findManyProduct ?? []).map(p => ({ label: p.name, value: p.id })),
+    () =>
+      (productsData?._findManyProduct ?? []).map(p => ({
+        label: p.name,
+        value: p.id,
+      })),
     [productsData],
   );
 
@@ -101,23 +119,34 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
   }, [tierData]);
 
   // Table actions
-  const tableActions = useMemo(() => ({
-    onView: handleViewCustomer,
-    onCall: handleCallCustomer,
-    onMail: handleMailCustomer,
-  }), [handleViewCustomer, handleCallCustomer, handleMailCustomer]);
+  const tableActions = useMemo(
+    () => ({
+      onView: handleViewCustomer,
+      onCall: handleCallCustomer,
+      onMail: handleMailCustomer,
+    }),
+    [handleViewCustomer, handleCallCustomer, handleMailCustomer],
+  );
 
   // Event handlers
 
-  const handleFilterChange = useCallback((key: keyof typeof filters, value: string) => {
-    updateFilter(key, value);
-  }, [updateFilter]);
+  const handleFilterChange = useCallback(
+    (key: keyof typeof filters, value: string) => {
+      updateFilter(key, value);
+    },
+    [updateFilter],
+  );
 
-  const handleProductFilter = useCallback((term: string) => {
-    refetchProducts({
-      productFilterInput: term ? { name: { ilike: term } as any } : {} as any,
-    });
-  }, [refetchProducts]);
+  const handleProductFilter = useCallback(
+    (term: string) => {
+      refetchProducts({
+        productFilterInput: term
+          ? { name: { ilike: term } as any }
+          : ({} as any),
+      });
+    },
+    [refetchProducts],
+  );
 
   const handleResetFilters = useCallback(() => {
     updateFilter('search', '');
@@ -138,9 +167,12 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
     fetchCustomers();
   }, [fetchCustomers]);
 
-  const handlePageChange = useCallback((page: number) => {
-    updateFilter('page', page);
-  }, [updateFilter]);
+  const handlePageChange = useCallback(
+    (page: number) => {
+      updateFilter('page', page);
+    },
+    [updateFilter],
+  );
 
   return (
     <div className="mt-5 space-y-5">

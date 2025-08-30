@@ -11,22 +11,35 @@ import { v4 } from 'uuid';
 
 export const useCreateBlockListAccounts = () => {
   const { workspaceMember } = useAuth();
-  const { createOneRecordMutation } = useCreateOneRecordMutation({ objectNameSingular: CoreObjectNameSingular.Blocklist });
-  const [createOnMutation, { loading, ...state }] = useMutation<BlocklistItem>(createOneRecordMutation);
+  const { createOneRecordMutation } = useCreateOneRecordMutation({
+    objectNameSingular: CoreObjectNameSingular.Blocklist,
+  });
+  const [createOnMutation, { loading, ...state }] = useMutation<BlocklistItem>(
+    createOneRecordMutation,
+  );
 
-  const handleCreateBlockList = useCallback((obj?: Partial<BlocklistItem>, onCompleted?: (data: BlocklistItem, clientOptions?: BaseMutationOptions) => void) => {
-    if (!loading) {
-      createOnMutation({
-        variables: {
-          input: {
-            ...(obj ?? {}),
-            id: obj?.id ?? v4(),
-            workspaceMemberId: obj?.workspaceMemberId ?? workspaceMember?.id,
-          } as BlocklistItem,
-        },
-        onCompleted,
-      });
-    }
-  }, [loading, createOnMutation, workspaceMember]);
+  const handleCreateBlockList = useCallback(
+    (
+      obj?: Partial<BlocklistItem>,
+      onCompleted?: (
+        data: BlocklistItem,
+        clientOptions?: BaseMutationOptions,
+      ) => void,
+    ) => {
+      if (!loading) {
+        createOnMutation({
+          variables: {
+            input: {
+              ...(obj ?? {}),
+              id: obj?.id ?? v4(),
+              workspaceMemberId: obj?.workspaceMemberId ?? workspaceMember?.id,
+            } as BlocklistItem,
+          },
+          onCompleted,
+        });
+      }
+    },
+    [loading, createOnMutation, workspaceMember],
+  );
   return { handleCreateBlockList, loading, ...state };
 };

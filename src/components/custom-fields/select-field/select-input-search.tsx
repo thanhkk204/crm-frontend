@@ -9,7 +9,14 @@ type SelectInputSearchProps = CommandInputProps & {
   debounceMs?: number;
 };
 
-const SelectInputSearch = ({ ref, placeholder, value, onValueChange, debounceMs, ...props }: SelectInputSearchProps) => {
+const SelectInputSearch = ({
+  ref,
+  placeholder,
+  value,
+  onValueChange,
+  debounceMs,
+  ...props
+}: SelectInputSearchProps) => {
   const t = useTranslations();
   const { handleChange, inputValue } = useInputDebounced({
     onValueChange,

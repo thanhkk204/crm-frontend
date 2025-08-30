@@ -1,5 +1,16 @@
 import { useGetCustomerStatsTierQuery } from '@/generated/graphql';
-import { Activity, AlertTriangle, Award, CheckCircle, Pause, Shield, Star, TrendingUp, Users, XCircle } from 'lucide-react';
+import {
+  Activity,
+  AlertTriangle,
+  Award,
+  CheckCircle,
+  Pause,
+  Shield,
+  Star,
+  TrendingUp,
+  Users,
+  XCircle,
+} from 'lucide-react';
 import { useMemo } from 'react';
 
 // Type for CustomerTierSection component
@@ -19,9 +30,18 @@ export const useCustomerAnalyticsReal = () => {
     if (!data?.getCustomerStatsTier?.tiers) {
       return [];
     }
-    const totalCustomers = data.getCustomerStatsTier.tiers.reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
-    const totalCustomersPrev = data.getCustomerStatsTier.tiers.reduce((sum, t) => sum + (t.totalCustomersPrev || 0), 0);
-    const growth = totalCustomersPrev === 0 ? 0 : ((totalCustomers - totalCustomersPrev) / totalCustomersPrev) * 100;
+    const totalCustomers = data.getCustomerStatsTier.tiers.reduce(
+      (sum, t) => sum + (t.totalCustomers || 0),
+      0,
+    );
+    const totalCustomersPrev = data.getCustomerStatsTier.tiers.reduce(
+      (sum, t) => sum + (t.totalCustomersPrev || 0),
+      0,
+    );
+    const growth
+      = totalCustomersPrev === 0
+        ? 0
+        : ((totalCustomers - totalCustomersPrev) / totalCustomersPrev) * 100;
     return [
       {
         title: 'Tổng khách hàng',
@@ -44,7 +64,13 @@ export const useCustomerAnalyticsReal = () => {
     }
 
     // Map behavior types to status items with appropriate icons and colors
-    const behaviorTypeMap: Record<string, { color: 'green' | 'yellow' | 'blue' | 'red' | 'gray' | 'cyan' | 'orange'; icon: any }> = {
+    const behaviorTypeMap: Record<
+      string,
+      {
+        color: 'green' | 'yellow' | 'blue' | 'red' | 'gray' | 'cyan' | 'orange';
+        icon: any;
+      }
+    > = {
       ACTIVE: { color: 'green', icon: CheckCircle },
       AT_RISK: { color: 'yellow', icon: AlertTriangle },
       INACTIVE: { color: 'blue', icon: Pause },
@@ -77,7 +103,13 @@ export const useCustomerAnalyticsReal = () => {
     }
 
     // Map tier levels to appropriate icons and colors
-    const tierLevelMap: Record<number, { color: 'green' | 'yellow' | 'blue' | 'red' | 'gray' | 'cyan' | 'orange'; icon: any }> = {
+    const tierLevelMap: Record<
+      number,
+      {
+        color: 'green' | 'yellow' | 'blue' | 'red' | 'gray' | 'cyan' | 'orange';
+        icon: any;
+      }
+    > = {
       1: { color: 'orange', icon: Award }, // Bronze
       2: { color: 'gray', icon: Shield }, // Silver
       3: { color: 'yellow', icon: Star }, // Gold
@@ -110,7 +142,10 @@ export const useCustomerAnalyticsReal = () => {
     if (!data?.getCustomerStatsTier?.tiers) {
       return 0;
     }
-    return data.getCustomerStatsTier.tiers.reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
+    return data.getCustomerStatsTier.tiers.reduce(
+      (sum, t) => sum + (t.totalCustomers || 0),
+      0,
+    );
   }, [data]);
 
   // Không còn totalRevenue, averageRevenuePerCustomer vì API mới không cung cấp
@@ -122,7 +157,9 @@ export const useCustomerAnalyticsReal = () => {
     if (!data?.getCustomerStatsTier?.tiers) {
       return 0;
     }
-    return data.getCustomerStatsTier.tiers.filter(t => t.percentageChange < 0).reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
+    return data.getCustomerStatsTier.tiers
+      .filter(t => t.percentageChange < 0)
+      .reduce((sum, t) => sum + (t.totalCustomers || 0), 0);
   }, [data]);
 
   // Chuyển đổi dữ liệu tier sang CustomerTierData (dùng name và index làm type)
@@ -135,7 +172,9 @@ export const useCustomerAnalyticsReal = () => {
       title: `Khách hàng ${tier.displayName || tier.name}`,
       count: tier.totalCustomers,
       growth: Math.round(tier.percentageChange),
-      type: ['bronze', 'silver', 'gold', 'diamond', 'return'][idx] as CustomerTierData['type'],
+      type: ['bronze', 'silver', 'gold', 'diamond', 'return'][
+        idx
+      ] as CustomerTierData['type'],
       tierName: tier.id, // Sử dụng id để lọc
     }));
   }, [data]);

@@ -7,10 +7,19 @@ import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-techn
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import { Button } from '@/components/shadcn-ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/shadcn-ui/tabs';
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { OrderByDirection, useDeleteTaskMutation, useFindManyTasksQuery } from '@/generated/graphql';
+import {
+  OrderByDirection,
+  useDeleteTaskMutation,
+  useFindManyTasksQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
@@ -22,26 +31,29 @@ import WorkListTable from './list/work-list-table';
 const WorkList = () => {
   const [configSearch, setConfigSearch] = useState<Record<string, string>>({});
   const { showConfirmModal } = useConfirmModal();
-  const { data: records, loading, refetch } = useFindManyTasksQuery({
+  const {
+    data: records,
+    loading,
+    refetch,
+  } = useFindManyTasksQuery({
     variables: {
       filter: {
-        ...(configSearch?.status) && {
+        ...(configSearch?.status && {
           status: {
             in: [configSearch?.status as any],
           },
-        },
-        ...(configSearch?.priority) && {
+        }),
+        ...(configSearch?.priority && {
           priority: {
             in: [configSearch?.priority as any],
           },
-        },
+        }),
 
-        ...(configSearch?.assigneeId) && {
+        ...(configSearch?.assigneeId && {
           assigneeId: {
             in: [configSearch?.assigneeId as any],
           },
-        },
-
+        }),
         ...(configSearch?.title && {
           title: {
             ilike: `%${configSearch?.title}%`,
@@ -55,26 +67,34 @@ const WorkList = () => {
     },
   });
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
-  const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView, values: workData } = useInitModal<any>('');
+  const {
+    isOpen: isOpenView,
+    handleForm: handleFormView,
+    onClose: onCloseView,
+    values: workData,
+  } = useInitModal<any>('');
   const { handleUpdateRecord } = useUpdateOneTask();
   const [deleteTask] = useDeleteTaskMutation();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stopFetching) {
-        deleteTask({
-          variables: {
-            deleteTaskId: id,
-          },
-          onCompleted: () => {
-            toast.success('Xóa công việc thành công');
-            refetch();
-            stopFetching();
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, refetch, deleteTask]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stopFetching) {
+          deleteTask({
+            variables: {
+              deleteTaskId: id,
+            },
+            onCompleted: () => {
+              toast.success('Xóa công việc thành công');
+              refetch();
+              stopFetching();
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, refetch, deleteTask],
+  );
 
   return (
     <Tabs defaultValue="table" className="space-y-5">
@@ -107,7 +127,10 @@ const WorkList = () => {
             options={optionsTaskStatus}
             selected={configSearch?.status}
             onChangeSelected={(seleted) => {
-              setConfigSearch(prev => ({ ...prev, status: seleted as string }));
+              setConfigSearch(prev => ({
+                ...prev,
+                status: seleted as string,
+              }));
             }}
             placeholder="Tất cả trạng thái"
           />
@@ -115,14 +138,20 @@ const WorkList = () => {
             options={optionsTaskPriority}
             selected={configSearch?.priority}
             onChangeSelected={(seleted) => {
-              setConfigSearch(prev => ({ ...prev, priority: seleted as string }));
+              setConfigSearch(prev => ({
+                ...prev,
+                priority: seleted as string,
+              }));
             }}
             placeholder="Tất cả ưu tiên"
           />
           <SelectScrollMembers
             selected={configSearch?.assigneeId}
             onChangeSelected={(seleted) => {
-              setConfigSearch(prev => ({ ...prev, assigneeId: seleted as string }));
+              setConfigSearch(prev => ({
+                ...prev,
+                assigneeId: seleted as string,
+              }));
             }}
             label=""
             placeholder="Tất cả nhân viên"
@@ -170,11 +199,15 @@ const WorkList = () => {
           handleFormDetail={handleFormView as any}
           loading={loading}
           uploadPosition={(saleId, newValue) => {
-            handleUpdateRecord(saleId, {
-              status: newValue as any,
-            }, () => {
-              refetch();
-            });
+          handleUpdateRecord(
+              saleId,
+              {
+                status: newValue as any,
+              },
+              () => {
+                refetch();
+              },
+            );
           }}
         />
       </TabsContent>

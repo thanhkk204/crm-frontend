@@ -9,7 +9,13 @@ type ComparisonPanelProps = {
   trend: 'up' | 'down';
 };
 
-const ComparisonPanel: FC<ComparisonPanelProps> = ({ title, change, current, previous, trend }) => {
+const ComparisonPanel: FC<ComparisonPanelProps> = ({
+  title,
+  change,
+  current,
+  previous,
+  trend,
+}) => {
   return (
     <div className="bg-gray-50 rounded-lg p-4">
       <div className="flex items-center justify-between mb-2">

@@ -15,7 +15,11 @@ import {
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
-import { IconArrowLeft, IconLayoutKanban, IconTable } from '@tabler/icons-react';
+import {
+  IconArrowLeft,
+  IconLayoutKanban,
+  IconTable,
+} from '@tabler/icons-react';
 import { useEffect, useState } from 'react';
 
 type EditViewFormProps = {

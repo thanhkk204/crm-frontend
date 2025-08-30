@@ -6,7 +6,9 @@ type CustomerStatsSectionProps = {
   customer: CustomerDisplayData;
 };
 
-export default function CustomerStatsSection({ customer }: CustomerStatsSectionProps) {
+export default function CustomerStatsSection({
+  customer,
+}: CustomerStatsSectionProps) {
   return (
     <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-6 border border-gray-200 mt-6">
       <h5 className="font-medium text-gray-900 mb-4 pb-2 border-b border-gray-300">

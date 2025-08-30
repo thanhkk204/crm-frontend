@@ -1,5 +1,13 @@
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/shadcn-ui/dropdown-menu';
+import {
+  FilterBackButtonHeader,
+  FilterDropdownMenuItem,
+} from '@/components/ui/filter-dropdown';
 import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon } from '@/components/ui/selector';
@@ -29,17 +37,9 @@ const ObjectOptionsDropdownFieldsContent = () => {
               disabled={field?.isLabelIdentifier}
             >
               <div className="flex items-center gap-1">
-                <IconGripVertical
-                  size={16}
-                  className="text-999999"
-                />
+                <IconGripVertical size={16} className="text-999999" />
                 <SelectorWithIcon
-                  icon={(
-                    <IconMapping
-                      icon={field?.icon as any}
-                      size={16}
-                    />
-                  )}
+                  icon={<IconMapping icon={field?.icon as any} size={16} />}
                   title={field?.label}
                 />
               </div>
@@ -48,7 +48,12 @@ const ObjectOptionsDropdownFieldsContent = () => {
                 <HoverItem
                   className="rounded p-1  cursor-pointer"
                   onClick={(e) => {
-                    field?.viewFieldId && handleUpdateRecord(field?.viewFieldId, { position: field?.position, isVisible: false, size: field?.size });
+                    field?.viewFieldId
+                    && handleUpdateRecord(field?.viewFieldId, {
+                      position: field?.position,
+                      isVisible: false,
+                      size: field?.size,
+                    });
                     e.preventDefault();
                   }}
                 >
@@ -58,7 +63,6 @@ const ObjectOptionsDropdownFieldsContent = () => {
                   />
                 </HoverItem>
               )}
-
             </DropdownMenuItem>
           );
         })}
@@ -66,7 +70,8 @@ const ObjectOptionsDropdownFieldsContent = () => {
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuItem
         className="m-1"
-        onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.HIDDEN_FIELDS, e)}
+        onClick={e =>
+          handleContentChange(CONTENT_TYPE_OPTIONS.HIDDEN_FIELDS, e)}
       >
         <FilterDropdownMenuItem
           icon="IconEyeOff"

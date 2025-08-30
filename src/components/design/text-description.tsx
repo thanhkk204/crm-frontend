@@ -5,7 +5,11 @@ type TextDescriptionProps = HTMLAttributes<HTMLParagraphElement> & {
   as?: keyof JSX.IntrinsicElements['p'];
 };
 
-const TextDescription: FC<TextDescriptionProps> = ({ children, className, ...props }) => {
+const TextDescription: FC<TextDescriptionProps> = ({
+  children,
+  className,
+  ...props
+}) => {
   return (
     <p className={cn('text-sm text-gray-600', className)} {...props}>
       {children}

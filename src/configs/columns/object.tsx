@@ -3,17 +3,32 @@ import type { IColumnTableObjectFields } from '@/types/columns/object';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import StatusObject from '@/components/settings/objects/status-object';
 import { Button } from '@/components/shadcn-ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
 import BadgeStatus from '@/components/ui/badge-status';
 import IconMapping from '@/components/ui/icon-mapping';
-import { SelectorWithIcon, SelectorWrapperIcon } from '@/components/ui/selector';
+import {
+  SelectorWithIcon,
+  SelectorWrapperIcon,
+} from '@/components/ui/selector';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { SETTINGS_FIELD_TYPE_CONFIGS } from '@/constants/settings-field-type-configs';
 import { cn } from '@/utils/cn';
 import { formatReplaceKey } from '@/utils/join-url';
-import { IconDotsVertical, IconEye, IconPower, IconTrash } from '@tabler/icons-react';
+import {
+  IconDotsVertical,
+  IconEye,
+  IconPower,
+  IconTrash,
+} from '@tabler/icons-react';
 
-export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>): TColumnsTable<ObjectMetadataItem> => {
+export const columnTableObjects = (
+  totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>,
+): TColumnsTable<ObjectMetadataItem> => {
   return [
     {
       key: 'name',
@@ -40,7 +55,10 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
       key: 'fields',
       name: 'Fields',
       renderCell: ({ row: { fields } }) => {
-        return fields?.reduce((total, current) => !current?.isSystem ? total += 1 : total, 0);
+        return fields?.reduce(
+          (total, current) => (!current?.isSystem ? (total += 1) : total),
+          0,
+        );
       },
     },
 
@@ -56,7 +74,11 @@ export const columnTableObjects = (totalCountByObjectMetadataItemNamePlural?: Re
       name: 'Status',
       key: 'status',
       renderCell: ({ row: { isActive } }) => {
-        return <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>{isActive ? 'Active' : 'Inactive'}</BadgeStatus>;
+        return (
+          <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>
+            {isActive ? 'Active' : 'Inactive'}
+          </BadgeStatus>
+        );
       },
     },
   ];
@@ -72,7 +94,13 @@ export const columnTableObjectFields = ({
     name: 'Name',
     key: 'name',
     renderCell: ({ row: { icon, label } }) => {
-      return <SelectorWithIcon className="text-333333" icon={<IconMapping icon={icon as any} size={16} />} title={label} />;
+      return (
+        <SelectorWithIcon
+          className="text-333333"
+          icon={<IconMapping icon={icon as any} size={16} />}
+          title={label}
+        />
+      );
     },
   },
   {
@@ -84,7 +112,11 @@ export const columnTableObjectFields = ({
     name: 'Status',
     key: 'isActive',
     renderCell: ({ row: { isActive } }) => {
-      return <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>{isActive ? 'Active' : 'Inactive'}</BadgeStatus>;
+      return (
+        <BadgeStatus className="w-fit" color={isActive ? 'green' : 'red'}>
+          {isActive ? 'Active' : 'Inactive'}
+        </BadgeStatus>
+      );
     },
   },
   {
@@ -92,7 +124,10 @@ export const columnTableObjectFields = ({
     key: 'data_type',
     renderCell: ({ row: { type, relation } }) => {
       const targetObjectMetadata = relation?.targetObjectMetadata;
-      const current = SETTINGS_FIELD_TYPE_CONFIGS?.[type as keyof typeof SETTINGS_FIELD_TYPE_CONFIGS];
+      const current
+        = SETTINGS_FIELD_TYPE_CONFIGS?.[
+          type as keyof typeof SETTINGS_FIELD_TYPE_CONFIGS
+        ];
       const Icon = current?.Icon;
 
       return (
@@ -102,7 +137,13 @@ export const columnTableObjectFields = ({
               <Icon size={16} color="#5e90f2" fill="#d1dffb" />
             </SelectorWrapperIcon>
           )}
-          <span className={cn('text-sm', targetObjectMetadata?.namePlural && 'capitalize underline cursor-pointer')}>
+          <span
+            className={cn(
+              'text-sm',
+              targetObjectMetadata?.namePlural
+              && 'capitalize underline cursor-pointer',
+            )}
+          >
             {targetObjectMetadata?.namePlural || current?.label}
           </span>
         </div>
@@ -134,7 +175,11 @@ export const columnTableObjectFields = ({
             <DropdownMenuItem
               onClick={(e) => {
                 e.stopPropagation();
-                const url = formatReplaceKey(dynamicPaths.settingObjectsField, currentMetadata?.namePlural ?? '', row.name);
+                const url = formatReplaceKey(
+                  dynamicPaths.settingObjectsField,
+                  currentMetadata?.namePlural ?? '',
+                  row.name,
+                );
                 window.location.href = url;
               }}
             >

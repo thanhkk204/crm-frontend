@@ -20,41 +20,46 @@ const SettingsDataModelFieldSelectForm = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldMetadataItem]);
 
-  const handleRemoveOption = useCallback((option: FieldMetadataItemOption) => {
-    const options = fieldMetadataItem?.options ?? [];
-    const newOptions = options?.filter(opt => opt?.id !== option?.id);
-    formik?.setFieldValue('options', newOptions);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fieldMetadataItem]);
+  const handleRemoveOption = useCallback(
+    (option: FieldMetadataItemOption) => {
+      const options = fieldMetadataItem?.options ?? [];
+      const newOptions = options?.filter(opt => opt?.id !== option?.id);
+      formik?.setFieldValue('options', newOptions);
+    },
+    [fieldMetadataItem],
+  );
 
-  const handleSetDefault = useCallback((option: FieldMetadataItemOption) => {
-    const value = applySimpleQuotesToString(option?.value);
+  const handleSetDefault = useCallback(
+    (option: FieldMetadataItemOption) => {
+      const value = applySimpleQuotesToString(option?.value);
 
-    if (isFieldMultiSelect({ type: fieldMetadataItem?.type as any })) {
-      let newValue = [];
-      const defaultValue = (formik?.values?.defaultValue ?? []) as string[];
-      const isExis = defaultValue?.includes(value);
-      if (!isExis) {
-        newValue = [...defaultValue, value];
+      if (isFieldMultiSelect({ type: fieldMetadataItem?.type as any })) {
+        let newValue = [];
+        const defaultValue = (formik?.values?.defaultValue ?? []) as string[];
+        const isExis = defaultValue?.includes(value);
+        if (!isExis) {
+          newValue = [...defaultValue, value];
+        } else {
+          newValue = defaultValue?.filter(item => item !== value);
+        }
+        formik?.setFieldValue('defaultValue', newValue);
       } else {
-        newValue = defaultValue?.filter(item => item !== value);
+        const isRemove = value === formik?.values?.defaultValue;
+        formik?.setFieldValue('defaultValue', isRemove ? null : value);
       }
-      formik?.setFieldValue('defaultValue', newValue);
-    } else {
-      const isRemove = value === formik?.values?.defaultValue;
-      formik?.setFieldValue('defaultValue', isRemove ? null : value);
-    }
+    },
+    [fieldMetadataItem, formik?.values?.defaultValue],
+  );
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fieldMetadataItem, formik?.values?.defaultValue]);
-
-  const handleChangeValue = useCallback((value: string, option: FieldMetadataItemOption) => {
-    const options = fieldMetadataItem?.options ?? [];
-    const index = options?.findIndex(opt => opt?.id === option?.id);
-    options[index] = { ...option, label: value };
-    formik?.setFieldValue('options', options);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fieldMetadataItem?.options]);
+  const handleChangeValue = useCallback(
+    (value: string, option: FieldMetadataItemOption) => {
+      const options = fieldMetadataItem?.options ?? [];
+      const index = options?.findIndex(opt => opt?.id === option?.id);
+      options[index] = { ...option, label: value };
+      formik?.setFieldValue('options', options);
+    },
+    [fieldMetadataItem?.options],
+  );
 
   return (
     <>

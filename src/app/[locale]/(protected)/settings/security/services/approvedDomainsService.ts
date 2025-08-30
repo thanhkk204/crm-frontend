@@ -3,10 +3,7 @@ import type {
   useCreateApprovedAccessDomainMutation,
   useDeleteApprovedAccessDomainMutation,
 } from '@/generated/graphql';
-import type {
-  ApprovedDomainsService,
-  SecuritySettingsError,
-} from '../types';
+import type { ApprovedDomainsService, SecuritySettingsError } from '../types';
 
 import { toast } from 'sonner';
 
@@ -15,15 +12,26 @@ import { toast } from 'sonner';
  * Centralizes all domain-related API calls and error handling
  */
 export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
-  private deleteApprovedAccessDomainMutation: ReturnType<typeof useDeleteApprovedAccessDomainMutation>[0];
-  private createApprovedAccessDomainMutation: ReturnType<typeof useCreateApprovedAccessDomainMutation>[0];
+  private deleteApprovedAccessDomainMutation: ReturnType<
+    typeof useDeleteApprovedAccessDomainMutation
+  >[0];
+
+  private createApprovedAccessDomainMutation: ReturnType<
+    typeof useCreateApprovedAccessDomainMutation
+  >[0];
 
   constructor(
-    deleteApprovedAccessDomainMutation: ReturnType<typeof useDeleteApprovedAccessDomainMutation>[0],
-    createApprovedAccessDomainMutation: ReturnType<typeof useCreateApprovedAccessDomainMutation>[0],
+    deleteApprovedAccessDomainMutation: ReturnType<
+      typeof useDeleteApprovedAccessDomainMutation
+    >[0],
+    createApprovedAccessDomainMutation: ReturnType<
+      typeof useCreateApprovedAccessDomainMutation
+    >[0],
   ) {
-    this.deleteApprovedAccessDomainMutation = deleteApprovedAccessDomainMutation;
-    this.createApprovedAccessDomainMutation = createApprovedAccessDomainMutation;
+    this.deleteApprovedAccessDomainMutation
+      = deleteApprovedAccessDomainMutation;
+    this.createApprovedAccessDomainMutation
+      = createApprovedAccessDomainMutation;
   }
 
   /**
@@ -33,7 +41,9 @@ export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
   async getApprovedDomains(): Promise<ApprovedAccessDomain[]> {
     // This method would typically be implemented with a direct API call
     // For now, it's handled by the useGetApprovedAccessDomainsQuery hook
-    throw new Error('Use useGetApprovedAccessDomainsQuery hook for fetching domains');
+    throw new Error(
+      'Use useGetApprovedAccessDomainsQuery hook for fetching domains',
+    );
   }
 
   /**
@@ -53,14 +63,18 @@ export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
       });
 
       if (result.errors) {
-        const errorMessage = result.errors[0]?.message || 'Error deleting approved access domain';
+        const errorMessage
+          = result.errors[0]?.message || 'Error deleting approved access domain';
         toast.error(errorMessage);
         throw new Error(errorMessage);
       }
 
       toast.success('Domain deleted successfully');
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Error deleting approved access domain';
+      const errorMessage
+        = error instanceof Error
+          ? error.message
+          : 'Error deleting approved access domain';
       console.error('Delete domain error:', error);
       toast.error(errorMessage);
       throw error;
@@ -74,7 +88,10 @@ export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
    * @returns Promise that resolves to the created domain
    * @throws Error if creation fails
    */
-  async createDomain(domain: string, email: string): Promise<ApprovedAccessDomain> {
+  async createDomain(
+    domain: string,
+    email: string,
+  ): Promise<ApprovedAccessDomain> {
     try {
       const result = await this.createApprovedAccessDomainMutation({
         variables: {
@@ -86,7 +103,8 @@ export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
       });
 
       if (result.errors) {
-        const errorMessage = result.errors[0]?.message || 'Error creating approved access domain';
+        const errorMessage
+          = result.errors[0]?.message || 'Error creating approved access domain';
         toast.error(errorMessage);
         throw new Error(errorMessage);
       }
@@ -98,7 +116,10 @@ export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
       toast.success('Domain created successfully');
       return result.data.createApprovedAccessDomain;
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Error creating approved access domain';
+      const errorMessage
+        = error instanceof Error
+          ? error.message
+          : 'Error creating approved access domain';
       console.error('Create domain error:', error);
       toast.error(errorMessage);
       throw error;
@@ -111,8 +132,12 @@ export class ApprovedDomainsServiceImpl implements ApprovedDomainsService {
  * This allows for easy dependency injection and testing
  */
 export const createApprovedDomainsService = (
-  deleteApprovedAccessDomainMutation: ReturnType<typeof useDeleteApprovedAccessDomainMutation>[0],
-  createApprovedAccessDomainMutation: ReturnType<typeof useCreateApprovedAccessDomainMutation>[0],
+  deleteApprovedAccessDomainMutation: ReturnType<
+    typeof useDeleteApprovedAccessDomainMutation
+  >[0],
+  createApprovedAccessDomainMutation: ReturnType<
+    typeof useCreateApprovedAccessDomainMutation
+  >[0],
 ): ApprovedDomainsService => {
   return new ApprovedDomainsServiceImpl(
     deleteApprovedAccessDomainMutation,

@@ -37,7 +37,10 @@ const SidebarItemChild: FC<SidebarItemChildProps> = ({
           <div className="flex items-center justify-between w-full">
             {t(title as any)}
             {isAdvanced && (
-              <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
+              <span
+                className="inline-block w-1.5 h-1.5 bg-primary rounded-full"
+                title="Advanced feature"
+              />
             )}
           </div>
         </LinkLanguage>
@@ -48,7 +51,10 @@ const SidebarItemChild: FC<SidebarItemChildProps> = ({
           <div className="flex items-center justify-between w-full">
             {t(title as any)}
             {isAdvanced && (
-              <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
+              <span
+                className="inline-block w-1.5 h-1.5 bg-primary rounded-full"
+                title="Advanced feature"
+              />
             )}
           </div>
         </div>

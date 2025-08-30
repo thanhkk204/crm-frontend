@@ -1,6 +1,9 @@
 'use client';
 
-import type { DepartmentCardData, DepartmentFormValues } from '@/hooks/departments/types';
+import type {
+  DepartmentCardData,
+  DepartmentFormValues,
+} from '@/hooks/departments/types';
 import AddDepartmentDialogWrapper from '@/components/departments/add-department-dialog-wrapper';
 import DeleteDepartmentDialog from '@/components/departments/delete-department-dialog';
 import DepartmentDetailModal from '@/components/departments/department-detail-modal';
@@ -20,21 +23,27 @@ import { useState } from 'react';
 const DepartmentManagement = () => {
   // State for modals
   const [addDialogOpen, setAddDialogOpen] = useState(false);
-  const [selectedDepartment, setSelectedDepartment] = useState<DepartmentCardData | null>(null);
+  const [selectedDepartment, setSelectedDepartment]
+    = useState<DepartmentCardData | null>(null);
   const [editMode, setEditMode] = useState<'create' | 'edit'>('create');
 
   // State for delete confirmation
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [departmentToDelete, setDepartmentToDelete] = useState<DepartmentCardData | null>(null);
+  const [departmentToDelete, setDepartmentToDelete]
+    = useState<DepartmentCardData | null>(null);
 
   // State for detail modal
   const [detailModalOpen, setDetailModalOpen] = useState(false);
-  const [departmentToView, setDepartmentToView] = useState<DepartmentCardData | null>(null);
+  const [departmentToView, setDepartmentToView]
+    = useState<DepartmentCardData | null>(null);
 
   // State for employee selection dialog
   const [employeeSelectionOpen, setEmployeeSelectionOpen] = useState(false);
-  const [employeeSelectionMode, setEmployeeSelectionMode] = useState<'add' | 'remove'>('add');
-  const [selectedDepartmentForEmployees, setSelectedDepartmentForEmployees] = useState<DepartmentCardData | null>(null);
+  const [employeeSelectionMode, setEmployeeSelectionMode] = useState<
+    'add' | 'remove'
+  >('add');
+  const [selectedDepartmentForEmployees, setSelectedDepartmentForEmployees]
+    = useState<DepartmentCardData | null>(null);
 
   // Use the departments list hook
   const {
@@ -47,37 +56,34 @@ const DepartmentManagement = () => {
   } = useDepartmentsList();
 
   // Use the create department hook
-  const {
-    createDepartment,
-    loading: createLoading,
-  } = useCreateDepartment(() => {
-    // Refetch departments list after successful creation
-    refetch();
-    setAddDialogOpen(false);
-    setSelectedDepartment(null);
-  });
+  const { createDepartment, loading: createLoading } = useCreateDepartment(
+    () => {
+      // Refetch departments list after successful creation
+      refetch();
+      setAddDialogOpen(false);
+      setSelectedDepartment(null);
+    },
+  );
 
   // Use the update department hook
-  const {
-    updateDepartment,
-    loading: updateLoading,
-  } = useUpdateDepartment(() => {
-    // Refetch departments list after successful update
-    refetch();
-    setAddDialogOpen(false);
-    setSelectedDepartment(null);
-  });
+  const { updateDepartment, loading: updateLoading } = useUpdateDepartment(
+    () => {
+      // Refetch departments list after successful update
+      refetch();
+      setAddDialogOpen(false);
+      setSelectedDepartment(null);
+    },
+  );
 
   // Use the delete department hook
-  const {
-    deleteDepartment,
-    loading: deleteLoading,
-  } = useDeleteDepartment(() => {
-    // Refetch departments list after successful deletion
-    refetch();
-    setDeleteDialogOpen(false);
-    setDepartmentToDelete(null);
-  });
+  const { deleteDepartment, loading: deleteLoading } = useDeleteDepartment(
+    () => {
+      // Refetch departments list after successful deletion
+      refetch();
+      setDeleteDialogOpen(false);
+      setDepartmentToDelete(null);
+    },
+  );
 
   // Use the department employee management hook
   const {
@@ -159,7 +165,9 @@ const DepartmentManagement = () => {
     }));
   };
   // Handle employee selection confirmation
-  const handleEmployeeSelectionConfirm = async (selectedEmployeeIds: string[]) => {
+  const handleEmployeeSelectionConfirm = async (
+    selectedEmployeeIds: string[],
+  ) => {
     if (!selectedDepartmentForEmployees) {
       return;
     }
@@ -167,9 +175,15 @@ const DepartmentManagement = () => {
     try {
       for (const employeeId of selectedEmployeeIds) {
         if (employeeSelectionMode === 'add') {
-          await addEmployeeToDepartment(selectedDepartmentForEmployees.id, employeeId);
+          await addEmployeeToDepartment(
+            selectedDepartmentForEmployees.id,
+            employeeId,
+          );
         } else {
-          await removeEmployeeFromDepartment(selectedDepartmentForEmployees.id, employeeId);
+          await removeEmployeeFromDepartment(
+            selectedDepartmentForEmployees.id,
+            employeeId,
+          );
         }
       }
     } catch (error) {
@@ -243,47 +257,45 @@ const DepartmentManagement = () => {
       </TitleWithDescription>
 
       {/* Show loading, error, or empty states */}
-      {shouldShowStates
-        ? (
-            <DepartmentListStates
-              loading={isLoading}
-              error={error}
-              isEmpty={isEmpty}
-              hasFilters={hasActiveFilters}
-              onRetry={() => refetch()}
-              onAddDepartment={handleCreateDepartment}
-              onClearFilters={clearFilters}
+      {shouldShowStates ? (
+        <DepartmentListStates
+          loading={isLoading}
+          error={error}
+          isEmpty={isEmpty}
+          hasFilters={hasActiveFilters}
+          onRetry={() => refetch()}
+          onAddDepartment={handleCreateDepartment}
+          onClearFilters={clearFilters}
+        />
+      ) : (
+        /* Department Cards Grid */
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {departmentCards.map(department => (
+            <EnhancedDepartmentCard
+              key={department.id}
+              id={department.id}
+              name={department.name}
+              description={department.description}
+              manager={department.manager}
+              employeeCount={department.employeeCount}
+              isActive={department.isActive}
+              status={department.status}
+              createdAt={undefined}
+              type="DEPARTMENT"
+              employees={transformEmployeeData(department.employees || [])}
+              onViewDetails={handleViewDetails}
+              onEdit={handleEditDepartment}
+              onDelete={handleDeleteDepartment}
+              onViewEmployees={handleViewEmployees}
+              onAddEmployee={handleAddEmployee}
+              onManageSettings={handleManageSettings}
+              isDeleting={deleteLoading}
+              isUpdating={updateLoading}
+              isManagingEmployees={employeeActionLoading}
             />
-          )
-        : (
-          /* Department Cards Grid */
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {departmentCards.map(department => (
-                <EnhancedDepartmentCard
-                  key={department.id}
-                  id={department.id}
-                  name={department.name}
-                  description={department.description}
-                  manager={department.manager}
-                  employeeCount={department.employeeCount}
-                  isActive={department.isActive}
-                  status={department.status}
-                  createdAt={undefined}
-                  type="DEPARTMENT"
-                  employees={transformEmployeeData(department.employees || [])}
-                  onViewDetails={handleViewDetails}
-                  onEdit={handleEditDepartment}
-                  onDelete={handleDeleteDepartment}
-                  onViewEmployees={handleViewEmployees}
-                  onAddEmployee={handleAddEmployee}
-                  onManageSettings={handleManageSettings}
-                  isDeleting={deleteLoading}
-                  isUpdating={updateLoading}
-                  isManagingEmployees={employeeActionLoading}
-                />
-              ))}
-            </div>
-          )}
+          ))}
+        </div>
+      )}
 
       {/* Add/Edit Department Dialog */}
       <AddDepartmentDialogWrapper
@@ -301,30 +313,34 @@ const DepartmentManagement = () => {
         onOpenChange={setDeleteDialogOpen}
         onConfirm={handleDeleteConfirm}
         loading={deleteLoading}
-        department={departmentToDelete
-          ? {
-              id: departmentToDelete.id,
-              name: departmentToDelete.name,
-              employeeCount: departmentToDelete.employeeCount,
-            }
-          : undefined}
+        department={
+          departmentToDelete
+            ? {
+                id: departmentToDelete.id,
+                name: departmentToDelete.name,
+                employeeCount: departmentToDelete.employeeCount,
+              }
+            : undefined
+        }
       />
 
       {/* Department Detail Modal */}
       <DepartmentDetailModal
         open={detailModalOpen}
         onOpenChange={setDetailModalOpen}
-        department={departmentToView
-          ? {
-              id: departmentToView.id,
-              name: departmentToView.name,
-              description: departmentToView.description,
-              status: departmentToView.status,
-              managerId: departmentToView.managerId,
-              employeeCount: departmentToView.employeeCount,
-              employees: departmentToView.employees,
-            }
-          : undefined}
+        department={
+          departmentToView
+            ? {
+                id: departmentToView.id,
+                name: departmentToView.name,
+                description: departmentToView.description,
+                status: departmentToView.status,
+                managerId: departmentToView.managerId,
+                employeeCount: departmentToView.employeeCount,
+                employees: departmentToView.employees,
+              }
+            : undefined
+        }
         onEdit={handleEditDepartment}
         onDelete={handleDeleteDepartment}
         onViewEmployees={handleViewEmployees}

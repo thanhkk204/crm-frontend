@@ -1,5 +1,9 @@
 import type { ObjectPermission } from '@/generated/graphql';
-import type { ObjectMetadataItem, ObjectRecord, RecordGqlFields } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  ObjectRecord,
+  RecordGqlFields,
+} from '@/types/graphql';
 import type { ApolloCache } from '@apollo/client';
 import { gql } from '@apollo/client';
 import { capitalize } from '../capitalize';

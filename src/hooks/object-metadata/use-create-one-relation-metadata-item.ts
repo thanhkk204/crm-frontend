@@ -28,9 +28,7 @@ export const useCreateOneRelationMetadataItem = () => {
     awaitRefetchQueries: true,
   });
 
-  const createOneRelationMetadataItem = async (
-    input: CreateFieldInput,
-  ) => {
+  const createOneRelationMetadataItem = async (input: CreateFieldInput) => {
     try {
       const result = await mutate({
         variables: {

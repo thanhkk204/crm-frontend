@@ -12,7 +12,11 @@ type CalendarHeaderProps = {
   currentDate: Date;
 };
 
-export default function CalendarHeader({ onTodayClickAction, onNavigateAction, currentDate }: CalendarHeaderProps) {
+export default function CalendarHeader({
+  onTodayClickAction,
+  onNavigateAction,
+  currentDate,
+}: CalendarHeaderProps) {
   const { dispatch } = useCalendar();
 
   const handleCreateEvent = () => {
@@ -69,7 +73,11 @@ export default function CalendarHeader({ onTodayClickAction, onNavigateAction, c
       </div>
 
       <div className="flex items-center space-x-3">
-        <Button variant="outline" size="sm" className="hover:bg-gray-50 transition-colors duration-200">
+        <Button
+          variant="outline"
+          size="sm"
+          className="hover:bg-gray-50 transition-colors duration-200"
+        >
           <Settings className="h-4 w-4 mr-2" />
           Tất cả sự kiện
         </Button>

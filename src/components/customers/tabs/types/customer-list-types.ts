@@ -5,7 +5,10 @@ import type { RefObject } from 'react';
 
 export type CustomerListTabProps = {
   refreshTrigger?: number;
-  exportDataRef?: RefObject<{ customers: any[]; columns: ExcelColumn[] } | null>;
+  exportDataRef?: RefObject<{
+    customers: any[];
+    columns: ExcelColumn[];
+  } | null>;
   onDataLoaded?: (totalCount: number) => void;
   filters: CustomerFilters;
   updateFilter: (key: keyof CustomerFilters, value: string | number) => void;

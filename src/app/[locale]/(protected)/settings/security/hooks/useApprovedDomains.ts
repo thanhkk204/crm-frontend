@@ -1,7 +1,6 @@
 import type { ApprovedAccessDomain } from '@/generated/graphql';
 import type { UseApprovedDomainsReturn } from '../types';
 import {
-
   useCreateApprovedAccessDomainMutation,
   useDeleteApprovedAccessDomainMutation,
   useGetApprovedAccessDomainsQuery,
@@ -21,8 +20,10 @@ export const useApprovedDomains = (): UseApprovedDomainsReturn => {
   const [error, setError] = useState<Error | null>(null);
 
   // GraphQL hooks
-  const [deleteApprovedAccessDomainMutation] = useDeleteApprovedAccessDomainMutation();
-  const [createApprovedAccessDomainMutation] = useCreateApprovedAccessDomainMutation();
+  const [deleteApprovedAccessDomainMutation]
+    = useDeleteApprovedAccessDomainMutation();
+  const [createApprovedAccessDomainMutation]
+    = useCreateApprovedAccessDomainMutation();
 
   const {
     loading,
@@ -51,24 +52,29 @@ export const useApprovedDomains = (): UseApprovedDomainsReturn => {
    * Deletes a domain by ID and updates local state
    * @param domainId - The ID of the domain to delete
    */
-  const deleteDomain = useCallback(async (domainId: string): Promise<void> => {
-    try {
-      await domainsService.deleteDomain(domainId);
+  const deleteDomain = useCallback(
+    async (domainId: string): Promise<void> => {
+      try {
+        await domainsService.deleteDomain(domainId);
 
-      // Update local state optimistically
-      setDomains(prevDomains =>
-        prevDomains.filter(domain => domain.id !== domainId),
-      );
+        // Update local state optimistically
+        setDomains(prevDomains =>
+          prevDomains.filter(domain => domain.id !== domainId),
+        );
 
-      setError(null);
-    } catch (error) {
-      console.error('Error in deleteDomain hook:', error);
-      setError(error instanceof Error ? error : new Error('Unknown error occurred'));
+        setError(null);
+      } catch (error) {
+        console.error('Error in deleteDomain hook:', error);
+        setError(
+          error instanceof Error ? error : new Error('Unknown error occurred'),
+        );
 
-      // Optionally refetch to ensure consistency
-      refetch();
-    }
-  }, [domainsService, refetch]);
+        // Optionally refetch to ensure consistency
+        refetch();
+      }
+    },
+    [domainsService, refetch],
+  );
 
   /**
    * Refreshes the domains list by refetching from the server

@@ -1,5 +1,8 @@
 import type { FieldDefinition } from '@/types/record-fields/FieldDefinition';
-import type { FieldDateMetadata, FieldMetadata } from '@/types/record-fields/FieldMetadata';
+import type {
+  FieldDateMetadata,
+  FieldMetadata,
+} from '@/types/record-fields/FieldMetadata';
 
 export const isFieldDate = (
   field: Pick<FieldDefinition<FieldMetadata>, 'type'>,

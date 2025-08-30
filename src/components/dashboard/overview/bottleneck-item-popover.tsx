@@ -1,6 +1,10 @@
 'use client';
 
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { useState } from 'react';
 
 type BottleneckItemData = {
@@ -17,7 +21,10 @@ type BottleneckItemPopoverProps = {
   children: React.ReactNode;
 };
 
-const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) => {
+const BottleneckItemPopover = ({
+  item,
+  children,
+}: BottleneckItemPopoverProps) => {
   const [open, setOpen] = useState(false);
 
   // Mock data cho demo - trong thực tế sẽ lấy từ API
@@ -26,7 +33,8 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
       'Thời gian phản hồi leads': {
         timeMetric: '3.2 giờ',
         comparison: '+25% so với tháng trước',
-        description: 'Thời gian trung bình từ khi nhận lead đến khi có phản hồi đầu tiên',
+        description:
+          'Thời gian trung bình từ khi nhận lead đến khi có phản hồi đầu tiên',
         causes: [
           'Thiếu nhân sự xử lý leads',
           'Quy trình phản hồi chưa tự động',
@@ -76,21 +84,15 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
       },
     };
 
-    return itemDetailsMap[title] || {
-      timeMetric: item.count,
-      comparison: item.subtitle,
-      description: 'Thông tin chi tiết về điểm tắc nghẽn này',
-      causes: [
-        'Nguyên nhân 1',
-        'Nguyên nhân 2',
-        'Nguyên nhân 3',
-      ],
-      solutions: [
-        'Giải pháp 1',
-        'Giải pháp 2',
-        'Giải pháp 3',
-      ],
-    };
+    return (
+      itemDetailsMap[title] || {
+        timeMetric: item.count,
+        comparison: item.subtitle,
+        description: 'Thông tin chi tiết về điểm tắc nghẽn này',
+        causes: ['Nguyên nhân 1', 'Nguyên nhân 2', 'Nguyên nhân 3'],
+        solutions: ['Giải pháp 1', 'Giải pháp 2', 'Giải pháp 3'],
+      }
+    );
   };
 
   const details = getItemDetails(item.title);
@@ -134,7 +136,10 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
                 {details.causes.map((cause: string, index: number) => {
                   const key = `${index}`;
                   return (
-                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                    <li
+                      key={key}
+                      className="text-xs text-gray-600 flex items-start gap-1"
+                    >
                       <span className="text-red-500 mt-0.5">•</span>
                       <span>{cause}</span>
                     </li>
@@ -150,7 +155,10 @@ const BottleneckItemPopover = ({ item, children }: BottleneckItemPopoverProps) =
                 {details.solutions.map((solution: string, index: number) => {
                   const key = `${index}`;
                   return (
-                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
+                    <li
+                      key={key}
+                      className="text-xs text-gray-600 flex items-start gap-1"
+                    >
                       <span className="text-green-500 mt-0.5">•</span>
                       <span>{solution}</span>
                     </li>

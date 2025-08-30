@@ -166,13 +166,7 @@ const UserPage = () => {
       <div className="grid grid-cols-4 gap-3">
         {statisticsCardFakeData?.map((card, index) => {
           const key = `${index}`;
-          return (
-            <StatisticsCard
-              key={key}
-              suffix=""
-              {...card}
-            />
-          );
+          return <StatisticsCard key={key} suffix="" {...card} />;
         })}
       </div>
     </div>

@@ -3,17 +3,23 @@ import { filterSortableFieldMetadataItems } from '@/helpers/filter/filter-sortab
 import { isDefined } from '@/utils/isDefined';
 import { useMemo } from 'react';
 
-export const useAvailableFieldMetadataItemsForSort = (objectMetadataItemId?: string) => {
+export const useAvailableFieldMetadataItemsForSort = (
+  objectMetadataItemId?: string,
+) => {
   const { handleFindObjItemsById } = useObjectItemsProvider();
 
-  const objectMetadataItem = useMemo(() => handleFindObjItemsById(objectMetadataItemId), [objectMetadataItemId, handleFindObjItemsById]);
+  const objectMetadataItem = useMemo(
+    () => handleFindObjItemsById(objectMetadataItemId),
+    [objectMetadataItemId, handleFindObjItemsById],
+  );
 
   if (!isDefined(objectMetadataItem)) {
     return [];
   }
 
-  const availableFieldMetadataItemsForSort
-    = objectMetadataItem.fields.filter(filterSortableFieldMetadataItems);
+  const availableFieldMetadataItemsForSort = objectMetadataItem.fields.filter(
+    filterSortableFieldMetadataItems,
+  );
 
   return availableFieldMetadataItemsForSort;
 };

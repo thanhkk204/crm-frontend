@@ -1,4 +1,13 @@
-import { ActivitiesIcon, CustomersIcon, DashboardIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon, SettingIcon } from '@/components/icons';
+import {
+  ActivitiesIcon,
+  CustomersIcon,
+  DashboardIcon,
+  HelphoneIcon,
+  IconIllustrationCalendarEvent,
+  IconIllustrationStar,
+  ReportIcon,
+  SettingIcon,
+} from '@/components/icons';
 import {
   IconNumber123 as Icon123,
   IconAB2,
@@ -328,7 +337,6 @@ import {
   IconUserPlus,
   IconUsers,
   IconUsersGroup,
-
   IconVariable,
   IconVariablePlus,
   IconVersions,

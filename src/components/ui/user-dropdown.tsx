@@ -2,7 +2,13 @@
 import type { FC } from 'react';
 import type { UserProps } from './user';
 import { useLogout } from '@/services/client/auth/use-logout';
-import { IconBell, IconCrown, IconHelp, IconMoon, IconSettings } from '@tabler/icons-react';
+import {
+  IconBell,
+  IconCrown,
+  IconHelp,
+  IconMoon,
+  IconSettings,
+} from '@tabler/icons-react';
 import { LogOut, User as UserIcon } from 'lucide-react';
 import { FiShield } from 'react-icons/fi';
 import BadgeUrgent from '../core-ui/badge-urgent';
@@ -12,7 +18,6 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -76,12 +81,11 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
 
           <DropdownMenuGroup className="max-h-[60vh] overflow-y-auto overflow-x-hidden">
             <DropdownMenuGroup>
-              <DropdownMenuLabel className="text-gray-400">Tài khoản</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-gray-400">
+                Tài khoản
+              </DropdownMenuLabel>
               <DropdownMenuItem className="cursor-pointer">
-                <UserIcon
-                  className="flex-shrink-0 !size-5"
-                  size={20}
-                />
+                <UserIcon className="flex-shrink-0 !size-5" size={20} />
                 <TitleWithDescription
                   title="Hồ sơ cá nhân"
                   classNameTitle="text-sm"
@@ -89,10 +93,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
                 />
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer">
-                <IconSettings
-                  className="flex-shrink-0 !size-5"
-                  size={20}
-                />
+                <IconSettings className="flex-shrink-0 !size-5" size={20} />
                 <TitleWithDescription
                   title="Cài đặt"
                   classNameTitle="text-sm"
@@ -101,10 +102,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
               </DropdownMenuItem>
 
               <DropdownMenuItem className="cursor-pointer">
-                <FiShield
-                  className="flex-shrink-0 !size-5"
-                  size={20}
-                />
+                <FiShield className="flex-shrink-0 !size-5" size={20} />
                 <TitleWithDescription
                   title="Bảo mật"
                   classNameTitle="text-sm"
@@ -114,12 +112,11 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuLabel className="text-gray-400">Tùy chọn</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-gray-400">
+                Tùy chọn
+              </DropdownMenuLabel>
               <DropdownMenuItem className="cursor-pointer">
-                <IconMoon
-                  className="flex-shrink-0 !size-5"
-                  size={20}
-                />
+                <IconMoon className="flex-shrink-0 !size-5" size={20} />
                 <TitleWithDescription
                   title="Chế độ tối"
                   classNameTitle="text-sm"
@@ -127,10 +124,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
                 />
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer">
-                <IconBell
-                  className="flex-shrink-0 !size-5"
-                  size={20}
-                />
+                <IconBell className="flex-shrink-0 !size-5" size={20} />
                 <TitleWithDescription
                   title="Thông báo"
                   classNameTitle="text-sm"
@@ -140,10 +134,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ userProps }) => {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="cursor-pointer">
-              <IconHelp
-                className="flex-shrink-0 !size-5"
-                size={20}
-              />
+              <IconHelp className="flex-shrink-0 !size-5" size={20} />
               <TitleWithDescription
                 title="Trợ giúp & hỗ trợ"
                 classNameTitle="text-sm"

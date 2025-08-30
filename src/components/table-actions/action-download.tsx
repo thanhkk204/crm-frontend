@@ -10,11 +10,7 @@ const ActionDownload = <T,>({
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
-    <ActionBase
-      variant="indigo"
-      content={content}
-      {...props}
-    >
+    <ActionBase variant="indigo" content={content} {...props}>
       <IconDownload onClick={() => onClick?.(values)} size={20} />
     </ActionBase>
   );

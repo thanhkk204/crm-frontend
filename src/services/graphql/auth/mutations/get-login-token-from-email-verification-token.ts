@@ -2,7 +2,7 @@ import { gql } from '@apollo/client';
 
 export const GET_LOGIN_TOKEN_FROM_EMAIL_VERIFICATION_TOKEN = gql`
   mutation GetLoginTokenFromEmailVerificationToken(
-   $emailVerificationToken: String!
+    $emailVerificationToken: String!
     $email: String!
     $captchaToken: String
     $origin: String!

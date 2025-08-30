@@ -7,19 +7,36 @@ import { isDefined } from '@/utils/isDefined';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-export const SelectScrollTimezone = <T extends boolean,>({ name = 'timeZone', label = 'Time zone', placeholder = 'time zone', ...props }: SelectScrollBaseProps<T>) => {
+export const SelectScrollTimezone = <T extends boolean>({
+  name = 'timeZone',
+  label = 'Time zone',
+  placeholder = 'time zone',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const systemTimeZone = detectTimeZone();
 
   const systemTimeZoneOption = findAvailableTimeZoneOption(systemTimeZone);
 
   const options = useMemo(() => {
-    return [{
-      label: isDefined(systemTimeZoneOption)
-        ? `System settings`.concat(` - ${systemTimeZoneOption.label}`)
-        : `System settings`,
-      value: 'system',
-    }, ...AVAILABLE_TIMEZONE_OPTIONS];
+    return [
+      {
+        label: isDefined(systemTimeZoneOption)
+          ? `System settings`.concat(` - ${systemTimeZoneOption.label}`)
+          : `System settings`,
+        value: 'system',
+      },
+      ...AVAILABLE_TIMEZONE_OPTIONS,
+    ];
   }, [systemTimeZoneOption]);
 
-  return <SelectField classNameContent="w-80" options={options} label={label} name={name} placeholder={placeholder} {...props} />;
+  return (
+    <SelectField
+      classNameContent="w-80"
+      options={options}
+      label={label}
+      name={name}
+      placeholder={placeholder}
+      {...props}
+    />
+  );
 };

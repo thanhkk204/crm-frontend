@@ -16,7 +16,15 @@ export type BoxDashboardProgressProps = {
   isUpTreding?: boolean;
 };
 
-const BoxDashboardProgress: FC<BoxDashboardProgressProps> = ({ title, valueProgress = 0, money, titleSub, ratio, incrementDecrementConfig, isUpTreding }) => {
+const BoxDashboardProgress: FC<BoxDashboardProgressProps> = ({
+  title,
+  valueProgress = 0,
+  money,
+  titleSub,
+  ratio,
+  incrementDecrementConfig,
+  isUpTreding,
+}) => {
   return (
     <PaperItem>
       <div className="flex gap-1 justify-between items-center">
@@ -29,7 +37,9 @@ const BoxDashboardProgress: FC<BoxDashboardProgressProps> = ({ title, valueProgr
       </div>
 
       <div className="flex items-center justify-between mt-4">
-        <span className="text-xl font-medium">{numberMoneyVND(money ?? 0)}</span>
+        <span className="text-xl font-medium">
+          {numberMoneyVND(money ?? 0)}
+        </span>
         <TrendingBox isUp={isUpTreding} title={titleSub} value={ratio} />
       </div>
     </PaperItem>

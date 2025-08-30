@@ -13,9 +13,12 @@ export const SSOSection: React.FC<SSOSectionProps> = ({
   /**
    * Handles SSO toggle change with proper event handling
    */
-  const handleSSOToggle = useCallback((checked: boolean) => {
-    onSSOToggle(checked);
-  }, [onSSOToggle]);
+  const handleSSOToggle = useCallback(
+    (checked: boolean) => {
+      onSSOToggle(checked);
+    },
+    [onSSOToggle],
+  );
 
   /**
    * Handles SSO provider button click (future functionality)
@@ -39,9 +42,7 @@ export const SSOSection: React.FC<SSOSectionProps> = ({
         </Badge>
       </div>
 
-      <p className="text-sm text-gray-500">
-        Configure an SSO connection
-      </p>
+      <p className="text-sm text-gray-500">Configure an SSO connection</p>
 
       <Card
         className={`border transition-colors ${
@@ -85,9 +86,7 @@ export const SSOSection: React.FC<SSOSectionProps> = ({
           className="data-[state=checked]:bg-blue-600"
           aria-label="Enable SSO Configuration"
         />
-        <span className="text-sm text-gray-600">
-          Enable SSO Configuration
-        </span>
+        <span className="text-sm text-gray-600">Enable SSO Configuration</span>
       </div>
     </div>
   );

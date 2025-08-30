@@ -1,7 +1,12 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { DescriptionSection } from '@/components/ui/setting/object/field-config/description-section';
 import { FieldConfigHeader } from '@/components/ui/setting/object/field-config/field-config-header';
@@ -28,7 +33,9 @@ export default function ConfigureFieldPage() {
     ? params.namePlural[0]
     : params.namePlural || '';
 
-  const { objectMetadataItem, refetch } = useObjectMetadataComponent({ namePlural: namePlural || '' });
+  const { objectMetadataItem, refetch } = useObjectMetadataComponent({
+    namePlural: namePlural || '',
+  });
   const { createOneFieldMetadataItem } = useCreateOneFieldMetadataItem();
   const { createOneRelationMetadataItem } = useCreateOneRelationMetadataItem();
   const {
@@ -44,7 +51,9 @@ export default function ConfigureFieldPage() {
 
   useEffect(() => {
     if (!fieldType || !namePlural) {
-      router.push(`${routerPath.settingObjects}/${namePlural || 'unknown'}${routerPath.createFieldObject}`);
+      router.push(
+        `${routerPath.settingObjects}/${namePlural || 'unknown'}${routerPath.createFieldObject}`,
+      );
     }
   }, [fieldType, namePlural, router]);
 
@@ -53,7 +62,10 @@ export default function ConfigureFieldPage() {
       await validateAndSave(async (fieldInput) => {
         // Kiểm tra nếu là trường RELATION, gọi createOneRelationMetadataItem
         if (fieldType?.toUpperCase() === 'RELATION') {
-          console.warn('Calling createOneRelationMetadataItem with input:', fieldInput);
+          console.warn(
+            'Calling createOneRelationMetadataItem with input:',
+            fieldInput,
+          );
           await createOneRelationMetadataItem(fieldInput);
         } else {
           if (fieldType?.toUpperCase() === 'BOOLEAN') {
@@ -62,7 +74,9 @@ export default function ConfigureFieldPage() {
           // Các loại trường khác, gọi createOneFieldMetadataItem
           await createOneFieldMetadataItem(fieldInput);
         }
-        toast.success(`${config.label} field has been added to your ${namePlural} object.`);
+        toast.success(
+          `${config.label} field has been added to your ${namePlural} object.`,
+        );
 
         // Wait for the mutation to complete and cache to update
         await new Promise(resolve => setTimeout(resolve, 100));
@@ -77,7 +91,9 @@ export default function ConfigureFieldPage() {
   };
 
   const handleBack = () => {
-    router.push(`${routerPath.settingObjects}/${namePlural}${routerPath.createFieldObject}`);
+    router.push(
+      `${routerPath.settingObjects}/${namePlural}${routerPath.createFieldObject}`,
+    );
   };
 
   const fieldTypeInfo = FIELD_TYPES.find(ft => ft.id === fieldType);
@@ -106,7 +122,9 @@ export default function ConfigureFieldPage() {
         <div className="text-center py-12">
           <FiAlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h1 className="text-2xl font-bold mb-2">Missing Information</h1>
-          <p className="text-muted-foreground mb-4">Field type or object name is missing from the URL</p>
+          <p className="text-muted-foreground mb-4">
+            Field type or object name is missing from the URL
+          </p>
           <Button onClick={() => router.push('/')}>Go to Home</Button>
         </div>
       </div>
@@ -153,10 +171,7 @@ export default function ConfigureFieldPage() {
                 errors={errors}
               />
               <Separator />
-              <DescriptionSection
-                config={config}
-                setConfig={setConfig}
-              />
+              <DescriptionSection config={config} setConfig={setConfig} />
               <Separator />
               <ValuesSection
                 config={config}

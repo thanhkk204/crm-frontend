@@ -55,7 +55,10 @@ export const useRecordsForSelect = ({
       fieldNames.map((fieldName) => {
         const [parentFieldName, subFieldName] = fieldName.split('.');
 
-        if (isNonEmptyString(subFieldName) && isNonEmptyString(parentFieldName)) {
+        if (
+          isNonEmptyString(subFieldName)
+          && isNonEmptyString(parentFieldName)
+        ) {
           // Composite field
           return {
             [parentFieldName]: {
@@ -90,12 +93,12 @@ export const useRecordsForSelect = ({
     ? { not: { id: { in: notFilterIds } } }
     : undefined;
   const { loading: recordsToSelectLoading, data: recordsToSelectDataRaw }
-  = useFindManyRecords({
-    filter: makeAndFilterVariables([...searchFilters, notFilter]),
-    limit: limit ?? DEFAULT_SEARCH_REQUEST_LIMIT,
-    orderBy: orderByField,
-    objectNameSingular,
-  });
+    = useFindManyRecords({
+      filter: makeAndFilterVariables([...searchFilters, notFilter]),
+      limit: limit ?? DEFAULT_SEARCH_REQUEST_LIMIT,
+      orderBy: orderByField,
+      objectNameSingular,
+    });
   const recordsToSelectData = getValuesObj(recordsToSelectDataRaw);
 
   return {
@@ -111,8 +114,6 @@ export const useRecordsForSelect = ({
         ...record,
         isSelected: false,
       })) as SelectableItem[],
-    loading:
-      recordsToSelectLoading
-      || filteredSelectedRecordsLoading,
+    loading: recordsToSelectLoading || filteredSelectedRecordsLoading,
   };
 };

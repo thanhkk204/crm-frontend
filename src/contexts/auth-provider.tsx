@@ -1,6 +1,12 @@
 'use client';
 
-import type { ICurrentUser, ICurrentUserWorkspace, ICurrentWorkspace, IDeletedWorkspaceMember, IWorkspaceMember } from '@/types/graphql/users/current-user';
+import type {
+  ICurrentUser,
+  ICurrentUserWorkspace,
+  ICurrentWorkspace,
+  IDeletedWorkspaceMember,
+  IWorkspaceMember,
+} from '@/types/graphql/users/current-user';
 import type { PropsWithChildren } from 'react';
 import { WorkspaceActivationStatus } from '@/generated/graphql';
 import { createContext, use, useMemo } from 'react';
@@ -28,19 +34,15 @@ export function AuthProvider({ children, user }: AuthProviderProps) {
       currentWorkspace: user?.currentWorkspace,
       currentUserWorkspace: user?.currentUserWorkspace,
       workspaceMember: user?.workspaceMember,
-      isWorkspaceActive: user?.currentWorkspace?.activationStatus === WorkspaceActivationStatus.ACTIVE,
+      isWorkspaceActive:
+        user?.currentWorkspace?.activationStatus
+        === WorkspaceActivationStatus.ACTIVE,
       workspaceMembers: user?.workspaceMembers || [],
       deletedWorkspaceMembers: user?.deletedWorkspaceMembers || [],
     };
   }, [user]);
 
-  return (
-    <AuthContext
-      value={values}
-    >
-      {children}
-    </AuthContext>
-  );
+  return <AuthContext value={values}>{children}</AuthContext>;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

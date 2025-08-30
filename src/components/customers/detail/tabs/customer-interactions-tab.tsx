@@ -31,7 +31,9 @@ export default function CustomerInteractionsTab({
           <History className="w-8 h-8 text-gray-400" />
         </div>
         <h6 className="font-medium text-gray-900 mb-2">Chưa có tương tác</h6>
-        <p className="text-gray-500 mb-4">Chưa có tương tác nào được ghi nhận</p>
+        <p className="text-gray-500 mb-4">
+          Chưa có tương tác nào được ghi nhận
+        </p>
         <Button
           onClick={onAddInteraction}
           className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 flex items-center space-x-2 mx-auto"

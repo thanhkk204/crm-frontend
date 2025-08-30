@@ -1,5 +1,10 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import type { FieldMetadataItem, ObjectMetadataItem, OrderBy, RecordGqlOperationOrderBy } from '@/types/graphql';
+import type {
+  FieldMetadataItem,
+  ObjectMetadataItem,
+  OrderBy,
+  RecordGqlOperationOrderBy,
+} from '@/types/graphql';
 import { hasObjectMetadataItemPositionField } from '@/utils/compute-optimistic-create-record-base-record-input';
 import { getOrderByForFieldMetadataType } from '@/utils/fields/get-order-by-for-field-metadata-type';
 import { isDefined } from '@/utils/isDefined';

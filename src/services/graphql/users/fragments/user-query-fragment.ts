@@ -1,5 +1,8 @@
 import { gql } from '@apollo/client';
-import { AVAILABLE_WORKSPACE_FOR_AUTH_FRAGMENT, AVAILABLE_WORKSPACES_FOR_AUTH_FRAGMENT } from '../../auth/fragments/auth-fragments';
+import {
+  AVAILABLE_WORKSPACE_FOR_AUTH_FRAGMENT,
+  AVAILABLE_WORKSPACES_FOR_AUTH_FRAGMENT,
+} from '../../auth/fragments/auth-fragments';
 import { OBJECT_PERMISSION_FRAGMENT } from '../../roles/fragments/object-permission-fragment';
 import { ROLE_FRAGMENT } from '../../roles/fragments/role-fragment';
 import { DELETED_WORKSPACE_MEMBER_QUERY_FRAGMENT } from '../../workspace-member/graphql/fragments/deleted-workspace-member-query-fragment';

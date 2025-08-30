@@ -1,6 +1,11 @@
 import type { View } from '@/generated/graphql';
 import type { Favorite } from '@/types/favorites';
-import type { FieldMetadataItem, ObjectMetadataItem, ObjectRecord, ObjectRecordIdentifier } from '@/types/graphql';
+import type {
+  FieldMetadataItem,
+  ObjectMetadataItem,
+  ObjectRecord,
+  ObjectRecordIdentifier,
+} from '@/types/graphql';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { getObjectMetadataNamePluralFromViewId } from '@/helpers/object-metadata/get-object-metadata-name-plural-from-view-id';
 import { isDefined } from './isDefined';
@@ -62,8 +67,7 @@ export const sortFavorites = (
           const relationObject = (favorite as any)[relationField.name];
 
           const objectNameSingular
-            = relationField.relation?.targetObjectMetadata
-              .nameSingular ?? '';
+            = relationField.relation?.targetObjectMetadata.nameSingular ?? '';
 
           const objectRecordIdentifier
             = getObjectRecordIdentifierByNameSingular(

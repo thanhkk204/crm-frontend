@@ -5,7 +5,14 @@ import type { IOptionSelect } from '@/types/fields';
 import type { FC } from 'react';
 import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import AvatarPlaceholder from '@/components/ui/avatar-placeholder';
 import { useTransferLeadMutation } from '@/generated/graphql';
 import { numberMoneyVND } from '@/utils/functions';
@@ -25,7 +32,9 @@ const ModalConfirmLeadConversion: FC<ModalConfirmLeadConversionProps> = ({
   reload,
 }) => {
   const [transferLead, { loading }] = useTransferLeadMutation();
-  const [selectedProduct, setSelectedProduct] = useState<IOptionSelect | undefined>();
+  const [selectedProduct, setSelectedProduct] = useState<
+    IOptionSelect | undefined
+  >();
 
   const handleClose = () => {
     setSelectedProduct(undefined);
@@ -40,7 +49,7 @@ const ModalConfirmLeadConversion: FC<ModalConfirmLeadConversionProps> = ({
       variables: {
         input: {
           leadId: lead?.id,
-          productId: (selectedProduct?.value as string),
+          productId: selectedProduct?.value as string,
         },
       },
       onCompleted: () => {
@@ -99,28 +108,38 @@ const ModalConfirmLeadConversion: FC<ModalConfirmLeadConversionProps> = ({
               </h4>
               <div className="space-y-2 text-sm text-gray-600">
                 <div className="flex items-start space-x-2">
-                  <IconCheck size={16} className="text-green-600 mt-0.5 flex-shrink-0" />
+                  <IconCheck
+                    size={16}
+                    className="text-green-600 mt-0.5 flex-shrink-0"
+                  />
                   <span>Lead được chuyển thành trạng thái "Đã chuyển đổi"</span>
                 </div>
                 <div className="flex items-start space-x-2">
-                  <IconCheck size={16} className="text-green-600 mt-0.5 flex-shrink-0" />
+                  <IconCheck
+                    size={16}
+                    className="text-green-600 mt-0.5 flex-shrink-0"
+                  />
                   <span>Deal mới sẽ được tạo trong hệ thống</span>
                 </div>
                 <div className="flex items-start space-x-2">
-                  <IconCheck size={16} className="text-green-600 mt-0.5 flex-shrink-0" />
+                  <IconCheck
+                    size={16}
+                    className="text-green-600 mt-0.5 flex-shrink-0"
+                  />
                   <span>Bắt đầu quy trình thực hiện dự án</span>
                 </div>
                 {selectedProduct && (
                   <div className="flex items-start space-x-2">
-                    <IconCheck size={16} className="text-green-600 mt-0.5 flex-shrink-0" />
+                    <IconCheck
+                      size={16}
+                      className="text-green-600 mt-0.5 flex-shrink-0"
+                    />
                     <span>
                       Sản phẩm:
-                      {' '}
                       {selectedProduct?.label ?? '-'}
                     </span>
                   </div>
                 )}
-
               </div>
             </div>
 
@@ -132,11 +151,7 @@ const ModalConfirmLeadConversion: FC<ModalConfirmLeadConversionProps> = ({
         </DialogBody>
 
         <DialogFooter className="flex justify-end space-x-3">
-          <Button
-            variant="outline"
-            onClick={handleClose}
-            className="px-6"
-          >
+          <Button variant="outline" onClick={handleClose} className="px-6">
             Hủy
           </Button>
           <Button

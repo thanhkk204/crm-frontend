@@ -10,9 +10,7 @@ import { useFormik } from 'formik';
 import React from 'react';
 
 export const ForgotPasswordForm = () => {
-  const handleForgotPassword = async (
-    values: ForgotPasswordFormValues,
-  ) => {
+  const handleForgotPassword = async (values: ForgotPasswordFormValues) => {
     try {
       console.warn('Forgot password values:', values);
       // Password recovery logic would go here
@@ -58,7 +56,10 @@ export const ForgotPasswordForm = () => {
         </LoginButton>
         <div className="mt-4 text-center mb-3">
           <span className="text-gray-600">Nhớ mật khẩu? </span>
-          <LinkLanguage href={routerPath.signIn} className="text-blue-500 hover:underline">
+          <LinkLanguage
+            href={routerPath.signIn}
+            className="text-blue-500 hover:underline"
+          >
             Đăng nhập
           </LinkLanguage>
         </div>

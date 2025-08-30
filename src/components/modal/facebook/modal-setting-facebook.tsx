@@ -1,14 +1,24 @@
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
 // import { useGetFaceBookSettingQuery, useSetFaceBookSettingMutation } from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useId } from 'react';
 
 type ModalSettingFacebookProps = {} & IModalDefaultProps;
 
-const ModalSettingFacebook: FC<ModalSettingFacebookProps> = ({ open, onClose }) => {
+const ModalSettingFacebook: FC<ModalSettingFacebookProps> = ({
+  open,
+  onClose,
+}) => {
   // const { data, loading: isLoadingSetting } = useGetFaceBookSettingQuery({ skip: !open });
   const formId = useId();
   // const [setFacebookSetting, { loading }] = useSetFaceBookSettingMutation();

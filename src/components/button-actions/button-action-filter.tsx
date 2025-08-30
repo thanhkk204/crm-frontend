@@ -5,7 +5,10 @@ import { LuFilter } from 'react-icons/lu';
 
 type ButtonActionFilterProps = {} & ButtonProps;
 
-const ButtonActionFilter: FC<ButtonActionFilterProps> = ({ children, ...props }) => {
+const ButtonActionFilter: FC<ButtonActionFilterProps> = ({
+  children,
+  ...props
+}) => {
   return (
     <Button size="icon" {...props}>
       {children || <LuFilter />}

@@ -3,7 +3,9 @@ import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
 
 export const useCustomerModal = () => {
-  const [selectedCustomer, setSelectedCustomer] = useState<CustomerDisplayData | undefined>();
+  const [selectedCustomer, setSelectedCustomer] = useState<
+    CustomerDisplayData | undefined
+  >();
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
 
   const handleViewCustomer = useCallback((customer: CustomerDisplayData) => {

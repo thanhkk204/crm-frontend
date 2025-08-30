@@ -49,7 +49,8 @@ export const renderDateField = (
   return (
     <DatePickerV2Field
       selected={value ? new Date(value) : undefined}
-      onSelect={(newValue: Date | undefined) => onChange(field.name, newValue?.toISOString() || null)}
+      onSelect={(newValue: Date | undefined) =>
+        onChange(field.name, newValue?.toISOString() || null)}
       label={field.label}
       placeholder={`Chọn ${field.label.toLowerCase()}...`}
     />
@@ -64,19 +65,24 @@ export const renderSelectField = (
   value: any,
   onChange: (fieldName: string, value: any) => void,
 ) => {
-  const selectOptions = field.options?.map(option => ({
-    value: option.value,
-    label: option.label,
-  })) || [];
+  const selectOptions
+    = field.options?.map(option => ({
+      value: option.value,
+      label: option.label,
+    })) || [];
 
-  const selectedValue = typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
-    ? value
-    : undefined;
+  const selectedValue
+    = typeof value === 'string'
+      || typeof value === 'number'
+      || typeof value === 'boolean'
+      ? value
+      : undefined;
 
   return (
     <SelectField
       selected={selectedValue}
-      onChangeSelected={(newValue: string | number | boolean | undefined) => onChange(field.name, newValue)}
+      onChangeSelected={(newValue: string | number | boolean | undefined) =>
+        onChange(field.name, newValue)}
       label={field.label}
       options={selectOptions}
       placeholder={`Chọn ${field.label.toLowerCase()}...`}
@@ -92,11 +98,12 @@ export const renderWorkPolicyField = (
   value: any,
   onChange: (fieldName: string, value: any) => void,
 ) => {
-  const workPolicyOptions = field.options?.map(option => ({
-    value: option.value,
-    label: option.label,
-    color: option.color,
-  })) || [];
+  const workPolicyOptions
+    = field.options?.map(option => ({
+      value: option.value,
+      label: option.label,
+      color: option.color,
+    })) || [];
   // Convert value to array if it's a string or ensure it's an array
   let selectedValues: string[] = [];
   if (typeof value === 'string') {
@@ -106,7 +113,10 @@ export const renderWorkPolicyField = (
     } catch (error) {
       console.warn('Invalid JSON format for workPolicy field:', error);
       // If not JSON, split comma-separated values
-      selectedValues = value.split(',').map((v: string) => v.trim()).filter(Boolean);
+      selectedValues = value
+        .split(',')
+        .map((v: string) => v.trim())
+        .filter(Boolean);
     }
   } else if (Array.isArray(value)) {
     selectedValues = value;
@@ -114,7 +124,9 @@ export const renderWorkPolicyField = (
 
   return (
     <div className="w-full">
-      <label className="block mb-2 text-sm font-medium text-gray-700">{field.label}</label>
+      <label className="block mb-2 text-sm font-medium text-gray-700">
+        {field.label}
+      </label>
       <div className="flex flex-wrap gap-4">
         {workPolicyOptions.map(option => (
           <div key={option.value} className="flex items-center gap-2">
@@ -158,8 +170,12 @@ export const renderMultiSelectField = (
   // Generic handling for other MULTI_SELECT fields
   return (
     <div className="w-full">
-      <label className="block mb-2 text-sm font-medium text-gray-700">{field.label}</label>
-      <p className="text-sm text-gray-500">No UI implemented for this multi-select field type</p>
+      <label className="block mb-2 text-sm font-medium text-gray-700">
+        {field.label}
+      </label>
+      <p className="text-sm text-gray-500">
+        No UI implemented for this multi-select field type
+      </p>
     </div>
   );
 };
@@ -175,7 +191,8 @@ export const renderNumberField = (
   return (
     <InputField
       value={value !== null && value !== undefined ? String(value) : ''}
-      onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, Number.parseFloat(e.target.value))}
+      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+        onChange(field.name, Number.parseFloat(e.target.value))}
       label={field.label}
       type="number"
       placeholder={`Nhập ${field.label.toLowerCase()}...`}
@@ -195,7 +212,8 @@ export const renderTextField = (
     return (
       <TextAreaField
         value={String(value ?? '')}
-        onChange={(e: ChangeEvent<HTMLTextAreaElement>) => onChange(field.name, e.target.value)}
+        onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+          onChange(field.name, e.target.value)}
         label={field.label}
         rows={3}
         placeholder={`Nhập ${field.label.toLowerCase()}...`}
@@ -206,7 +224,8 @@ export const renderTextField = (
   return (
     <InputField
       value={String(value ?? '')}
-      onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, e.target.value)}
+      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+        onChange(field.name, e.target.value)}
       label={field.label}
       type="text"
       placeholder={`Nhập ${field.label.toLowerCase()}...`}
@@ -222,13 +241,15 @@ export const getActorNameValue = (value: any): string => {
     return '';
   }
 
-  return value.name
+  return (
+    value.name
     || (value.workspaceMember?.name
       ? `${value.workspaceMember.name.firstName || ''} ${value.workspaceMember.name.lastName || ''}`.trim()
-      : ''
-    )
-    || (value.user?.displayName || '')
-    || '';
+      : '')
+    || value.user?.displayName
+    || ''
+    || ''
+  );
 };
 
 /**
@@ -245,9 +266,13 @@ export const renderActorField = (
 
     return (
       <div className="text-gray-700 break-words">
-        <div className="text-sm font-medium text-gray-700 mb-1">{field.label}</div>
+        <div className="text-sm font-medium text-gray-700 mb-1">
+          {field.label}
+        </div>
         <div>{nameValue}</div>
-        {value?.source && <div className="text-xs text-gray-500 mt-1">{`Source: ${value.source}`}</div>}
+        {value?.source && (
+          <div className="text-xs text-gray-500 mt-1">{`Source: ${value.source}`}</div>
+        )}
       </div>
     );
   }
@@ -286,14 +311,21 @@ export const renderComplexField = (
     case 'LINKS':
       return (
         <InputField
-          value={typeof value === 'object' && value !== null ? value.primaryLinkUrl ?? '' : ''}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, {
-            ...(typeof value === 'object' && value !== null ? value : {}),
-            primaryLinkUrl: e.target.value,
-            // Keep existing secondary links and label if any
-            primaryLinkLabel: typeof value === 'object' ? value.primaryLinkLabel ?? '' : '',
-            secondaryLinks: typeof value === 'object' ? value.secondaryLinks ?? [] : [],
-          })}
+          value={
+            typeof value === 'object' && value !== null
+              ? (value.primaryLinkUrl ?? '')
+              : ''
+          }
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            onChange(field.name, {
+              ...(typeof value === 'object' && value !== null ? value : {}),
+              primaryLinkUrl: e.target.value,
+              // Keep existing secondary links and label if any
+              primaryLinkLabel:
+                typeof value === 'object' ? (value.primaryLinkLabel ?? '') : '',
+              secondaryLinks:
+                typeof value === 'object' ? (value.secondaryLinks ?? []) : [],
+            })}
           label={`${field.label} (URL)`}
           type="url"
           placeholder="https://example.com"
@@ -303,13 +335,19 @@ export const renderComplexField = (
     case 'EMAILS':
       return (
         <InputField
-          value={typeof value === 'object' && value !== null ? value.primaryEmail ?? '' : ''}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, {
-            ...(typeof value === 'object' && value !== null ? value : {}),
-            primaryEmail: e.target.value,
-            // Keep existing additional emails if any
-            additionalEmails: typeof value === 'object' ? value.additionalEmails ?? [] : [],
-          })}
+          value={
+            typeof value === 'object' && value !== null
+              ? (value.primaryEmail ?? '')
+              : ''
+          }
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            onChange(field.name, {
+              ...(typeof value === 'object' && value !== null ? value : {}),
+              primaryEmail: e.target.value,
+              // Keep existing additional emails if any
+              additionalEmails:
+                typeof value === 'object' ? (value.additionalEmails ?? []) : [],
+            })}
           label={field.label}
           type="email"
           placeholder="email@example.com"
@@ -319,15 +357,27 @@ export const renderComplexField = (
     case 'PHONES':
       return (
         <InputField
-          value={typeof value === 'object' && value !== null ? value.primaryPhoneNumber ?? '' : ''}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, {
-            ...(typeof value === 'object' && value !== null ? value : {}),
-            primaryPhoneNumber: e.target.value,
-            // Keep existing calling code and additional phones if any
-            primaryPhoneCallingCode: typeof value === 'object' ? value.primaryPhoneCallingCode ?? '+84' : '+84',
-            primaryPhoneCountryCode: typeof value === 'object' ? value.primaryPhoneCountryCode ?? '' : '',
-            additionalPhones: typeof value === 'object' ? value.additionalPhones ?? [] : [],
-          })}
+          value={
+            typeof value === 'object' && value !== null
+              ? (value.primaryPhoneNumber ?? '')
+              : ''
+          }
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            onChange(field.name, {
+              ...(typeof value === 'object' && value !== null ? value : {}),
+              primaryPhoneNumber: e.target.value,
+              // Keep existing calling code and additional phones if any
+              primaryPhoneCallingCode:
+                typeof value === 'object'
+                  ? (value.primaryPhoneCallingCode ?? '+84')
+                  : '+84',
+              primaryPhoneCountryCode:
+                typeof value === 'object'
+                  ? (value.primaryPhoneCountryCode ?? '')
+                  : '',
+              additionalPhones:
+                typeof value === 'object' ? (value.additionalPhones ?? []) : [],
+            })}
           label={field.label}
           type="tel"
           placeholder="+84..."
@@ -344,5 +394,9 @@ export const renderReadOnlyField = (displayValue: any) => {
     return <ChipGroup items={displayValue} />;
   }
 
-  return <div className="text-gray-700 break-words">{String(displayValue ?? '')}</div>;
+  return (
+    <div className="text-gray-700 break-words">
+      {String(displayValue ?? '')}
+    </div>
+  );
 };

@@ -38,7 +38,10 @@ const CustomersCarePage = () => {
           />
         </div>
         <div>
-          <LinkLanguage href={routerPath.home} className="text-primary font-bold">
+          <LinkLanguage
+            href={routerPath.home}
+            className="text-primary font-bold"
+          >
             {'Tổng quan<<<'}
           </LinkLanguage>
         </div>

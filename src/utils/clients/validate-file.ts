@@ -1,7 +1,19 @@
 'use client';
 
-import type { TCheckFileErrorType, TCheckFuc, TCheckFucReturn, TCheckValidateFiles } from '@/types/fields';
-import { arrSizeString, fileSupportExtension, imageSupportExtension, objConvertExtension, objMsgErrorFile, videoSupportExtension } from '@/configs/validate-file';
+import type {
+  TCheckFileErrorType,
+  TCheckFuc,
+  TCheckFucReturn,
+  TCheckValidateFiles,
+} from '@/types/fields';
+import {
+  arrSizeString,
+  fileSupportExtension,
+  imageSupportExtension,
+  objConvertExtension,
+  objMsgErrorFile,
+  videoSupportExtension,
+} from '@/configs/validate-file';
 
 export const sliceFile = (type: string) => type.split('/')[1];
 
@@ -12,7 +24,11 @@ export const changeMsg = (msg: string, values?: any) => {
   return msg.replace(/__/g, values);
 };
 
-export const validateCheckFileType: TCheckFuc = ({ file, msg, values }): TCheckFucReturn => {
+export const validateCheckFileType: TCheckFuc = ({
+  file,
+  msg,
+  values,
+}): TCheckFucReturn => {
   const extensionFile = sliceFile(file.type);
   if (Array.isArray(values) && !values.includes(extensionFile ?? '')) {
     const newArray = values?.map(
@@ -24,7 +40,11 @@ export const validateCheckFileType: TCheckFuc = ({ file, msg, values }): TCheckF
   }
 };
 
-export const validateCheckSize: TCheckFuc = ({ file, msg, values }): TCheckFucReturn => {
+export const validateCheckSize: TCheckFuc = ({
+  file,
+  msg,
+  values,
+}): TCheckFucReturn => {
   if ((values && Array.isArray(values)) || typeof values === 'string') {
     return;
   }

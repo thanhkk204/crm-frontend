@@ -6,10 +6,34 @@ import TextWithIcon from '@/components/design/text-with-icon';
 import { Card } from '@/components/shadcn-ui/card';
 
 const comparisonDataPanel = [
-  { metric: 'Doanh thu', current: '2.8 tỷ', previous: '2.5 tỷ', change: 12.0, trend: 'up' },
-  { metric: 'Leads mới', current: '245', previous: '230', change: 6.5, trend: 'up' },
-  { metric: 'Tỷ lệ chuyển đổi', current: '23.5%', previous: '25.1%', change: -6.4, trend: 'down' },
-  { metric: 'Đơn hàng', current: '56', previous: '48', change: 16.7, trend: 'up' },
+  {
+    metric: 'Doanh thu',
+    current: '2.8 tỷ',
+    previous: '2.5 tỷ',
+    change: 12.0,
+    trend: 'up',
+  },
+  {
+    metric: 'Leads mới',
+    current: '245',
+    previous: '230',
+    change: 6.5,
+    trend: 'up',
+  },
+  {
+    metric: 'Tỷ lệ chuyển đổi',
+    current: '23.5%',
+    previous: '25.1%',
+    change: -6.4,
+    trend: 'down',
+  },
+  {
+    metric: 'Đơn hàng',
+    current: '56',
+    previous: '48',
+    change: 16.7,
+    trend: 'up',
+  },
 ];
 
 const PerformanceComparison = () => {
@@ -21,7 +45,11 @@ const PerformanceComparison = () => {
           icon="IconTrendingUp"
           classNameTitle="text-lg font-bold"
         />
-        <SelectField options={[]} placeholder="Chọn năm" classWapper="w-[150px]" />
+        <SelectField
+          options={[]}
+          placeholder="Chọn năm"
+          classWapper="w-[150px]"
+        />
       </div>
       <div className="grid grid-cols-4 gap-4 w-full">
         {comparisonDataPanel.map((item, index) => {

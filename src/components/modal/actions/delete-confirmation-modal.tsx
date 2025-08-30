@@ -1,6 +1,13 @@
 'use client';
 
-import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/shadcn-ui/alert-dialog';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/shadcn-ui/alert-dialog';
 import { Button } from '@/components/shadcn-ui/button';
 import { AlertCircle } from 'lucide-react';
 

@@ -10,7 +10,17 @@ import {
 import { cn } from '@/utils/cn';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { FaCalendarAlt, FaComment, FaDollarSign, FaEdit, FaEnvelope, FaEye, FaPhone, FaTag, FaTrash } from 'react-icons/fa';
+import {
+  FaCalendarAlt,
+  FaComment,
+  FaDollarSign,
+  FaEdit,
+  FaEnvelope,
+  FaEye,
+  FaPhone,
+  FaTag,
+  FaTrash,
+} from 'react-icons/fa';
 import { FiMoreVertical } from 'react-icons/fi';
 import ImageCustom from '../ui/image-custom';
 
@@ -20,8 +30,19 @@ type KanbanLeadCardProps = {
   handleForm?: () => void;
 };
 
-const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleForm }) => {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+const KanbanLeadCard: FC<KanbanLeadCardProps> = ({
+  card,
+  handleDelete,
+  handleForm,
+}) => {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({
     id: card.id,
     data: {
       type: 'Card',
@@ -33,7 +54,9 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleFor
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1, // Thay đổi độ mờ khi kéo
-    boxShadow: isDragging ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)' : 'none',
+    boxShadow: isDragging
+      ? '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
+      : 'none',
     transformOrigin: 'center center',
   };
 
@@ -69,14 +92,15 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleFor
               <FiMoreVertical size={20} />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}>
+          <DropdownMenuContent
+            align="end"
+            onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}
+          >
             <DropdownMenuItem>
               <FaEye className="mr-2" />
               Xem chi tiết
             </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => handleForm?.()}
-            >
+            <DropdownMenuItem onClick={() => handleForm?.()}>
               <FaEdit className="mr-2" />
               Chỉnh sửa
             </DropdownMenuItem>
@@ -102,7 +126,10 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleFor
           <div className="flex items-center text-sm text-gray-600">
             <FaDollarSign className="mr-3 text-gray-400" />
             <span className="font-semibold">
-              {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(card.value)}
+              {new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND',
+              }).format(card.value)}
             </span>
           </div>
           <div className="flex items-center text-sm text-gray-600">
@@ -125,7 +152,10 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleFor
                   )}
                 >
                   <span
-                    className={cn('w-2 h-2 mr-1.5 rounded-full', tagColorToDotColor[tag.color] || 'bg-gray-500')}
+                    className={cn(
+                      'w-2 h-2 mr-1.5 rounded-full',
+                      tagColorToDotColor[tag.color] || 'bg-gray-500',
+                    )}
                   />
                   {tag.name}
                 </span>
@@ -141,7 +171,9 @@ const KanbanLeadCard: FC<KanbanLeadCardProps> = ({ card, handleDelete, handleFor
             <span>{card.dueDate}</span>
           </div>
           <div className="flex items-center">
-            <span className="text-sm font-semibold mr-2">{card.assignee.name}</span>
+            <span className="text-sm font-semibold mr-2">
+              {card.assignee.name}
+            </span>
             <ImageCustom
               width={32}
               height={32}

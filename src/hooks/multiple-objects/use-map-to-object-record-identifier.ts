@@ -12,7 +12,10 @@ export const useMapToObjectRecordIdentifier = ({
   const objectMetadataItem = handleFindObjItems(objectNameSingular) as any;
 
   const mapToObjectRecordIdentifier = (record: ObjectRecord) => {
-    return getObjectRecordIdentifier({ objectMetadataItem, record: record?.node });
+    return getObjectRecordIdentifier({
+      objectMetadataItem,
+      record: record?.node,
+    });
   };
 
   return { mapToObjectRecordIdentifier };

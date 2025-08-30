@@ -11,15 +11,14 @@ import React from 'react';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 // Constants
-export const INPUT_FIELD_CLASS = 'w-full rounded-lg border border-gray-300 p-2.5 pr-10 text-base outline-none transition-colors focus:border-blue-500 h-auto';
+export const INPUT_FIELD_CLASS
+  = 'w-full rounded-lg border border-gray-300 p-2.5 pr-10 text-base outline-none transition-colors focus:border-blue-500 h-auto';
 
 export default function AuthPage() {
   const { login, loading } = useLogin();
 
   // Handle signin form
-  const handleSignIn = (
-    { username, password }: SignInFormValues,
-  ) => {
+  const handleSignIn = ({ username, password }: SignInFormValues) => {
     login({ email: username, password, origin: 'http://apple.localhost:3001' });
   };
 
@@ -37,15 +36,10 @@ export default function AuthPage() {
   });
 
   return (
-
     <>
       <form className="w-full" onSubmit={signInFormik.handleSubmit} noValidate>
         <SignInForm formik={signInFormik} inputFieldClass={INPUT_FIELD_CLASS} />
-        <LoginButton
-          className="w-full"
-          type="submit"
-          disabled={loading}
-        >
+        <LoginButton className="w-full" type="submit" disabled={loading}>
           Đăng nhập
         </LoginButton>
         <SocialLoginButtons />

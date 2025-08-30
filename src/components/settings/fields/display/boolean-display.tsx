@@ -13,12 +13,9 @@ export const BooleanDisplay = ({ value }: BooleanDisplayProps) => {
       {!isHidden && (
         <>
           {isTrue ? <IconCheck size={16} /> : <IconX size={16} />}
-          <div className="ml-1 text-sm">
-            {isTrue ? 'True' : 'False'}
-          </div>
+          <div className="ml-1 text-sm">{isTrue ? 'True' : 'False'}</div>
         </>
       )}
-
     </div>
   );
 };

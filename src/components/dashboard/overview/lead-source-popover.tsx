@@ -1,6 +1,10 @@
 'use client';
 
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { useState } from 'react';
 
 type LeadSourceData = {
@@ -119,15 +123,17 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
       },
     };
 
-    return sourceDetailsMap[sourceName] || {
-      totalLeads: source.value,
-      conversionRate: '10%',
-      avgQuality: '7.5/10',
-      trend: 'Không có dữ liệu',
-      topPages: ['N/A'],
-      insights: ['Cần thêm dữ liệu để phân tích'],
-      actions: ['Thu thập thêm dữ liệu'],
-    };
+    return (
+      sourceDetailsMap[sourceName] || {
+        totalLeads: source.value,
+        conversionRate: '10%',
+        avgQuality: '7.5/10',
+        trend: 'Không có dữ liệu',
+        topPages: ['N/A'],
+        insights: ['Cần thêm dữ liệu để phân tích'],
+        actions: ['Thu thập thêm dữ liệu'],
+      }
+    );
   };
 
   const details = getSourceDetails(source.name);
@@ -181,12 +187,14 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
           {/* Quality & Trend */}
           <div className="mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-sm font-medium text-gray-700">Chất lượng leads:</span>
-              <span className="text-sm font-bold text-gray-900">{details.avgQuality}</span>
+              <span className="text-sm font-medium text-gray-700">
+                Chất lượng leads:
+              </span>
+              <span className="text-sm font-bold text-gray-900">
+                {details.avgQuality}
+              </span>
             </div>
-            <div className="text-xs text-gray-500">
-              {details.trend}
-            </div>
+            <div className="text-xs text-gray-500">{details.trend}</div>
           </div>
 
           {/* Top Sources/Campaigns */}
@@ -195,15 +203,20 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
               Chi tiết nguồn:
             </h4>
             <ul className="space-y-1">
-              {details.topPages.slice(0, 3).map((page: string, index: number) => {
-                const key = `${index}`;
-                return (
-                  <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
-                    <span className="text-blue-500 mt-0.5">•</span>
-                    <span>{page}</span>
-                  </li>
-                );
-              })}
+              {details.topPages
+                .slice(0, 3)
+                .map((page: string, index: number) => {
+                  const key = `${index}`;
+                  return (
+                    <li
+                      key={key}
+                      className="text-xs text-gray-600 flex items-start gap-1"
+                    >
+                      <span className="text-blue-500 mt-0.5">•</span>
+                      <span>{page}</span>
+                    </li>
+                  );
+                })}
             </ul>
           </div>
 
@@ -214,15 +227,20 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
                 Insights:
               </h4>
               <ul className="space-y-1">
-                {details.insights.slice(0, 3).map((insight: string, index: number) => {
-                  const key = `${index}`;
-                  return (
-                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
-                      <span className="text-orange-500 mt-0.5">•</span>
-                      <span>{insight}</span>
-                    </li>
-                  );
-                })}
+                {details.insights
+                  .slice(0, 3)
+                  .map((insight: string, index: number) => {
+                    const key = `${index}`;
+                    return (
+                      <li
+                        key={key}
+                        className="text-xs text-gray-600 flex items-start gap-1"
+                      >
+                        <span className="text-orange-500 mt-0.5">•</span>
+                        <span>{insight}</span>
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
             <div>
@@ -230,15 +248,20 @@ const LeadSourcePopover = ({ source, children }: LeadSourcePopoverProps) => {
                 Hành động:
               </h4>
               <ul className="space-y-1">
-                {details.actions.slice(0, 3).map((action: string, index: number) => {
-                  const key = `${index}`;
-                  return (
-                    <li key={key} className="text-xs text-gray-600 flex items-start gap-1">
-                      <span className="text-green-500 mt-0.5">•</span>
-                      <span>{action}</span>
-                    </li>
-                  );
-                })}
+                {details.actions
+                  .slice(0, 3)
+                  .map((action: string, index: number) => {
+                    const key = `${index}`;
+                    return (
+                      <li
+                        key={key}
+                        className="text-xs text-gray-600 flex items-start gap-1"
+                      >
+                        <span className="text-green-500 mt-0.5">•</span>
+                        <span>{action}</span>
+                      </li>
+                    );
+                  })}
               </ul>
             </div>
           </div>

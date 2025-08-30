@@ -38,6 +38,7 @@ src/app/[locale]/(protected)/settings/security/
 ## 🔧 Components
 
 ### Main Component: `SecuritySettings`
+
 - **Purpose**: Main Next.js page component orchestrating all security settings
 - **Features**: Error boundaries, loading states, proper event handling
 - **Props**: Standard Next.js PageProps (no custom props needed)
@@ -45,42 +46,50 @@ src/app/[locale]/(protected)/settings/security/
 ### UI Components
 
 #### `SSOSection`
+
 - **Purpose**: Manages SSO configuration UI
 - **Props**: `ssoActive`, `onSSOToggle`
 - **Features**: Enterprise badge, disabled states, accessibility
 
 #### `ApprovedDomainsSection`
+
 - **Purpose**: Displays and manages approved domains
 - **Props**: `domains`, `loading`, `onDeleteDomain`, `onAddDomain`
 - **Features**: Loading states, empty states, domain list management
 
 #### `DomainListItem`
+
 - **Purpose**: Individual domain display with actions
 - **Props**: `domain`, `onDelete`
 - **Features**: Status badge, dropdown menu, date formatting
 
 #### `StatusBadge`
+
 - **Purpose**: Reusable status indicator
 - **Props**: `status`, `className`
 - **Features**: Color-coded statuses, icons, consistent styling
 
 #### `AuthenticationSection`
+
 - **Purpose**: Authentication method configuration
 - **Features**: Password and invite link toggles
 
 ## 🎣 Custom Hooks
 
 ### `useApprovedDomains`
+
 - **Purpose**: Manages domain data and operations
 - **Returns**: `domains`, `loading`, `error`, `deleteDomain`, `refreshDomains`
 - **Features**: Optimistic updates, error handling, data fetching
 
 ### `useDeleteDomainModal`
+
 - **Purpose**: Manages delete confirmation modal state
 - **Returns**: Modal state and control functions
 - **Features**: Proper cleanup, error handling
 
 ### `useSSOSettings`
+
 - **Purpose**: Manages SSO toggle state
 - **Returns**: `ssoActive`, `setSsoActive`
 - **Features**: Extensible for future SSO features
@@ -88,6 +97,7 @@ src/app/[locale]/(protected)/settings/security/
 ## 🔌 Services
 
 ### `ApprovedDomainsService`
+
 - **Purpose**: Centralized API operations for domains
 - **Methods**: `deleteDomain`, `createDomain`, `getApprovedDomains`
 - **Features**: Error handling, toast notifications, GraphQL integration
@@ -95,10 +105,12 @@ src/app/[locale]/(protected)/settings/security/
 ## 📝 TypeScript Types
 
 ### Core Types
+
 - `DomainStatus`: Enum for domain statuses
 - `ApprovedDomainsService`: Service interface
 
 ### Component Props
+
 - `SSOSectionProps`
 - `ApprovedDomainsSectionProps`
 - `DomainListItemProps`
@@ -106,6 +118,7 @@ src/app/[locale]/(protected)/settings/security/
 - `AuthenticationSectionProps`
 
 ### Hook Returns
+
 - `UseApprovedDomainsReturn`
 - `UseDeleteDomainModalReturn`
 - `UseSSOSettingsReturn`
@@ -113,46 +126,56 @@ src/app/[locale]/(protected)/settings/security/
 ## 🎯 Key Improvements
 
 ### 1. Separation of Concerns
+
 - **Before**: All logic mixed in one component
 - **After**: Clear separation between UI, state, and business logic
 
 ### 2. API Layer
+
 - **Before**: Direct GraphQL calls in component
 - **After**: Dedicated service layer with proper error handling
 
 ### 3. TypeScript
+
 - **Before**: Basic typing with `any` types
 - **After**: Comprehensive type definitions throughout
 
 ### 4. Performance
+
 - **Before**: Unnecessary re-renders
 - **After**: `useCallback`, `useMemo`, and `React.memo` optimizations
 
 ### 5. Error Handling
+
 - **Before**: Basic try-catch blocks
 - **After**: Comprehensive error boundaries and user feedback
 
 ### 6. Accessibility
+
 - **Before**: Missing ARIA labels and semantic HTML
 - **After**: Proper accessibility attributes and semantic structure
 
 ### 7. Testability
+
 - **Before**: Difficult to test monolithic component
 - **After**: Pure functions and isolated concerns for easy testing
 
 ## 🧪 Testing Strategy
 
 ### Unit Tests
+
 - Test individual components in isolation
 - Test custom hooks with React Testing Library
 - Test service functions with mocked dependencies
 
 ### Integration Tests
+
 - Test component interactions
 - Test data flow between hooks and components
 - Test error scenarios and edge cases
 
 ### Example Test Structure
+
 ```typescript
 // Component tests
 describe('SecuritySettings', () => {
@@ -187,6 +210,7 @@ describe('ApprovedDomainsService', () => {
 7. **Add analytics tracking** for user interactions
 
 ## 📚 Usage Examples
+
 <!--
 ### Using the refactored component
 ```typescript

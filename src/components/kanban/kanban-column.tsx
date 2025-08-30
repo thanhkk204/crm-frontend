@@ -8,7 +8,10 @@ type KanbanColumnProps<T extends { id: Id }> = {
   renderCard: (cardData: T) => React.ReactNode;
 };
 
-function KanbanColumn<T extends { id: Id }>({ column, renderCard }: KanbanColumnProps<T>) {
+function KanbanColumn<T extends { id: Id }>({
+  column,
+  renderCard,
+}: KanbanColumnProps<T>) {
   const cardsId = useMemo(() => {
     return column.cards.map(c => c.id);
   }, [column.cards]);

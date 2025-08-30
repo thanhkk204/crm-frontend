@@ -6,23 +6,29 @@ import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 
-const SelectScrollCustomer = <T extends boolean,>({ label = 'Khách hàng', placeholder = 'Chọn khách hàng', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollCustomer = <T extends boolean>({
+  label = 'Khách hàng',
+  placeholder = 'Chọn khách hàng',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useGetCustomersWithTiersAndBehaviorsQuery();
   const options = useMemo(() => {
-    return (data?.getCustomersWithTiersAndBehaviors?.edges ?? [])?.map((customer): IOptionSelect => {
-      const current = customer?.node;
-      return {
-        value: current?.id,
-        label: joinFullName({
-          name: {
-            firstName: current?.firstName,
-            lastName: current?.lastName,
-          },
-        }),
-        originValue: current,
-        avatarUrl: current?.avatarUrl ?? '',
-      };
-    });
+    return (data?.getCustomersWithTiersAndBehaviors?.edges ?? [])?.map(
+      (customer): IOptionSelect => {
+        const current = customer?.node;
+        return {
+          value: current?.id,
+          label: joinFullName({
+            name: {
+              firstName: current?.firstName,
+              lastName: current?.lastName,
+            },
+          }),
+          originValue: current,
+          avatarUrl: current?.avatarUrl ?? '',
+        };
+      },
+    );
   }, [data]);
 
   return (

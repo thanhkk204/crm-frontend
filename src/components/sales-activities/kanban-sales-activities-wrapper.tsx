@@ -12,7 +12,11 @@ type KanbanSalesActivitiesWrapperProps = {
   size?: number;
 } & PropsWithChildren;
 
-const KanbanSalesActivitiesWrapper: FC<KanbanSalesActivitiesWrapperProps> = ({ children, opt, size }) => {
+const KanbanSalesActivitiesWrapper: FC<KanbanSalesActivitiesWrapperProps> = ({
+  children,
+  opt,
+  size,
+}) => {
   const { setNodeRef: setDroppableRef, isOver } = useDroppable({
     id: opt?.value ?? '',
     data: {
@@ -31,7 +35,8 @@ const KanbanSalesActivitiesWrapper: FC<KanbanSalesActivitiesWrapperProps> = ({ c
           ref={setDroppableRef}
           className={cn(
             'space-y-2 h-full min-h-[100px] drop-zone transition-all duration-200',
-            isOver && 'is-over bg-blue-50/50 border-2 border-dashed border-blue-300',
+            isOver
+            && 'is-over bg-blue-50/50 border-2 border-dashed border-blue-300',
           )}
         >
           {children}

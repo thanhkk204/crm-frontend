@@ -11,23 +11,35 @@ export type TUseRecordIndexTableQueryPayload = {
   cursor?: string;
 };
 
-export const useRecordIndexTableQuery = ({ objectNameSingular, cursor, recordFilters }: TUseRecordIndexTableQueryPayload) => {
+export const useRecordIndexTableQuery = ({
+  objectNameSingular,
+  cursor,
+  recordFilters,
+}: TUseRecordIndexTableQueryPayload) => {
   const { handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  ) as ObjectMetadataItem;
 
-  const params = useFindManyRecordIndexTableParams(objectNameSingular, recordFilters);
+  const params = useFindManyRecordIndexTableParams(
+    objectNameSingular,
+    recordFilters,
+  );
 
   const recordGqlFields = useRecordTableRecordGqlFields({ objectMetadataItem });
 
-  const { data: records, loading, refetch, fetchMore } = useFindManyRecords(
-    {
-      ...params,
-      recordGqlFields,
-      cursorFilter: {
-        cursor,
-      },
+  const {
+    data: records,
+    loading,
+    refetch,
+    fetchMore,
+  } = useFindManyRecords({
+    ...params,
+    recordGqlFields,
+    cursorFilter: {
+      cursor,
     },
-  );
+  });
   const currentData = records?.[objectNameSingular];
 
   return {

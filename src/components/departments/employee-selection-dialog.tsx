@@ -1,6 +1,9 @@
 'use client';
 
-import type { EmployeeLevelEnum, EmployeePositionEnum } from '@/generated/graphql';
+import type {
+  EmployeeLevelEnum,
+  EmployeePositionEnum,
+} from '@/generated/graphql';
 import { Button } from '@/components/shadcn-ui/button';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import {
@@ -74,9 +77,8 @@ const EmployeeSelectionDialog = ({
   const [selectedEmployeeIds, setSelectedEmployeeIds] = useState<string[]>([]);
 
   // Get all employees for adding, or department employees for removing
-  const { employees: allEmployees, loading: employeesLoading } = useEmployeesList(
-    mode === 'add' ? {} : { departmentId: department?.id },
-  );
+  const { employees: allEmployees, loading: employeesLoading }
+    = useEmployeesList(mode === 'add' ? {} : { departmentId: department?.id });
 
   // Filter employees based on mode and search
   const availableEmployees = useMemo(() => {
@@ -84,8 +86,12 @@ const EmployeeSelectionDialog = ({
 
     if (mode === 'add') {
       // For adding: show employees not in the department
-      const departmentEmployeeIds = new Set(department?.employees?.map(emp => emp.id) || []);
-      employees = allEmployees.filter(emp => !departmentEmployeeIds.has(emp.id));
+      const departmentEmployeeIds = new Set(
+        department?.employees?.map(emp => emp.id) || [],
+      );
+      employees = allEmployees.filter(
+        emp => !departmentEmployeeIds.has(emp.id),
+      );
     } else {
       // For removing: show employees in the department
       employees = (department?.employees || []).map(emp => ({
@@ -106,13 +112,16 @@ const EmployeeSelectionDialog = ({
     if (searchText.trim()) {
       const search = searchText.toLowerCase();
       employees = employees.filter((emp) => {
-        const fullName = `${emp.firstName || ''} ${emp.lastName || ''}`.toLowerCase();
+        const fullName
+          = `${emp.firstName || ''} ${emp.lastName || ''}`.toLowerCase();
         const employeeCode = emp.employeeCode?.toLowerCase() || '';
         const email = emp.email?.toLowerCase() || '';
 
-        return fullName.includes(search)
+        return (
+          fullName.includes(search)
           || employeeCode.includes(search)
-          || email.includes(search);
+          || email.includes(search)
+        );
       });
     }
 
@@ -131,7 +140,10 @@ const EmployeeSelectionDialog = ({
     handleEmployeeToggle(employeeId);
   };
 
-  const handleItemKeyDown = (employeeId: string, event: React.KeyboardEvent) => {
+  const handleItemKeyDown = (
+    employeeId: string,
+    event: React.KeyboardEvent,
+  ) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       handleEmployeeToggle(employeeId);
@@ -195,13 +207,16 @@ const EmployeeSelectionDialog = ({
       <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col">
         <DialogHeader>
           <DialogTitle>
-            {title || (mode === 'add' ? 'Thêm nhân viên vào phòng ban' : 'Xóa nhân viên khỏi phòng ban')}
+            {title
+              || (mode === 'add'
+                ? 'Thêm nhân viên vào phòng ban'
+                : 'Xóa nhân viên khỏi phòng ban')}
           </DialogTitle>
           <DialogDescription>
-            {description || (mode === 'add'
-              ? `Chọn nhân viên để thêm vào phòng ban "${department?.name}"`
-              : `Chọn nhân viên để xóa khỏi phòng ban "${department?.name}"`
-            )}
+            {description
+              || (mode === 'add'
+                ? `Chọn nhân viên để thêm vào phòng ban "${department?.name}"`
+                : `Chọn nhân viên để xóa khỏi phòng ban "${department?.name}"`)}
           </DialogDescription>
         </DialogHeader>
 
@@ -209,7 +224,10 @@ const EmployeeSelectionDialog = ({
           <div className="flex-1 flex flex-col space-y-4">
             {/* Search */}
             <div className="relative">
-              <IconSearch size={16} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <IconSearch
+                size={16}
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              />
               <Input
                 placeholder="Tìm kiếm nhân viên..."
                 value={searchText}
@@ -223,7 +241,9 @@ const EmployeeSelectionDialog = ({
               <div className="flex items-center space-x-2">
                 <Checkbox
                   id="select-all"
-                  checked={selectedEmployeeIds.length === availableEmployees.length}
+                  checked={
+                    selectedEmployeeIds.length === availableEmployees.length
+                  }
                   onCheckedChange={handleSelectAll}
                 />
                 <Label htmlFor="select-all" className="text-sm font-medium">
@@ -237,91 +257,96 @@ const EmployeeSelectionDialog = ({
 
             {/* Employee List */}
             <ScrollArea className="flex-1 border rounded-md">
-              {employeesLoading
-                ? (
-                    <div className="p-4 text-center text-gray-500">
-                      Đang tải danh sách nhân viên...
-                    </div>
-                  )
-                : availableEmployees.length === 0
-                  ? (
-                      <div className="p-4 text-center text-gray-500">
-                        {mode === 'add'
-                          ? 'Không có nhân viên nào để thêm vào phòng ban này'
-                          : 'Phòng ban này chưa có nhân viên nào'}
+              {employeesLoading ? (
+                <div className="p-4 text-center text-gray-500">
+                  Đang tải danh sách nhân viên...
+                </div>
+              ) : availableEmployees.length === 0 ? (
+                <div className="p-4 text-center text-gray-500">
+                  {mode === 'add'
+                    ? 'Không có nhân viên nào để thêm vào phòng ban này'
+                    : 'Phòng ban này chưa có nhân viên nào'}
+                </div>
+              ) : (
+                <div className="p-2 space-y-2">
+                  {availableEmployees.map(employee => (
+                    <div
+                      key={employee.id}
+                      className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => handleItemClick(employee.id)}
+                      onKeyDown={e => handleItemKeyDown(employee.id, e)}
+                    >
+                      <Checkbox
+                        checked={selectedEmployeeIds.includes(employee.id)}
+                        onCheckedChange={(checked) => {
+                          // Directly handle the checkbox change without triggering parent click
+                          setSelectedEmployeeIds(prev =>
+                            checked
+                              ? [...prev, employee.id]
+                              : prev.filter(id => id !== employee.id),
+                          );
+                        }}
+                        onClick={e => e.stopPropagation()}
+                      />
+
+                      <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <IconUser size={16} className="text-blue-600" />
                       </div>
-                    )
-                  : (
-                      <div className="p-2 space-y-2">
-                        {availableEmployees.map(employee => (
-                          <div
-                            key={employee.id}
-                            className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-gray-50 cursor-pointer"
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => handleItemClick(employee.id)}
-                            onKeyDown={e => handleItemKeyDown(employee.id, e)}
-                          >
-                            <Checkbox
-                              checked={selectedEmployeeIds.includes(employee.id)}
-                              onCheckedChange={(checked) => {
-                                // Directly handle the checkbox change without triggering parent click
-                                setSelectedEmployeeIds(prev =>
-                                  checked
-                                    ? [...prev, employee.id]
-                                    : prev.filter(id => id !== employee.id),
-                                );
-                              }}
-                              onClick={e => e.stopPropagation()}
-                            />
 
-                            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
-                              <IconUser size={16} className="text-blue-600" />
-                            </div>
-
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center space-x-2">
-                                <p className="font-medium text-gray-900 truncate">
-                                  {`${employee.firstName || ''} ${employee.lastName || ''}`.trim() || 'Không có tên'}
-                                </p>
-                                {employee.status && (
-                                  <BadgeStatus color={getStatusColor(employee.status as EmployeeStatusEnum)}>
-                                    {getStatusLabel(employee.status as EmployeeStatusEnum)}
-                                  </BadgeStatus>
-                                )}
-                              </div>
-
-                              <div className="flex items-center space-x-4 text-sm text-gray-500 mt-1">
-                                {employee.employeeCode && (
-                                  <span>
-                                    Mã:
-                                    {employee.employeeCode}
-                                  </span>
-                                )}
-                                {employee.email && (
-                                  <div className="flex items-center space-x-1">
-                                    <IconMail size={12} />
-                                    <span className="truncate">{employee.email}</span>
-                                  </div>
-                                )}
-                                {employee.phone && (
-                                  <div className="flex items-center space-x-1">
-                                    <IconPhone size={12} />
-                                    <span>{employee.phone}</span>
-                                  </div>
-                                )}
-                              </div>
-
-                              {(employee.position || employee.level) && (
-                                <div className="text-xs text-gray-400 mt-1">
-                                  {[employee.position, employee.level].filter(Boolean).join(' • ')}
-                                </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center space-x-2">
+                          <p className="font-medium text-gray-900 truncate">
+                            {`${employee.firstName || ''} ${employee.lastName || ''}`.trim()
+                              || 'Không có tên'}
+                          </p>
+                          {employee.status && (
+                            <BadgeStatus
+                              color={getStatusColor(
+                                employee.status as EmployeeStatusEnum,
                               )}
+                            >
+                              {getStatusLabel(
+                                employee.status as EmployeeStatusEnum,
+                              )}
+                            </BadgeStatus>
+                          )}
+                        </div>
+
+                        <div className="flex items-center space-x-4 text-sm text-gray-500 mt-1">
+                          {employee.employeeCode && (
+                            <span>
+                              Mã:
+                              {employee.employeeCode}
+                            </span>
+                          )}
+                          {employee.email && (
+                            <div className="flex items-center space-x-1">
+                              <IconMail size={12} />
+                              <span className="truncate">{employee.email}</span>
                             </div>
+                          )}
+                          {employee.phone && (
+                            <div className="flex items-center space-x-1">
+                              <IconPhone size={12} />
+                              <span>{employee.phone}</span>
+                            </div>
+                          )}
+                        </div>
+
+                        {(employee.position || employee.level) && (
+                          <div className="text-xs text-gray-400 mt-1">
+                            {[employee.position, employee.level]
+                              .filter(Boolean)
+                              .join(' • ')}
                           </div>
-                        ))}
+                        )}
                       </div>
-                    )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </ScrollArea>
           </div>
         </DialogBody>
@@ -337,11 +362,9 @@ const EmployeeSelectionDialog = ({
           >
             {loading
               ? 'Đang xử lý...'
-              : (
-                  mode === 'add'
-                    ? `Thêm ${selectedEmployeeIds.length} nhân viên`
-                    : `Xóa ${selectedEmployeeIds.length} nhân viên`
-                )}
+              : mode === 'add'
+                ? `Thêm ${selectedEmployeeIds.length} nhân viên`
+                : `Xóa ${selectedEmployeeIds.length} nhân viên`}
           </Button>
         </DialogFooter>
       </DialogContent>

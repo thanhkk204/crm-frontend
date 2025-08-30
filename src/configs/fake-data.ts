@@ -21,19 +21,21 @@ export const dataFakeProduct = faker.helpers.multiple(createRandomProduct, {
 
 const typeIncrement = ['increase', 'reduce'];
 
-export const dataFakeDashboardProgress = configDashboardCeoProgress.map((item) => {
-  return {
-    ...item,
-    valueProgress: faker.number.int({ min: 0, max: 100 }),
-    money: faker.number.int({ max: 99999999999 }),
-    ratio: faker.number.int({ min: 0, max: 100 }),
-    incrementDecrementConfig: {
-      content: faker.number.int({ max: 99999999999 }),
-      type: typeIncrement?.[faker?.number.int({ min: 0, max: 2 })],
-    },
-    isUpTreding: faker.number.int({ min: 0, max: 1 }) === 1,
-  };
-});
+export const dataFakeDashboardProgress = configDashboardCeoProgress.map(
+  (item) => {
+    return {
+      ...item,
+      valueProgress: faker.number.int({ min: 0, max: 100 }),
+      money: faker.number.int({ max: 99999999999 }),
+      ratio: faker.number.int({ min: 0, max: 100 }),
+      incrementDecrementConfig: {
+        content: faker.number.int({ max: 99999999999 }),
+        type: typeIncrement?.[faker?.number.int({ min: 0, max: 2 })],
+      },
+      isUpTreding: faker.number.int({ min: 0, max: 1 }) === 1,
+    };
+  },
+);
 
 export const typeCustomer = [
   {
@@ -47,30 +49,37 @@ export const typeCustomer = [
 
 export const sourceCustomer = ['Zalo', 'Facebook', 'Website'];
 
-export const dataFakeCustomer = faker.helpers.multiple(() => {
-  return {
-    fullName: faker.person.fullName(),
-    id: faker?.string.uuid(),
-    address: faker?.location?.city(),
-    phoneNumber: faker?.phone?.number({ style: 'national' }),
-    email: faker?.internet.email(),
-    supportName: faker.person.fullName(),
-    supportEmail: faker?.internet.email(),
-    supportPhone: faker?.phone?.number({ style: 'national' }),
-    type: typeCustomer?.[faker?.number?.int({
-      min: 0,
-      max: typeCustomer?.length - 1,
-    })],
-    source: sourceCustomer?.[faker?.number?.int({
-      min: 0,
-      max: sourceCustomer?.length - 1,
-    })],
-    date: faker?.date?.future(),
-  };
-}, {
-  count: 100,
-
-});
+export const dataFakeCustomer = faker.helpers.multiple(
+  () => {
+    return {
+      fullName: faker.person.fullName(),
+      id: faker?.string.uuid(),
+      address: faker?.location?.city(),
+      phoneNumber: faker?.phone?.number({ style: 'national' }),
+      email: faker?.internet.email(),
+      supportName: faker.person.fullName(),
+      supportEmail: faker?.internet.email(),
+      supportPhone: faker?.phone?.number({ style: 'national' }),
+      type: typeCustomer?.[
+        faker?.number?.int({
+          min: 0,
+          max: typeCustomer?.length - 1,
+        })
+      ],
+      source:
+        sourceCustomer?.[
+          faker?.number?.int({
+            min: 0,
+            max: sourceCustomer?.length - 1,
+          })
+        ],
+      date: faker?.date?.future(),
+    };
+  },
+  {
+    count: 100,
+  },
+);
 
 export function createRandomCustomerCare() {
   return {
@@ -80,15 +89,22 @@ export function createRandomCustomerCare() {
     totalValue: faker.number.int({ min: 10000, max: 99999999 }),
     purchaseCount: faker.number.int({ min: 1, max: 100 }),
     productQuantity: faker.number.int({ min: 1, max: 500 }),
-    averageValue: faker.number.float({ min: 100, max: 10000, fractionDigits: 2 }),
+    averageValue: faker.number.float({
+      min: 100,
+      max: 10000,
+      fractionDigits: 2,
+    }),
     mostPurchasedProduct: faker.commerce.productName(),
     customerRank: faker.helpers.arrayElement(['Gold', 'Silver', 'Bronze']),
   };
 }
 
-export const dataFakeCustomerCare = faker.helpers.multiple(createRandomCustomerCare, {
-  count: 20,
-});
+export const dataFakeCustomerCare = faker.helpers.multiple(
+  createRandomCustomerCare,
+  {
+    count: 20,
+  },
+);
 
 export function createRandomCustomerCareTicket() {
   return {
@@ -104,9 +120,12 @@ export function createRandomCustomerCareTicket() {
   };
 }
 
-export const dataFakeCustomerCareTicket = faker.helpers.multiple(createRandomCustomerCareTicket, {
-  count: 20,
-});
+export const dataFakeCustomerCareTicket = faker.helpers.multiple(
+  createRandomCustomerCareTicket,
+  {
+    count: 20,
+  },
+);
 
 export const workManagementFakeData: WorkManagementRow[] = [
   {
@@ -137,7 +156,10 @@ export const workManagementFakeData: WorkManagementRow[] = [
     priority: 'Trung bình',
     progress: 0,
     status: { label: 'Chưa làm', color: 'yellow' },
-    tags: [{ label: 'Follow up', color: 'blue' }, { label: 'SME', color: 'blue' }],
+    tags: [
+      { label: 'Follow up', color: 'blue' },
+      { label: 'SME', color: 'blue' },
+    ],
     createdAt: { date: '1/7/2025', time: '11:00', by: 'Lê Văn Cường' },
     actions: {},
   },
@@ -153,7 +175,10 @@ export const workManagementFakeData: WorkManagementRow[] = [
     priority: 'Trung bình',
     progress: 0,
     status: { label: 'Chưa làm', color: 'yellow' },
-    tags: [{ label: 'Support', color: 'blue' }, { label: 'Training', color: 'blue' }],
+    tags: [
+      { label: 'Support', color: 'blue' },
+      { label: 'Training', color: 'blue' },
+    ],
     createdAt: { date: '29/6/2025', time: '09:00', by: 'system' },
     actions: {},
   },
@@ -169,7 +194,10 @@ export const workManagementFakeData: WorkManagementRow[] = [
     priority: 'Trung bình',
     progress: 0,
     status: { label: 'Chưa làm', color: 'yellow' },
-    tags: [{ label: 'Upgrade', color: 'blue' }, { label: 'Upsell', color: 'blue' }],
+    tags: [
+      { label: 'Upgrade', color: 'blue' },
+      { label: 'Upsell', color: 'blue' },
+    ],
     createdAt: { date: '1/7/2025', time: '13:30', by: 'Trần Thị Bình' },
     actions: {},
   },
@@ -185,7 +213,10 @@ export const workManagementFakeData: WorkManagementRow[] = [
     priority: 'Trung bình',
     progress: 100,
     status: { label: 'Hoàn tất', color: 'green' },
-    tags: [{ label: 'Báo giá', color: 'blue' }, { label: 'Standard', color: 'blue' }],
+    tags: [
+      { label: 'Báo giá', color: 'blue' },
+      { label: 'Standard', color: 'blue' },
+    ],
     createdAt: { date: '28/6/2025', time: '10:00', by: 'Nguyễn Văn An' },
     actions: {},
   },

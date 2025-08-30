@@ -34,7 +34,9 @@ export const useObjectMetadataComponent = ({
   applyRecordFilter,
 }: UseObjectMetadataComponentProps): UseObjectMetadataComponentReturn => {
   const { handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(namePlural) as ObjectMetadataItem;
+  const objectMetadataItem = handleFindObjItems(
+    namePlural,
+  ) as ObjectMetadataItem;
 
   const { filterValueDependencies } = useFilterValueDependencies();
   const requestFilters = computeRecordGqlOperationFilter({
@@ -43,7 +45,10 @@ export const useObjectMetadataComponent = ({
     recordFilterGroups: [],
     fields: objectMetadataItem.fields,
   });
-  const orderBy = turnSortsIntoOrderBy(objectMetadataItem, applyRecordFilter ?? []);
+  const orderBy = turnSortsIntoOrderBy(
+    objectMetadataItem,
+    applyRecordFilter ?? [],
+  );
 
   const { data, loading, error, refetch } = useFindManyRecords({
     objectNameSingular: namePlural,
@@ -55,22 +60,23 @@ export const useObjectMetadataComponent = ({
   const totalCount = currentData?.totalCount ?? 0;
 
   // Generate columns for the table
-  const columns: TColumnsTable<RecordGqlEdge> = objectMetadataItem?.fields
-    ?.filter(field => field.isActive && !field.isSystem)
-    .map((field) => {
-      return {
-        name: field.label,
-        key: field.name,
-        // Use CellDisplayValue component to render the cell content
-        renderCell: ({ row }: { row: RecordGqlEdge }) =>
-          createElement(CellDisplayValue, {
-            recordId: row.node.id,
-            fieldName: field.name,
-            fieldType: field.type,
-            objectMetadataItem,
-          }),
-      };
-    }) || [];
+  const columns: TColumnsTable<RecordGqlEdge>
+    = objectMetadataItem?.fields
+      ?.filter(field => field.isActive && !field.isSystem)
+      .map((field) => {
+        return {
+          name: field.label,
+          key: field.name,
+          // Use CellDisplayValue component to render the cell content
+          renderCell: ({ row }: { row: RecordGqlEdge }) =>
+            createElement(CellDisplayValue, {
+              recordId: row.node.id,
+              fieldName: field.name,
+              fieldType: field.type,
+              objectMetadataItem,
+            }),
+        };
+      }) || [];
   return {
     objectMetadataItem,
     records,

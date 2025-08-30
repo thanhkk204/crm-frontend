@@ -5,17 +5,27 @@ import { useMutation } from '@apollo/client';
 import { useCallback } from 'react';
 
 export const useDeleteBlocklistAccounts = () => {
-  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({ objectNameSingular: CoreObjectNameSingular.Blocklist });
-  const [deleteOneRecord, { loading, ...state }] = useMutation(deleteOneRecordMutation);
-  const handleOneRecord = useCallback(async (id: string, onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void) => {
-    if (!loading) {
-      await deleteOneRecord({
-        variables: {
-          idToDelete: id,
-        },
-        onCompleted,
-      });
-    }
-  }, [loading, deleteOneRecord]);
+  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({
+    objectNameSingular: CoreObjectNameSingular.Blocklist,
+  });
+  const [deleteOneRecord, { loading, ...state }] = useMutation(
+    deleteOneRecordMutation,
+  );
+  const handleOneRecord = useCallback(
+    async (
+      id: string,
+      onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void,
+    ) => {
+      if (!loading) {
+        await deleteOneRecord({
+          variables: {
+            idToDelete: id,
+          },
+          onCompleted,
+        });
+      }
+    },
+    [loading, deleteOneRecord],
+  );
   return { handleOneRecord, loading, ...state };
 };

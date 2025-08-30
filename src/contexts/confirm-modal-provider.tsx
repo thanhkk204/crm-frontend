@@ -1,18 +1,9 @@
 'use client';
 import type { IModalConfirm, IModalConfirmValue } from '@/types/modal';
-import type {
-  FC,
-  PropsWithChildren,
-} from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import dynamic from 'next/dynamic';
-import {
-  createContext,
-  use,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, use, useCallback, useMemo, useState } from 'react';
 
 const ModalConfirm = dynamic(
   () => import('@/components/modal/confirm/modal-confirm'),

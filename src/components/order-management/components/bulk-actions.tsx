@@ -1,7 +1,9 @@
-/* eslint-disable style/indent */
 'use client';
 
-import type { BulkOperationType, PaymentReminder } from '@/types/payment-reminder';
+import type {
+  BulkOperationType,
+  PaymentReminder,
+} from '@/types/payment-reminder';
 import { exportOrdersToExcel } from '@/utils/payment-reminder-utils';
 import { Bell, Check, Download, Loader2, Send } from 'lucide-react';
 import { useState } from 'react';
@@ -13,7 +15,11 @@ type BulkActionsProps = {
   isLoading?: boolean;
 };
 
-export const BulkActions = ({ overdueOrders, onBulkOperation, isLoading = false }: BulkActionsProps) => {
+export const BulkActions = ({
+  overdueOrders,
+  onBulkOperation,
+  isLoading = false,
+}: BulkActionsProps) => {
   const [isExporting, setIsExporting] = useState(false);
 
   const handleExportExcel = async () => {
@@ -45,7 +51,9 @@ export const BulkActions = ({ overdueOrders, onBulkOperation, isLoading = false 
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Thao tác hàng loạt</h3>
+      <h3 className="text-lg font-semibold text-gray-900 mb-4">
+        Thao tác hàng loạt
+      </h3>
 
       {/* Explanation for Payment Reminders */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
@@ -54,7 +62,9 @@ export const BulkActions = ({ overdueOrders, onBulkOperation, isLoading = false 
             <Bell className="w-4 h-4 text-blue-600" />
           </div>
           <div>
-            <h4 className="font-medium text-blue-900 mb-2">💡 Về tính năng nhắc thanh toán</h4>
+            <h4 className="font-medium text-blue-900 mb-2">
+              💡 Về tính năng nhắc thanh toán
+            </h4>
             <p className="text-sm text-blue-800 leading-relaxed">
               Khi gửi nhắc thanh toán, hệ thống sẽ tự động gửi thông báo đến
               {' '}
@@ -67,7 +77,8 @@ export const BulkActions = ({ overdueOrders, onBulkOperation, isLoading = false 
                 <span>
                   <strong>Khách hàng:</strong>
                   {' '}
-                  Nhận email/SMS nhắc thanh toán với chi tiết đơn hàng và hướng dẫn thanh toán
+                  Nhận email/SMS nhắc thanh toán
+                  với chi tiết đơn hàng và hướng dẫn thanh toán
                 </span>
               </li>
               <li className="flex items-center space-x-2">
@@ -75,7 +86,8 @@ export const BulkActions = ({ overdueOrders, onBulkOperation, isLoading = false 
                 <span>
                   <strong>Người phụ trách:</strong>
                   {' '}
-                  Nhận thông báo để theo dõi và liên hệ khách hàng nếu cần
+                  Nhận thông báo để theo dõi
+                  và liên hệ khách hàng nếu cần
                 </span>
               </li>
             </ul>
@@ -112,11 +124,11 @@ export const BulkActions = ({ overdueOrders, onBulkOperation, isLoading = false 
         >
           {isExporting
             ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            )
+                <Loader2 className="w-4 h-4 animate-spin" />
+              )
             : (
-              <Download className="w-4 h-4" />
-            )}
+                <Download className="w-4 h-4" />
+              )}
           <span>{isExporting ? 'Đang xuất...' : 'Xuất Excel quá hạn'}</span>
         </button>
       </div>

@@ -1,7 +1,13 @@
 import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { TEXT_DATA_MODEL_SELECT_OPTIONS } from '@/constants/text-data-model-select-options';
 
 type TextFieldConfigProps = {
@@ -26,7 +32,9 @@ export function TextFieldConfig({ config, setConfig }: TextFieldConfigProps) {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <Label>Wrap on record pages</Label>
-          <p className="text-sm text-muted-foreground">Display text on multiple lines</p>
+          <p className="text-sm text-muted-foreground">
+            Display text on multiple lines
+          </p>
         </div>
         <Select
           value={String(config.settings?.displayedMaxRows || 0)}

@@ -17,7 +17,7 @@ export type ChartConfig = {
   } & (
     | { color?: string; theme?: never }
     | { color?: never; theme: Record<keyof typeof THEMES, string> }
-  )
+  );
 };
 
 type ChartContextProps = {
@@ -36,10 +36,17 @@ function useChart() {
   return context;
 }
 
-const ChartContainer = ({ ref, id, className, children, config, ...props }: React.ComponentProps<'div'> & {
+const ChartContainer = ({
+  ref,
+  id,
+  className,
+  children,
+  config,
+  ...props
+}: React.ComponentProps<'div'> & {
   config: ChartConfig;
   children: React.ComponentProps<
-      typeof RechartsPrimitive.ResponsiveContainer
+    typeof RechartsPrimitive.ResponsiveContainer
   >['children'];
 } & { ref?: React.RefObject<HTMLDivElement | null> }) => {
   const uniqueId = React.useId();
@@ -102,16 +109,29 @@ ${colorConfig
 
 const ChartTooltip = RechartsPrimitive.Tooltip;
 
-const ChartTooltipContent = (
-  { ref, active, payload, className, indicator = 'dot', hideLabel = false, hideIndicator = false, label, labelFormatter, labelClassName, formatter, color, nameKey, labelKey }: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
-    React.ComponentProps<'div'> & {
-      hideLabel?: boolean;
-      hideIndicator?: boolean;
-      indicator?: 'line' | 'dot' | 'dashed';
-      nameKey?: string;
-      labelKey?: string;
-    } & { ref?: React.RefObject<HTMLDivElement | null> },
-) => {
+const ChartTooltipContent = ({
+  ref,
+  active,
+  payload,
+  className,
+  indicator = 'dot',
+  hideLabel = false,
+  hideIndicator = false,
+  label,
+  labelFormatter,
+  labelClassName,
+  formatter,
+  color,
+  nameKey,
+  labelKey,
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
+  React.ComponentProps<'div'> & {
+    hideLabel?: boolean;
+    hideIndicator?: boolean;
+    indicator?: 'line' | 'dot' | 'dashed';
+    nameKey?: string;
+    labelKey?: string;
+  } & { ref?: React.RefObject<HTMLDivElement | null> }) => {
   const { config } = useChart();
 
   const tooltipLabel = React.useMemo(() => {
@@ -123,9 +143,9 @@ const ChartTooltipContent = (
     const key = `${labelKey || item?.dataKey || item?.name || 'value'}`;
     const itemConfig = getPayloadConfigFromPayload(config, item, key);
     const value
-        = !labelKey && typeof label === 'string'
-          ? config[label as keyof typeof config]?.label || label
-          : itemConfig?.label;
+      = !labelKey && typeof label === 'string'
+        ? config[label as keyof typeof config]?.label || label
+        : itemConfig?.label;
 
     if (labelFormatter) {
       return (
@@ -198,7 +218,7 @@ const ChartTooltipContent = (
                                     'h-2.5 w-2.5': indicator === 'dot',
                                     'w-1': indicator === 'line',
                                     'w-0 border-[1.5px] border-dashed bg-transparent':
-                                indicator === 'dashed',
+                              indicator === 'dashed',
                                     'my-0.5': nestLabel && indicator === 'dashed',
                                   },
                                 )}
@@ -242,13 +262,18 @@ ChartTooltipContent.displayName = 'ChartTooltip';
 
 const ChartLegend = RechartsPrimitive.Legend;
 
-const ChartLegendContent = (
-  { ref, className, hideIcon = false, payload, verticalAlign = 'bottom', nameKey }: React.ComponentProps<'div'> &
-    Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
-      hideIcon?: boolean;
-      nameKey?: string;
-    } & { ref?: React.RefObject<HTMLDivElement | null> },
-) => {
+const ChartLegendContent = ({
+  ref,
+  className,
+  hideIcon = false,
+  payload,
+  verticalAlign = 'bottom',
+  nameKey,
+}: React.ComponentProps<'div'> &
+  Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
+    hideIcon?: boolean;
+    nameKey?: string;
+  } & { ref?: React.RefObject<HTMLDivElement | null> }) => {
   const { config } = useChart();
 
   if (!payload?.length) {

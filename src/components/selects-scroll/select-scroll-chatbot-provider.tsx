@@ -4,7 +4,12 @@ import { useGetAiProvidersQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollChatbotProvider = <T extends boolean,>({ label = 'Nhà cung cấp', name = 'provider', placeholder = 'Chọn nhà cung cấp', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollChatbotProvider = <T extends boolean>({
+  label = 'Nhà cung cấp',
+  name = 'provider',
+  placeholder = 'Chọn nhà cung cấp',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useGetAiProvidersQuery();
   const options = useMemo(() => {
     return (data?.aiProviders?.edges ?? [])?.map((provider): IOptionSelect => {

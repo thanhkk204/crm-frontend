@@ -20,8 +20,11 @@ export const useUpdateOneRecordMutation = ({
   computeReferences?: boolean;
 }) => {
   const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
-  const { objectItems: objectMetadataItems, handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
+  const { objectItems: objectMetadataItems, handleFindObjItems }
+    = useObjectItemsProvider();
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  ) as ObjectMetadataItem;
 
   if (isUndefinedOrNull(objectMetadataItem)) {
     return { updateOneRecordMutation: EMPTY_MUTATION };

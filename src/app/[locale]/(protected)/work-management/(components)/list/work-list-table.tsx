@@ -9,9 +9,24 @@ import { useMemo } from 'react';
 type WorkListTableProps = {
   data?: any[];
   loading?: boolean;
-} & Pick<IColumnTask, 'fields' | 'handleDelete' | 'objectMetadataItem' | 'handleFormView' | 'handleForm'>;
+} & Pick<
+  IColumnTask,
+  | 'fields'
+  | 'handleDelete'
+  | 'objectMetadataItem'
+  | 'handleFormView'
+  | 'handleForm'
+>;
 
-const WorkListTable: FC<WorkListTableProps> = ({ data, loading, fields, objectMetadataItem, handleDelete, handleFormView, handleForm }) => {
+const WorkListTable: FC<WorkListTableProps> = ({
+  data,
+  loading,
+  fields,
+  objectMetadataItem,
+  handleDelete,
+  handleFormView,
+  handleForm,
+}) => {
   const newColumnTableWorkManagement = useMemo(() => {
     return columnTableTask({
       fields,

@@ -2,7 +2,13 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '@/utils/cn';
-import React, { createContext, use, useCallback, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  use,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react';
 
 type DrawerPosition = 'right' | 'left' | 'top' | 'bottom';
 
@@ -37,10 +43,13 @@ export function CustomDrawer({
 }: CustomDrawerProps) {
   const [isOpen, setIsOpen] = useState(open);
 
-  const handleOpenChange = useCallback((newOpen: boolean) => {
-    setIsOpen(newOpen);
-    onOpenChange?.(newOpen);
-  }, [onOpenChange]);
+  const handleOpenChange = useCallback(
+    (newOpen: boolean) => {
+      setIsOpen(newOpen);
+      onOpenChange?.(newOpen);
+    },
+    [onOpenChange],
+  );
 
   // Use a ref to track the previous open value to avoid setting state in useEffect
   const prevOpenRef = React.useRef(open);
@@ -52,17 +61,16 @@ export function CustomDrawer({
     }
   }
 
-  const contextValue = useMemo(() => ({
-    isOpen,
-    setIsOpen: handleOpenChange,
-    position,
-  }), [isOpen, handleOpenChange, position]);
-
-  return (
-    <DrawerContext value={contextValue}>
-      {children}
-    </DrawerContext>
+  const contextValue = useMemo(
+    () => ({
+      isOpen,
+      setIsOpen: handleOpenChange,
+      position,
+    }),
+    [isOpen, handleOpenChange, position],
   );
+
+  return <DrawerContext value={contextValue}>{children}</DrawerContext>;
 }
 
 type DrawerOverlayProps = {
@@ -180,11 +188,7 @@ type DrawerHeaderProps = {
 };
 
 export function DrawerHeader({ children, className }: DrawerHeaderProps) {
-  return (
-    <div className={cn('border-b p-4', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('border-b p-4', className)}>{children}</div>;
 }
 
 type DrawerTitleProps = {
@@ -205,11 +209,12 @@ type DrawerDescriptionProps = {
   className?: string;
 };
 
-export function DrawerDescription({ children, className }: DrawerDescriptionProps) {
+export function DrawerDescription({
+  children,
+  className,
+}: DrawerDescriptionProps) {
   return (
-    <p className={cn('text-sm text-gray-600 mt-1', className)}>
-      {children}
-    </p>
+    <p className={cn('text-sm text-gray-600 mt-1', className)}>{children}</p>
   );
 }
 
@@ -232,11 +237,7 @@ type DrawerFooterProps = {
 };
 
 export function DrawerFooter({ children, className }: DrawerFooterProps) {
-  return (
-    <div className={cn('border-t p-4', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('border-t p-4', className)}>{children}</div>;
 }
 
 type DrawerCloseProps = {
@@ -245,9 +246,18 @@ type DrawerCloseProps = {
   asChild?: boolean;
 };
 
-export function DrawerClose({ children, className, asChild = false }: DrawerCloseProps) {
+export function DrawerClose({
+  children,
+  className,
+  asChild = false,
+}: DrawerCloseProps) {
   const { setIsOpen } = useDrawer();
-  if (asChild && typeof children === 'object' && children !== null && 'type' in children) {
+  if (
+    asChild
+    && typeof children === 'object'
+    && children !== null
+    && 'type' in children
+  ) {
     // Type-safe handling of React elements
     const child = children as React.ReactElement<any>;
     const childProps = child.props || {};

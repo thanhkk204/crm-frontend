@@ -5,9 +5,14 @@ import { Eye, EyeClosed } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { InputField } from './input-field';
 
-type InputPasswordFieldProps = { } & Omit<InputFieldProps, 'type'>;
+type InputPasswordFieldProps = {} & Omit<InputFieldProps, 'type'>;
 
-const InputPasswordField = ({ ref, ...props }: InputPasswordFieldProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
+const InputPasswordField = ({
+  ref,
+  ...props
+}: InputPasswordFieldProps & {
+  ref?: React.RefObject<HTMLInputElement | null>;
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const toggleVisible = useCallback(() => setIsVisible(prev => !prev), []);
 

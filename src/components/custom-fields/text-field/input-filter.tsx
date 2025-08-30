@@ -13,7 +13,12 @@ type InputFilterProps = {
   value?: string;
 } & Omit<InputFieldProps, 'value'>;
 
-const InputFilter = ({ ref, onChangeValue, className, ...props }: InputFilterProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
+const InputFilter = ({
+  ref,
+  onChangeValue,
+  className,
+  ...props
+}: InputFilterProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
   const t = useTranslations();
 
   const { inputValue, handleChange } = useInputDebounced({

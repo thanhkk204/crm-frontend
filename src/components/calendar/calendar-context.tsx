@@ -151,7 +151,10 @@ const initialState: CalendarState = {
   },
 };
 
-function calendarReducer(state: CalendarState, action: CalendarAction): CalendarState {
+function calendarReducer(
+  state: CalendarState,
+  action: CalendarAction,
+): CalendarState {
   switch (action.type) {
     case 'ADD_EVENT':
       return {
@@ -217,11 +220,7 @@ export function CalendarProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(calendarReducer, initialState);
   const values = useMemo(() => ({ state, dispatch }), [state, dispatch]);
 
-  return (
-    <CalendarContext value={values}>
-      {children}
-    </CalendarContext>
-  );
+  return <CalendarContext value={values}>{children}</CalendarContext>;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

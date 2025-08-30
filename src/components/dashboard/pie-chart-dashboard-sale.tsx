@@ -4,7 +4,12 @@ import type { ChartConfig } from '../shadcn-ui/chart';
 
 import * as React from 'react';
 import { Label, Legend, Pie, PieChart } from 'recharts';
-import { ChartContainer, ChartLegendContent, ChartTooltip, ChartTooltipContent } from '../shadcn-ui/chart';
+import {
+  ChartContainer,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+} from '../shadcn-ui/chart';
 
 const chartData = [
   { browser: 'chrome', visitors: 70, fill: '#00C763' },

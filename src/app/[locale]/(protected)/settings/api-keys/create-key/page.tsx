@@ -3,7 +3,13 @@
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { routerPath } from '@/configs/router-path';
 import { useGenerateApiKeyTokenMutation } from '@/generated/graphql';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
@@ -24,7 +30,9 @@ const calculateExpirationDate = (expiration: string): string => {
   switch (expiration) {
     case 'never':
       // Set expiration to 100 years from now
-      return new Date(now.getTime() + 100 * 365 * 24 * 60 * 60 * 1000).toISOString();
+      return new Date(
+        now.getTime() + 100 * 365 * 24 * 60 * 60 * 1000,
+      ).toISOString();
     case '30days':
       return new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
     case '90days':
@@ -33,10 +41,14 @@ const calculateExpirationDate = (expiration: string): string => {
       return new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000).toISOString();
     case 'custom':
       // For custom, also set to 100 years from now (same as never)
-      return new Date(now.getTime() + 100 * 365 * 24 * 60 * 60 * 1000).toISOString();
+      return new Date(
+        now.getTime() + 100 * 365 * 24 * 60 * 60 * 1000,
+      ).toISOString();
     default:
       // Default to 100 years from now
-      return new Date(now.getTime() + 100 * 365 * 24 * 60 * 60 * 1000).toISOString();
+      return new Date(
+        now.getTime() + 100 * 365 * 24 * 60 * 60 * 1000,
+      ).toISOString();
   }
 };
 
@@ -60,12 +72,15 @@ export default function CreateApiKeyPage() {
       name: '',
       expiration: 'never',
     },
-    validationSchema: toFormikValidationSchema(z.object({
-      name: z.string()
-        .min(1, 'Name is required')
-        .max(255, 'Name must be less than 255 characters'),
-      expiration: z.string().min(1, 'Expiration is required'),
-    })),
+    validationSchema: toFormikValidationSchema(
+      z.object({
+        name: z
+          .string()
+          .min(1, 'Name is required')
+          .max(255, 'Name must be less than 255 characters'),
+        expiration: z.string().min(1, 'Expiration is required'),
+      }),
+    ),
     onSubmit: async (values) => {
       try {
         const apiKeyId = generateId();
@@ -95,18 +110,25 @@ export default function CreateApiKeyPage() {
 
               if (tokenResult.data?.generateApiKeyToken?.token) {
                 // Store token in sessionStorage for one-time display in detail page
-                sessionStorage.setItem('newApiKeyToken', tokenResult.data.generateApiKeyToken.token);
+                sessionStorage.setItem(
+                  'newApiKeyToken',
+                  tokenResult.data.generateApiKeyToken.token,
+                );
                 sessionStorage.setItem('newApiKeyId', apiKeyId);
 
                 toast.success('API key created successfully');
                 // Navigate to detail page to show the token
-                router.push(`${routerPath.apiKeyDetail}/${apiKeyId}?showToken=true`);
+                router.push(
+                  `${routerPath.apiKeyDetail}/${apiKeyId}?showToken=true`,
+                );
               } else {
                 throw new Error('No token received from server');
               }
             } catch (tokenError) {
               console.error('Token generation error:', tokenError);
-              toast.error('API key created but token generation failed. Please check the API key in the list.');
+              toast.error(
+                'API key created but token generation failed. Please check the API key in the list.',
+              );
               router.push(routerPath.settingsAPIs);
             }
           },
@@ -155,7 +177,10 @@ export default function CreateApiKeyPage() {
 
         {/* Expiration Date */}
         <div className="space-y-2">
-          <Label htmlFor="expiration" className="text-base font-medium text-gray-900">
+          <Label
+            htmlFor="expiration"
+            className="text-base font-medium text-gray-900"
+          >
             Expiration Date
           </Label>
           <p className="text-sm text-gray-500">When the API key will expire.</p>
@@ -175,7 +200,9 @@ export default function CreateApiKeyPage() {
             </SelectContent>
           </Select>
           {formik.touched.expiration && formik.errors.expiration && (
-            <p className="text-sm text-red-500 mt-1">{formik.errors.expiration}</p>
+            <p className="text-sm text-red-500 mt-1">
+              {formik.errors.expiration}
+            </p>
           )}
         </div>
 

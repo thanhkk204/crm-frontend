@@ -121,20 +121,28 @@ export type DropdownConfig = {
 /**
  * Utility type for dropdown option arrays
  */
-export type DropdownOptionArray<T extends BaseDropdownOption = BaseDropdownOption> = T[];
+export type DropdownOptionArray<
+  T extends BaseDropdownOption = BaseDropdownOption,
+> = T[];
 
 /**
  * Type guard to check if an option is an employee option
  */
-export function isEmployeeOption(option: BaseDropdownOption): option is EmployeeDropdownOption {
+export function isEmployeeOption(
+  option: BaseDropdownOption,
+): option is EmployeeDropdownOption {
   return 'employeeCode' in option || 'email' in option;
 }
 
 /**
  * Type guard to check if an option is a department option
  */
-export function isDepartmentOption(option: BaseDropdownOption): option is DepartmentDropdownOption {
-  return 'status' in option && ('managerId' in option || 'employeeCount' in option);
+export function isDepartmentOption(
+  option: BaseDropdownOption,
+): option is DepartmentDropdownOption {
+  return (
+    'status' in option && ('managerId' in option || 'employeeCount' in option)
+  );
 }
 
 /**
@@ -150,7 +158,12 @@ export function createAccessibleDropdownProps(
     description?: string;
   } = {},
 ): AccessibleDropdownProps {
-  const { required = false, loading = false, hasError = false, description } = options;
+  const {
+    required = false,
+    loading = false,
+    hasError = false,
+    description,
+  } = options;
 
   return {
     ariaLabel: `${label}${required ? ' (bắt buộc)' : ''}`,

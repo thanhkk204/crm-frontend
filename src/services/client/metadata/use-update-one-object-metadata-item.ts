@@ -1,4 +1,7 @@
-import type { UpdateOneObjectMetadataItemMutation, UpdateOneObjectMetadataItemMutationVariables } from '@/generated-metadata/graphql';
+import type {
+  UpdateOneObjectMetadataItemMutation,
+  UpdateOneObjectMetadataItemMutationVariables,
+} from '@/generated-metadata/graphql';
 
 import type { UpdateOneObjectInput } from '@/generated/graphql';
 import apolloClientMetadata from '@/configs/apollo-client-metadata';

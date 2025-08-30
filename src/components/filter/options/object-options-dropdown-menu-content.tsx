@@ -1,5 +1,10 @@
 import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/shadcn-ui/dropdown-menu';
 import CopyBox from '@/components/ui/copy-box';
 import { FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
 import IconsPopover from '@/components/ui/icons-popover';
@@ -17,9 +22,25 @@ import { formatReplaceKey, joinPathParent } from '@/utils/join-url';
 import { useMemo } from 'react';
 
 const ObjectOptionsDropdownMenuContent = () => {
-  const { view, countVisibleFields, objectMetadataItem, recordGroupFieldMetadata } = useObjectOptionsDropdownViewProvider();
+  const {
+    view,
+    countVisibleFields,
+    objectMetadataItem,
+    recordGroupFieldMetadata,
+  } = useObjectOptionsDropdownViewProvider();
   const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
-  const urlTextView = useMemo(() => joinPathParent(getBaseUrl(), formatReplaceKey(dynamicPaths.objectView, objectMetadataItem?.namePlural ?? '', view?.id)), [objectMetadataItem, view?.id]);
+  const urlTextView = useMemo(
+    () =>
+      joinPathParent(
+        getBaseUrl(),
+        formatReplaceKey(
+          dynamicPaths.objectView,
+          objectMetadataItem?.namePlural ?? '',
+          view?.id,
+        ),
+      ),
+    [objectMetadataItem, view?.id],
+  );
   const labelGroupField = recordGroupFieldMetadata?.label;
   const isDefaultView = view?.key === ViewKeyEnum.INDEX;
   const { handleOneRecord, loading } = useDeleteViewField();
@@ -36,7 +57,10 @@ const ObjectOptionsDropdownMenuContent = () => {
         />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
-      <DropdownMenuItem className="m-1" onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT, e)}>
+      <DropdownMenuItem
+        className="m-1"
+        onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT, e)}
+      >
         <FilterDropdownMenuItem
           icon="IconTable"
           label={jointLabelOption('Layout', capitalize(view?.type ?? ''))}
@@ -46,7 +70,9 @@ const ObjectOptionsDropdownMenuContent = () => {
       <DropdownMenuSeparator className="my-0" />
 
       <DropdownMenuGroup className="p-1">
-        <DropdownMenuItem onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.FIELDS, e)}>
+        <DropdownMenuItem
+          onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.FIELDS, e)}
+        >
           <FilterDropdownMenuItem
             icon="IconListDetails"
             label={jointLabelOption('Fields', `${countVisibleFields} shown`)}
@@ -56,15 +82,22 @@ const ObjectOptionsDropdownMenuContent = () => {
 
         <DropdownMenuItem
           disabled={isDefaultView}
-          onClick={e => handleContentChange(isDefined(recordGroupFieldMetadata)
-            ? CONTENT_TYPE_OPTIONS.RECORD_GROUPS
-            : CONTENT_TYPE_OPTIONS.RECORD_GROUPS_FIELDS, e)}
+          onClick={e =>
+            handleContentChange(
+              isDefined(recordGroupFieldMetadata)
+                ? CONTENT_TYPE_OPTIONS.RECORD_GROUPS
+                : CONTENT_TYPE_OPTIONS.RECORD_GROUPS_FIELDS,
+              e,
+            )}
           className="truncate"
         >
           <FilterDropdownMenuItem
             className="truncate [&>div]:truncate"
             icon="IconLayoutList"
-            label={jointLabelOption('Group', isDefaultView ? 'Not available on Default View' : labelGroupField)}
+            label={jointLabelOption(
+              'Group',
+              isDefaultView ? 'Not available on Default View' : labelGroupField,
+            )}
             isChevron={!isDefaultView}
           />
         </DropdownMenuItem>
@@ -73,10 +106,7 @@ const ObjectOptionsDropdownMenuContent = () => {
       <DropdownMenuGroup className="p-1">
         <CopyBox text={urlTextView}>
           <DropdownMenuItem onClick={e => e.preventDefault()}>
-            <FilterDropdownMenuItem
-              icon="IconCopy"
-              label="Copy link to view"
-            />
+            <FilterDropdownMenuItem icon="IconCopy" label="Copy link to view" />
           </DropdownMenuItem>
         </CopyBox>
 
@@ -87,10 +117,7 @@ const ObjectOptionsDropdownMenuContent = () => {
             e.preventDefault();
           }}
         >
-          <FilterDropdownMenuItem
-            icon="IconTrash"
-            label="Delete view"
-          />
+          <FilterDropdownMenuItem icon="IconTrash" label="Delete view" />
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </>

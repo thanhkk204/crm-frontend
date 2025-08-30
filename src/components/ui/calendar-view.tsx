@@ -54,11 +54,7 @@ const defaultColorList: Record<
 };
 
 const CalendarView = (props: CalendarViewProps) => {
-  const {
-    wrapperClass,
-    eventColors = () => defaultColorList,
-    ...rest
-  } = props;
+  const { wrapperClass, eventColors = () => defaultColorList, ...rest } = props;
 
   return (
     <div className={cn('calendar', wrapperClass)}>
@@ -77,14 +73,12 @@ const CalendarView = (props: CalendarViewProps) => {
               className={cn(
                 'custom-calendar-event',
                 extendedProps.eventColor
-                  ? (eventColors(defaultColorList)
-                    || defaultColorList)[
+                  ? (eventColors(defaultColorList) || defaultColorList)[
                       extendedProps.eventColor
                     ]?.bg
                   : '',
                 extendedProps.eventColor
-                  ? (eventColors(defaultColorList)
-                    || defaultColorList)[
+                  ? (eventColors(defaultColorList) || defaultColorList)[
                       extendedProps.eventColor
                     ]?.text
                   : '',
@@ -96,12 +90,8 @@ const CalendarView = (props: CalendarViewProps) => {
                 && 'rounded-tr-none! rounded-br-none! !rtl:rounded-tl-none !rtl:rounded-bl-none',
               )}
             >
-              {!(isEnd && !isStart) && (
-                <span>{arg.timeText}</span>
-              )}
-              <span className="font-bold ml-1 rtl:mr-1">
-                {arg.event.title}
-              </span>
+              {!(isEnd && !isStart) && <span>{arg.timeText}</span>}
+              <span className="font-bold ml-1 rtl:mr-1">{arg.event.title}</span>
             </div>
           );
         }}

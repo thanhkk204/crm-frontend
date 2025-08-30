@@ -10,12 +10,7 @@ export const ArrayDisplay = ({ value }: ArrayDisplayProps) => {
     <div className="flex items-center gap-1">
       {value?.map((item, index) => {
         const key = `${item}-${index}`;
-        return (
-          <Chip
-            key={key}
-            label={item}
-          />
-        );
+        return <Chip key={key} label={item} />;
       })}
     </div>
   );

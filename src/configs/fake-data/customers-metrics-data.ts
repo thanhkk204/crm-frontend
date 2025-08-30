@@ -1,4 +1,16 @@
-import { Activity, AlertTriangle, Award, BarChart3, CheckCircle, DollarSign, Pause, Shield, Star, Users, XCircle } from 'lucide-react';
+import {
+  Activity,
+  AlertTriangle,
+  Award,
+  BarChart3,
+  CheckCircle,
+  DollarSign,
+  Pause,
+  Shield,
+  Star,
+  Users,
+  XCircle,
+} from 'lucide-react';
 
 export const analysisMetrics = [
   {
@@ -28,27 +40,80 @@ export const analysisMetrics = [
     icon: BarChart3,
     color: 'blue' as const,
   },
-
 ];
 
 export const statusDistribution = {
   title: 'Phân bố theo trạng thái',
   items: [
-    { label: 'Hoạt động', value: 6, percentage: 42.9, color: 'green' as const, icon: CheckCircle },
-    { label: 'Có nguy cơ', value: 2, percentage: 14.3, color: 'yellow' as const, icon: AlertTriangle },
-    { label: 'Không hoạt động', value: 2, percentage: 14.3, color: 'blue' as const, icon: Pause },
-    { label: 'Đã rời bỏ', value: 1, percentage: 7.1, color: 'red' as const, icon: XCircle },
-    { label: 'Ngủ đông', value: 1, percentage: 7.1, color: 'gray' as const, icon: Activity },
+    {
+      label: 'Hoạt động',
+      value: 6,
+      percentage: 42.9,
+      color: 'green' as const,
+      icon: CheckCircle,
+    },
+    {
+      label: 'Có nguy cơ',
+      value: 2,
+      percentage: 14.3,
+      color: 'yellow' as const,
+      icon: AlertTriangle,
+    },
+    {
+      label: 'Không hoạt động',
+      value: 2,
+      percentage: 14.3,
+      color: 'blue' as const,
+      icon: Pause,
+    },
+    {
+      label: 'Đã rời bỏ',
+      value: 1,
+      percentage: 7.1,
+      color: 'red' as const,
+      icon: XCircle,
+    },
+    {
+      label: 'Ngủ đông',
+      value: 1,
+      percentage: 7.1,
+      color: 'gray' as const,
+      icon: Activity,
+    },
   ],
 };
 
 export const customerTypeDistribution = {
   title: 'Phân bố theo loại khách hàng',
   items: [
-    { label: 'Kim cương', value: 2, percentage: 14.3, color: 'cyan' as const, icon: Award },
-    { label: 'Vàng', value: 2, percentage: 14.3, color: 'yellow' as const, icon: Star },
-    { label: 'Bạc', value: 3, percentage: 21.4, color: 'gray' as const, icon: Shield },
-    { label: 'Đồng', value: 2, percentage: 14.3, color: 'orange' as const, icon: Award },
+    {
+      label: 'Kim cương',
+      value: 2,
+      percentage: 14.3,
+      color: 'cyan' as const,
+      icon: Award,
+    },
+    {
+      label: 'Vàng',
+      value: 2,
+      percentage: 14.3,
+      color: 'yellow' as const,
+      icon: Star,
+    },
+    {
+      label: 'Bạc',
+      value: 3,
+      percentage: 21.4,
+      color: 'gray' as const,
+      icon: Shield,
+    },
+    {
+      label: 'Đồng',
+      value: 2,
+      percentage: 14.3,
+      color: 'orange' as const,
+      icon: Award,
+    },
   ],
 };
 
@@ -79,19 +144,61 @@ export const remarketingData = [
   {
     title: 'Phản hồi và Tương tác',
     items: [
-      { label: 'Ưa thích Email', value: 6, percentage: 42.9, priority: 'high' as const },
-      { label: 'Ưa thích Điện thoại', value: 4, subtitle: 'Cần xử lý ngay', priority: 'high' as const },
-      { label: 'Ưa thích Chat', value: 2, subtitle: 'Theo dõi thường xuyên', priority: 'medium' as const },
-      { label: 'Tương tác gần đây', value: 41, subtitle: 'Campaigns gần đây', priority: 'info' as const, isPercentage: true },
+      {
+        label: 'Ưa thích Email',
+        value: 6,
+        percentage: 42.9,
+        priority: 'high' as const,
+      },
+      {
+        label: 'Ưa thích Điện thoại',
+        value: 4,
+        subtitle: 'Cần xử lý ngay',
+        priority: 'high' as const,
+      },
+      {
+        label: 'Ưa thích Chat',
+        value: 2,
+        subtitle: 'Theo dõi thường xuyên',
+        priority: 'medium' as const,
+      },
+      {
+        label: 'Tương tác gần đây',
+        value: 41,
+        subtitle: 'Campaigns gần đây',
+        priority: 'info' as const,
+        isPercentage: true,
+      },
     ],
   },
   {
     title: 'Thông tin Remarketing',
     items: [
-      { label: 'Cần Remarketing', value: 6, percentage: 42.9, priority: 'high' as const },
-      { label: 'Ưu tiên cao', value: 4, subtitle: 'Cần xử lý ngay', priority: 'high' as const },
-      { label: 'Ưu tiên trung bình', value: 2, subtitle: 'Theo dõi thường xuyên', priority: 'medium' as const },
-      { label: 'Tỷ lệ mở TB', value: 41, subtitle: 'Campaigns gần đây', priority: 'info' as const, isPercentage: true },
+      {
+        label: 'Cần Remarketing',
+        value: 6,
+        percentage: 42.9,
+        priority: 'high' as const,
+      },
+      {
+        label: 'Ưu tiên cao',
+        value: 4,
+        subtitle: 'Cần xử lý ngay',
+        priority: 'high' as const,
+      },
+      {
+        label: 'Ưu tiên trung bình',
+        value: 2,
+        subtitle: 'Theo dõi thường xuyên',
+        priority: 'medium' as const,
+      },
+      {
+        label: 'Tỷ lệ mở TB',
+        value: 41,
+        subtitle: 'Campaigns gần đây',
+        priority: 'info' as const,
+        isPercentage: true,
+      },
     ],
   },
 ];

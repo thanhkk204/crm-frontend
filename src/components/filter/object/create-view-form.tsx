@@ -23,7 +23,11 @@ type CreateViewFormProps = {
   objectMetadataItem: ObjectMetadataItem;
 };
 
-const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormProps) => {
+const CreateViewForm = ({
+  onBack,
+  refetch,
+  objectMetadataItem,
+}: CreateViewFormProps) => {
   const [viewName, setViewName] = useState('All');
   const [viewType, setViewType] = useState('table');
   const [kanbanFieldId, setKanbanFieldId] = useState('');
@@ -33,29 +37,48 @@ const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormP
   const { handleFindObjItems } = useObjectItemsProvider();
 
   const viewObjectMetadata = handleFindObjItems(CoreObjectNameSingular.View);
-  const viewFieldObjectMetadata = handleFindObjItems(CoreObjectNameSingular.ViewField);
+  const viewFieldObjectMetadata = handleFindObjItems(
+    CoreObjectNameSingular.ViewField,
+  );
 
-  const { createOneRecordMutation: createOneViewMutation } = useCreateOneRecordMutation({
-    objectNameSingular: viewObjectMetadata ? CoreObjectNameSingular.View : '',
-  });
+  const { createOneRecordMutation: createOneViewMutation }
+    = useCreateOneRecordMutation({
+      objectNameSingular: viewObjectMetadata ? CoreObjectNameSingular.View : '',
+    });
 
-  const { createOneRecordMutation: createOneViewFieldMutation } = useCreateOneRecordMutation({
-    objectNameSingular: viewFieldObjectMetadata ? CoreObjectNameSingular.ViewField : '',
-  });
+  const { createOneRecordMutation: createOneViewFieldMutation }
+    = useCreateOneRecordMutation({
+      objectNameSingular: viewFieldObjectMetadata
+        ? CoreObjectNameSingular.ViewField
+        : '',
+    });
 
-  const [createView] = useMutation(viewObjectMetadata ? createOneViewMutation : EMPTY_MUTATION);
-  const [createViewField] = useMutation(viewFieldObjectMetadata ? createOneViewFieldMutation : EMPTY_MUTATION);
+  const [createView] = useMutation(
+    viewObjectMetadata ? createOneViewMutation : EMPTY_MUTATION,
+  );
+  const [createViewField] = useMutation(
+    viewFieldObjectMetadata ? createOneViewFieldMutation : EMPTY_MUTATION,
+  );
 
   const handleCreateView = async () => {
     setErrorMessage(null);
     setIsCreating(true);
 
-    if (!viewObjectMetadata || !viewFieldObjectMetadata || createOneViewMutation === EMPTY_MUTATION || createOneViewFieldMutation === EMPTY_MUTATION) {
+    if (
+      !viewObjectMetadata
+      || !viewFieldObjectMetadata
+      || createOneViewMutation === EMPTY_MUTATION
+      || createOneViewFieldMutation === EMPTY_MUTATION
+    ) {
       const missing = [
         !viewObjectMetadata && 'View metadata',
         !viewFieldObjectMetadata && 'ViewField metadata',
-        (createOneViewMutation === EMPTY_MUTATION || createOneViewFieldMutation === EMPTY_MUTATION) && 'Mutation hooks',
-      ].filter(Boolean).join(', ');
+        (createOneViewMutation === EMPTY_MUTATION
+          || createOneViewFieldMutation === EMPTY_MUTATION)
+        && 'Mutation hooks',
+      ]
+        .filter(Boolean)
+        .join(', ');
       setErrorMessage(`${missing} not found. Cannot create view.`);
       setIsCreating(false);
       return;
@@ -75,9 +98,10 @@ const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormP
     try {
       await createView({ variables: { input: viewInput } });
 
-      const defaultFields = objectMetadataItem.fields
-        ?.filter(field => !field.isSystem && !field.relation)
-        .slice(0, 5) ?? [];
+      const defaultFields
+        = objectMetadataItem.fields
+          ?.filter(field => !field.isSystem && !field.relation)
+          .slice(0, 5) ?? [];
 
       const createViewFieldPromises = defaultFields.map((field, index) => {
         const viewFieldInput = {
@@ -143,11 +167,19 @@ const CreateViewForm = ({ onBack, refetch, objectMetadataItem }: CreateViewFormP
           <Label htmlFor="kanbanField" className="text-right">
             Kanban Field
           </Label>
-          <Input id="kanbanField" value={kanbanFieldId} onChange={e => setKanbanFieldId(e.target.value)} className="col-span-3" placeholder="Enter Kanban Field ID" />
+          <Input
+            id="kanbanField"
+            value={kanbanFieldId}
+            onChange={e => setKanbanFieldId(e.target.value)}
+            className="col-span-3"
+            placeholder="Enter Kanban Field ID"
+          />
         </div>
       )}
       {errorMessage && (
-        <p className="text-red-500 text-sm col-span-4 text-center">{errorMessage}</p>
+        <p className="text-red-500 text-sm col-span-4 text-center">
+          {errorMessage}
+        </p>
       )}
       <div className="flex justify-end mt-4">
         <Button type="button" onClick={handleCreateView} disabled={isCreating}>

@@ -13,7 +13,8 @@ export const useDeleteDomainModal = (
   deleteDomainFn: (domainId: string) => Promise<void>,
 ): UseDeleteDomainModalReturn => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [domainToDelete, setDomainToDelete] = useState<ApprovedAccessDomain | null>(null);
+  const [domainToDelete, setDomainToDelete]
+    = useState<ApprovedAccessDomain | null>(null);
 
   /**
    * Opens the delete modal for a specific domain

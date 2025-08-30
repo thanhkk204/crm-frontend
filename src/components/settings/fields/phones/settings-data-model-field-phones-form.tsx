@@ -41,14 +41,19 @@ export const SettingsDataModelFieldPhonesForm = ({
           formik?.values?.defaultValue?.primaryPhoneCountryCode,
         )}
         onChangeSelected={(seleted) => {
-          formik?.setFieldValue('defaultValue.primaryPhoneCountryCode', applySimpleQuotesToString(seleted as string));
-          formik?.setFieldValue('defaultValue.primaryPhoneCallingCode', applySimpleQuotesToString(
-            countryCodeToCallingCode(seleted as string),
-          ));
+          formik?.setFieldValue(
+            'defaultValue.primaryPhoneCountryCode',
+            applySimpleQuotesToString(seleted as string),
+          );
+          formik?.setFieldValue(
+            'defaultValue.primaryPhoneCallingCode',
+            applySimpleQuotesToString(
+              countryCodeToCallingCode(seleted as string),
+            ),
+          );
         }}
         classWapper="w-[150px]"
       />
     </SelectorDefaultBox>
-
   );
 };

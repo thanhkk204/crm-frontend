@@ -10,41 +10,47 @@ import { getSettingsIntegrationAll } from '@/utils/integration/get-settings-inte
 import { useMemo } from 'react';
 import { useIsFeatureEnabled } from '../workspace/use-is-feature-enabled';
 
-export const useSettingsIntegrationCategories
-  = (): ISettingsIntegration[] => {
-    const isAirtableIntegrationEnabled = useIsFeatureEnabled(
-      FeatureFlagKey.IS_AIRTABLE_INTEGRATION_ENABLED,
-    );
-    const isPostgresqlIntegrationEnabled = useIsFeatureEnabled(
-      FeatureFlagKey.IS_POSTGRESQL_INTEGRATION_ENABLED,
-    );
+export const useSettingsIntegrationCategories = (): ISettingsIntegration[] => {
+  const isAirtableIntegrationEnabled = useIsFeatureEnabled(
+    FeatureFlagKey.IS_AIRTABLE_INTEGRATION_ENABLED,
+  );
+  const isPostgresqlIntegrationEnabled = useIsFeatureEnabled(
+    FeatureFlagKey.IS_POSTGRESQL_INTEGRATION_ENABLED,
+  );
 
-    const isStripeIntegrationEnabled = useIsFeatureEnabled(
-      FeatureFlagKey.IS_STRIPE_INTEGRATION_ENABLED,
-    );
-    const payloadSettingAll = useMemo(() => {
-      return {
-        [IntegrationDatabase.Airtable]: {
-          active: findMockRemoteDatabasesActive(IntegrationDatabase.Airtable),
-          enabled: isAirtableIntegrationEnabled,
-        },
-        [IntegrationDatabase.PostgreSQL]: {
-          active: findMockRemoteDatabasesActive(IntegrationDatabase.PostgreSQL),
-          enabled: isPostgresqlIntegrationEnabled,
-        },
-        [IntegrationDatabase.Stripe]: {
-          active: findMockRemoteDatabasesActive(IntegrationDatabase.Stripe),
-          enabled: isStripeIntegrationEnabled,
-        },
-      } as IGetSettingsIntegrationAll;
-    }, [isAirtableIntegrationEnabled, isPostgresqlIntegrationEnabled, isStripeIntegrationEnabled]);
+  const isStripeIntegrationEnabled = useIsFeatureEnabled(
+    FeatureFlagKey.IS_STRIPE_INTEGRATION_ENABLED,
+  );
+  const payloadSettingAll = useMemo(() => {
+    return {
+      [IntegrationDatabase.Airtable]: {
+        active: findMockRemoteDatabasesActive(IntegrationDatabase.Airtable),
+        enabled: isAirtableIntegrationEnabled,
+      },
+      [IntegrationDatabase.PostgreSQL]: {
+        active: findMockRemoteDatabasesActive(IntegrationDatabase.PostgreSQL),
+        enabled: isPostgresqlIntegrationEnabled,
+      },
+      [IntegrationDatabase.Stripe]: {
+        active: findMockRemoteDatabasesActive(IntegrationDatabase.Stripe),
+        enabled: isStripeIntegrationEnabled,
+      },
+    } as IGetSettingsIntegrationAll;
+  }, [
+    isAirtableIntegrationEnabled,
+    isPostgresqlIntegrationEnabled,
+    isStripeIntegrationEnabled,
+  ]);
 
-    const allIntegrations = useMemo(() => getSettingsIntegrationAll(payloadSettingAll), [payloadSettingAll]);
+  const allIntegrations = useMemo(
+    () => getSettingsIntegrationAll(payloadSettingAll),
+    [payloadSettingAll],
+  );
 
-    return [
-      ...(allIntegrations.integrations.length > 0 ? [allIntegrations] : []),
-      SETTINGS_INTEGRATION_ZAPIER_CATEGORY,
-      SETTINGS_INTEGRATION_WINDMILL_CATEGORY,
-      SETTINGS_INTEGRATION_REQUEST_CATEGORY,
-    ];
-  };
+  return [
+    ...(allIntegrations.integrations.length > 0 ? [allIntegrations] : []),
+    SETTINGS_INTEGRATION_ZAPIER_CATEGORY,
+    SETTINGS_INTEGRATION_WINDMILL_CATEGORY,
+    SETTINGS_INTEGRATION_REQUEST_CATEGORY,
+  ];
+};

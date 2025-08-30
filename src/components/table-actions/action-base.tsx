@@ -28,7 +28,8 @@ export type ActionBaseProps = {
   disabled?: boolean;
   classNameTrigger?: string;
   enabled?: boolean;
-} & PropsWithChildren & VariantProps<typeof actionVariants>;
+} & PropsWithChildren &
+VariantProps<typeof actionVariants>;
 
 const ActionBase: FC<ActionBaseProps> = ({
   children,

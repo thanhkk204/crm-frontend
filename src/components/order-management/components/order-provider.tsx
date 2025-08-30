@@ -7,13 +7,19 @@ type OrderProviderValue = {
   handleActiveTab: (tab: string) => void;
 };
 
-const OrderContext = createContext<OrderProviderValue>({ activeTab: '', handleActiveTab: () => { } });
+const OrderContext = createContext<OrderProviderValue>({
+  activeTab: '',
+  handleActiveTab: () => {},
+});
 
 type OrderProviderProps = {
   defaultValue?: string;
 } & PropsWithChildren;
 
-const OrderProvider: FC<OrderProviderProps> = ({ children, defaultValue = 'overview' }) => {
+const OrderProvider: FC<OrderProviderProps> = ({
+  children,
+  defaultValue = 'overview',
+}) => {
   const [activeTab, setActiveTab] = useState(defaultValue);
 
   const handleActiveTab = useCallback((tab: string) => {
@@ -27,7 +33,7 @@ const OrderProvider: FC<OrderProviderProps> = ({ children, defaultValue = 'overv
     };
   }, [handleActiveTab, activeTab]);
 
-  return (<OrderContext value={data}>{children}</OrderContext>);
+  return <OrderContext value={data}>{children}</OrderContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

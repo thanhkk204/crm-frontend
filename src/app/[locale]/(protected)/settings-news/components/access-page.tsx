@@ -120,45 +120,42 @@ export const GeneralAccessSettings = () => (
     >
       <div className="flex items-center justify-between gap-5">
         <div className="flex flex-col gap-[2px]">
-          <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">Giới hạn giờ làm việc</Label>
+          <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">
+            Giới hạn giờ làm việc
+          </Label>
           <TextDescription>Hạn chế truy cập ngoài giờ làm việc</TextDescription>
         </div>
-        <SwitchField
-          name="sssssw222"
-        />
+        <SwitchField name="sssssw222" />
       </div>
 
       <div className="bg-gray-50 rounded-lg p-4 gap-6 mb-4 grid grid-cols-2">
-        <InputField
-          type="time"
-          label="Giờ bắt đầu"
-        />
-        <InputField
-          type="time"
-          label="Giờ kết thúc"
-        />
+        <InputField type="time" label="Giờ bắt đầu" />
+        <InputField type="time" label="Giờ kết thúc" />
       </div>
 
       <div className="flex items-center justify-between gap-5">
         <div className="flex flex-col gap-[2px]">
-          <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">Xác thực ngoài giờ</Label>
-          <TextDescription>Yêu cầu xác thực bổ sung khi truy cập ngoài giờ</TextDescription>
+          <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">
+            Xác thực ngoài giờ
+          </Label>
+          <TextDescription>
+            Yêu cầu xác thực bổ sung khi truy cập ngoài giờ
+          </TextDescription>
         </div>
-        <SwitchField
-          name="sssssw222"
-        />
+        <SwitchField name="sssssw222" />
       </div>
 
       <div className="flex items-center justify-between gap-5">
         <div className="flex flex-col gap-[2px]">
-          <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">Thông báo truy cập</Label>
-          <TextDescription>Gửi thông báo khi có truy cập ngoài giờ</TextDescription>
+          <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">
+            Thông báo truy cập
+          </Label>
+          <TextDescription>
+            Gửi thông báo khi có truy cập ngoài giờ
+          </TextDescription>
         </div>
-        <SwitchField
-          name="sssssw222"
-        />
+        <SwitchField name="sssssw222" />
       </div>
-
     </TitleWithDescription>
   </Card>
 );
@@ -180,16 +177,20 @@ export const UserAccessRules = ({ rules }: { rules: UserAccessRule[] }) => (
     </TitleWithDescription>
     <div className="space-y-4">
       {rules.map(u => (
-        <div key={u.id} className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white">
+        <div
+          key={u.id}
+          className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white"
+        >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-2xl">👤</div>
+            <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-2xl">
+              👤
+            </div>
             <div>
               <div className="font-semibold">{u.name}</div>
               <div className="text-gray-500 text-sm">
                 {u.role}
                 {' '}
                 • Truy cập cuối:
-                {' '}
                 {u.lastAccess}
               </div>
             </div>
@@ -200,14 +201,18 @@ export const UserAccessRules = ({ rules }: { rules: UserAccessRule[] }) => (
           </div>
           <div className="text-sm mt-2 md:mt-0">
             Ngoài giờ:
-            <span className="font-medium">{u.allowOutside ? 'Cho phép' : 'Không cho phép'}</span>
+            <span className="font-medium">
+              {u.allowOutside ? 'Cho phép' : 'Không cho phép'}
+            </span>
           </div>
           <div className="text-sm mt-2 md:mt-0">
             Hạn chế IP:
             <span className="font-medium">{u.ipLimit}</span>
           </div>
           <div className="flex items-center gap-2 mt-2 md:mt-0">
-            <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">Hoạt động</span>
+            <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+              Hoạt động
+            </span>
             <Button variant="outline" size="icon">
               <IconEdit size={16} />
             </Button>
@@ -216,7 +221,6 @@ export const UserAccessRules = ({ rules }: { rules: UserAccessRule[] }) => (
       ))}
     </div>
   </Card>
-
 );
 
 export const AccessLogList = ({ logs }: { logs: AccessLog[] }) => (
@@ -228,9 +232,14 @@ export const AccessLogList = ({ logs }: { logs: AccessLog[] }) => (
     >
       <div className="space-y-3">
         {logs.map(log => (
-          <div key={log.id} className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white">
+          <div
+            key={log.id}
+            className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white"
+          >
             <div className="flex items-center gap-2">
-              <span className={`w-3 h-3 rounded-full ${log.status === 'success' ? 'bg-green-500' : 'bg-red-500'}`} />
+              <span
+                className={`w-3 h-3 rounded-full ${log.status === 'success' ? 'bg-green-500' : 'bg-red-500'}`}
+              />
               <span className="font-semibold">{log.name}</span>
               <span className="text-gray-500 text-sm">{log.message}</span>
             </div>
@@ -240,7 +249,6 @@ export const AccessLogList = ({ logs }: { logs: AccessLog[] }) => (
                 {log.ip}
                 {' '}
                 •
-                {' '}
                 {log.device}
               </span>
               {log.status === 'blocked' && log.reason && (
@@ -251,9 +259,7 @@ export const AccessLogList = ({ logs }: { logs: AccessLog[] }) => (
         ))}
       </div>
     </TitleWithDescription>
-
   </Card>
-
 );
 
 const AccessPage = () => {

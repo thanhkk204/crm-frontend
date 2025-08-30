@@ -28,7 +28,10 @@ export const RoundedLink = ({
 
   return (
     <Link
-      className={cn('hover:bg-[#00000005] inline-flex font-medium gap-2 cursor-pointer select-none text-333333 overflow-hidden truncate min-w-fit text-xs px-1 py-[2px] bg-[#00000005] border border-d6d6d6 rounded-3xl', className)}
+      className={cn(
+        'hover:bg-[#00000005] inline-flex font-medium gap-2 cursor-pointer select-none text-333333 overflow-hidden truncate min-w-fit text-xs px-1 py-[2px] bg-[#00000005] border border-d6d6d6 rounded-3xl',
+        className,
+      )}
       href={href}
       target="_blank"
       rel="noreferrer"

@@ -2,9 +2,17 @@
 import type { PayloadApolloInit } from '@/types/apollo';
 import { GRAPHQL_ENDPOINT } from '@/constants/graphql';
 import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
-import { ApolloHttpLinkInit, ApolloHttpSetContext, ApolloOnError } from './apollo-partial';
+import {
+  ApolloHttpLinkInit,
+  ApolloHttpSetContext,
+  ApolloOnError,
+} from './apollo-partial';
 
-export const apolloInitServer = ({ url = GRAPHQL_ENDPOINT, token, initHeaders }: PayloadApolloInit) => {
+export const apolloInitServer = ({
+  url = GRAPHQL_ENDPOINT,
+  token,
+  initHeaders,
+}: PayloadApolloInit) => {
   // Bước 1: Tạo link HTTP tới server GraphQL
   const httpLink = ApolloHttpLinkInit(url);
 

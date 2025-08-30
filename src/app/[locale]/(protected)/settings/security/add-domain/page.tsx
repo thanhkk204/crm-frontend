@@ -19,7 +19,8 @@ export default function AddDomainPage() {
   const [createApprovedAccessDomain] = useCreateApprovedAccessDomainMutation();
   // Function to validate domain format
   const validateDomain = (domain: string): boolean => {
-    const domainRegex = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i;
+    const domainRegex
+      = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i;
     return domainRegex.test(domain);
   };
   const formik = useFormik({
@@ -27,13 +28,21 @@ export default function AddDomainPage() {
       domain: '',
       email: '',
     },
-    validationSchema: toFormikValidationSchema(z.object({
-      domain: z.string()
-        .min(1, 'Domain is required')
-        .max(255, 'Domain must be less than 255 characters')
-        .refine(val => validateDomain(val), { message: 'Please enter a valid domain (e.g., example.com)' }),
-      email: z.string().min(1, 'Email is required').max(255, 'Email must be less than 255 characters'),
-    })),
+    validationSchema: toFormikValidationSchema(
+      z.object({
+        domain: z
+          .string()
+          .min(1, 'Domain is required')
+          .max(255, 'Domain must be less than 255 characters')
+          .refine(val => validateDomain(val), {
+            message: 'Please enter a valid domain (e.g., example.com)',
+          }),
+        email: z
+          .string()
+          .min(1, 'Email is required')
+          .max(255, 'Email must be less than 255 characters'),
+      }),
+    ),
     onSubmit: async (values) => {
       try {
         await createApprovedAccessDomain({
@@ -63,12 +72,17 @@ export default function AddDomainPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6 space-y-8">
-      <h1 className="text-2xl font-semibold text-gray-900">New Approved Access Domain</h1>
+      <h1 className="text-2xl font-semibold text-gray-900">
+        New Approved Access Domain
+      </h1>
 
       <form onSubmit={formik.handleSubmit} className="space-y-6">
         {/* Domain Input */}
         <div className="space-y-2">
-          <Label htmlFor="domain" className="text-base font-medium text-gray-900">
+          <Label
+            htmlFor="domain"
+            className="text-base font-medium text-gray-900"
+          >
             Domain
           </Label>
           <p className="text-sm text-gray-500">The name of your Domain</p>
@@ -78,7 +92,9 @@ export default function AddDomainPage() {
             name="domain"
             placeholder="yourdomain.com"
             className={`mt-1 ${
-              formik.touched.domain && !validateDomain(formik.values.domain) && formik.values.domain
+              formik.touched.domain
+              && !validateDomain(formik.values.domain)
+              && formik.values.domain
                 ? 'border-red-500 focus-visible:ring-red-500'
                 : ''
             }`}
@@ -103,13 +119,20 @@ export default function AddDomainPage() {
 
         {/* Email Verification */}
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-base font-medium text-gray-900">
+          <Label
+            htmlFor="email"
+            className="text-base font-medium text-gray-900"
+          >
             Email verification
           </Label>
-          <p className="text-sm text-gray-500">We will send you a link to verify domain ownership</p>
+          <p className="text-sm text-gray-500">
+            We will send you a link to verify domain ownership
+          </p>
           <div
             className={`flex items-stretch mt-1 rounded-md border transition-colors ${
-              emailFocused ? 'border-ring ring-2 ring-ring ring-offset-2' : 'border-input hover:border-gray-400'
+              emailFocused
+                ? 'border-ring ring-2 ring-ring ring-offset-2'
+                : 'border-input hover:border-gray-400'
             }`}
           >
             <Input

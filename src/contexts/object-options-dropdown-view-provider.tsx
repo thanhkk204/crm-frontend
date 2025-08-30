@@ -1,15 +1,20 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { View } from '@/generated/graphql';
-import type { FieldMetadataItem, FieldMetadataItemView, ObjectMetadataItem } from '@/types/graphql';
+import type {
+  FieldMetadataItem,
+  FieldMetadataItemView,
+  ObjectMetadataItem,
+} from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
 import { createContext, use, useMemo } from 'react';
 
-const ObjectOptionsDropdownViewContext = createContext<ObjectOptionsDropdownViewProviderValue>({
-  countVisibleFields: 0,
-  hiddenFields: [],
-  visibleFields: [],
-});
+const ObjectOptionsDropdownViewContext
+  = createContext<ObjectOptionsDropdownViewProviderValue>({
+    countVisibleFields: 0,
+    hiddenFields: [],
+    visibleFields: [],
+  });
 
 type ObjectOptionsDropdownViewProviderProps = {
   objectMetadataItem?: ObjectMetadataItem;
@@ -19,14 +24,24 @@ type ObjectOptionsDropdownViewProviderValue = {
   view?: View;
   countVisibleFields: number;
   recordGroupFieldMetadata?: FieldMetadataItem;
-} & Pick<ObjectOptionsDropdownViewProviderProps, 'objectMetadataItem'> & ViewObjectOption;
+} & Pick<ObjectOptionsDropdownViewProviderProps, 'objectMetadataItem'> &
+ViewObjectOption;
 
-type ViewObjectOption = { visibleFields: FieldMetadataItemView[]; hiddenFields: FieldMetadataItemView[] };
+type ViewObjectOption = {
+  visibleFields: FieldMetadataItemView[];
+  hiddenFields: FieldMetadataItemView[];
+};
 
-const ObjectOptionsDropdownViewProvider: FC<ObjectOptionsDropdownViewProviderProps> = ({ objectMetadataItem, children }) => {
-  const { visibleFields, view, hiddenFields, filterableFieldMetadataItems } = useViewFieldMetadata(objectMetadataItem);
+const ObjectOptionsDropdownViewProvider: FC<
+  ObjectOptionsDropdownViewProviderProps
+> = ({ objectMetadataItem, children }) => {
+  const { visibleFields, view, hiddenFields, filterableFieldMetadataItems }
+    = useViewFieldMetadata(objectMetadataItem);
   const recordGroupFieldMetadata = useMemo(() => {
-    return filterableFieldMetadataItems?.find(item => item?.id === view?.kanbanFieldMetadataId, []);
+    return filterableFieldMetadataItems?.find(
+      item => item?.id === view?.kanbanFieldMetadataId,
+      [],
+    );
   }, [view, filterableFieldMetadataItems]);
 
   const values = useMemo((): ObjectOptionsDropdownViewProviderValue => {
@@ -38,10 +53,21 @@ const ObjectOptionsDropdownViewProvider: FC<ObjectOptionsDropdownViewProviderPro
       countVisibleFields: visibleFields?.length ?? 0,
       recordGroupFieldMetadata,
     };
-  }, [view, objectMetadataItem, visibleFields, hiddenFields, recordGroupFieldMetadata]);
-  return (<ObjectOptionsDropdownViewContext value={values}>{children}</ObjectOptionsDropdownViewContext>);
+  }, [
+    view,
+    objectMetadataItem,
+    visibleFields,
+    hiddenFields,
+    recordGroupFieldMetadata,
+  ]);
+  return (
+    <ObjectOptionsDropdownViewContext value={values}>
+      {children}
+    </ObjectOptionsDropdownViewContext>
+  );
 };
 
-export const useObjectOptionsDropdownViewProvider = () => use(ObjectOptionsDropdownViewContext);
+export const useObjectOptionsDropdownViewProvider = () =>
+  use(ObjectOptionsDropdownViewContext);
 
 export default ObjectOptionsDropdownViewProvider;

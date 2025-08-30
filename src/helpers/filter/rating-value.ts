@@ -4,7 +4,7 @@ import { RATING_VALUES } from '@/types/record-fields/FieldMetadata';
 export const convertFieldRatingValueToNumber = (
   rating: Exclude<FieldRatingValue, null>,
 ): string => {
-  return (rating?.split('_')?.[1]) || '0';
+  return rating?.split('_')?.[1] || '0';
 };
 
 export const convertGreaterThanRatingToArrayOfRatingValues = (

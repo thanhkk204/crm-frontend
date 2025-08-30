@@ -1,4 +1,14 @@
-import { BestContactTimeEnum, ExpectedTimelineEnum, IndustryEnum, LeadCompanySizeEnum, LeadPriorityEnum, LeadSource, LeadStatusEnum, LeadTagsEnum, PreferredContactMethodEnum } from '@/generated/graphql';
+import {
+  BestContactTimeEnum,
+  ExpectedTimelineEnum,
+  IndustryEnum,
+  LeadCompanySizeEnum,
+  LeadPriorityEnum,
+  LeadSource,
+  LeadStatusEnum,
+  LeadTagsEnum,
+  PreferredContactMethodEnum,
+} from '@/generated/graphql';
 
 export const optionSourceLead = [
   { label: 'Zalo', value: LeadSource.ZALO, color: 'teal' },
@@ -10,12 +20,54 @@ export const optionSourceLead = [
 ];
 
 export const optionsStatusLead = [
-  { label: 'Mới', value: LeadStatusEnum.NEW, icon: 'CustomersIcon', color: 'text-gray-500', bg: 'bg-gray-100', variant: 'gray' },
-  { label: 'Đã liên hệ', value: LeadStatusEnum.CONTACTED, icon: 'HelphoneIcon', color: 'text-blue-500', bg: 'bg-blue-100', variant: 'blue' },
-  { label: 'Đã xác định', value: LeadStatusEnum.QUALIFIED, icon: 'IconIllustrationStar', color: 'text-green-500', bg: 'bg-green-100', variant: 'green' },
-  { label: 'Báo giá', value: LeadStatusEnum.POTENTIAL, icon: 'IconIllustrationCalendarEvent', color: 'text-yellow-500', bg: 'bg-yellow-100', variant: 'yellow' },
-  { label: 'Đàm phán', value: LeadStatusEnum.NEGOTIATING, icon: 'ReportIcon', color: 'text-orange-500', bg: 'bg-orange-100', variant: 'orange' },
-  { label: 'Đã chuyển đổi', value: LeadStatusEnum.CONVERTED, icon: 'IconIllustrationStar', color: 'text-purple-500', bg: 'bg-purple-100', variant: 'purple' },
+  {
+    label: 'Mới',
+    value: LeadStatusEnum.NEW,
+    icon: 'CustomersIcon',
+    color: 'text-gray-500',
+    bg: 'bg-gray-100',
+    variant: 'gray',
+  },
+  {
+    label: 'Đã liên hệ',
+    value: LeadStatusEnum.CONTACTED,
+    icon: 'HelphoneIcon',
+    color: 'text-blue-500',
+    bg: 'bg-blue-100',
+    variant: 'blue',
+  },
+  {
+    label: 'Đã xác định',
+    value: LeadStatusEnum.QUALIFIED,
+    icon: 'IconIllustrationStar',
+    color: 'text-green-500',
+    bg: 'bg-green-100',
+    variant: 'green',
+  },
+  {
+    label: 'Báo giá',
+    value: LeadStatusEnum.POTENTIAL,
+    icon: 'IconIllustrationCalendarEvent',
+    color: 'text-yellow-500',
+    bg: 'bg-yellow-100',
+    variant: 'yellow',
+  },
+  {
+    label: 'Đàm phán',
+    value: LeadStatusEnum.NEGOTIATING,
+    icon: 'ReportIcon',
+    color: 'text-orange-500',
+    bg: 'bg-orange-100',
+    variant: 'orange',
+  },
+  {
+    label: 'Đã chuyển đổi',
+    value: LeadStatusEnum.CONVERTED,
+    icon: 'IconIllustrationStar',
+    color: 'text-purple-500',
+    bg: 'bg-purple-100',
+    variant: 'purple',
+  },
 ];
 
 export const optionsPriorityLead = [
@@ -74,8 +126,17 @@ export const optionsIndustry = [
 export const optionsCompanySize = [
   { label: '1-10 nhân viên', value: LeadCompanySizeEnum.ONE_TO_TEN },
   { label: '11-50 nhân viên', value: LeadCompanySizeEnum.ELEVEN_TO_FIFTY },
-  { label: '51-200 nhân viên', value: LeadCompanySizeEnum.FIFTY_ONE_TO_TWO_HUNDRED },
-  { label: '201-500 nhân viên', value: LeadCompanySizeEnum.TWO_HUNDRED_ONE_TO_FIVE_HUNDRED },
-  { label: '501-1000 nhân viên', value: LeadCompanySizeEnum.FIVE_HUNDRED_ONE_TO_ONE_THOUSAND },
+  {
+    label: '51-200 nhân viên',
+    value: LeadCompanySizeEnum.FIFTY_ONE_TO_TWO_HUNDRED,
+  },
+  {
+    label: '201-500 nhân viên',
+    value: LeadCompanySizeEnum.TWO_HUNDRED_ONE_TO_FIVE_HUNDRED,
+  },
+  {
+    label: '501-1000 nhân viên',
+    value: LeadCompanySizeEnum.FIVE_HUNDRED_ONE_TO_ONE_THOUSAND,
+  },
   { label: '1000+ nhân viên', value: LeadCompanySizeEnum.ONE_THOUSAND_PLUS },
 ];

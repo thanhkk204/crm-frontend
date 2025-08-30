@@ -3,13 +3,26 @@
 import { DeleteConfirmationModal } from '@/components/modal/actions/delete-confirmation-modal';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
 import { routerPath } from '@/configs/router-path';
 import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
-import { AlertCircle, CheckCircle2, Clock, Globe, MoreVertical, Plus, Trash2 } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Globe,
+  MoreVertical,
+  Plus,
+  Trash2,
+} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -115,7 +128,10 @@ export default function WebhooksPage() {
         );
       case 'inactive':
         return (
-          <Badge variant="outline" className="text-gray-500 flex items-center gap-1">
+          <Badge
+            variant="outline"
+            className="text-gray-500 flex items-center gap-1"
+          >
             <Clock className="h-3 w-3" />
             Inactive
           </Badge>
@@ -140,7 +156,9 @@ export default function WebhooksPage() {
       {/* Webhooks Section */}
       <div className="space-y-4">
         <h2 className="text-lg font-medium text-gray-900">Webhooks</h2>
-        <p className="text-sm text-gray-500">Establish Webhook endpoints for notifications on asynchronous events.</p>
+        <p className="text-sm text-gray-500">
+          Establish Webhook endpoints for notifications on asynchronous events.
+        </p>
 
         {/* Loading State */}
         {loading && (
@@ -171,70 +189,76 @@ export default function WebhooksPage() {
             </div>
 
             {/* Webhooks List */}
-            {webhooks.length === 0
-              ? (
-                  <div className="text-center py-8">
-                    <div className="text-sm text-gray-500">No webhooks found</div>
-                  </div>
-                )
-              : (webhooks.map(webhook => (
-                  <div
-                    key={webhook.id}
-                    className="grid grid-cols-4 gap-4 py-3 px-4 border border-gray-200 rounded-md items-center hover:bg-gray-50 cursor-pointer transition-colors"
-                    onClick={() => handleWebhookClick(webhook.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        handleWebhookClick(webhook.id);
-                        e.preventDefault();
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <Globe className="h-4 w-4 text-gray-400" />
-                        <div className="text-sm font-medium text-gray-900 truncate" title={webhook.targetUrl}>
-                          {webhook.targetUrl.length > 40 ? `${webhook.targetUrl.substring(0, 40)}...` : webhook.targetUrl}
-                        </div>
-                      </div>
-                      <div className="text-xs text-gray-500 ml-6">
-                        Created
-                        {' '}
-                        {formatCreatedDate(webhook.createdAt)}
+            {webhooks.length === 0 ? (
+              <div className="text-center py-8">
+                <div className="text-sm text-gray-500">No webhooks found</div>
+              </div>
+            ) : (
+              webhooks.map(webhook => (
+                <div
+                  key={webhook.id}
+                  className="grid grid-cols-4 gap-4 py-3 px-4 border border-gray-200 rounded-md items-center hover:bg-gray-50 cursor-pointer transition-colors"
+                  onClick={() => handleWebhookClick(webhook.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      handleWebhookClick(webhook.id);
+                      e.preventDefault();
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Globe className="h-4 w-4 text-gray-400" />
+                      <div
+                        className="text-sm font-medium text-gray-900 truncate"
+                        title={webhook.targetUrl}
+                      >
+                        {webhook.targetUrl.length > 40
+                          ? `${webhook.targetUrl.substring(0, 40)}...`
+                          : webhook.targetUrl}
                       </div>
                     </div>
-                    <div className="text-sm text-gray-600">{webhook.description}</div>
-                    <div>{getStatusBadge(webhook.status)}</div>
-                    <div className="flex justify-end">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-8 w-8 p-0"
-                            onClick={e => e.stopPropagation()} // Prevent row click when clicking menu
-                          >
-                            <MoreVertical className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem
-                            className="text-red-600 focus:text-red-600"
-                            onClick={(e) => {
-                              e.stopPropagation(); // Prevent row click
-                              handleDeleteClick(webhook);
-                            }}
-                          >
-                            <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                    <div className="text-xs text-gray-500 ml-6">
+                      Created
+                      {' '}
+                      {formatCreatedDate(webhook.createdAt)}
                     </div>
                   </div>
-                ))
-                )}
+                  <div className="text-sm text-gray-600">
+                    {webhook.description}
+                  </div>
+                  <div>{getStatusBadge(webhook.status)}</div>
+                  <div className="flex justify-end">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                          onClick={e => e.stopPropagation()} // Prevent row click when clicking menu
+                        >
+                          <MoreVertical className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem
+                          className="text-red-600 focus:text-red-600"
+                          onClick={(e) => {
+                            e.stopPropagation(); // Prevent row click
+                            handleDeleteClick(webhook);
+                          }}
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         )}
 

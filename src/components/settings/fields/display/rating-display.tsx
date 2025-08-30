@@ -53,7 +53,10 @@ export const RatingDisplay = ({
 
         return (
           <div
-            className={cn('inline-flex', isActive ? 'text-666666' : 'text-[#ebebeb]')}
+            className={cn(
+              'inline-flex',
+              isActive ? 'text-666666' : 'text-[#ebebeb]',
+            )}
             key={index}
             onClick={() => handleClick(value)}
             onMouseEnter={readonly ? undefined : () => setHoveredValue(value)}

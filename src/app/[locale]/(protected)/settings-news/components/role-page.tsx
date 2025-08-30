@@ -5,7 +5,14 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import HoverItem from '@/components/ui/hover-item';
 import { columnsRolePermission } from '@/configs/columns/settings';
-import { IconDeviceDesktopAnalytics, IconDotsVertical, IconFocus, IconPlus, IconUserCog, IconUsers } from '@tabler/icons-react';
+import {
+  IconDeviceDesktopAnalytics,
+  IconDotsVertical,
+  IconFocus,
+  IconPlus,
+  IconUserCog,
+  IconUsers,
+} from '@tabler/icons-react';
 
 export type RolePermissionRow = {
   role: string;
@@ -54,52 +61,56 @@ const RolePage = () => {
       </TitleWithDescription>
 
       <div className="grid grid-cols-3 gap-6">
-        {Array.from({ length: 2 }).fill('')?.map((_, index) => {
-          const key = `${index}`;
-          return (
-            <Card key={key} className="p-6 space-y-6 relative">
-              <TitleWithDescription
-                title="Trưởng nhóm sales"
-                description="Quản lý nhóm sales với quyền hạn mở rộng"
-                classNameTitle="text-base"
-              />
+        {Array.from({ length: 2 })
+          .fill('')
+          ?.map((_, index) => {
+            const key = `${index}`;
+            return (
+              <Card key={key} className="p-6 space-y-6 relative">
+                <TitleWithDescription
+                  title="Trưởng nhóm sales"
+                  description="Quản lý nhóm sales với quyền hạn mở rộng"
+                  classNameTitle="text-base"
+                />
 
-              <div className="space-y-2">
-                <h4 className="font-medium text-sm">Quyền hạn:</h4>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="flex items-center space-x-1">
+                <div className="space-y-2">
+                  <h4 className="font-medium text-sm">Quyền hạn:</h4>
+                  <div className="grid grid-cols-2 gap-2 text-sm">
+                    <div className="flex items-center space-x-1">
+                      <IconUsers size={20} />
+                      <span>Leads: team</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <IconFocus size={20} />
+                      <span>Deals: team</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <IconUserCog size={20} />
+                      <span>Khách hàng: team</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <IconDeviceDesktopAnalytics size={20} />
+                      <span>Báo cáo: team</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-4 border-t">
+                  <div className="flex items-center space-x-2">
                     <IconUsers size={20} />
-                    <span>Leads: team</span>
+                    <span className="text-sm text-gray-600">3 người dùng</span>
                   </div>
-                  <div className="flex items-center space-x-1">
-                    <IconFocus size={20} />
-                    <span>Deals: team</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <IconUserCog size={20} />
-                    <span>Khách hàng: team</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <IconDeviceDesktopAnalytics size={20} />
-                    <span>Báo cáo: team</span>
-                  </div>
+                  <TextDescription>
+                    Cập nhật: 07:00:00 10/6/2025
+                  </TextDescription>
                 </div>
-              </div>
 
-              <div className="flex items-center justify-between pt-4 border-t">
-                <div className="flex items-center space-x-2">
-                  <IconUsers size={20} />
-                  <span className="text-sm text-gray-600">3 người dùng</span>
-                </div>
-                <TextDescription>Cập nhật: 07:00:00 10/6/2025</TextDescription>
-              </div>
-
-              <HoverItem className="absolute right-4 top-4">
-                <IconDotsVertical size={20} />
-              </HoverItem>
-            </Card>
-          );
-        })}
+                <HoverItem className="absolute right-4 top-4">
+                  <IconDotsVertical size={20} />
+                </HoverItem>
+              </Card>
+            );
+          })}
       </div>
 
       <Card className="p-6 space-y-6">

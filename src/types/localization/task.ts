@@ -16,4 +16,6 @@ export type IOptionTasks = {
   desc: string;
   key: string;
   options: IOptionTasksChild[];
-} & Pick<IconMappingProps, 'icon'> & Pick<CardUIProps, 'gradientForm' | 'gradientTo' | 'border'> & Pick<IconWapperProps, 'color'>;
+} & Pick<IconMappingProps, 'icon'> &
+Pick<CardUIProps, 'gradientForm' | 'gradientTo' | 'border'> &
+Pick<IconWapperProps, 'color'>;

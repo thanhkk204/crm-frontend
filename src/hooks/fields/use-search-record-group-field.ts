@@ -2,10 +2,12 @@ import type { IUseSearchRecordGroupFieldPayload } from '@/types/hooks';
 import { FieldMetadataType } from '@/generated/graphql';
 import { useMemo } from 'react';
 
-export const useSearchRecordGroupField = ({ input, fields = [] }: IUseSearchRecordGroupFieldPayload) => {
+export const useSearchRecordGroupField = ({
+  input,
+  fields = [],
+}: IUseSearchRecordGroupFieldPayload) => {
   const filteredRecordGroupFieldMetadataItems = useMemo(() => {
-    const searchInputLowerCase
-      = input?.toLocaleLowerCase() ?? '';
+    const searchInputLowerCase = input?.toLocaleLowerCase() ?? '';
 
     return fields.filter(
       field =>

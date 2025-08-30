@@ -7,6 +7,9 @@ export const isCompositeFieldTypeSubFieldsFilterable = (
   fieldType: FieldType,
 ): fieldType is CompositeFilterableFieldType => {
   return (
-    [FieldMetadataType.ACTOR, FieldMetadataType.FULL_NAME] satisfies CompositeFilterableFieldType[]
+    [
+      FieldMetadataType.ACTOR,
+      FieldMetadataType.FULL_NAME,
+    ] satisfies CompositeFilterableFieldType[]
   ).includes(fieldType as any);
 };

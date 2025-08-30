@@ -5,9 +5,19 @@ export type ChatbotWrapperMessageProps = {
   isRight?: boolean;
 } & PropsWithChildren;
 
-const ChatbotWrapperMessage: FC<ChatbotWrapperMessageProps> = ({ isRight, children }) => {
+const ChatbotWrapperMessage: FC<ChatbotWrapperMessageProps> = ({
+  isRight,
+  children,
+}) => {
   return (
-    <div className={cn('flex items-center', isRight ? 'justify-end' : 'justify-start')}>{children}</div>
+    <div
+      className={cn(
+        'flex items-center',
+        isRight ? 'justify-end' : 'justify-start',
+      )}
+    >
+      {children}
+    </div>
   );
 };
 

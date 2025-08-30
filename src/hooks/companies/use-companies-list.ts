@@ -25,7 +25,10 @@ export const useCompaniesList = () => {
   });
 
   // Extract companies from data and transform to dropdown options
-  const companies = data?.[objectMetadataItem?.namePlural || 'companies']?.edges?.map(edge => edge.node) || [];
+  const companies
+    = data?.[objectMetadataItem?.namePlural || 'companies']?.edges?.map(
+      edge => edge.node,
+    ) || [];
 
   const companyOptions: CompanyOption[] = companies
     .filter((company: any) => Boolean(company?.id && company?.name))

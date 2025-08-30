@@ -27,7 +27,8 @@ export default function BulkActionsAlert() {
               <span>
                 <strong>Khách hàng:</strong>
                 {' '}
-                Nhận email/SMS nhắc thanh toán với chi tiết đơn hàng và hướng dẫn thanh toán
+                Nhận email/SMS nhắc thanh toán với
+                chi tiết đơn hàng và hướng dẫn thanh toán
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -35,7 +36,8 @@ export default function BulkActionsAlert() {
               <span>
                 <strong>Người phụ trách:</strong>
                 {' '}
-                Nhận thông báo về việc gửi và liên hệ khách hàng nếu cần
+                Nhận thông báo về việc gửi và
+                liên hệ khách hàng nếu cần
               </span>
             </li>
           </ul>
@@ -44,7 +46,8 @@ export default function BulkActionsAlert() {
             <span className="font-medium">
               <strong className="text-blue-800">Lưu ý:</strong>
               {' '}
-              Trạng gửi nhắc lần này có để thông qua hệ thống khách hàng
+              Trạng gửi nhắc
+              lần này có để thông qua hệ thống khách hàng
             </span>
           </div>
         </div>

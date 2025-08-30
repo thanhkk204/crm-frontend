@@ -16,7 +16,10 @@ export const useCustomersList = () => {
   });
 
   // Extract customers from data
-  const customers = data?.[objectMetadataItem?.namePlural || 'people']?.edges?.map(edge => edge.node) || [];
+  const customers
+    = data?.[objectMetadataItem?.namePlural || 'people']?.edges?.map(
+      edge => edge.node,
+    ) || [];
 
   return {
     customers,

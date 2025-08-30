@@ -11,7 +11,7 @@ type RenderValueOptionProps<T extends boolean = false> = {
   isMulti?: boolean;
   originValue?: IGetValueSelect<T>['originValue'];
   renderValue?: (
-    item?: T extends false ? IOptionSelect : IOptionSelect[]
+    item?: T extends false ? IOptionSelect : IOptionSelect[],
   ) => ReactNode;
 };
 

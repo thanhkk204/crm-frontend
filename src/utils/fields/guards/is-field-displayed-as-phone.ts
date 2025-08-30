@@ -1,6 +1,9 @@
 // TODO: temporary - remove when 'Phone' field in 'Person' object
 import type { FieldDefinition } from '@/types/record-fields/FieldDefinition';
-import type { FieldMetadata, FieldTextMetadata } from '@/types/record-fields/FieldMetadata';
+import type {
+  FieldMetadata,
+  FieldTextMetadata,
+} from '@/types/record-fields/FieldMetadata';
 import { FieldMetadataType } from '@/generated/graphql';
 import { CoreObjectNameSingular } from '@/types/graphql';
 

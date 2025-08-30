@@ -47,13 +47,15 @@ export const useLabPublicFeatureFlags = () => {
   };
 
   return {
-    labPublicFeatureFlags: labPublicFeatureFlags.map((flag: { key: string; value: boolean }) => ({
-      ...flag,
-      value:
-        currentWorkspace?.featureFlags?.find(
-          workspaceFlag => workspaceFlag.key === String(flag.key),
-        )?.value ?? false,
-    })),
+    labPublicFeatureFlags: labPublicFeatureFlags.map(
+      (flag: { key: string; value: boolean }) => ({
+        ...flag,
+        value:
+          currentWorkspace?.featureFlags?.find(
+            workspaceFlag => workspaceFlag.key === String(flag.key),
+          )?.value ?? false,
+      }),
+    ),
     handleLabPublicFeatureFlagUpdate,
     error,
   };

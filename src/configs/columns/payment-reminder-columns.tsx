@@ -6,7 +6,9 @@ import { Button } from '@/components/shadcn-ui/button';
 import { useTranslations } from 'next-intl';
 import { FiCheck, FiEye, FiSend } from 'react-icons/fi';
 
-export const GetPaymentReminderColumns = (type: 'overdue' | 'due_soon'): Column<PaymentReminder>[] => {
+export const GetPaymentReminderColumns = (
+  type: 'overdue' | 'due_soon',
+): Column<PaymentReminder>[] => {
   const t = useTranslations();
   const columns: Column<PaymentReminder>[] = [
     {

@@ -21,12 +21,25 @@ const appearanceItemVariants = cva(
 export type AppearanceItemProps = {
   className?: string;
   isGroupHover?: boolean;
-} & VariantProps<typeof appearanceItemVariants> & PropsWithChildren;
+} & VariantProps<typeof appearanceItemVariants> &
+PropsWithChildren;
 
-const AppearanceItem: FC<AppearanceItemProps> = ({ color = 'light', className, children = 'Aa', isGroupHover }) => {
+const AppearanceItem: FC<AppearanceItemProps> = ({
+  color = 'light',
+  className,
+  children = 'Aa',
+  isGroupHover,
+}) => {
   return (
-    <div className={cn(appearanceItemVariants({ color, className }), isGroupHover ? 'group-hover:pt-5' : 'hover:pt-5')}>
-      <div className="rounded-tl-md border box-border border-r-0 border-b-0 h-full w-full pl-2 pt-2 text-xl font-normal">{children}</div>
+    <div
+      className={cn(
+        appearanceItemVariants({ color, className }),
+        isGroupHover ? 'group-hover:pt-5' : 'hover:pt-5',
+      )}
+    >
+      <div className="rounded-tl-md border box-border border-r-0 border-b-0 h-full w-full pl-2 pt-2 text-xl font-normal">
+        {children}
+      </div>
     </div>
   );
 };

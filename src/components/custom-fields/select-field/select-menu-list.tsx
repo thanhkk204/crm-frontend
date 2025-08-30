@@ -104,7 +104,7 @@ const SelectMenuList = <T extends boolean = false>({
     <Command shouldFilter={false} className="[&>:last-child]:!bg-transparent">
       {!hiddenInput && (
         <SelectInputSearch
-          placeholder={t(placeholderInput ?? 'partial.search' as any)}
+          placeholder={t(placeholderInput ?? ('partial.search' as any))}
           value={valueSearch}
           onValueChange={handleChangeValue}
           debounceMs={300}

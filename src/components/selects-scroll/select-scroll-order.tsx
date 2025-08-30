@@ -4,7 +4,11 @@ import { useFindManyOrderQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollOrder = <T extends boolean,>({ label = 'Đơn hàng', placeholder = 'Chọn đơn hàng', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollOrder = <T extends boolean>({
+  label = 'Đơn hàng',
+  placeholder = 'Chọn đơn hàng',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useFindManyOrderQuery();
   const options = useMemo(() => {
     return (data?.orders?.edges ?? [])?.map((role): IOptionSelect => {

@@ -33,7 +33,8 @@ export const fakeRoleData = [
       customers: 'Tất cả',
       reports: 'Tất cả',
     },
-    department: 'Phòng kinh doanh, Phòng Marketing, Phòng Nhân sự, Phòng Công nghệ',
+    department:
+      'Phòng kinh doanh, Phòng Marketing, Phòng Nhân sự, Phòng Công nghệ',
     team: 'Sales Team A, Sales Team B, Marketing Team',
     userCount: 2,
     lastUpdated: '10/1/2025',
@@ -207,10 +208,7 @@ const CompanyRole = () => {
         />
       </Card>
 
-      <ModalRole
-        open={isOpen}
-        onClose={onClose}
-      />
+      <ModalRole open={isOpen} onClose={onClose} />
     </div>
   );
 };

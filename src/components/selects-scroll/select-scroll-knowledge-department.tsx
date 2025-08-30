@@ -3,7 +3,7 @@ import type { SelectScrollBaseProps } from '@/types/default';
 import { optionsDepartmentKnowledge } from '@/configs/options/chatbot';
 import { SelectField } from '../custom-fields/select-field';
 
-export const SelectScrollKnowledgeDepartment = <T extends boolean,>({
+export const SelectScrollKnowledgeDepartment = <T extends boolean>({
   name = 'department',
   label = 'Phòng bạn',
   placeholder = 'Chọn phòng ban',

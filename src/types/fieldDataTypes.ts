@@ -7,8 +7,15 @@ export type PhoneRecord = {
   countryCode: string;
 };
 
-export type FieldEmailsValue = { primaryEmail?: string; additionalEmails?: string[] | null };
-export type FieldFullNameValue = { firstName?: string; lastName?: string; middleName?: string };
+export type FieldEmailsValue = {
+  primaryEmail?: string;
+  additionalEmails?: string[] | null;
+};
+export type FieldFullNameValue = {
+  firstName?: string;
+  lastName?: string;
+  middleName?: string;
+};
 export type FieldPhonesValue = {
   primaryPhoneNumber?: string;
   primaryPhoneCallingCode?: string;
@@ -39,7 +46,10 @@ export type FieldActorValue = {
   };
 };
 export type FieldRelationValue<T> = T; // Simplified for now
-export type FieldCurrencyValue = { amountMicros?: number | null; currencyCode?: string };
+export type FieldCurrencyValue = {
+  amountMicros?: number | null;
+  currencyCode?: string;
+};
 export type FieldBooleanValue = boolean;
 export type FieldDateTimeValue = string | null;
 export type FieldDateValue = string | null;

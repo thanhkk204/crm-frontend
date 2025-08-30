@@ -3,7 +3,11 @@
 import type { ChatResponseType } from '@/generated/graphql';
 import type { IOptionSelect } from '@/types/fields';
 import type { FC } from 'react';
-import { useChatWithAgentMutation, useGetAgentChatHistoryQuery, useGetChatSessionQuery } from '@/generated/graphql';
+import {
+  useChatWithAgentMutation,
+  useGetAgentChatHistoryQuery,
+  useGetChatSessionQuery,
+} from '@/generated/graphql';
 import { randomUUID } from '@/utils/clients/functions';
 import { cn } from '@/utils/cn';
 import { IconArrowUp, IconEdit } from '@tabler/icons-react';
@@ -23,17 +27,29 @@ import HoverItem from '../ui/hover-item';
 import RenderLoopChildren from '../ui/render-loop-chilren';
 
 const AIChatTab: FC = () => {
-  const [messagesMap, setMessagesMap] = useState<Map<string, ChatResponseType[]>>(() => new Map());
+  const [messagesMap, setMessagesMap] = useState<
+    Map<string, ChatResponseType[]>
+  >(() => new Map());
   const [sessionId, setSessionId] = useState('');
   const [agent, setAgent] = useState('');
   const [message, setMessage] = useState('');
   const endOfMessagesRef = useRef<HTMLDivElement>(null);
 
   const [chatWithAI, { loading }] = useChatWithAgentMutation();
-  const { data: dataHistory, loading: loadingHistory, refetch } = useGetAgentChatHistoryQuery({ skip: !agent, variables: {
-    agentId: agent,
-  } });
-  const { data } = useGetChatSessionQuery({ skip: !sessionId, variables: { sessionId, includeMessages: true } });
+  const {
+    data: dataHistory,
+    loading: loadingHistory,
+    refetch,
+  } = useGetAgentChatHistoryQuery({
+    skip: !agent,
+    variables: {
+      agentId: agent,
+    },
+  });
+  const { data } = useGetChatSessionQuery({
+    skip: !sessionId,
+    variables: { sessionId, includeMessages: true },
+  });
   const isDisabled = !message || !agent || loading;
 
   const scrollToBottom = () => {
@@ -42,14 +58,17 @@ const AIChatTab: FC = () => {
     });
   };
 
-  const handleSetMessageMap = useCallback((newMsg: ChatResponseType) => {
-    setMessagesMap((prevMap) => {
-      const newMap = new Map(prevMap);
-      const prevMsgs = newMap.get(sessionId) || [];
-      newMap.set(sessionId, [...prevMsgs, newMsg]);
-      return newMap;
-    });
-  }, [sessionId]);
+  const handleSetMessageMap = useCallback(
+    (newMsg: ChatResponseType) => {
+      setMessagesMap((prevMap) => {
+        const newMap = new Map(prevMap);
+        const prevMsgs = newMap.get(sessionId) || [];
+        newMap.set(sessionId, [...prevMsgs, newMsg]);
+        return newMap;
+      });
+    },
+    [sessionId],
+  );
 
   const handleChatWithAgent = useCallback(() => {
     if (isDisabled) {
@@ -80,14 +99,25 @@ const AIChatTab: FC = () => {
         !sessionId && refetch();
       },
     });
-  }, [isDisabled, chatWithAI, message, agent, sessionId, refetch, handleSetMessageMap]);
+  }, [
+    isDisabled,
+    chatWithAI,
+    message,
+    agent,
+    sessionId,
+    refetch,
+    handleSetMessageMap,
+  ]);
 
-  const handleCompletedLoaded = useCallback((options: IOptionSelect[]) => {
-    const agentId = (options?.[0]?.value as string) || '';
-    if (!agent && agentId) {
-      setAgent(agentId);
-    }
-  }, [agent]);
+  const handleCompletedLoaded = useCallback(
+    (options: IOptionSelect[]) => {
+      const agentId = (options?.[0]?.value as string) || '';
+      if (!agent && agentId) {
+        setAgent(agentId);
+      }
+    },
+    [agent],
+  );
 
   const handleSelectSession = useCallback((id: string) => {
     setSessionId(id);
@@ -97,13 +127,15 @@ const AIChatTab: FC = () => {
   useEffect(() => {
     if (data) {
       const session = data?.getChatSession?.id ?? '';
-      const messages = (data?.getChatSession?.messages ?? []).map((msg: any) => ({
-        messageId: msg.id,
-        content: msg.content,
-        role: msg.role,
-        processingTime: 0,
-        sessionId: session,
-      }));
+      const messages = (data?.getChatSession?.messages ?? []).map(
+        (msg: any) => ({
+          messageId: msg.id,
+          content: msg.content,
+          role: msg.role,
+          processingTime: 0,
+          sessionId: session,
+        }),
+      );
       // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
       setMessagesMap((prev) => {
         const newMap = new Map(prev);
@@ -123,7 +155,9 @@ const AIChatTab: FC = () => {
             onClick={() => handleSelectSession('')}
           >
             <IconEdit size={20} />
-            <TextTitle className="text-sm text-current font-normal">New chat</TextTitle>
+            <TextTitle className="text-sm text-current font-normal">
+              New chat
+            </TextTitle>
           </HoverItem>
           <div className="space-y-2">
             <h2 className="text-sm text-[#8f8f8f] pl-2">Chats</h2>
@@ -131,9 +165,7 @@ const AIChatTab: FC = () => {
               <RenderLoopChildren
                 skipLoadingChildren
                 loading={loadingHistory}
-                renderLoading={(
-                  <Skeleton className="h-6" />
-                )}
+                renderLoading={<Skeleton className="h-6" />}
               >
                 {dataHistory?.getAgentChatHistory?.sessions?.map((session) => {
                   const isActive = session?.id === sessionId;
@@ -141,7 +173,10 @@ const AIChatTab: FC = () => {
                     <HoverItem
                       key={session?.id}
                       active={isActive}
-                      className={cn('p-2 rounded-[10px] text-sm', isActive ? 'bg-[#0000000f]' : 'hover:bg-[#0000000a]')}
+                      className={cn(
+                        'p-2 rounded-[10px] text-sm',
+                        isActive ? 'bg-[#0000000f]' : 'hover:bg-[#0000000a]',
+                      )}
                       onClick={() => handleSelectSession(session?.id)}
                     >
                       {session?.title}

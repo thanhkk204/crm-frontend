@@ -1,8 +1,18 @@
-import type { ICheckRedirectResponse, IHandlerRefreshToken } from '@/types/middleware';
+import type {
+  ICheckRedirectResponse,
+  IHandlerRefreshToken,
+} from '@/types/middleware';
 import { X_TOKEN_REFRESHED } from '@/constants/auth';
-import { getRefreshTokenMiddleware, removeTokenMiddleware, setTokensMiddleware } from '@/helpers/middleware';
+import {
+  getRefreshTokenMiddleware,
+  removeTokenMiddleware,
+  setTokensMiddleware,
+} from '@/helpers/middleware';
 import { getRenewToken } from '@/services/server/get-renew-token';
-import { redirectHomeMiddleware, redirectLoginMiddleware } from './redirect-middleware';
+import {
+  redirectHomeMiddleware,
+  redirectLoginMiddleware,
+} from './redirect-middleware';
 
 export const checkRedirectResponseOrLogin = ({
   locale,

@@ -1,6 +1,9 @@
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { Dispatch, FC, SetStateAction } from 'react';
-import { FilterDropdownButton, FilterViewButton } from '@/components/ui/filter-dropdown';
+import {
+  FilterDropdownButton,
+  FilterViewButton,
+} from '@/components/ui/filter-dropdown';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
 import { IconPlus } from '@tabler/icons-react';
 import { Fragment, useCallback } from 'react';
@@ -11,29 +14,39 @@ export type ObjectFilterViewsProps = {
   setApplyRecordFilter?: Dispatch<SetStateAction<IApplyOneRecordFilter[]>>;
 };
 
-const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter, setApplyRecordFilter }) => {
+const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({
+  applyRecordFilter,
+  setApplyRecordFilter,
+}) => {
   const handleResetAll = useCallback(() => {
     setApplyRecordFilter?.([]);
   }, [setApplyRecordFilter]);
 
-  const handleRemoveApplyFilter = useCallback((id?: string) => {
-    setApplyRecordFilter?.(prev => prev?.filter(item => item?.id !== id));
-  }, [setApplyRecordFilter]);
+  const handleRemoveApplyFilter = useCallback(
+    (id?: string) => {
+      setApplyRecordFilter?.(prev => prev?.filter(item => item?.id !== id));
+    },
+    [setApplyRecordFilter],
+  );
 
-  const handleSortFiler = useCallback((id: string) => {
-    setApplyRecordFilter?.((prev) => {
-      const newPrev = [...prev];
-      const currentIndex = newPrev?.findIndex(item => item?.id === id);
-      if (currentIndex !== -1) {
-        const currentFilter = newPrev[currentIndex];
-        currentFilter && (newPrev[currentIndex] = {
-          ...(currentFilter || {}),
-          direction: currentFilter?.direction === 'asc' ? 'desc' : 'asc',
-        });
-      }
-      return newPrev;
-    });
-  }, [setApplyRecordFilter]);
+  const handleSortFiler = useCallback(
+    (id: string) => {
+      setApplyRecordFilter?.((prev) => {
+        const newPrev = [...prev];
+        const currentIndex = newPrev?.findIndex(item => item?.id === id);
+        if (currentIndex !== -1) {
+          const currentFilter = newPrev[currentIndex];
+          currentFilter
+          && (newPrev[currentIndex] = {
+            ...(currentFilter || {}),
+            direction: currentFilter?.direction === 'asc' ? 'desc' : 'asc',
+          });
+        }
+        return newPrev;
+      });
+    },
+    [setApplyRecordFilter],
+  );
 
   return (
     <>
@@ -45,12 +58,13 @@ const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter, setA
               const key = `filter-${index}-${field?.id}`;
               const subFieldName = item?.subFieldName;
               const isDirection = !!item?.direction;
-              const newSubFieldName = subFieldName && field
-                ? getCompositeSubFieldLabel(
-                    field?.type as any,
-                    subFieldName as any,
-                  )
-                : '';
+              const newSubFieldName
+                = subFieldName && field
+                  ? getCompositeSubFieldLabel(
+                      field?.type as any,
+                      subFieldName as any,
+                    )
+                  : '';
               const Comp = isDirection ? Fragment : FilterApplyRecordDropdown;
 
               return (
@@ -74,7 +88,8 @@ const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter, setA
                     displayValue={item?.displayValue}
                     direction={item?.direction}
                     onClose={() => handleRemoveApplyFilter(item?.id)}
-                    onClick={() => isDirection && handleSortFiler(item?.id ?? '')}
+                    onClick={() =>
+                      isDirection && handleSortFiler(item?.id ?? '')}
                   />
                 </Comp>
               );
@@ -94,14 +109,16 @@ const ObjectFilterViews: FC<ObjectFilterViewsProps> = ({ applyRecordFilter, setA
               Reset
             </FilterDropdownButton>
 
-            <FilterDropdownButton className="!rounded h-[26px] !text-[#1961ed] hover:bg-[#f5f9fd] border-[#edf2fe] text-sm" variant="outline">
+            <FilterDropdownButton
+              className="!rounded h-[26px] !text-[#1961ed] hover:bg-[#f5f9fd] border-[#edf2fe] text-sm"
+              variant="outline"
+            >
               Save as new view
             </FilterDropdownButton>
           </div>
         </div>
       )}
     </>
-
   );
 };
 

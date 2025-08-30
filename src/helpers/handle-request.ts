@@ -26,18 +26,28 @@ export async function handleRequest(BASE_URL: string = API_URL) {
         return true;
       };
 
-      nodeRes.end = function (this: ServerResponse, chunk: any): ServerResponse {
+      nodeRes.end = function (
+        this: ServerResponse,
+        chunk: any,
+      ): ServerResponse {
         if (chunk) {
           chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
         }
 
         const status = nodeRes.statusCode || 200;
         const noBodyStatus = [204, 304];
-        const body = noBodyStatus.includes(status) ? null : Buffer.concat(chunks);
+        const body = noBodyStatus.includes(status)
+          ? null
+          : Buffer.concat(chunks);
 
         const response = new Response(body, {
           status,
-          headers: Object.fromEntries(Object.entries(nodeRes.getHeaders()).map(([k, v]) => [k, String(v)])),
+          headers: Object.fromEntries(
+            Object.entries(nodeRes.getHeaders()).map(([k, v]) => [
+              k,
+              String(v),
+            ]),
+          ),
         });
 
         resolve(response);

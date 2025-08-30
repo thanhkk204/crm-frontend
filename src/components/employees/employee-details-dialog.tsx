@@ -2,10 +2,22 @@
 
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import BadgeStatus from '@/components/ui/badge-status';
-import { EmployeeLevelEnum, EmployeePositionEnum, EmployeeStatusEnum, EmploymentTypeEnum } from '@/generated/graphql';
+import {
+  EmployeeLevelEnum,
+  EmployeePositionEnum,
+  EmployeeStatusEnum,
+  EmploymentTypeEnum,
+} from '@/generated/graphql';
 import {
   IconBuilding,
   IconCalendar,
@@ -67,8 +79,10 @@ const EmployeeDetailsDialog = ({
     return null;
   }
 
-  const fullName = `${employee.firstName || ''} ${employee.lastName || ''}`.trim();
-  const displayName = fullName || employee.employeeCode || 'Nhân viên không xác định';
+  const fullName
+    = `${employee.firstName || ''} ${employee.lastName || ''}`.trim();
+  const displayName
+    = fullName || employee.employeeCode || 'Nhân viên không xác định';
 
   // Format date helper
   const formatDate = (dateString?: string) => {
@@ -77,9 +91,10 @@ const EmployeeDetailsDialog = ({
     }
 
     // Handle both ISO date string and Unix timestamp
-    const date = typeof dateString === 'string' && dateString.includes('-')
-      ? new Date(dateString)
-      : new Date(Number.parseInt(dateString));
+    const date
+      = typeof dateString === 'string' && dateString.includes('-')
+        ? new Date(dateString)
+        : new Date(Number.parseInt(dateString));
 
     return date.toLocaleDateString('vi-VN');
   };
@@ -96,7 +111,10 @@ const EmployeeDetailsDialog = ({
   };
 
   // Status mapping
-  const statusMap: Record<string, { label: string; color: 'green' | 'yellow' | 'gray' | 'red' }> = {
+  const statusMap: Record<
+    string,
+    { label: string; color: 'green' | 'yellow' | 'gray' | 'red' }
+  > = {
     [EmployeeStatusEnum.ACTIVE]: { label: 'Hoạt động', color: 'green' },
     [EmployeeStatusEnum.INACTIVE]: { label: 'Không hoạt động', color: 'red' },
     [EmployeeStatusEnum.ON_LEAVE]: { label: 'Nghỉ phép', color: 'yellow' },
@@ -142,7 +160,10 @@ const EmployeeDetailsDialog = ({
     [EmployeeLevelEnum.CEO]: 'CEO',
   };
 
-  const status = statusMap[employee.status] || { label: employee.status, color: 'gray' };
+  const status = statusMap[employee.status] || {
+    label: employee.status,
+    color: 'gray',
+  };
 
   return (
     <NonModalDialog open={open} onOpenChange={onOpenChange}>
@@ -161,9 +182,7 @@ const EmployeeDetailsDialog = ({
                 {employee.jobTitle || 'Chưa xác định chức vụ'}
               </p>
               <div className="flex items-center space-x-2 mt-2">
-                <BadgeStatus color={status.color}>
-                  {status.label}
-                </BadgeStatus>
+                <BadgeStatus color={status.color}>{status.label}</BadgeStatus>
                 <Badge variant="outline" className="text-xs">
                   {employee.employeeCode}
                 </Badge>
@@ -176,7 +195,9 @@ const EmployeeDetailsDialog = ({
           <div className="space-y-6 py-4">
             {/* Contact Information */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Thông tin liên hệ</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Thông tin liên hệ
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
@@ -184,7 +205,9 @@ const EmployeeDetailsDialog = ({
                     <IconMail size={16} className="text-gray-600" />
                   </div>
                   <div>
-                    <Label className="text-sm font-medium text-gray-500">Email</Label>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Email
+                    </Label>
                     <p className="text-sm text-gray-900">{employee.email}</p>
                   </div>
                 </div>
@@ -195,7 +218,9 @@ const EmployeeDetailsDialog = ({
                       <IconPhone size={16} className="text-gray-600" />
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-500">Số điện thoại</Label>
+                      <Label className="text-sm font-medium text-gray-500">
+                        Số điện thoại
+                      </Label>
                       <p className="text-sm text-gray-900">{employee.phone}</p>
                     </div>
                   </div>
@@ -205,19 +230,26 @@ const EmployeeDetailsDialog = ({
 
             {/* Job Information */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Thông tin công việc</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Thông tin công việc
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-500">Loại hợp đồng</Label>
+                  <Label className="text-sm font-medium text-gray-500">
+                    Loại hợp đồng
+                  </Label>
                   <p className="text-sm text-gray-900">
-                    {employmentTypeMap[employee.employmentType] || employee.employmentType}
+                    {employmentTypeMap[employee.employmentType]
+                      || employee.employmentType}
                   </p>
                 </div>
 
                 {employee.position && (
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-500">Chức vụ</Label>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Chức vụ
+                    </Label>
                     <p className="text-sm text-gray-900">
                       {positionMap[employee.position] || employee.position}
                     </p>
@@ -226,7 +258,9 @@ const EmployeeDetailsDialog = ({
 
                 {employee.level && (
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-500">Cấp bậc</Label>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Cấp bậc
+                    </Label>
                     <p className="text-sm text-gray-900">
                       {levelMap[employee.level] || employee.level}
                     </p>
@@ -235,10 +269,14 @@ const EmployeeDetailsDialog = ({
 
                 {employee.department && (
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-500">Phòng ban</Label>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Phòng ban
+                    </Label>
                     <div className="flex items-center space-x-2">
                       <IconBuilding size={16} className="text-gray-400" />
-                      <p className="text-sm text-gray-900">{employee.department.name}</p>
+                      <p className="text-sm text-gray-900">
+                        {employee.department.name}
+                      </p>
                     </div>
                   </div>
                 )}
@@ -247,7 +285,9 @@ const EmployeeDetailsDialog = ({
 
             {/* Employment Dates */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Thông tin thời gian</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Thông tin thời gian
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
@@ -255,8 +295,12 @@ const EmployeeDetailsDialog = ({
                     <IconCalendar size={16} className="text-blue-600" />
                   </div>
                   <div>
-                    <Label className="text-sm font-medium text-gray-500">Ngày vào làm</Label>
-                    <p className="text-sm font-semibold text-blue-600">{formatDate(employee.hireDate)}</p>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Ngày vào làm
+                    </Label>
+                    <p className="text-sm font-semibold text-blue-600">
+                      {formatDate(employee.hireDate)}
+                    </p>
                   </div>
                 </div>
 
@@ -266,8 +310,12 @@ const EmployeeDetailsDialog = ({
                       <IconUserCheck size={16} className="text-green-600" />
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-500">Ngày chính thức</Label>
-                      <p className="text-sm font-semibold text-green-600">{formatDate(employee.officialDate)}</p>
+                      <Label className="text-sm font-medium text-gray-500">
+                        Ngày chính thức
+                      </Label>
+                      <p className="text-sm font-semibold text-green-600">
+                        {formatDate(employee.officialDate)}
+                      </p>
                     </div>
                   </div>
                 )}
@@ -278,8 +326,12 @@ const EmployeeDetailsDialog = ({
                       <IconClock size={16} className="text-red-600" />
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-500">Ngày nghỉ việc</Label>
-                      <p className="text-sm font-semibold text-red-600">{formatDate(employee.terminationDate)}</p>
+                      <Label className="text-sm font-medium text-gray-500">
+                        Ngày nghỉ việc
+                      </Label>
+                      <p className="text-sm font-semibold text-red-600">
+                        {formatDate(employee.terminationDate)}
+                      </p>
                     </div>
                   </div>
                 )}
@@ -288,28 +340,40 @@ const EmployeeDetailsDialog = ({
 
             {/* Financial & Performance Information */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Thông tin lương & hiệu suất</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Thông tin lương & hiệu suất
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {employee.salary && (
                   <div className="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
                     <div className="p-2 bg-green-100 rounded-full">
-                      <IconCurrencyDollar size={16} className="text-green-600" />
+                      <IconCurrencyDollar
+                        size={16}
+                        className="text-green-600"
+                      />
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-500">Lương</Label>
-                      <p className="text-sm font-semibold text-green-600">{formatCurrency(employee.salary)}</p>
+                      <Label className="text-sm font-medium text-gray-500">
+                        Lương
+                      </Label>
+                      <p className="text-sm font-semibold text-green-600">
+                        {formatCurrency(employee.salary)}
+                      </p>
                     </div>
                   </div>
                 )}
 
-                {employee.performance !== null && employee.performance !== undefined && (
+                {employee.performance !== null
+                  && employee.performance !== undefined && (
                   <div className="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
                     <div className="p-2 bg-purple-100 rounded-full">
                       <IconTrendingUp size={16} className="text-purple-600" />
                     </div>
                     <div>
-                      <Label className="text-sm font-medium text-gray-500">Hiệu suất</Label>
+                      <Label className="text-sm font-medium text-gray-500">
+                        Hiệu suất
+                      </Label>
                       <p className="text-sm font-semibold text-purple-600">
                         {employee.performance}
                         %
@@ -330,7 +394,9 @@ const EmployeeDetailsDialog = ({
                     <IconFileText size={16} className="text-gray-600" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm text-gray-900 whitespace-pre-wrap">{employee.notes}</p>
+                    <p className="text-sm text-gray-900 whitespace-pre-wrap">
+                      {employee.notes}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -338,30 +404,48 @@ const EmployeeDetailsDialog = ({
 
             {/* System Information */}
             <div className="space-y-4">
-              <h3 className="text-lg font-medium text-gray-900">Thông tin hệ thống</h3>
+              <h3 className="text-lg font-medium text-gray-900">
+                Thông tin hệ thống
+              </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-500">Ngày tạo</Label>
-                  <p className="text-sm text-gray-900">{formatDate(employee.createdAt)}</p>
+                  <Label className="text-sm font-medium text-gray-500">
+                    Ngày tạo
+                  </Label>
+                  <p className="text-sm text-gray-900">
+                    {formatDate(employee.createdAt)}
+                  </p>
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-500">Cập nhật lần cuối</Label>
-                  <p className="text-sm text-gray-900">{formatDate(employee.updatedAt)}</p>
+                  <Label className="text-sm font-medium text-gray-500">
+                    Cập nhật lần cuối
+                  </Label>
+                  <p className="text-sm text-gray-900">
+                    {formatDate(employee.updatedAt)}
+                  </p>
                 </div>
 
                 {employee.workspaceMemberId && (
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-500">Workspace Member ID</Label>
-                    <p className="text-sm text-gray-900 font-mono">{employee.workspaceMemberId}</p>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Workspace Member ID
+                    </Label>
+                    <p className="text-sm text-gray-900 font-mono">
+                      {employee.workspaceMemberId}
+                    </p>
                   </div>
                 )}
 
                 {employee.roleId && (
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-gray-500">Role ID</Label>
-                    <p className="text-sm text-gray-900 font-mono">{employee.roleId}</p>
+                    <Label className="text-sm font-medium text-gray-500">
+                      Role ID
+                    </Label>
+                    <p className="text-sm text-gray-900 font-mono">
+                      {employee.roleId}
+                    </p>
                   </div>
                 )}
               </div>
@@ -373,10 +457,7 @@ const EmployeeDetailsDialog = ({
         <DialogFooter>
           <div className="flex justify-between items-center pt-4">
             <div className="flex space-x-2">
-              <Button
-                variant="outline"
-                onClick={() => onEdit?.(employee)}
-              >
+              <Button variant="outline" onClick={() => onEdit?.(employee)}>
                 <IconEdit size={16} className="mr-2" />
                 Chỉnh sửa
               </Button>

@@ -11,8 +11,12 @@ const RenderWithIcon = (option: IOptionSelect) => {
       icon={(
         <>
           {Icon && !(typeof Icon === 'string')
-            ? <Icon size={16} />
-            : <IconMapping size={16} icon={Icon} />}
+            ? (
+                <Icon size={16} />
+              )
+            : (
+                <IconMapping size={16} icon={Icon} />
+              )}
         </>
       )}
     />

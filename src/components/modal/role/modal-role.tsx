@@ -7,12 +7,17 @@ import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import WapperField from '@/components/custom-fields/wapper-field';
 import { Button } from '@/components/shadcn-ui/button';
-import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
 import { useCallback } from 'react';
 
-type ModalRoleProps = {
-
-} & IModalDefaultProps;
+type ModalRoleProps = {} & IModalDefaultProps;
 
 const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
   const handleClose = useCallback(() => {
@@ -23,9 +28,7 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            Tạo vai trò mới
-          </DialogTitle>
+          <DialogTitle>Tạo vai trò mới</DialogTitle>
         </DialogHeader>
 
         <DialogBody>
@@ -36,7 +39,11 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
                 label="Tên vai trò"
                 placeholder="Nhập tên vai trò"
               />
-              <SelectField options={[]} placeholder="Chọn trạng thái" label="Trạng thái" />
+              <SelectField
+                options={[]}
+                placeholder="Chọn trạng thái"
+                label="Trạng thái"
+              />
             </div>
 
             <TextAreaField
@@ -50,10 +57,19 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
             <div className="space-y-7">
               <WapperField label="Phòng ban áp dụng">
                 <div className="grid grid-cols-2 gap-4 mt-3">
-                  <CheckboxField name="dept-kinh-doanh" label="Phòng kinh doanh" />
-                  <CheckboxField name="dept-marketing" label="Phòng Marketing" />
+                  <CheckboxField
+                    name="dept-kinh-doanh"
+                    label="Phòng kinh doanh"
+                  />
+                  <CheckboxField
+                    name="dept-marketing"
+                    label="Phòng Marketing"
+                  />
                   <CheckboxField name="dept-nhan-su" label="Phòng Nhân sự" />
-                  <CheckboxField name="dept-cong-nghe" label="Phòng Công nghệ" />
+                  <CheckboxField
+                    name="dept-cong-nghe"
+                    label="Phòng Công nghệ"
+                  />
                 </div>
               </WapperField>
 
@@ -104,15 +120,24 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
                   <div className="grid grid-cols-2 gap-4">
                     <CheckboxField name="leads-create" label="Tạo báo cáo" />
                     <CheckboxField name="leads-edit" label="Xuất báo cáo" />
-                    <CheckboxField name="leads-delete" label="Báo cáo tùy chỉnh" />
+                    <CheckboxField
+                      name="leads-delete"
+                      label="Báo cáo tùy chỉnh"
+                    />
                   </div>
                 </WapperField>
 
                 <WapperField label="Cài đặt hệ thống" classWapper="space-y-3">
                   <SelectField options={[]} label="Quyền xem" />
                   <div className="grid grid-cols-2 gap-4">
-                    <CheckboxField name="leads-create" label="Quản lý người dùng" />
-                    <CheckboxField name="leads-edit" label=">Cài đặt hệ thống" />
+                    <CheckboxField
+                      name="leads-create"
+                      label="Quản lý người dùng"
+                    />
+                    <CheckboxField
+                      name="leads-edit"
+                      label=">Cài đặt hệ thống"
+                    />
                     <CheckboxField name="leads-delete" label="Tích hợp" />
                     <CheckboxField name="leads-delete" label="Bảo mật" />
                   </div>
@@ -126,9 +151,7 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
           <Button variant="outline" onClick={handleClose}>
             Hủy
           </Button>
-          <Button>
-            Tạo vai trò
-          </Button>
+          <Button>Tạo vai trò</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -9,9 +9,16 @@ import Tooltip from './tooltip';
 
 type CopyBoxProps = {
   text: string;
-} & PropsWithChildren & HTMLAttributes<HTMLDivElement> & Pick<TooltipsProps, 'contentProps'>;
+} & PropsWithChildren &
+HTMLAttributes<HTMLDivElement> &
+Pick<TooltipsProps, 'contentProps'>;
 
-const CopyBox: FC<CopyBoxProps> = ({ children, text, contentProps, ...props }) => {
+const CopyBox: FC<CopyBoxProps> = ({
+  children,
+  text,
+  contentProps,
+  ...props
+}) => {
   const { onClose, handleCopy, isCopy } = useCopy();
   const t = useTranslations();
 

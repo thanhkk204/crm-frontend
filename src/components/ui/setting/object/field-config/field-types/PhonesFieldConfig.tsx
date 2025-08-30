@@ -9,12 +9,17 @@ type PhonesFieldConfigProps = {
   errors: ValidationErrors;
 };
 
-export function PhonesFieldConfig({ config, setConfig }: PhonesFieldConfigProps) {
+export function PhonesFieldConfig({
+  config,
+  setConfig,
+}: PhonesFieldConfigProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
         <Label>Default Country Code</Label>
-        <p className="text-sm text-muted-foreground">Select the default country code for new phone numbers</p>
+        <p className="text-sm text-muted-foreground">
+          Select the default country code for new phone numbers
+        </p>
         <SelectScrollCountry
           selected={config.defaultCountryCode}
           name="defaultCountryCode"

@@ -10,10 +10,16 @@ type BoxDashboardLeadProps = {
   classNameWapperIcon?: string;
 };
 
-const BoxDashboardLead: FC<BoxDashboardLeadProps> = ({ title, value, classNameWapperIcon }) => {
+const BoxDashboardLead: FC<BoxDashboardLeadProps> = ({
+  title,
+  value,
+  classNameWapperIcon,
+}) => {
   return (
     <div className="flex gap-3 items-center">
-      <PaperIconWapper className={classNameWapperIcon}><User color="#DF8637" size={22} /></PaperIconWapper>
+      <PaperIconWapper className={classNameWapperIcon}>
+        <User color="#DF8637" size={22} />
+      </PaperIconWapper>
       <div>
         <h4 className="text-base text-gray-400">{title}</h4>
         <span className="font-medium">{value}</span>

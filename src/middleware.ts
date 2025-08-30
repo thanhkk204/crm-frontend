@@ -8,7 +8,10 @@ import { routing } from './libs/i18nNavigation';
 import { getLanguagePathName, removeLanguagePathName } from './utils/join-url';
 import { isTokenExpired } from './utils/server/decode-token';
 import { handlerRefreshToken } from './utils/server/handle-middleware';
-import { redirectHomeMiddleware, redirectLoginMiddleware } from './utils/server/redirect-middleware';
+import {
+  redirectHomeMiddleware,
+  redirectLoginMiddleware,
+} from './utils/server/redirect-middleware';
 
 const intlMiddleware = createMiddleware(routing);
 

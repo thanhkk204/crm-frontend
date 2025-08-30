@@ -6,7 +6,14 @@ import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import {
   useCreateProvinceMutation,
@@ -27,51 +34,61 @@ const validateProvinceSchema = z.object({
   code: z.string().min(1, 'Mã tỉnh/thành phố không được để trống'),
 });
 
-const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClose }) => {
+const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({
+  open,
+  onClose,
+}) => {
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingProvince, setEditingProvince] = useState<Province | null>(null);
   const formId = useId();
   const { showConfirmModal } = useConfirmModal();
 
   // GraphQL hooks
-  const { data: dataProvince, loading: loadingProvinces, refetch } = useFindManyProvincesQuery({
+  const {
+    data: dataProvince,
+    loading: loadingProvinces,
+    refetch,
+  } = useFindManyProvincesQuery({
     variables: { filter: {} },
   });
 
-  const [createProvince, { loading: loadingCreate }] = useCreateProvinceMutation({
-    onCompleted: () => {
-      toast.success('Thêm tỉnh/thành phố thành công');
-      setShowAddForm(false);
-      formik.resetForm();
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(`Lỗi khi thêm tỉnh/thành phố: ${error.message}`);
-    },
-  });
+  const [createProvince, { loading: loadingCreate }]
+    = useCreateProvinceMutation({
+      onCompleted: () => {
+        toast.success('Thêm tỉnh/thành phố thành công');
+        setShowAddForm(false);
+        formik.resetForm();
+        refetch();
+      },
+      onError: (error) => {
+        toast.error(`Lỗi khi thêm tỉnh/thành phố: ${error.message}`);
+      },
+    });
 
-  const [updateProvince, { loading: loadingUpdate }] = useUpdateProvinceMutation({
-    onCompleted: () => {
-      toast.success('Cập nhật tỉnh/thành phố thành công');
-      setShowAddForm(false);
-      setEditingProvince(null);
-      formik.resetForm();
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(`Lỗi khi cập nhật tỉnh/thành phố: ${error.message}`);
-    },
-  });
+  const [updateProvince, { loading: loadingUpdate }]
+    = useUpdateProvinceMutation({
+      onCompleted: () => {
+        toast.success('Cập nhật tỉnh/thành phố thành công');
+        setShowAddForm(false);
+        setEditingProvince(null);
+        formik.resetForm();
+        refetch();
+      },
+      onError: (error) => {
+        toast.error(`Lỗi khi cập nhật tỉnh/thành phố: ${error.message}`);
+      },
+    });
 
-  const [deleteProvince, { loading: loadingDelete }] = useDeleteProvinceMutation({
-    onCompleted: () => {
-      toast.success('Xóa tỉnh/thành phố thành công');
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(`Lỗi khi xóa tỉnh/thành phố: ${error.message}`);
-    },
-  });
+  const [deleteProvince, { loading: loadingDelete }]
+    = useDeleteProvinceMutation({
+      onCompleted: () => {
+        toast.success('Xóa tỉnh/thành phố thành công');
+        refetch();
+      },
+      onError: (error) => {
+        toast.error(`Lỗi khi xóa tỉnh/thành phố: ${error.message}`);
+      },
+    });
 
   const isLoading = loadingCreate || loadingDelete || loadingUpdate;
 
@@ -127,23 +144,26 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
     formik.resetForm();
   }, [onClose]);
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      title: 'Xác nhận xóa',
-      body: 'Bạn có chắc chắn muốn xóa tỉnh/thành phố này?',
-      onSubmit: (stopFetching) => {
-        deleteProvince({
-          variables: {
-            deleteProvinceId: id,
-          },
-          onCompleted: () => {
-            stopFetching();
-            refetch(); // Explicitly refetch after delete
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, deleteProvince, refetch]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        title: 'Xác nhận xóa',
+        body: 'Bạn có chắc chắn muốn xóa tỉnh/thành phố này?',
+        onSubmit: (stopFetching) => {
+          deleteProvince({
+            variables: {
+              deleteProvinceId: id,
+            },
+            onCompleted: () => {
+              stopFetching();
+              refetch(); // Explicitly refetch after delete
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, deleteProvince, refetch],
+  );
 
   const handleCancelForm = useCallback(() => {
     setShowAddForm(false);
@@ -202,7 +222,11 @@ const ModalProvinceManagement: FC<ModalProvinceManagementProps> = ({ open, onClo
         <DialogBody className="space-y-4">
           {/* Add New Button */}
           <div className="flex justify-end">
-            <Button onClick={handleAddNew} disabled={showAddForm} className="mb-3 button-blue">
+            <Button
+              onClick={handleAddNew}
+              disabled={showAddForm}
+              className="mb-3 button-blue"
+            >
               Thêm mới tỉnh/thành phố
             </Button>
           </div>

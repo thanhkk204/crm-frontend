@@ -2,7 +2,13 @@ import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 
 type DateTimeFieldConfigProps = {
   config: FieldConfig;
@@ -11,8 +17,13 @@ type DateTimeFieldConfigProps = {
   errors: ValidationErrors;
 };
 
-export function DateTimeFieldConfig({ config, setConfig }: DateTimeFieldConfigProps) {
-  const handleDisplayFormatTypeChange = (value: 'RELATIVE' | 'DEFAULT' | 'CUSTOM') => {
+export function DateTimeFieldConfig({
+  config,
+  setConfig,
+}: DateTimeFieldConfigProps) {
+  const handleDisplayFormatTypeChange = (
+    value: 'RELATIVE' | 'DEFAULT' | 'CUSTOM',
+  ) => {
     setConfig({
       ...config,
       settings: {
@@ -36,10 +47,15 @@ export function DateTimeFieldConfig({ config, setConfig }: DateTimeFieldConfigPr
     <div className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="displayFormat">Display Format</Label>
-        <p className="text-sm text-muted-foreground">Choose the format used to display date value</p>
+        <p className="text-sm text-muted-foreground">
+          Choose the format used to display date value
+        </p>
         <Select
           value={config.settings?.displayFormat || 'DEFAULT'}
-          onValueChange={value => handleDisplayFormatTypeChange(value as 'RELATIVE' | 'DEFAULT' | 'CUSTOM')}
+          onValueChange={value =>
+            handleDisplayFormatTypeChange(
+              value as 'RELATIVE' | 'DEFAULT' | 'CUSTOM',
+            )}
         >
           <SelectTrigger>
             <SelectValue />

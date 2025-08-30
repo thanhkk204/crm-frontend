@@ -48,7 +48,11 @@ export const findConfigSildeBar = <T extends ISidebarActice>({
   slidebarArray,
   newPathName,
 }: findSidebarParams<T>): T | undefined => {
-  if (!newPathName || typeof newPathName !== 'string' || !Array.isArray(slidebarArray)) {
+  if (
+    !newPathName
+    || typeof newPathName !== 'string'
+    || !Array.isArray(slidebarArray)
+  ) {
     return undefined;
   }
 

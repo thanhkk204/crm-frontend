@@ -41,7 +41,7 @@ export const absoluteUrlSchema = z.string().transform((value, ctx) => {
     });
 
     return z.NEVER;
-  // eslint-disable-next-line unused-imports/no-unused-vars
+    // eslint-disable-next-line unused-imports/no-unused-vars
   } catch (error: any) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,

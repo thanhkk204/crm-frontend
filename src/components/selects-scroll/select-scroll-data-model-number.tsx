@@ -4,7 +4,11 @@ import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithIcon from '../custom-fields/select-field/render-with-icon';
 
-const SelectScrollDataModelNumber = <T extends boolean>({ name = 'settings.type', placeholder = 'Select', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollDataModelNumber = <T extends boolean>({
+  name = 'settings.type',
+  placeholder = 'Select',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const OPTIONS = useMemo(() => {
     return NUMBER_DATA_MODEL_SELECT_OPTIONS.map(option => ({
       ...option,

@@ -65,12 +65,12 @@ const SecurityPage = () => {
           >
             <div className="flex items-center justify-between gap-5">
               <div className="flex flex-col gap-[2px]">
-                <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">Bắt buộc 2FA cho Quản lý</Label>
+                <Label className="leading-5 cursor-pointer" htmlFor="sssssw222">
+                  Bắt buộc 2FA cho Quản lý
+                </Label>
                 <TextDescription>Chỉ cho phép IP xác định</TextDescription>
               </div>
-              <SwitchField
-                name="sssssw222"
-              />
+              <SwitchField name="sssssw222" />
             </div>
 
             <div className="flex items-end gap-2">
@@ -80,11 +80,7 @@ const SecurityPage = () => {
                 value={8}
                 className="w-16 h-8 pr-1"
                 classWapper="[&>div]:flex [&>div]:gap-2 [&>div]:items-center"
-                endContent={(
-                  <TextDescription>
-                    lần, khóa trong
-                  </TextDescription>
-                )}
+                endContent={<TextDescription>lần, khóa trong</TextDescription>}
               />
 
               <InputField
@@ -92,11 +88,7 @@ const SecurityPage = () => {
                 value={8}
                 className="w-16 h-8 pr-1"
                 classWapper="[&>div]:flex [&>div]:gap-2 [&>div]:items-center"
-                endContent={(
-                  <TextDescription>
-                    phút
-                  </TextDescription>
-                )}
+                endContent={<TextDescription>phút</TextDescription>}
               />
             </div>
 
@@ -106,11 +98,9 @@ const SecurityPage = () => {
               value={8}
               className="w-16 h-8 pr-1"
               classWapper="[&>div]:flex [&>div]:gap-2 [&>div]:items-center"
-              endContent={(
-                <TextDescription>
-                  phút không hoạt động
-                </TextDescription>
-              )}
+              endContent={
+                <TextDescription>phút không hoạt động</TextDescription>
+              }
             />
           </TitleWithDescription>
         </Card>
@@ -124,32 +114,32 @@ const SecurityPage = () => {
           >
             <div className="flex items-center justify-between gap-5">
               <div className="flex flex-col gap-[2px]">
-                <Label className="leading-5 cursor-pointer" htmlFor="ss">Hạn chế IP</Label>
+                <Label className="leading-5 cursor-pointer" htmlFor="ss">
+                  Hạn chế IP
+                </Label>
                 <TextDescription>Chỉ cho phép IP xác định</TextDescription>
               </div>
-              <SwitchField
-                name="ss"
-              />
+              <SwitchField name="ss" />
             </div>
 
             <div className="flex items-center justify-between gap-5">
               <div className="flex flex-col gap-[2px]">
-                <Label className="leading-5 cursor-pointer" htmlFor="ssss">Tin cậy thiết bị</Label>
+                <Label className="leading-5 cursor-pointer" htmlFor="ssss">
+                  Tin cậy thiết bị
+                </Label>
                 <TextDescription>Ghi nhớ thiết bị đăng nhập</TextDescription>
               </div>
-              <SwitchField
-                name="ssss"
-              />
+              <SwitchField name="ssss" />
             </div>
 
             <div className="flex items-center justify-between gap-5">
               <div className="flex flex-col gap-[2px]">
-                <Label className="leading-5 cursor-pointer" htmlFor="sssssss">Mã hóa dữ liệu</Label>
+                <Label className="leading-5 cursor-pointer" htmlFor="sssssss">
+                  Mã hóa dữ liệu
+                </Label>
                 <TextDescription>Mã hóa thông tin nhạy cảm</TextDescription>
               </div>
-              <SwitchField
-                name="sssssss"
-              />
+              <SwitchField name="sssssss" />
             </div>
 
             <TextAreaField
@@ -212,19 +202,12 @@ const SecurityPage = () => {
             </div>
           </div>
         </TitleWithDescription>
-
       </Card>
 
       <div className="grid grid-cols-4 gap-3">
         {userSecurityStats.map((stat, idx) => {
           const key = `${idx}`;
-          return (
-            <StatisticsCard
-              key={key}
-              {...stat}
-              suffix=""
-            />
-          );
+          return <StatisticsCard key={key} {...stat} suffix="" />;
         })}
       </div>
     </div>

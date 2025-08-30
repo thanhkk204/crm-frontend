@@ -15,13 +15,7 @@ import { routerPath } from '@/configs/router-path';
 //   description: 'Chăm Sóc Khách hàng',
 // };
 
-const CustomersCareTicketPage = (
-//   {
-//   params,
-// }: {
-//   params: Promise<{ id: string }>;
-// }
-) => {
+const CustomersCareTicketPage = () => {
   // const { id } = use(params);
 
   return (
@@ -29,7 +23,10 @@ const CustomersCareTicketPage = (
       <Paper>
         <div className="flex items-center justify-between gap-4 mb-5">
           <div className="flex items-center gap-4">
-            <LinkLanguage href={routerPath.customerCare} className="text-primary font-bold">
+            <LinkLanguage
+              href={routerPath.customerCare}
+              className="text-primary font-bold"
+            >
               <Button variant="tertiary" size="sm" className="text-primary">
                 Quay lại Lịch sử chăm sóc khách hàng - Khách hàng 1
               </Button>
@@ -49,7 +46,11 @@ const CustomersCareTicketPage = (
             />
           </div>
         </div>
-        <ReactTableGridCustom columns={columnTableCustomersCareTicket()} data={dataFakeCustomerCareTicket as any} total={5} />
+        <ReactTableGridCustom
+          columns={columnTableCustomersCareTicket()}
+          data={dataFakeCustomerCareTicket as any}
+          total={5}
+        />
       </Paper>
     </div>
   );

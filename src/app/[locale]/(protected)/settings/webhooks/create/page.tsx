@@ -26,7 +26,12 @@ export default function CreateWebhookPage() {
 
   const [mutateCreateRecord] = useMutation(createOneRecordMutation);
 
-  const handleSubmit = async (data: { targetUrl: string; description: string; secret: string; operations: string[] }) => {
+  const handleSubmit = async (data: {
+    targetUrl: string;
+    description: string;
+    secret: string;
+    operations: string[];
+  }) => {
     setIsSubmitting(true);
 
     try {

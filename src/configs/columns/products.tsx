@@ -7,9 +7,16 @@ import ActionEdit from '@/components/table-actions/action-edit';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import ImageCustom from '@/components/ui/image-custom';
 import { SelectorWithIcon } from '@/components/ui/selector';
-import { renderFormatNumberColumns, renderSliceColumns, tableColumnAction } from './default';
+import {
+  renderFormatNumberColumns,
+  renderSliceColumns,
+  tableColumnAction,
+} from './default';
 
-export const columnTableProducts = ({ handleDelete, handleForm }: ColumnTableProduct): TColumnsTable<Product> => {
+export const columnTableProducts = ({
+  handleDelete,
+  handleForm,
+}: ColumnTableProduct): TColumnsTable<Product> => {
   return [
     { name: 'Mã sản phẩm', key: 'sku' },
     {

@@ -12,7 +12,14 @@ type AvatarProps = {
   className?: string;
 };
 
-const Avatar: FC<AvatarProps> = ({ src, name = '', placeholderColorSeed, color, limit = 2, className }) => {
+const Avatar: FC<AvatarProps> = ({
+  src,
+  name = '',
+  placeholderColorSeed,
+  color,
+  limit = 2,
+  className,
+}) => {
   return (
     <>
       {src && (

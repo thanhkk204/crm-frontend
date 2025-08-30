@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 'use client';
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
@@ -17,17 +16,18 @@ type CustomerHeaderProps = {
   onSchedule?: (customer: CustomerDisplayData) => void;
 };
 
-export default function CustomerHeader({
-  customer,
-}: CustomerHeaderProps) {
+export default function CustomerHeader({ customer }: CustomerHeaderProps) {
   const initials = generateInitials(customer.fullName);
 
   return (
     <div className="flex items-center space-x-4 mb-6 pb-6 border-b">
       {/* Avatar */}
       <div
-        className={`w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-medium ${customer.statusDisplay === 'Hoạt động' ? 'bg-green-600' : 'bg-gray-600'
-          }`}
+        className={`w-16 h-16 rounded-full flex items-center justify-center text-white text-xl font-medium ${
+          customer.statusDisplay === 'Hoạt động'
+            ? 'bg-green-600'
+            : 'bg-gray-600'
+        }`}
       >
         {initials}
       </div>
@@ -58,9 +58,7 @@ export default function CustomerHeader({
             {customer.tierDisplay || 'Chưa phân hạng'}
           </span>
           {/* Behavior badge can be styled as needed, here just show the label */}
-          <span
-            className="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600"
-          >
+          <span className="inline-flex px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600">
             {customer.behaviorDisplay}
           </span>
         </div>

@@ -1,8 +1,25 @@
-import type { FieldAddressValue, FieldCurrencyValue, FieldEmailsValue, FieldFullNameValue, FieldLinksValue, FieldPhonesValue, FieldRichTextV2Value } from '@/types/fieldDataTypes';
+import type {
+  FieldAddressValue,
+  FieldCurrencyValue,
+  FieldEmailsValue,
+  FieldFullNameValue,
+  FieldLinksValue,
+  FieldPhonesValue,
+  FieldRichTextV2Value,
+} from '@/types/fieldDataTypes';
 import type { CompositeFieldType } from '@/types/graphql';
 import type { FieldActorValue } from '@/utils/compute-optimistic-create-record-base-record-input';
 import type { SettingsFieldTypeConfig } from './settings-non-composite-field-type-configs';
-import { IconIllustrationCurrency, IconIllustrationLink, IconIllustrationMail, IconIllustrationMap, IconIllustrationPhone, IconIllustrationSetting, IconIllustrationText, IconIllustrationUser } from '@/components/icons';
+import {
+  IconIllustrationCurrency,
+  IconIllustrationLink,
+  IconIllustrationMail,
+  IconIllustrationMap,
+  IconIllustrationPhone,
+  IconIllustrationSetting,
+  IconIllustrationText,
+  IconIllustrationUser,
+} from '@/components/icons';
 import { FieldMetadataType } from '@/generated/graphql';
 import { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';

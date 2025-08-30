@@ -1,8 +1,5 @@
 'use client';
-import type {
-  IUseInvalidField,
-  IUseInvalidFieldReturn,
-} from '@/types/hooks';
+import type { IUseInvalidField, IUseInvalidFieldReturn } from '@/types/hooks';
 import type { FormikValues } from 'formik';
 import { get } from 'lodash-es';
 import { useLocale, useTranslations } from 'next-intl';

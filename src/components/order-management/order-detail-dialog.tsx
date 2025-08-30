@@ -1,8 +1,14 @@
-/* eslint-disable style/indent */
 'use client';
 
 import type { PaymentMethod } from '@/types/order';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { OrderStateEnum, useUpdateOrderMutation } from '@/generated/graphql';
 import { OrderState, PAYMENT_METHOD_LABELS } from '@/types/order';
 import { useEffect, useState } from 'react';
@@ -85,24 +91,35 @@ export default function OrderDetailModal({
   const orderDetails = {
     customerEmail: orderState?.customerEmail || '',
     customerCompany: 'ABC Corp', // This would come from real data if available
-    subtotal: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
+    subtotal: orderState
+      ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, ''))
+      : 0,
     discount: 0, // This would come from real data if available
     tax: 0, // This would come from real data if available
-    total: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
-    paymentMethod: orderState ? PAYMENT_METHOD_LABELS[orderState.paymentStatus] : '',
+    total: orderState
+      ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, ''))
+      : 0,
+    paymentMethod: orderState
+      ? PAYMENT_METHOD_LABELS[orderState.paymentStatus]
+      : '',
     isOverdue: orderState?.dueDate === 'Quá hạn',
     isVip: false, // This would come from real data if available
     tags: [], // This would come from real data if available
     remindersSent: 0, // This would come from real data if available
-    deadline: orderState?.dueDate !== 'Quá hạn' ? new Date().toISOString() : null,
+    deadline:
+      orderState?.dueDate !== 'Quá hạn' ? new Date().toISOString() : null,
     products: [
       {
         name: orderState?.product || 'Sản phẩm không xác định',
         code: 'CRM-001',
         category: 'Tư vấn',
-        unitPrice: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
+        unitPrice: orderState
+          ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, ''))
+          : 0,
         quantity: 1,
-        totalPrice: orderState ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, '')) : 0,
+        totalPrice: orderState
+          ? Number.parseFloat(orderState.totalAmount.replace(/\D/g, ''))
+          : 0,
         notes: orderState?.note || '',
       },
     ],
@@ -155,20 +172,29 @@ export default function OrderDetailModal({
 
   const getStatusColor = (status: OrderState) => {
     switch (status) {
-      case OrderState.DRAFT: return 'bg-gray-100 text-gray-800 border-gray-200';
-      case OrderState.PENDING: return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case OrderState.CONFIRMED: return 'bg-blue-100 text-blue-800 border-blue-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case OrderState.DRAFT:
+        return 'bg-gray-100 text-gray-800 border-gray-200';
+      case OrderState.PENDING:
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case OrderState.CONFIRMED:
+        return 'bg-blue-100 text-blue-800 border-blue-200';
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-200';
     }
   };
 
   const getPaymentStatusColor = (status: string) => {
     switch (status) {
-      case 'unpaid': return 'bg-red-100 text-red-800 border-red-200';
-      case 'partial': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'paid': return 'bg-green-100 text-green-800 border-green-200';
-      case 'refunded': return 'bg-orange-100 text-orange-800 border-orange-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case 'unpaid':
+        return 'bg-red-100 text-red-800 border-red-200';
+      case 'partial':
+        return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+      case 'paid':
+        return 'bg-green-100 text-green-800 border-green-200';
+      case 'refunded':
+        return 'bg-orange-100 text-orange-800 border-orange-200';
+      default:
+        return 'bg-gray-100 text-gray-800 border-gray-200';
     }
   };
 
@@ -227,10 +253,10 @@ export default function OrderDetailModal({
       setOrderState(prev =>
         prev
           ? {
-            ...prev,
-            status: statusChange.newStatus as OrderState,
-            note: statusChange.reason || prev.note || '',
-          }
+              ...prev,
+              status: statusChange.newStatus as OrderState,
+              note: statusChange.reason || prev.note || '',
+            }
           : prev,
       );
 
@@ -356,8 +382,12 @@ export default function OrderDetailModal({
         };
 
         const updates = {
-          status: refundData.amount === orderDetails.total ? 'cancelled' : order.status,
-          paymentStatus: refundData.amount === orderDetails.total ? 'refunded' : 'partial',
+          status:
+            refundData.amount === orderDetails.total
+              ? 'cancelled'
+              : order.status,
+          paymentStatus:
+            refundData.amount === orderDetails.total ? 'refunded' : 'partial',
           history: [...orderDetails.history, historyEntry],
           updatedAt: new Date().toISOString(),
         };
@@ -384,11 +414,17 @@ export default function OrderDetailModal({
     setRefundData({ amount: 0, method: 'transfer', reason: '', notes: '' });
   };
 
-  const handleStatusChangeUpdate = (field: 'newStatus' | 'reason', value: string) => {
+  const handleStatusChangeUpdate = (
+    field: 'newStatus' | 'reason',
+    value: string,
+  ) => {
     setStatusChange(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleRefundDataChange = (field: keyof typeof refundData, value: string | number) => {
+  const handleRefundDataChange = (
+    field: keyof typeof refundData,
+    value: string | number,
+  ) => {
     setRefundData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -409,7 +445,12 @@ export default function OrderDetailModal({
           />
         );
       case 'items':
-        return <OrderItemsTab orderDetails={orderDetails} formatCurrency={formatCurrency} />;
+        return (
+          <OrderItemsTab
+            orderDetails={orderDetails}
+            formatCurrency={formatCurrency}
+          />
+        );
       case 'notes':
         return (
           <OrderNotesTab
@@ -464,7 +505,9 @@ export default function OrderDetailModal({
 
           <DialogBody>
             <OrderDetailTabs activeTab={activeTab} onTabChange={setActiveTab} />
-            <div className="min-h-[400px] overflow-y-auto">{renderTabContent()}</div>
+            <div className="min-h-[400px] overflow-y-auto">
+              {renderTabContent()}
+            </div>
           </DialogBody>
 
           <DialogFooter>
@@ -473,9 +516,7 @@ export default function OrderDetailModal({
                 <Button variant="outline" onClick={() => onOpenChange(false)}>
                   Đóng
                 </Button>
-                <Button>
-                  Lưu thay đổi
-                </Button>
+                <Button>Lưu thay đổi</Button>
               </div>
             </div>
           </DialogFooter>
@@ -487,17 +528,23 @@ export default function OrderDetailModal({
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
             <div className="p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Cập nhật trạng thái</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-4">
+                Cập nhật trạng thái
+              </h3>
 
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="status-select" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="status-select"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Trạng thái mới
                   </label>
                   <select
                     id="status-select"
                     value={statusChange.newStatus}
-                    onChange={e => handleStatusChangeUpdate('newStatus', e.target.value)}
+                    onChange={e =>
+                      handleStatusChangeUpdate('newStatus', e.target.value)}
                     className="w-full border border-gray-300 rounded px-3 py-2"
                   >
                     <option value="">Chọn trạng thái</option>
@@ -510,13 +557,17 @@ export default function OrderDetailModal({
                 </div>
 
                 <div>
-                  <label htmlFor="status-reason" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="status-reason"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Lý do thay đổi
                   </label>
                   <textarea
                     id="status-reason"
                     value={statusChange.reason}
-                    onChange={e => handleStatusChangeUpdate('reason', e.target.value)}
+                    onChange={e =>
+                      handleStatusChangeUpdate('reason', e.target.value)}
                     placeholder="Nhập lý do thay đổi trạng thái..."
                     rows={3}
                     className="w-full border border-gray-300 rounded px-3 py-2"
@@ -548,11 +599,16 @@ export default function OrderDetailModal({
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999]">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
             <div className="p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Hoàn tiền/Hủy đơn</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-4">
+                Hoàn tiền/Hủy đơn
+              </h3>
 
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="refund-amount" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="refund-amount"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Số tiền hoàn (VNĐ)
                   </label>
                   <input
@@ -561,20 +617,28 @@ export default function OrderDetailModal({
                     min="0"
                     max={orderDetails.total}
                     value={refundData.amount}
-                    onChange={e => handleRefundDataChange('amount', Number.parseFloat(e.target.value) || 0)}
+                    onChange={e =>
+                      handleRefundDataChange(
+                        'amount',
+                        Number.parseFloat(e.target.value) || 0,
+                      )}
                     className="w-full border border-gray-300 rounded px-3 py-2"
                     placeholder={`Tối đa: ${formatCurrency(orderDetails.total)}`}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="refund-method" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="refund-method"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Phương thức hoàn
                   </label>
                   <select
                     id="refund-method"
                     value={refundData.method}
-                    onChange={e => handleRefundDataChange('method', e.target.value)}
+                    onChange={e =>
+                      handleRefundDataChange('method', e.target.value)}
                     className="w-full border border-gray-300 rounded px-3 py-2"
                   >
                     <option value="transfer">Chuyển khoản</option>
@@ -585,13 +649,17 @@ export default function OrderDetailModal({
                 </div>
 
                 <div>
-                  <label htmlFor="refund-reason" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label
+                    htmlFor="refund-reason"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
                     Lý do hoàn/hủy
                   </label>
                   <textarea
                     id="refund-reason"
                     value={refundData.reason}
-                    onChange={e => handleRefundDataChange('reason', e.target.value)}
+                    onChange={e =>
+                      handleRefundDataChange('reason', e.target.value)}
                     placeholder="Khách hủy, Sai hợp đồng, Chưa thanh toán..."
                     rows={3}
                     className="w-full border border-gray-300 rounded px-3 py-2"

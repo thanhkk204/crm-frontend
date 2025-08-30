@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
@@ -56,10 +55,11 @@ export default function CustomerDetailTabs({
             <Button
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
-              className={`py-2 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 transition-colors bg-transparent hover:bg-transparent shadow-none rounded-none ${isActive
-                ? 'border-blue-500 text-blue-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
+              className={`py-2 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 transition-colors bg-transparent hover:bg-transparent shadow-none rounded-none ${
+                isActive
+                  ? 'border-blue-500 text-blue-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
             >
               <tab.icon className="w-4 h-4" />
               <span>{tab.label}</span>

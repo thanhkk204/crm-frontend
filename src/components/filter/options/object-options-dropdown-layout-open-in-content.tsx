@@ -1,6 +1,14 @@
 import type { MouseEvent } from 'react';
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/shadcn-ui/dropdown-menu';
+import {
+  FilterBackButtonHeader,
+  FilterDropdownMenuItem,
+} from '@/components/ui/filter-dropdown';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
 import { useUpdateView } from '@/services/client/metadata/use-update-view';
@@ -11,9 +19,13 @@ const ObjectOptionsDropdownLayoutOpenInContent = () => {
   const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   const { view } = useObjectOptionsDropdownViewProvider();
   const { handleUpdateRecord } = useUpdateView();
-  const isSidePanel = (view?.openRecordIn as any) === ViewOpenRecordInType.SIDE_PANEL;
+  const isSidePanel
+    = (view?.openRecordIn as any) === ViewOpenRecordInType.SIDE_PANEL;
 
-  const handleUpdateLayout = (openRecordIn: keyof typeof ViewOpenRecordInType, e?: MouseEvent<HTMLDivElement, globalThis.MouseEvent>) => {
+  const handleUpdateLayout = (
+    openRecordIn: keyof typeof ViewOpenRecordInType,
+    e?: MouseEvent<HTMLDivElement, globalThis.MouseEvent>,
+  ) => {
     handleUpdateRecord(view?.id, {
       openRecordIn: openRecordIn as any,
     });
@@ -23,11 +35,17 @@ const ObjectOptionsDropdownLayoutOpenInContent = () => {
   return (
     <div>
       <DropdownMenuLabel className="p-1">
-        <FilterBackButtonHeader label="Open in" onBack={() => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT)} />
+        <FilterBackButtonHeader
+          label="Open in"
+          onBack={() => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT)}
+        />
       </DropdownMenuLabel>
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="p-1">
-        <DropdownMenuItem onClick={e => handleUpdateLayout(ViewOpenRecordInType.SIDE_PANEL, e)}>
+        <DropdownMenuItem
+          onClick={e =>
+            handleUpdateLayout(ViewOpenRecordInType.SIDE_PANEL, e)}
+        >
           <FilterDropdownMenuItem
             icon="IconLayoutSidebarRight"
             label="Side Panel"
@@ -36,7 +54,10 @@ const ObjectOptionsDropdownLayoutOpenInContent = () => {
           />
         </DropdownMenuItem>
 
-        <DropdownMenuItem onClick={e => handleUpdateLayout(ViewOpenRecordInType.RECORD_PAGE, e)}>
+        <DropdownMenuItem
+          onClick={e =>
+            handleUpdateLayout(ViewOpenRecordInType.RECORD_PAGE, e)}
+        >
           <FilterDropdownMenuItem
             icon="IconLayoutNavbar"
             label="Record Page"
@@ -45,7 +66,6 @@ const ObjectOptionsDropdownLayoutOpenInContent = () => {
           />
         </DropdownMenuItem>
       </DropdownMenuGroup>
-
     </div>
   );
 };

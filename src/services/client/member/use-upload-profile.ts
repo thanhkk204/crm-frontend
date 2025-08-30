@@ -6,21 +6,25 @@ import { useCallback } from 'react';
 export const useUploadProfile = (id?: string) => {
   const [uploadPicture, { loading: isUploading }]
     = useUploadProfilePictureMutation();
-  const { handleUpdateMember, loading: loadingMember } = useMutationMember(true);
+  const { handleUpdateMember, loading: loadingMember }
+    = useMutationMember(true);
   const loading = isUploading || loadingMember;
 
-  const handleUploadPicture = useCallback(async (file?: File) => {
-    if (isUploading) {
-      return;
-    }
-    const result = await uploadPicture({
-      variables: {
-        file,
-      },
-    });
-    const avatarUrl = result?.data?.uploadProfilePicture?.path;
-    await handleUpdateMember(id, { avatarUrl });
-  }, [handleUpdateMember, isUploading, id, uploadPicture]);
+  const handleUploadPicture = useCallback(
+    async (file?: File) => {
+      if (isUploading) {
+        return;
+      }
+      const result = await uploadPicture({
+        variables: {
+          file,
+        },
+      });
+      const avatarUrl = result?.data?.uploadProfilePicture?.path;
+      await handleUpdateMember(id, { avatarUrl });
+    },
+    [handleUpdateMember, isUploading, id, uploadPicture],
+  );
 
   return {
     handleUploadPicture,

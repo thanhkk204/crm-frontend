@@ -1,5 +1,8 @@
 import type { IGetSettingsIntegrationAll } from '@/types/settings/Integration/get-settings-integration-all';
-import type { IIntegrationItem, ISettingsIntegration } from '@/types/settings/Integration/settings-integration';
+import type {
+  IIntegrationItem,
+  ISettingsIntegration,
+} from '@/types/settings/Integration/settings-integration';
 import { dynamicPaths } from '@/configs/dynamic-paths';
 import { imagePath } from '@/configs/image-path';
 import { IntegrationDatabase } from '@/types/settings/Integration/integration-databases';
@@ -13,28 +16,40 @@ export const getSettingsIntegrationAll = ({
   key: 'all',
   title: 'All',
   integrations: [
-    airtable?.enabled && {
+    airtable?.enabled
+    && ({
       title: 'Airtable',
       images: imagePath.airtable,
       type: airtable.active ? 'Active' : 'Add',
-      href: formatReplaceKey(dynamicPaths.settingsIntegrations, IntegrationDatabase.Airtable),
+      href: formatReplaceKey(
+        dynamicPaths.settingsIntegrations,
+        IntegrationDatabase.Airtable,
+      ),
       key: IntegrationDatabase.Airtable,
-    } as IIntegrationItem,
+    } as IIntegrationItem),
 
-    postgresql?.enabled && {
+    postgresql?.enabled
+    && ({
       title: 'PostgreSQL',
       images: imagePath.postgresql,
       type: postgresql.active ? 'Active' : 'Add',
-      href: formatReplaceKey(dynamicPaths.settingsIntegrations, IntegrationDatabase.PostgreSQL),
+      href: formatReplaceKey(
+        dynamicPaths.settingsIntegrations,
+        IntegrationDatabase.PostgreSQL,
+      ),
       key: IntegrationDatabase.PostgreSQL,
-    } as IIntegrationItem,
+    } as IIntegrationItem),
 
-    stripe?.enabled && {
+    stripe?.enabled
+    && ({
       title: 'Stripe',
       images: imagePath.stripe,
       type: stripe.active ? 'Active' : 'Add',
-      href: formatReplaceKey(dynamicPaths.settingsIntegrations, IntegrationDatabase.Stripe),
+      href: formatReplaceKey(
+        dynamicPaths.settingsIntegrations,
+        IntegrationDatabase.Stripe,
+      ),
       key: IntegrationDatabase.Stripe,
-    } as IIntegrationItem,
+    } as IIntegrationItem),
   ].filter(Boolean) as IIntegrationItem[],
 });

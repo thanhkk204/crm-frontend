@@ -56,18 +56,31 @@ const colorMap = {
   },
 };
 
-const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, icon, baseColor, isHighlighted, onClick }) => {
+const StatCard: FC<StatCardProps> = ({
+  title,
+  value,
+  percentage,
+  previousValue,
+  icon,
+  baseColor,
+  isHighlighted,
+  onClick,
+}) => {
   const { bgGradient, textColor, iconColor, borderColor } = colorMap[baseColor];
-  const percentageColor = percentage && percentage > 0 ? 'text-green-500' : 'text-red-500';
+  const percentageColor
+    = percentage && percentage > 0 ? 'text-green-500' : 'text-red-500';
   const percentageSign = percentage && percentage > 0 ? '+' : '';
-  const ArrowIcon = percentage && percentage > 0 ? BsGraphUpArrow : BsGraphDownArrow;
+  const ArrowIcon
+    = percentage && percentage > 0 ? BsGraphUpArrow : BsGraphDownArrow;
 
   return (
     <div
       className={cn(
         `p-4 rounded-lg shadow-sm flex-1 transition-all duration-200 cursor-pointer hover:shadow-md bg-gradient-to-br`,
         bgGradient,
-        isHighlighted ? 'border-2 border-blue-500 shadow-lg' : `border ${borderColor} hover:border-blue-300`,
+        isHighlighted
+          ? 'border-2 border-blue-500 shadow-lg'
+          : `border ${borderColor} hover:border-blue-300`,
       )}
       onClick={onClick}
     >
@@ -80,7 +93,12 @@ const StatCard: FC<StatCardProps> = ({ title, value, percentage, previousValue, 
       </div>
       {typeof percentage === 'number' && (
         <div className="flex items-center mt-4 text-sm">
-          <span className={cn(`font-semibold flex items-center gap-1`, percentageColor)}>
+          <span
+            className={cn(
+              `font-semibold flex items-center gap-1`,
+              percentageColor,
+            )}
+          >
             <ArrowIcon size={14} />
             {percentageSign}
             {percentage}

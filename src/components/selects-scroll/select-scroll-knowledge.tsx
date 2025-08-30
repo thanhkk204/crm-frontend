@@ -4,7 +4,7 @@ import { useGetKnowledgeBasesQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-export const SelectScrollKnowledge = <T extends boolean,>({
+export const SelectScrollKnowledge = <T extends boolean>({
   name = 'knowledgeBaseIds',
   label = 'Kho kiến thức',
   placeholder = 'Chọn kho kiến thức',
@@ -13,13 +13,15 @@ export const SelectScrollKnowledge = <T extends boolean,>({
   const { data: dataKnowledgeBases } = useGetKnowledgeBasesQuery();
 
   const options = useMemo(() => {
-    return (dataKnowledgeBases?.knowledgeBases?.edges ?? [])?.map(({ node: knowled }) => {
-      return {
-        label: knowled?.name ?? '',
-        value: knowled?.id,
-        originValue: knowled,
-      };
-    });
+    return (dataKnowledgeBases?.knowledgeBases?.edges ?? [])?.map(
+      ({ node: knowled }) => {
+        return {
+          label: knowled?.name ?? '',
+          value: knowled?.id,
+          originValue: knowled,
+        };
+      },
+    );
   }, [dataKnowledgeBases]);
 
   return (

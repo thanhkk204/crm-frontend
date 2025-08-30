@@ -1,8 +1,21 @@
 'use client';
 import type { FC } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
-import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { AlertTriangle, Info } from 'lucide-react';
 import { useState } from 'react';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
@@ -13,7 +26,10 @@ type AutoAssignLeadsModalProps = {
   onClose: () => void;
 };
 
-const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }) => {
+const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({
+  isOpen,
+  onClose,
+}) => {
   const [assignmentStrategy, setAssignmentStrategy] = useState('skill');
   const [filterStatus, setFilterStatus] = useState('all');
   const [filterPriority, setFilterPriority] = useState('all');
@@ -64,25 +80,29 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                         •
                         <strong>Đội mới/cùng trình độ:</strong>
                         {' '}
-                        Chọn "Phân bổ đều"
+                        Chọn "Phân bổ
+                        đều"
                       </li>
                       <li>
                         •
                         <strong>Có chuyên gia từng lĩnh vực:</strong>
                         {' '}
-                        Chọn "Dựa trên kỹ năng"
+                        Chọn "Dựa
+                        trên kỹ năng"
                       </li>
                       <li>
                         •
                         <strong>Muốn khen thưởng người giỏi:</strong>
                         {' '}
-                        Chọn "Dựa trên hiệu suất"
+                        Chọn "Dựa
+                        trên hiệu suất"
                       </li>
                       <li>
                         •
                         <strong>Cần băng khôi lượng:</strong>
                         {' '}
-                        Chọn "Dựa trên công việc"
+                        Chọn "Dựa trên
+                        công việc"
                       </li>
                     </ul>
                   </div>
@@ -104,7 +124,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                       <span className="text-lg mr-2">🎯</span>
                       <span className="font-medium">Phân bổ đều</span>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">Phân leads đều cho tất cả nhân viên sales</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Phân leads đều cho tất cả nhân viên sales
+                    </p>
                   </div>
                 </Label>
 
@@ -122,7 +144,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                       <span className="text-lg mr-2">🎓</span>
                       <span className="font-medium">Dựa trên kỹ năng</span>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">Phân leads theo chuyên môn và kinh nghiệm</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Phân leads theo chuyên môn và kinh nghiệm
+                    </p>
                   </div>
                 </Label>
 
@@ -140,7 +164,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                       <span className="text-lg mr-2">👑</span>
                       <span className="font-medium">Dựa trên hiệu suất</span>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">Ưu tiên nhân viên có tỷ lệ chuyển đổi cao</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Ưu tiên nhân viên có tỷ lệ chuyển đổi cao
+                    </p>
                   </div>
                 </Label>
 
@@ -156,9 +182,13 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                   <div className="ml-3">
                     <div className="flex items-center">
                       <span className="text-lg mr-2">📊</span>
-                      <span className="font-medium">Dựa trên khối lượng công việc</span>
+                      <span className="font-medium">
+                        Dựa trên khối lượng công việc
+                      </span>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">Phân leads cho nhân viên có ít công việc nhất</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Phân leads cho nhân viên có ít công việc nhất
+                    </p>
                   </div>
                 </Label>
               </div>
@@ -179,8 +209,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                       {' '}
                       <strong>TẤT CẢ</strong>
                       {' '}
-                      điều kiện được chọn mới được phân công.
-                      Bỏ trống các trường không cần lọc.
+                      điều kiện
+                      được chọn mới được phân công. Bỏ trống các trường không
+                      cần lọc.
                     </p>
                   </div>
                 </div>
@@ -188,7 +219,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Trạng thái</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Trạng thái
+                  </Label>
                   <Select value={filterStatus} onValueChange={setFilterStatus}>
                     <SelectTrigger>
                       <SelectValue placeholder="Tất cả trạng thái" />
@@ -203,8 +236,13 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Độ ưu tiên</Label>
-                  <Select value={filterPriority} onValueChange={setFilterPriority}>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Độ ưu tiên
+                  </Label>
+                  <Select
+                    value={filterPriority}
+                    onValueChange={setFilterPriority}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Tất cả mức độ" />
                     </SelectTrigger>
@@ -218,7 +256,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Nguồn</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Nguồn
+                  </Label>
                   <Select value={filterSource} onValueChange={setFilterSource}>
                     <SelectTrigger>
                       <SelectValue placeholder="Tất cả nguồn" />
@@ -233,7 +273,9 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Khu vực</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Khu vực
+                  </Label>
                   <Select value={filterRegion} onValueChange={setFilterRegion}>
                     <SelectTrigger>
                       <SelectValue placeholder="Tất cả khu vực" />
@@ -262,7 +304,8 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
                   <div className="text-sm text-green-700">
                     <p className="font-medium">Quy tắc được khuyến nghị:</p>
                     <p className="text-xs mt-1">
-                      Nên bật "Chỉ phân leads chưa được phân công" và "Gửi thông báo" để đảm bảo hoạt động hiệu quả.
+                      Nên bật "Chỉ phân leads chưa được phân công" và "Gửi thông
+                      báo" để đảm bảo hoạt động hiệu quả.
                     </p>
                   </div>
                 </div>
@@ -352,11 +395,7 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({ isOpen, onClose }
           </div>
         </DialogBody>
         <DialogFooter className="flex justify-end space-x-3 pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-          >
+          <Button type="button" variant="outline" onClick={onClose}>
             Hủy
           </Button>
           <Button

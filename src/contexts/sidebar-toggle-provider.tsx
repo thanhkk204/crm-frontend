@@ -1,18 +1,9 @@
 'use client';
 import type { IValueSidebarToggle } from '@/types/cookie';
-import type {
-  FC,
-  PropsWithChildren,
-} from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { SIDEBAR_SIZE_COLLAPSED, SIDEBAR_SIZE_EXPANDED } from '@/constants/app';
 import { setCookieSidebarToggle } from '@/utils/cookie/sidebar-toggle';
-import {
-  createContext,
-  use,
-  useCallback,
-  useMemo,
-  useState,
-} from 'react';
+import { createContext, use, useCallback, useMemo, useState } from 'react';
 
 const SidebarToggle = createContext<IValueSidebarToggle>({
   handleToggle: () => {},
@@ -63,9 +54,7 @@ const SidebarToggleProvider: FC<SidebarToggleProviderProps> = ({
   //   setIsToggle(isMobile);
   // }, []);
 
-  return (
-    <SidebarToggle value={values}>{children}</SidebarToggle>
-  );
+  return <SidebarToggle value={values}>{children}</SidebarToggle>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

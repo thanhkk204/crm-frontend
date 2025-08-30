@@ -1,13 +1,29 @@
-/* eslint-disable style/multiline-ternary */
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { columnTablePerfomance } from '@/configs/columns/report';
 import { useFetchPerformanceReportLazyQuery } from '@/generated/graphql';
-import { DollarSign, Download, ShoppingCart, Target, Users } from 'lucide-react';
+import {
+  DollarSign,
+  Download,
+  ShoppingCart,
+  Target,
+  Users,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import ReactTableGridCustom from '../react-table-grid-custom';
@@ -44,7 +60,10 @@ const getDateRange = (period: string) => {
 
 // Loading skeleton component for metric cards
 const MetricCardSkeleton = () => (
-  <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm" data-testid="skeleton">
+  <Card
+    className="border-0 shadow-lg bg-white/80 backdrop-blur-sm"
+    data-testid="skeleton"
+  >
     <CardContent className="p-6">
       <div className="flex items-center justify-between">
         <div className="space-y-2 flex-1">
@@ -61,14 +80,15 @@ export default function PerformanceReportTab() {
   const [selectedPeriod, setSelectedPeriod] = useState('week');
 
   // Initialize the lazy query
-  const [fetchPerformanceReport, { data, loading }] = useFetchPerformanceReportLazyQuery({
-    fetchPolicy: 'cache-and-network',
-    errorPolicy: 'all',
-    onError: (error) => {
-      console.error('Performance report fetch error:', error);
-      toast.error('Không thể tải dữ liệu báo cáo hiệu suất');
-    },
-  });
+  const [fetchPerformanceReport, { data, loading }]
+    = useFetchPerformanceReportLazyQuery({
+      fetchPolicy: 'cache-and-network',
+      errorPolicy: 'all',
+      onError: (error) => {
+        console.error('Performance report fetch error:', error);
+        toast.error('Không thể tải dữ liệu báo cáo hiệu suất');
+      },
+    });
 
   // Fetch data when component mounts or period changes
   useEffect(() => {
@@ -92,8 +112,12 @@ export default function PerformanceReportTab() {
     <div className="p-6 space-y-8 mt-0">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">Báo cáo Hiệu suất Sales</h2>
-          <p className="text-slate-600">Đánh giá hiệu quả bán hàng của từng sales</p>
+          <h2 className="text-xl font-bold text-slate-900">
+            Báo cáo Hiệu suất Sales
+          </h2>
+          <p className="text-slate-600">
+            Đánh giá hiệu quả bán hàng của từng sales
+          </p>
         </div>
         <div className="flex items-center space-x-3">
           <Select value={selectedPeriod} onValueChange={handlePeriodChange}>
@@ -105,7 +129,10 @@ export default function PerformanceReportTab() {
               <SelectItem value="month">Tháng này</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent">
+          <Button
+            variant="outline"
+            className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent"
+          >
             <Download className="w-4 h-4 mr-2" />
             Xuất Excel
           </Button>
@@ -122,7 +149,9 @@ export default function PerformanceReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tổng Lead được giao</p>
+                  <p className="text-sm font-medium text-slate-600">
+                    Tổng Lead được giao
+                  </p>
                   <p className="text-3xl font-bold text-blue-600">
                     {performanceData?.leadAssigned || 0}
                   </p>
@@ -143,7 +172,9 @@ export default function PerformanceReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tổng đơn chốt</p>
+                  <p className="text-sm font-medium text-slate-600">
+                    Tổng đơn chốt
+                  </p>
                   <p className="text-3xl font-bold text-green-600">
                     {performanceData?.orderCount || 0}
                   </p>
@@ -164,9 +195,13 @@ export default function PerformanceReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tỷ lệ chốt TB</p>
+                  <p className="text-sm font-medium text-slate-600">
+                    Tỷ lệ chốt TB
+                  </p>
                   <p className="text-3xl font-bold text-purple-600">
-                    {performanceData?.currentConversionStatsPercentage ? `${performanceData.currentConversionStatsPercentage.toFixed(1)}%` : '0%'}
+                    {performanceData?.currentConversionStatsPercentage
+                      ? `${performanceData.currentConversionStatsPercentage.toFixed(1)}%`
+                      : '0%'}
                   </p>
                 </div>
                 <div className="p-3 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg shadow-purple-500/25">
@@ -185,9 +220,13 @@ export default function PerformanceReportTab() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
-                  <p className="text-sm font-medium text-slate-600">Tổng doanh số</p>
+                  <p className="text-sm font-medium text-slate-600">
+                    Tổng doanh số
+                  </p>
                   <p className="text-3xl font-bold text-orange-600">
-                    {performanceData?.revenue ? formatCurrency(performanceData.revenue) : '0 đ'}
+                    {performanceData?.revenue
+                      ? formatCurrency(performanceData.revenue)
+                      : '0 đ'}
                   </p>
                 </div>
                 <div className="p-3 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl shadow-lg shadow-orange-500/25">
@@ -202,8 +241,12 @@ export default function PerformanceReportTab() {
       {/* Enhanced Sales Performance Table */}
       <Card className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg font-semibold text-slate-900">Bảng hiệu suất Sales</CardTitle>
-          <p className="text-sm text-slate-600 mt-1">Chi tiết hiệu quả bán hàng của từng sales</p>
+          <CardTitle className="text-lg font-semibold text-slate-900">
+            Bảng hiệu suất Sales
+          </CardTitle>
+          <p className="text-sm text-slate-600 mt-1">
+            Chi tiết hiệu quả bán hàng của từng sales
+          </p>
         </CardHeader>
         <CardContent>
           <ReactTableGridCustom

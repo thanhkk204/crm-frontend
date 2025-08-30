@@ -1,6 +1,13 @@
 'use client';
 /* eslint-disable react/no-array-index-key */
-import { CustomersIcon, HelphoneIcon, IconIllustrationCalendarEvent, IconIllustrationMail, IconIllustrationPhone, ReportIcon } from '@/components/icons';
+import {
+  CustomersIcon,
+  HelphoneIcon,
+  IconIllustrationCalendarEvent,
+  IconIllustrationMail,
+  IconIllustrationPhone,
+  ReportIcon,
+} from '@/components/icons';
 import AiSuggestionCard from '@/components/sales-activities/ai-suggestion-card';
 import InfoCard from '@/components/sales-activities/info-card';
 import MainTabs from '@/components/sales-activities/main-tabs';
@@ -23,7 +30,7 @@ const SalesActivities = () => {
       {
         title: 'Tổng Leads',
         value: (currentData?.totalLead?.cuurentValue ?? 0)?.toString(),
-        percentage: (currentData?.totalLead?.percentChange ?? 0),
+        percentage: currentData?.totalLead?.percentChange ?? 0,
         previousValue: (currentData?.totalLead?.prevValue ?? 0)?.toString(),
         icon: <CustomersIcon size={20} />,
         baseColor: 'blue' as const,
@@ -31,15 +38,17 @@ const SalesActivities = () => {
       {
         title: 'Tỷ Lệ Chuyển Đổi',
         value: (currentData?.conversionRate?.cuurentValue ?? 0)?.toString(),
-        percentage: (currentData?.conversionRate?.percentChange ?? 0),
-        previousValue: (currentData?.conversionRate?.prevValue ?? 0)?.toString(),
+        percentage: currentData?.conversionRate?.percentChange ?? 0,
+        previousValue: (
+          currentData?.conversionRate?.prevValue ?? 0
+        )?.toString(),
         icon: <ReportIcon size={20} />,
         baseColor: 'green' as const,
       },
       {
         title: 'Gợi ý AI',
         value: (currentData?.ai?.cuurentValue ?? 0)?.toString(),
-        percentage: (currentData?.ai?.percentChange ?? 0),
+        percentage: currentData?.ai?.percentChange ?? 0,
         previousValue: (currentData?.ai?.prevValue ?? 0)?.toString(),
         icon: <HelphoneIcon size={20} />,
         baseColor: 'yellow' as const,
@@ -47,7 +56,7 @@ const SalesActivities = () => {
       {
         title: 'Tổng Giá Trị Dự Kiến',
         value: (currentData?.expectedValue?.cuurentValue ?? 0)?.toString(),
-        percentage: (currentData?.expectedValue?.percentChange ?? 0),
+        percentage: currentData?.expectedValue?.percentChange ?? 0,
         previousValue: (currentData?.expectedValue?.prevValue ?? 0)?.toString(),
         icon: <MdAttachMoney size={20} />,
         baseColor: 'purple' as const,
@@ -103,11 +112,17 @@ const SalesActivities = () => {
       } else {
         setActiveTab('leads');
         if (cardTitle === 'Tổng Leads') {
-          toast.success(`Đang hiển thị chi tiết ${cardInfo.value} leads trong Pipeline`);
+          toast.success(
+            `Đang hiển thị chi tiết ${cardInfo.value} leads trong Pipeline`,
+          );
         } else if (cardTitle === 'Tỷ Lệ Chuyển Đổi') {
-          toast.success(`Đang hiển thị chi tiết tỷ lệ chuyển đổi ${cardInfo.value}`);
+          toast.success(
+            `Đang hiển thị chi tiết tỷ lệ chuyển đổi ${cardInfo.value}`,
+          );
         } else if (cardTitle === 'Tổng Giá Trị Dự Kiến') {
-          toast.success(`Đang hiển thị chi tiết giá trị dự kiến ${cardInfo.value}`);
+          toast.success(
+            `Đang hiển thị chi tiết giá trị dự kiến ${cardInfo.value}`,
+          );
         }
       }
     }
@@ -134,7 +149,11 @@ const SalesActivities = () => {
           borderColor="border-red-100"
         >
           {highPriorityLeads.map((lead, index) => (
-            <SuggestionItem key={index} icon={<span className="text-red-500">!</span>} iconBgColor="bg-red-100">
+            <SuggestionItem
+              key={index}
+              icon={<span className="text-red-500">!</span>}
+              iconBgColor="bg-red-100"
+            >
               {lead}
             </SuggestionItem>
           ))}
@@ -146,7 +165,11 @@ const SalesActivities = () => {
           borderColor="border-green-100"
         >
           {optimalActions.map((action, index) => (
-            <SuggestionItem key={index} icon={action.icon} iconBgColor="bg-green-100">
+            <SuggestionItem
+              key={index}
+              icon={action.icon}
+              iconBgColor="bg-green-100"
+            >
               {action.text}
             </SuggestionItem>
           ))}
@@ -158,7 +181,11 @@ const SalesActivities = () => {
           borderColor="border-blue-100"
         >
           {improvementSuggestions.map((suggestion, index) => (
-            <SuggestionItem key={index} icon={suggestion.icon} iconBgColor="bg-blue-100">
+            <SuggestionItem
+              key={index}
+              icon={suggestion.icon}
+              iconBgColor="bg-blue-100"
+            >
               {suggestion.text}
             </SuggestionItem>
           ))}

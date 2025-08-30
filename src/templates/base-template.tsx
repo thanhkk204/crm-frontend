@@ -6,11 +6,13 @@ type BaseTemplateProps = {
   sidebarInit?: boolean;
 } & PropsWithChildren;
 
-export const BaseTemplate: FC<BaseTemplateProps> = ({ children, sidebarInit }) => {
+export const BaseTemplate: FC<BaseTemplateProps> = ({
+  children,
+  sidebarInit,
+}) => {
   return (
     <SidebarToggleProvider initShow={sidebarInit}>
       <ContentTemplate>{children}</ContentTemplate>
     </SidebarToggleProvider>
-
   );
 };

@@ -11,7 +11,10 @@ export const useFilterableFieldMetadataItems = (
 ) => {
   const { currentWorkspace } = useAuth();
   const { handleFindObjItemsById } = useObjectItemsProvider();
-  const objectMetadataItem = useMemo(() => handleFindObjItemsById(objectMetadataItemId), [objectMetadataItemId, handleFindObjItemsById]);
+  const objectMetadataItem = useMemo(
+    () => handleFindObjItemsById(objectMetadataItemId),
+    [objectMetadataItemId, handleFindObjItemsById],
+  );
 
   const isJsonFeatureFlagEnabled = checkIfFeatureFlagIsEnabledOnWorkspace(
     FeatureFlagKey.IS_JSON_FILTER_ENABLED,

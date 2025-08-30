@@ -11,8 +11,10 @@ export const compareButtonUIVariants = cva(
   {
     variants: {
       color: {
-        green: 'text-emerald-500 hover:text-emerald-600 hover:border-emerald-300 hover:bg-emerald-50/50 data-[active=true]:border-emerald-400 data-[active=true]:bg-emerald-100/70',
-        purple: 'text-purple-500 hover:text-purple-600 hover:border-purple-300 hover:bg-purple-50/50 data-[active=true]:border-purple-400 data-[active=true]:bg-purple-100/70',
+        green:
+          'text-emerald-500 hover:text-emerald-600 hover:border-emerald-300 hover:bg-emerald-50/50 data-[active=true]:border-emerald-400 data-[active=true]:bg-emerald-100/70',
+        purple:
+          'text-purple-500 hover:text-purple-600 hover:border-purple-300 hover:bg-purple-50/50 data-[active=true]:border-purple-400 data-[active=true]:bg-purple-100/70',
       },
     },
     defaultVariants: {
@@ -28,9 +30,23 @@ type CompareButtonProps = {
   classNameHeading?: string;
   classNameTitle?: string;
   active?: boolean;
-} & VariantProps<typeof compareButtonUIVariants> & ButtonHTMLAttributes<HTMLButtonElement> & Pick<IconWapperProps, 'icon'>;
+} & VariantProps<typeof compareButtonUIVariants> &
+ButtonHTMLAttributes<HTMLButtonElement> &
+Pick<IconWapperProps, 'icon'>;
 
-const CompareButton: FC<CompareButtonProps> = ({ color, title, desc, className, classNameIcon, classNameHeading, classNameTitle, type = 'button', active, icon, ...props }) => {
+const CompareButton: FC<CompareButtonProps> = ({
+  color,
+  title,
+  desc,
+  className,
+  classNameIcon,
+  classNameHeading,
+  classNameTitle,
+  type = 'button',
+  active,
+  icon,
+  ...props
+}) => {
   return (
     <button
       type={type}
@@ -50,9 +66,11 @@ const CompareButton: FC<CompareButtonProps> = ({ color, title, desc, className, 
       />
       <div className={cn('flex flex-col items-start', classNameHeading)}>
         {title && (
-          <span className={
-            cn('text-sm font-semibold text-current transition-colors duration-200', classNameTitle)
-          }
+          <span
+            className={cn(
+              'text-sm font-semibold text-current transition-colors duration-200',
+              classNameTitle,
+            )}
           >
             {title}
           </span>

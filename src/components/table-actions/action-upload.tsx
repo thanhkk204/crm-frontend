@@ -10,11 +10,7 @@ const ActionUpload = <T,>({
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
-    <ActionBase
-      variant="green"
-      content={content}
-      {...props}
-    >
+    <ActionBase variant="green" content={content} {...props}>
       <IconUpload onClick={() => onClick?.(values)} size={20} />
     </ActionBase>
   );

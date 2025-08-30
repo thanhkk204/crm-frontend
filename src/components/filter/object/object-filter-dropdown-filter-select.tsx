@@ -4,8 +4,14 @@ import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import SelectScrollSortDirection from '@/components/selects-scroll/select-scoll-sort-direction';
-import { DropdownMenuItem, DropdownMenuLabel } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterDropdownMenuItem, FilterWrapperScroll } from '@/components/ui/filter-dropdown';
+import {
+  DropdownMenuItem,
+  DropdownMenuLabel,
+} from '@/components/shadcn-ui/dropdown-menu';
+import {
+  FilterDropdownMenuItem,
+  FilterWrapperScroll,
+} from '@/components/ui/filter-dropdown';
 import { isCompositeField } from '@/utils/fields/is-composite-field';
 import { useMemo, useState } from 'react';
 
@@ -17,14 +23,17 @@ export type ObjectFilterDropdownFilterSelectProps = {
   onChangeSelectedDirection?: (selected: string) => void;
 };
 
-const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps> = ({ fields, handleClick, isSort, direction, onChangeSelectedDirection }) => {
+const ObjectFilterDropdownFilterSelect: FC<
+  ObjectFilterDropdownFilterSelectProps
+> = ({ fields, handleClick, isSort, direction, onChangeSelectedDirection }) => {
   const [search, setSearch] = useState('');
 
   const newFields = useMemo(() => {
     return (fields ?? []).filter(fieldMetadataItem =>
       fieldMetadataItem.label
         .toLocaleLowerCase()
-        .includes(search.toLocaleLowerCase()));
+        .includes(search.toLocaleLowerCase()),
+    );
   }, [search, fields]);
 
   return (
@@ -36,7 +45,8 @@ const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps
               className: 'rounded-none border-0 shadow-none h-7',
             }}
             selected={direction}
-            onChangeSelected={selected => onChangeSelectedDirection?.(selected as string)}
+            onChangeSelected={selected =>
+              onChangeSelectedDirection?.(selected as string)}
           />
         </DropdownMenuLabel>
       )}
@@ -54,28 +64,26 @@ const ObjectFilterDropdownFilterSelect: FC<ObjectFilterDropdownFilterSelectProps
       </DropdownMenuLabel>
 
       <FilterWrapperScroll>
-        {
-          newFields?.map((field) => {
-            const shouldShowSubMenu = isSort ? false : isCompositeField(field.type);
-            return (
-              <DropdownMenuItem
-                key={field?.id}
-                className="cursor-pointer"
-                tabIndex={-1}
-                onClick={e => handleClick?.({ field, e, shouldShowSubMenu })}
-              >
-                <FilterDropdownMenuItem
-                  icon={field?.icon as any}
-                  label={field?.label}
-                  isChevron={shouldShowSubMenu}
-
-                />
-              </DropdownMenuItem>
-            );
-          })
-        }
+        {newFields?.map((field) => {
+          const shouldShowSubMenu = isSort
+            ? false
+            : isCompositeField(field.type);
+          return (
+            <DropdownMenuItem
+              key={field?.id}
+              className="cursor-pointer"
+              tabIndex={-1}
+              onClick={e => handleClick?.({ field, e, shouldShowSubMenu })}
+            >
+              <FilterDropdownMenuItem
+                icon={field?.icon as any}
+                label={field?.label}
+                isChevron={shouldShowSubMenu}
+              />
+            </DropdownMenuItem>
+          );
+        })}
       </FilterWrapperScroll>
-
     </>
   );
 };

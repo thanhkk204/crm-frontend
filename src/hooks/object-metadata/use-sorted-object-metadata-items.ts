@@ -2,7 +2,9 @@ import type { ObjectMetadataItem } from '@/types/graphql';
 import { ORDERED_STANDARD_OBJECTS } from '@/constants/object';
 import { useMemo } from 'react';
 
-export const useSortedObjectMetadataItems = (objectMetadataItems: ObjectMetadataItem[] = []) => {
+export const useSortedObjectMetadataItems = (
+  objectMetadataItems: ObjectMetadataItem[] = [],
+) => {
   const sortedStandardObjectMetadataItems = useMemo(() => {
     return [...objectMetadataItems]
       .filter(item => ORDERED_STANDARD_OBJECTS.includes(item.nameSingular))
@@ -33,8 +35,11 @@ export const useSortedObjectMetadataItems = (objectMetadataItems: ObjectMetadata
       });
   }, [objectMetadataItems]);
 
-  return useMemo(() => [
-    ...sortedStandardObjectMetadataItems,
-    ...sortedCustomObjectMetadataItems,
-  ], [sortedStandardObjectMetadataItems, sortedCustomObjectMetadataItems]);
+  return useMemo(
+    () => [
+      ...sortedStandardObjectMetadataItems,
+      ...sortedCustomObjectMetadataItems,
+    ],
+    [sortedStandardObjectMetadataItems, sortedCustomObjectMetadataItems],
+  );
 };

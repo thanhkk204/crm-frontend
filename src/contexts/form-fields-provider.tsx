@@ -14,7 +14,11 @@ type FormFieldsProviderValues = FormFieldsProviderProps;
 
 const FormFieldsContext = createContext<FormFieldsProviderValues>({});
 
-const FormFieldsProvider = ({ formik, children, fieldMetadataItem }: FormFieldsProviderProps) => {
+const FormFieldsProvider = ({
+  formik,
+  children,
+  fieldMetadataItem,
+}: FormFieldsProviderProps) => {
   const newFieldMetadataItem = useMemo(() => {
     return getFieldDefaultValue(fieldMetadataItem, formik?.values);
   }, [fieldMetadataItem, formik?.values]);
@@ -23,7 +27,7 @@ const FormFieldsProvider = ({ formik, children, fieldMetadataItem }: FormFieldsP
     return { formik, fieldMetadataItem: newFieldMetadataItem };
   }, [formik, newFieldMetadataItem]);
 
-  return (<FormFieldsContext value={values}>{children}</FormFieldsContext>);
+  return <FormFieldsContext value={values}>{children}</FormFieldsContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

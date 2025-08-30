@@ -1,7 +1,13 @@
 import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 
 type NumberFieldConfigProps = {
   config: FieldConfig;
@@ -9,16 +15,26 @@ type NumberFieldConfigProps = {
   errors: ValidationErrors;
 };
 
-export function NumberFieldConfig({ config, setConfig, errors }: NumberFieldConfigProps) {
+export function NumberFieldConfig({
+  config,
+  setConfig,
+  errors,
+}: NumberFieldConfigProps) {
   return (
     <div className="space-y-4">
       {/* Number type selector */}
       <div className="space-y-2">
         <Label htmlFor="numberType">Number type</Label>
-        <p className="text-sm text-muted-foreground">Display as a plain number or a percentage</p>
+        <p className="text-sm text-muted-foreground">
+          Display as a plain number or a percentage
+        </p>
         <Select
           value={config.numberType || 'number'}
-          onValueChange={value => setConfig({ ...config, numberType: value as 'number' | 'percentage' })}
+          onValueChange={value =>
+            setConfig({
+              ...config,
+              numberType: value as 'number' | 'percentage',
+            })}
         >
           <SelectTrigger>
             <SelectValue />
@@ -36,9 +52,12 @@ export function NumberFieldConfig({ config, setConfig, errors }: NumberFieldConf
         <p className="text-sm text-muted-foreground">E.g. 1000 for 0 decimal</p>
         <Select
           value={config.precision?.toString() || '0'}
-          onValueChange={value => setConfig({ ...config, precision: Number.parseInt(value) })}
+          onValueChange={value =>
+            setConfig({ ...config, precision: Number.parseInt(value) })}
         >
-          <SelectTrigger className={errors.precision ? 'border-destructive' : ''}>
+          <SelectTrigger
+            className={errors.precision ? 'border-destructive' : ''}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -50,7 +69,9 @@ export function NumberFieldConfig({ config, setConfig, errors }: NumberFieldConf
             <SelectItem value="5">5</SelectItem>
           </SelectContent>
         </Select>
-        {errors.precision && <p className="text-sm text-destructive">{errors.precision}</p>}
+        {errors.precision && (
+          <p className="text-sm text-destructive">{errors.precision}</p>
+        )}
       </div>
     </div>
   );

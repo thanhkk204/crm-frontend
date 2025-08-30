@@ -52,12 +52,14 @@ export const formatCurrency = (amount: number): string => {
 
 // Generate initials from name
 export const generateInitials = (fullName?: string): string => {
-  return fullName
-    ?.split(' ')
-    .map((n: string) => n[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2) || 'N/A';
+  return (
+    fullName
+      ?.split(' ')
+      .map((n: string) => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2) || 'N/A'
+  );
 };
 
 // Format date

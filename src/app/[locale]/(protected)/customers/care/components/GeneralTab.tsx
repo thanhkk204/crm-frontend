@@ -41,7 +41,13 @@ const GeneralTab = () => {
           />
         </div>
       </div>
-      <ReactTableGridCustom columns={columnTableCustomersCare()} data={dataFakeCustomerCare as any} total={5} page={1} limit={5} />
+      <ReactTableGridCustom
+        columns={columnTableCustomersCare()}
+        data={dataFakeCustomerCare as any}
+        total={5}
+        page={1}
+        limit={5}
+      />
     </Paper>
   );
 };

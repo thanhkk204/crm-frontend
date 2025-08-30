@@ -46,42 +46,42 @@ export const useOptimizedKanban = (options: UseOptimizedKanbanOptions = {}) => {
   }, [throttleMs, maxUpdatesPerSecond]);
 
   // Optimized drag over handler với rate limiting
-  const createOptimizedDragOver = useCallback((
-    originalHandler: (event: DragEndEvent) => void,
-  ) => {
-    return throttle((event: DragEndEvent) => {
-      if (!shouldAllowUpdate()) {
-        return;
-      }
-      originalHandler(event);
-    }, throttleMs);
-  }, [shouldAllowUpdate, throttleMs]);
+  const createOptimizedDragOver = useCallback(
+    (originalHandler: (event: DragEndEvent) => void) => {
+      return throttle((event: DragEndEvent) => {
+        if (!shouldAllowUpdate()) {
+          return;
+        }
+        originalHandler(event);
+      }, throttleMs);
+    },
+    [shouldAllowUpdate, throttleMs],
+  );
 
   // Debounced drag end để tránh multiple API calls
-  const createDebouncedDragEnd = useCallback((
-    originalHandler: (event: DragEndEvent) => void,
-  ) => {
-    return debounce((event: DragEndEvent) => {
-      dragStateRef.current.isDragging = false;
-      originalHandler(event);
-    }, debounceMs);
-  }, [debounceMs]);
+  const createDebouncedDragEnd = useCallback(
+    (originalHandler: (event: DragEndEvent) => void) => {
+      return debounce((event: DragEndEvent) => {
+        dragStateRef.current.isDragging = false;
+        originalHandler(event);
+      }, debounceMs);
+    },
+    [debounceMs],
+  );
 
   // Optimized drag start
-  const createOptimizedDragStart = useCallback((
-    originalHandler: (event: any) => void,
-  ) => {
-    return (event: any) => {
-      dragStateRef.current.isDragging = true;
-      originalHandler(event);
-    };
-  }, []);
+  const createOptimizedDragStart = useCallback(
+    (originalHandler: (event: any) => void) => {
+      return (event: any) => {
+        dragStateRef.current.isDragging = true;
+        originalHandler(event);
+      };
+    },
+    [],
+  );
 
   // Memoized container data để tránh re-computation
-  const useMemoizedContainerData = useCallback(<T>(
-    data: T,
-    deps: any[],
-  ) => {
+  const useMemoizedContainerData = useCallback(<T>(data: T, deps: any[]) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks, react-hooks/exhaustive-deps
     return useMemo(() => data, deps);
   }, []);
@@ -111,12 +111,15 @@ export const useKanbanPerformance = () => {
 
   const endDragMeasurement = useCallback(() => {
     metricsRef.current.dragEndTime = performance.now();
-    const duration = metricsRef.current.dragEndTime - metricsRef.current.dragStartTime;
+    const duration
+      = metricsRef.current.dragEndTime - metricsRef.current.dragStartTime;
 
     metricsRef.current.updateCount++;
     metricsRef.current.averageUpdateTime
-      = (metricsRef.current.averageUpdateTime * (metricsRef.current.updateCount - 1) + duration)
-        / metricsRef.current.updateCount;
+      = (metricsRef.current.averageUpdateTime
+        * (metricsRef.current.updateCount - 1)
+        + duration)
+      / metricsRef.current.updateCount;
 
     // Log performance warnings
     if (duration > 100) {

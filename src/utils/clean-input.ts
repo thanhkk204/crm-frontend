@@ -9,10 +9,8 @@
  */
 export function cleanInput<T extends Record<string, any>>(obj: T): Partial<T> {
   return Object.fromEntries(
-    Object.entries(obj).filter(([_, value]) =>
-      value !== null
-      && value !== undefined
-      && value !== '',
+    Object.entries(obj).filter(
+      ([_, value]) => value !== null && value !== undefined && value !== '',
     ),
   ) as Partial<T>;
 }
@@ -22,13 +20,13 @@ export function cleanInput<T extends Record<string, any>>(obj: T): Partial<T> {
  * @param obj - The object to clean
  * @returns A new object with only meaningful values
  */
-export function cleanInputStrict<T extends Record<string, any>>(obj: T): Partial<T> {
+export function cleanInputStrict<T extends Record<string, any>>(
+  obj: T,
+): Partial<T> {
   return Object.fromEntries(
-    Object.entries(obj).filter(([_, value]) =>
-      value !== null
-      && value !== undefined
-      && value !== ''
-      && value !== 0,
+    Object.entries(obj).filter(
+      ([_, value]) =>
+        value !== null && value !== undefined && value !== '' && value !== 0,
     ),
   ) as Partial<T>;
 }
@@ -38,11 +36,12 @@ export function cleanInputStrict<T extends Record<string, any>>(obj: T): Partial
  * @param obj - The object to clean
  * @returns A new object without null/undefined values
  */
-export function cleanInputMinimal<T extends Record<string, any>>(obj: T): Partial<T> {
+export function cleanInputMinimal<T extends Record<string, any>>(
+  obj: T,
+): Partial<T> {
   return Object.fromEntries(
-    Object.entries(obj).filter(([_, value]) =>
-      value !== null
-      && value !== undefined,
+    Object.entries(obj).filter(
+      ([_, value]) => value !== null && value !== undefined,
     ),
   ) as Partial<T>;
 }
@@ -51,7 +50,9 @@ export function cleanInputMinimal<T extends Record<string, any>>(obj: T): Partia
  * Custom cleaner for organization unit input
  * Removes empty values but keeps meaningful zeros and false values
  */
-export function cleanOrganizationUnitInput<T extends Record<string, any>>(obj: T): Partial<T> {
+export function cleanOrganizationUnitInput<T extends Record<string, any>>(
+  obj: T,
+): Partial<T> {
   return Object.fromEntries(
     Object.entries(obj).filter(([key, value]) => {
       // Always keep these fields even if they're 0 or false
@@ -67,9 +68,7 @@ export function cleanOrganizationUnitInput<T extends Record<string, any>>(obj: T
       }
 
       // For other fields, remove null, undefined, and empty strings
-      return value !== null
-        && value !== undefined
-        && value !== '';
+      return value !== null && value !== undefined && value !== '';
     }),
   ) as Partial<T>;
 }
@@ -82,8 +81,8 @@ export function cleanInputWithValidation<T extends Record<string, any>>(
   requiredFields: (keyof T)[] = [],
 ): { cleanedInput: Partial<T>; missingFields: string[] } {
   const cleanedInput = cleanInput(obj);
-  const missingFields = requiredFields.filter(field =>
-    !(field in cleanedInput) || cleanedInput[field] === undefined,
+  const missingFields = requiredFields.filter(
+    field => !(field in cleanedInput) || cleanedInput[field] === undefined,
   ) as string[];
 
   return {

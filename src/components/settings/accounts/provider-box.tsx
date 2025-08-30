@@ -10,7 +10,12 @@ type ProviderBoxProps = {
   email?: string;
 } & StatusAccountsProps;
 
-const ProviderBox: FC<ProviderBoxProps> = ({ email, type, calendarChannels, messageChannels }) => {
+const ProviderBox: FC<ProviderBoxProps> = ({
+  email,
+  type,
+  calendarChannels,
+  messageChannels,
+}) => {
   const Icon = type ? ProviderIcons[type] : undefined;
   return (
     <div className="border rounded-md overflow-hidden">
@@ -20,7 +25,10 @@ const ProviderBox: FC<ProviderBoxProps> = ({ email, type, calendarChannels, mess
           <span className="text-sm font-medium text-666666">{email}</span>
         </div>
         <div className="flex items-center gap-1 pr-2">
-          <StatusAccounts calendarChannels={calendarChannels} messageChannels={messageChannels} />
+          <StatusAccounts
+            calendarChannels={calendarChannels}
+            messageChannels={messageChannels}
+          />
           <HoverItem className="w-fit p-1 !rounded-md">
             <IconDotsVertical size={15} />
           </HoverItem>

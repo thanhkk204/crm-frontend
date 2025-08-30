@@ -1,6 +1,11 @@
 'use client';
 import TitleWithDescription from '@/components/design/title-with-description';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/shadcn-ui/tabs';
 import { useActiveTabProvider } from '@/contexts/active-tab-provider';
 import ChatbotSetupPage from './components/chatbot-setup-page';
 import CompanyPage from './components/company-page';

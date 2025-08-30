@@ -7,9 +7,7 @@ import type {
 
 // Extract the KPI node type from the GraphQL query response
 export type KpiNode = NonNullable<
-  NonNullable<
-    NonNullable<GetListKpisQuery['kpis']>['edges']
-  >[number]
+  NonNullable<NonNullable<GetListKpisQuery['kpis']>['edges']>[number]
 >['node'];
 
 // Transformed KPI data structure for UI components

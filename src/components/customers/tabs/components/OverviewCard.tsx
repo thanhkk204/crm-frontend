@@ -31,7 +31,9 @@ export const OverviewCard = ({
             {suffix && <span className="text-sm ml-1">{suffix}</span>}
           </p>
           <div className="flex items-center mt-1 text-xs">
-            <TrendingUp className={`w-3 h-3 mr-1 ${isPositive ? 'text-green-500' : 'text-red-500'}`} />
+            <TrendingUp
+              className={`w-3 h-3 mr-1 ${isPositive ? 'text-green-500' : 'text-red-500'}`}
+            />
             <span className={changeColor}>
               {changePrefix}
               {percentageChange}

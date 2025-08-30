@@ -5,7 +5,13 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { routerPath } from '@/configs/router-path';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql';
@@ -102,7 +108,9 @@ export default function ApisPage() {
     const now = new Date();
 
     // Check if it's far in the future (more than 50 years from now) - treat as "Never"
-    const fiftyYearsFromNow = new Date(now.getTime() + 50 * 365 * 24 * 60 * 60 * 1000);
+    const fiftyYearsFromNow = new Date(
+      now.getTime() + 50 * 365 * 24 * 60 * 60 * 1000,
+    );
     if (expirationDate > fiftyYearsFromNow) {
       return 'Never';
     }
@@ -121,7 +129,9 @@ export default function ApisPage() {
       {/* Playground Section */}
       <div className="space-y-4">
         <h2 className="text-lg font-medium text-gray-900">Playground</h2>
-        <p className="text-sm text-gray-500">Try your REST or GraphQL API playgrounds.</p>
+        <p className="text-sm text-gray-500">
+          Try your REST or GraphQL API playgrounds.
+        </p>
 
         {/* Playground Visual */}
         <Card className="border border-gray-200 bg-gradient-to-br from-slate-50 to-blue-50">
@@ -131,7 +141,9 @@ export default function ApisPage() {
                 <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                 <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
                 <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-                <span className="text-xs text-gray-500 ml-2">API Playground</span>
+                <span className="text-xs text-gray-500 ml-2">
+                  API Playground
+                </span>
               </div>
               <Button size="sm" className="bg-blue-500 hover:bg-blue-600">
                 <FaPlay className="h-3 w-3 mr-1" />
@@ -143,7 +155,9 @@ export default function ApisPage() {
               {/* Code Editor Mock */}
               <div className="bg-slate-800 rounded-lg p-4 text-sm font-mono">
                 <div className="text-green-400">GET</div>
-                <div className="text-blue-300">https://api.twenty.com/rest/companies</div>
+                <div className="text-blue-300">
+                  https://api.twenty.com/rest/companies
+                </div>
                 <div className="text-gray-400 mt-2">
                   <div>{'{'}</div>
                   <div className="ml-2">"method": "GET",</div>
@@ -161,7 +175,9 @@ export default function ApisPage() {
               <div className="bg-white border rounded-lg p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
-                  <span className="text-sm text-gray-600">Find Many companies</span>
+                  <span className="text-sm text-gray-600">
+                    Find Many companies
+                  </span>
                 </div>
                 <div className="text-xs text-gray-500">
                   <div>Status: 200 OK</div>
@@ -175,8 +191,14 @@ export default function ApisPage() {
         {/* API Testing Controls */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-gray-700">API Key *</Label>
-            <Input placeholder="Enter your API key" value={apiKey} onChange={e => setApiKey(e.target.value)} />
+            <Label className="text-sm font-medium text-gray-700">
+              API Key *
+            </Label>
+            <Input
+              placeholder="Enter your API key"
+              value={apiKey}
+              onChange={e => setApiKey(e.target.value)}
+            />
           </div>
 
           <div className="space-y-2">
@@ -205,7 +227,10 @@ export default function ApisPage() {
             </Select>
           </div>
 
-          <Button onClick={handleLaunch} className="bg-blue-600 hover:bg-blue-700">
+          <Button
+            onClick={handleLaunch}
+            className="bg-blue-600 hover:bg-blue-700"
+          >
             Launch
           </Button>
         </div>
@@ -214,7 +239,9 @@ export default function ApisPage() {
       {/* API Keys Section */}
       <div className="space-y-4">
         <h2 className="text-lg font-medium text-gray-900">API keys</h2>
-        <p className="text-sm text-gray-500">Active API keys created by you or your team.</p>
+        <p className="text-sm text-gray-500">
+          Active API keys created by you or your team.
+        </p>
 
         {/* API Keys Table */}
         <div className="space-y-2">
@@ -245,46 +272,52 @@ export default function ApisPage() {
           {!loading && !error && data?.apiKeys && apiKeys.length === 0 && (
             <div className="text-center py-8">
               <div className="text-gray-500">No active API keys found</div>
-              <p className="text-sm text-gray-400 mt-1">Create your first API key to get started</p>
+              <p className="text-sm text-gray-400 mt-1">
+                Create your first API key to get started
+              </p>
             </div>
           )}
 
           {/* API Keys List */}
-          {!loading && !error && apiKeys.map((key: ApiKey) => (
-            <div
-              key={key.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => handleApiKeyClick(key.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleApiKeyClick(key.id);
-                }
-              }}
-              className="grid grid-cols-2 gap-4 py-3 px-4 border border-gray-200 rounded-md items-center cursor-pointer hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <div>
-                <div className="text-sm font-medium text-gray-900">{key.name}</div>
-                <div className="text-xs text-gray-500">
-                  Created
-                  {' '}
-                  {formatCreatedDate(key.createdAt)}
+          {!loading
+            && !error
+            && apiKeys.map((key: ApiKey) => (
+              <div
+                key={key.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => handleApiKeyClick(key.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleApiKeyClick(key.id);
+                  }
+                }}
+                className="grid grid-cols-2 gap-4 py-3 px-4 border border-gray-200 rounded-md items-center cursor-pointer hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <div>
+                  <div className="text-sm font-medium text-gray-900">
+                    {key.name}
+                  </div>
+                  <div className="text-xs text-gray-500">
+                    Created
+                    {' '}
+                    {formatCreatedDate(key.createdAt)}
+                  </div>
+                </div>
+                <div className="text-sm text-gray-600">
+                  {formatExpiration(key.expiresAt) === 'Never'
+                    ? (
+                        <Badge variant="outline" className="text-gray-500">
+                          Never
+                        </Badge>
+                      )
+                    : (
+                        <span>{formatExpiration(key.expiresAt)}</span>
+                      )}
                 </div>
               </div>
-              <div className="text-sm text-gray-600">
-                {formatExpiration(key.expiresAt) === 'Never'
-                  ? (
-                      <Badge variant="outline" className="text-gray-500">
-                        Never
-                      </Badge>
-                    )
-                  : (
-                      <span>{formatExpiration(key.expiresAt)}</span>
-                    )}
-              </div>
-            </div>
-          ))}
+            ))}
         </div>
 
         {/* Create API Key Button */}
@@ -297,7 +330,6 @@ export default function ApisPage() {
           Create API key
         </Button>
       </div>
-
     </div>
   );
 }

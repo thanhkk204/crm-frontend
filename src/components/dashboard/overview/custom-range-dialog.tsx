@@ -22,7 +22,11 @@ type CustomRangeDialogProps = {
 
 type QuickPick = 'last30' | 'last3months' | 'yearToDate' | 'lastYear';
 
-export const CustomRangeDialog = ({ open, onOpenChangeAction, onApplyAction }: CustomRangeDialogProps) => {
+export const CustomRangeDialog = ({
+  open,
+  onOpenChangeAction,
+  onApplyAction,
+}: CustomRangeDialogProps) => {
   const [date, setDate] = useState<{ from: Date; to?: Date }>(() => {
     return {
       from: new Date(),
@@ -61,7 +65,8 @@ export const CustomRangeDialog = ({ open, onOpenChangeAction, onApplyAction }: C
         <DialogHeader>
           <DialogTitle>Chọn khoảng thời gian</DialogTitle>
           <DialogDescription>
-            Chọn ngày bắt đầu và ngày kết thúc hoặc sử dụng các tùy chọn chọn nhanh.
+            Chọn ngày bắt đầu và ngày kết thúc hoặc sử dụng các tùy chọn chọn
+            nhanh.
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
@@ -73,29 +78,46 @@ export const CustomRangeDialog = ({ open, onOpenChangeAction, onApplyAction }: C
                 </label>
                 <DatePicker
                   value={date.from}
-                  onChange={(d: Date | undefined) => setDate(prev => ({ ...prev, from: d || new Date() }))}
+                  onChange={(d: Date | undefined) =>
+                    setDate(prev => ({ ...prev, from: d || new Date() }))}
                 />
               </div>
               <div>
                 <label htmlFor="end-date" className="text-sm font-medium">
                   Ngày kết thúc
                 </label>
-                <DatePicker value={date.to} onChange={(d: Date | undefined) => setDate(prev => ({ ...prev, to: d }))} />
+                <DatePicker
+                  value={date.to}
+                  onChange={(d: Date | undefined) =>
+                    setDate(prev => ({ ...prev, to: d }))}
+                />
               </div>
             </div>
             <div>
               <h4 className="text-sm font-medium mb-2">Hoặc chọn nhanh:</h4>
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" onClick={() => handleQuickPick('last30')}>
+                <Button
+                  variant="outline"
+                  onClick={() => handleQuickPick('last30')}
+                >
                   30 ngày qua
                 </Button>
-                <Button variant="outline" onClick={() => handleQuickPick('last3months')}>
+                <Button
+                  variant="outline"
+                  onClick={() => handleQuickPick('last3months')}
+                >
                   3 tháng qua
                 </Button>
-                <Button variant="outline" onClick={() => handleQuickPick('yearToDate')}>
+                <Button
+                  variant="outline"
+                  onClick={() => handleQuickPick('yearToDate')}
+                >
                   Từ đầu năm
                 </Button>
-                <Button variant="outline" onClick={() => handleQuickPick('lastYear')}>
+                <Button
+                  variant="outline"
+                  onClick={() => handleQuickPick('lastYear')}
+                >
                   1 năm qua
                 </Button>
               </div>

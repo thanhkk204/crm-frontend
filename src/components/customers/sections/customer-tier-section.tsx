@@ -18,7 +18,12 @@ type CustomerTierSectionProps = {
   onTierClick?: (tierName: string) => void; // Callback when tier is clicked
 };
 
-export const CustomerTierSection = ({ tierData, onOpenTierModal, activeTier, onTierClick }: CustomerTierSectionProps) => {
+export const CustomerTierSection = ({
+  tierData,
+  onOpenTierModal,
+  activeTier,
+  onTierClick,
+}: CustomerTierSectionProps) => {
   // Determine grid columns based on number of items
   const getGridCols = (itemCount: number) => {
     if (itemCount === 0) {

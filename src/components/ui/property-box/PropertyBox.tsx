@@ -16,7 +16,8 @@ const StyledPropertyBoxContainer = styled.div`
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  padding-right: 16px;  background: #ffffff;
+  padding-right: 16px;
+  background: #ffffff;
   border: 1px solid #e5e7eb;
 `;
 
@@ -56,11 +57,13 @@ export const PropertyBox = ({
     {(title || description) && (
       <StyledPropertyBoxHeader>
         {title && <StyledPropertyBoxTitle>{title}</StyledPropertyBoxTitle>}
-        {description && <StyledPropertyBoxDescription>{description}</StyledPropertyBoxDescription>}
+        {description && (
+          <StyledPropertyBoxDescription>
+            {description}
+          </StyledPropertyBoxDescription>
+        )}
       </StyledPropertyBoxHeader>
     )}
-    <StyledPropertyBoxContent>
-      {children}
-    </StyledPropertyBoxContent>
+    <StyledPropertyBoxContent>{children}</StyledPropertyBoxContent>
   </StyledPropertyBoxContainer>
 );

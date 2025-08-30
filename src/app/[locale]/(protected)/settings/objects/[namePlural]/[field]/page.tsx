@@ -20,12 +20,22 @@ import { useEffect, useMemo } from 'react';
 
 const FieldObject = () => {
   const router = useRouter();
-  const { namePlural, field } = useParams<{ namePlural: string; field: string }>();
+  const { namePlural, field } = useParams<{
+    namePlural: string;
+    field: string;
+  }>();
   const { handleFindObjItems } = useObjectItemsProvider();
   const currentObjItem = handleFindObjItems(namePlural ?? '');
-  const fieldMetadataItem = useMemo(() => currentObjItem?.fields?.find(item => item?.name === field), [currentObjItem?.fields, field]);
-  const { updateOneFieldMetadataItem, loading } = useUpdateOneFieldMetadataItem();
-  const valuesFields = useMemo(() => getObjectDefaultValue(fieldMetadataItem) ?? {}, [fieldMetadataItem]);
+  const fieldMetadataItem = useMemo(
+    () => currentObjItem?.fields?.find(item => item?.name === field),
+    [currentObjItem?.fields, field],
+  );
+  const { updateOneFieldMetadataItem, loading }
+    = useUpdateOneFieldMetadataItem();
+  const valuesFields = useMemo(
+    () => getObjectDefaultValue(fieldMetadataItem) ?? {},
+    [fieldMetadataItem],
+  );
 
   const formik = useFormik({
     initialValues: {
@@ -45,15 +55,23 @@ const FieldObject = () => {
           ...values,
         },
         onCompleted: () => {
-          router.push(formatReplaceKey(dynamicPaths.settingObjects, namePlural));
+          router.push(
+            formatReplaceKey(dynamicPaths.settingObjects, namePlural),
+          );
         },
       });
     },
   });
 
   const isLabelIdentifier = isLabelIdentifierField({
-    fieldMetadataItem: { id: fieldMetadataItem?.id ?? '', name: fieldMetadataItem?.name ?? '' },
-    objectMetadataItem: { labelIdentifierFieldMetadataId: currentObjItem?.labelIdentifierFieldMetadataId ?? '' },
+    fieldMetadataItem: {
+      id: fieldMetadataItem?.id ?? '',
+      name: fieldMetadataItem?.name ?? '',
+    },
+    objectMetadataItem: {
+      labelIdentifierFieldMetadataId:
+        currentObjItem?.labelIdentifierFieldMetadataId ?? '',
+    },
   });
 
   useEffect(() => {
@@ -65,42 +83,85 @@ const FieldObject = () => {
         ...valuesFields,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fieldMetadataItem, valuesFields]);
 
   return (
     <form onSubmit={formik.handleSubmit}>
       <HeadingForm
         title={fieldMetadataItem?.label}
-        endContentHeading={<Button type="submit" disabled={loading} size="sm" className="w-fit min-w-24">Save</Button>}
+        endContentHeading={(
+          <Button
+            type="submit"
+            disabled={loading}
+            size="sm"
+            className="w-fit min-w-24"
+          >
+            Save
+          </Button>
+        )}
         classNameWrapperHeading="items-center justify-between gap-5 flex-row"
         classNameHeading="text-xl"
         classNameContent="space-y-5"
       >
-        <HeadingForm title="Icon and Name" description="The name and icon of this field" classNameContent="flex items-center gap-2 w-full">
+        <HeadingForm
+          title="Icon and Name"
+          description="The name and icon of this field"
+          classNameContent="flex items-center gap-2 w-full"
+        >
           <IconsPopover
             selectedIconKey={formik?.values?.icon ?? ''}
             onChange={key => formik?.setFieldValue('icon', key)}
           />
-          <InputField name="label" placeholder="Employees" className="h-8" classWapper="flex-1" formik={formik} />
+          <InputField
+            name="label"
+            placeholder="Employees"
+            className="h-8"
+            classWapper="flex-1"
+            formik={formik}
+          />
         </HeadingForm>
         <HeadingForm title="Values" description="The values of this field">
-          <FormFieldsProvider formik={formik} fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem}>
-            <SettingsDataModelFieldSettingsFormCard fieldMetadataItem={fieldMetadataItem} objectMetadataItem={currentObjItem} />
+          <FormFieldsProvider
+            formik={formik}
+            fieldMetadataItem={fieldMetadataItem}
+            objectMetadataItem={currentObjItem}
+          >
+            <SettingsDataModelFieldSettingsFormCard
+              fieldMetadataItem={fieldMetadataItem}
+              objectMetadataItem={currentObjItem}
+            />
           </FormFieldsProvider>
         </HeadingForm>
-        <HeadingForm title="Description" description="The description of this field">
-          <TextAreaField placeholder="Write a description" rows={3} name="description" formik={formik} />
+        <HeadingForm
+          title="Description"
+          description="The description of this field"
+        >
+          <TextAreaField
+            placeholder="Write a description"
+            rows={3}
+            name="description"
+            formik={formik}
+          />
         </HeadingForm>
         {!isLabelIdentifier && (
-          <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
-            <Button type="button" variant="outline" styleBtn="outline-destructive" size="sm" disabled={loading}>
+          <HeadingForm
+            title="Danger zone"
+            description="Deactivate object"
+            classNameContent="space-y-5"
+          >
+            <Button
+              type="button"
+              variant="outline"
+              styleBtn="outline-destructive"
+              size="sm"
+              disabled={loading}
+            >
               <IconArchive size={16} />
               Deactivate
             </Button>
           </HeadingForm>
         )}
-
       </HeadingForm>
     </form>
   );

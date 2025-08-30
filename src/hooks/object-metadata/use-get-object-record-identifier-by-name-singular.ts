@@ -6,18 +6,21 @@ import { useCallback } from 'react';
 export const useGetObjectRecordIdentifierByNameSingular = () => {
   const { handleFindObjItems } = useObjectItemsProvider();
 
-  return useCallback((record: any, objectNameSingular: string): ObjectRecordIdentifier => {
-    const objectMetadataItem = handleFindObjItems(objectNameSingular);
+  return useCallback(
+    (record: any, objectNameSingular: string): ObjectRecordIdentifier => {
+      const objectMetadataItem = handleFindObjItems(objectNameSingular);
 
-    if (!objectMetadataItem) {
-      throw new Error(
-        `ObjectMetadataItem not found for objectNameSingular: ${objectNameSingular}`,
-      );
-    }
+      if (!objectMetadataItem) {
+        throw new Error(
+          `ObjectMetadataItem not found for objectNameSingular: ${objectNameSingular}`,
+        );
+      }
 
-    return getObjectRecordIdentifier({
-      objectMetadataItem,
-      record,
-    });
-  }, [handleFindObjItems]);
+      return getObjectRecordIdentifier({
+        objectMetadataItem,
+        record,
+      });
+    },
+    [handleFindObjItems],
+  );
 };

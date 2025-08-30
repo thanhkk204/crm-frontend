@@ -34,13 +34,8 @@ export default function SecuritySettings() {
 
   // Custom hooks for separated concerns
   const { ssoActive, setSsoActive } = useSSOSettings();
-  const {
-    domains,
-    loading,
-    error,
-    deleteDomain,
-    refreshDomains,
-  } = useApprovedDomains();
+  const { domains, loading, error, deleteDomain, refreshDomains }
+    = useApprovedDomains();
 
   const {
     isDeleteModalOpen,
@@ -62,24 +57,32 @@ export default function SecuritySettings() {
    * Handles SSO toggle with proper event handling
    * Memoized to prevent unnecessary re-renders
    */
-  const handleSSOToggle = useCallback((active: boolean) => {
-    setSsoActive(active);
-  }, [setSsoActive]);
+  const handleSSOToggle = useCallback(
+    (active: boolean) => {
+      setSsoActive(active);
+    },
+    [setSsoActive],
+  );
 
   /**
    * Handles domain deletion with proper error handling
    * Memoized to prevent unnecessary re-renders
    */
-  const handleDeleteDomain = useCallback((domain: ApprovedAccessDomain) => {
-    openDeleteModal(domain);
-  }, [openDeleteModal]);
+  const handleDeleteDomain = useCallback(
+    (domain: ApprovedAccessDomain) => {
+      openDeleteModal(domain);
+    },
+    [openDeleteModal],
+  );
 
   // Error boundary - display error state if something goes wrong
   if (error) {
     return (
       <div className="max-w-2xl mx-auto p-6">
         <div className="text-center py-8">
-          <h1 className="text-2xl font-semibold text-gray-900 mb-4">Security</h1>
+          <h1 className="text-2xl font-semibold text-gray-900 mb-4">
+            Security
+          </h1>
           <div className="text-red-600 mb-4">
             Error loading security settings:
             {' '}
@@ -102,10 +105,7 @@ export default function SecuritySettings() {
       <h1 className="text-2xl font-semibold text-gray-900">Security</h1>
 
       {/* SSO Section */}
-      <SSOSection
-        ssoActive={ssoActive}
-        onSSOToggle={handleSSOToggle}
-      />
+      <SSOSection ssoActive={ssoActive} onSSOToggle={handleSSOToggle} />
 
       {/* Approved Domains Section */}
       <ApprovedDomainsSection

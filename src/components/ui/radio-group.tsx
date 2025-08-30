@@ -9,7 +9,12 @@ type RadioGroupProps = {
   className?: string;
 };
 
-export function RadioGroup({ options, defaultValue, onValueChange, className }: RadioGroupProps) {
+export function RadioGroup({
+  options,
+  defaultValue,
+  onValueChange,
+  className,
+}: RadioGroupProps) {
   const [selectedValue, setSelectedValue] = React.useState(defaultValue);
 
   const handleChange = (value: string) => {
@@ -29,7 +34,10 @@ export function RadioGroup({ options, defaultValue, onValueChange, className }: 
             onChange={() => handleChange(option.value)}
             className="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-500"
           />
-          <label htmlFor={option.value} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
+          <label
+            htmlFor={option.value}
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-60"
+          >
             {option.label}
           </label>
         </div>

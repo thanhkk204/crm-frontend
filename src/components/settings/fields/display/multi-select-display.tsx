@@ -9,9 +9,11 @@ export const MultiSelectDisplay = ({
   values: FieldMultiSelectValue | undefined;
   options: IOptionSelect[];
 }) => {
-  const selectedOptions = (values
-    ? options?.filter(option => values.includes(option?.value as string))
-    : []) as any[];
+  const selectedOptions = (
+    values
+      ? options?.filter(option => values.includes(option?.value as string))
+      : []
+  ) as any[];
 
   if (!selectedOptions) {
     return null;

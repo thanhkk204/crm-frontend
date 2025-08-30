@@ -7,13 +7,16 @@ import IconWapper from './icon-wapper';
 import TextDescription from './text-description';
 import TextTitle from './text-title';
 
-type TextWithIconProps = Pick<IconWapperProps, 'color' | 'icon' | 'rounded' | 'iconProps'> &
-  Pick<TitleWithDescriptionProps, 'title' | 'description' | 'headingLevel'> & {
-    childrenWrapper?: ReactNode;
-    classNameIcon?: IconWapperProps['className'];
-    classNameTitle?: TextTitleProps['className'];
-    hiddenHeader?: boolean;
-  } & Pick<HTMLAttributes<HTMLDivElement>, 'className'>;
+type TextWithIconProps = Pick<
+  IconWapperProps,
+  'color' | 'icon' | 'rounded' | 'iconProps'
+> &
+Pick<TitleWithDescriptionProps, 'title' | 'description' | 'headingLevel'> & {
+  childrenWrapper?: ReactNode;
+  classNameIcon?: IconWapperProps['className'];
+  classNameTitle?: TextTitleProps['className'];
+  hiddenHeader?: boolean;
+} & Pick<HTMLAttributes<HTMLDivElement>, 'className'>;
 
 const TextWithIcon: FC<TextWithIconProps> = ({
   description,
@@ -44,11 +47,15 @@ const TextWithIcon: FC<TextWithIconProps> = ({
       )}
       {!hiddenHeader && (
         <div className="flex flex-col">
-          <TextTitle className={cn('font-semibold text-sm', classNameTitle)} headingLevel={headingLevel}>{title}</TextTitle>
+          <TextTitle
+            className={cn('font-semibold text-sm', classNameTitle)}
+            headingLevel={headingLevel}
+          >
+            {title}
+          </TextTitle>
           {description && <TextDescription>{description}</TextDescription>}
         </div>
       )}
-
     </div>
   );
 };

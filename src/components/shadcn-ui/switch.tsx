@@ -23,9 +23,21 @@ const switchVariants = cva(
   },
 );
 
-export type SwitchProps = {} & React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root> & VariantProps<typeof switchVariants>;
+export type SwitchProps = {} & React.ComponentPropsWithoutRef<
+  typeof SwitchPrimitives.Root
+> &
+VariantProps<typeof switchVariants>;
 
-const Switch = ({ ref, className, variant, ...props }: SwitchProps & { ref?: React.RefObject<React.ComponentRef<typeof SwitchPrimitives.Root> | null> }) => (
+const Switch = ({
+  ref,
+  className,
+  variant,
+  ...props
+}: SwitchProps & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof SwitchPrimitives.Root
+  > | null>;
+}) => (
   <SwitchPrimitives.Root
     className={cn(switchVariants({ className, variant }))}
     {...props}

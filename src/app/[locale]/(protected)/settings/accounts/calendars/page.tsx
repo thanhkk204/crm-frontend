@@ -11,30 +11,45 @@ import { Fragment } from 'react';
 
 const Calendars = () => {
   const { data } = useFindManyCalendarsChannel();
-  const { handleContactAutoCreationToggle, handleVisibilityChange } = useUpdateCalendarChannels();
+  const { handleContactAutoCreationToggle, handleVisibilityChange }
+    = useUpdateCalendarChannels();
   return (
     <>
       {data?.calendarChannels?.edges?.map((item) => {
         const currentCalendar = item?.node;
         return (
           <Fragment key={currentCalendar?.id}>
-            <HeadingForm title="Visibility" description="Define what will be visible to other users in your workspace">
+            <HeadingForm
+              title="Visibility"
+              description="Define what will be visible to other users in your workspace"
+            >
               <SelectorListWrapper>
                 {eventSettingsVisibilityOptions?.map((visibility) => {
-                  const isChecked = visibility?.value === currentCalendar?.visibility;
+                  const isChecked
+                    = visibility?.value === currentCalendar?.visibility;
                   return (
                     <SelectorDefaultBox
                       key={visibility?.value}
-                      icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />}
+                      icon={
+                        <IconUserPin size={16} color="rgb(153, 153, 153)" />
+                      }
                       title={visibility?.title}
                       description={visibility?.description}
                       selectorWrapperProps={{
                         className: 'cursor-pointer',
-                        onClick: () => handleVisibilityChange(currentCalendar?.id, visibility?.value),
+                        onClick: () =>
+                          handleVisibilityChange(
+                            currentCalendar?.id,
+                            visibility?.value,
+                          ),
                       }}
                     >
                       <SwitchField
-                        onChange={() => handleVisibilityChange(currentCalendar?.id, visibility?.value)}
+                        onChange={() =>
+                          handleVisibilityChange(
+                            currentCalendar?.id,
+                            visibility?.value,
+                          )}
                         checked={isChecked}
                         classWapper="ml-auto"
                       />
@@ -50,13 +65,24 @@ const Calendars = () => {
               classNameContent="space-y-5"
             >
               <SelectorDefaultBox
-                selectorWrapperProps={{ className: 'cursor-pointer', onClick: () => handleContactAutoCreationToggle(currentCalendar?.id, !currentCalendar?.isContactAutoCreationEnabled) }}
+                selectorWrapperProps={{
+                  className: 'cursor-pointer',
+                  onClick: () =>
+                    handleContactAutoCreationToggle(
+                      currentCalendar?.id,
+                      !currentCalendar?.isContactAutoCreationEnabled,
+                    ),
+                }}
                 icon={<IconUserPin size={16} color="rgb(153, 153, 153)" />}
                 title="Auto-creation"
                 description="Automatically create contacts for people."
               >
                 <SwitchField
-                  onChange={() => handleContactAutoCreationToggle(currentCalendar?.id, !currentCalendar?.isContactAutoCreationEnabled)}
+                  onChange={() =>
+                    handleContactAutoCreationToggle(
+                      currentCalendar?.id,
+                      !currentCalendar?.isContactAutoCreationEnabled,
+                    )}
                   checked={currentCalendar?.isContactAutoCreationEnabled}
                   classWapper="ml-auto"
                 />
@@ -65,7 +91,6 @@ const Calendars = () => {
           </Fragment>
         );
       })}
-
     </>
   );
 };

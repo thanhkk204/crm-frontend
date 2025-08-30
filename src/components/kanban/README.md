@@ -17,6 +17,7 @@ The `KanbanBoard` component is designed to be flexible and can be used to displa
 First, define the type for your specific card data in `src/types/kanban.ts` or a relevant types file. The card type must have an `id` property of type `Id` (string | number).
 
 Example for a "Task" card:
+
 ```typescript
 // in src/types/kanban.ts or a new src/types/tasks.ts
 export type TaskCardData = {
@@ -40,7 +41,13 @@ const initialTaskColumns: KanbanColumn<TaskCardData>[] = [
     id: 'todo',
     title: 'To Do',
     cards: [
-      { id: 'task-1', title: 'Design new logo', description: 'A description', priority: 'High', assignee: { name: 'John', avatar: '/avatar.png' } },
+      {
+        id: 'task-1',
+        title: 'Design new logo',
+        description: 'A description',
+        priority: 'High',
+        assignee: { name: 'John', avatar: '/avatar.png' },
+      },
       // ... other tasks
     ],
   },
@@ -70,10 +77,11 @@ import { useState } from 'react';
 
 // Create a specific card component for your data type
 const TaskCard = ({ card }: { card: TaskCardData }) => {
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({
-    id: card.id,
-    data: { type: 'Card', card },
-  });
+  const { attributes, listeners, setNodeRef, transform, transition }
+    = useSortable({
+      id: card.id,
+      data: { type: 'Card', card },
+    });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -91,7 +99,8 @@ const TaskCard = ({ card }: { card: TaskCardData }) => {
 };
 
 const MyTasksPage = () => {
-  const [taskColumns, setTaskColumns] = useState<KanbanColumn<TaskCardData>[]>(initialTaskColumns);
+  const [taskColumns, setTaskColumns]
+    = useState<KanbanColumn<TaskCardData>[]>(initialTaskColumns);
 
   // Callback to handle state changes from the board
   const handleColumnsChange = (newColumns: KanbanColumn<TaskCardData>[]) => {

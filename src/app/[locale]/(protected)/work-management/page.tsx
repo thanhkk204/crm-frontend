@@ -10,11 +10,28 @@ import ModalTaskDEFTechnology from '@/components/modal/task/modal-task-def-techn
 import ModalWorkManagement from '@/components/modal/work-management/modal-work-management';
 import { Button } from '@/components/shadcn-ui/button';
 import { Progress } from '@/components/shadcn-ui/progress';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/shadcn-ui/tabs';
 import StatisticsCard from '@/components/tasks/statistics-card';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
-import { optionsTaskPriority, optionsTaskStatusNew, optionsTaskStatusProgress, optionsTaskType, optionTasks } from '@/configs/options/task';
-import { OrderByDirection, useFindManyTasksQuery, useGetDashboardTasksQuery, useGetTaskClassificationDtoQuery, useGetTaskOverviewQuery } from '@/generated/graphql';
+import {
+  optionsTaskPriority,
+  optionsTaskStatusNew,
+  optionsTaskStatusProgress,
+  optionsTaskType,
+  optionTasks,
+} from '@/configs/options/task';
+import {
+  OrderByDirection,
+  useFindManyTasksQuery,
+  useGetDashboardTasksQuery,
+  useGetTaskClassificationDtoQuery,
+  useGetTaskOverviewQuery,
+} from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { cn } from '@/utils/cn';
@@ -22,10 +39,7 @@ import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { formatReplaceKey } from '@/utils/join-url';
 import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
 import { get } from 'lodash-es';
-import {
-  AlertTriangle,
-  Sparkles,
-} from 'lucide-react';
+import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import RecentTask from './(components)/recent-task';
 import WorkList from './(components)/work-list';
@@ -34,7 +48,12 @@ const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
   const [activeTask, setActiveTask] = useState('overview');
   const { isOpen, onClose, onOpen } = useDisclosure();
-  const { isOpen: isOpenDef, onClose: onCloseDef, handleForm: onOpenDef, values: workData } = useInitModal<any>(undefined);
+  const {
+    isOpen: isOpenDef,
+    onClose: onCloseDef,
+    handleForm: onOpenDef,
+    values: workData,
+  } = useInitModal<any>(undefined);
   const { data } = useGetTaskOverviewQuery();
   const { data: dataTaskClassification } = useGetTaskClassificationDtoQuery();
   const { data: dataTask, loading: loadingTask } = useFindManyTasksQuery({
@@ -48,7 +67,9 @@ const WorkManagement = () => {
   const { data: datatDashboardTasks } = useGetDashboardTasksQuery();
 
   const totalCountPriorities = useMemo(() => {
-    return (dataTaskClassification?.getTaskClassificationDto?.priorities ?? [])?.reduce((total, current) => {
+    return (
+      dataTaskClassification?.getTaskClassificationDto?.priorities ?? []
+    )?.reduce((total, current) => {
       return total + (current?.count ?? 0);
     }, 0);
   }, [dataTaskClassification]);
@@ -60,13 +81,13 @@ const WorkManagement = () => {
         description="Hệ thống quản lý công việc thông minh với AI"
         headingLevel="h1"
       >
-        <Tabs value={activeTask} onValueChange={setActiveTask} className="w-full mt-5">
+        <Tabs
+          value={activeTask}
+          onValueChange={setActiveTask}
+          className="w-full mt-5"
+        >
           <TabsList>
-            <TabsTrigger
-              value="overview"
-            >
-              Tổng quan
-            </TabsTrigger>
+            <TabsTrigger value="overview">Tổng quan</TabsTrigger>
             <TabsTrigger value="list">Danh sách</TabsTrigger>
             <TabsTrigger value="calendar">Lịch</TabsTrigger>
           </TabsList>
@@ -88,11 +109,18 @@ const WorkManagement = () => {
                     <IconPlus className="w-4 h-4 mr-2" />
                     Tạo công việc
                   </Button>
-                  <Button size="sm" className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white shadow-lg">
+                  <Button
+                    size="sm"
+                    className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white shadow-lg"
+                  >
                     <IconDownload className="w-4 h-4 mr-2" />
                     Xuất Excel
                   </Button>
-                  <Button variant="outline" size="sm" className="border-gray-300 hover:bg-gray-50 shadow-sm">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-gray-300 hover:bg-gray-50 shadow-sm"
+                  >
                     <IconFileDownload className="w-4 h-4 mr-2" />
                     Xuất PDF
                   </Button>
@@ -102,7 +130,9 @@ const WorkManagement = () => {
               {/* Statistics Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
                 {optionsTaskStatusNew?.map((opt) => {
-                  const currentValue = data?.getTaskOverview?.find(item => item?.status === opt?.value);
+                  const currentValue = data?.getTaskOverview?.find(
+                    item => item?.status === opt?.value,
+                  );
                   const count = currentValue?.count ?? 0;
                   const changeCount = currentValue?.changeCount ?? 0;
                   return (
@@ -125,7 +155,12 @@ const WorkManagement = () => {
               </div>
 
               {/* AI Suggestions Row */}
-              <CardUI gradientForm="purple" gradientTo="blue" border="blue" className="p-6 border-purple-200">
+              <CardUI
+                gradientForm="purple"
+                gradientTo="blue"
+                border="blue"
+                className="p-6 border-purple-200"
+              >
                 <div className="flex items-center justify-between mb-4">
                   <TextWithIcon
                     color="purple"
@@ -142,66 +177,95 @@ const WorkManagement = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <CardUI bg="blue" border="blue" rounded="lg" shadow="md">
-                    <h4 className="font-medium text-blue-800 mb-2">Công việc ưu tiên</h4>
+                    <h4 className="font-medium text-blue-800 mb-2">
+                      Công việc ưu tiên
+                    </h4>
                     <ul className="space-y-2">
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Hoàn thiện báo cáo quý II - Deadline: 16/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Hoàn thiện báo cáo quý II - Deadline: 16/06/2025
+                        </span>
                       </li>
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Cập nhật nội dung website mới - Deadline: 18/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Cập nhật nội dung website mới - Deadline: 18/06/2025
+                        </span>
                       </li>
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Liên hệ với khách hàng VIP về gia hạn hợp đồng - Deadline: 20/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Liên hệ với khách hàng VIP về gia hạn hợp đồng -
+                          Deadline: 20/06/2025
+                        </span>
                       </li>
                     </ul>
                   </CardUI>
 
                   <CardUI bg="green" border="green" rounded="lg" shadow="md">
-                    <h4 className="font-medium text-blue-800 mb-2">Công việc ưu tiên</h4>
+                    <h4 className="font-medium text-blue-800 mb-2">
+                      Công việc ưu tiên
+                    </h4>
                     <ul className="space-y-2">
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Hoàn thiện báo cáo quý II - Deadline: 16/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Hoàn thiện báo cáo quý II - Deadline: 16/06/2025
+                        </span>
                       </li>
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Cập nhật nội dung website mới - Deadline: 18/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Cập nhật nội dung website mới - Deadline: 18/06/2025
+                        </span>
                       </li>
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Liên hệ với khách hàng VIP về gia hạn hợp đồng - Deadline: 20/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Liên hệ với khách hàng VIP về gia hạn hợp đồng -
+                          Deadline: 20/06/2025
+                        </span>
                       </li>
                     </ul>
                   </CardUI>
 
                   <CardUI bg="purple" border="purple" rounded="lg" shadow="md">
-                    <h4 className="font-medium text-blue-800 mb-2">Công việc ưu tiên</h4>
+                    <h4 className="font-medium text-blue-800 mb-2">
+                      Công việc ưu tiên
+                    </h4>
                     <ul className="space-y-2">
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Hoàn thiện báo cáo quý II - Deadline: 16/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Hoàn thiện báo cáo quý II - Deadline: 16/06/2025
+                        </span>
                       </li>
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Cập nhật nội dung website mới - Deadline: 18/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Cập nhật nội dung website mới - Deadline: 18/06/2025
+                        </span>
                       </li>
                       <li className="flex items-start">
                         <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">Liên hệ với khách hàng VIP về gia hạn hợp đồng - Deadline: 20/06/2025</span>
+                        <span className="text-sm text-gray-700">
+                          Liên hệ với khách hàng VIP về gia hạn hợp đồng -
+                          Deadline: 20/06/2025
+                        </span>
                       </li>
                     </ul>
                   </CardUI>
-
                 </div>
               </CardUI>
 
               {/* Detailed Priority Insights */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {optionTasks?.map((task) => {
-                  const values = get(datatDashboardTasks?.getDashboardTasks, task?.key);
+                  const values = get(
+                    datatDashboardTasks?.getDashboardTasks,
+                    task?.key,
+                  );
                   return (
                     <CardUI
                       key={task?.key}
@@ -225,15 +289,33 @@ const WorkManagement = () => {
                         {task?.options?.map((opt, index) => {
                           const key = `${index}`;
                           const value = get(values, opt?.key);
-                          const arrDynamic = (opt?.arrDynamic ?? []);
+                          const arrDynamic = opt?.arrDynamic ?? [];
                           const isDynamic = arrDynamic?.length > 0;
-                          const desc = isDynamic ? formatReplaceKey(opt?.desc ?? '', ...(arrDynamic?.map(key => get(values, key)))) : opt?.desc;
+                          const desc = isDynamic
+                            ? formatReplaceKey(
+                                opt?.desc ?? '',
+                                ...arrDynamic?.map(key => get(values, key)),
+                              )
+                            : opt?.desc;
 
                           return (
-                            <div key={key} className={cn('bg-white rounded-lg p-4 border', opt?.border)}>
+                            <div
+                              key={key}
+                              className={cn(
+                                'bg-white rounded-lg p-4 border',
+                                opt?.border,
+                              )}
+                            >
                               <div className="flex items-center justify-between mb-2">
-                                <span className="text-sm font-medium text-gray-700">{opt?.label}</span>
-                                <span className={cn('text-lg font-bold', opt?.color)}>
+                                <span className="text-sm font-medium text-gray-700">
+                                  {opt?.label}
+                                </span>
+                                <span
+                                  className={cn(
+                                    'text-lg font-bold',
+                                    opt?.color,
+                                  )}
+                                >
                                   {numberMoneyVND(value ?? 0)}
                                 </span>
                               </div>
@@ -266,22 +348,52 @@ const WorkManagement = () => {
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
                     {/* First horizontal table - Task Categories */}
                     <div>
-                      <h4 className="text-sm font-medium text-gray-700 mb-3">Theo loại công việc</h4>
+                      <h4 className="text-sm font-medium text-gray-700 mb-3">
+                        Theo loại công việc
+                      </h4>
                       <div className="space-y-3">
-                        {(optionsTaskType?.slice(0, 3))?.map((opt) => {
-                          const current = dataTaskClassification?.getTaskClassificationDto?.task?.find(item => item?.type === opt?.value);
+                        {optionsTaskType?.slice(0, 3)?.map((opt) => {
+                          const current
+                            = dataTaskClassification?.getTaskClassificationDto?.task?.find(
+                              item => item?.type === opt?.value,
+                            );
                           const count = current?.count ?? 0;
-                          const ratio = totalCountPriorities > 0 ? Math.round((count / totalCountPriorities) * 100) : 0;
+                          const ratio
+                            = totalCountPriorities > 0
+                              ? Math.round((count / totalCountPriorities) * 100)
+                              : 0;
                           return (
-                            <div key={opt?.value} className={cn('rounded-lg p-3', opt?.bgColor)}>
+                            <div
+                              key={opt?.value}
+                              className={cn('rounded-lg p-3', opt?.bgColor)}
+                            >
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-3">
-                                  <div className={cn('w-4 h-4 bg-current rounded-full', opt?.text)}></div>
-                                  <span className="text-sm font-medium text-gray-700">{opt?.label ?? ''}</span>
+                                  <div
+                                    className={cn(
+                                      'w-4 h-4 bg-current rounded-full',
+                                      opt?.text,
+                                    )}
+                                  >
+                                  </div>
+                                  <span className="text-sm font-medium text-gray-700">
+                                    {opt?.label ?? ''}
+                                  </span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Progress value={ratio} className={cn('bg-gray-200 [&>*]:bg-current w-36', opt?.text)} />
-                                  <span className={cn('text-lg font-bold min-w-14 text-right', opt?.text)}>
+                                  <Progress
+                                    value={ratio}
+                                    className={cn(
+                                      'bg-gray-200 [&>*]:bg-current w-36',
+                                      opt?.text,
+                                    )}
+                                  />
+                                  <span
+                                    className={cn(
+                                      'text-lg font-bold min-w-14 text-right',
+                                      opt?.text,
+                                    )}
+                                  >
                                     {numberMoneyVND(current?.count ?? 0)}
                                   </span>
                                 </div>
@@ -294,22 +406,52 @@ const WorkManagement = () => {
 
                     {/* Second horizontal table - Priority Distribution */}
                     <div>
-                      <h4 className="text-sm font-medium text-gray-700 mb-3">Theo mức độ ưu tiên</h4>
+                      <h4 className="text-sm font-medium text-gray-700 mb-3">
+                        Theo mức độ ưu tiên
+                      </h4>
                       <div className="space-y-3">
                         {optionsTaskPriority?.map((task) => {
-                          const current = dataTaskClassification?.getTaskClassificationDto?.priorities?.find(item => item?.type === task?.value);
+                          const current
+                            = dataTaskClassification?.getTaskClassificationDto?.priorities?.find(
+                              item => item?.type === task?.value,
+                            );
                           const count = current?.count ?? 0;
-                          const ratio = totalCountPriorities > 0 ? Math.round((count / totalCountPriorities) * 100) : 0;
+                          const ratio
+                            = totalCountPriorities > 0
+                              ? Math.round((count / totalCountPriorities) * 100)
+                              : 0;
                           return (
-                            <div key={task?.value} className={cn('rounded-lg p-3', task?.bgColor)}>
+                            <div
+                              key={task?.value}
+                              className={cn('rounded-lg p-3', task?.bgColor)}
+                            >
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-3">
-                                  <div className={cn('w-4 h-4 bg-current rounded-full', task?.text)}></div>
-                                  <span className="text-sm font-medium text-gray-700">{task?.label ?? ''}</span>
+                                  <div
+                                    className={cn(
+                                      'w-4 h-4 bg-current rounded-full',
+                                      task?.text,
+                                    )}
+                                  >
+                                  </div>
+                                  <span className="text-sm font-medium text-gray-700">
+                                    {task?.label ?? ''}
+                                  </span>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  <Progress value={ratio} className={cn('bg-gray-200 [&>*]:bg-current w-36', task?.text)} />
-                                  <span className={cn('text-lg font-bold min-w-14 text-right', task?.text)}>
+                                  <Progress
+                                    value={ratio}
+                                    className={cn(
+                                      'bg-gray-200 [&>*]:bg-current w-36',
+                                      task?.text,
+                                    )}
+                                  />
+                                  <span
+                                    className={cn(
+                                      'text-lg font-bold min-w-14 text-right',
+                                      task?.text,
+                                    )}
+                                  >
                                     {numberMoneyVND(current?.count ?? 0)}
                                   </span>
                                 </div>
@@ -323,14 +465,30 @@ const WorkManagement = () => {
 
                   {/* Progress Overview - Keep as grid */}
                   <div>
-                    <h4 className="text-sm font-medium text-gray-700 mb-3">Tình trạng tiến độ</h4>
+                    <h4 className="text-sm font-medium text-gray-700 mb-3">
+                      Tình trạng tiến độ
+                    </h4>
                     <div className="grid grid-cols-3 gap-3">
                       {optionsTaskStatusProgress.map((opt) => {
-                        const current = dataTaskClassification?.getTaskClassificationDto?.status?.find(st => st?.type === opt?.value);
+                        const current
+                          = dataTaskClassification?.getTaskClassificationDto?.status?.find(
+                            st => st?.type === opt?.value,
+                          );
                         return (
-                          <div className={cn('text-center p-3 rounded-lg', opt?.bgColor, opt?.color)} key={opt?.value}>
-                            <div className="text-lg font-bold text-current">{current?.count ?? 0}</div>
-                            <div className="text-xs text-current">{opt?.label}</div>
+                          <div
+                            className={cn(
+                              'text-center p-3 rounded-lg',
+                              opt?.bgColor,
+                              opt?.color,
+                            )}
+                            key={opt?.value}
+                          >
+                            <div className="text-lg font-bold text-current">
+                              {current?.count ?? 0}
+                            </div>
+                            <div className="text-xs text-current">
+                              {opt?.label}
+                            </div>
                           </div>
                         );
                       })}
@@ -372,7 +530,9 @@ const WorkManagement = () => {
                         );
                       })}
 
-                      {(dataTask?.tasks?.edges ?? [])?.length <= 0 && <EmtyCard />}
+                      {(dataTask?.tasks?.edges ?? [])?.length <= 0 && (
+                        <EmtyCard />
+                      )}
                     </RenderLoopChildren>
                   </div>
                   <div className="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
@@ -401,10 +561,7 @@ const WorkManagement = () => {
         </Tabs>
       </TitleWithDescription>
 
-      <ModalWorkManagement
-        open={isOpen}
-        onClose={onClose}
-      />
+      <ModalWorkManagement open={isOpen} onClose={onClose} />
 
       <ModalTaskDEFTechnology
         open={isOpenDef}

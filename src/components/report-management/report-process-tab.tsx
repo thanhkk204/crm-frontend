@@ -1,7 +1,12 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 import { Download } from 'lucide-react';
 
 export default function ProcessReportTab() {
@@ -9,10 +14,17 @@ export default function ProcessReportTab() {
     <div className="p-6 space-y-8 mt-0">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">Phân tích Quy trình Bán hàng</h2>
-          <p className="text-slate-600">Theo dõi hiệu quả chuyển đổi qua các giai đoạn</p>
+          <h2 className="text-xl font-bold text-slate-900">
+            Phân tích Quy trình Bán hàng
+          </h2>
+          <p className="text-slate-600">
+            Theo dõi hiệu quả chuyển đổi qua các giai đoạn
+          </p>
         </div>
-        <Button variant="outline" className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent">
+        <Button
+          variant="outline"
+          className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent"
+        >
           <Download className="w-4 h-4 mr-2" />
           Xuất Excel
         </Button>
@@ -21,8 +33,12 @@ export default function ProcessReportTab() {
       {/* Enhanced Sales Funnel */}
       <Card className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg font-semibold text-slate-900">Phễu chuyển đổi</CardTitle>
-          <p className="text-sm text-slate-600 mt-1">Số lượng leads qua các giai đoạn bán hàng</p>
+          <CardTitle className="text-lg font-semibold text-slate-900">
+            Phễu chuyển đổi
+          </CardTitle>
+          <p className="text-sm text-slate-600 mt-1">
+            Số lượng leads qua các giai đoạn bán hàng
+          </p>
         </CardHeader>
         <CardContent className="space-y-8">
           {[
@@ -68,17 +84,23 @@ export default function ProcessReportTab() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
-                    <span className="text-lg font-bold text-white">{stage.step}</span>
+                    <span className="text-lg font-bold text-white">
+                      {stage.step}
+                    </span>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900 text-lg">{stage.title}</p>
+                    <p className="font-semibold text-slate-900 text-lg">
+                      {stage.title}
+                    </p>
                     <p className="text-sm text-slate-600">{stage.leads}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-6 text-right">
                   <div>
                     <p className="text-sm text-slate-600">Tỷ lệ chuyển đổi</p>
-                    <p className="font-bold text-green-600">{stage.conversion}</p>
+                    <p className="font-bold text-green-600">
+                      {stage.conversion}
+                    </p>
                   </div>
                   <div>
                     <p className="text-sm text-slate-600">Thời gian TB</p>
@@ -93,7 +115,10 @@ export default function ProcessReportTab() {
               <div className="w-full bg-slate-200 rounded-full h-4 overflow-hidden">
                 <div
                   className="bg-gradient-to-r from-blue-500 to-blue-600 h-4 rounded-full transition-all duration-1000 ease-out"
-                  style={{ width: stage.width, animationDelay: `${index * 300}ms` }}
+                  style={{
+                    width: stage.width,
+                    animationDelay: `${index * 300}ms`,
+                  }}
                 >
                 </div>
               </div>

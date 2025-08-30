@@ -6,7 +6,11 @@ import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-fil
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
 import { useCallback } from 'react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '../shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from '../shadcn-ui/dropdown-menu';
 import { FilterDropdownButton } from '../ui/filter-dropdown';
 import ObjectFilterDropdownFilterSelect from './object/object-filter-dropdown-filter-select';
 import ObjectFilterDropdownFilterSelectCompositeFieldSubMenu from './object/object-filter-dropdown-filter-select-composite-field-submenu';
@@ -17,16 +21,29 @@ export type MultipleFiltersDropdownContentProps = {
   buttonProps?: FilterButtonProps;
 } & PropsWithChildren;
 
-const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = ({ fields, children, buttonProps }) => {
-  const { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter, isSort, handleSetApplyRecordFilter, handleDefaultDirection } = useApplyOneRecordFilterProvider();
+const MultipleFiltersDropdownContent: FC<
+  MultipleFiltersDropdownContentProps
+> = ({ fields, children, buttonProps }) => {
+  const {
+    handleClick,
+    isViewShowFilter,
+    handleClearFilter,
+    applyOneRecordFilter,
+    isSort,
+    handleSetApplyRecordFilter,
+    handleDefaultDirection,
+  } = useApplyOneRecordFilterProvider();
   const { isOpen, onOpenChange } = useDisclosure();
 
-  const handleOpenChange = useCallback((open: boolean) => {
-    if (open) {
-      handleDefaultDirection();
-    }
-    onOpenChange(open);
-  }, [onOpenChange, handleDefaultDirection]);
+  const handleOpenChange = useCallback(
+    (open: boolean) => {
+      if (open) {
+        handleDefaultDirection();
+      }
+      onOpenChange(open);
+    },
+    [onOpenChange, handleDefaultDirection],
+  );
 
   const handleAnimationEnd = useCallback(() => {
     if (!isOpen) {
@@ -70,7 +87,9 @@ const MultipleFiltersDropdownContent: FC<MultipleFiltersDropdownContentProps> = 
           />
         )}
 
-        {isViewShowFilter('FILTER_END') && <ObjectFilterOperandSelectAndInput />}
+        {isViewShowFilter('FILTER_END') && (
+          <ObjectFilterOperandSelectAndInput />
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

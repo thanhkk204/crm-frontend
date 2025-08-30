@@ -21,7 +21,9 @@ export const useFindManyRecordsQuery = ({
   const { objectPermissionsByObjectMetadataId } = useObjectPermissions();
 
   const findManyRecordsQuery = generateFindManyRecordsQuery({
-    objectMetadataItem: handleFindObjItems(objectNameSingular) as ObjectMetadataItem,
+    objectMetadataItem: handleFindObjItems(
+      objectNameSingular,
+    ) as ObjectMetadataItem,
     objectMetadataItems: objectItems,
     recordGqlFields,
     computeReferences,

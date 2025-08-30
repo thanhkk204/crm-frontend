@@ -79,7 +79,9 @@ export function ChatbotPopup({
   useEffect(() => {
     if (messages.length > lastMessageCount) {
       const newMessages = messages.slice(lastMessageCount);
-      const hasAssistantMessage = newMessages.some(msg => msg.role === 'assistant');
+      const hasAssistantMessage = newMessages.some(
+        msg => msg.role === 'assistant',
+      );
 
       if (hasAssistantMessage) {
         onNewMessageAction();
@@ -92,7 +94,9 @@ export function ChatbotPopup({
   // Auto scroll with smooth animation
   useEffect(() => {
     if (scrollAreaRef.current && !isMinimized && !isClosing) {
-      const scrollContainer = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
+      const scrollContainer = scrollAreaRef.current.querySelector(
+        '[data-radix-scroll-area-viewport]',
+      );
       if (scrollContainer) {
         scrollContainer.scrollTo({
           top: scrollContainer.scrollHeight,
@@ -112,36 +116,39 @@ export function ChatbotPopup({
     });
   }, []);
 
-  const handleChatWithAgent = useCallback((e: React.FormEvent) => {
-    e.preventDefault();
-    const value = input?.trim();
-    if (!input || isDisabled) {
-      return;
-    }
-    handleSetMessage({
-      content: value,
-      messageId: randomUUID(),
-      processingTime: 0,
-      role: 'user',
-      sessionId,
-    });
-    setInput('');
-    chatWithAI({
-      variables: {
-        request: {
-          agentId,
-          message: value,
-          ...(sessionId && { sessionId }),
+  const handleChatWithAgent = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      const value = input?.trim();
+      if (!input || isDisabled) {
+        return;
+      }
+      handleSetMessage({
+        content: value,
+        messageId: randomUUID(),
+        processingTime: 0,
+        role: 'user',
+        sessionId,
+      });
+      setInput('');
+      chatWithAI({
+        variables: {
+          request: {
+            agentId,
+            message: value,
+            ...(sessionId && { sessionId }),
+          },
         },
-      },
-      onCompleted: (data) => {
-        const newSessionId = data?.chatWithAgent?.sessionId;
-        setSessionId(newSessionId);
-        handleSetMessage(data?.chatWithAgent);
-        // !sessionId && refetch();
-      },
-    });
-  }, [isDisabled, chatWithAI, input, agentId, sessionId, handleSetMessage]);
+        onCompleted: (data) => {
+          const newSessionId = data?.chatWithAgent?.sessionId;
+          setSessionId(newSessionId);
+          handleSetMessage(data?.chatWithAgent);
+          // !sessionId && refetch();
+        },
+      });
+    },
+    [isDisabled, chatWithAI, input, agentId, sessionId, handleSetMessage],
+  );
 
   useEffect(() => {
     const keydownFuc = (e: KeyboardEvent) => {
@@ -171,7 +178,9 @@ export function ChatbotPopup({
           className={cn(
             'bg-gradient-to-r from-blue-500 via-purple-500 to-blue-600 text-white p-4',
             'transform transition-all duration-300 ease-out',
-            isMinimized && !isClosing && 'cursor-pointer hover:from-blue-600 hover:to-purple-700',
+            isMinimized
+            && !isClosing
+            && 'cursor-pointer hover:from-blue-600 hover:to-purple-700',
             isClosing && 'opacity-75',
           )}
         >
@@ -187,12 +196,20 @@ export function ChatbotPopup({
                 <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white animate-pulse" />
               </div>
               <div className="flex-1">
-                <h3 className={cn('font-semibold text-lg transition-all duration-300', isMinimized && 'text-base')}>
+                <h3
+                  className={cn(
+                    'font-semibold text-lg transition-all duration-300',
+                    isMinimized && 'text-base',
+                  )}
+                >
                   Trợ lý AI
                 </h3>
                 <div className="flex items-center space-x-2">
                   <p
-                    className={cn('text-blue-100 text-sm transition-opacity duration-300', isMinimized && 'opacity-70')}
+                    className={cn(
+                      'text-blue-100 text-sm transition-opacity duration-300',
+                      isMinimized && 'opacity-70',
+                    )}
                   >
                     Đang online
                   </p>
@@ -219,7 +236,10 @@ export function ChatbotPopup({
                 size="sm"
                 onClick={onCloseAction}
                 disabled={isClosing}
-                className={cn('text-white hover:bg-white/20 h-8 w-8 p-0', isClosing && 'opacity-50 cursor-not-allowed')}
+                className={cn(
+                  'text-white hover:bg-white/20 h-8 w-8 p-0',
+                  isClosing && 'opacity-50 cursor-not-allowed',
+                )}
                 type="button"
               >
                 <X className="h-4 w-4" />
@@ -270,14 +290,19 @@ export function ChatbotPopup({
                   {' '}
                   <IconChevronDown
                     size={18}
-                    className={cn('transition-all duration-75', !isCollapse && 'rotate-180')}
+                    className={cn(
+                      'transition-all duration-75',
+                      !isCollapse && 'rotate-180',
+                    )}
                   />
                 </Button>
               </div>
               <div
                 className={cn(
                   'grid gap-2 transition-all duration-300 ease-in-out',
-                  isCollapse ? 'h-8 overflow-hidden grid-cols-2' : 'grid-cols-3',
+                  isCollapse
+                    ? 'h-8 overflow-hidden grid-cols-2'
+                    : 'grid-cols-3',
                 )}
               >
                 <ChatbotActionAddLead />
@@ -315,7 +340,9 @@ export function ChatbotPopup({
                   <Send className="h-4 w-4" />
                 </Button>
               </form>
-              <p className="text-xs text-gray-400 mt-2 text-center">Được hỗ trợ bởi AI • Nhấn Ctrl+Q để mở nhanh</p>
+              <p className="text-xs text-gray-400 mt-2 text-center">
+                Được hỗ trợ bởi AI • Nhấn Ctrl+Q để mở nhanh
+              </p>
             </div>
           </CardContent>
         )}

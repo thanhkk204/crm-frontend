@@ -10,11 +10,25 @@ import WapperField from '../wapper-field';
 export type InputFieldProps = {
   startContent?: ReactNode;
   endContent?: ReactNode;
-} & IFormDefault<any> & ComponentProps<'input'> & FieldWapperOmit;
+} & IFormDefault<any> &
+ComponentProps<'input'> &
+FieldWapperOmit;
 
-const InputField = (
-  { ref, label, required, labelProps, msgError, formik, name, value, startContent, endContent, className, classWapper, ...props }: InputFieldProps & { ref?: React.RefObject<HTMLInputElement | null> },
-) => {
+const InputField = ({
+  ref,
+  label,
+  required,
+  labelProps,
+  msgError,
+  formik,
+  name,
+  value,
+  startContent,
+  endContent,
+  className,
+  classWapper,
+  ...props
+}: InputFieldProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
   const newValue = useMemo(
     () => (formik && name ? get(formik?.values, name) : value),
     // eslint-disable-next-line react-hooks/exhaustive-deps

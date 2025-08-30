@@ -1,4 +1,9 @@
-import type { CombinedFindManyRecordsQueryResult, ObjectMetadataItem, RecordGqlFields, RecordGqlOperationSignature } from '@/types/graphql';
+import type {
+  CombinedFindManyRecordsQueryResult,
+  ObjectMetadataItem,
+  RecordGqlFields,
+  RecordGqlOperationSignature,
+} from '@/types/graphql';
 import type { ApolloClient } from '@apollo/client';
 import { EMPTY_QUERY } from '@/constants/empty-query';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
@@ -89,7 +94,9 @@ export const usePerformCombinedFindManyRecords = () => {
               objectMetadataItem,
               recordGqlFields:
                 operationSignature.fields
-                ?? (generateDepthOneRecordGqlFields({ objectMetadataItem }) as RecordGqlFields | undefined),
+                ?? (generateDepthOneRecordGqlFields({ objectMetadataItem }) as
+                | RecordGqlFields
+                | undefined),
               objectPermissionsByObjectMetadataId,
             })}
             cursor

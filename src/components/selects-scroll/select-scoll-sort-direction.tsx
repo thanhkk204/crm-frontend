@@ -4,7 +4,12 @@ import { RECORD_SORT_DIRECTIONS } from '@/types/fields';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollSortDirection = <T extends boolean>({ name, label, placeholder, ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollSortDirection = <T extends boolean>({
+  name,
+  label,
+  placeholder,
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const newOptions = useMemo(() => {
     return RECORD_SORT_DIRECTIONS?.map((sortDirection): IOptionSelect => {
       return {

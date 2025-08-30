@@ -15,7 +15,12 @@ type ProductMetricCardProps = {
   colorClass: string;
 };
 
-const ProductMetricCard: React.FC<ProductMetricCardProps> = ({ title, value, icon, colorClass }) => (
+const ProductMetricCard: React.FC<ProductMetricCardProps> = ({
+  title,
+  value,
+  icon,
+  colorClass,
+}) => (
   <div className={`bg-gradient-to-br ${colorClass} p-6 border rounded-lg`}>
     <div className="flex items-center justify-between">
       <div>
@@ -32,28 +37,44 @@ const formatCurrency = (amount: number): string => {
   return new Intl.NumberFormat('vi-VN', {
     style: 'currency',
     currency: 'VND',
-  }).format(amount).replace('₫', 'đ');
+  })
+    .format(amount)
+    .replace('₫', 'đ');
 };
 
 export default function ProductTab() {
   // GraphQL queries
-  const { data: dashboardStats, loading: dashboardLoading, error: dashboardError } = useGetProductDashboardStatsQuery();
-  const { data: productsPerformance, loading: performanceLoading, error: performanceError } = useGetProductsPerformanceQuery();
-  const { data: variantsPerformance, loading: variantsLoading, error: variantsError } = useGetProductVersionPerformanceQuery();
+  const {
+    data: dashboardStats,
+    loading: dashboardLoading,
+    error: dashboardError,
+  } = useGetProductDashboardStatsQuery();
+  const {
+    data: productsPerformance,
+    loading: performanceLoading,
+    error: performanceError,
+  } = useGetProductsPerformanceQuery();
+  const {
+    data: variantsPerformance,
+    loading: variantsLoading,
+    error: variantsError,
+  } = useGetProductVersionPerformanceQuery();
 
   // Loading and error states
   const isLoading = dashboardLoading || performanceLoading || variantsLoading;
   const hasError = dashboardError || performanceError || variantsError;
 
   // Transform GraphQL data to component structure
-  const productPerformanceData = productsPerformance?.getProductsPerformance || [];
+  const productPerformanceData
+    = productsPerformance?.getProductsPerformance || [];
   const variantsData = variantsPerformance?.getProductVersionPerformance || [];
   const dashboardData = dashboardStats?.getProductDashboardStats;
 
   // Map products performance data
   const productPerformance = productPerformanceData.map((product) => {
     // Calculate average order value
-    const avgOrderValue = product.ordersCount > 0 ? product.totalRevenue / product.ordersCount : 0;
+    const avgOrderValue
+      = product.ordersCount > 0 ? product.totalRevenue / product.ordersCount : 0;
 
     return {
       id: product.productId,
@@ -78,7 +99,10 @@ export default function ProductTab() {
       <div className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[...Array.from({ length: 3 })].map((_, i) => (
-            <div key={`metric-skeleton-${i}`} className="bg-gray-50 p-6 border rounded-lg animate-pulse">
+            <div
+              key={`metric-skeleton-${i}`}
+              className="bg-gray-50 p-6 border rounded-lg animate-pulse"
+            >
               <div className="flex items-center justify-between">
                 <div>
                   <div className="h-4 bg-gray-200 rounded w-24 mb-2"></div>
@@ -94,7 +118,11 @@ export default function ProductTab() {
             <div className="h-6 bg-gray-200 rounded w-48 mb-4"></div>
             <div className="space-y-3">
               {[...Array.from({ length: 3 })].map((_, i) => (
-                <div key={`table-skeleton-${i}`} className="h-4 bg-gray-200 rounded"></div>
+                <div
+                  key={`table-skeleton-${i}`}
+                  className="h-4 bg-gray-200 rounded"
+                >
+                </div>
               ))}
             </div>
           </div>
@@ -110,8 +138,16 @@ export default function ProductTab() {
         <div className="bg-red-50 border border-red-200 rounded-lg p-6">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+              <svg
+                className="h-5 w-5 text-red-400"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clipRule="evenodd"
+                />
               </svg>
             </div>
             <div className="ml-3">
@@ -150,14 +186,15 @@ export default function ProductTab() {
           icon={<TrendingUp className="w-8 h-8 text-purple-600" />}
           colorClass="from-purple-50 to-white border-purple-100"
         />
-
       </div>
 
       {/* Product Performance Table */}
       <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">Hiệu suất Sản phẩm</h3>
+            <h3 className="text-lg font-semibold text-gray-900">
+              Hiệu suất Sản phẩm
+            </h3>
             <div className="flex items-center space-x-2">
               <button
                 type="button"
@@ -175,11 +212,21 @@ export default function ProductTab() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Sản phẩm</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Đơn hàng</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Đã bán</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Doanh thu</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">GT TB/Đơn</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Sản phẩm
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Đơn hàng
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Đã bán
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  Doanh thu
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                  GT TB/Đơn
+                </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -187,7 +234,9 @@ export default function ProductTab() {
                 <tr key={product.id} className="hover:bg-gray-50">
                   <td className="px-6 py-4">
                     <div>
-                      <div className="font-medium text-gray-900">{product.name}</div>
+                      <div className="font-medium text-gray-900">
+                        {product.name}
+                      </div>
                       <div className="text-sm text-gray-500">
                         {product.code}
                         {' '}
@@ -196,10 +245,18 @@ export default function ProductTab() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-900">{product.orderCount}</td>
-                  <td className="px-6 py-4 text-sm text-gray-900">{product.totalQuantity}</td>
-                  <td className="px-6 py-4 text-sm font-medium text-gray-900">{formatCurrency(product.totalRevenue)}</td>
-                  <td className="px-6 py-4 text-sm text-gray-900">{formatCurrency(product.avgOrderValue)}</td>
+                  <td className="px-6 py-4 text-sm text-gray-900">
+                    {product.orderCount}
+                  </td>
+                  <td className="px-6 py-4 text-sm text-gray-900">
+                    {product.totalQuantity}
+                  </td>
+                  <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                    {formatCurrency(product.totalRevenue)}
+                  </td>
+                  <td className="px-6 py-4 text-sm text-gray-900">
+                    {formatCurrency(product.avgOrderValue)}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -210,24 +267,38 @@ export default function ProductTab() {
       {/* Product Variants Performance */}
       <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-200">
-          <h3 className="text-lg font-semibold text-gray-900">Hiệu suất theo Phiên bản</h3>
+          <h3 className="text-lg font-semibold text-gray-900">
+            Hiệu suất theo Phiên bản
+          </h3>
         </div>
 
         <div className="p-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {variantsData.map(product => (
-              <div key={product.productId} className="border border-gray-200 rounded-lg p-4">
-                <h4 className="font-medium text-gray-900 mb-3">{product.productName}</h4>
+              <div
+                key={product.productId}
+                className="border border-gray-200 rounded-lg p-4"
+              >
+                <h4 className="font-medium text-gray-900 mb-3">
+                  {product.productName}
+                </h4>
                 <div className="space-y-2">
                   {product.variants?.map((variant) => {
                     const orderCount = variant.productOrderCount ?? 0;
                     const price = variant.variantPrice ?? 0;
                     const variantRevenue = orderCount * price;
                     return (
-                      <div key={variant.variantId || variant.variantName} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                      <div
+                        key={variant.variantId || variant.variantName}
+                        className="flex items-center justify-between p-2 bg-gray-50 rounded"
+                      >
                         <div>
-                          <div className="font-medium text-sm">{variant.variantName}</div>
-                          <div className="text-xs text-gray-500">{formatCurrency(price)}</div>
+                          <div className="font-medium text-sm">
+                            {variant.variantName}
+                          </div>
+                          <div className="text-xs text-gray-500">
+                            {formatCurrency(price)}
+                          </div>
                         </div>
                         <div className="text-right">
                           <div className="text-sm font-medium">
@@ -235,7 +306,9 @@ export default function ProductTab() {
                             {' '}
                             đơn
                           </div>
-                          <div className="text-xs text-gray-500">{formatCurrency(variantRevenue)}</div>
+                          <div className="text-xs text-gray-500">
+                            {formatCurrency(variantRevenue)}
+                          </div>
                         </div>
                       </div>
                     );
@@ -246,7 +319,6 @@ export default function ProductTab() {
           </div>
         </div>
       </div>
-
     </div>
   );
 }

@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 'use client';
 import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
 import type { ReactNode } from 'react';
@@ -11,7 +10,10 @@ export type SelectOptionProps<T extends boolean = false> = {
   option: IOptionSelect;
   isMulti?: boolean;
   values?: IGetValueSelect<T>['values'];
-  onChangeSelected?: (values: IGetValueSelect<T>['values'], originValue?: IOptionSelect | IOptionSelect[]) => void;
+  onChangeSelected?: (
+    values: IGetValueSelect<T>['values'],
+    originValue?: IOptionSelect | IOptionSelect[],
+  ) => void;
   disabledKeys?: IGetValueSelect<false>['values'][];
   classNameCommandItem?: (values: IGetValueSelect<T>['values']) => string;
   renderItem?: (option: IOptionSelect) => ReactNode;
@@ -29,8 +31,8 @@ const SelectOption = <T extends boolean = false>({
   const isDisabled = disabledKeys?.includes(option?.value);
   const isActive = isMulti
     ? ((values as IGetValueSelect<true>['values']) || [])?.includes(
-      option?.value,
-    )
+        option?.value,
+      )
     : values === option.value;
 
   const classNameItem = useMemo(
@@ -48,9 +50,7 @@ const SelectOption = <T extends boolean = false>({
           : [...currentValues, option.value];
         newValues = updatedValues as IGetValueSelect<T>['values'];
       } else {
-        newValues = (
-          option.value
-        ) as IGetValueSelect<T>['values'];
+        newValues = option.value as IGetValueSelect<T>['values'];
       }
       onChangeSelected?.(newValues, option);
     },

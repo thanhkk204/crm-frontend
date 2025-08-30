@@ -20,70 +20,79 @@ type BasicFiltersProps = {
   onToggleColumn: (columnId: string, visible: boolean) => void;
 };
 
-export const BasicFilters: React.FC<BasicFiltersProps> = React.memo(({
-  filters,
-  searchInput,
-  tierOptions,
-  productOptions,
-  loadingProducts,
-  onSearchChange,
-  onFilterChange,
-  onProductFilter,
-  columnData,
-  onToggleColumn,
-}) => {
-  return (
-    <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
-      <InputFilter
-        classWapper="w-full col-span-1"
-        placeholder="Tìm kiếm khách hàng"
-        value={searchInput}
-        onChange={e => onSearchChange(e.target.value)}
-      />
-
-      <SelectField
-        classWapper="w-full"
-        options={sortOptions}
-        placeholder="Sắp xếp theo tên"
-        selected={filters.sortBy}
-        onChangeSelected={value => onFilterChange('sortBy', value as string)}
-      />
-
-      <SelectField
-        classWapper="w-full"
-        options={statusOptions}
-        placeholder="Tất cả trạng thái"
-        selected={filters.status}
-        onChangeSelected={value => onFilterChange('status', value as string)}
-      />
-
-      <SelectField
-        classWapper="w-full"
-        options={tierOptions}
-        placeholder="Tất cả hạng"
-        selected={filters.tier}
-        onChangeSelected={value => onFilterChange('tier', value as string)}
-      />
-
-      <SelectField
-        classWapper="w-full"
-        options={productOptions}
-        placeholder="Tất cả sản phẩm"
-        selected={filters.product}
-        onChangeSelected={value => onFilterChange('product', value as string)}
-        buttonProps={{ disabled: loadingProducts }}
-        handleFilter={(v) => {
-          const term = (v || '').trim();
-          onProductFilter(term);
-        }}
-      />
-
-      <React.Suspense fallback={<div className="h-9 w-32 bg-gray-100 rounded animate-pulse" />}>
-        <ColumnToggleDropdown
-          columns={columnData}
-          onToggleColumn={onToggleColumn}
+export const BasicFilters: React.FC<BasicFiltersProps> = React.memo(
+  ({
+    filters,
+    searchInput,
+    tierOptions,
+    productOptions,
+    loadingProducts,
+    onSearchChange,
+    onFilterChange,
+    onProductFilter,
+    columnData,
+    onToggleColumn,
+  }) => {
+    return (
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-6 gap-3">
+        <InputFilter
+          classWapper="w-full col-span-1"
+          placeholder="Tìm kiếm khách hàng"
+          value={searchInput}
+          onChange={e => onSearchChange(e.target.value)}
         />
-      </React.Suspense>
-    </div>
-  );
-});
+
+        <SelectField
+          classWapper="w-full"
+          options={sortOptions}
+          placeholder="Sắp xếp theo tên"
+          selected={filters.sortBy}
+          onChangeSelected={value =>
+            onFilterChange('sortBy', value as string)}
+        />
+
+        <SelectField
+          classWapper="w-full"
+          options={statusOptions}
+          placeholder="Tất cả trạng thái"
+          selected={filters.status}
+          onChangeSelected={value =>
+            onFilterChange('status', value as string)}
+        />
+
+        <SelectField
+          classWapper="w-full"
+          options={tierOptions}
+          placeholder="Tất cả hạng"
+          selected={filters.tier}
+          onChangeSelected={value => onFilterChange('tier', value as string)}
+        />
+
+        <SelectField
+          classWapper="w-full"
+          options={productOptions}
+          placeholder="Tất cả sản phẩm"
+          selected={filters.product}
+          onChangeSelected={value =>
+            onFilterChange('product', value as string)}
+          buttonProps={{ disabled: loadingProducts }}
+          handleFilter={(v) => {
+            const term = (v || '').trim();
+            onProductFilter(term);
+          }}
+        />
+
+        <React.Suspense
+          fallback={
+            <div className="h-9 w-32 bg-gray-100 rounded animate-pulse" />
+          }
+        >
+          <ColumnToggleDropdown
+            columns={columnData}
+            onToggleColumn={onToggleColumn}
+          />
+        </React.Suspense>
+      </div>
+    );
+  },
+);

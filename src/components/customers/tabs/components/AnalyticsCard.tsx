@@ -32,7 +32,9 @@ export const AnalyticsCard = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 {showIcon && <MapPin className="w-4 h-4 text-gray-400" />}
-                <span className="text-sm font-medium text-gray-900">{item.name}</span>
+                <span className="text-sm font-medium text-gray-900">
+                  {item.name}
+                </span>
               </div>
               <span className="text-sm text-gray-600">
                 {item.totalCustomer}
@@ -42,7 +44,9 @@ export const AnalyticsCard = ({
                 %)
               </span>
             </div>
-            <div className={`text-xs text-gray-500 mt-1 ${showIcon ? 'ml-6' : ''}`}>
+            <div
+              className={`text-xs text-gray-500 mt-1 ${showIcon ? 'ml-6' : ''}`}
+            >
               Doanh thu TB:
               {' '}
               {formatCurrency(item.averageRevenue)}

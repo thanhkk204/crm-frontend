@@ -1,11 +1,29 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { useFetchOrderCancelReportLazyQuery } from '@/generated/graphql';
-import { AlertTriangle, DollarSign, Download, RefreshCw, TrendingDown, Users } from 'lucide-react';
+import {
+  AlertTriangle,
+  DollarSign,
+  Download,
+  RefreshCw,
+  TrendingDown,
+  Users,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -44,7 +62,10 @@ const getDateRange = (period: string) => {
 
 // Loading skeleton component for metric cards
 const MetricCardSkeleton = () => (
-  <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm" data-testid="skeleton">
+  <Card
+    className="border-0 shadow-lg bg-white/80 backdrop-blur-sm"
+    data-testid="skeleton"
+  >
     <CardContent className="p-6">
       <div className="flex items-center justify-between">
         <div className="space-y-2 flex-1">
@@ -93,14 +114,15 @@ export default function CancellationReportTab() {
   const [selectedPeriod, setSelectedPeriod] = useState('week');
 
   // Initialize the lazy query
-  const [fetchOrderCancelReport, { data, loading, error }] = useFetchOrderCancelReportLazyQuery({
-    fetchPolicy: 'cache-and-network',
-    errorPolicy: 'all',
-    onError: (error) => {
-      console.error('Order cancel report fetch error:', error);
-      toast.error('Không thể tải dữ liệu báo cáo hủy đơn');
-    },
-  });
+  const [fetchOrderCancelReport, { data, loading, error }]
+    = useFetchOrderCancelReportLazyQuery({
+      fetchPolicy: 'cache-and-network',
+      errorPolicy: 'all',
+      onError: (error) => {
+        console.error('Order cancel report fetch error:', error);
+        toast.error('Không thể tải dữ liệu báo cáo hủy đơn');
+      },
+    });
 
   // Fetch data when component mounts or period changes
   useEffect(() => {
@@ -134,8 +156,12 @@ export default function CancellationReportTab() {
     <div className="p-6 space-y-8 mt-0">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">Báo cáo Tỷ lệ Hủy đơn</h2>
-          <p className="text-slate-600">Phân tích các đơn hàng bị hủy và nguyên nhân</p>
+          <h2 className="text-xl font-bold text-slate-900">
+            Báo cáo Tỷ lệ Hủy đơn
+          </h2>
+          <p className="text-slate-600">
+            Phân tích các đơn hàng bị hủy và nguyên nhân
+          </p>
         </div>
         <div className="flex items-center space-x-3">
           <Select value={selectedPeriod} onValueChange={handlePeriodChange}>
@@ -148,7 +174,10 @@ export default function CancellationReportTab() {
               <SelectItem value="quarter">Quý này</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent">
+          <Button
+            variant="outline"
+            className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent"
+          >
             <Download className="w-4 h-4 mr-2" />
             Xuất Excel
           </Button>
@@ -198,9 +227,13 @@ export default function CancellationReportTab() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div className="space-y-2">
-                        <p className="text-sm font-medium text-slate-600">Tỷ lệ hủy</p>
+                        <p className="text-sm font-medium text-slate-600">
+                          Tỷ lệ hủy
+                        </p>
                         <p className="text-3xl font-bold text-red-600">
-                          {cancelData?.cancelRate ? `${cancelData.cancelRate.toFixed(1)}%` : '0%'}
+                          {cancelData?.cancelRate
+                            ? `${cancelData.cancelRate.toFixed(1)}%`
+                            : '0%'}
                         </p>
                       </div>
                       <div className="p-3 bg-gradient-to-br from-red-500 to-red-600 rounded-xl shadow-lg shadow-red-500/25">
@@ -225,9 +258,13 @@ export default function CancellationReportTab() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div className="space-y-2">
-                        <p className="text-sm font-medium text-slate-600">Giá trị mất</p>
+                        <p className="text-sm font-medium text-slate-600">
+                          Giá trị mất
+                        </p>
                         <p className="text-3xl font-bold text-red-600">
-                          {cancelData?.totalCancelledValue ? formatCurrency(cancelData.totalCancelledValue) : '0 đ'}
+                          {cancelData?.totalCancelledValue
+                            ? formatCurrency(cancelData.totalCancelledValue)
+                            : '0 đ'}
                         </p>
                       </div>
                       <div className="p-3 bg-gradient-to-br from-red-500 to-red-600 rounded-xl shadow-lg shadow-red-500/25">
@@ -252,7 +289,9 @@ export default function CancellationReportTab() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div className="space-y-2">
-                        <p className="text-sm font-medium text-slate-600">Lý do chính</p>
+                        <p className="text-sm font-medium text-slate-600">
+                          Lý do chính
+                        </p>
                         <p className="text-lg font-bold text-slate-900">Khách hủy</p>
                       </div>
                       <div className="p-3 bg-gradient-to-br from-slate-500 to-slate-600 rounded-xl shadow-lg shadow-slate-500/25">
@@ -267,19 +306,41 @@ export default function CancellationReportTab() {
       {/* Enhanced Cancellation Reasons */}
       <Card className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg font-semibold text-slate-900">Phân tích lý do hủy đơn</CardTitle>
+          <CardTitle className="text-lg font-semibold text-slate-900">
+            Phân tích lý do hủy đơn
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           {[
-            { reason: 'Khách hủy', count: 7, percentage: 58, color: 'bg-red-500' },
-            { reason: 'Sai hợp đồng', count: 3, percentage: 25, color: 'bg-yellow-500' },
-            { reason: 'Chưa thanh toán', count: 2, percentage: 17, color: 'bg-blue-500' },
+            {
+              reason: 'Khách hủy',
+              count: 7,
+              percentage: 58,
+              color: 'bg-red-500',
+            },
+            {
+              reason: 'Sai hợp đồng',
+              count: 3,
+              percentage: 25,
+              color: 'bg-yellow-500',
+            },
+            {
+              reason: 'Chưa thanh toán',
+              count: 2,
+              percentage: 17,
+              color: 'bg-blue-500',
+            },
           ].map((item, index) => (
             <div key={item.reason} className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className={`w-4 h-4 ${item.color} rounded-full shadow-sm`}></div>
-                  <span className="font-medium text-slate-900">{item.reason}</span>
+                  <div
+                    className={`w-4 h-4 ${item.color} rounded-full shadow-sm`}
+                  >
+                  </div>
+                  <span className="font-medium text-slate-900">
+                    {item.reason}
+                  </span>
                 </div>
                 <div className="flex items-center space-x-4">
                   <span className="font-bold text-slate-900">
@@ -296,7 +357,10 @@ export default function CancellationReportTab() {
               <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
                 <div
                   className={`${item.color} h-3 rounded-full transition-all duration-1000 ease-out`}
-                  style={{ width: `${item.percentage}%`, animationDelay: `${index * 200}ms` }}
+                  style={{
+                    width: `${item.percentage}%`,
+                    animationDelay: `${index * 200}ms`,
+                  }}
                 >
                 </div>
               </div>

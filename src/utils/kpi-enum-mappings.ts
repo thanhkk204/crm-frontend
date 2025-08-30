@@ -96,42 +96,54 @@ export const getKpiTypeLabel = (type: KpiType | null | undefined): string => {
   return KPI_TYPE_LABELS[type] || 'Không xác định';
 };
 
-export const getKpiTypeCategoryBg = (type: KpiType | null | undefined): string => {
+export const getKpiTypeCategoryBg = (
+  type: KpiType | null | undefined,
+): string => {
   if (!type) {
     return 'bg-gray-100 text-gray-800';
   }
   return KPI_TYPE_CATEGORY_BG[type] || 'bg-gray-100 text-gray-800';
 };
 
-export const getKpiStatusLabel = (status: KpiStatusEnum | null | undefined): string => {
+export const getKpiStatusLabel = (
+  status: KpiStatusEnum | null | undefined,
+): string => {
   if (!status) {
     return 'Không xác định';
   }
   return KPI_STATUS_LABELS[status] || 'Không xác định';
 };
 
-export const getKpiStatusColor = (status: KpiStatusEnum | null | undefined): string => {
+export const getKpiStatusColor = (
+  status: KpiStatusEnum | null | undefined,
+): string => {
   if (!status) {
     return 'text-gray-600';
   }
   return KPI_STATUS_COLORS[status] || 'text-gray-600';
 };
 
-export const getKpiPriorityLabel = (priority: KpiPriorityEnum | null | undefined): string => {
+export const getKpiPriorityLabel = (
+  priority: KpiPriorityEnum | null | undefined,
+): string => {
   if (!priority) {
     return 'Không xác định';
   }
   return KPI_PRIORITY_LABELS[priority] || 'Không xác định';
 };
 
-export const getKpiPriorityColor = (priority: KpiPriorityEnum | null | undefined): string => {
+export const getKpiPriorityColor = (
+  priority: KpiPriorityEnum | null | undefined,
+): string => {
   if (!priority) {
     return 'text-gray-600';
   }
   return KPI_PRIORITY_COLORS[priority] || 'text-gray-600';
 };
 
-export const getKpiSubjectTypeLabel = (subjectType: KpiSubjectTypeEnum | null | undefined): string => {
+export const getKpiSubjectTypeLabel = (
+  subjectType: KpiSubjectTypeEnum | null | undefined,
+): string => {
   if (!subjectType) {
     return 'Không xác định';
   }

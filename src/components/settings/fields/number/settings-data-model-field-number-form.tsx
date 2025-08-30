@@ -24,10 +24,7 @@ export const SettingsDataModelFieldNumberForm = () => {
         title="Number type"
         description="Display as a plain number or a percentage"
       >
-        <SelectScrollDataModelNumber
-          classWapper="w-[150px]"
-          formik={formik}
-        />
+        <SelectScrollDataModelNumber classWapper="w-[150px]" formik={formik} />
       </SelectorDefaultBox>
 
       <SelectorDefaultBox
@@ -35,7 +32,14 @@ export const SettingsDataModelFieldNumberForm = () => {
         title="Number of decimals"
         description="Choose the format used to display date value"
       >
-        <InputField formik={formik} name="settings.decimals" placeholder="0" classWapper="w-[150px]" type="number" min={0} />
+        <InputField
+          formik={formik}
+          name="settings.decimals"
+          placeholder="0"
+          classWapper="w-[150px]"
+          type="number"
+          min={0}
+        />
       </SelectorDefaultBox>
     </>
   );

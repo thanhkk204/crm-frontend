@@ -42,14 +42,18 @@ export default function SelectFieldTypePage() {
       console.error('Object name is missing');
       return;
     }
-    router.push(`${routerPath.settingObjects}/${namePlural}${routerPath.configureFieldObject}?fieldType=${fieldType}`);
+    router.push(
+      `${routerPath.settingObjects}/${namePlural}${routerPath.configureFieldObject}?fieldType=${fieldType}`,
+    );
   };
   if (!namePlural) {
     return (
       <div className="container mx-auto p-6 max-w-6xl">
         <div className="text-center py-12">
           <h1 className="text-2xl font-bold mb-2">Error</h1>
-          <p className="text-muted-foreground">Object name is missing from the URL</p>
+          <p className="text-muted-foreground">
+            Object name is missing from the URL
+          </p>
         </div>
       </div>
     );
@@ -104,8 +108,12 @@ export default function SelectFieldTypePage() {
                           <IconComponent className="h-5 w-5 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-medium text-sm mb-1">{fieldType.name}</h3>
-                          <p className="text-xs text-muted-foreground leading-relaxed">{fieldType.description}</p>
+                          <h3 className="font-medium text-sm mb-1">
+                            {fieldType.name}
+                          </h3>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            {fieldType.description}
+                          </p>
                         </div>
                       </div>
                     </CardContent>
@@ -121,7 +129,9 @@ export default function SelectFieldTypePage() {
         <div className="text-center py-12">
           <FcGrid className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
           <h3 className="text-lg font-medium mb-2">No field types found</h3>
-          <p className="text-muted-foreground">Try adjusting your search terms</p>
+          <p className="text-muted-foreground">
+            Try adjusting your search terms
+          </p>
         </div>
       )}
     </div>

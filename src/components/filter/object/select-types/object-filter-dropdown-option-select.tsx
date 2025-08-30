@@ -6,7 +6,8 @@ import { checkboxValueSelected } from '@/utils/clients/control-form-selected';
 import { parseJson } from '@/utils/parse-json';
 
 const ObjectFilterDropdownOptionSelect = () => {
-  const { applyOneRecordFilter, handleSetApplyRecordFilter } = useApplyOneRecordFilterProvider();
+  const { applyOneRecordFilter, handleSetApplyRecordFilter }
+    = useApplyOneRecordFilterProvider();
   const selections = parseJson<string[]>(applyOneRecordFilter?.value) || [];
   const field = applyOneRecordFilter?.field;
   return (
@@ -17,7 +18,10 @@ const ObjectFilterDropdownOptionSelect = () => {
             key={item?.id}
             className="rounded p-1 cursor-pointer flex items-center gap-2"
             onClick={() => {
-              const newSelections = checkboxValueSelected(selections, item?.value);
+              const newSelections = checkboxValueSelected(
+                selections,
+                item?.value,
+              );
               handleSetApplyRecordFilter({
                 value: JSON.stringify(newSelections),
                 displayValue: newSelections?.join(', '),
@@ -34,7 +38,6 @@ const ObjectFilterDropdownOptionSelect = () => {
           </HoverItem>
         );
       })}
-
     </div>
   );
 };

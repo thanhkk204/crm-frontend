@@ -6,7 +6,10 @@ import { Paper } from '@/components/ui/paper';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import dynamic from 'next/dynamic';
 
-const ModalSettingFacebook = dynamic(() => import('@/components/modal/facebook/modal-setting-facebook'), { ssr: false });
+const ModalSettingFacebook = dynamic(
+  () => import('@/components/modal/facebook/modal-setting-facebook'),
+  { ssr: false },
+);
 
 const FacebookPage = () => {
   const { isOpen, onClose, onOpen } = useDisclosure();
@@ -14,9 +17,7 @@ const FacebookPage = () => {
   return (
     <div className="p-4 space-y-5">
       <div className="flex items-center gap-2 justify-between">
-        <h2 className="text-xl font-bold flex items-center gap-2">
-          Facebook
-        </h2>
+        <h2 className="text-xl font-bold flex items-center gap-2">Facebook</h2>
         <div className="flex items-center gap-3">
           <Button onClick={onOpen}>Cài đặt</Button>
           <ButtonActionConnectFacebook />

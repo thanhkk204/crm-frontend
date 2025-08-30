@@ -7,12 +7,19 @@ type OrderDetailTabsProps = {
   onTabChange: (tab: string) => void;
 };
 
-export const OrderDetailTabs = ({ activeTab, onTabChange }: OrderDetailTabsProps) => {
+export const OrderDetailTabs = ({
+  activeTab,
+  onTabChange,
+}: OrderDetailTabsProps) => {
   const tabs = [
     { id: 'overview', name: 'Tổng quan', icon: <Eye className="w-4 h-4" /> },
     { id: 'items', name: 'Sản phẩm', icon: <Package className="w-4 h-4" /> },
     { id: 'notes', name: 'Ghi chú', icon: <FileText className="w-4 h-4" /> },
-    { id: 'messages', name: 'Tin nhắn', icon: <MessageSquare className="w-4 h-4" /> },
+    {
+      id: 'messages',
+      name: 'Tin nhắn',
+      icon: <MessageSquare className="w-4 h-4" />,
+    },
     { id: 'history', name: 'Lịch sử', icon: <History className="w-4 h-4" /> },
   ];
 
@@ -29,7 +36,13 @@ export const OrderDetailTabs = ({ activeTab, onTabChange }: OrderDetailTabsProps
                 : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
             }`}
           >
-            <span className={activeTab === tab.id ? 'text-blue-600' : 'text-gray-400 group-hover:text-gray-500'}>
+            <span
+              className={
+                activeTab === tab.id
+                  ? 'text-blue-600'
+                  : 'text-gray-400 group-hover:text-gray-500'
+              }
+            >
               {tab.icon}
             </span>
             <span>{tab.name}</span>

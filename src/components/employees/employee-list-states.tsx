@@ -52,7 +52,9 @@ const EmployeeListStates = ({
             <IconUsers className="w-8 h-8 text-gray-400" />
           </div>
           <div className="text-center">
-            <h3 className="text-lg font-medium text-gray-900">Chưa có nhân viên</h3>
+            <h3 className="text-lg font-medium text-gray-900">
+              Chưa có nhân viên
+            </h3>
             <p className="text-sm text-gray-500 mt-1">
               Bắt đầu bằng cách thêm nhân viên đầu tiên vào hệ thống
             </p>

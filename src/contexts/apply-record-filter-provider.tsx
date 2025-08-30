@@ -25,47 +25,74 @@ export type ApplyFilterPayload = {
 
 type ApplyRecordFilterProviderProps = {
   applyRecordFilter?: ApplyFilterPayload;
-  setApplyRecordFilter: Dispatch<SetStateAction<ApplyFilterPayload | undefined>>;
+  setApplyRecordFilter: Dispatch<
+    SetStateAction<ApplyFilterPayload | undefined>
+  >;
 } & PropsWithChildren;
 
-export type ApplyFilterValues = Partial<Pick<ApplyRecordFilterProviderProps, 'applyRecordFilter' | 'setApplyRecordFilter'>> & {
+export type ApplyFilterValues = Partial<
+  Pick<
+    ApplyRecordFilterProviderProps,
+    'applyRecordFilter' | 'setApplyRecordFilter'
+  >
+> & {
   handleSetApplyRecordFilter?: (obj: Partial<ApplyFilterPayload>) => void;
-  handleSetFieldApplyRecordFilter?: (field?: FieldMetadataItem, obj?: Partial<ApplyFilterPayload>) => void;
+  handleSetFieldApplyRecordFilter?: (
+    field?: FieldMetadataItem,
+    obj?: Partial<ApplyFilterPayload>,
+  ) => void;
   handleResetApplyRecordFilter?: () => void;
-  handleSetSubFieldName?: (subFieldName: string, field?: FieldMetadataItem) => void;
+  handleSetSubFieldName?: (
+    subFieldName: string,
+    field?: FieldMetadataItem,
+  ) => void;
 };
 
-const ApplyRecordFilterProvider: FC<ApplyRecordFilterProviderProps> = ({ children, setApplyRecordFilter, applyRecordFilter }) => {
-  const handleSetApplyRecordFilter = useCallback((obj: Partial<ApplyFilterPayload>) => {
-    setApplyRecordFilter({
-      ...(applyRecordFilter ?? {}),
-      ...obj,
-    } as ApplyFilterPayload);
-  }, [applyRecordFilter, setApplyRecordFilter]);
+const ApplyRecordFilterProvider: FC<ApplyRecordFilterProviderProps> = ({
+  children,
+  setApplyRecordFilter,
+  applyRecordFilter,
+}) => {
+  const handleSetApplyRecordFilter = useCallback(
+    (obj: Partial<ApplyFilterPayload>) => {
+      setApplyRecordFilter({
+        ...(applyRecordFilter ?? {}),
+        ...obj,
+      } as ApplyFilterPayload);
+    },
+    [applyRecordFilter, setApplyRecordFilter],
+  );
 
-  const handleSetFieldApplyRecordFilter = useCallback((field?: FieldMetadataItem, obj?: Partial<ApplyFilterPayload>) => {
-    handleSetApplyRecordFilter({
-      id: field?.id ?? '',
-      label: field?.label ?? '',
-      type: field?.type as any,
-      fieldMetadataId: field?.id ?? '',
-      icon: field?.icon as any,
-      ...(obj ?? {}),
-    });
-  }, [handleSetApplyRecordFilter]);
+  const handleSetFieldApplyRecordFilter = useCallback(
+    (field?: FieldMetadataItem, obj?: Partial<ApplyFilterPayload>) => {
+      handleSetApplyRecordFilter({
+        id: field?.id ?? '',
+        label: field?.label ?? '',
+        type: field?.type as any,
+        fieldMetadataId: field?.id ?? '',
+        icon: field?.icon as any,
+        ...(obj ?? {}),
+      });
+    },
+    [handleSetApplyRecordFilter],
+  );
 
-  const handleSetSubFieldName = useCallback((subFieldName: string, field?: FieldMetadataItem) => {
-    const operands = getRecordFilterOperands({
-      filterType: field?.type as any,
-      subFieldName,
-    }) || [];
+  const handleSetSubFieldName = useCallback(
+    (subFieldName: string, field?: FieldMetadataItem) => {
+      const operands
+        = getRecordFilterOperands({
+          filterType: field?.type as any,
+          subFieldName,
+        }) || [];
 
-    handleSetFieldApplyRecordFilter(field, {
-      operands,
-      operand: operands?.[0],
-      subFieldName,
-    });
-  }, [handleSetFieldApplyRecordFilter]);
+      handleSetFieldApplyRecordFilter(field, {
+        operands,
+        operand: operands?.[0],
+        subFieldName,
+      });
+    },
+    [handleSetFieldApplyRecordFilter],
+  );
 
   const handleResetApplyRecordFilter = useCallback(() => {
     setApplyRecordFilter(undefined);
@@ -80,9 +107,20 @@ const ApplyRecordFilterProvider: FC<ApplyRecordFilterProviderProps> = ({ childre
       handleResetApplyRecordFilter,
       handleSetSubFieldName,
     };
-  }, [applyRecordFilter, setApplyRecordFilter, handleSetApplyRecordFilter, handleSetFieldApplyRecordFilter, handleResetApplyRecordFilter, handleSetSubFieldName]);
+  }, [
+    applyRecordFilter,
+    setApplyRecordFilter,
+    handleSetApplyRecordFilter,
+    handleSetFieldApplyRecordFilter,
+    handleResetApplyRecordFilter,
+    handleSetSubFieldName,
+  ]);
 
-  return (<ApplyRecordFilterContext value={values}>{children}</ApplyRecordFilterContext>);
+  return (
+    <ApplyRecordFilterContext value={values}>
+      {children}
+    </ApplyRecordFilterContext>
+  );
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

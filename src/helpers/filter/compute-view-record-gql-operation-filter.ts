@@ -1,8 +1,28 @@
 import type { Field, FieldMetadataType } from '@/generated/graphql';
 import type { FilterableFieldType } from '@/types/fields';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import type { RecordFilterGroup, RecordFilterValueDependencies } from '@/types/filter';
-import type { ActorFilter, AddressFilter, ArrayFilter, BooleanFilter, CurrencyFilter, DateFilter, EmailsFilter, FloatFilter, MultiSelectFilter, PhonesFilter, RatingFilter, RawJsonFilter, RecordGqlOperationFilter, RelationFilter, SelectFilter, StringFilter } from '@/types/graphql';
+import type {
+  RecordFilterGroup,
+  RecordFilterValueDependencies,
+} from '@/types/filter';
+import type {
+  ActorFilter,
+  AddressFilter,
+  ArrayFilter,
+  BooleanFilter,
+  CurrencyFilter,
+  DateFilter,
+  EmailsFilter,
+  FloatFilter,
+  MultiSelectFilter,
+  PhonesFilter,
+  RatingFilter,
+  RawJsonFilter,
+  RecordGqlOperationFilter,
+  RelationFilter,
+  SelectFilter,
+  StringFilter,
+} from '@/types/graphql';
 import { RecordFilterGroupLogicalOperator } from '@/types/filter';
 import { ViewFilterOperand as RecordFilterOperand } from '@/types/views';
 import { isDefined } from '@/utils/isDefined';
@@ -13,7 +33,11 @@ import { endOfDay, roundToNearestMinutes, startOfDay } from 'date-fns';
 import { z } from 'zod';
 import { generateILikeFiltersForCompositeFields } from './generate-ilike-filters-for-composite-fields';
 import { getEmptyRecordGqlOperationFilter } from './get-empty-record-gql-operation-filter';
-import { convertGreaterThanRatingToArrayOfRatingValues, convertLessThanRatingToArrayOfRatingValues, convertRatingToRatingValue } from './rating-value';
+import {
+  convertGreaterThanRatingToArrayOfRatingValues,
+  convertLessThanRatingToArrayOfRatingValues,
+  convertRatingToRatingValue,
+} from './rating-value';
 import { resolveDateViewFilterValue } from './resolve-date-view-filter-value';
 import { resolveSelectViewFilterValue } from './resolve-select-view-filter-value';
 
@@ -69,7 +93,9 @@ export const computeFilterRecordGqlOperationFilter = ({
   ];
 
   const filterHasEmptinessOperands
-    = !filterTypesThatHaveNoEmptinessOperand.includes(filterType as FilterableFieldType);
+    = !filterTypesThatHaveNoEmptinessOperand.includes(
+      filterType as FilterableFieldType,
+    );
 
   if (filterHasEmptinessOperands && isEmptinessOperand) {
     const emptyOperationFilter = getEmptyRecordGqlOperationFilter({

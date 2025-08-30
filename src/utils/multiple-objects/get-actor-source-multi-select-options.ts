@@ -1,6 +1,13 @@
 import type { SelectableItem } from '@/types/fields';
 import { IconEmail, IconGoogleCalendar } from '@/components/icons';
-import { IconApi, IconCsv, IconRobot, IconSettingsAutomation, IconUserCircle, IconWebhook } from '@tabler/icons-react';
+import {
+  IconApi,
+  IconCsv,
+  IconRobot,
+  IconSettingsAutomation,
+  IconUserCircle,
+  IconWebhook,
+} from '@tabler/icons-react';
 
 export const getActorSourceMultiSelectOptions = (
   selectedSourceNames: string[],

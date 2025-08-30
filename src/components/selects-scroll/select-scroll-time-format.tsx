@@ -11,7 +11,13 @@ type SelectScrollTimeFormatProps<T extends boolean> = {
   timeZone?: string;
 } & SelectScrollBaseProps<T>;
 
-export const SelectScrollTimeFormat = <T extends boolean,>({ timeZone = '', name = 'timeFormat', label = 'Time format', placeholder = 'time format', ...props }: SelectScrollTimeFormatProps<T>) => {
+export const SelectScrollTimeFormat = <T extends boolean>({
+  timeZone = '',
+  name = 'timeFormat',
+  label = 'Time format',
+  placeholder = 'time format',
+  ...props
+}: SelectScrollTimeFormatProps<T>) => {
   const systemTimeZone = detectTimeZone();
 
   const usedTimeZone = timeZone === 'system' ? systemTimeZone : timeZone;

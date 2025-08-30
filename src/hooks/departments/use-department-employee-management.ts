@@ -1,27 +1,34 @@
 'use client';
 
-import { useAddEmployeeToDepartmentMutation, useDeleteEmployeeFromDepartmentMutation } from '@/generated/graphql';
+import {
+  useAddEmployeeToDepartmentMutation,
+  useDeleteEmployeeFromDepartmentMutation,
+} from '@/generated/graphql';
 import { toast } from 'sonner';
 
 export const useDepartmentEmployeeManagement = (onSuccess?: () => void) => {
   // Separate mutations for adding and removing employees
-  const [addEmployeeMutation, { loading: addLoading, error: addError }] = useAddEmployeeToDepartmentMutation({
-    onCompleted: (data) => {
-      if (data.addEmployeeToDepartment) {
-        toast.success('Đã thêm nhân viên vào phòng ban thành công!');
-      }
-      onSuccess?.();
-    },
-    onError: (error) => {
-      console.error('Add employee to department error:', error);
-      toast.error(`Lỗi khi thêm nhân viên: ${error.message}`);
-    },
-    // Refetch queries after successful mutation
-    refetchQueries: ['_GetAllDepartment', 'EmployeesList'],
-    errorPolicy: 'all',
-  });
+  const [addEmployeeMutation, { loading: addLoading, error: addError }]
+    = useAddEmployeeToDepartmentMutation({
+      onCompleted: (data) => {
+        if (data.addEmployeeToDepartment) {
+          toast.success('Đã thêm nhân viên vào phòng ban thành công!');
+        }
+        onSuccess?.();
+      },
+      onError: (error) => {
+        console.error('Add employee to department error:', error);
+        toast.error(`Lỗi khi thêm nhân viên: ${error.message}`);
+      },
+      // Refetch queries after successful mutation
+      refetchQueries: ['_GetAllDepartment', 'EmployeesList'],
+      errorPolicy: 'all',
+    });
 
-  const [removeEmployeeMutation, { loading: removeLoading, error: removeError }] = useDeleteEmployeeFromDepartmentMutation({
+  const [
+    removeEmployeeMutation,
+    { loading: removeLoading, error: removeError },
+  ] = useDeleteEmployeeFromDepartmentMutation({
     onCompleted: (data) => {
       if (data.deleteEmployeeFromDepartment) {
         toast.success('Đã xóa nhân viên khỏi phòng ban thành công!');
@@ -37,7 +44,10 @@ export const useDepartmentEmployeeManagement = (onSuccess?: () => void) => {
     errorPolicy: 'all',
   });
 
-  const addEmployeeToDepartment = async (departmentId: string, employeeId: string) => {
+  const addEmployeeToDepartment = async (
+    departmentId: string,
+    employeeId: string,
+  ) => {
     try {
       // Validation
       if (!departmentId || !employeeId) {
@@ -61,7 +71,10 @@ export const useDepartmentEmployeeManagement = (onSuccess?: () => void) => {
     }
   };
 
-  const removeEmployeeFromDepartment = async (departmentId: string, employeeId: string) => {
+  const removeEmployeeFromDepartment = async (
+    departmentId: string,
+    employeeId: string,
+  ) => {
     try {
       // Validation
       if (!departmentId || !employeeId) {

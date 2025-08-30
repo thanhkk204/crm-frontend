@@ -1,13 +1,24 @@
 /* eslint-disable react-refresh/only-export-components */
 'use client';
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
+import type { Tag } from '@/generated/graphql';
+
+import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import TitleWithDescription from '@/components/design/title-with-description';
-import CreateLabelModal from '@/components/modal/label/create-label-modal';
+import ModalLabel from '@/components/modal/label/modal-label';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
+import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import StatisticsCard from '@/components/tasks/statistics-card';
-import { useDisclosure } from '@/hooks/client/use-disclosure';
-import { IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import { scopeOptions, typeOptions } from '@/configs/options/label';
+import { useConfirmModal } from '@/contexts/confirm-modal-provider';
+import {
+  useDeleteTagMutation,
+  useFindManyTagsQuery,
+} from '@/generated/graphql';
+import { useInitModal } from '@/hooks/client/use-init-modal';
+import { IconBolt, IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import { useCallback } from 'react';
 
 export const labelStats: StatisticsCardProps[] = [
   {
@@ -55,10 +66,35 @@ export type OrderStatus = {
 };
 
 export const salesStages: SalesStage[] = [
-  { id: 1, name: 'Tiếp nhận', color: 'blue', description: 'Lead mới được tiếp nhận từ các kênh', subText: 'Tự chuyển sau 1 ngày', order: 1 },
-  { id: 2, name: 'Tư vấn', color: 'orange', description: 'Tư vấn chi tiết cho khách hàng', order: 2 },
-  { id: 3, name: 'Báo giá', color: 'purple', description: 'Gửi báo giá cho khách hàng', order: 3 },
-  { id: 4, name: 'Chốt Deal', color: 'green', description: 'Chốt deal thành công', order: 4 },
+  {
+    id: 1,
+    name: 'Tiếp nhận',
+    color: 'blue',
+    description: 'Lead mới được tiếp nhận từ các kênh',
+    subText: 'Tự chuyển sau 1 ngày',
+    order: 1,
+  },
+  {
+    id: 2,
+    name: 'Tư vấn',
+    color: 'orange',
+    description: 'Tư vấn chi tiết cho khách hàng',
+    order: 2,
+  },
+  {
+    id: 3,
+    name: 'Báo giá',
+    color: 'purple',
+    description: 'Gửi báo giá cho khách hàng',
+    order: 3,
+  },
+  {
+    id: 4,
+    name: 'Chốt Deal',
+    color: 'green',
+    description: 'Chốt deal thành công',
+    order: 4,
+  },
 ];
 
 export const orderStatuses: OrderStatus[] = [
@@ -112,50 +148,109 @@ export const quickStats: StatisticsCardProps[] = [
 ];
 
 // StageCard.tsx
-const StageCard = ({ name, color, description, subText, order, onEdit, onDelete }: any) => (
+const StageCard = ({
+  name,
+  color,
+  description,
+  subText,
+  order,
+  onEdit,
+  onDelete,
+}: any) => (
   <div className="flex items-center justify-between bg-white rounded-lg p-3 shadow border">
     <div className="flex items-center gap-3">
       <span className={`w-3 h-3 rounded-full bg-${color}-500`} />
       <div>
         <div className="font-semibold">{name}</div>
-        {description && <div className="text-xs text-muted-foreground">{description}</div>}
+        {description && (
+          <div className="text-xs text-muted-foreground">{description}</div>
+        )}
         {subText && <div className="text-xs text-blue-500">{subText}</div>}
       </div>
     </div>
     <div className="flex items-center gap-2">
       <span className="bg-gray-100 px-2 py-1 rounded text-xs">{order}</span>
-      <button type="button" onClick={onEdit}>{/* icon edit */}</button>
-      <button type="button" onClick={onDelete}>{/* icon delete */}</button>
+      <button type="button" onClick={onEdit}>
+        {/* icon edit */}
+      </button>
+      <button type="button" onClick={onDelete}>
+        {/* icon delete */}
+      </button>
     </div>
   </div>
 );
 
 // OrderStatusCard.tsx
-const OrderStatusCard = ({ name, color, description, badges, icons, onEdit, onDelete }: any) => (
+const OrderStatusCard = ({
+  name,
+  color,
+  description,
+  badges,
+  icons,
+  onEdit,
+  onDelete,
+}: any) => (
   <div className="flex items-center justify-between bg-white rounded-lg p-3 shadow border">
     <div className="flex items-center gap-3">
       <span className={`w-3 h-3 rounded-full bg-${color}-500`} />
       <div>
         <div className="font-semibold">{name}</div>
-        {description && <div className="text-xs text-muted-foreground">{description}</div>}
+        {description && (
+          <div className="text-xs text-muted-foreground">{description}</div>
+        )}
         <div className="flex gap-2 mt-1">
           {badges?.map((b: any, i: number) => {
             const key = `${i}`;
-            return <span key={key} className={`px-2 py-1 rounded text-xs bg-${b.color}-100 text-${b.color}-700`}>{b.label}</span>;
+            return (
+              <span
+                key={key}
+                className={`px-2 py-1 rounded text-xs bg-${b.color}-100 text-${b.color}-700`}
+              >
+                {b.label}
+              </span>
+            );
           })}
         </div>
       </div>
     </div>
     <div className="flex items-center gap-2">
       {icons}
-      <button type="button" onClick={onEdit}>{/* icon edit */}</button>
-      <button type="button" onClick={onDelete}>{/* icon delete */}</button>
+      <button type="button" onClick={onEdit}>
+        {/* icon edit */}
+      </button>
+      <button type="button" onClick={onDelete}>
+        {/* icon delete */}
+      </button>
     </div>
   </div>
 );
 
 const ProcessPage = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { isOpen, handleForm, onClose, values } = useInitModal<Tag | undefined>(
+    undefined,
+  );
+  const { showConfirmModal } = useConfirmModal();
+  const { data: dataTags, refetch } = useFindManyTagsQuery();
+  const [deleteTag] = useDeleteTagMutation();
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stop) {
+          deleteTag({
+            variables: {
+              deleteTagId: id,
+            },
+            onCompleted: () => {
+              stop();
+              refetch();
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, deleteTag, refetch],
+  );
+
   return (
     <TitleWithDescription
       title="Quản lý quy trình & nhãn"
@@ -210,12 +305,7 @@ const ProcessPage = () => {
 
             <div className="flex flex-col gap-3">
               {orderStatuses?.map((item) => {
-                return (
-                  <OrderStatusCard
-                    key={item?.id}
-                    {...item}
-                  />
-                );
+                return <OrderStatusCard key={item?.id} {...item} />;
               })}
             </div>
           </CardContent>
@@ -230,7 +320,7 @@ const ProcessPage = () => {
           classNameTitle="text-xl"
         >
           <div className="flex items-center gap-5">
-            <Button onClick={onOpen}>
+            <Button onClick={() => handleForm(undefined)}>
               <IconPlus size={16} />
               Tạo nhãn mới
             </Button>
@@ -260,44 +350,87 @@ const ProcessPage = () => {
             classNameTitle="text-base"
           />
 
-          <div className="flex flex-col gap-4">
-            {Array.from({ length: 4 })?.fill('')?.map((_, index) => {
-              const key = `${index}`;
-              return (
-                <div key={key} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
-                  <div className="flex items-center space-x-4">
-                    <div
-                      className="w-4 h-4 rounded"
-                      style={{ backgroundColor: 'rgb(245, 158, 11)' }}
-                    >
-                    </div>
-                    <div>
-                      <div className="flex items-center space-x-2">
-                        <h4 className="font-medium">VIP</h4>
-                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap w-3 h-3 mr-1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                          Tự động
+          <ScrollArea className="[&>div]:max-h-96">
+            <div className="flex flex-col gap-4">
+              {(dataTags?.tags?.edges ?? [])?.map(({ node: tag }, index) => {
+                const key = `${index}`;
+                const currentScroce = scopeOptions?.find((scope) => {
+                  return scope?.value === tag?.scope;
+                });
+                const currentType = typeOptions?.find((type) => {
+                  return type?.value === tag?.type;
+                });
+                return (
+                  <div
+                    key={key}
+                    className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50"
+                  >
+                    <div className="flex items-center space-x-4">
+                      <div
+                        className="w-4 h-4 rounded border shadow-sm"
+                        style={{ backgroundColor: tag?.color ?? '' }}
+                      >
+                      </div>
+                      <div>
+                        <div className="flex items-center space-x-2">
+                          <h4 className="font-medium">{tag?.name ?? ''}</h4>
+
+                          {tag?.isDefault && (
+                            <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
+                              <IconBolt size={16} />
+                              Mặc định
+                            </div>
+                          )}
+
+                          {tag?.autoAssign && (
+                            <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
+                              <IconBolt size={16} />
+                              Tự động
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex items-center space-x-2 mt-1">
+                          {currentType && (
+                            <BadgeUrgent
+                              variant="solid"
+                              color={currentType?.color as any}
+                              disableHover
+                            >
+                              {currentType?.label}
+                            </BadgeUrgent>
+                          )}
+
+                          {currentScroce && (
+                            <BadgeUrgent
+                              variant="solid"
+                              color={currentScroce?.color as any}
+                              disableHover
+                            >
+                              {currentScroce?.label}
+                            </BadgeUrgent>
+                          )}
                         </div>
                       </div>
-                      <div className="flex items-center space-x-2 mt-1">
-                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">Khách hàng</div>
-                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-indigo-100 text-indigo-800">Toàn cục</div>
-                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => handleForm(tag ?? undefined)}
+                      >
+                        <IconEdit size={20} />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => handleDelete(tag?.id)}
+                      >
+                        <IconTrash size={20} />
+                      </Button>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-2">
-                    <Button variant="outline">
-                      <IconEdit size={20} />
-                    </Button>
-                    <Button variant="outline">
-                      <IconTrash size={20} />
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
-
-          </div>
+                );
+              })}
+            </div>
+          </ScrollArea>
         </Card>
 
         <Card className="p-6 space-y-5">
@@ -308,31 +441,38 @@ const ProcessPage = () => {
           />
 
           <div className="flex flex-col gap-4">
-            {Array.from({ length: 2 })?.fill('')?.map((_, index) => {
-              const key = `${index}`;
-              return (
-                <div key={key} className="p-4 border rounded-lg">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-4 h-4 rounded" style={{ backgroundColor: 'rgb(245, 158, 11)' }}></div>
-                      <h4 className="font-medium">VIP</h4>
-                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">Khách hàng</div>
+            {Array.from({ length: 2 })
+              ?.fill('')
+              ?.map((_, index) => {
+                const key = `${index}`;
+                return (
+                  <div key={key} className="p-4 border rounded-lg">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center space-x-3">
+                        <div
+                          className="w-4 h-4 rounded"
+                          style={{ backgroundColor: 'rgb(245, 158, 11)' }}
+                        >
+                        </div>
+                        <h4 className="font-medium">VIP</h4>
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">
+                          Khách hàng
+                        </div>
+                      </div>
+                      <Button variant="outline">
+                        <IconEdit size={20} />
+                      </Button>
                     </div>
-                    <Button variant="outline">
-                      <IconEdit size={20} />
-                    </Button>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-2 text-sm text-gray-600">
-                      <span className="font-medium">revenue</span>
-                      <span>&gt;</span>
-                      <span className="font-medium">100000000</span>
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2 text-sm text-gray-600">
+                        <span className="font-medium">revenue</span>
+                        <span>&gt;</span>
+                        <span className="font-medium">100000000</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-
+                );
+              })}
           </div>
         </Card>
       </div>
@@ -350,9 +490,11 @@ const ProcessPage = () => {
         })}
       </div>
 
-      <CreateLabelModal
-        isOpen={isOpen}
+      <ModalLabel
+        open={isOpen}
         onClose={onClose}
+        tag={values}
+        reload={refetch}
       />
     </TitleWithDescription>
   );

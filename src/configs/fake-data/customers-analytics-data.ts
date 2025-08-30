@@ -1,5 +1,10 @@
 export const tierData = [
-  { title: 'Khách hàng Kim cương', count: 2, growth: 8, type: 'diamond' as const },
+  {
+    title: 'Khách hàng Kim cương',
+    count: 2,
+    growth: 8,
+    type: 'diamond' as const,
+  },
   { title: 'Khách hàng Vàng', count: 2, growth: 5, type: 'gold' as const },
   { title: 'Khách hàng Bạc', count: 3, growth: 12, type: 'silver' as const },
   { title: 'Khách hàng Đồng', count: 2, growth: 3, type: 'bronze' as const },

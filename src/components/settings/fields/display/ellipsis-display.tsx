@@ -10,7 +10,12 @@ export const EllipsisDisplay = ({
   children,
   className,
 }: EllipsisDisplayProps) => (
-  <div className={cn('flex h-[20px] truncate w-full items-center text-sm', className)}>
+  <div
+    className={cn(
+      'flex h-[20px] truncate w-full items-center text-sm',
+      className,
+    )}
+  >
     {children}
   </div>
 );

@@ -5,7 +5,13 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { routerPath } from '@/configs/router-path';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql';
@@ -32,7 +38,11 @@ type PlaygroundFormData = {
 
 // Custom hooks
 const useApiKeys = () => {
-  const { data, loading, error: apolloError } = useFindManyRecords({
+  const {
+    data,
+    loading,
+    error: apolloError,
+  } = useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.ApiKey,
     fetchPolicy: 'cache-and-network',
   });
@@ -57,7 +67,7 @@ const useApiKeys = () => {
   }, [data]);
 
   // Convert ApolloError | undefined to Error | null
-  const error = apolloError ? apolloError as Error : null;
+  const error = apolloError ? (apolloError as Error) : null;
 
   return { apiKeys, loading, error };
 };
@@ -69,9 +79,12 @@ const usePlaygroundForm = () => {
     apiType: 'rest',
   });
 
-  const updateField = useCallback((field: keyof PlaygroundFormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  }, []);
+  const updateField = useCallback(
+    (field: keyof PlaygroundFormData, value: string) => {
+      setFormData(prev => ({ ...prev, [field]: value }));
+    },
+    [],
+  );
 
   const handleLaunch = useCallback(() => {
     // TODO: Implement actual API playground launch logic
@@ -91,7 +104,9 @@ const formatExpiration = (expiresAt: string | null): string => {
   const now = new Date();
 
   // Check if it's far in the future (more than 50 years from now) - treat as "Never"
-  const fiftyYearsFromNow = new Date(now.getTime() + 50 * 365 * 24 * 60 * 60 * 1000);
+  const fiftyYearsFromNow = new Date(
+    now.getTime() + 50 * 365 * 24 * 60 * 60 * 1000,
+  );
   if (expirationDate > fiftyYearsFromNow) {
     return 'Never';
   }
@@ -124,7 +139,9 @@ const PlaygroundMockup = memo(() => (
         {/* Code Editor Mock */}
         <div className="bg-slate-800 rounded-lg p-4 text-sm font-mono">
           <div className="text-green-400">GET</div>
-          <div className="text-blue-300">https://api.twenty.com/rest/companies</div>
+          <div className="text-blue-300">
+            https://api.twenty.com/rest/companies
+          </div>
           <div className="text-gray-400 mt-2">
             <div>{'{'}</div>
             <div className="ml-2">"method": "GET",</div>
@@ -162,49 +179,57 @@ type PlaygroundControlsProps = {
   onLaunch: () => void;
 };
 
-const PlaygroundControls = memo<PlaygroundControlsProps>(({ formData, updateField, onLaunch }) => (
-  <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-    <div className="space-y-2">
-      <Label className="text-sm font-medium text-gray-700">API Key *</Label>
-      <Input
-        placeholder="Enter your API key"
-        value={formData.apiKey}
-        onChange={e => updateField('apiKey', e.target.value)}
-        aria-label="API Key"
-      />
-    </div>
+const PlaygroundControls = memo<PlaygroundControlsProps>(
+  ({ formData, updateField, onLaunch }) => (
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+      <div className="space-y-2">
+        <Label className="text-sm font-medium text-gray-700">API Key *</Label>
+        <Input
+          placeholder="Enter your API key"
+          value={formData.apiKey}
+          onChange={e => updateField('apiKey', e.target.value)}
+          aria-label="API Key"
+        />
+      </div>
 
-    <div className="space-y-2">
-      <Label className="text-sm font-medium text-gray-700">Schema</Label>
-      <Select value={formData.schema} onValueChange={value => updateField('schema', value)}>
-        <SelectTrigger aria-label="Schema">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="core">Core</SelectItem>
-          <SelectItem value="metadata">Metadata</SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
+      <div className="space-y-2">
+        <Label className="text-sm font-medium text-gray-700">Schema</Label>
+        <Select
+          value={formData.schema}
+          onValueChange={value => updateField('schema', value)}
+        >
+          <SelectTrigger aria-label="Schema">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="core">Core</SelectItem>
+            <SelectItem value="metadata">Metadata</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
-    <div className="space-y-2">
-      <Label className="text-sm font-medium text-gray-700">API</Label>
-      <Select value={formData.apiType} onValueChange={value => updateField('apiType', value)}>
-        <SelectTrigger aria-label="API Type">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="rest">REST</SelectItem>
-          <SelectItem value="graphql">GraphQL</SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
+      <div className="space-y-2">
+        <Label className="text-sm font-medium text-gray-700">API</Label>
+        <Select
+          value={formData.apiType}
+          onValueChange={value => updateField('apiType', value)}
+        >
+          <SelectTrigger aria-label="API Type">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="rest">REST</SelectItem>
+            <SelectItem value="graphql">GraphQL</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
-    <Button onClick={onLaunch} className="bg-blue-600 hover:bg-blue-700">
-      Launch
-    </Button>
-  </div>
-));
+      <Button onClick={onLaunch} className="bg-blue-600 hover:bg-blue-700">
+        Launch
+      </Button>
+    </div>
+  ),
+);
 
 PlaygroundControls.displayName = 'PlaygroundControls';
 
@@ -215,7 +240,9 @@ const PlaygroundSection = memo(() => {
     <section className="space-y-4">
       <div>
         <h2 className="text-lg font-medium text-gray-900">Playground</h2>
-        <p className="text-sm text-gray-500">Try your REST or GraphQL API playgrounds.</p>
+        <p className="text-sm text-gray-500">
+          Try your REST or GraphQL API playgrounds.
+        </p>
       </div>
 
       <PlaygroundMockup />
@@ -240,12 +267,15 @@ const ApiKeyItem = memo<ApiKeyItemProps>(({ apiKey, onClick }) => {
     onClick(apiKey.id);
   }, [apiKey.id, onClick]);
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleClick();
-    }
-  }, [handleClick]);
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleClick();
+      }
+    },
+    [handleClick],
+  );
 
   const expirationDisplay = useMemo(() => {
     const expiration = formatExpiration(apiKey.expiresAt);
@@ -277,9 +307,7 @@ const ApiKeyItem = memo<ApiKeyItemProps>(({ apiKey, onClick }) => {
           {formatCreatedDate(apiKey.createdAt)}
         </div>
       </div>
-      <div className="text-sm text-gray-600">
-        {expirationDisplay}
-      </div>
+      <div className="text-sm text-gray-600">{expirationDisplay}</div>
     </div>
   );
 });
@@ -294,53 +322,52 @@ type ApiKeysListProps = {
   onCreateClick: () => void;
 };
 
-const ApiKeysList = memo<ApiKeysListProps>(({
-  apiKeys,
-  loading,
-  error,
-  onApiKeyClick,
-}) => {
-  if (loading) {
-    return (
-      <div className="text-center py-8" role="status" aria-label="Loading API keys">
-        <div className="text-gray-500">Loading API keys...</div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="text-center py-8" role="alert">
-        <div className="text-red-500">
-          Error loading API keys:
-          {' '}
-          {error.message}
+const ApiKeysList = memo<ApiKeysListProps>(
+  ({ apiKeys, loading, error, onApiKeyClick }) => {
+    if (loading) {
+      return (
+        <div
+          className="text-center py-8"
+          role="status"
+          aria-label="Loading API keys"
+        >
+          <div className="text-gray-500">Loading API keys...</div>
         </div>
-      </div>
-    );
-  }
+      );
+    }
 
-  if (apiKeys.length === 0) {
+    if (error) {
+      return (
+        <div className="text-center py-8" role="alert">
+          <div className="text-red-500">
+            Error loading API keys:
+            {' '}
+            {error.message}
+          </div>
+        </div>
+      );
+    }
+
+    if (apiKeys.length === 0) {
+      return (
+        <div className="text-center py-8">
+          <div className="text-gray-500">No active API keys found</div>
+          <p className="text-sm text-gray-400 mt-1">
+            Create your first API key to get started
+          </p>
+        </div>
+      );
+    }
+
     return (
-      <div className="text-center py-8">
-        <div className="text-gray-500">No active API keys found</div>
-        <p className="text-sm text-gray-400 mt-1">Create your first API key to get started</p>
+      <div className="space-y-2">
+        {apiKeys.map(apiKey => (
+          <ApiKeyItem key={apiKey.id} apiKey={apiKey} onClick={onApiKeyClick} />
+        ))}
       </div>
     );
-  }
-
-  return (
-    <div className="space-y-2">
-      {apiKeys.map(apiKey => (
-        <ApiKeyItem
-          key={apiKey.id}
-          apiKey={apiKey}
-          onClick={onApiKeyClick}
-        />
-      ))}
-    </div>
-  );
-});
+  },
+);
 
 ApiKeysList.displayName = 'ApiKeysList';
 
@@ -348,9 +375,12 @@ const ApiKeysSection = memo(() => {
   const router = useRouter();
   const { apiKeys, loading, error } = useApiKeys();
 
-  const handleApiKeyClick = useCallback((apiKeyId: string) => {
-    router.push(`${routerPath.apiKeyDetail}/${apiKeyId}`);
-  }, [router]);
+  const handleApiKeyClick = useCallback(
+    (apiKeyId: string) => {
+      router.push(`${routerPath.apiKeyDetail}/${apiKeyId}`);
+    },
+    [router],
+  );
 
   const handleCreateClick = useCallback(() => {
     router.push(routerPath.createApiKey);
@@ -360,7 +390,9 @@ const ApiKeysSection = memo(() => {
     <section className="space-y-4">
       <div>
         <h2 className="text-lg font-medium text-gray-900">API keys</h2>
-        <p className="text-sm text-gray-500">Active API keys created by you or your team.</p>
+        <p className="text-sm text-gray-500">
+          Active API keys created by you or your team.
+        </p>
       </div>
 
       <div className="space-y-2">

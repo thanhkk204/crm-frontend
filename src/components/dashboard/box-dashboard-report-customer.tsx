@@ -19,7 +19,9 @@ const BoxDashboardReportCustomer: FC<BoxDashboardReportCustomerProps> = () => {
       <PaperItem className="flex-1 flex flex-col items-end rounded-2xl">
         <div className="flex items-center justify-between gap-3 w-full">
           <h3 className="text-xl font-medium text-[#EA9E78]">NEW</h3>
-          <span className="text-xl font-medium">{numberMoneyVND(100000000)}</span>
+          <span className="text-xl font-medium">
+            {numberMoneyVND(100000000)}
+          </span>
         </div>
         <TrendingBox title="So với Tháng trước" value="0" isUp isReset />
       </PaperItem>

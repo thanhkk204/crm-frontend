@@ -15,11 +15,14 @@ const WidgetAgentContext = createContext<WidgetAgentProviderValue>({
   widgetAgent: {},
 });
 
-const WidgetAgentProvider: FC<WidgetAgentProviderProps> = ({ children, widgetAgent }) => {
+const WidgetAgentProvider: FC<WidgetAgentProviderProps> = ({
+  children,
+  widgetAgent,
+}) => {
   const values = useMemo(() => {
     return { widgetAgent: widgetAgent ?? {} };
   }, [widgetAgent]);
-  return (<WidgetAgentContext value={values}>{children}</WidgetAgentContext>);
+  return <WidgetAgentContext value={values}>{children}</WidgetAgentContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

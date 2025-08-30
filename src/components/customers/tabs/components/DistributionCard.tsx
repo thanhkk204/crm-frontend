@@ -24,8 +24,12 @@ export const DistributionCard = ({ title, items }: DistributionCardProps) => {
               <span className="text-sm text-gray-700">{item.label}</span>
             </div>
             <div className="flex items-center space-x-2">
-              <span className="text-sm font-medium text-gray-900">{item.count}</span>
-              <span className={`text-sm font-medium ${item.textColor || 'text-gray-600'}`}>
+              <span className="text-sm font-medium text-gray-900">
+                {item.count}
+              </span>
+              <span
+                className={`text-sm font-medium ${item.textColor || 'text-gray-600'}`}
+              >
                 (
                 {item.percentage}
                 %)

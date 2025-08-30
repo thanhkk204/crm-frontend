@@ -1,6 +1,9 @@
 import type { ICalculatorTotalPage, ISTTParams, IToggleValues } from './types';
 
-export const calculatorTotalPage = ({ total = 0, limit = 0 }: ICalculatorTotalPage): number => {
+export const calculatorTotalPage = ({
+  total = 0,
+  limit = 0,
+}: ICalculatorTotalPage): number => {
   if (!limit || (limit && limit <= 0)) {
     return 0;
   }

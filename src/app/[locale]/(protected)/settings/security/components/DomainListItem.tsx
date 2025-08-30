@@ -1,6 +1,11 @@
 import type { DomainListItemProps } from '../types';
 import { Button } from '@/components/shadcn-ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
 import { Mail } from 'lucide-react';
 import React, { useCallback } from 'react';
 import { FiMoreVertical, FiTrash2 } from 'react-icons/fi';
@@ -41,10 +46,7 @@ export const DomainListItem: React.FC<DomainListItemProps> = ({
   return (
     <div className="flex items-center justify-between py-3 px-4 border border-gray-200 rounded-md">
       <div className="flex items-center gap-3">
-        <Mail
-          className="h-4 w-4 text-gray-400"
-          aria-hidden="true"
-        />
+        <Mail className="h-4 w-4 text-gray-400" aria-hidden="true" />
         <div>
           <div className="text-sm font-medium text-gray-900">
             {domain.domain}

@@ -6,10 +6,16 @@ type SuggestionItemProps = {
   children: ReactNode;
 };
 
-const SuggestionItem: FC<SuggestionItemProps> = ({ icon, iconBgColor = 'bg-gray-100', children }) => {
+const SuggestionItem: FC<SuggestionItemProps> = ({
+  icon,
+  iconBgColor = 'bg-gray-100',
+  children,
+}) => {
   return (
     <li className="flex items-center mb-2">
-      <div className={`w-6 h-6 flex items-center justify-center rounded-full mr-2 ${iconBgColor}`}>
+      <div
+        className={`w-6 h-6 flex items-center justify-center rounded-full mr-2 ${iconBgColor}`}
+      >
         {icon}
       </div>
       <span>{children}</span>

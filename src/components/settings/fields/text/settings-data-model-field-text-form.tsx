@@ -33,8 +33,11 @@ export const SettingsDataModelFieldTextForm = ({
       title="Wrap on record pages"
       description="Display text on multiple lines"
     >
-      <SelectScrollDataModelText disabled={disabled} classWapper="w-[150px]" formik={formik} />
+      <SelectScrollDataModelText
+        disabled={disabled}
+        classWapper="w-[150px]"
+        formik={formik}
+      />
     </SelectorDefaultBox>
-
   );
 };

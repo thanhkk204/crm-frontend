@@ -6,9 +6,16 @@ import { InputField } from './input-field';
 
 type InputGroupProps = {
   isStartContent?: boolean;
-} & PropsWithChildren & InputFieldProps;
+} & PropsWithChildren &
+InputFieldProps;
 
-const InputGroup = ({ ref, classWapper, children, isStartContent, ...props }: InputGroupProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
+const InputGroup = ({
+  ref,
+  classWapper,
+  children,
+  isStartContent,
+  ...props
+}: InputGroupProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
   return (
     <InputField
       ref={ref}
