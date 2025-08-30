@@ -1,12 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable style/indent */
+
 'use client';
 import type { IModalDefaultProps } from '@/types/default';
 
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import { useCompaniesSelectSearch } from '@/hooks/companies/use-companies-select-search';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
@@ -33,7 +39,11 @@ const customerSchema = z.object({
   firstName: z.string().min(1, 'Họ không được để trống'),
   lastName: z.string().min(1, 'Tên không được để trống'),
   primaryPhone: z.string().min(1, 'Số điện thoại không được để trống'),
-  primaryEmail: z.string().email('Email không hợp lệ').optional().or(z.literal('')),
+  primaryEmail: z
+    .string()
+    .email('Email không hợp lệ')
+    .optional()
+    .or(z.literal('')),
   jobTitle: z.string().optional(),
   city: z.string().optional(),
   avatarUrl: z.string().url('URL không hợp lệ').optional().or(z.literal('')),
@@ -54,7 +64,13 @@ const customerSchema = z.object({
 
 type CustomerFormValues = z.infer<typeof customerSchema>;
 
-export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = false }: ModalCustomerProps) {
+export function ModalCustomer({
+  open,
+  onClose,
+  onSuccess,
+  customer,
+  isEdit = false,
+}: ModalCustomerProps) {
   // Hook để tạo customer mới
   const { createOneRecordMutation } = useCreateOneRecordMutation({
     objectNameSingular: CoreObjectNameSingular.Person,
@@ -65,26 +81,35 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
     objectNameSingular: CoreObjectNameSingular.Person,
   });
 
-  const [mutateCreateRecord, { loading: createLoading }] = useMutation(createOneRecordMutation);
-  const [mutateUpdateRecord, { loading: updateLoading }] = useMutation(updateOneRecordMutation);
+  const [mutateCreateRecord, { loading: createLoading }] = useMutation(
+    createOneRecordMutation,
+  );
+  const [mutateUpdateRecord, { loading: updateLoading }] = useMutation(
+    updateOneRecordMutation,
+  );
 
   const loading = createLoading || updateLoading;
 
   // Hook to fetch companies for dropdown with server-side search & pagination
-  const { options: companyOptions, loading: companiesLoading } = useCompaniesSelectSearch({
-    pageSize: 100,
-    minChars: 2,
-    initialFetch: true,
-    initialLimit: 1000,
-    resetKey: `${open}-${customer?.id ?? 'new'}`,
-  });
+  const { options: companyOptions, loading: companiesLoading }
+    = useCompaniesSelectSearch({
+      pageSize: 100,
+      minChars: 2,
+      initialFetch: true,
+      initialLimit: 1000,
+      resetKey: `${open}-${customer?.id ?? 'new'}`,
+    });
 
   // Form validation và submit
   const formik = useFormik<CustomerFormValues>({
     initialValues: {
       firstName: customer?.name?.firstName || customer?.firstName || '',
       lastName: customer?.name?.lastName || customer?.lastName || '',
-      primaryPhone: customer?.phones?.primaryPhoneNumber || customer?.primaryPhone || customer?.primaryPhoneNumber || '',
+      primaryPhone:
+        customer?.phones?.primaryPhoneNumber
+        || customer?.primaryPhone
+        || customer?.primaryPhoneNumber
+        || '',
       primaryEmail: customer?.emails?.primaryEmail || customer?.email || '',
       jobTitle: customer?.jobTitle || customer?.job || '',
       city: customer?.city || '',
@@ -127,15 +152,14 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 }),
                 ...(values.primaryEmail
                   ? {
-                    emails: {
-                      primaryEmail: values.primaryEmail,
-                    },
-                  }
+                      emails: {
+                        primaryEmail: values.primaryEmail,
+                      },
+                    }
                   : {}),
                 ...(values.jobTitle && { jobTitle: values.jobTitle }),
                 ...(values.city && { city: values.city }),
                 ...(values.avatarUrl && { avatarUrl: values.avatarUrl }),
-
               },
             },
           });
@@ -226,8 +250,13 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
         onSuccess?.();
         onClose?.();
       } catch (error) {
-        console.error(`Error ${isEdit ? 'updating' : 'creating'} customer:`, error);
-        toast.error(`Có lỗi xảy ra khi ${isEdit ? 'cập nhật' : 'thêm'} khách hàng: ${error}`);
+        console.error(
+          `Error ${isEdit ? 'updating' : 'creating'} customer:`,
+          error,
+        );
+        toast.error(
+          `Có lỗi xảy ra khi ${isEdit ? 'cập nhật' : 'thêm'} khách hàng: ${error}`,
+        );
       }
     },
     validateOnChange: false, // Ngăn validation real-time
@@ -252,7 +281,6 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
 
   return (
     <NonModalDialog open={open} onOpenChange={handleClose} modal={false}>
-
       <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto p-6">
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <div className="flex items-center gap-3">
@@ -274,11 +302,15 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Basic Information */}
               <div className="space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">🏷️ Thông tin cơ bản</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">
+                  🏷️ Thông tin cơ bản
+                </h3>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">Họ *</Label>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Họ *
+                    </Label>
                     <InputField
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
                       id="firstName"
@@ -289,7 +321,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     />
                   </div>
                   <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">Tên *</Label>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Tên *
+                    </Label>
                     <InputField
                       id="lastName"
                       name="lastName"
@@ -302,7 +336,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Email *</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Email *
+                  </Label>
                   <InputField
                     id="primaryEmail"
                     name="primaryEmail"
@@ -315,7 +351,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Số điện thoại *</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Số điện thoại *
+                  </Label>
                   <InputField
                     id="primaryPhone"
                     name="primaryPhone"
@@ -327,7 +365,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Tên công ty</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Tên công ty
+                  </Label>
                   <InputField
                     id="companyName"
                     name="companyName"
@@ -338,7 +378,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Chức vụ</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Chức vụ
+                  </Label>
                   <InputField
                     id="jobTitle"
                     name="jobTitle"
@@ -350,7 +392,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">Giới tính</Label>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Giới tính
+                    </Label>
                     <SelectField
                       name="gender"
                       placeholder="Chọn giới tính"
@@ -368,7 +412,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     />
                   </div>
                   <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">Ngày sinh</Label>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Ngày sinh
+                    </Label>
                     <InputField
                       id="birthday"
                       name="birthday"
@@ -383,10 +429,14 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
 
               {/* Business Information */}
               <div className="space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">🏢 Thông tin doanh nghiệp</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">
+                  🏢 Thông tin doanh nghiệp
+                </h3>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Ngành nghề</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Ngành nghề
+                  </Label>
                   <SelectField
                     name="profession"
                     placeholder="Chọn ngành nghề"
@@ -411,15 +461,23 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Quy mô công ty</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Quy mô công ty
+                  </Label>
                   <SelectField
                     name="companySize"
                     placeholder="Chọn quy mô công ty"
                     options={[
                       { value: 'small', label: 'Nhỏ (1-50 nhân viên)' },
-                      { value: 'medium', label: 'Trung bình (51-200 nhân viên)' },
+                      {
+                        value: 'medium',
+                        label: 'Trung bình (51-200 nhân viên)',
+                      },
                       { value: 'large', label: 'Lớn (201-1000 nhân viên)' },
-                      { value: 'enterprise', label: 'Doanh nghiệp (1000+ nhân viên)' },
+                      {
+                        value: 'enterprise',
+                        label: 'Doanh nghiệp (1000+ nhân viên)',
+                      },
                     ]}
                     formik={formik}
                     selected={formik.values.companySize || ''}
@@ -430,7 +488,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                   />
                 </div>
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Trạng thái</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Trạng thái
+                  </Label>
                   <SelectField
                     name="status"
                     placeholder="Chọn trạng thái"
@@ -450,7 +510,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                 </div>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Kênh liên lạc ưa thích</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Kênh liên lạc ưa thích
+                  </Label>
                   <SelectField
                     name="favorCommunicationChannel"
                     placeholder="Chọn kênh liên lạc"
@@ -464,20 +526,26 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     formik={formik}
                     selected={formik.values.favorCommunicationChannel || ''}
                     onChangeSelected={(value) => {
-                      formik.setFieldValue('favorCommunicationChannel', value || '');
+                      formik.setFieldValue(
+                        'favorCommunicationChannel',
+                        value || '',
+                      );
                     }}
                     label=""
                   />
                 </div>
-
               </div>
 
               {/* Address Information */}
               <div className="md:col-span-2 space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">📍 Thông tin địa chỉ</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">
+                  📍 Thông tin địa chỉ
+                </h3>
 
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Địa chỉ</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Địa chỉ
+                  </Label>
                   <InputField
                     id="address"
                     name="address"
@@ -489,7 +557,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">Thành phố</Label>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Thành phố
+                    </Label>
                     <InputField
                       id="city"
                       name="city"
@@ -499,7 +569,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                     />
                   </div>
                   <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">Mã bưu điện</Label>
+                    <Label className="block text-sm font-medium text-gray-700 mb-2">
+                      Mã bưu điện
+                    </Label>
                     <InputField
                       id="postalCode"
                       name="postalCode"
@@ -513,9 +585,13 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
 
               {/* Additional Information */}
               <div className="md:col-span-2 space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">📝 Thông tin bổ sung</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">
+                  📝 Thông tin bổ sung
+                </h3>
                 <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">Ghi chú</Label>
+                  <Label className="block text-sm font-medium text-gray-700 mb-2">
+                    Ghi chú
+                  </Label>
                   <textarea
                     id="notes"
                     name="notes"
@@ -538,7 +614,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                       checked={formik.values.emailMarketing || false}
                       onChange={formik.handleChange}
                     />
-                    <span className="ml-2 text-sm text-gray-700">Đồng ý nhận email marketing</span>
+                    <span className="ml-2 text-sm text-gray-700">
+                      Đồng ý nhận email marketing
+                    </span>
                   </Label>
                   <Label className="flex items-center">
                     <input
@@ -549,7 +627,9 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
                       checked={formik.values.smsMarketing || false}
                       onChange={formik.handleChange}
                     />
-                    <span className="ml-2 text-sm text-gray-700">Đồng ý nhận SMS</span>
+                    <span className="ml-2 text-sm text-gray-700">
+                      Đồng ý nhận SMS
+                    </span>
                   </Label>
                 </div>
               </div>
@@ -557,9 +637,7 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
           </form>
         </DialogBody>
         <DialogFooter className="flex justify-between items-center">
-          <div className="text-sm text-gray-600">
-            * Các trường bắt buộc
-          </div>
+          <div className="text-sm text-gray-600">* Các trường bắt buộc</div>
           <div className="flex items-center space-x-3">
             <Button
               type="button"
@@ -573,12 +651,21 @@ export function ModalCustomer({ open, onClose, onSuccess, customer, isEdit = fal
             <Button
               type="button"
               onClick={handleSubmit}
-              disabled={loading || !formik.values.firstName || !formik.values.lastName || !formik.values.primaryPhone}
+              disabled={
+                loading
+                || !formik.values.firstName
+                || !formik.values.lastName
+                || !formik.values.primaryPhone
+              }
               className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
               {loading
-                ? (isEdit ? 'Đang cập nhật...' : 'Đang tạo...')
-                : (isEdit ? 'Cập nhật khách hàng' : 'Thêm khách hàng')}
+                ? isEdit
+                  ? 'Đang cập nhật...'
+                  : 'Đang tạo...'
+                : isEdit
+                  ? 'Cập nhật khách hàng'
+                  : 'Thêm khách hàng'}
             </Button>
           </div>
         </DialogFooter>

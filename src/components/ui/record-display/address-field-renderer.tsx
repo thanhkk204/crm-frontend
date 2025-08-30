@@ -22,9 +22,10 @@ export const handleAddressFieldChange = (
   value: string,
   onChange: (fieldName: string, newValue: any) => void,
 ) => {
-  const safeCurrentValue = typeof currentValue === 'object' && currentValue !== null
-    ? currentValue
-    : {};
+  const safeCurrentValue
+    = typeof currentValue === 'object' && currentValue !== null
+      ? currentValue
+      : {};
 
   const updatedValue: AddressValue = {
     addressStreet1: safeCurrentValue.addressStreet1 ?? '',
@@ -56,33 +57,57 @@ export const renderAddressField = (
       {' '}
       <InputField
         value={safeValue.addressStreet1 ?? ''}
-        onChange={(e: ChangeEvent<HTMLInputElement>) => handleAddressFieldChange(field, value, 'addressStreet1', e.target.value, onChange)}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleAddressFieldChange(
+            field,
+            value,
+            'addressStreet1',
+            e.target.value,
+            onChange,
+          )}
         label={`${field.label} - Địa chỉ`}
         type="text"
         placeholder="Số nhà, đường..."
       />
       <InputField
         value={safeValue.addressStreet2 ?? ''}
-        onChange={(e: ChangeEvent<HTMLInputElement>) => handleAddressFieldChange(field, value, 'addressStreet2', e.target.value, onChange)}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          handleAddressFieldChange(
+            field,
+            value,
+            'addressStreet2',
+            e.target.value,
+            onChange,
+          )}
         label="Địa chỉ dòng 2"
         type="text"
         placeholder="Căn hộ, P.O. box..."
       />
-
       <InputField
         value={safeValue.addressCity ?? ''}
         onChange={(e: ChangeEvent<HTMLInputElement>) =>
-          handleAddressFieldChange(field, value, 'addressCity', e.target.value, onChange)}
+          handleAddressFieldChange(
+            field,
+            value,
+            'addressCity',
+            e.target.value,
+            onChange,
+          )}
         label="Thành phố"
         type="text"
         placeholder="Thành phố..."
       />
-
       <div className="flex gap-2">
         <InputField
           value={safeValue.addressState ?? ''}
           onChange={(e: ChangeEvent<HTMLInputElement>) =>
-            handleAddressFieldChange(field, value, 'addressState', e.target.value, onChange)}
+            handleAddressFieldChange(
+              field,
+              value,
+              'addressState',
+              e.target.value,
+              onChange,
+            )}
           label="Tỉnh/Bang"
           type="text"
           placeholder="Tỉnh/Bang..."
@@ -91,17 +116,28 @@ export const renderAddressField = (
         <InputField
           value={safeValue.addressPostcode ?? ''}
           onChange={(e: ChangeEvent<HTMLInputElement>) =>
-            handleAddressFieldChange(field, value, 'addressPostcode', e.target.value, onChange)}
+            handleAddressFieldChange(
+              field,
+              value,
+              'addressPostcode',
+              e.target.value,
+              onChange,
+            )}
           label="Mã bưu điện"
           type="text"
           placeholder="Mã bưu điện..."
         />
       </div>
-
       <InputField
         value={safeValue.addressCountry ?? ''}
         onChange={(e: ChangeEvent<HTMLInputElement>) =>
-          handleAddressFieldChange(field, value, 'addressCountry', e.target.value, onChange)}
+          handleAddressFieldChange(
+            field,
+            value,
+            'addressCountry',
+            e.target.value,
+            onChange,
+          )}
         label="Quốc gia"
         type="text"
         placeholder="Quốc gia..."
@@ -124,11 +160,12 @@ export const renderNameField = (
     <div className="flex gap-2">
       <InputField
         value={safeValue.firstName ?? ''}
-        onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, {
-          ...safeValue,
-          firstName: e.target.value,
-          lastName: safeValue.lastName ?? '',
-        })}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          onChange(field.name, {
+            ...safeValue,
+            firstName: e.target.value,
+            lastName: safeValue.lastName ?? '',
+          })}
         label="Họ"
         type="text"
         placeholder="Nhập họ..."
@@ -136,11 +173,12 @@ export const renderNameField = (
 
       <InputField
         value={safeValue.lastName ?? ''}
-        onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(field.name, {
-          ...safeValue,
-          firstName: safeValue.firstName ?? '',
-          lastName: e.target.value,
-        })}
+        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+          onChange(field.name, {
+            ...safeValue,
+            firstName: safeValue.firstName ?? '',
+            lastName: e.target.value,
+          })}
         label="Tên"
         type="text"
         placeholder="Nhập tên..."

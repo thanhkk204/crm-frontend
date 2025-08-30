@@ -1,7 +1,17 @@
 'use client';
 import type { ChartConfig } from '../shadcn-ui/chart';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis } from 'recharts';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '../shadcn-ui/chart';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  XAxis,
+} from 'recharts';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from '../shadcn-ui/chart';
 
 const chartConfig = {
   desktop: {
@@ -26,10 +36,7 @@ const ChartLineBranch = () => {
       <ChartContainer config={chartConfig}>
         <BarChart accessibilityLayer data={chartData}>
           <CartesianGrid vertical={false} />
-          <XAxis
-            dataKey="month"
-            tickMargin={10}
-          />
+          <XAxis dataKey="month" tickMargin={10} />
           <ChartTooltip
             cursor={false}
             content={<ChartTooltipContent indicator="dashed" />}
@@ -38,7 +45,6 @@ const ChartLineBranch = () => {
         </BarChart>
       </ChartContainer>
     </ResponsiveContainer>
-
   );
 };
 

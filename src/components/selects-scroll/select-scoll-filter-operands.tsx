@@ -5,13 +5,20 @@ import { getOperandLabel } from '@/utils/multiple-objects/get-operand-label';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollFilterOperands = <T extends boolean>({ options, ...props }: SelectScrollStatusDefaultProps<T>) => {
-  const newOptions = useMemo(() => (options ?? [])?.map((filterOperand): IOptionSelect => {
-    return {
-      label: getOperandLabel(filterOperand as any),
-      value: filterOperand,
-    };
-  }), [options]);
+const SelectScrollFilterOperands = <T extends boolean>({
+  options,
+  ...props
+}: SelectScrollStatusDefaultProps<T>) => {
+  const newOptions = useMemo(
+    () =>
+      (options ?? [])?.map((filterOperand): IOptionSelect => {
+        return {
+          label: getOperandLabel(filterOperand as any),
+          value: filterOperand,
+        };
+      }),
+    [options],
+  );
 
   return (
     <SelectField

@@ -1,7 +1,12 @@
 'use client';
 
 import type { Id, KanbanColumn as KanbanColumnType } from '@/types/kanban';
-import type { Active, DragEndEvent, DragOverEvent, DragStartEvent } from '@dnd-kit/core';
+import type {
+  Active,
+  DragEndEvent,
+  DragOverEvent,
+  DragStartEvent,
+} from '@dnd-kit/core';
 import {
   DndContext,
   DragOverlay,
@@ -78,8 +83,13 @@ function KanbanBoard<T extends { id: Id }>({
       return;
     }
 
-    const activeColumn = columns.find(col => col.cards.some(card => card.id === activeId));
-    const overColumn = columns.find(col => col.id === overId || col.cards.some(card => card.id === overId));
+    const activeColumn = columns.find(col =>
+      col.cards.some(card => card.id === activeId),
+    );
+    const overColumn = columns.find(
+      col =>
+        col.id === overId || col.cards.some(card => card.id === overId),
+    );
 
     if (!activeColumn || !overColumn || activeColumn.id === overColumn.id) {
       return;
@@ -128,8 +138,12 @@ function KanbanBoard<T extends { id: Id }>({
       return;
     }
 
-    const activeColumn = columns.find(col => col.cards.some(card => card.id === activeId));
-    const overColumn = columns.find(col => col.cards.some(card => card.id === overId));
+    const activeColumn = columns.find(col =>
+      col.cards.some(card => card.id === activeId),
+    );
+    const overColumn = columns.find(col =>
+      col.cards.some(card => card.id === overId),
+    );
 
     if (!activeColumn || !overColumn || activeColumn.id !== overColumn.id) {
       // This case is handled by onDragOver, but we trigger the final state update here
@@ -175,7 +189,9 @@ function KanbanBoard<T extends { id: Id }>({
       </div>
       {typeof document !== 'undefined'
         && createPortal(
-          <DragOverlay>{activeCard ? renderCard(activeCard) : null}</DragOverlay>,
+          <DragOverlay>
+            {activeCard ? renderCard(activeCard) : null}
+          </DragOverlay>,
           document.body,
         )}
     </DndContext>

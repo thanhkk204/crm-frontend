@@ -10,11 +10,7 @@ const ActionDelete = <T,>({
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
-    <ActionBase
-      variant="red"
-      content={content}
-      {...props}
-    >
+    <ActionBase variant="red" content={content} {...props}>
       <IoMdTrash onClick={() => onClick?.(values)} size={20} />
     </ActionBase>
   );

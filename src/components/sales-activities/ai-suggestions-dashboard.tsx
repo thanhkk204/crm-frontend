@@ -1,6 +1,11 @@
 'use client';
 
-import { CustomersIcon, IconIllustrationCalendarEvent, IconIllustrationStar, ReportIcon } from '@/components/icons';
+import {
+  CustomersIcon,
+  IconIllustrationCalendarEvent,
+  IconIllustrationStar,
+  ReportIcon,
+} from '@/components/icons';
 import { Button } from '@/components/shadcn-ui/button';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { useGetAiInsightsQuery } from '@/generated/graphql';
@@ -64,8 +69,13 @@ const AISuggestionsDashboard = () => {
       <div className="p-4 bg-purple-50 rounded-lg shadow-sm border border-purple-200 flex items-center gap-4">
         <IconIllustrationStar size={24} className="text-purple-600" />
         <div>
-          <h2 className="text-lg font-bold text-purple-800">AI Gợi ý thông minh</h2>
-          <p className="text-gray-600 text-sm">AI phân tích dữ liệu leads và deals để đưa ra những gợi ý hành động tối ưu cho đội sales của bạn.</p>
+          <h2 className="text-lg font-bold text-purple-800">
+            AI Gợi ý thông minh
+          </h2>
+          <p className="text-gray-600 text-sm">
+            AI phân tích dữ liệu leads và deals để đưa ra những gợi ý hành động
+            tối ưu cho đội sales của bạn.
+          </p>
         </div>
       </div>
 
@@ -87,12 +97,18 @@ const AISuggestionsDashboard = () => {
 
       <div className="mt-6 flex justify-between items-center">
         <Tabs>
-          <TabItem active={activeTab === 'aiSuggestions'} onClick={() => setActiveTab('aiSuggestions')}>
+          <TabItem
+            active={activeTab === 'aiSuggestions'}
+            onClick={() => setActiveTab('aiSuggestions')}
+          >
             <div className="flex items-center gap-2">
               <span>Gợi ý AI (11)</span>
             </div>
           </TabItem>
-          <TabItem active={activeTab === 'chatWithAI'} onClick={() => setActiveTab('chatWithAI')}>
+          <TabItem
+            active={activeTab === 'chatWithAI'}
+            onClick={() => setActiveTab('chatWithAI')}
+          >
             <div className="flex items-center gap-2">
               <span>Chat với AI</span>
             </div>
@@ -145,9 +161,7 @@ const AISuggestionsDashboard = () => {
             })}
           </>
         )}
-        {activeTab === 'chatWithAI' && (
-          <AIChatTab />
-        )}
+        {activeTab === 'chatWithAI' && <AIChatTab />}
       </div>
     </div>
   );

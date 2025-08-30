@@ -2,8 +2,19 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import BadgeStatus from '@/components/ui/badge-status';
 import { MessageCircle } from 'lucide-react';
 
@@ -12,8 +23,12 @@ export default function InteractionReportTab() {
     <div className="p-6 space-y-8 mt-0">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">Báo cáo tương tác</h2>
-          <p className="text-slate-600">Phân tích hiệu quả tương tác qua các kênh</p>
+          <h2 className="text-xl font-bold text-slate-900">
+            Báo cáo tương tác
+          </h2>
+          <p className="text-slate-600">
+            Phân tích hiệu quả tương tác qua các kênh
+          </p>
         </div>
         <div className="flex items-center space-x-3">
           <Select defaultValue="all">
@@ -34,10 +49,16 @@ export default function InteractionReportTab() {
               <SelectItem value="month">Tháng này</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent">
+          <Button
+            variant="outline"
+            className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent"
+          >
             Excel
           </Button>
-          <Button variant="outline" className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent">
+          <Button
+            variant="outline"
+            className="border-slate-200 hover:bg-slate-50 shadow-sm bg-transparent"
+          >
             PDF
           </Button>
         </div>
@@ -52,23 +73,33 @@ export default function InteractionReportTab() {
                 <div className="p-2 bg-blue-100 rounded-lg">
                   <MessageCircle className="w-5 h-5 text-blue-600" />
                 </div>
-                <CardTitle className="text-lg font-semibold text-slate-900">Zalo</CardTitle>
+                <CardTitle className="text-lg font-semibold text-slate-900">
+                  Zalo
+                </CardTitle>
               </div>
-              <BadgeStatus className="bg-blue-600 hover:bg-blue-700 shadow-sm text-lg px-3 py-1">85.0%</BadgeStatus>
+              <BadgeStatus className="bg-blue-600 hover:bg-blue-700 shadow-sm text-lg px-3 py-1">
+                85.0%
+              </BadgeStatus>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <span className="text-sm font-medium text-slate-600">Tương tác:</span>
+                <span className="text-sm font-medium text-slate-600">
+                  Tương tác:
+                </span>
               </div>
               <div className="space-y-1">
-                <span className="text-sm font-medium text-slate-600">Chuyển đổi:</span>
+                <span className="text-sm font-medium text-slate-600">
+                  Chuyển đổi:
+                </span>
                 <p className="font-bold text-slate-900 text-lg">78</p>
               </div>
             </div>
             <div className="space-y-1">
-              <span className="text-sm font-medium text-slate-600">Thời gian phản hồi:</span>
+              <span className="text-sm font-medium text-slate-600">
+                Thời gian phản hồi:
+              </span>
               <p className="font-bold text-blue-600 text-lg">45 phút</p>
             </div>
           </CardContent>
@@ -81,11 +112,11 @@ export default function InteractionReportTab() {
                 <div className="p-2 bg-indigo-100 rounded-lg">
                   <MessageCircle className="w-5 h-5 text-indigo-600" />
                 </div>
-                <CardTitle className="text-lg font-semibold text-slate-900">Facebook</CardTitle>
+                <CardTitle className="text-lg font-semibold text-slate-900">
+                  Facebook
+                </CardTitle>
               </div>
-              <BadgeStatus
-                className="bg-indigo-100 text-indigo-700 border-indigo-200 text-lg px-3 py-1"
-              >
+              <BadgeStatus className="bg-indigo-100 text-indigo-700 border-indigo-200 text-lg px-3 py-1">
                 78.0%
               </BadgeStatus>
             </div>
@@ -93,16 +124,22 @@ export default function InteractionReportTab() {
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <span className="text-sm font-medium text-slate-600">Tương tác:</span>
+                <span className="text-sm font-medium text-slate-600">
+                  Tương tác:
+                </span>
                 <p className="font-bold text-slate-900 text-lg">890</p>
               </div>
               <div className="space-y-1">
-                <span className="text-sm font-medium text-slate-600">Chuyển đổi:</span>
+                <span className="text-sm font-medium text-slate-600">
+                  Chuyển đổi:
+                </span>
                 <p className="font-bold text-slate-900 text-lg">45</p>
               </div>
             </div>
             <div className="space-y-1">
-              <span className="text-sm font-medium text-slate-600">Thời gian phản hồi:</span>
+              <span className="text-sm font-medium text-slate-600">
+                Thời gian phản hồi:
+              </span>
               <p className="font-bold text-indigo-600 text-lg">1h 5m</p>
             </div>
           </CardContent>
@@ -113,7 +150,9 @@ export default function InteractionReportTab() {
       <div className="grid grid-cols-2 gap-8">
         <Card className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg font-semibold text-slate-900">Phân tích thời gian phản hồi</CardTitle>
+            <CardTitle className="text-lg font-semibold text-slate-900">
+              Phân tích thời gian phản hồi
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border border-blue-100">
@@ -146,7 +185,9 @@ export default function InteractionReportTab() {
 
         <Card className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
           <CardHeader className="pb-4">
-            <CardTitle className="text-lg font-semibold text-slate-900">Nhân viên xuất sắc</CardTitle>
+            <CardTitle className="text-lg font-semibold text-slate-900">
+              Nhân viên xuất sắc
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
             {[
@@ -183,11 +224,17 @@ export default function InteractionReportTab() {
                   <div
                     className={`w-10 h-10 ${person.color} rounded-full flex items-center justify-center shadow-lg`}
                   >
-                    <span className="text-sm font-bold text-white">{person.rank}</span>
+                    <span className="text-sm font-bold text-white">
+                      {person.rank}
+                    </span>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900">{person.name}</p>
-                    <p className="text-sm text-slate-600">{person.interactions}</p>
+                    <p className="font-semibold text-slate-900">
+                      {person.name}
+                    </p>
+                    <p className="text-sm text-slate-600">
+                      {person.interactions}
+                    </p>
                   </div>
                 </div>
                 <div className="text-right">

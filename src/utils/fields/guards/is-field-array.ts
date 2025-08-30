@@ -1,5 +1,8 @@
 import type { FieldDefinition } from '@/types/record-fields/FieldDefinition';
-import type { FieldArrayMetadata, FieldMetadata } from '@/types/record-fields/FieldMetadata';
+import type {
+  FieldArrayMetadata,
+  FieldMetadata,
+} from '@/types/record-fields/FieldMetadata';
 import { FieldMetadataType } from '@/generated/graphql';
 
 export const isFieldArray = (

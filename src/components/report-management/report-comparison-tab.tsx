@@ -3,8 +3,25 @@
 
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
-import { ArrowDownRight, ArrowUpRight, BarChart3, DollarSign, Download, Plus, Share2, ShoppingCart, Target, Users } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  BarChart3,
+  DollarSign,
+  Download,
+  Plus,
+  Share2,
+  ShoppingCart,
+  Target,
+  Users,
+} from 'lucide-react';
 
 export default function ComparisonReportTab() {
   return (
@@ -15,9 +32,13 @@ export default function ComparisonReportTab() {
             <div className="p-2 bg-purple-100 rounded-lg">
               <BarChart3 className="w-5 h-5 text-purple-600" />
             </div>
-            <h2 className="text-xl font-bold text-slate-900">So sánh thời gian</h2>
+            <h2 className="text-xl font-bold text-slate-900">
+              So sánh thời gian
+            </h2>
           </div>
-          <p className="text-slate-600">So sánh hiệu suất giữa các kỳ khác nhau</p>
+          <p className="text-slate-600">
+            So sánh hiệu suất giữa các kỳ khác nhau
+          </p>
         </div>
         <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/25">
           <Plus className="w-4 h-4 mr-2" />
@@ -65,15 +86,27 @@ export default function ComparisonReportTab() {
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-semibold text-slate-900 text-lg">Tháng này vs Tháng trước</h3>
-              <p className="text-sm text-slate-600 mt-1">1/6/2025 - 7/6/2025 vs 1/5/2025 - 7/5/2025</p>
+              <h3 className="font-semibold text-slate-900 text-lg">
+                Tháng này vs Tháng trước
+              </h3>
+              <p className="text-sm text-slate-600 mt-1">
+                1/6/2025 - 7/6/2025 vs 1/5/2025 - 7/5/2025
+              </p>
             </div>
             <div className="flex items-center space-x-3">
-              <Button variant="outline" size="sm" className="border-slate-200 hover:bg-white bg-transparent">
+              <Button
+                variant="outline"
+                size="sm"
+                className="border-slate-200 hover:bg-white bg-transparent"
+              >
                 <Download className="w-4 h-4 mr-2" />
                 Excel
               </Button>
-              <Button variant="outline" size="sm" className="border-slate-200 hover:bg-white bg-transparent">
+              <Button
+                variant="outline"
+                size="sm"
+                className="border-slate-200 hover:bg-white bg-transparent"
+              >
                 <Share2 className="w-4 h-4 mr-2" />
                 Chia sẻ
               </Button>
@@ -128,7 +161,9 @@ export default function ComparisonReportTab() {
           >
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-medium text-slate-600">{metric.title}</span>
+                <span className="text-sm font-medium text-slate-600">
+                  {metric.title}
+                </span>
                 <div
                   className={`p-2 bg-gradient-to-br from-${metric.color}-500 to-${metric.color}-600 rounded-lg shadow-sm`}
                 >
@@ -138,11 +173,15 @@ export default function ComparisonReportTab() {
               <div className="space-y-3">
                 <div>
                   <p className="text-xs text-slate-500">Tháng này:</p>
-                  <p className="text-xl font-bold text-slate-900">{metric.current}</p>
+                  <p className="text-xl font-bold text-slate-900">
+                    {metric.current}
+                  </p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-500">Tháng trước:</p>
-                  <p className="text-lg font-semibold text-slate-700">{metric.previous}</p>
+                  <p className="text-lg font-semibold text-slate-700">
+                    {metric.previous}
+                  </p>
                 </div>
                 <div className="flex items-center space-x-1">
                   {metric.positive
@@ -173,8 +212,12 @@ export default function ComparisonReportTab() {
                 <BarChart3 className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900 text-lg">AI Phân tích so sánh</h3>
-                <p className="text-sm text-slate-600">Insights thông minh từ dữ liệu so sánh</p>
+                <h3 className="font-semibold text-slate-900 text-lg">
+                  AI Phân tích so sánh
+                </h3>
+                <p className="text-sm text-slate-600">
+                  Insights thông minh từ dữ liệu so sánh
+                </p>
               </div>
             </div>
             <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 shadow-lg shadow-purple-500/25">

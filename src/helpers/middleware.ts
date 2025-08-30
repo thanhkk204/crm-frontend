@@ -10,21 +10,30 @@ export const getRefreshTokenMiddleware = (request: NextRequest) => {
   return request.cookies.get(REFRESH_TOKEN)?.value;
 };
 
-export const setAccessTokenMiddleware = (token: string, respone: NextResponse) => {
+export const setAccessTokenMiddleware = (
+  token: string,
+  respone: NextResponse,
+) => {
   return respone.cookies.set(ACCESS_TOKEN, token, {
     path: '/',
     secure: true,
   });
 };
 
-export const setRefreshTokenMiddleware = (token: string, respone: NextResponse) => {
+export const setRefreshTokenMiddleware = (
+  token: string,
+  respone: NextResponse,
+) => {
   return respone.cookies.set(REFRESH_TOKEN, token, {
     path: '/',
     secure: true,
   });
 };
 
-export const setTokensMiddleware = (auth: AuthTokenPair, respone: NextResponse) => {
+export const setTokensMiddleware = (
+  auth: AuthTokenPair,
+  respone: NextResponse,
+) => {
   setAccessTokenMiddleware(auth.accessToken.token, respone);
   setRefreshTokenMiddleware(auth.refreshToken.token, respone);
 };

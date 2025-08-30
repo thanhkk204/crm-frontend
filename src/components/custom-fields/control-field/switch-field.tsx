@@ -10,7 +10,9 @@ import WapperControl from '../wapper-control';
 
 export type SwitchFieldProps = {
   value?: number | string | boolean;
-} & IFormDefault<any> & Omit<SwitchProps, 'value'> & FieldWapperControlOmit;
+} & IFormDefault<any> &
+Omit<SwitchProps, 'value'> &
+FieldWapperControlOmit;
 
 const SwitchField: FC<SwitchFieldProps> = ({
   formik,

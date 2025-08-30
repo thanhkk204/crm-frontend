@@ -1,9 +1,21 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/shadcn-ui/command';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from '@/components/shadcn-ui/command';
 
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { cn } from '@/utils/cn';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import * as React from 'react';
@@ -21,7 +33,13 @@ type MultiSelectProps = {
   className?: string;
 };
 
-export function MultiSelect({ options, selected, onSelectChange, placeholder, className }: MultiSelectProps) {
+export function MultiSelect({
+  options,
+  selected,
+  onSelectChange,
+  placeholder,
+  className,
+}: MultiSelectProps) {
   const [open, setOpen] = React.useState(false);
 
   const handleSelect = (value: string) => {
@@ -36,7 +54,9 @@ export function MultiSelect({ options, selected, onSelectChange, placeholder, cl
     onSelectChange(newSelected);
   };
 
-  const selectedOptions = options.filter(option => selected.includes(option.value));
+  const selectedOptions = options.filter(option =>
+    selected.includes(option.value),
+  );
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -69,7 +89,9 @@ export function MultiSelect({ options, selected, onSelectChange, placeholder, cl
                   <Check
                     className={cn(
                       'mr-2 h-4 w-4',
-                      selected.includes(option.value) ? 'opacity-100' : 'opacity-0',
+                      selected.includes(option.value)
+                        ? 'opacity-100'
+                        : 'opacity-0',
                     )}
                   />
                   {option.label}

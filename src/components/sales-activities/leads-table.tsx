@@ -10,23 +10,45 @@ export type LeadsTableProps = {
   loading?: boolean;
   hasNextPage?: boolean;
   handleScrollBottom?: () => void;
-} & Pick<IColumnSalesActivities, 'handleDelete' | 'handleForm' | 'fields' | 'objectMetadataItem' | 'handleFormConversion' | 'handleFormDetail' | 'handleExportLead'>;
+} & Pick<
+  IColumnSalesActivities,
+  | 'handleDelete'
+  | 'handleForm'
+  | 'fields'
+  | 'objectMetadataItem'
+  | 'handleFormConversion'
+  | 'handleFormDetail'
+  | 'handleExportLead'
+>;
 
-const LeadsTable: FC<LeadsTableProps> = ({ data, handleDelete, handleForm, loading, hasNextPage, handleScrollBottom, handleFormConversion, handleFormDetail, handleExportLead }) => {
-  const newColumnTableLeads
-    = useMemo(() => columnTableLeads({
+const LeadsTable: FC<LeadsTableProps> = ({
+  data,
+  handleDelete,
+  handleForm,
+  loading,
+  hasNextPage,
+  handleScrollBottom,
+  handleFormConversion,
+  handleFormDetail,
+  handleExportLead,
+}) => {
+  const newColumnTableLeads = useMemo(
+    () =>
+      columnTableLeads({
+        handleDelete,
+        handleForm,
+        handleFormConversion,
+        handleFormDetail,
+        handleExportLead,
+      }),
+    [
       handleDelete,
       handleForm,
       handleFormConversion,
       handleFormDetail,
       handleExportLead,
-    }), [
-      handleDelete,
-      handleForm,
-      handleFormConversion,
-      handleFormDetail,
-      handleExportLead,
-    ]);
+    ],
+  );
 
   return (
     <ReactTableGridCustom

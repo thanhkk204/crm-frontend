@@ -9,9 +9,21 @@ import { Popover, PopoverContent } from '../shadcn-ui/popover';
 
 type ButtonActionShowHideColumnsProps<T> = {
   columns?: useShowHideColumnReturn<T, unknown>['newShowhideColumns'];
-} & ButtonProps & Partial<Pick<useShowHideColumnReturn<T, unknown>, 'hiddenColumns' | 'changeHiddenColumn'>>;
+} & ButtonProps &
+Partial<
+  Pick<
+    useShowHideColumnReturn<T, unknown>,
+      'hiddenColumns' | 'changeHiddenColumn'
+  >
+>;
 
-const ButtonActionShowHideColumns = <T,>({ children, columns, hiddenColumns, changeHiddenColumn, ...props }: ButtonActionShowHideColumnsProps<T>) => {
+const ButtonActionShowHideColumns = <T,>({
+  children,
+  columns,
+  hiddenColumns,
+  changeHiddenColumn,
+  ...props
+}: ButtonActionShowHideColumnsProps<T>) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -42,7 +54,6 @@ const ButtonActionShowHideColumns = <T,>({ children, columns, hiddenColumns, cha
             })}
           </div>
         </div>
-
       </PopoverContent>
     </Popover>
   );

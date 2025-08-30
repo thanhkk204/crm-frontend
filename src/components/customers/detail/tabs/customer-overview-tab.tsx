@@ -10,7 +10,9 @@ type CustomerOverviewTabProps = {
   customer: CustomerDisplayData;
 };
 
-export default function CustomerOverviewTab({ customer }: CustomerOverviewTabProps) {
+export default function CustomerOverviewTab({
+  customer,
+}: CustomerOverviewTabProps) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-6">

@@ -31,7 +31,12 @@ export const columnTableRoles: TColumnsTable<Role> = [
       const currentUser = workspaceMembers?.[0];
       return (
         <div className="flex items-center gap-4">
-          {currentUser?.name?.firstName && <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={currentUser?.name?.firstName} />}
+          {currentUser?.name?.firstName && (
+            <AvatarPlaceholder
+              className="text-[#3b7010] bg-[#d6f5bc]"
+              name={currentUser?.name?.firstName}
+            />
+          )}
           <span>{count}</span>
         </div>
       );
@@ -39,14 +44,19 @@ export const columnTableRoles: TColumnsTable<Role> = [
   },
 ];
 
-export const columnTableRolesAssignment: TColumnsTable<Role['workspaceMembers'][number]> = [
+export const columnTableRolesAssignment: TColumnsTable<
+  Role['workspaceMembers'][number]
+> = [
   {
     key: 'name.firstName',
     name: 'Name',
     renderCell: ({ row: { name } }) => {
       return (
         <div className="flex items-center gap-2">
-          <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={name?.firstName} />
+          <AvatarPlaceholder
+            className="text-[#3b7010] bg-[#d6f5bc]"
+            name={name?.firstName}
+          />
           <span>{joinFullName({ name })}</span>
         </div>
       );

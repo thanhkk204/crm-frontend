@@ -14,7 +14,10 @@ type SignInFormProps = {
   inputFieldClass: string;
 };
 
-export const SignInForm: React.FC<SignInFormProps> = ({ formik, inputFieldClass }) => (
+export const SignInForm: React.FC<SignInFormProps> = ({
+  formik,
+  inputFieldClass,
+}) => (
   <>
     <InputField
       formik={formik}
@@ -35,12 +38,11 @@ export const SignInForm: React.FC<SignInFormProps> = ({ formik, inputFieldClass 
       className={inputFieldClass}
     />
     <div className="flex items-center justify-between w-full my-6">
-      <CheckboxField
-        name="savePassword"
-        label="Nhớ mật khẩu"
-        formik={formik}
-      />
-      <LinkLanguage href={routerPath.forgotPassword} className="text-sm text-black hover:text-blue-500 transition-colors">
+      <CheckboxField name="savePassword" label="Nhớ mật khẩu" formik={formik} />
+      <LinkLanguage
+        href={routerPath.forgotPassword}
+        className="text-sm text-black hover:text-blue-500 transition-colors"
+      >
         Quên mật khẩu?
       </LinkLanguage>
     </div>

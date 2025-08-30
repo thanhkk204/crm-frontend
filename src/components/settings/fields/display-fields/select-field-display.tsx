@@ -13,6 +13,9 @@ export const SelectFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
   }
 
   return (
-    <SelectDisplay color={selectedOption?.color} label={selectedOption?.label} />
+    <SelectDisplay
+      color={selectedOption?.color}
+      label={selectedOption?.label}
+    />
   );
 };

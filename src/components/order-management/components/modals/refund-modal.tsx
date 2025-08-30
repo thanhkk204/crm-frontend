@@ -10,7 +10,10 @@ type RefundModalProps = {
     reason: string;
     notes: string;
   };
-  onRefundDataChange: (field: keyof RefundModalProps['refundData'], value: string | number) => void;
+  onRefundDataChange: (
+    field: keyof RefundModalProps['refundData'],
+    value: string | number,
+  ) => void;
   onClose: () => void;
   onConfirm: () => void;
   maxAmount: number;
@@ -34,11 +37,16 @@ export const RefundModal = ({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-60">
       <div className="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
         <div className="p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Hoàn tiền/Hủy đơn</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-4">
+            Hoàn tiền/Hủy đơn
+          </h3>
 
           <div className="space-y-4">
             <div>
-              <label htmlFor="refund-amount" className="block text-sm font-medium text-gray-700 mb-2">
+              <label
+                htmlFor="refund-amount"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
                 Số tiền hoàn (VNĐ)
               </label>
               <input
@@ -47,14 +55,21 @@ export const RefundModal = ({
                 min="0"
                 max={maxAmount}
                 value={refundData.amount}
-                onChange={e => onRefundDataChange('amount', Number.parseFloat(e.target.value) || 0)}
+                onChange={e =>
+                  onRefundDataChange(
+                    'amount',
+                    Number.parseFloat(e.target.value) || 0,
+                  )}
                 className="w-full border border-gray-300 rounded px-3 py-2"
                 placeholder={`Tối đa: ${formatCurrency(maxAmount)}`}
               />
             </div>
 
             <div>
-              <label htmlFor="refund-method" className="block text-sm font-medium text-gray-700 mb-2">
+              <label
+                htmlFor="refund-method"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
                 Phương thức hoàn
               </label>
               <select
@@ -71,7 +86,10 @@ export const RefundModal = ({
             </div>
 
             <div>
-              <label htmlFor="refund-reason" className="block text-sm font-medium text-gray-700 mb-2">
+              <label
+                htmlFor="refund-reason"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
                 Lý do hoàn/hủy
               </label>
               <textarea

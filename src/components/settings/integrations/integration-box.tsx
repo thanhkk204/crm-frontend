@@ -16,7 +16,13 @@ export type IntegrationBoxProps = {
   textBtn?: string;
 };
 
-const IntegrationBox: FC<IntegrationBoxProps> = ({ images, title, href, type, textBtn }) => {
+const IntegrationBox: FC<IntegrationBoxProps> = ({
+  images,
+  title,
+  href,
+  type,
+  textBtn,
+}) => {
   const isAdd = type === 'Add';
   const isUse = type === 'Use';
   const isActive = type === 'Active';
@@ -46,7 +52,12 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({ images, title, href, type, te
       <div className="flex items-center">
         {!isActive && !isSoon && (
           <Button variant="outline" size="sm" className="h-6">
-            <LinkLanguage href={href} target={!isAdd ? '_blank' : undefined} isExternal={!!isAdd} className="flex items-center gap-1">
+            <LinkLanguage
+              href={href}
+              target={!isAdd ? '_blank' : undefined}
+              isExternal={!!isAdd}
+              className="flex items-center gap-1"
+            >
               {isAdd && <IconPlus />}
               {isUse && <IconBolt />}
               {!isAdd && !isUse && <IconArrowUpRight />}
@@ -55,7 +66,11 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({ images, title, href, type, te
           </Button>
         )}
         {type === 'Active' && <BadgeStatus>Active</BadgeStatus>}
-        {type === 'Soon' && <Badge className="!rounded-full bg-0000000a hover:bg-0000000a text-b3b3b3 select-none">Soon</Badge>}
+        {type === 'Soon' && (
+          <Badge className="!rounded-full bg-0000000a hover:bg-0000000a text-b3b3b3 select-none">
+            Soon
+          </Badge>
+        )}
       </div>
     </SelectorWrapper>
   );

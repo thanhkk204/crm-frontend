@@ -12,17 +12,14 @@ export const useInputDebounced = ({
 }: useInputDebouncedPayload) => {
   const [inputValue, setInputValue] = useState<string>('');
   // Tạo hàm debounce bằng useMemo để không bị re-create khi render
-  const debouncedChange = useMemo(
-    () => {
-      if (onValueChange) {
-        return debounce((value: string) => {
-          onValueChange(notTrim ? value : value?.trim());
-        }, timer);
-      }
-      return undefined;
-    },
-    [onValueChange, timer, notTrim],
-  );
+  const debouncedChange = useMemo(() => {
+    if (onValueChange) {
+      return debounce((value: string) => {
+        onValueChange(notTrim ? value : value?.trim());
+      }, timer);
+    }
+    return undefined;
+  }, [onValueChange, timer, notTrim]);
 
   const handleChange = useCallback(
     (value: string) => {

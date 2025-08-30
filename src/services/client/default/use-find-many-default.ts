@@ -5,8 +5,14 @@ import { useState } from 'react';
 
 type IUseFindManyDefaultPayload = {} & TUseRecordIndexTableQueryPayload;
 
-export const useFindManyDefault = ({ objectNameSingular, recordFilters, cursor }: IUseFindManyDefaultPayload) => {
-  const [applyRecordFilter, setApplyRecordFilter] = useState<IApplyOneRecordFilter[]>([]);
+export const useFindManyDefault = ({
+  objectNameSingular,
+  recordFilters,
+  cursor,
+}: IUseFindManyDefaultPayload) => {
+  const [applyRecordFilter, setApplyRecordFilter] = useState<
+    IApplyOneRecordFilter[]
+  >([]);
   const dataFindMany = useRecordIndexTableQuery({
     objectNameSingular,
     recordFilters,

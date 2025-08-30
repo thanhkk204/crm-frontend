@@ -3,9 +3,7 @@ import type {
   EmployeeStatusEnum,
   EmploymentTypeEnum,
 } from '@/generated/graphql';
-import {
-  useEmployeesListLazyQuery,
-} from '@/generated/graphql';
+import { useEmployeesListLazyQuery } from '@/generated/graphql';
 import { useCallback, useEffect, useState } from 'react';
 
 export type EmployeeListFilters = {
@@ -34,7 +32,9 @@ export type EmployeeListFilters = {
 export const useEmployeesList = (initialFilters?: EmployeeListFilters) => {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
-  const [filters, setFilters] = useState<EmployeeListFilters>(initialFilters || {});
+  const [filters, setFilters] = useState<EmployeeListFilters>(
+    initialFilters || {},
+  );
   const [searchText, setSearchText] = useState('');
 
   // Convert our UI filters to GraphQL filters
@@ -62,14 +62,15 @@ export const useEmployeesList = (initialFilters?: EmployeeListFilters) => {
   }, [filters]);
 
   // Initialize the query
-  const [fetchEmployees, { data, loading, error, refetch }] = useEmployeesListLazyQuery({
-    variables: {
-      page,
-      limit,
-      filters: getGraphQLFilters(),
-    },
-    fetchPolicy: 'cache-and-network',
-  });
+  const [fetchEmployees, { data, loading, error, refetch }]
+    = useEmployeesListLazyQuery({
+      variables: {
+        page,
+        limit,
+        filters: getGraphQLFilters(),
+      },
+      fetchPolicy: 'cache-and-network',
+    });
 
   // Handle search text change with debouncing
   useEffect(() => {
@@ -93,7 +94,10 @@ export const useEmployeesList = (initialFilters?: EmployeeListFilters) => {
   }, [fetchEmployees, page, limit, getGraphQLFilters]);
 
   // Handle filter changes
-  const handleFilterChange = (key: keyof EmployeeListFilters, value: unknown) => {
+  const handleFilterChange = (
+    key: keyof EmployeeListFilters,
+    value: unknown,
+  ) => {
     setFilters(prev => ({ ...prev, [key]: value }));
     // Reset to first page when filters change
     setPage(1);

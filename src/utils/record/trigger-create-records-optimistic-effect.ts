@@ -1,5 +1,8 @@
 import type { ObjectPermission } from '@/generated/graphql';
-import type { CachedObjectRecordQueryVariables, RecordGqlRefEdge } from '@/types/cache';
+import type {
+  CachedObjectRecordQueryVariables,
+  RecordGqlRefEdge,
+} from '@/types/cache';
 import type { ObjectMetadataItem, RecordGqlNode } from '@/types/graphql';
 import type { ApolloCache, StoreObject } from '@apollo/client';
 import { isNonEmptyString } from '@sniptt/guards';

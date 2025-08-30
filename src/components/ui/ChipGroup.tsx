@@ -19,7 +19,11 @@ const ChipGroup: React.FC<ChipGroupProps> = ({ items }) => {
           <Chip
             key={key}
             label={item.label}
-            className={item.isPrimary ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'}
+            className={
+              item.isPrimary
+                ? 'bg-blue-100 text-blue-800'
+                : 'bg-gray-100 text-gray-800'
+            }
           />
         );
 

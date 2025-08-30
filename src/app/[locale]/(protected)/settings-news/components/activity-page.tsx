@@ -12,8 +12,18 @@ import { IconDownload, IconFilter, IconUser } from '@tabler/icons-react';
 const summaryStats: StatisticsCardProps[] = [
   { title: 'Tổng hoạt động', value: 5, icon: 'IconTrendingUp', color: 'blue' },
   { title: 'Hôm nay', value: 0, icon: 'IconCalendar', color: 'green' },
-  { title: 'Người dùng hoạt động', value: 4, icon: 'IconUsersGroup', color: 'purple' },
-  { title: 'Module phổ biến', value: 'leads', icon: 'IconChartBar', color: 'orange' },
+  {
+    title: 'Người dùng hoạt động',
+    value: 4,
+    icon: 'IconUsersGroup',
+    color: 'purple',
+  },
+  {
+    title: 'Module phổ biến',
+    value: 'leads',
+    icon: 'IconChartBar',
+    color: 'orange',
+  },
 ];
 
 // Dữ liệu mẫu nhật ký hoạt động
@@ -38,7 +48,8 @@ const activityLogs = [
     role: 'manager',
     status: 'Thành công',
     statusColor: 'bg-blue-600',
-    action: 'Cập nhật trạng thái deal #456 từ "Đàm phán" thành "Đóng thành công"',
+    action:
+      'Cập nhật trạng thái deal #456 từ "Đàm phán" thành "Đóng thành công"',
     module: 'deals',
     ip: '192.168.1.101',
     device: 'Firefox/Windows',
@@ -157,11 +168,27 @@ const ActivityPage = () => {
 
         {/* Bộ lọc */}
         <Card className="p-6 mb-2">
-          <TitleWithDescription title="Bộ lọc" classNameTitle="text-base" className="space-y-5">
+          <TitleWithDescription
+            title="Bộ lọc"
+            classNameTitle="text-base"
+            className="space-y-5"
+          >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <SelectField options={filterOptions.module} label="Module" placeholder="Tất cả module" />
-              <SelectField options={filterOptions.action} label="Hành động" placeholder="Tất cả hành động" />
-              <SelectField options={filterOptions.user} label="Người dùng" placeholder="Tất cả người dùng" />
+              <SelectField
+                options={filterOptions.module}
+                label="Module"
+                placeholder="Tất cả module"
+              />
+              <SelectField
+                options={filterOptions.action}
+                label="Hành động"
+                placeholder="Tất cả hành động"
+              />
+              <SelectField
+                options={filterOptions.user}
+                label="Người dùng"
+                placeholder="Tất cả người dùng"
+              />
               <DatePickerField label="Ngày" placeholder="Chọn ngày" />
             </div>
           </TitleWithDescription>
@@ -176,14 +203,25 @@ const ActivityPage = () => {
             classNameTitle="text-base"
           >
             {activityLogs.map(log => (
-              <div key={log.id} className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white">
+              <div
+                key={log.id}
+                className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white"
+              >
                 <div className="flex items-center gap-2">
                   {log.icon}
                   <span className="font-semibold">{log.name}</span>
-                  <span className="ml-2 px-2 py-0.5 rounded bg-gray-100 text-xs font-medium text-gray-600">{log.role}</span>
-                  <span className={`ml-2 px-2 py-0.5 rounded text-xs font-medium text-white ${log.statusColor}`}>{log.status}</span>
+                  <span className="ml-2 px-2 py-0.5 rounded bg-gray-100 text-xs font-medium text-gray-600">
+                    {log.role}
+                  </span>
+                  <span
+                    className={`ml-2 px-2 py-0.5 rounded text-xs font-medium text-white ${log.statusColor}`}
+                  >
+                    {log.status}
+                  </span>
                 </div>
-                <div className="text-sm text-gray-700 mt-1 md:mt-0">{log.action}</div>
+                <div className="text-sm text-gray-700 mt-1 md:mt-0">
+                  {log.action}
+                </div>
                 <div className="flex flex-col md:flex-row md:items-center gap-2 text-xs text-gray-500 mt-1 md:mt-0">
                   <span>
                     Module:
@@ -202,14 +240,15 @@ const ActivityPage = () => {
                     {log.logId}
                   </span>
                 </div>
-                <div className="text-sm text-gray-500 mt-1 md:mt-0 min-w-[180px] text-right">{log.time}</div>
+                <div className="text-sm text-gray-500 mt-1 md:mt-0 min-w-[180px] text-right">
+                  {log.time}
+                </div>
               </div>
             ))}
           </TitleWithDescription>
         </Card>
       </div>
     </div>
-
   );
 };
 

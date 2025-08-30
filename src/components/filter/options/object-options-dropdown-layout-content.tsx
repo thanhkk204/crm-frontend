@@ -1,6 +1,14 @@
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterBackButtonHeader, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import {
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from '@/components/shadcn-ui/dropdown-menu';
+import {
+  FilterBackButtonHeader,
+  FilterDropdownMenuItem,
+} from '@/components/ui/filter-dropdown';
 import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-options-dropdown-view-content-provider';
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
 import { useUpdateView } from '@/services/client/metadata/use-update-view';
@@ -27,7 +35,8 @@ const ObjectOptionsDropdownLayoutContent = () => {
   const { handleUpdateRecord } = useUpdateView();
   const isKanbanMetadata = !!view?.kanbanFieldMetadataId;
   const isKanban = view?.type === 'kanban';
-  const isSidePanel = (view?.openRecordIn as any) === ViewOpenRecordInType.SIDE_PANEL;
+  const isSidePanel
+    = (view?.openRecordIn as any) === ViewOpenRecordInType.SIDE_PANEL;
   const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();
   return (
     <div>
@@ -66,11 +75,15 @@ const ObjectOptionsDropdownLayoutContent = () => {
       <DropdownMenuSeparator className="my-0" />
       <DropdownMenuGroup className="m-1">
         <DropdownMenuItem
-          onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT_OPEN_IN, e)}
+          onClick={e =>
+            handleContentChange(CONTENT_TYPE_OPTIONS.LAYOUT_OPEN_IN, e)}
         >
           <FilterDropdownMenuItem
             icon={isSidePanel ? 'IconLayoutSidebarRight' : 'IconLayoutNavbar'}
-            label={jointLabelOption('Open in', isSidePanel ? 'Side Panel' : 'Record Page')}
+            label={jointLabelOption(
+              'Open in',
+              isSidePanel ? 'Side Panel' : 'Record Page',
+            )}
             isChevron
           />
         </DropdownMenuItem>
@@ -78,7 +91,8 @@ const ObjectOptionsDropdownLayoutContent = () => {
         {isKanban && (
           <>
             <DropdownMenuItem
-              onClick={e => handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS, e)}
+              onClick={e =>
+                handleContentChange(CONTENT_TYPE_OPTIONS.RECORD_GROUPS, e)}
             >
               <FilterDropdownMenuItem
                 icon="IconLayoutList"
@@ -103,9 +117,7 @@ const ObjectOptionsDropdownLayoutContent = () => {
             </DropdownMenuItem>
           </>
         )}
-
       </DropdownMenuGroup>
-
     </div>
   );
 };

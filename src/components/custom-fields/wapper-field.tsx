@@ -15,7 +15,8 @@ export type WapperFieldProps = {
   name?: string;
   msgError?: string;
   classWapper?: string;
-} & PropsWithChildren & Pick<IFormDefault<any>, 'formik' | 'msgError'>;
+} & PropsWithChildren &
+Pick<IFormDefault<any>, 'formik' | 'msgError'>;
 
 const WapperField: FC<WapperFieldProps> = ({
   label,

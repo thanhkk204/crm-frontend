@@ -2,27 +2,28 @@ import { useDeleteEmployeeMutation } from '@/generated/graphql';
 import { toast } from 'sonner';
 
 export const useEmployeeDelete = (onSuccess?: () => void) => {
-  const [deleteEmployeeMutation, { loading, error }] = useDeleteEmployeeMutation({
-    onCompleted: (data) => {
-      const employeeName = data.deleteEmployee
-        ? `${data.deleteEmployee.firstName || ''} ${data.deleteEmployee.lastName || ''}`.trim()
-        : 'nhân viên';
-      toast.success(`Đã xóa ${employeeName} thành công!`);
-      onSuccess?.(); // Call refetch function if provided
-    },
-    onError: (error) => {
-      // Handle different types of errors
-      if (error.networkError) {
-        toast.error('Lỗi kết nối mạng. Vui lòng thử lại.');
-      } else {
-        toast.error(`Lỗi khi xóa nhân viên: ${error.message}`);
-      }
-    },
-    // Refetch queries after successful mutation
-    refetchQueries: ['EmployeesList'],
-    // Handle network errors and retry logic
-    errorPolicy: 'all',
-  });
+  const [deleteEmployeeMutation, { loading, error }]
+    = useDeleteEmployeeMutation({
+      onCompleted: (data) => {
+        const employeeName = data.deleteEmployee
+          ? `${data.deleteEmployee.firstName || ''} ${data.deleteEmployee.lastName || ''}`.trim()
+          : 'nhân viên';
+        toast.success(`Đã xóa ${employeeName} thành công!`);
+        onSuccess?.(); // Call refetch function if provided
+      },
+      onError: (error) => {
+        // Handle different types of errors
+        if (error.networkError) {
+          toast.error('Lỗi kết nối mạng. Vui lòng thử lại.');
+        } else {
+          toast.error(`Lỗi khi xóa nhân viên: ${error.message}`);
+        }
+      },
+      // Refetch queries after successful mutation
+      refetchQueries: ['EmployeesList'],
+      // Handle network errors and retry logic
+      errorPolicy: 'all',
+    });
 
   const deleteEmployee = async (employeeId: string) => {
     try {

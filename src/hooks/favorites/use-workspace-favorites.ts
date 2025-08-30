@@ -10,10 +10,13 @@ import { useGetObjectRecordIdentifierByNameSingular } from '../object-metadata/u
 import { usePrefetchedFavoritesData } from './use-prefetched-favorites-data';
 
 export const useWorkspaceFavorites = () => {
-  const { handleFindObjItems, objectItems: objectMetadataItems } = useObjectItemsProvider();
+  const { handleFindObjItems, objectItems: objectMetadataItems }
+    = useObjectItemsProvider();
   const { workspaceFavorites } = usePrefetchedFavoritesData();
   const { views: prefetchViews } = useViews();
-  const favoriteObjectMetadataItem = handleFindObjItems(CoreObjectNameSingular.Favorite) as ObjectMetadataItem;
+  const favoriteObjectMetadataItem = handleFindObjItems(
+    CoreObjectNameSingular.Favorite,
+  ) as ObjectMetadataItem;
 
   const getObjectRecordIdentifierByNameSingular
     = useGetObjectRecordIdentifierByNameSingular();

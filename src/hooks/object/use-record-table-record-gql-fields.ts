@@ -11,8 +11,12 @@ export const useRecordTableRecordGqlFields = ({
   objectMetadataItem: ObjectMetadataItem;
 }) => {
   const { handleFindObjItems } = useObjectItemsProvider();
-  const noteTargetObjectMetadataItem = handleFindObjItems(CoreObjectNameSingular.NoteTarget) as ObjectMetadataItem;
-  const taskTargetObjectMetadataItem = handleFindObjItems(CoreObjectNameSingular.TaskTarget) as ObjectMetadataItem;
+  const noteTargetObjectMetadataItem = handleFindObjItems(
+    CoreObjectNameSingular.NoteTarget,
+  ) as ObjectMetadataItem;
+  const taskTargetObjectMetadataItem = handleFindObjItems(
+    CoreObjectNameSingular.TaskTarget,
+  ) as ObjectMetadataItem;
   const { visibleFields } = useViewFieldMetadata(objectMetadataItem);
 
   const allDepthOneWithoutRelationsRecordGqlFields
@@ -22,9 +26,7 @@ export const useRecordTableRecordGqlFields = ({
 
   const recordGqlFields: Record<string, any> = {
     ...allDepthOneWithoutRelationsRecordGqlFields,
-    ...Object.fromEntries(
-      visibleFields.map(column => [column.name, true]),
-    ),
+    ...Object.fromEntries(visibleFields.map(column => [column.name, true])),
     noteTargets: generateDepthOneRecordGqlFields({
       objectMetadataItem: noteTargetObjectMetadataItem,
     }),

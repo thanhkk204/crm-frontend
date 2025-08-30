@@ -9,11 +9,21 @@ import { useFieldPreviewValue } from '@/hooks/fields/use-field-preview-value';
 import SettingsDataModelFieldPreviewForm from './settings-data-model-field-preview';
 import StatusObject from './status-object';
 
-type SettingsDataModelFieldPreviewCardProps = Pick<SettingsDataModelFieldSettingsFormCardProps, 'fieldMetadataItem' | 'objectMetadataItem'> & {
+type SettingsDataModelFieldPreviewCardProps = Pick<
+  SettingsDataModelFieldSettingsFormCardProps,
+  'fieldMetadataItem' | 'objectMetadataItem'
+> & {
   relationObjectMetadataItem?: ObjectMetadataItem;
 } & PropsWithChildren;
 
-const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardProps> = ({ objectMetadataItem, fieldMetadataItem, children, relationObjectMetadataItem }) => {
+const SettingsDataModelFieldPreviewCard: FC<
+  SettingsDataModelFieldPreviewCardProps
+> = ({
+  objectMetadataItem,
+  fieldMetadataItem,
+  children,
+  relationObjectMetadataItem,
+}) => {
   const isLabelIdentifier
     = !!fieldMetadataItem?.id
       && !!fieldMetadataItem?.name
@@ -36,12 +46,16 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
       <div className="flex justify-between items-start gap-1">
         <SelectorWithIcon
           className="text-333333"
-          icon={<IconMapping icon={objectMetadataItem?.icon as any} size={18} />}
+          icon={
+            <IconMapping icon={objectMetadataItem?.icon as any} size={18} />
+          }
           title={objectMetadataItem?.labelSingular ?? ''}
         />
 
-        <StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />
-
+        <StatusObject
+          isActive={objectMetadataItem?.isActive}
+          isCustom={objectMetadataItem?.isCustom}
+        />
       </div>
       <SelectorWrapper className="p-2 bg-white items-start">
         {children || (
@@ -54,8 +68,10 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
                 iconName: 'FieldIcon',
                 label: fieldMetadataItem?.label ?? '',
                 metadata: {
-                  objectMetadataNameSingular: objectMetadataItem?.nameSingular ?? '',
-                  relationObjectMetadataNameSingular: relationObjectMetadataItem?.nameSingular ?? '',
+                  objectMetadataNameSingular:
+                    objectMetadataItem?.nameSingular ?? '',
+                  relationObjectMetadataNameSingular:
+                    relationObjectMetadataItem?.nameSingular ?? '',
                   settings: fieldMetadataItem?.settings,
                   options: fieldMetadataItem?.options ?? [],
                   fieldName: fieldMetadataItem?.name ?? '',
@@ -66,14 +82,20 @@ const SettingsDataModelFieldPreviewCard: FC<SettingsDataModelFieldPreviewCardPro
             >
               <SelectorWithIcon
                 className="gap-1 [&>span]:whitespace-nowrap"
-                icon={<IconMapping icon={fieldMetadataItem?.icon as any} size={16} />}
+                icon={(
+                  <IconMapping
+                    icon={fieldMetadataItem?.icon as any}
+                    size={16}
+                  />
+                )}
                 title={`${fieldMetadataItem?.label}:`}
               />
-              <SettingsDataModelFieldPreviewForm fieldMetadataItem={fieldMetadataItem} />
+              <SettingsDataModelFieldPreviewForm
+                fieldMetadataItem={fieldMetadataItem}
+              />
             </FieldObjectSettingProvider>
           </>
         )}
-
       </SelectorWrapper>
     </>
   );

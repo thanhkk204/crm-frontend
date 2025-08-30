@@ -55,7 +55,9 @@ const previewableTypes = [
   FieldMetadataType.TEXT,
 ];
 
-const SettingsDataModelFieldSettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ fieldMetadataItem, objectMetadataItem }) => {
+const SettingsDataModelFieldSettingsFormCard: FC<
+  SettingsDataModelFieldSettingsFormCardProps
+> = ({ fieldMetadataItem, objectMetadataItem }) => {
   const type = fieldMetadataItem?.type as FieldMetadataType;
 
   if (!previewableTypes.includes(type)) {
@@ -80,9 +82,7 @@ const SettingsDataModelFieldSettingsFormCard: FC<SettingsDataModelFieldSettingsF
     );
   }
 
-  if (
-    isFieldDate({ type }) || isFieldDateTime({ type })
-  ) {
+  if (isFieldDate({ type }) || isFieldDateTime({ type })) {
     return (
       <SettingsDataModelFieldDateSettingsFormCard
         fieldMetadataItem={fieldMetadataItem}
@@ -136,9 +136,7 @@ const SettingsDataModelFieldSettingsFormCard: FC<SettingsDataModelFieldSettingsF
     );
   }
 
-  if (
-    isFieldSelect({ type }) || isFieldMultiSelect({ type })
-  ) {
+  if (isFieldSelect({ type }) || isFieldMultiSelect({ type })) {
     return (
       <SettingsDataModelFieldSelectSettingsFormCard
         fieldMetadataItem={fieldMetadataItem}

@@ -3,7 +3,12 @@ import BadgeStatus from '@/components/ui/badge-status';
 import { cn } from '@/utils/cn';
 import { numberMoneyVND } from '@/utils/functions';
 import { IconDots, IconEdit, IconTrash } from '@tabler/icons-react';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../shadcn-ui/dropdown-menu';
 import { Skeleton } from '../shadcn-ui/skeleton';
 import HoverItem from '../ui/hover-item';
 
@@ -32,11 +37,18 @@ export const CardProduct = ({
 }: ProductRow) => (
   <div className="bg-white rounded-xl p-5 shadow flex flex-col gap-2 min-w-[320px] relative">
     <div className="flex items-center justify-between gap-1">
-      <div className={cn('flex items-center justify-between gap-2', isSkeleton && 'w-full')}>
+      <div
+        className={cn(
+          'flex items-center justify-between gap-2',
+          isSkeleton && 'w-full',
+        )}
+      >
         {!isSkeleton && (
           <>
             <span className="font-bold text-lg">{name}</span>
-            <BadgeStatus color={status?.color as any}>{status?.label}</BadgeStatus>
+            <BadgeStatus color={status?.color as any}>
+              {status?.label}
+            </BadgeStatus>
           </>
         )}
         {isSkeleton && <Skeleton className="w-[60%] h-7" />}
@@ -52,10 +64,7 @@ export const CardProduct = ({
             </div>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem
-              className="cursor-pointer"
-              onClick={onEditAction}
-            >
+            <DropdownMenuItem className="cursor-pointer" onClick={onEditAction}>
               <IconEdit />
               <span>Chỉnh sửa</span>
             </DropdownMenuItem>
@@ -69,9 +78,10 @@ export const CardProduct = ({
           </DropdownMenuContent>
         </DropdownMenu>
       )}
-
     </div>
-    {!isSkeleton && <div className="text-sm text-muted-foreground">{description}</div>}
+    {!isSkeleton && (
+      <div className="text-sm text-muted-foreground">{description}</div>
+    )}
     {isSkeleton && <Skeleton className="w-full h-4" />}
 
     <div className="space-y-2">

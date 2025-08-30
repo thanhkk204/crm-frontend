@@ -6,13 +6,9 @@ import React from 'react';
 export const AuthenticationSection = () => {
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-medium text-gray-900">
-        Authentication
-      </h2>
+      <h2 className="text-lg font-medium text-gray-900">Authentication</h2>
 
-      <p className="text-sm text-gray-500">
-        Customize your workspace security
-      </p>
+      <p className="text-sm text-gray-500">Customize your workspace security</p>
 
       <div className="space-y-3">
         {/* Password Option */}
@@ -47,10 +43,7 @@ export const AuthenticationSection = () => {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Link2
-                  className="h-4 w-4 text-gray-400"
-                  aria-hidden="true"
-                />
+                <Link2 className="h-4 w-4 text-gray-400" aria-hidden="true" />
                 <div>
                   <div className="text-sm font-medium text-gray-900">
                     Invite by Link
@@ -60,9 +53,7 @@ export const AuthenticationSection = () => {
                   </div>
                 </div>
               </div>
-              <Switch
-                aria-label="Enable invite by link"
-              />
+              <Switch aria-label="Enable invite by link" />
             </div>
           </CardContent>
         </Card>

@@ -3,30 +3,35 @@ import { useUpdateEmployeeRecordMutation } from '@/generated/graphql';
 import { toast } from 'sonner';
 
 export const useEmployeeUpdate = (onSuccess?: () => void) => {
-  const [updateEmployeeMutation, { loading, error }] = useUpdateEmployeeRecordMutation({
-    onCompleted: () => {
-      toast.success('Cập nhật nhân viên thành công!');
-      onSuccess?.(); // Call refetch function if provided
-    },
-    onError: (error) => {
-      console.error('GraphQL update error:', error);
+  const [updateEmployeeMutation, { loading, error }]
+    = useUpdateEmployeeRecordMutation({
+      onCompleted: () => {
+        toast.success('Cập nhật nhân viên thành công!');
+        onSuccess?.(); // Call refetch function if provided
+      },
+      onError: (error) => {
+        console.error('GraphQL update error:', error);
 
-      // Handle different types of errors
-      if (error.networkError) {
-        toast.error('Lỗi kết nối mạng. Vui lòng thử lại.');
-      } else if (error.graphQLErrors?.length > 0) {
-        toast.error(`Có lỗi xảy ra`);
-      } else {
-        toast.error(`Lỗi khi cập nhật nhân viên: ${error.message}`);
-      }
-    },
-    // Refetch queries after successful mutation
-    refetchQueries: ['EmployeesList'],
-    // Handle network errors and retry logic
-    errorPolicy: 'all',
-  });
+        // Handle different types of errors
+        if (error.networkError) {
+          toast.error('Lỗi kết nối mạng. Vui lòng thử lại.');
+        } else if (error.graphQLErrors?.length > 0) {
+          toast.error(`Có lỗi xảy ra`);
+        } else {
+          toast.error(`Lỗi khi cập nhật nhân viên: ${error.message}`);
+        }
+      },
+      // Refetch queries after successful mutation
+      refetchQueries: ['EmployeesList'],
+      // Handle network errors and retry logic
+      errorPolicy: 'all',
+    });
 
-  const updateEmployee = async (employeeId: string, values: EmployeeFormValues, originalEmployee?: any) => {
+  const updateEmployee = async (
+    employeeId: string,
+    values: EmployeeFormValues,
+    originalEmployee?: any,
+  ) => {
     try {
       // Validation
       if (!employeeId) {

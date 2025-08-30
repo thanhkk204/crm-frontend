@@ -20,19 +20,39 @@ type TabObjectFieldsProps = {
 const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
   const router = useRouter();
   const pathname = usePathname();
-  const { activateMetadataField, deactivateMetadataField, deleteMetadataField, isProgress } = useFieldMetadataItem();
-  const newFields = useMemo(() => objectMetadataItem?.fields?.filter(item => !item?.isSystem), [objectMetadataItem?.fields]);
+  const {
+    activateMetadataField,
+    deactivateMetadataField,
+    deleteMetadataField,
+    isProgress,
+  } = useFieldMetadataItem();
+  const newFields = useMemo(
+    () => objectMetadataItem?.fields?.filter(item => !item?.isSystem),
+    [objectMetadataItem?.fields],
+  );
 
-  const newColumnTableNamePlural = useMemo(() =>
-    columnTableObjectFields({
+  const newColumnTableNamePlural = useMemo(
+    () =>
+      columnTableObjectFields({
+        activateMetadataField,
+        deactivateMetadataField,
+        deleteMetadataField,
+        currentMetadata: objectMetadataItem,
+      }),
+    [
       activateMetadataField,
       deactivateMetadataField,
       deleteMetadataField,
-      currentMetadata: objectMetadataItem,
-    }), [activateMetadataField, deactivateMetadataField, deleteMetadataField, objectMetadataItem]);
+      objectMetadataItem,
+    ],
+  );
 
   return (
-    <HeadingForm title="Fields" description="Customise the fields available in the Company views." classNameContent="space-y-5">
+    <HeadingForm
+      title="Fields"
+      description="Customise the fields available in the Company views."
+      classNameContent="space-y-5"
+    >
       <InputFilter name="search" placeholder="Search a field..." />
 
       <ReactTableGridCustom
@@ -42,7 +62,11 @@ const TabObjectFields: FC<TabObjectFieldsProps> = ({ objectMetadataItem }) => {
         data={newFields ?? []}
         total={newFields?.length}
         onCellClick={({ row: { name, relation }, column: { key } }) => {
-          let url = formatReplaceKey(dynamicPaths.settingObjectsField, objectMetadataItem?.namePlural ?? '', name);
+          let url = formatReplaceKey(
+            dynamicPaths.settingObjectsField,
+            objectMetadataItem?.namePlural ?? '',
+            name,
+          );
           const namePlural = relation?.targetObjectMetadata?.namePlural;
           if (key === 'data_type' && namePlural) {
             url = formatReplaceKey(routerPath.settingsObjects);

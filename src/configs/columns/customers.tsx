@@ -100,7 +100,11 @@ export const columnTableCustomers = (): TColumnsTable<any> => {
         if (!row.type) {
           return null;
         }
-        return <Badge style={{ backgroundColor: row.type.color }}>{row.type.name}</Badge>;
+        return (
+          <Badge style={{ backgroundColor: row.type.color }}>
+            {row.type.name}
+          </Badge>
+        );
       },
     },
 
@@ -114,7 +118,8 @@ export const columnTableCustomers = (): TColumnsTable<any> => {
       name: 'Thời gian',
       key: 'createdAt',
       sortable: true,
-      renderCell: ({ row }) => row.createdAt ? formatDate(new Date(row.createdAt)) : '',
+      renderCell: ({ row }) =>
+        row.createdAt ? formatDate(new Date(row.createdAt)) : '',
     },
   ];
 };
@@ -123,7 +128,14 @@ export const testChildColumns = ['Cũ', 'Mới'];
 export const testChildColumnsBill = ['Khách lẻ', 'Có TT'];
 export const testChildColumnsBehavior = ['C1', 'C2', 'C3', 'C4', 'C5'];
 
-export const testDateColumns = ['Tháng 01/ 2025', 'Tháng 02/ 2025', 'Tháng 03/ 2025', 'Tháng 04/ 2025', 'Tháng 05/ 2025', 'Tháng 06/ 2025'];
+export const testDateColumns = [
+  'Tháng 01/ 2025',
+  'Tháng 02/ 2025',
+  'Tháng 03/ 2025',
+  'Tháng 04/ 2025',
+  'Tháng 05/ 2025',
+  'Tháng 06/ 2025',
+];
 
 export const columnsTableGenSales = (): TColumnsTable<any> => {
   return [
@@ -134,7 +146,7 @@ export const columnsTableGenSales = (): TColumnsTable<any> => {
       width: 80,
       minWidth: 80,
     },
-    ...(renderGroupHeaderColumns<any>(testDateColumns, testChildColumns)),
+    ...renderGroupHeaderColumns<any>(testDateColumns, testChildColumns),
   ];
 };
 
@@ -147,7 +159,7 @@ export const columnsTableGenBill = (): TColumnsTable<any> => {
       width: 80,
       minWidth: 80,
     },
-    ...(renderGroupHeaderColumns<any>(testDateColumns, testChildColumnsBill)),
+    ...renderGroupHeaderColumns<any>(testDateColumns, testChildColumnsBill),
   ];
 };
 
@@ -160,7 +172,7 @@ export const columnsTableGenBehavior = (): TColumnsTable<any> => {
       width: 100,
       minWidth: 100,
     },
-    ...(renderGroupHeaderColumns<any>(testDateColumns, testChildColumnsBehavior)),
+    ...renderGroupHeaderColumns<any>(testDateColumns, testChildColumnsBehavior),
   ];
 };
 
@@ -238,7 +250,14 @@ export const columnTableCustomersCare = (): TColumnsTable<any> => {
       name: 'Tên',
       key: 'name',
       renderCell: ({ row }) => {
-        return <LinkLanguage className="text-primary" href={`${routerPath.customerCareTicket}/${row.id}`}>{row.name}</LinkLanguage>;
+        return (
+          <LinkLanguage
+            className="text-primary"
+            href={`${routerPath.customerCareTicket}/${row.id}`}
+          >
+            {row.name}
+          </LinkLanguage>
+        );
       },
     },
     {

@@ -19,15 +19,16 @@ const ProtectedTemplate = async ({ children }: PropsWithChildren) => {
 
   return (
     <AuthProvider user={current}>
-      <ObjectItemsProvider objectItems={mapPaginatedObjectMetadataItemsToObjectMetadataItems(objectItems?.edges)}>
+      <ObjectItemsProvider
+        objectItems={mapPaginatedObjectMetadataItemsToObjectMetadataItems(
+          objectItems?.edges,
+        )}
+      >
         <WidgetAgentProvider widgetAgent={widgetAgent}>
           <FavoriteProvider>
-            <ViewsProvider>
-              {children}
-            </ViewsProvider>
+            <ViewsProvider>{children}</ViewsProvider>
           </FavoriteProvider>
         </WidgetAgentProvider>
-
       </ObjectItemsProvider>
     </AuthProvider>
   );

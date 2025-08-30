@@ -9,12 +9,15 @@ import { isNaN } from 'lodash-es';
  * @param timestamp - Unix timestamp (seconds or milliseconds)
  * @returns Date object or null if invalid
  */
-export function timestampToDate(timestamp: number | string | null | undefined): Date | null {
+export function timestampToDate(
+  timestamp: number | string | null | undefined,
+): Date | null {
   if (!timestamp) {
     return null;
   }
 
-  const num = typeof timestamp === 'string' ? Number.parseInt(timestamp, 10) : timestamp;
+  const num
+    = typeof timestamp === 'string' ? Number.parseInt(timestamp, 10) : timestamp;
   if (isNaN(num)) {
     return null;
   }
@@ -84,7 +87,9 @@ export function formatTimestamp(
  * @param date - Date object or date string
  * @returns Unix timestamp in seconds
  */
-export function dateToTimestamp(date: Date | string | null | undefined): number | null {
+export function dateToTimestamp(
+  date: Date | string | null | undefined,
+): number | null {
   if (!date) {
     return null;
   }
@@ -102,7 +107,9 @@ export function dateToTimestamp(date: Date | string | null | undefined): number 
  * @param timestamp - Unix timestamp
  * @returns ISO string for datetime-local input
  */
-export function timestampToInputValue(timestamp: number | string | null | undefined): string {
+export function timestampToInputValue(
+  timestamp: number | string | null | undefined,
+): string {
   const date = timestampToDate(timestamp);
   if (!date) {
     return '';
@@ -141,7 +148,9 @@ export function inputValueToTimestamp(inputValue: string): number | null {
  * @param timestamp - Unix timestamp
  * @returns Relative time string in Vietnamese
  */
-export function getRelativeTime(timestamp: number | string | null | undefined): string {
+export function getRelativeTime(
+  timestamp: number | string | null | undefined,
+): string {
   return formatTimestamp(timestamp, 'relative');
 }
 
@@ -150,7 +159,9 @@ export function getRelativeTime(timestamp: number | string | null | undefined): 
  * @param timestamp - Unix timestamp
  * @returns True if timestamp is today
  */
-export function isToday(timestamp: number | string | null | undefined): boolean {
+export function isToday(
+  timestamp: number | string | null | undefined,
+): boolean {
   const date = timestampToDate(timestamp);
   if (!date) {
     return false;
@@ -166,7 +177,10 @@ export function isToday(timestamp: number | string | null | undefined): boolean 
  * @param days - Number of days
  * @returns True if timestamp is within last N days
  */
-export function isWithinDays(timestamp: number | string | null | undefined, days: number): boolean {
+export function isWithinDays(
+  timestamp: number | string | null | undefined,
+  days: number,
+): boolean {
   const date = timestampToDate(timestamp);
   if (!date) {
     return false;
@@ -184,7 +198,9 @@ export function isWithinDays(timestamp: number | string | null | undefined, days
  * @param timestamp - Unix timestamp
  * @returns Formatted string for table display
  */
-export function formatTableDate(timestamp: number | string | null | undefined): string {
+export function formatTableDate(
+  timestamp: number | string | null | undefined,
+): string {
   const date = timestampToDate(timestamp);
   if (!date) {
     return 'N/A';

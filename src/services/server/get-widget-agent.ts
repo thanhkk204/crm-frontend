@@ -1,9 +1,14 @@
-import type { GetWidgetAgentQuery, WidgetAgentSettings } from '@/generated/graphql';
+import type {
+  GetWidgetAgentQuery,
+  WidgetAgentSettings,
+} from '@/generated/graphql';
 import { getAccessTokenServer } from '@/utils/server/cookie-server';
 import { GET_WIDGET_AGENT } from '../graphql/chatbot/queries/get-widget-agent';
 import { apolloServerQuery } from './apollo-server-query';
 
-export const getWidgetAgent = async (): Promise<WidgetAgentSettings | undefined> => {
+export const getWidgetAgent = async (): Promise<
+  WidgetAgentSettings | undefined
+> => {
   const token = await getAccessTokenServer();
   const data = await apolloServerQuery<GetWidgetAgentQuery | undefined>({
     queryOptions: {

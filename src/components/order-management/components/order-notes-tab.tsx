@@ -10,7 +10,12 @@ type OrderNotesTabProps = {
   onAddNote: () => void;
 };
 
-export const OrderNotesTab = ({ orderDetails, newNote, onNewNoteChange, onAddNote }: OrderNotesTabProps) => {
+export const OrderNotesTab = ({
+  orderDetails,
+  newNote,
+  onNewNoteChange,
+  onAddNote,
+}: OrderNotesTabProps) => {
   return (
     <div className="space-y-4 p-6">
       <div className="flex items-center justify-between">

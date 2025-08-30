@@ -3,7 +3,8 @@ import InputDebouncedField from '@/components/custom-fields/text-field/input-deb
 import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-filter-provider';
 
 const ObjectFilterDropdownTextInput = () => {
-  const { applyOneRecordFilter, handleSetApplyRecordFilter } = useApplyOneRecordFilterProvider();
+  const { applyOneRecordFilter, handleSetApplyRecordFilter }
+    = useApplyOneRecordFilterProvider();
 
   return (
     <InputDebouncedField

@@ -17,8 +17,11 @@ export const useCreateOneRecordMutation = ({
   objectNameSingular: string;
   recordGqlFields?: RecordGqlOperationGqlRecordFields;
 }) => {
-  const { objectItems: objectMetadataItems, handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
+  const { objectItems: objectMetadataItems, handleFindObjItems }
+    = useObjectItemsProvider();
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  ) as ObjectMetadataItem;
 
   const appliedRecordGqlFields
     = recordGqlFields

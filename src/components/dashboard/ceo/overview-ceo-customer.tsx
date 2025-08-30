@@ -10,15 +10,20 @@ const OverviewCEOCustomer = () => {
       <div>
         <PaperHeading title="Thống kê khách hàng" hiddenBorder />
         <div className="grid min-[1380px]:grid-cols-3 md:grid-cols-2 gap-10">
-          {Array.from({ length: 5 }).fill('')?.map((_, index) => {
-            return <BoxDashboardReportCustomer key={index} />;
-          })}
+          {Array.from({ length: 5 })
+            .fill('')
+            ?.map((_, index) => {
+              return <BoxDashboardReportCustomer key={index} />;
+            })}
         </div>
       </div>
 
       <div>
         <PaperHeading title="Doanh số theo khách hàng" hiddenBorder />
-        <ReactTableGridCustom columns={columnTableDashboardProductSales()} data={[] as any} />
+        <ReactTableGridCustom
+          columns={columnTableDashboardProductSales()}
+          data={[] as any}
+        />
       </div>
     </Paper>
   );

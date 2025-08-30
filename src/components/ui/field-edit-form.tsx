@@ -39,11 +39,17 @@ export function FieldEditForm({
   const getInitialValue = () => {
     switch (fieldType) {
       case 'BOOLEAN':
-        return currentValue === true || currentValue === 'true' || currentValue === 'Yes';
+        return (
+          currentValue === true
+          || currentValue === 'true'
+          || currentValue === 'Yes'
+        );
       case 'CURRENCY':
         if (typeof currentValue === 'object' && currentValue !== null) {
           return {
-            amount: currentValue.amountMicros ? currentValue.amountMicros / 1000000 : 0,
+            amount: currentValue.amountMicros
+              ? currentValue.amountMicros / 1000000
+              : 0,
             currency: currentValue.currencyCode || 'USD',
           };
         }
@@ -123,8 +129,10 @@ export function FieldEditForm({
           case 'PHONES':
             processedValue = {
               primaryPhoneNumber: processedValue,
-              primaryPhoneCountryCode: currentValue?.primaryPhoneCountryCode || '+1',
-              primaryPhoneCallingCode: currentValue?.primaryPhoneCallingCode || '+1',
+              primaryPhoneCountryCode:
+                currentValue?.primaryPhoneCountryCode || '+1',
+              primaryPhoneCallingCode:
+                currentValue?.primaryPhoneCallingCode || '+1',
               additionalPhones: currentValue?.additionalPhones || [],
             };
             break;
@@ -318,7 +326,8 @@ export function FieldEditForm({
               { label: 'Option 3', value: 'option3' },
             ]}
             selected={value}
-            onChangeSelected={selected => formik.setFieldValue(columnKey, selected)}
+            onChangeSelected={selected =>
+              formik.setFieldValue(columnKey, selected)}
             placeholder="Select option"
           />
         );
@@ -352,12 +361,12 @@ export function FieldEditForm({
           </p>
         </div>
 
-        <div className="space-y-4">
-          {renderFieldInput()}
-        </div>
+        <div className="space-y-4">{renderFieldInput()}</div>
 
         <div className="border-t pt-4">
-          <h4 className="text-sm font-medium text-gray-700 mb-2">Current Value:</h4>
+          <h4 className="text-sm font-medium text-gray-700 mb-2">
+            Current Value:
+          </h4>
           <div className="bg-gray-50 rounded-md p-3">
             <pre className="text-xs text-gray-600 whitespace-pre-wrap">
               {typeof currentValue === 'object'
@@ -378,11 +387,7 @@ export function FieldEditForm({
       </div>
 
       <div className="flex gap-3 pt-4 border-t">
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          className="flex-1"
-        >
+        <Button type="submit" disabled={isSubmitting} className="flex-1">
           {isSubmitting ? 'Saving...' : 'Save Changes'}
         </Button>
         <Button

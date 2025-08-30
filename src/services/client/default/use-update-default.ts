@@ -8,24 +8,35 @@ type IUseUpdateDefaultPayload = {
   objectNameSingular: CoreObjectNameSingular;
 };
 
-export const useUpdateDefault = <Payload>({ objectNameSingular }: IUseUpdateDefaultPayload) => {
+export const useUpdateDefault = <Payload>({
+  objectNameSingular,
+}: IUseUpdateDefaultPayload) => {
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
     objectNameSingular,
   });
-  const [updateRecord, { loading, ...state }] = useMutation(updateOneRecordMutation);
+  const [updateRecord, { loading, ...state }] = useMutation(
+    updateOneRecordMutation,
+  );
 
-  const handleUpdateRecord = useCallback((id: string, object: Partial<Omit<Payload, 'id'>>, onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void) => {
-    if (!loading) {
-      return updateRecord({
-        variables: {
-          idToUpdate: id,
-          input: object,
-        },
-        onCompleted,
-      });
-    }
-    return Promise.resolve(null);
-  }, [updateRecord, loading]);
+  const handleUpdateRecord = useCallback(
+    (
+      id: string,
+      object: Partial<Omit<Payload, 'id'>>,
+      onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void,
+    ) => {
+      if (!loading) {
+        return updateRecord({
+          variables: {
+            idToUpdate: id,
+            input: object,
+          },
+          onCompleted,
+        });
+      }
+      return Promise.resolve(null);
+    },
+    [updateRecord, loading],
+  );
 
   return {
     handleUpdateRecord,

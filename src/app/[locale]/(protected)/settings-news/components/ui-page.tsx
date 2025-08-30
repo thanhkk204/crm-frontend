@@ -49,7 +49,8 @@ const mainColors = [
 const UiPage = () => {
   const { workspaceMember, currentWorkspace } = useAuth();
   const { handleUpdateMember, loading: isLoadingMember } = useMutationMember();
-  const [updateWorkspace, { loading: isLoadingWorkspace }] = useUpdateWorkspaceMutation();
+  const [updateWorkspace, { loading: isLoadingWorkspace }]
+    = useUpdateWorkspaceMutation();
   const { handleUploadPicture, loading } = useUploadWorkspace();
   const isLoading = isLoadingMember || isLoadingWorkspace;
 
@@ -64,11 +65,12 @@ const UiPage = () => {
     },
     onSubmit: ({ displayName, dateFormat, timeFormat, ...payload }) => {
       const newDateFormat = dateFormat
-        ? getWorkspaceDateFormatFromDateFormat(
-            dateFormat as DateFormat,
-          )
+        ? getWorkspaceDateFormatFromDateFormat(dateFormat as DateFormat)
         : dateFormat;
-      handleUpdateMember(workspaceMember?.id, { ...payload as any, dateFormat: newDateFormat });
+      handleUpdateMember(workspaceMember?.id, {
+        ...(payload as any),
+        dateFormat: newDateFormat,
+      });
       updateWorkspace({ variables: { input: { displayName } } });
     },
   });
@@ -130,7 +132,8 @@ const UiPage = () => {
                       color={item?.value?.toLocaleLowerCase() as any}
                       text={item?.text}
                       isChecked={isActive}
-                      onClick={() => formik?.setFieldValue('colorScheme', item?.value)}
+                      onClick={() =>
+                        formik?.setFieldValue('colorScheme', item?.value)}
                     />
                   );
                 })}
@@ -154,7 +157,8 @@ const UiPage = () => {
             <WapperField label="Logo công ty">
               <ImageUploadField
                 disabled={loading}
-                changeFile={async ({ fileList }) => handleUploadPicture(fileList?.[0]?.originFileObj)}
+                changeFile={async ({ fileList }) =>
+                  handleUploadPicture(fileList?.[0]?.originFileObj)}
                 thumbnailUrl={currentWorkspace?.logo ?? ''}
               />
             </WapperField>
@@ -169,7 +173,7 @@ const UiPage = () => {
             <InputField
               label="Tên hệ thống"
               placeholder="CRM System"
-              onChange={() => { }}
+              onChange={() => {}}
             />
           </Card>
 
@@ -225,11 +229,32 @@ const UiPage = () => {
           <div className="flex flex-col gap-3 mt-4">
             {/* Language Card */}
             {[
-              { code: 'VN', name: 'Tiếng Việt', desc: 'Vietnamese', percent: 100, active: true },
-              { code: 'US', name: 'English', desc: 'English', percent: 95, active: true },
-              { code: 'CN', name: '中文', desc: 'Chinese', percent: 60, active: false },
+              {
+                code: 'VN',
+                name: 'Tiếng Việt',
+                desc: 'Vietnamese',
+                percent: 100,
+                active: true,
+              },
+              {
+                code: 'US',
+                name: 'English',
+                desc: 'English',
+                percent: 95,
+                active: true,
+              },
+              {
+                code: 'CN',
+                name: '中文',
+                desc: 'Chinese',
+                percent: 60,
+                active: false,
+              },
             ].map(lang => (
-              <Card key={lang.code} className="flex items-center justify-between px-4 py-3">
+              <Card
+                key={lang.code}
+                className="flex items-center justify-between px-4 py-3"
+              >
                 <UserCard
                   rounded="sm"
                   title={lang.name}
@@ -303,7 +328,11 @@ const UiPage = () => {
             </div>
 
             <div className="col-span-2 space-y-2">
-              <TextAreaField label="CSS tuỳ chỉnh" placeholder="/* Nhập CSS tuỳ chỉnh của bạn */" onChange={() => { }} />
+              <TextAreaField
+                label="CSS tuỳ chỉnh"
+                placeholder="/* Nhập CSS tuỳ chỉnh của bạn */"
+                onChange={() => {}}
+              />
               <TextDescription className="text-xs">
                 Lưu ý: CSS tuỳ chỉnh có thể ảnh hưởng đến giao diện hệ thống
               </TextDescription>
@@ -312,7 +341,6 @@ const UiPage = () => {
         </Card>
       </div>
     </form>
-
   );
 };
 

@@ -7,17 +7,20 @@ import { toast } from 'sonner';
 export const useCreateEmployee = (onSuccess?: () => void) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const [createEmployeeMutation, { loading, error }] = useMutation(CREATE_EMPLOYEE, {
-    onCompleted: (data) => {
-      console.warn('Create employee data:', data);
-      toast.success('Thêm nhân viên thành công!');
-      setIsDialogOpen(false);
-      onSuccess?.(); // Call refetch function if provided
+  const [createEmployeeMutation, { loading, error }] = useMutation(
+    CREATE_EMPLOYEE,
+    {
+      onCompleted: (data) => {
+        console.warn('Create employee data:', data);
+        toast.success('Thêm nhân viên thành công!');
+        setIsDialogOpen(false);
+        onSuccess?.(); // Call refetch function if provided
+      },
+      onError: (error) => {
+        toast.error(`Lỗi khi thêm nhân viên: ${error.message}`);
+      },
     },
-    onError: (error) => {
-      toast.error(`Lỗi khi thêm nhân viên: ${error.message}`);
-    },
-  });
+  );
 
   const createEmployee = async (values: EmployeeFormValues) => {
     try {

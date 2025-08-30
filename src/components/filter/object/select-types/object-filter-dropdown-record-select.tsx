@@ -15,47 +15,58 @@ import { useCallback, useMemo, useState } from 'react';
 
 const ObjectFilterDropdownRecordSelect = () => {
   const [search, setSearch] = useState('');
-  const { applyOneRecordFilter, handleSetApplyRecordFilter } = useApplyOneRecordFilterProvider();
+  const { applyOneRecordFilter, handleSetApplyRecordFilter }
+    = useApplyOneRecordFilterProvider();
   const field = applyOneRecordFilter?.field;
   const values = parseJson<any>(applyOneRecordFilter?.value);
-  const selectedRecordIds = useMemo(() => values?.selectedRecordIds || [], [values]);
+  const selectedRecordIds = useMemo(
+    () => values?.selectedRecordIds || [],
+    [values],
+  );
 
   const objectNameSingular = getRelationObjectMetadataNameSingular({
     field,
   });
 
-  const { recordsToSelect, loading, filteredSelectedRecords } = useRecordsForSelect({
-    searchFilterText: search,
-    selectedIds: [],
-    objectNameSingular: objectNameSingular ?? '',
-    limit: 10,
-  });
+  const { recordsToSelect, loading, filteredSelectedRecords }
+    = useRecordsForSelect({
+      searchFilterText: search,
+      selectedIds: [],
+      objectNameSingular: objectNameSingular ?? '',
+      limit: 10,
+    });
 
   const newFilteredSelectedRecords = useMemo(() => {
-    return uniqBy([...(filteredSelectedRecords ?? []), ...(recordsToSelect ?? [])], 'id');
+    return uniqBy(
+      [...(filteredSelectedRecords ?? []), ...(recordsToSelect ?? [])],
+      'id',
+    );
   }, [recordsToSelect, filteredSelectedRecords]);
 
-  const handleSelect = useCallback((item: SelectableItem) => {
-    const isItemCurrentWorkspaceMember
-      = item.id === CURRENT_WORKSPACE_MEMBER_SELECTABLE_ITEM_ID;
-    const newSelections = checkboxValueSelected(selectedRecordIds, item.id);
+  const handleSelect = useCallback(
+    (item: SelectableItem) => {
+      const isItemCurrentWorkspaceMember
+        = item.id === CURRENT_WORKSPACE_MEMBER_SELECTABLE_ITEM_ID;
+      const newSelections = checkboxValueSelected(selectedRecordIds, item.id);
 
-    const displayNames = recordsToSelect?.reduce((total, current) => {
-      const isExis = newSelections?.includes(current?.id);
-      if (isExis) {
-        total.push(current?.name);
-      }
-      return total;
-    }, [] as string[]);
+      const displayNames = recordsToSelect?.reduce((total, current) => {
+        const isExis = newSelections?.includes(current?.id);
+        if (isExis) {
+          total.push(current?.name);
+        }
+        return total;
+      }, [] as string[]);
 
-    handleSetApplyRecordFilter({
-      value: JSON.stringify({
-        isItemCurrentWorkspaceMember,
-        selectedRecordIds: newSelections,
-      }),
-      displayValue: displayNames?.join(', '),
-    });
-  }, [selectedRecordIds, handleSetApplyRecordFilter, recordsToSelect]);
+      handleSetApplyRecordFilter({
+        value: JSON.stringify({
+          isItemCurrentWorkspaceMember,
+          selectedRecordIds: newSelections,
+        }),
+        displayValue: displayNames?.join(', '),
+      });
+    },
+    [selectedRecordIds, handleSetApplyRecordFilter, recordsToSelect],
+  );
 
   return (
     <div>
@@ -81,16 +92,19 @@ const ObjectFilterDropdownRecordSelect = () => {
                 className="w-4 h-4 [&>svg]:w-3 [&>svg]:h-3"
               />
               <div className="flex items-center gap-2">
-                {item?.name && <AvatarPlaceholder placeholderColorSeed={item?.id} name={item?.name} />}
+                {item?.name && (
+                  <AvatarPlaceholder
+                    placeholderColorSeed={item?.id}
+                    name={item?.name}
+                  />
+                )}
                 <span className="text-sm">{item?.name}</span>
               </div>
             </HoverItem>
           );
         })}
         {newFilteredSelectedRecords?.length <= 0 && !loading && (
-          <HoverItem
-            className="flex items-center text-sm rounded p-1"
-          >
+          <HoverItem className="flex items-center text-sm rounded p-1">
             No results
           </HoverItem>
         )}

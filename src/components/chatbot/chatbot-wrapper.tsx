@@ -10,18 +10,26 @@ const objectPosition = {
   TOP_LEFT: 'top-6 left-6',
 };
 
-type ChatbotWrapperProps = {
+type ChatbotWrapperProps = {} & PropsWithChildren & HTMLProps<HTMLDivElement>;
 
-} & PropsWithChildren & HTMLProps<HTMLDivElement>;
-
-const ChatbotWrapper: FC<ChatbotWrapperProps> = ({ children, className, ...props }) => {
+const ChatbotWrapper: FC<ChatbotWrapperProps> = ({
+  children,
+  className,
+  ...props
+}) => {
   const { widgetAgent } = useGetWidgetAgentProvider();
   // Get position class based on widget position setting
-  const position = objectPosition[
-    (widgetAgent?.widgetPosition as keyof typeof objectPosition) ?? 'BOTTOM_RIGHT'
-  ];
+  const position
+    = objectPosition[
+      (widgetAgent?.widgetPosition as keyof typeof objectPosition)
+      ?? 'BOTTOM_RIGHT'
+    ];
 
-  return (<div className={cn('fixed', className, position)} {...props}>{children}</div>);
+  return (
+    <div className={cn('fixed', className, position)} {...props}>
+      {children}
+    </div>
+  );
 };
 
 export default ChatbotWrapper;

@@ -8,18 +8,23 @@ export const useUpdateView = () => {
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
     objectNameSingular: CoreObjectNameSingular.View,
   });
-  const [updateRecord, { loading, ...state }] = useMutation(updateOneRecordMutation);
+  const [updateRecord, { loading, ...state }] = useMutation(
+    updateOneRecordMutation,
+  );
 
-  const handleUpdateRecord = useCallback((id: string, object: Partial<Omit<View, 'id'>>) => {
-    if (!loading) {
-      updateRecord({
-        variables: {
-          idToUpdate: id,
-          input: object,
-        },
-      });
-    }
-  }, [updateRecord, loading]);
+  const handleUpdateRecord = useCallback(
+    (id: string, object: Partial<Omit<View, 'id'>>) => {
+      if (!loading) {
+        updateRecord({
+          variables: {
+            idToUpdate: id,
+            input: object,
+          },
+        });
+      }
+    },
+    [updateRecord, loading],
+  );
 
   return {
     handleUpdateRecord,

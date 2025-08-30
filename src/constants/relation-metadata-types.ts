@@ -32,7 +32,9 @@ export const mapFrontendToBackendRelationType = (
       return BackendRelationMetadataType.ONE_TO_ONE;
     default:
       // Default to ONE_TO_MANY if unknown
-      console.warn(`Unknown relation type: ${frontendType}, defaulting to ONE_TO_MANY`);
+      console.warn(
+        `Unknown relation type: ${frontendType}, defaulting to ONE_TO_MANY`,
+      );
       return BackendRelationMetadataType.ONE_TO_MANY;
   }
 };

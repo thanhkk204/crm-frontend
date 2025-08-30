@@ -10,11 +10,7 @@ const ActionEdit = <T,>({
   ...props
 }: IActionBaseIconProps<T>) => {
   return (
-    <ActionBase
-      variant="blue"
-      content={content}
-      {...props}
-    >
+    <ActionBase variant="blue" content={content} {...props}>
       <TbEdit onClick={() => onClick?.(values)} size={20} />
     </ActionBase>
   );

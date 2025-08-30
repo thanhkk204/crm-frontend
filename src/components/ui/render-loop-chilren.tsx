@@ -9,19 +9,25 @@ export type RenderLoopChildrenProps = {
   loop?: number;
 };
 
-const RenderLoopChildren: FC<RenderLoopChildrenProps> = ({ loading, children, renderLoading, skipLoadingChildren, loop = 6 }) => {
+const RenderLoopChildren: FC<RenderLoopChildrenProps> = ({
+  loading,
+  children,
+  renderLoading,
+  skipLoadingChildren,
+  loop = 6,
+}) => {
   return (
     <>
-      {
-        (!loading || skipLoadingChildren) && children
-      }
+      {(!loading || skipLoadingChildren) && children}
 
       {loading && (
         <>
-          {Array.from({ length: loop }).fill('')?.map((_, index) => {
-            const key = `${index}`;
-            return <Fragment key={key}>{renderLoading}</Fragment>;
-          })}
+          {Array.from({ length: loop })
+            .fill('')
+            ?.map((_, index) => {
+              const key = `${index}`;
+              return <Fragment key={key}>{renderLoading}</Fragment>;
+            })}
         </>
       )}
     </>

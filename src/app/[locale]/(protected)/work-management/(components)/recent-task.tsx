@@ -21,8 +21,19 @@ type RecentTaskProps = {
   onClickAction?: () => void;
 };
 
-const RecentTask: FC<RecentTaskProps> = ({ description, title, dueDate, assigneeName, priority, status, isSkeleton, onClickAction }) => {
-  const currentPriority = optionsTaskPriority?.find(opt => opt?.value === priority);
+const RecentTask: FC<RecentTaskProps> = ({
+  description,
+  title,
+  dueDate,
+  assigneeName,
+  priority,
+  status,
+  isSkeleton,
+  onClickAction,
+}) => {
+  const currentPriority = optionsTaskPriority?.find(
+    opt => opt?.value === priority,
+  );
   const currentStatus = optionsTaskStatus?.find(opt => opt?.value === status);
   return (
     <div
@@ -51,21 +62,31 @@ const RecentTask: FC<RecentTaskProps> = ({ description, title, dueDate, assignee
           <div className="mt-2 flex items-center space-x-3 text-xs text-gray-500">
             <span className="flex items-center space-x-1">
               <IconClock className="w-3 h-3" />
-              {!isSkeleton && <span>{dueDate ? formatDate(dueDate) : '-'}</span>}
+              {!isSkeleton && (
+                <span>{dueDate ? formatDate(dueDate) : '-'}</span>
+              )}
               {isSkeleton && <Skeleton className="h-3 w-24" />}
             </span>
 
             <span className="flex items-center space-x-1">
               <IconUser className="w-3 h-3" />
-              {!isSkeleton && <span className="truncate">{assigneeName ?? '-'}</span>}
+              {!isSkeleton && (
+                <span className="truncate">{assigneeName ?? '-'}</span>
+              )}
               {isSkeleton && <Skeleton className="h-3 w-28" />}
             </span>
           </div>
         </div>
 
         <div className="flex flex-col items-end gap-1 [&>*]:rounded-full">
-          <SelectDisplay color={currentPriority?.color} label={currentPriority?.label ?? ''} />
-          <SelectDisplay color={currentStatus?.color} label={currentStatus?.label ?? ''} />
+          <SelectDisplay
+            color={currentPriority?.color}
+            label={currentPriority?.label ?? ''}
+          />
+          <SelectDisplay
+            color={currentStatus?.color}
+            label={currentStatus?.label ?? ''}
+          />
         </div>
       </div>
     </div>

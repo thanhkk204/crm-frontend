@@ -14,10 +14,27 @@ import { SelectorWithIcon } from './selector';
 
 type ElementDefaultProps = HTMLAttributes<HTMLDivElement>;
 
-export type FilterButtonProps = {} & ButtonProps & { ref?: React.RefObject<HTMLButtonElement | null> };
+export type FilterButtonProps = {} & ButtonProps & {
+  ref?: React.RefObject<HTMLButtonElement | null>;
+};
 
-export const FilterDropdownButton = ({ ref, children, className, ...props }: FilterButtonProps) => {
-  return (<Button size="sm" variant="ghost" className={cn('h-6 gap-1 text-sm select-none', className)} ref={ref} {...props}>{children}</Button>);
+export const FilterDropdownButton = ({
+  ref,
+  children,
+  className,
+  ...props
+}: FilterButtonProps) => {
+  return (
+    <Button
+      size="sm"
+      variant="ghost"
+      className={cn('h-6 gap-1 text-sm select-none', className)}
+      ref={ref}
+      {...props}
+    >
+      {children}
+    </Button>
+  );
 };
 
 type FilterDropdownMenuItemProps = {
@@ -25,21 +42,33 @@ type FilterDropdownMenuItemProps = {
   isChevron?: boolean;
   iconChevron?: IconMappingProps['icon'];
   endContent?: ReactNode;
-} & ElementDefaultProps & Pick<IconMappingProps, 'icon'>;
+} & ElementDefaultProps &
+Pick<IconMappingProps, 'icon'>;
 
-export const FilterDropdownMenuItem = ({ icon, label, isChevron, iconChevron, className, endContent, ...props }: FilterDropdownMenuItemProps) => {
+export const FilterDropdownMenuItem = ({
+  icon,
+  label,
+  isChevron,
+  iconChevron,
+  className,
+  endContent,
+  ...props
+}: FilterDropdownMenuItemProps) => {
   return (
     <div
-      className={cn('cursor-pointer text-999999 flex items-center justify-between gap-3 w-full', className)}
+      className={cn(
+        'cursor-pointer text-999999 flex items-center justify-between gap-3 w-full',
+        className,
+      )}
       {...props}
     >
       <SelectorWithIcon
-        className={cn('flex-1 [&>span]:flex-1', isChevron && 'w-[calc(100%-28px)]')}
+        className={cn(
+          'flex-1 [&>span]:flex-1',
+          isChevron && 'w-[calc(100%-28px)]',
+        )}
         icon={(
-          <IconMapping
-            icon={icon as any}
-            size={16}
-          >
+          <IconMapping icon={icon as any} size={16}>
             <Icon123 size={16} />
           </IconMapping>
         )}
@@ -61,8 +90,20 @@ type FilterWrapperScrollProps = {
   className?: string;
 } & PropsWithChildren;
 
-export const FilterWrapperScroll = ({ className, children }: FilterWrapperScrollProps) => {
-  return <div className={cn('max-h-96 p-1 overflow-x-hidden overflow-y-auto custom_scroll', className)}>{children}</div>;
+export const FilterWrapperScroll = ({
+  className,
+  children,
+}: FilterWrapperScrollProps) => {
+  return (
+    <div
+      className={cn(
+        'max-h-96 p-1 overflow-x-hidden overflow-y-auto custom_scroll',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 };
 
 type FilterViewButtonProps = {
@@ -74,18 +115,34 @@ type FilterViewButtonProps = {
   onClose?: () => void;
 } & BadgeProps;
 
-export const FilterViewButton = ({ label, subFieldName, displayValue, direction, icon, onClose, className, ...props }: FilterViewButtonProps) => {
+export const FilterViewButton = ({
+  label,
+  subFieldName,
+  displayValue,
+  direction,
+  icon,
+  onClose,
+  className,
+  ...props
+}: FilterViewButtonProps) => {
   const isDirection = !!direction;
   return (
     <Badge
-      className={cn('h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2 select-none', className)}
+      className={cn(
+        'h-[26px] text-[#1961ed] !rounded bg-[#f5f9fd] border-[#edf2fe] flex items-center gap-1 w-fit cursor-pointer px-2 select-none',
+        className,
+      )}
       variant="outline"
       {...props}
     >
       <IconMapping
-        icon={isDirection
-          ? direction === 'asc' ? 'IconArrowUp' : 'IconArrowDown'
-          : icon}
+        icon={
+          isDirection
+            ? direction === 'asc'
+              ? 'IconArrowUp'
+              : 'IconArrowDown'
+            : icon
+        }
         size={14}
       />
 
@@ -113,7 +170,12 @@ type FilterBackButtonHeaderProps = {
   label?: string;
 } & HTMLAttributes<HTMLDivElement>;
 
-export const FilterBackButtonHeader: FC<FilterBackButtonHeaderProps> = ({ onBack, label, className, ...props }) => {
+export const FilterBackButtonHeader: FC<FilterBackButtonHeaderProps> = ({
+  onBack,
+  label,
+  className,
+  ...props
+}) => {
   return (
     <div className={cn('flex items-center gap-2 h-7', className)} {...props}>
       <HoverItem className="rounded p-1 text-999999" onClick={onBack}>

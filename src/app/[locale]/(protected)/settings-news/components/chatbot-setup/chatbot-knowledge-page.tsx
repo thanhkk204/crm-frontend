@@ -12,34 +12,50 @@ import ActionEdit from '@/components/table-actions/action-edit';
 import ActionUpload from '@/components/table-actions/action-upload';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteKnowledgeBaseMutation, useGetKnowledgeBasesQuery } from '@/generated/graphql';
+import {
+  useDeleteKnowledgeBaseMutation,
+  useGetKnowledgeBasesQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
 const ChatbotKnowledgePage = () => {
   const { data, refetch, loading } = useGetKnowledgeBasesQuery();
-  const { isOpen: isOpenConfig, onClose: onCloseConfig, handleForm: handleFormConfig, values: knowledId } = useInitModal('');
-  const { isOpen: isOpenUpload, onClose: onCloseUpload, handleForm: onOpenUpload, values } = useInitModal('');
+  const {
+    isOpen: isOpenConfig,
+    onClose: onCloseConfig,
+    handleForm: handleFormConfig,
+    values: knowledId,
+  } = useInitModal('');
+  const {
+    isOpen: isOpenUpload,
+    onClose: onCloseUpload,
+    handleForm: onOpenUpload,
+    values,
+  } = useInitModal('');
   const { showConfirmModal } = useConfirmModal();
   const [delteKnowledgeBase] = useDeleteKnowledgeBaseMutation();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stop) {
-        delteKnowledgeBase({
-          variables: {
-            deleteKnowledgeBaseId: id,
-          },
-          onCompleted: () => {
-            refetch();
-            stop();
-            toast.success('Xóa kho kiến thức thành công');
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, delteKnowledgeBase, refetch]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stop) {
+          delteKnowledgeBase({
+            variables: {
+              deleteKnowledgeBaseId: id,
+            },
+            onCompleted: () => {
+              refetch();
+              stop();
+              toast.success('Xóa kho kiến thức thành công');
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, delteKnowledgeBase, refetch],
+  );
 
   return (
     <Card className="p-4 flex flex-col gap-4">
@@ -48,7 +64,13 @@ const ChatbotKnowledgePage = () => {
         title="Kho kiến thức"
         className="flex items-center justify-between gap-3"
       >
-        <ButtonCustom color="blue" className="h-8" onClick={() => handleFormConfig('')}>Thêm mới</ButtonCustom>
+        <ButtonCustom
+          color="blue"
+          className="h-8"
+          onClick={() => handleFormConfig('')}
+        >
+          Thêm mới
+        </ButtonCustom>
       </TitleWithDescription>
 
       <CardPlaceholderEmpty
@@ -80,9 +102,18 @@ const ChatbotKnowledgePage = () => {
 
               <div className="flex justify-end">
                 <ActionWapper>
-                  <ActionUpload values={currentItem?.id} onClick={onOpenUpload} />
-                  <ActionEdit values={currentItem?.id} onClick={handleFormConfig} />
-                  <ActionDelete values={currentItem?.id} onClick={handleDelete} />
+                  <ActionUpload
+                    values={currentItem?.id}
+                    onClick={onOpenUpload}
+                  />
+                  <ActionEdit
+                    values={currentItem?.id}
+                    onClick={handleFormConfig}
+                  />
+                  <ActionDelete
+                    values={currentItem?.id}
+                    onClick={handleDelete}
+                  />
                 </ActionWapper>
               </div>
             </CardUI>

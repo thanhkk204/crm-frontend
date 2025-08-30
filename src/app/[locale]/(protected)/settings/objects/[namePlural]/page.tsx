@@ -2,7 +2,12 @@
 import StatusObject from '@/components/settings/objects/status-object';
 import TabObjectFields from '@/components/settings/objects/tabs/tab-object-fields';
 import TabObjectSetting from '@/components/settings/objects/tabs/tab-object-settings';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/shadcn-ui/tabs';
 import HeadingForm from '@/components/ui/heading-form';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
 import { useParams } from 'next/navigation';
@@ -16,7 +21,12 @@ const ObjectNamePlural = () => {
       className="[&>:first-child]:flex [&>:first-child]:flex-row [&>:first-child]:items-center [&>:first-child]:gap-2"
       classNameHeading="text-xl"
       title={objectMetadataItem?.labelPlural}
-      endContentHeading={<StatusObject isActive={objectMetadataItem?.isActive} isCustom={objectMetadataItem?.isCustom} />}
+      endContentHeading={(
+        <StatusObject
+          isActive={objectMetadataItem?.isActive}
+          isCustom={objectMetadataItem?.isCustom}
+        />
+      )}
     >
       <Tabs defaultValue="fields">
         <TabsList>

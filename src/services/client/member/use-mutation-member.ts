@@ -14,21 +14,26 @@ export const useMutationMember = (hiddenToast?: boolean) => {
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
     objectNameSingular: CoreObjectNameSingular.WorkspaceMember,
   });
-  const [updateOnMember, { loading, ...state }] = useMutation(updateOneRecordMutation);
-  const handleUpdateMember = useCallback(async (memberId?: string, obj?: WorkspaceMemberUpdateInput) => {
-    if (!loading) {
-      return await updateOnMember({
-        variables: {
-          idToUpdate: memberId,
-          input: obj,
-        } as uploadPayload<WorkspaceMemberUpdateInput>,
-        onCompleted: () => {
-          !hiddenToast && toast.success('Cập nhật member thành công');
-          router.refresh();
-        },
-      });
-    }
-    return undefined;
-  }, [updateOnMember, hiddenToast, loading, router]);
+  const [updateOnMember, { loading, ...state }] = useMutation(
+    updateOneRecordMutation,
+  );
+  const handleUpdateMember = useCallback(
+    async (memberId?: string, obj?: WorkspaceMemberUpdateInput) => {
+      if (!loading) {
+        return await updateOnMember({
+          variables: {
+            idToUpdate: memberId,
+            input: obj,
+          } as uploadPayload<WorkspaceMemberUpdateInput>,
+          onCompleted: () => {
+            !hiddenToast && toast.success('Cập nhật member thành công');
+            router.refresh();
+          },
+        });
+      }
+      return undefined;
+    },
+    [updateOnMember, hiddenToast, loading, router],
+  );
   return { handleUpdateMember, loading, ...state };
 };

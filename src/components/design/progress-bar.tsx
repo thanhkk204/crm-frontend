@@ -7,7 +7,10 @@ type ProgressBarProps = Pick<MetricCardProps, 'color'> & {
   disabled?: boolean;
 } & Pick<HTMLAttributes<HTMLDivElement>, 'className'>;
 
-const colorStyle: Record<Exclude<MetricCardProps['color'], undefined>, string> = {
+const colorStyle: Record<
+  Exclude<MetricCardProps['color'], undefined>,
+  string
+> = {
   blue: 'bg-blue-500',
   green: 'bg-green-500',
   orange: 'bg-orange-500',
@@ -19,11 +22,29 @@ const colorStyle: Record<Exclude<MetricCardProps['color'], undefined>, string> =
   teal: 'bg-teal-500',
 };
 
-const ProgressBar: FC<ProgressBarProps> = ({ color, value, disabled, className }) => {
+const ProgressBar: FC<ProgressBarProps> = ({
+  color,
+  value,
+  disabled,
+  className,
+}) => {
   const style = color ? colorStyle[color] : '';
   return (
-    <div className={cn('h-2 w-full bg-gray-100 rounded-full overflow-hidden cursor-pointer', className)}>
-      <div className={cn('h-full rounded-full transition-all duration-300', disabled && 'opacity-50', style)} style={{ width: `${value}%` }}></div>
+    <div
+      className={cn(
+        'h-2 w-full bg-gray-100 rounded-full overflow-hidden cursor-pointer',
+        className,
+      )}
+    >
+      <div
+        className={cn(
+          'h-full rounded-full transition-all duration-300',
+          disabled && 'opacity-50',
+          style,
+        )}
+        style={{ width: `${value}%` }}
+      >
+      </div>
     </div>
   );
 };

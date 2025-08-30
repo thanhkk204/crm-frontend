@@ -52,10 +52,11 @@ export function ScoreCard({
       </CardHeader>
       <CardContent>
         <div className="text-center mb-4">
-          <div className={cn(
-            'text-4xl font-bold mb-1',
-            scoreColorClasses[scoreColor],
-          )}
+          <div
+            className={cn(
+              'text-4xl font-bold mb-1',
+              scoreColorClasses[scoreColor],
+            )}
           >
             {score}
             {scoreColor === 'red' && '%'}

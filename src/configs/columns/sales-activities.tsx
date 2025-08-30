@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import ActionDelete from '@/components/table-actions/action-delete';
@@ -13,22 +12,22 @@ export const columnSalesActivities = ({
   handleFormConversion,
   handleFormDetail,
 }: IColumnSalesActivities): TColumnsTable<any> => [
-    // ...tableColumnFields<any>({ fields, objectMetadataItem }),
-    {
-      name: 'Hành động',
-      key: 'actions',
-      maxWidth: 200,
-      width: 200,
-      renderCell: ({ row }) => {
-        const id = row?.node?.id;
-        return (
-          <ActionWapper>
-            <ActionEye values={row} onClick={handleFormDetail} />
-            <ActionEdit values={row} onClick={handleForm} />
-            <ActionUserConversion values={row} onClick={handleFormConversion} />
-            <ActionDelete values={id as string} onClick={handleDelete} />
-          </ActionWapper>
-        );
-      },
+  // ...tableColumnFields<any>({ fields, objectMetadataItem }),
+  {
+    name: 'Hành động',
+    key: 'actions',
+    maxWidth: 200,
+    width: 200,
+    renderCell: ({ row }) => {
+      const id = row?.node?.id;
+      return (
+        <ActionWapper>
+          <ActionEye values={row} onClick={handleFormDetail} />
+          <ActionEdit values={row} onClick={handleForm} />
+          <ActionUserConversion values={row} onClick={handleFormConversion} />
+          <ActionDelete values={id as string} onClick={handleDelete} />
+        </ActionWapper>
+      );
     },
-  ];
+  },
+];

@@ -2,7 +2,12 @@
 
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
-import { IconAlertCircle, IconBuilding, IconPlus, IconRefresh } from '@tabler/icons-react';
+import {
+  IconAlertCircle,
+  IconBuilding,
+  IconPlus,
+  IconRefresh,
+} from '@tabler/icons-react';
 
 type DepartmentListStatesProps = {
   loading: boolean;
@@ -93,7 +98,9 @@ const DepartmentListStates = ({
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              {hasFilters ? 'Không tìm thấy phòng ban' : 'Chưa có phòng ban nào'}
+              {hasFilters
+                ? 'Không tìm thấy phòng ban'
+                : 'Chưa có phòng ban nào'}
             </h3>
             <p className="text-gray-600 mb-4">
               {hasFilters
@@ -107,7 +114,10 @@ const DepartmentListStates = ({
                 Xóa bộ lọc
               </Button>
             )}
-            <Button onClick={onAddDepartment} className="flex items-center gap-2">
+            <Button
+              onClick={onAddDepartment}
+              className="flex items-center gap-2"
+            >
               <IconPlus size={16} />
               Thêm phòng ban
             </Button>

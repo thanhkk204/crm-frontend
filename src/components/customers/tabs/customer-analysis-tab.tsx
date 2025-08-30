@@ -1,10 +1,6 @@
 'use client';
 import { useGetCustomerAnalyticQuery } from '@/generated/graphql';
-import {
-  BarChart3,
-  DollarSign,
-  Users,
-} from 'lucide-react';
+import { BarChart3, DollarSign, Users } from 'lucide-react';
 import {
   AnalyticsCard,
   DistributionCard,
@@ -12,7 +8,11 @@ import {
   LoadingState,
   OverviewCard,
 } from './components';
-import { formatCurrency, getIconComponent, getStatusConfig } from './utils/customer-analysis-utils';
+import {
+  formatCurrency,
+  getIconComponent,
+  getStatusConfig,
+} from './utils/customer-analysis-utils';
 
 export const CustomerAnalysisTab = () => {
   const { data, loading, error } = useGetCustomerAnalyticQuery();
@@ -83,17 +83,19 @@ export const CustomerAnalysisTab = () => {
         />
         <DistributionCard
           title="Phân bố theo loại khách hàng"
-          items={tiersDistributions.map(({ name, displayName, color, icon, count, percentage }) => {
-            const IconComp = getIconComponent(icon);
-            return {
-              key: name,
-              label: displayName,
-              count,
-              percentage: percentage.toString(),
-              icon: IconComp ? <IconComp className="w-4 h-4" /> : null,
-              textColor: color ? `text-[${color}]` : '',
-            };
-          })}
+          items={tiersDistributions.map(
+            ({ name, displayName, color, icon, count, percentage }) => {
+              const IconComp = getIconComponent(icon);
+              return {
+                key: name,
+                label: displayName,
+                count,
+                percentage: percentage.toString(),
+                icon: IconComp ? <IconComp className="w-4 h-4" /> : null,
+                textColor: color ? `text-[${color}]` : '',
+              };
+            },
+          )}
         />
       </div>
 
@@ -103,21 +105,25 @@ export const CustomerAnalysisTab = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <AnalyticsCard
           title="Phân tích theo ngành nghề"
-          items={professionAnalytics.map(({ profession, totalCustomer, averageRevenue, percentage }) => ({
-            name: profession,
-            totalCustomer,
-            averageRevenue,
-            percentage: percentage.toString(),
-          }))}
+          items={professionAnalytics.map(
+            ({ profession, totalCustomer, averageRevenue, percentage }) => ({
+              name: profession,
+              totalCustomer,
+              averageRevenue,
+              percentage: percentage.toString(),
+            }),
+          )}
         />
         <AnalyticsCard
           title="Phân tích theo khu vực"
-          items={regionAnalytics.map(({ province, totalCustomer, averageRevenue, percentage }) => ({
-            name: province,
-            totalCustomer,
-            averageRevenue,
-            percentage: percentage.toString(),
-          }))}
+          items={regionAnalytics.map(
+            ({ province, totalCustomer, averageRevenue, percentage }) => ({
+              name: province,
+              totalCustomer,
+              averageRevenue,
+              percentage: percentage.toString(),
+            }),
+          )}
           showIcon={true}
         />
       </div>

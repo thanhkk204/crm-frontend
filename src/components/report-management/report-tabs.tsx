@@ -7,7 +7,10 @@ type ReportTabsProps = {
   setActiveTab: (tab: string) => void;
 };
 
-export default function ReportTabs({ activeTab, setActiveTab }: ReportTabsProps) {
+export default function ReportTabs({
+  activeTab,
+  setActiveTab,
+}: ReportTabsProps) {
   const tabs = [
     { value: 'overview', label: 'Tổng quan' },
     { value: 'revenue', label: 'Doanh số' },

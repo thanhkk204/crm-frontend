@@ -15,14 +15,22 @@ const ObjectsPage = () => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState('');
 
-  const { inactiveNonSystemObjectMetadataItems, activeNonSystemObjectMetadataItems } = useFilteredObjectMetadataItems();
-  const objectMetadataItems = useMemo(() => [
-    ...activeNonSystemObjectMetadataItems,
-    ...inactiveNonSystemObjectMetadataItems,
-  ], [activeNonSystemObjectMetadataItems, inactiveNonSystemObjectMetadataItems]);
-  const { totalCountByObjectMetadataItemNamePlural } = useCombinedGetTotalCount({
-    objectMetadataItems,
-  });
+  const {
+    inactiveNonSystemObjectMetadataItems,
+    activeNonSystemObjectMetadataItems,
+  } = useFilteredObjectMetadataItems();
+  const objectMetadataItems = useMemo(
+    () => [
+      ...activeNonSystemObjectMetadataItems,
+      ...inactiveNonSystemObjectMetadataItems,
+    ],
+    [activeNonSystemObjectMetadataItems, inactiveNonSystemObjectMetadataItems],
+  );
+  const { totalCountByObjectMetadataItemNamePlural } = useCombinedGetTotalCount(
+    {
+      objectMetadataItems,
+    },
+  );
 
   // Filter objects based on search value
   const filteredObjectMetadataItems = useMemo(() => {
@@ -31,15 +39,19 @@ const ObjectsPage = () => {
     }
 
     const lowerSearchValue = searchValue.toLowerCase();
-    return objectMetadataItems.filter(item =>
-      item.labelPlural?.toLowerCase().includes(lowerSearchValue)
-      || item.labelSingular?.toLowerCase().includes(lowerSearchValue)
-      || item.namePlural?.toLowerCase().includes(lowerSearchValue)
-      || item.nameSingular?.toLowerCase().includes(lowerSearchValue),
+    return objectMetadataItems.filter(
+      item =>
+        item.labelPlural?.toLowerCase().includes(lowerSearchValue)
+        || item.labelSingular?.toLowerCase().includes(lowerSearchValue)
+        || item.namePlural?.toLowerCase().includes(lowerSearchValue)
+        || item.nameSingular?.toLowerCase().includes(lowerSearchValue),
     );
   }, [objectMetadataItems, searchValue]);
 
-  const newColumnTableObjects = useMemo(() => columnTableObjects(totalCountByObjectMetadataItemNamePlural || {}), [totalCountByObjectMetadataItemNamePlural]);
+  const newColumnTableObjects = useMemo(
+    () => columnTableObjects(totalCountByObjectMetadataItemNamePlural || {}),
+    [totalCountByObjectMetadataItemNamePlural],
+  );
   return (
     <>
       <HeadingForm title="Data model">
@@ -54,7 +66,9 @@ const ObjectsPage = () => {
 
         <ReactTableGridCustom
           onCellClick={({ row: { namePlural } }) => {
-            router.push(formatReplaceKey(dynamicPaths.settingObjects, namePlural));
+            router.push(
+              formatReplaceKey(dynamicPaths.settingObjects, namePlural),
+            );
           }}
           hiddenSTT
           hiddenPagination

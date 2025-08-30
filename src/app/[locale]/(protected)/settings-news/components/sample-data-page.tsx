@@ -85,14 +85,22 @@ export const SampleDataStats: StatisticsCardProps[] = [
   },
 ];
 
-export const Badge = ({ children, color = 'gray' }: { children: React.ReactNode; color?: string }) => {
+export const Badge = ({
+  children,
+  color = 'gray',
+}: {
+  children: React.ReactNode;
+  color?: string;
+}) => {
   const colorMap: Record<string, string> = {
     blue: 'bg-blue-500 text-white',
     gray: 'bg-gray-100 text-gray-900',
     green: 'bg-green-100 text-green-700',
   };
   return (
-    <span className={`px-3 py-1 rounded-full text-xs font-medium ${colorMap[color] || colorMap.gray}`}>
+    <span
+      className={`px-3 py-1 rounded-full text-xs font-medium ${colorMap[color] || colorMap.gray}`}
+    >
       {children}
     </span>
   );
@@ -118,13 +126,7 @@ const SampleDataPage = () => {
       <div className="grid grid-cols-3 gap-4">
         {SampleDataStats?.map((card, index) => {
           const key = `${index}`;
-          return (
-            <StatisticsCard
-              key={key}
-              suffix=""
-              {...card}
-            />
-          );
+          return <StatisticsCard key={key} suffix="" {...card} />;
         })}
       </div>
 
@@ -136,13 +138,20 @@ const SampleDataPage = () => {
           classNameTitle="text-base"
         >
           {sampleDataList.map(item => (
-            <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white">
+            <div
+              key={item.id}
+              className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white"
+            >
               <div className="flex-1 flex flex-col md:flex-row md:items-center gap-2">
-                <Badge color={item.type === 'Lead' ? 'blue' : 'gray'}>{item.type}</Badge>
+                <Badge color={item.type === 'Lead' ? 'blue' : 'gray'}>
+                  {item.type}
+                </Badge>
                 <span className="font-semibold">{item.name}</span>
                 <Badge color="green">Hoạt động</Badge>
               </div>
-              <div className="flex-1 text-gray-500 text-sm">{item.description}</div>
+              <div className="flex-1 text-gray-500 text-sm">
+                {item.description}
+              </div>
               <div className="flex-1 flex flex-col md:flex-row gap-2 mt-2 md:mt-0">
                 <div>
                   <span className="font-medium">Trường bắt buộc: </span>
@@ -181,11 +190,15 @@ const SampleDataPage = () => {
           className="space-y-4"
           classNameTitle="text-base"
         >
-
           {sampleDataList.map(item => (
-            <div key={item.id} className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white">
+            <div
+              key={item.id}
+              className="flex flex-col md:flex-row md:items-center md:justify-between border rounded-lg px-4 py-3 bg-white"
+            >
               <div className="flex items-center gap-2">
-                <Badge color={item.type === 'Lead' ? 'blue' : 'gray'}>{item.type}</Badge>
+                <Badge color={item.type === 'Lead' ? 'blue' : 'gray'}>
+                  {item.type}
+                </Badge>
                 <span className="font-semibold">{item.name}</span>
               </div>
               <div className="flex flex-wrap gap-4 text-gray-600 text-sm mt-2 md:mt-0">

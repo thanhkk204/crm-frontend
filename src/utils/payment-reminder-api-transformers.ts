@@ -43,7 +43,9 @@ export const transformOverdueOrdersToPaymentReminders = (
   apiOrders: OverdueOrderApiResponse[],
   isOverdue: boolean = true,
 ): PaymentReminder[] => {
-  return apiOrders.map(order => transformOverdueOrderToPaymentReminder(order, isOverdue));
+  return apiOrders.map(order =>
+    transformOverdueOrderToPaymentReminder(order, isOverdue),
+  );
 };
 
 /**
@@ -63,7 +65,10 @@ export const transformOrderReminderStatsToPaymentReminderStats = (
 /**
  * Generate a unique ID for orders (since API doesn't provide one)
  */
-export const generateOrderId = (orderNumber: string, suffix?: string): string => {
+export const generateOrderId = (
+  orderNumber: string,
+  suffix?: string,
+): string => {
   const timestamp = Date.now();
   const random = Math.random().toString(36).substring(2, 8);
   return `${orderNumber}-${timestamp}-${random}${suffix ? `-${suffix}` : ''}`;
@@ -113,7 +118,9 @@ export const isOrderUpcoming = (dueDate: string): boolean => {
 /**
  * Validate API response data
  */
-export const validateOverdueOrderResponse = (order: any): order is OverdueOrderApiResponse => {
+export const validateOverdueOrderResponse = (
+  order: any,
+): order is OverdueOrderApiResponse => {
   return (
     typeof order === 'object'
     && order !== null
@@ -129,7 +136,9 @@ export const validateOverdueOrderResponse = (order: any): order is OverdueOrderA
 /**
  * Validate stats API response data
  */
-export const validateOrderReminderStatsResponse = (stats: any): stats is OrderReminderStatsApiResponse => {
+export const validateOrderReminderStatsResponse = (
+  stats: any,
+): stats is OrderReminderStatsApiResponse => {
   return (
     typeof stats === 'object'
     && stats !== null
@@ -159,7 +168,9 @@ export type OrderForDialog = {
 /**
  * Transform PaymentReminder to Order format for OrderDetailDialog
  */
-export const transformPaymentReminderToOrder = (paymentReminder: PaymentReminder): OrderForDialog => {
+export const transformPaymentReminderToOrder = (
+  paymentReminder: PaymentReminder,
+): OrderForDialog => {
   return {
     id: paymentReminder.id,
     orderNumber: paymentReminder.orderNumber,
@@ -171,10 +182,17 @@ export const transformPaymentReminderToOrder = (paymentReminder: PaymentReminder
       style: 'currency',
       currency: 'VND',
     }).format(paymentReminder.total),
-    status: paymentReminder.paymentStatus === 'overdue' ? 'PENDING' as OrderState : 'CONFIRMED' as OrderState,
+    status:
+      paymentReminder.paymentStatus === 'overdue'
+        ? ('PENDING' as OrderState)
+        : ('CONFIRMED' as OrderState),
     paymentStatus: 'BANK_TRANSFER' as PaymentMethod, // Default payment method since API doesn't provide this
-    orderDate: paymentReminder.createdAt ? new Date(paymentReminder.createdAt).toLocaleDateString('vi-VN') : new Date().toLocaleDateString('vi-VN'),
-    dueDate: paymentReminder.deadline ? new Date(paymentReminder.deadline).toLocaleDateString('vi-VN') : '',
+    orderDate: paymentReminder.createdAt
+      ? new Date(paymentReminder.createdAt).toLocaleDateString('vi-VN')
+      : new Date().toLocaleDateString('vi-VN'),
+    dueDate: paymentReminder.deadline
+      ? new Date(paymentReminder.deadline).toLocaleDateString('vi-VN')
+      : '',
     note: `Đơn hàng ${paymentReminder.status}. Đã nhắc ${paymentReminder.remindersSent} lần.`,
   };
 };

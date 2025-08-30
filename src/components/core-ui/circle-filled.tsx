@@ -26,16 +26,21 @@ export const circleFilledUIVariants = cva('rounded-full', {
 
 type CircleFilledProps = {
   disableHover?: boolean;
-} & VariantProps<typeof circleFilledUIVariants> & HTMLAttributes<HTMLDivElement>;
+} & VariantProps<typeof circleFilledUIVariants> &
+HTMLAttributes<HTMLDivElement>;
 
-const CircleFilled: FC<CircleFilledProps> = ({ color, className, disableHover, size, ...props }) => {
+const CircleFilled: FC<CircleFilledProps> = ({
+  color,
+  className,
+  disableHover,
+  size,
+  ...props
+}) => {
   return (
     <div
-      className={
-        cn(circleFilledUIVariants({ color, className, size }), {
-          'group-hover:animate-pulse hover:animate-pulse': !disableHover,
-        })
-      }
+      className={cn(circleFilledUIVariants({ color, className, size }), {
+        'group-hover:animate-pulse hover:animate-pulse': !disableHover,
+      })}
       {...props}
     >
     </div>

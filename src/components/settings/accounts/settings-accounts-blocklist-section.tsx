@@ -10,16 +10,27 @@ import { useFormik } from 'formik';
 import { useCallback, useMemo } from 'react';
 
 const SettingsAccountsBlockListSection = () => {
-  const { data: dataBlockList, totalCount = 0, refetch } = useBlockListAccounts();
+  const {
+    data: dataBlockList,
+    totalCount = 0,
+    refetch,
+  } = useBlockListAccounts();
   const { handleCreateBlockList, loading } = useCreateBlockListAccounts();
-  const { handleOneRecord, loading: loadingBlocklist } = useDeleteBlocklistAccounts();
+  const { handleOneRecord, loading: loadingBlocklist }
+    = useDeleteBlocklistAccounts();
 
-  const handleDeleteBlockList = useCallback((id: string) => {
-    handleOneRecord(id, () => refetch());
-  }, [handleOneRecord, refetch]);
+  const handleDeleteBlockList = useCallback(
+    (id: string) => {
+      handleOneRecord(id, () => refetch());
+    },
+    [handleOneRecord, refetch],
+  );
 
   const newColumnBlockList = useMemo(() => {
-    return columnTableBlockListAccounts({ handleDeleteBlockList, loadingBlocklist });
+    return columnTableBlockListAccounts({
+      handleDeleteBlockList,
+      loadingBlocklist,
+    });
   }, [handleDeleteBlockList, loadingBlocklist]);
 
   const formik = useFormik({
@@ -27,26 +38,45 @@ const SettingsAccountsBlockListSection = () => {
       handle: '',
     },
     onSubmit: (values, { resetForm }) => {
-      handleCreateBlockList({
-        ...values,
-      }, () => {
-        resetForm();
-        refetch();
-      });
+      handleCreateBlockList(
+        {
+          ...values,
+        },
+        () => {
+          resetForm();
+          refetch();
+        },
+      );
     },
   });
 
   return (
-    <HeadingForm title="Blocklist" description="Exclude the following people and domains from my email sync. Internal conversations will not be imported" classNameContent="space-y-5">
+    <HeadingForm
+      title="Blocklist"
+      description="Exclude the following people and domains from my email sync. Internal conversations will not be imported"
+      classNameContent="space-y-5"
+    >
       <form onSubmit={formik.handleSubmit}>
-        <InputGroup formik={formik} name="handle" placeholder="eddy@gmail.com, @apple.com">
+        <InputGroup
+          formik={formik}
+          name="handle"
+          placeholder="eddy@gmail.com, @apple.com"
+        >
           <Button variant="outline" type="submit" disabled={loading}>
             Add to blocklist
           </Button>
         </InputGroup>
       </form>
 
-      {totalCount > 0 && <ReactTableGridCustom hiddenSTT hiddenPagination data={dataBlockList?.blocklists?.edges ?? []} columns={newColumnBlockList} total={totalCount} />}
+      {totalCount > 0 && (
+        <ReactTableGridCustom
+          hiddenSTT
+          hiddenPagination
+          data={dataBlockList?.blocklists?.edges ?? []}
+          columns={newColumnBlockList}
+          total={totalCount}
+        />
+      )}
     </HeadingForm>
   );
 };

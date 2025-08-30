@@ -1,4 +1,8 @@
-import type { ObjectMetadataItem, OnFindManyRecordsCompleted, RecordGqlOperationFindManyResult } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  OnFindManyRecordsCompleted,
+  RecordGqlOperationFindManyResult,
+} from '@/types/graphql';
 import { getRecordsFromRecordConnection } from '@/utils/getRecordFromRecordConnection';
 import { isDefined } from '@/utils/isDefined';
 import { useCallback } from 'react';
@@ -19,7 +23,10 @@ export const useHandleFindManyRecordsCompleted = <T>({
       const pageInfo = data?.[objectMetadataItem.namePlural]?.pageInfo;
 
       const records = getRecordsFromRecordConnection({
-        recordConnection: data?.[objectMetadataItem.namePlural] ?? { edges: [], pageInfo: {} },
+        recordConnection: data?.[objectMetadataItem.namePlural] ?? {
+          edges: [],
+          pageInfo: {},
+        },
       }) as T[];
 
       onCompleted?.(records, {

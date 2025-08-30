@@ -8,7 +8,10 @@ import ModalProducts from '@/components/modal/products/modal-products';
 import { Button } from '@/components/shadcn-ui/button';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteProductMutation, useFindManyProductQuery } from '@/generated/graphql';
+import {
+  useDeleteProductMutation,
+  useFindManyProductQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { IconDownload, IconPlus } from '@tabler/icons-react';
 import { useCallback, useState } from 'react';
@@ -17,7 +20,9 @@ import { toast } from 'sonner';
 const CompanyProduct = () => {
   const [deleteProduct] = useDeleteProductMutation();
   const { showConfirmModal } = useConfirmModal();
-  const { handleForm, isOpen, onClose, values } = useInitModal<Product | undefined>(undefined);
+  const { handleForm, isOpen, onClose, values } = useInitModal<
+    Product | undefined
+  >(undefined);
   const [isAddPackageModalOpen, setIsAddPackageModalOpen] = useState(false);
 
   const handleOpenAddPackageModal = () => {
@@ -34,22 +39,25 @@ const CompanyProduct = () => {
     },
   });
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stopFetching) {
-        deleteProduct({
-          variables: {
-            deleteProductId: id,
-          },
-          onCompleted: () => {
-            toast.success('Xóa sản phẩm thành công');
-            stopFetching();
-            refetch();
-          },
-        });
-      },
-    });
-  }, [deleteProduct, showConfirmModal, refetch]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stopFetching) {
+          deleteProduct({
+            variables: {
+              deleteProductId: id,
+            },
+            onCompleted: () => {
+              toast.success('Xóa sản phẩm thành công');
+              stopFetching();
+              refetch();
+            },
+          });
+        },
+      });
+    },
+    [deleteProduct, showConfirmModal, refetch],
+  );
 
   return (
     <>
@@ -100,9 +108,7 @@ const CompanyProduct = () => {
                 />
               );
             })}
-
           </RenderLoopChildren>
-
         </div>
         {(data?._findManyProduct ?? [])?.length <= 0 && !loading && (
           <EmtyCard className="bg-white border shadow-sm" />

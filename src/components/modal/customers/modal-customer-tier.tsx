@@ -1,14 +1,33 @@
 'use client';
 
 import type { IModalDefaultProps } from '@/types/default';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogDescription, DialogHeader } from '@/components/shadcn-ui/dialog';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogDescription,
+  DialogHeader,
+} from '@/components/shadcn-ui/dialog';
 import { DialogTitle } from '@radix-ui/react-dialog';
-import { Award, CheckCircle, Clock, Crown, Shield, Star, TrendingUp, Users } from 'lucide-react';
+import {
+  Award,
+  CheckCircle,
+  Clock,
+  Crown,
+  Shield,
+  Star,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 
-type ModalCustomerTierProps = {
-
-} & IModalDefaultProps;
+type ModalCustomerTierProps = {} & IModalDefaultProps;
 
 const tierData = [
   {
@@ -122,8 +141,12 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto">
         <DialogHeader className="border-b pb-4">
-          <DialogTitle className="text-xl font-semibold">Định nghĩa phân hạng khách hàng</DialogTitle>
-          <DialogDescription>Tiêu chí và quyền lợi từng phân loại khách hàng</DialogDescription>
+          <DialogTitle className="text-xl font-semibold">
+            Định nghĩa phân hạng khách hàng
+          </DialogTitle>
+          <DialogDescription>
+            Tiêu chí và quyền lợi từng phân loại khách hàng
+          </DialogDescription>
         </DialogHeader>
 
         <DialogBody>
@@ -132,16 +155,25 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
               const Icon = tier.icon;
 
               return (
-                <Card key={tier.id} className={`bg-gradient-to-br ${tier.bgGradient} ${tier.borderColor} border-2 transition-all duration-300 hover:shadow-lg`}>
+                <Card
+                  key={tier.id}
+                  className={`bg-gradient-to-br ${tier.bgGradient} ${tier.borderColor} border-2 transition-all duration-300 hover:shadow-lg`}
+                >
                   <CardHeader className="pb-4">
                     <CardTitle className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className={`p-3 rounded-xl ${tier.iconBg} shadow-sm`}>
+                        <div
+                          className={`p-3 rounded-xl ${tier.iconBg} shadow-sm`}
+                        >
                           <Icon className={`w-6 h-6 ${tier.iconColor}`} />
                         </div>
                         <div>
-                          <h3 className="text-lg font-semibold text-gray-900">{tier.name}</h3>
-                          <p className="text-sm text-gray-600 font-normal">{tier.subtitle}</p>
+                          <h3 className="text-lg font-semibold text-gray-900">
+                            {tier.name}
+                          </h3>
+                          <p className="text-sm text-gray-600 font-normal">
+                            {tier.subtitle}
+                          </p>
                         </div>
                       </div>
 
@@ -150,12 +182,18 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
                         <div className="text-center">
                           <div className="flex items-center gap-1">
                             <Users className="w-4 h-4 text-gray-500" />
-                            <span className="font-semibold text-gray-900">{tier.stats.count}</span>
+                            <span className="font-semibold text-gray-900">
+                              {tier.stats.count}
+                            </span>
                           </div>
-                          <div className="text-xs text-gray-500">khách hàng</div>
+                          <div className="text-xs text-gray-500">
+                            khách hàng
+                          </div>
                         </div>
                         <div className="text-center">
-                          <div className="font-semibold text-gray-900">{tier.stats.revenue}</div>
+                          <div className="font-semibold text-gray-900">
+                            {tier.stats.revenue}
+                          </div>
                           <div className="text-xs text-gray-500">doanh thu</div>
                         </div>
                         <div className="text-center">
@@ -166,7 +204,9 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
                               %
                             </span>
                           </div>
-                          <div className="text-xs text-gray-500">tăng trưởng</div>
+                          <div className="text-xs text-gray-500">
+                            tăng trưởng
+                          </div>
                         </div>
                       </div>
                     </CardTitle>
@@ -187,7 +227,9 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
                                 <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center mt-0.5 flex-shrink-0">
                                   <div className="w-2 h-2 rounded-full bg-blue-500" />
                                 </div>
-                                <span className="text-sm text-gray-700">{criterion}</span>
+                                <span className="text-sm text-gray-700">
+                                  {criterion}
+                                </span>
                               </li>
                             );
                           })}
@@ -205,7 +247,9 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
                             return (
                               <li key={key} className="flex items-start gap-3">
                                 <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                                <span className="text-sm text-gray-700">{benefit}</span>
+                                <span className="text-sm text-gray-700">
+                                  {benefit}
+                                </span>
                               </li>
                             );
                           })}
@@ -217,16 +261,16 @@ export function ModalCustomerTier({ open, onClose }: ModalCustomerTierProps) {
                     {tier.id !== 'diamond' && (
                       <div className="mt-6 p-4 bg-white/60 rounded-lg border border-white/40">
                         <div className="text-sm text-gray-600">
-                          <span className="font-medium">Nâng cấp lên hạng tiếp theo:</span>
+                          <span className="font-medium">
+                            Nâng cấp lên hạng tiếp theo:
+                          </span>
                           {' '}
                           Cần tăng
-                          {
-                            tier.id === 'bronze'
-                              ? '500K VNĐ chi tiêu và 1 đơn hàng'
-                              : tier.id === 'silver'
-                                ? '1M VNĐ chi tiêu và 5 đơn hàng'
-                                : '5M VNĐ chi tiêu và 10 đơn hàng'
-                          }
+                          {tier.id === 'bronze'
+                            ? '500K VNĐ chi tiêu và 1 đơn hàng'
+                            : tier.id === 'silver'
+                              ? '1M VNĐ chi tiêu và 5 đơn hàng'
+                              : '5M VNĐ chi tiêu và 10 đơn hàng'}
                         </div>
                       </div>
                     )}

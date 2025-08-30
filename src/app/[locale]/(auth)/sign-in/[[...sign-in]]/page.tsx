@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const SignInPage = () => {
-  return (<AuthPage />);
+  return <AuthPage />;
 };
 
 export default SignInPage;

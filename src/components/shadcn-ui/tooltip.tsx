@@ -11,7 +11,16 @@ const Tooltip = TooltipPrimitive.Root;
 
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
-const TooltipContent = ({ ref, className, sideOffset = 4, ...props }: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> & { ref?: React.RefObject<React.ComponentRef<typeof TooltipPrimitive.Content> | null> }) => (
+const TooltipContent = ({
+  ref,
+  className,
+  sideOffset = 4,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof TooltipPrimitive.Content
+  > | null>;
+}) => (
   <TooltipPrimitive.Portal>
     <TooltipPrimitive.Content
       ref={ref}

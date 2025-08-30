@@ -1,4 +1,9 @@
-import type { CoreObjectNameSingular, ObjectMetadataItem, RecordGqlConnection, RecordGqlNode } from '@/types/graphql';
+import type {
+  CoreObjectNameSingular,
+  ObjectMetadataItem,
+  RecordGqlConnection,
+  RecordGqlNode,
+} from '@/types/graphql';
 import type { ApolloCache } from '@apollo/client';
 import { CORE_OBJECT_NAMES_TO_DELETE_ON_TRIGGER_RELATION_DETACH } from '@/constants/core-object-names-to-delete-on-relation-detach';
 import { FieldMetadataType } from '@/generated/graphql';
@@ -25,8 +30,7 @@ export const triggerUpdateRelationsOptimisticEffect = ({
   objectMetadataItems,
 }: triggerUpdateRelationsOptimisticEffectArgs) => {
   const isDeletion
-    = isDefined(updatedSourceRecord)
-      && isDefined(updatedSourceRecord.deletedAt);
+    = isDefined(updatedSourceRecord) && isDefined(updatedSourceRecord.deletedAt);
 
   return sourceObjectMetadataItem.fields.forEach(
     (fieldMetadataItemOnSourceRecord) => {
@@ -45,8 +49,7 @@ export const triggerUpdateRelationsOptimisticEffect = ({
         return;
       }
 
-      const relationDefinition
-        = fieldMetadataItemOnSourceRecord.relation;
+      const relationDefinition = fieldMetadataItemOnSourceRecord.relation;
 
       if (!relationDefinition) {
         return;

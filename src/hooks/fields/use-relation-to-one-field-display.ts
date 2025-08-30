@@ -8,7 +8,9 @@ import { isDefined } from '@/utils/isDefined';
 import { isNonEmptyString } from '@sniptt/guards';
 import { useMemo } from 'react';
 
-export const useRelationToOneFieldDisplay = ({ fieldDefinition }: IFieldDisplay) => {
+export const useRelationToOneFieldDisplay = ({
+  fieldDefinition,
+}: IFieldDisplay) => {
   const maxWidth = undefined;
   const { objectItems } = useObjectItemsProvider();
 
@@ -23,8 +25,10 @@ export const useRelationToOneFieldDisplay = ({ fieldDefinition }: IFieldDisplay)
   const button = (fieldDefinition as any)?.editButtonIcon;
   const fieldValue = fieldDefinition?.defaultValue;
   const fieldName = fieldDefinition?.metadata?.fieldName ?? '';
-  const objectNameSingular = fieldDefinition?.metadata?.relationObjectMetadataNameSingular ?? '';
-  const objectMetadataNameSingular = fieldDefinition?.metadata?.objectMetadataNameSingular;
+  const objectNameSingular
+    = fieldDefinition?.metadata?.relationObjectMetadataNameSingular ?? '';
+  const objectMetadataNameSingular
+    = fieldDefinition?.metadata?.objectMetadataNameSingular;
 
   const maxWidthForField
     = isDefined(button) && maxWidth
@@ -38,9 +42,7 @@ export const useRelationToOneFieldDisplay = ({ fieldDefinition }: IFieldDisplay)
   }
 
   const fieldChipGenerator
-    = chipGeneratorPerObjectPerField[
-      objectMetadataNameSingular
-    ]?.[fieldName];
+    = chipGeneratorPerObjectPerField[objectMetadataNameSingular]?.[fieldName];
   const generateRecordChipData = isDefined(fieldChipGenerator)
     ? fieldChipGenerator
     : (record: ObjectRecord) =>

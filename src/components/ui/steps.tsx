@@ -11,7 +11,12 @@ type StepProps = {
   isCompleted?: boolean;
 };
 
-const Step: React.FC<StepProps> = ({ number, title, isActive, isCompleted }) => {
+const Step: React.FC<StepProps> = ({
+  number,
+  title,
+  isActive,
+  isCompleted,
+}) => {
   return (
     <div className="flex items-center">
       <div className="flex items-center gap-2">
@@ -25,7 +30,11 @@ const Step: React.FC<StepProps> = ({ number, title, isActive, isCompleted }) => 
         >
           <CheckboxIcon
             checked={isCompleted}
-            className={cn('size-4', isCompleted ? 'visible' : 'invisible', 'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2')}
+            className={cn(
+              'size-4',
+              isCompleted ? 'visible' : 'invisible',
+              'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+            )}
           />
           {!isCompleted && number}
         </div>
@@ -58,7 +67,6 @@ const Steps: React.FC<StepsProps> = ({ steps, currentStep, className }) => {
         const key = `${index}`;
         const isLast = index === steps.length - 1;
         return (
-
           <Fragment key={key}>
             <Step
               number={index + 1}

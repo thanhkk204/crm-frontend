@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 'use client';
 
 import type React from 'react';
@@ -16,7 +15,13 @@ type ChatbotButtonProps = {
   isClosing: boolean;
 };
 
-export function ChatbotButton({ onClickAction, unreadCount, isMinimized, isAnimating, isClosing }: ChatbotButtonProps) {
+export function ChatbotButton({
+  onClickAction,
+  unreadCount,
+  isMinimized,
+  isAnimating,
+  isClosing,
+}: ChatbotButtonProps) {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -73,15 +78,24 @@ export function ChatbotButton({ onClickAction, unreadCount, isMinimized, isAnima
           type="button"
         >
           {/* Icon with rotation animation */}
-          <div className={cn('transition-transform duration-300 ease-in-out', isAnimating && 'rotate-180')}>
+          <div
+            className={cn(
+              'transition-transform duration-300 ease-in-out',
+              isAnimating && 'rotate-180',
+            )}
+          >
             <MessageCircle size={30} className="text-white !size-7" />
           </div>
 
           {/* Ripple effect on click */}
-          {isAnimating && !isClosing && <div className="absolute inset-0 bg-white/20 rounded-full animate-ping" />}
+          {isAnimating && !isClosing && (
+            <div className="absolute inset-0 bg-white/20 rounded-full animate-ping" />
+          )}
 
           {/* Closing effect */}
-          {isClosing && <div className="absolute inset-0 bg-black/10 rounded-full" />}
+          {isClosing && (
+            <div className="absolute inset-0 bg-black/10 rounded-full" />
+          )}
         </Button>
 
         {/* Enhanced badge with animations */}
@@ -96,7 +110,9 @@ export function ChatbotButton({ onClickAction, unreadCount, isMinimized, isAnima
                 unreadCount > 0 && 'animate-pulse scale-110',
               )}
             >
-              <span className="animate-in slide-in-from-left-1">{unreadCount > 99 ? '99+' : unreadCount}</span>
+              <span className="animate-in slide-in-from-left-1">
+                {unreadCount > 99 ? '99+' : unreadCount}
+              </span>
             </Badge>
           </div>
         )}
@@ -106,17 +122,17 @@ export function ChatbotButton({ onClickAction, unreadCount, isMinimized, isAnima
           <>
             {unreadCount > 0
               ? (
-                <>
-                  <div className="absolute inset-0 rounded-full bg-red-400 animate-ping opacity-30 -z-10" />
-                  <div className="absolute inset-0 rounded-full bg-red-300 animate-ping opacity-20 -z-10 animation-delay-150" />
-                </>
-              )
+                  <>
+                    <div className="absolute inset-0 rounded-full bg-red-400 animate-ping opacity-30 -z-10" />
+                    <div className="absolute inset-0 rounded-full bg-red-300 animate-ping opacity-20 -z-10 animation-delay-150" />
+                  </>
+                )
               : (
-                <>
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 animate-ping opacity-20 -z-10" />
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 animate-ping opacity-10 -z-10 animation-delay-300" />
-                </>
-              )}
+                  <>
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 animate-ping opacity-20 -z-10" />
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-500 animate-ping opacity-10 -z-10 animation-delay-300" />
+                  </>
+                )}
           </>
         )}
 

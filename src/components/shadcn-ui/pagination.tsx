@@ -17,7 +17,13 @@ const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (
 );
 Pagination.displayName = 'Pagination';
 
-const PaginationContent = ({ ref, className, ...props }: React.ComponentProps<'ul'> & { ref?: React.RefObject<HTMLUListElement | null> }) => (
+const PaginationContent = ({
+  ref,
+  className,
+  ...props
+}: React.ComponentProps<'ul'> & {
+  ref?: React.RefObject<HTMLUListElement | null>;
+}) => (
   <ul
     ref={ref}
     className={cn('flex flex-row items-center gap-1', className)}
@@ -29,9 +35,17 @@ PaginationContent.displayName = 'PaginationContent';
 type PaginationItemProps = {
   isActive?: boolean;
   disabled?: boolean;
-} & Pick<ButtonProps, 'size'> & React.ComponentProps<'li'>;
+} & Pick<ButtonProps, 'size'> &
+React.ComponentProps<'li'>;
 
-const PaginationItem = ({ ref, className, isActive, size, disabled, ...props }: PaginationItemProps & { ref?: React.RefObject<HTMLLIElement | null> }) => (
+const PaginationItem = ({
+  ref,
+  className,
+  isActive,
+  size,
+  disabled,
+  ...props
+}: PaginationItemProps & { ref?: React.RefObject<HTMLLIElement | null> }) => (
   <li
     ref={ref}
     aria-current={isActive ? 'page' : undefined}

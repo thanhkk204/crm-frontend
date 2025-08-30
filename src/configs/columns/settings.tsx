@@ -2,20 +2,32 @@
 import type { RolePermissionRow } from '@/app/[locale]/(protected)/settings-news/components/role-page';
 import type { AccountRow } from '@/app/[locale]/(protected)/settings-news/components/user-page';
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import type { FindManyTeamQuery, GetConfigVariablesGroupedQuery } from '@/generated/graphql';
+import type {
+  FindManyTeamQuery,
+  GetConfigVariablesGroupedQuery,
+} from '@/generated/graphql';
 
 import UserCard from '@/components/core-ui/user-card';
 import EmployeeActionsPopover from '@/components/employees/employee-actions-popover';
 
 import BadgeStatus from '@/components/ui/badge-status';
 
-import { EmployeeLevelEnum, EmployeePositionEnum, EmployeeStatusEnum, EmploymentTypeEnum } from '@/generated/graphql';
+import {
+  EmployeeLevelEnum,
+  EmployeePositionEnum,
+  EmployeeStatusEnum,
+  EmploymentTypeEnum,
+} from '@/generated/graphql';
 import { sliceString } from '@/utils/clients/functions';
 import { MoreHorizontal } from 'lucide-react';
 
-export type TeamTableRow = NonNullable<NonNullable<FindManyTeamQuery['teams']>['edges']>[number];
+export type TeamTableRow = NonNullable<
+  NonNullable<FindManyTeamQuery['teams']>['edges']
+>[number];
 
-export const adminPanelColumns = (): TColumnsTable<GetConfigVariablesGroupedQuery['getConfigVariablesGrouped']['groups'][number]['variables'][number]> => {
+export const adminPanelColumns = (): TColumnsTable<
+  GetConfigVariablesGroupedQuery['getConfigVariablesGrouped']['groups'][number]['variables'][number]
+> => {
   return [
     {
       key: 'name',
@@ -38,7 +50,11 @@ export const adminPanelColumns = (): TColumnsTable<GetConfigVariablesGroupedQuer
   ];
 };
 
-export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any) => void; onEdit?: (employee: any) => void; onDelete?: (employee: any) => void }): TColumnsTable<any> => [
+export const columnTableEmployee = (handlers?: {
+  onViewDetails?: (employee: any) => void;
+  onEdit?: (employee: any) => void;
+  onDelete?: (employee: any) => void;
+}): TColumnsTable<any> => [
   {
     key: 'employee',
     name: 'Nhân viên',
@@ -58,7 +74,9 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
     name: 'Mã NV',
     width: 120,
     renderCell: ({ row }) => {
-      return <span className="font-mono text-sm">{row.employeeCode || 'N/A'}</span>;
+      return (
+        <span className="font-mono text-sm">{row.employeeCode || 'N/A'}</span>
+      );
     },
   },
   {
@@ -67,8 +85,12 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
     width: 140,
     renderCell: ({ row }) => {
       return row.phone
-        ? <span className="font-mono text-sm">{row.phone}</span>
-        : <span className="text-gray-400 text-sm">Chưa cập nhật</span>;
+        ? (
+            <span className="font-mono text-sm">{row.phone}</span>
+          )
+        : (
+            <span className="text-gray-400 text-sm">Chưa cập nhật</span>
+          );
     },
   },
   {
@@ -101,7 +123,13 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
         [EmployeePositionEnum.LEADER]: 'Nhóm trưởng',
         [EmployeePositionEnum.STAFF]: 'Nhân viên',
       };
-      return <span className="text-sm">{positionMap[row.position as EmployeePositionEnum] || row.position || 'Chưa xác định'}</span>;
+      return (
+        <span className="text-sm">
+          {positionMap[row.position as EmployeePositionEnum]
+            || row.position
+            || 'Chưa xác định'}
+        </span>
+      );
     },
   },
   {
@@ -109,7 +137,11 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
     name: 'Phòng ban',
     width: 150,
     renderCell: ({ row }) => {
-      return <span className="text-sm">{row.department?.name || 'Chưa phân công'}</span>;
+      return (
+        <span className="text-sm">
+          {row.department?.name || 'Chưa phân công'}
+        </span>
+      );
     },
   },
   {
@@ -117,13 +149,25 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
     name: 'Trạng thái',
     width: 120,
     renderCell: ({ row }) => {
-      const statusMap: Record<EmployeeStatusEnum, { label: string; color: 'green' | 'yellow' | 'gray' | 'red' | 'brown' }> = {
+      const statusMap: Record<
+        EmployeeStatusEnum,
+        { label: string; color: 'green' | 'yellow' | 'gray' | 'red' | 'brown' }
+      > = {
         [EmployeeStatusEnum.ACTIVE]: { label: 'Hoạt động', color: 'green' },
-        [EmployeeStatusEnum.INACTIVE]: { label: 'Không hoạt động', color: 'red' },
+        [EmployeeStatusEnum.INACTIVE]: {
+          label: 'Không hoạt động',
+          color: 'red',
+        },
         [EmployeeStatusEnum.ON_LEAVE]: { label: 'Nghỉ phép', color: 'yellow' },
-        [EmployeeStatusEnum.TERMINATED]: { label: 'Đã nghỉ việc', color: 'gray' },
+        [EmployeeStatusEnum.TERMINATED]: {
+          label: 'Đã nghỉ việc',
+          color: 'gray',
+        },
       };
-      const status = statusMap[row.status as EmployeeStatusEnum] || { label: row.status, color: 'gray' };
+      const status = statusMap[row.status as EmployeeStatusEnum] || {
+        label: row.status,
+        color: 'gray',
+      };
       return <BadgeStatus color={status.color}>{status.label}</BadgeStatus>;
     },
   },
@@ -140,7 +184,13 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
         [EmployeeLevelEnum.MANAGER]: 'Manager',
         [EmployeeLevelEnum.CEO]: 'CEO',
       };
-      return <span className="text-sm">{levelMap[row.level as EmployeeLevelEnum] || row.level || 'Chưa xác định'}</span>;
+      return (
+        <span className="text-sm">
+          {levelMap[row.level as EmployeeLevelEnum]
+            || row.level
+            || 'Chưa xác định'}
+        </span>
+      );
     },
   },
   {
@@ -156,7 +206,12 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
         [EmploymentTypeEnum.FREELANCE]: 'Freelance',
         [EmploymentTypeEnum.CONSULTANT]: 'Tư vấn',
       };
-      return <span className="text-sm">{typeMap[row.employmentType as EmploymentTypeEnum] || row.employmentType}</span>;
+      return (
+        <span className="text-sm">
+          {typeMap[row.employmentType as EmploymentTypeEnum]
+            || row.employmentType}
+        </span>
+      );
     },
   },
   {
@@ -169,11 +224,14 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
       }
 
       // Handle both ISO date string and Unix timestamp
-      const date = typeof row.hireDate === 'string' && row.hireDate.includes('-')
-        ? new Date(row.hireDate)
-        : new Date(Number.parseInt(row.hireDate));
+      const date
+        = typeof row.hireDate === 'string' && row.hireDate.includes('-')
+          ? new Date(row.hireDate)
+          : new Date(Number.parseInt(row.hireDate));
 
-      return <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>;
+      return (
+        <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>
+      );
     },
   },
   {
@@ -186,11 +244,14 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
       }
 
       // Handle both ISO date string and Unix timestamp
-      const date = typeof row.officialDate === 'string' && row.officialDate.includes('-')
-        ? new Date(row.officialDate)
-        : new Date(Number.parseInt(row.officialDate));
+      const date
+        = typeof row.officialDate === 'string' && row.officialDate.includes('-')
+          ? new Date(row.officialDate)
+          : new Date(Number.parseInt(row.officialDate));
 
-      return <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>;
+      return (
+        <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>
+      );
     },
   },
   {
@@ -199,13 +260,23 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
     width: 120,
     renderCell: ({ row }) => {
       // Handle both old format (number) and new format (Currency object)
-      const salaryValue = typeof row.salary === 'object' && row.salary?.amountMicros
-        ? row.salary.amountMicros / 1000000 // Convert from micros to actual amount
-        : row.salary;
+      const salaryValue
+        = typeof row.salary === 'object' && row.salary?.amountMicros
+          ? row.salary.amountMicros / 1000000 // Convert from micros to actual amount
+          : row.salary;
 
       return salaryValue
-        ? <span className="text-sm">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(salaryValue)}</span>
-        : <span className="text-gray-400 text-sm">Chưa cập nhật</span>;
+        ? (
+            <span className="text-sm">
+              {new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND',
+              }).format(salaryValue)}
+            </span>
+          )
+        : (
+            <span className="text-gray-400 text-sm">Chưa cập nhật</span>
+          );
     },
   },
   {
@@ -220,7 +291,9 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
               %
             </span>
           )
-        : <span className="text-gray-400 text-sm">Chưa đánh giá</span>;
+        : (
+            <span className="text-gray-400 text-sm">Chưa đánh giá</span>
+          );
     },
   },
 
@@ -235,7 +308,9 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
 
       // Convert Unix timestamp to date
       const date = new Date(Number.parseInt(row.createdAt));
-      return <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>;
+      return (
+        <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>
+      );
     },
   },
   {
@@ -249,7 +324,9 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
 
       // Convert Unix timestamp to date
       const date = new Date(Number.parseInt(row.updatedAt));
-      return <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>;
+      return (
+        <span className="text-sm">{date.toLocaleDateString('vi-VN')}</span>
+      );
     },
   },
   {
@@ -258,8 +335,14 @@ export const columnTableEmployee = (handlers?: { onViewDetails?: (employee: any)
     width: 200,
     renderCell: ({ row }) => {
       return row.notes
-        ? <span className="text-sm text-gray-600" title={row.notes}>{sliceString(row.notes, 30)}</span>
-        : <span className="text-gray-400 text-sm">Không có ghi chú</span>;
+        ? (
+            <span className="text-sm text-gray-600" title={row.notes}>
+              {sliceString(row.notes, 30)}
+            </span>
+          )
+        : (
+            <span className="text-gray-400 text-sm">Không có ghi chú</span>
+          );
     },
   },
   {
@@ -332,7 +415,9 @@ export const columnTableAccount = (): TColumnsTable<AccountRow> => [
     key: 'role',
     name: 'Vai trò',
     renderCell: ({ row: { role } }) => (
-      <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-900 text-xs font-medium">{role}</span>
+      <span className="px-3 py-1 rounded-full bg-violet-100 text-violet-900 text-xs font-medium">
+        {role}
+      </span>
     ),
   },
   {
@@ -349,7 +434,9 @@ export const columnTableAccount = (): TColumnsTable<AccountRow> => [
     key: 'status',
     name: 'Trạng thái',
     renderCell: ({ row: { status } }) => (
-      <BadgeStatus className="w-fit" color={status.color as any}>{status.label}</BadgeStatus>
+      <BadgeStatus className="w-fit" color={status.color as any}>
+        {status.label}
+      </BadgeStatus>
     ),
   },
   {
@@ -360,7 +447,9 @@ export const columnTableAccount = (): TColumnsTable<AccountRow> => [
     key: 'twoFA',
     name: '2FA',
     renderCell: ({ row: { twoFA } }) => (
-      <span className={`px-2 py-1 w-fit rounded-full text-xs font-medium flex items-center gap-1 ${twoFA.enabled ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+      <span
+        className={`px-2 py-1 w-fit rounded-full text-xs font-medium flex items-center gap-1 ${twoFA.enabled ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}
+      >
         {twoFA.enabled ? '🛡️' : '🛡️'}
         {' '}
         {twoFA.label}
@@ -389,7 +478,8 @@ export const columnsRolePermission: TColumnsTable<RolePermissionRow> = [
     key: 'leads',
     name: 'Leads',
     renderCell: ({ row }) => (
-      <span className={`px-3 py-1 rounded-full text-xs font-medium
+      <span
+        className={`px-3 py-1 rounded-full text-xs font-medium
         ${row.leads === 'all' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-blue-900'}`}
       >
         {row.leads}
@@ -400,7 +490,8 @@ export const columnsRolePermission: TColumnsTable<RolePermissionRow> = [
     key: 'deals',
     name: 'Deals',
     renderCell: ({ row }) => (
-      <span className={`px-3 py-1 rounded-full text-xs font-medium
+      <span
+        className={`px-3 py-1 rounded-full text-xs font-medium
         ${row.deals === 'all' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-blue-900'}`}
       >
         {row.deals}
@@ -411,7 +502,8 @@ export const columnsRolePermission: TColumnsTable<RolePermissionRow> = [
     key: 'customers',
     name: 'Khách hàng',
     renderCell: ({ row }) => (
-      <span className={`px-3 py-1 rounded-full text-xs font-medium
+      <span
+        className={`px-3 py-1 rounded-full text-xs font-medium
         ${row.customers === 'all' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-blue-900'}`}
       >
         {row.customers}
@@ -422,7 +514,8 @@ export const columnsRolePermission: TColumnsTable<RolePermissionRow> = [
     key: 'reports',
     name: 'Báo cáo',
     renderCell: ({ row }) => (
-      <span className={`px-3 py-1 rounded-full text-xs font-medium
+      <span
+        className={`px-3 py-1 rounded-full text-xs font-medium
         ${row.reports === 'all' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-blue-900'}`}
       >
         {row.reports}

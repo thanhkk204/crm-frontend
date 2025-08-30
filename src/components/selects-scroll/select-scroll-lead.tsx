@@ -5,7 +5,12 @@ import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 
-const SelectScrollLead = <T extends boolean,>({ name = 'modelId', placeholder = 'Chọn lead', label = 'Lead', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollLead = <T extends boolean>({
+  name = 'modelId',
+  placeholder = 'Chọn lead',
+  label = 'Lead',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useFindManyLeadQuery({
     variables: {
       filter: {},

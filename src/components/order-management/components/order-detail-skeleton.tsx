@@ -63,7 +63,10 @@ export const OrderDetailSkeleton = () => {
             <div className="w-32 h-5 bg-gray-200 rounded animate-pulse"></div>
             <div className="space-y-3">
               {[1, 2].map(i => (
-                <div key={i} className="flex justify-between items-center p-3 border border-gray-200 rounded">
+                <div
+                  key={i}
+                  className="flex justify-between items-center p-3 border border-gray-200 rounded"
+                >
                   <div className="space-y-2 flex-1">
                     <div className="w-3/4 h-4 bg-gray-200 rounded animate-pulse"></div>
                     <div className="w-1/2 h-3 bg-gray-200 rounded animate-pulse"></div>
@@ -77,14 +80,16 @@ export const OrderDetailSkeleton = () => {
           {/* Tabs Skeleton */}
           <div className="space-y-4">
             <div className="flex space-x-4 border-b border-gray-200">
-              {['Tổng quan', 'Sản phẩm', 'Lịch sử', 'Tin nhắn', 'Ghi chú'].map((tab, i) => (
-                <div key={tab} className="relative">
-                  <div className="w-20 h-8 bg-gray-200 rounded-t animate-pulse"></div>
-                  {i === 0 && (
-                    <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-300 animate-pulse"></div>
-                  )}
-                </div>
-              ))}
+              {['Tổng quan', 'Sản phẩm', 'Lịch sử', 'Tin nhắn', 'Ghi chú'].map(
+                (tab, i) => (
+                  <div key={tab} className="relative">
+                    <div className="w-20 h-8 bg-gray-200 rounded-t animate-pulse"></div>
+                    {i === 0 && (
+                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-300 animate-pulse"></div>
+                    )}
+                  </div>
+                ),
+              )}
             </div>
 
             {/* Tab Content Skeleton */}

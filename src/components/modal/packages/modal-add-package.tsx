@@ -2,13 +2,23 @@
 
 import DatePickerV2 from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
 import { Textarea } from '@/components/shadcn-ui/textarea';
 import { MultiSelect } from '@/components/ui/multi-select';
 import { RadioGroup } from '@/components/ui/radio-group';
-import { PackageTypeEnum, useCreateOnePackageMutation, useFindManyProductQuery } from '@/generated/graphql';
+import {
+  PackageTypeEnum,
+  useCreateOnePackageMutation,
+  useFindManyProductQuery,
+} from '@/generated/graphql';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -21,8 +31,12 @@ type ModalAddPackageProps = {
 const ModalAddPackage = ({ open, onClose }: ModalAddPackageProps) => {
   const [packageName, setPackageName] = useState('');
   // Sử dụng enum đúng chuẩn BE: 'TRIAL' hoặc 'LICENSE'
-  const [packageType, setPackageType] = useState<PackageTypeEnum>(PackageTypeEnum.TRIAL);
-  const [packageDuration, setPackageDuration] = useState<Date | undefined>(undefined);
+  const [packageType, setPackageType] = useState<PackageTypeEnum>(
+    PackageTypeEnum.TRIAL,
+  );
+  const [packageDuration, setPackageDuration] = useState<Date | undefined>(
+    undefined,
+  );
   const [packagePrice, setPackagePrice] = useState('');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
   const [packageDescription, setPackageDescription] = useState('');
@@ -35,7 +49,9 @@ const ModalAddPackage = ({ open, onClose }: ModalAddPackageProps) => {
           input: {
             name: packageName,
             type: packageType,
-            duration: packageDuration ? Number.parseFloat(packageDuration.toString()) : 0,
+            duration: packageDuration
+              ? Number.parseFloat(packageDuration.toString())
+              : 0,
             price: packagePrice ? Number.parseFloat(packagePrice) : 0,
             productIds: selectedProducts,
             description: packageDescription,
@@ -73,9 +89,7 @@ const ModalAddPackage = ({ open, onClose }: ModalAddPackageProps) => {
       <div className="sm:max-w-[600px]">
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>
-              Thêm gói
-            </DialogTitle>
+            <DialogTitle>Thêm gói</DialogTitle>
           </DialogHeader>
           <DialogBody>
             <div className="grid gap-4 py-4">
@@ -92,12 +106,15 @@ const ModalAddPackage = ({ open, onClose }: ModalAddPackageProps) => {
               </div>
 
               <div className="grid grid-cols-4 items-center gap-4">
-                <Label className="text-right">
-                  Kiểu gói
-                </Label>
+                <Label className="text-right">Kiểu gói</Label>
                 <RadioGroup
                   defaultValue={PackageTypeEnum.TRIAL}
-                  onValueChange={val => setPackageType(val === PackageTypeEnum.TRIAL ? PackageTypeEnum.TRIAL : PackageTypeEnum.LICENSE)}
+                  onValueChange={val =>
+                    setPackageType(
+                      val === PackageTypeEnum.TRIAL
+                        ? PackageTypeEnum.TRIAL
+                        : PackageTypeEnum.LICENSE,
+                    )}
                   className="col-span-3 flex space-x-4"
                   options={[
                     { label: 'Dùng thử', value: PackageTypeEnum.TRIAL },

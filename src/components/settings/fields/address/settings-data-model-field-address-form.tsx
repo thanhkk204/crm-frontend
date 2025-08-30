@@ -33,11 +33,16 @@ export const SettingsDataModelFieldAddressForm = ({
     >
       <SelectScrollCountry
         disabled={disabled}
-        selected={stripSimpleQuotesFromString(formik?.values?.defaultValue?.addressCountry)}
+        selected={stripSimpleQuotesFromString(
+          formik?.values?.defaultValue?.addressCountry,
+        )}
         classWapper="w-[150px]"
         name="defaultValue.addressCountry"
         onChangeSelected={(selected) => {
-          formik?.setFieldValue('defaultValue.addressCountry', applySimpleQuotesToString(selected as string));
+          formik?.setFieldValue(
+            'defaultValue.addressCountry',
+            applySimpleQuotesToString(selected as string),
+          );
         }}
       />
     </SelectorDefaultBox>

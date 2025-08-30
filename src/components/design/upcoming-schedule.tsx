@@ -69,14 +69,16 @@ const UpcomingSchedule: FC<UpcomingScheduleProps> = ({
   const colors = getColors(meetingType);
 
   return (
-    <div className={cn('flex items-center gap-3 p-3 rounded-lg', colors.bgColor)}>
+    <div
+      className={cn('flex items-center gap-3 p-3 rounded-lg', colors.bgColor)}
+    >
       <div
-        className={cn('w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0', iconBgColor || colors.iconBg,
+        className={cn(
+          'w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0',
+          iconBgColor || colors.iconBg,
         )}
       >
-        <div className={cn(iconColor || colors.iconColor)}>
-          {icon}
-        </div>
+        <div className={cn(iconColor || colors.iconColor)}>{icon}</div>
       </div>
       <div className="flex-1 min-w-0">
         <p className={cn('text-sm font-semibold mb-1', colors.textColor)}>

@@ -18,7 +18,9 @@ export enum OrganizationUnitTypeEnum {
 export const organizationUnitFormSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   code: z.string().optional(),
-  type: z.nativeEnum(OrganizationUnitTypeEnum, { required_error: 'Type is required' }),
+  type: z.nativeEnum(OrganizationUnitTypeEnum, {
+    required_error: 'Type is required',
+  }),
   description: z.string().optional(),
   email: z.string().email('Invalid email address').optional().or(z.literal('')),
   additionalEmails: z.array(z.string().email()).optional(),
@@ -41,7 +43,13 @@ export const organizationUnitFormSchema = z.object({
     val => (String(val).trim() === '' ? undefined : Number(val)),
     z.number().int('Position must be an integer').optional(),
   ),
-  parentId: z.string().uuid('Parent ID must be a valid UUID').optional().nullable(),
+  parentId: z
+    .string()
+    .uuid('Parent ID must be a valid UUID')
+    .optional()
+    .nullable(),
 });
 
-export type OrganizationUnitFormValues = z.infer<typeof organizationUnitFormSchema>;
+export type OrganizationUnitFormValues = z.infer<
+  typeof organizationUnitFormSchema
+>;

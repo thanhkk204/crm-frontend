@@ -5,7 +5,12 @@ import TitleWithDescription from '@/components/design/title-with-description';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import StatisticsCard from '@/components/tasks/statistics-card';
-import { IconDownload, IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import {
+  IconDownload,
+  IconEdit,
+  IconPlus,
+  IconTrash,
+} from '@tabler/icons-react';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const labelStats: StatisticsCardProps[] = [
@@ -87,42 +92,63 @@ const LabelPage = () => {
         />
 
         <div className="flex flex-col gap-4">
-          {Array.from({ length: 4 })?.fill('')?.map((_, index) => {
-            const key = `${index}`;
-            return (
-              <div key={key} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
-                <div className="flex items-center space-x-4">
-                  <div
-                    className="w-4 h-4 rounded"
-                    style={{ backgroundColor: 'rgb(245, 158, 11)' }}
-                  >
-                  </div>
-                  <div>
-                    <div className="flex items-center space-x-2">
-                      <h4 className="font-medium">VIP</h4>
-                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="lucide lucide-zap w-3 h-3 mr-1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        Tự động
+          {Array.from({ length: 4 })
+            ?.fill('')
+            ?.map((_, index) => {
+              const key = `${index}`;
+              return (
+                <div
+                  key={key}
+                  className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50"
+                >
+                  <div className="flex items-center space-x-4">
+                    <div
+                      className="w-4 h-4 rounded"
+                      style={{ backgroundColor: 'rgb(245, 158, 11)' }}
+                    >
+                    </div>
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <h4 className="font-medium">VIP</h4>
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-foreground text-xs">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            className="lucide lucide-zap w-3 h-3 mr-1"
+                          >
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                          </svg>
+                          Tự động
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 mt-1">
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">
+                          Khách hàng
+                        </div>
+                        <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-indigo-100 text-indigo-800">
+                          Toàn cục
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-2 mt-1">
-                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">Khách hàng</div>
-                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-indigo-100 text-indigo-800">Toàn cục</div>
-                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <Button variant="outline">
+                      <IconEdit size={20} />
+                    </Button>
+                    <Button variant="outline">
+                      <IconTrash size={20} />
+                    </Button>
                   </div>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Button variant="outline">
-                    <IconEdit size={20} />
-                  </Button>
-                  <Button variant="outline">
-                    <IconTrash size={20} />
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
-
+              );
+            })}
         </div>
       </Card>
 
@@ -134,31 +160,38 @@ const LabelPage = () => {
         />
 
         <div className="flex flex-col gap-4">
-          {Array.from({ length: 2 })?.fill('')?.map((_, index) => {
-            const key = `${index}`;
-            return (
-              <div key={key} className="p-4 border rounded-lg">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-4 h-4 rounded" style={{ backgroundColor: 'rgb(245, 158, 11)' }}></div>
-                    <h4 className="font-medium">VIP</h4>
-                    <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">Khách hàng</div>
+          {Array.from({ length: 2 })
+            ?.fill('')
+            ?.map((_, index) => {
+              const key = `${index}`;
+              return (
+                <div key={key} className="p-4 border rounded-lg">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center space-x-3">
+                      <div
+                        className="w-4 h-4 rounded"
+                        style={{ backgroundColor: 'rgb(245, 158, 11)' }}
+                      >
+                      </div>
+                      <h4 className="font-medium">VIP</h4>
+                      <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent hover:bg-primary/80 bg-green-100 text-green-800">
+                        Khách hàng
+                      </div>
+                    </div>
+                    <Button variant="outline">
+                      <IconEdit size={20} />
+                    </Button>
                   </div>
-                  <Button variant="outline">
-                    <IconEdit size={20} />
-                  </Button>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center space-x-2 text-sm text-gray-600">
-                    <span className="font-medium">revenue</span>
-                    <span>&gt;</span>
-                    <span className="font-medium">100000000</span>
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2 text-sm text-gray-600">
+                      <span className="font-medium">revenue</span>
+                      <span>&gt;</span>
+                      <span className="font-medium">100000000</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-
+              );
+            })}
         </div>
       </Card>
     </div>

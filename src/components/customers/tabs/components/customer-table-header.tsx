@@ -11,10 +11,14 @@ export const CustomerTableHeader: React.FC<CustomerTableHeaderProps> = ({
   customersCount,
 }) => {
   // Use totalCount from server, fallback to customersCount if totalCount is 0
-  const displayCount = totalCount > 0 ? totalCount : (customersCount || 0);
+  const displayCount = totalCount > 0 ? totalCount : customersCount || 0;
 
   // Debug logging
-  console.warn('📊 CustomerTableHeader:', { totalCount, customersCount, displayCount });
+  console.warn('📊 CustomerTableHeader:', {
+    totalCount,
+    customersCount,
+    displayCount,
+  });
 
   return (
     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">

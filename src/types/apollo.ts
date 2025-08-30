@@ -1,4 +1,9 @@
-import type { DefaultContext, MutationOptions, OperationVariables, QueryOptions } from '@apollo/client';
+import type {
+  DefaultContext,
+  MutationOptions,
+  OperationVariables,
+  QueryOptions,
+} from '@apollo/client';
 
 export type PayloadApolloInit = {
   url: string;
@@ -12,6 +17,10 @@ export type IApolloBase<T> = {
   queryOptions: QueryOptions<OperationVariables, T>;
 } & Pick<PayloadApolloInit, 'initHeaders' | 'token'>;
 
-export type IApolloBaseMutate<T, TV extends OperationVariables = OperationVariables, TContext extends Record<string, any> = DefaultContext> = Omit<IApolloBase<T>, 'queryOptions'> & {
+export type IApolloBaseMutate<
+  T,
+  TV extends OperationVariables = OperationVariables,
+  TContext extends Record<string, any> = DefaultContext,
+> = Omit<IApolloBase<T>, 'queryOptions'> & {
   mutateOptions: MutationOptions<T, TV, TContext>;
 };

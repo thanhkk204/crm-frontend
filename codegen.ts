@@ -11,7 +11,13 @@ const config: CodegenConfig = {
       },
     },
   },
-  documents: ['src/**/graphql/**/**/*.ts', '!src/**/graphql/object-metadata/**/*.ts', '!src/**/graphql/databases/**/*.ts', '!src/**/graphql/organization-unit/**/*.ts', '!src/**/graphql/facebook/**/*.ts'],
+  documents: [
+    'src/**/graphql/**/**/*.ts',
+    '!src/**/graphql/object-metadata/**/*.ts',
+    '!src/**/graphql/databases/**/*.ts',
+    '!src/**/graphql/organization-unit/**/*.ts',
+    '!src/**/graphql/facebook/**/*.ts',
+  ],
   generates: {
     './src/generated/graphql.tsx': {
       plugins: [

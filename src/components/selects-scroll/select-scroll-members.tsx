@@ -5,18 +5,25 @@ import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 
-const SelectScrollMembers = <T extends boolean,>({ name = 'assigneeId', placeholder = 'Chọn thành viên', label = 'Thành viên', ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollMembers = <T extends boolean>({
+  name = 'assigneeId',
+  placeholder = 'Chọn thành viên',
+  label = 'Thành viên',
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data: workspaceMembersData } = useFindManyWorkspaceMembersQuery();
 
   const options = useMemo(() => {
-    return (workspaceMembersData?.workspaceMembers?.edges ?? [])?.map(({ node: member }) => {
-      return {
-        label: joinFullName(member),
-        value: member?.id,
-        originValue: member,
-        avatarUrl: (member as any)?.avatarUrl ?? '',
-      };
-    });
+    return (workspaceMembersData?.workspaceMembers?.edges ?? [])?.map(
+      ({ node: member }) => {
+        return {
+          label: joinFullName(member),
+          value: member?.id,
+          originValue: member,
+          avatarUrl: (member as any)?.avatarUrl ?? '',
+        };
+      },
+    );
   }, [workspaceMembersData]);
 
   return (

@@ -54,8 +54,12 @@ export default function SettingsReportTab() {
     <div className="p-6 space-y-8 mt-0">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">Báo cáo Tùy chỉnh</h2>
-          <p className="text-slate-600">Tạo và quản lý các báo cáo theo nhu cầu riêng</p>
+          <h2 className="text-xl font-bold text-slate-900">
+            Báo cáo Tùy chỉnh
+          </h2>
+          <p className="text-slate-600">
+            Tạo và quản lý các báo cáo theo nhu cầu riêng
+          </p>
         </div>
         <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/25">
           <Plus className="w-4 h-4 mr-2" />
@@ -65,10 +69,15 @@ export default function SettingsReportTab() {
 
       <div className="space-y-6">
         <h3 className="text-lg font-semibold text-slate-900">Báo cáo đã lưu</h3>
-        <p className="text-sm text-slate-600">Các báo cáo tùy chỉnh đã được tạo và lưu</p>
+        <p className="text-sm text-slate-600">
+          Các báo cáo tùy chỉnh đã được tạo và lưu
+        </p>
         <div className="space-y-4">
           {savedReports.map((report, index) => (
-            <Card key={index} className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
+            <Card
+              key={index}
+              className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm"
+            >
               <CardContent className="p-6 flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <svg
@@ -87,8 +96,12 @@ export default function SettingsReportTab() {
                     <polyline points="14 2 14 8 20 8" />
                   </svg>
                   <div>
-                    <CardTitle className="text-lg font-semibold text-slate-900">{report.title}</CardTitle>
-                    <p className="text-sm text-slate-600">{report.description}</p>
+                    <CardTitle className="text-lg font-semibold text-slate-900">
+                      {report.title}
+                    </CardTitle>
+                    <p className="text-sm text-slate-600">
+                      {report.description}
+                    </p>
                     <p className="text-xs text-slate-500">
                       Tạo:
                       {' '}
@@ -114,15 +127,26 @@ export default function SettingsReportTab() {
 
       <div className="space-y-6">
         <h3 className="text-lg font-semibold text-slate-900">Mẫu báo cáo</h3>
-        <p className="text-sm text-slate-600">Các mẫu báo cáo có sẵn để bắt đầu nhanh</p>
+        <p className="text-sm text-slate-600">
+          Các mẫu báo cáo có sẵn để bắt đầu nhanh
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {reportTemplates.map((template, index) => (
-            <Card key={index} className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
+            <Card
+              key={index}
+              className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm"
+            >
               <CardContent className="p-6 flex items-center space-x-4">
-                <div className="p-3 rounded-full bg-slate-100">{template.icon}</div>
+                <div className="p-3 rounded-full bg-slate-100">
+                  {template.icon}
+                </div>
                 <div>
-                  <CardTitle className="text-base font-semibold text-slate-900">{template.title}</CardTitle>
-                  <p className="text-sm text-slate-600">{template.description}</p>
+                  <CardTitle className="text-base font-semibold text-slate-900">
+                    {template.title}
+                  </CardTitle>
+                  <p className="text-sm text-slate-600">
+                    {template.description}
+                  </p>
                 </div>
               </CardContent>
             </Card>

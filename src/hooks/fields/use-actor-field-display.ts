@@ -22,8 +22,10 @@ export const useActorFieldDisplay = ({ fieldDefinition }: IFieldDisplay) => {
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const relatedWorkspaceMember = useMemo(() => {
-    return [...(workspaceMembers ?? []), ...(deletedWorkspaceMembers ?? [])]
-      ?.find(member => member?.id === fieldValue?.workspaceMemberId);
+    return [
+      ...(workspaceMembers ?? []),
+      ...(deletedWorkspaceMembers ?? []),
+    ]?.find(member => member?.id === fieldValue?.workspaceMemberId);
   }, [workspaceMembers, deletedWorkspaceMembers, fieldValue]);
 
   if (!isDefined(relatedWorkspaceMember)) {

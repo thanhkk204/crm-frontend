@@ -12,7 +12,12 @@ const OPTIONS = Object.entries(SETTINGS_FIELD_CURRENCY_CODES).map(
   }),
 );
 
-export const SelectScrollCurrency = <T extends boolean>({ name, label, placeholder, ...props }: SelectScrollBaseProps<T>) => {
+export const SelectScrollCurrency = <T extends boolean>({
+  name,
+  label,
+  placeholder,
+  ...props
+}: SelectScrollBaseProps<T>) => {
   return (
     <SelectField
       options={OPTIONS}

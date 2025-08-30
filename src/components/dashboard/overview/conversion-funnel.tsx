@@ -23,16 +23,24 @@ const ConversionFunnel = () => {
           <div className="space-y-4 overflow-hidden">
             {(() => {
               // Tìm trạng thái có phần trăm cao nhất
-              const maxPercentage = Math.max(...stages.map(stage => Number(stage.percentage) || 0));
+              const maxPercentage = Math.max(
+                ...stages.map(stage => Number(stage.percentage) || 0),
+              );
 
               return stages.map((stage, index) => {
                 const key = `${index}`;
                 const nextStage = stages[index + 1];
-                const dropoffRate = nextStage ? (((stage.count - nextStage.count) / stage.count) * 100).toFixed(1) : '0';
+                const dropoffRate = nextStage
+                  ? (
+                      ((stage.count - nextStage.count) / stage.count)
+                      * 100
+                    ).toFixed(1)
+                  : '0';
 
                 // Tính toán width dựa trên tỷ lệ so với trạng thái có phần trăm cao nhất
                 const percentage = Number(stage.percentage) || 0;
-                const relativeWidth = maxPercentage > 0 ? (percentage / maxPercentage) * 100 : 100;
+                const relativeWidth
+                  = maxPercentage > 0 ? (percentage / maxPercentage) * 100 : 100;
                 const safeWidth = Math.min(Math.max(relativeWidth, 20), 100);
                 const safeMarginLeft = Math.max((100 - safeWidth) / 2, 0);
 
@@ -58,15 +66,24 @@ const ConversionFunnel = () => {
                                 const total = stages.length;
                                 const minAlpha = 0.3;
                                 const maxAlpha = 0.98;
-                                const blueAlpha = total > 1 ? maxAlpha - (index / (total - 1)) * (maxAlpha - minAlpha) : maxAlpha;
+                                const blueAlpha
+                                  = total > 1
+                                    ? maxAlpha
+                                    - (index / (total - 1))
+                                    * (maxAlpha - minAlpha)
+                                    : maxAlpha;
                                 return `rgba(37,99,235,${blueAlpha.toFixed(2)})`;
                               })(),
                             }}
                           />
-                          <span className="text-sm font-medium text-gray-900 truncate">{stage.label}</span>
+                          <span className="text-sm font-medium text-gray-900 truncate">
+                            {stage.label}
+                          </span>
                         </div>
                         <div className="flex items-center space-x-3 flex-shrink-0">
-                          <span className="text-lg font-bold text-gray-900">{stage.count}</span>
+                          <span className="text-lg font-bold text-gray-900">
+                            {stage.count}
+                          </span>
                           <span className="text-sm text-gray-500">
                             (
                             {stage.percentage}
@@ -95,7 +112,12 @@ const ConversionFunnel = () => {
                               // Tăng alpha: item đầu alpha ~0.98, cuối 0.3
                               const minAlpha = 0.3;
                               const maxAlpha = 0.98;
-                              const blueAlpha = total > 1 ? maxAlpha - (index / (total - 1)) * (maxAlpha - minAlpha) : maxAlpha;
+                              const blueAlpha
+                                = total > 1
+                                  ? maxAlpha
+                                  - (index / (total - 1))
+                                  * (maxAlpha - minAlpha)
+                                  : maxAlpha;
                               // Blue đậm hơn: #2563eb (rgb(37,99,235))
                               const blue = `rgba(37,99,235,${blueAlpha.toFixed(2)})`;
                               return `linear-gradient(to top, #fff, ${blue})`;

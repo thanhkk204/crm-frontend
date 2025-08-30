@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 import type { ChartPeriod } from '@/generated/graphql';
 import { useDashboardChartQuery } from '@/generated/graphql';
 
@@ -28,21 +27,22 @@ export function useRevenueChart() {
   const { data, loading } = useDashboardChartQuery();
 
   // Map dữ liệu chart
-  const chartData: ChartDataPoint[] = data?.chartDaily?.columns?.date?.map((date, idx) => ({
-    date,
-    revenue: data.chartDaily.columns.revenue[idx] ?? 0,
-  })) || [];
+  const chartData: ChartDataPoint[]
+    = data?.chartDaily?.columns?.date?.map((date, idx) => ({
+      date,
+      revenue: data.chartDaily.columns.revenue[idx] ?? 0,
+    })) || [];
 
   // Map dữ liệu tổng quan
   const summaryData: RevenueChartSummaryData | null = data?.chartDaily?.cards
     ? {
-      thisMonthRevenue: data.chartDaily.cards.thisMonthRevenue,
-      lastMonthRevenue: data.chartDaily.cards.lastMonthRevenue,
-      thisMonthKpiTarget: data.chartDaily.cards.thisMonthKpiTarget,
-      avgGrowthPct: data.chartDaily.cards.avgGrowthPct,
-      kpiProgress: data.chartDaily.cards.kpiProgress,
-      revenueGrowthPct: data.chartDaily.cards.revenueGrowthPct,
-    }
+        thisMonthRevenue: data.chartDaily.cards.thisMonthRevenue,
+        lastMonthRevenue: data.chartDaily.cards.lastMonthRevenue,
+        thisMonthKpiTarget: data.chartDaily.cards.thisMonthKpiTarget,
+        avgGrowthPct: data.chartDaily.cards.avgGrowthPct,
+        kpiProgress: data.chartDaily.cards.kpiProgress,
+        revenueGrowthPct: data.chartDaily.cards.revenueGrowthPct,
+      }
     : null;
 
   return {

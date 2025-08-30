@@ -4,7 +4,8 @@ import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-fil
 import { formatDate, getYear } from 'date-fns';
 
 const ObjectFilterDropdownDateInput = () => {
-  const { applyOneRecordFilter, handleSetApplyRecordFilter } = useApplyOneRecordFilterProvider();
+  const { applyOneRecordFilter, handleSetApplyRecordFilter }
+    = useApplyOneRecordFilterProvider();
   return (
     <div>
       <Calendar
@@ -18,12 +19,18 @@ const ObjectFilterDropdownDateInput = () => {
         classNames={{
           caption_label: 'hidden',
           caption_dropdowns:
-              'flex items-center justify-center gap-2 w-full [&>*]:w-full [&>div:first-child]:hidden',
+            'flex items-center justify-center gap-2 w-full [&>*]:w-full [&>div:first-child]:hidden',
         }}
-        selected={applyOneRecordFilter?.value ? new Date(applyOneRecordFilter?.value) : undefined}
+        selected={
+          applyOneRecordFilter?.value
+            ? new Date(applyOneRecordFilter?.value)
+            : undefined
+        }
         onSelect={(date) => {
           handleSetApplyRecordFilter({
-            displayValue: date ? formatDate(date, 'MM/dd/yyyy H:mm:ss a') : undefined,
+            displayValue: date
+              ? formatDate(date, 'MM/dd/yyyy H:mm:ss a')
+              : undefined,
             value: date?.toISOString(),
           });
         }}

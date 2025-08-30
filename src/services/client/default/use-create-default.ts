@@ -9,25 +9,38 @@ type IUseCreateDefaultPayload = {
   objectNameSingular: CoreObjectNameSingular;
 };
 
-export const useCreateDefault = <Payload>({ objectNameSingular }: IUseCreateDefaultPayload) => {
+export const useCreateDefault = <Payload>({
+  objectNameSingular,
+}: IUseCreateDefaultPayload) => {
   const { createOneRecordMutation } = useCreateOneRecordMutation({
     objectNameSingular,
   });
-  const [createRecord, { loading, ...state }] = useMutation(createOneRecordMutation);
+  const [createRecord, { loading, ...state }] = useMutation(
+    createOneRecordMutation,
+  );
 
-  const handleCreateRecord = useCallback((obj?: Partial<Payload>, onCompleted?: (data: Payload, clientOptions?: BaseMutationOptions) => void) => {
-    if (!loading) {
-      createRecord({
-        variables: {
-          input: {
-            ...(obj ?? {}),
-            id: (obj as any)?.id ?? v4(),
-          } as BlocklistItem,
-        },
-        onCompleted,
-      });
-    }
-  }, [createRecord, loading]);
+  const handleCreateRecord = useCallback(
+    (
+      obj?: Partial<Payload>,
+      onCompleted?: (
+        data: Payload,
+        clientOptions?: BaseMutationOptions,
+      ) => void,
+    ) => {
+      if (!loading) {
+        createRecord({
+          variables: {
+            input: {
+              ...(obj ?? {}),
+              id: (obj as any)?.id ?? v4(),
+            } as BlocklistItem,
+          },
+          onCompleted,
+        });
+      }
+    },
+    [createRecord, loading],
+  );
 
   return {
     handleCreateRecord,

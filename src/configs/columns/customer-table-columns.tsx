@@ -1,7 +1,10 @@
-/* eslint-disable style/indent */
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import type { Column } from 'react-data-grid';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/shadcn-ui/avatar';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@/components/shadcn-ui/avatar';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 
@@ -60,7 +63,9 @@ const getStatusColor = (isActive?: boolean): string => {
   return isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
 };
 
-export const createCustomerTableColumns = (actions: CustomerTableActions): Column<CustomerDisplayData>[] => [
+export const createCustomerTableColumns = (
+  actions: CustomerTableActions,
+): Column<CustomerDisplayData>[] => [
   // Customer Info Column
   {
     key: 'customer',
@@ -79,8 +84,8 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
           <Avatar className="h-8 w-8">
             {row.avatarUrl
               ? (
-                <AvatarImage src={row.avatarUrl} alt={row.fullName} />
-              )
+                  <AvatarImage src={row.avatarUrl} alt={row.fullName} />
+                )
               : null}
             <AvatarFallback className="bg-blue-100 text-blue-800 font-medium">
               {initials}
@@ -89,7 +94,6 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
           <div className="flex flex-col">
             <span className="font-medium text-gray-900">{row.fullName}</span>
             <span className="text-sm text-gray-500">{row.primaryEmail}</span>
-
           </div>
         </div>
       );
@@ -104,13 +108,8 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     renderCell: ({ row }) => {
       return (
         <div className="flex items-center">
-
-          {row.primaryPhoneNumber && (
-            <span>{row.primaryPhoneNumber}</span>
-          )}
-          {!row.primaryPhoneNumber && (
-            <span>Chưa có số điện thoại</span>
-          )}
+          {row.primaryPhoneNumber && <span>{row.primaryPhoneNumber}</span>}
+          {!row.primaryPhoneNumber && <span>Chưa có số điện thoại</span>}
         </div>
       );
     },
@@ -201,7 +200,9 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     renderCell: ({ row }) => {
       // Now tierDisplay is a string, not an object
       return (
-        <Badge className={`${getTierColor(row.tierDisplay)} font-medium hover:bg-inherit hover:text-inherit`}>
+        <Badge
+          className={`${getTierColor(row.tierDisplay)} font-medium hover:bg-inherit hover:text-inherit`}
+        >
           {row.tierDisplay || 'Chưa phân hạng'}
         </Badge>
       );
@@ -230,7 +231,9 @@ export const createCustomerTableColumns = (actions: CustomerTableActions): Colum
     width: 120,
     renderCell: ({ row }) => {
       return (
-        <Badge className={`${getStatusColor(row.statusDisplay === 'Hoạt động')} font-medium hover:bg-inherit hover:text-inherit`}>
+        <Badge
+          className={`${getStatusColor(row.statusDisplay === 'Hoạt động')} font-medium hover:bg-inherit hover:text-inherit`}
+        >
           {row.statusDisplay}
         </Badge>
       );

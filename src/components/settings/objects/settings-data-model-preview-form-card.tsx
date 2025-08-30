@@ -10,18 +10,18 @@ type SettingsDataModelPreviewFormCardProps = {
   classNamePreview?: string;
 };
 
-const SettingsDataModelPreviewFormCard: FC<SettingsDataModelPreviewFormCardProps> = ({
-  preview,
-  className,
-  form,
-  classNamePreview,
-}) => {
+const SettingsDataModelPreviewFormCard: FC<
+  SettingsDataModelPreviewFormCardProps
+> = ({ preview, className, form, classNamePreview }) => {
   return (
     <SelectorListWrapper className={cn(className)}>
       <SelectorWrapper resetFlex>
         <h2 className="text-sm font-medium text-cccccc mb-3">Preview</h2>
         {preview && (
-          <SelectorWrapper className={cn('p-2 space-y-2', classNamePreview)} resetFlex>
+          <SelectorWrapper
+            className={cn('p-2 space-y-2', classNamePreview)}
+            resetFlex
+          >
             {preview}
           </SelectorWrapper>
         )}

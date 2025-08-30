@@ -16,9 +16,11 @@ export const DateTimeDisplay = ({
   dateFieldSettings,
 }: DateTimeDisplayProps) => {
   const { workspaceMember } = useAuth();
-  const dateFormat = ((workspaceMember?.dateFormat) ?? DateFormat.SYSTEM) as DateFormat;
+  const dateFormat = (workspaceMember?.dateFormat
+    ?? DateFormat.SYSTEM) as DateFormat;
   const timeZone = workspaceMember?.timeZone ?? '';
-  const timeFormat = (workspaceMember?.timeFormat ?? TimeFormat.SYSTEM) as TimeFormat;
+  const timeFormat = (workspaceMember?.timeFormat
+    ?? TimeFormat.SYSTEM) as TimeFormat;
   const { localeCatalog } = useLocaleCatalog();
 
   const formattedDate = formatDateTimeString({

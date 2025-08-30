@@ -12,5 +12,5 @@ export type IHandlerRefreshToken = {
 
 export type ICheckRedirectResponse = {} & Pick<
   IHandlerRefreshToken,
-    'isPageLogin' | 'response' | 'locale' | 'request'
+  'isPageLogin' | 'response' | 'locale' | 'request'
 >;

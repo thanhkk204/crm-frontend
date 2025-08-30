@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 import type { Lead } from '@/generated/graphql';
 import type { CSSProperties, FC } from 'react';
 import type { LeadsTableProps } from '../leads-table';
@@ -14,7 +13,11 @@ import ActionUserConversion from '@/components/table-actions/action-user-convers
 import ActionWapper from '@/components/table-actions/action-wapper';
 import AvatarChip from '@/components/ui/avatar-chip';
 import IconMapping from '@/components/ui/icon-mapping';
-import { optionsIndustry, optionsPriorityLead, optionsTagsLead } from '@/configs/options/lead';
+import {
+  optionsIndustry,
+  optionsPriorityLead,
+  optionsTagsLead,
+} from '@/configs/options/lead';
 import { cn } from '@/utils/cn';
 import { formatDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
@@ -28,9 +31,25 @@ type KanbanSaleItemProps = {
   containerId?: string;
   isChecked?: boolean;
   onChecked?: () => void;
-} & Pick<LeadsTableProps, 'handleDelete' | 'handleExportLead' | 'handleForm' | 'handleFormConversion' | 'handleFormDetail'>;
+} & Pick<
+  LeadsTableProps,
+  | 'handleDelete'
+  | 'handleExportLead'
+  | 'handleForm'
+  | 'handleFormConversion'
+  | 'handleFormDetail'
+>;
 
-const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, handleDelete, handleExportLead, handleForm, handleFormConversion, handleFormDetail }) => {
+const KanbanSaleItem: FC<KanbanSaleItemProps> = ({
+  item,
+  containerId,
+  isCursor,
+  handleDelete,
+  handleExportLead,
+  handleForm,
+  handleFormConversion,
+  handleFormDetail,
+}) => {
   const {
     isDragging,
     attributes,
@@ -38,11 +57,23 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
     setNodeRef,
     transform,
     transition,
-  } = useSortable({ id: item?.id ?? '', data: { item, type: 'Item', containerId } });
+  } = useSortable({
+    id: item?.id ?? '',
+    data: { item, type: 'Item', containerId },
+  });
 
-  const currentPriority = useMemo(() => optionsPriorityLead?.find(priority => priority?.value === item?.priority), [item]);
+  const currentPriority = useMemo(
+    () =>
+      optionsPriorityLead?.find(
+        priority => priority?.value === item?.priority,
+      ),
+    [item],
+  );
   const currentIndustry = useMemo(
-    () => optionsIndustry?.find(industry => industry?.value === (item?.industry as unknown as string)),
+    () =>
+      optionsIndustry?.find(
+        industry => industry?.value === (item?.industry as unknown as string),
+      ),
     [item],
   );
 
@@ -57,12 +88,8 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
     <div
       ref={setNodeRef}
       style={style}
-      className={cn(
-        'kanban-item',
-        isDragging && 'is-dragging',
-      )}
+      className={cn('kanban-item', isDragging && 'is-dragging')}
       {...attributes}
-
     >
       <Card
         key={item?.id}
@@ -80,11 +107,13 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
               avatarUrl={item?.avatarUrl ?? ''}
               limit={1}
             />
-            <SelectDisplay color={currentPriority?.color} label={currentPriority?.label ?? ''} />
+            <SelectDisplay
+              color={currentPriority?.color}
+              label={currentPriority?.label ?? ''}
+            />
           </div>
 
           <div className="space-y-2 mt-3">
-
             <div className="flex items-center gap-2">
               <IconMapping
                 className="text-gray-400 flex-shrink-0"
@@ -127,7 +156,9 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
                 icon="IconCurrencyDong"
                 size={16}
               />
-              <CurrencyDisplay currencyValue={{ amountMicros: item?.expectedValue ?? 0 }} />
+              <CurrencyDisplay
+                currencyValue={{ amountMicros: item?.expectedValue ?? 0 }}
+              />
             </div>
 
             <div className="flex items-center gap-2">
@@ -138,7 +169,9 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
               />
               <div className="flex items-center flex-wrap gap-1">
                 {(item?.tags ?? [])?.map((item) => {
-                  const currentTag = optionsTagsLead?.find(tag => tag?.value === item);
+                  const currentTag = optionsTagsLead?.find(
+                    tag => tag?.value === item,
+                  );
                   return (
                     <SelectDisplay
                       key={item}
@@ -157,7 +190,9 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
                 icon="IconCalendarEvent"
                 size={16}
               />
-              <TextDisplay text={item?.createdAt ? formatDate(item?.createdAt) : '-'} />
+              <TextDisplay
+                text={item?.createdAt ? formatDate(item?.createdAt) : '-'}
+              />
             </div>
 
             <div className="flex items-center gap-2">
@@ -168,15 +203,16 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
               />
               {item?.assignee
                 ? (
-                  <AvatarChip
-                    name={joinFullName(item?.assignee)}
-                    placeholderColorSeed={item?.id}
-                    avatarUrl={item?.assignee?.avatarUrl ?? ''}
-                    limit={1}
-                  />
-                )
-                : '-'}
-
+                    <AvatarChip
+                      name={joinFullName(item?.assignee)}
+                      placeholderColorSeed={item?.id}
+                      avatarUrl={item?.assignee?.avatarUrl ?? ''}
+                      limit={1}
+                    />
+                  )
+                : (
+                    '-'
+                  )}
             </div>
           </div>
         </CardContent>
@@ -186,7 +222,10 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({ item, containerId, isCursor, 
             <ActionEye values={item as Lead} onClick={handleFormDetail} />
             <ActionEdit values={item as Lead} onClick={handleForm} />
             <ActionDownload values={item as Lead} onClick={handleExportLead} />
-            <ActionUserConversion values={item as Lead} onClick={handleFormConversion} />
+            <ActionUserConversion
+              values={item as Lead}
+              onClick={handleFormConversion}
+            />
             <ActionDelete values={item?.id as string} onClick={handleDelete} />
           </ActionWapper>
         </CardFooter>

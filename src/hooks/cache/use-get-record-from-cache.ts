@@ -1,4 +1,8 @@
-import type { ObjectMetadataItem, ObjectRecord, RecordGqlFields } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  ObjectRecord,
+  RecordGqlFields,
+} from '@/types/graphql';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { getRecordFromCache } from '@/utils/cache/get-record-from-cache';
 import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordGqlFields';
@@ -14,7 +18,9 @@ export const useGetRecordFromCache = ({
   recordGqlFields?: RecordGqlFields;
 }) => {
   const { handleFindObjItems, objectItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  ) as ObjectMetadataItem;
 
   const appliedRecordGqlFields
     = recordGqlFields ?? generateDepthOneRecordGqlFields({ objectMetadataItem });

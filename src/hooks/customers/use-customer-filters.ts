@@ -38,12 +38,15 @@ const initialFilters: CustomerFilters = {
 export const useCustomerFilters = () => {
   const [filters, setFilters] = useState<CustomerFilters>(initialFilters);
 
-  const updateFilter = useCallback((key: keyof CustomerFilters, value: string | number) => {
-    setFilters(prev => ({
-      ...prev,
-      [key]: value,
-    }));
-  }, []);
+  const updateFilter = useCallback(
+    (key: keyof CustomerFilters, value: string | number) => {
+      setFilters(prev => ({
+        ...prev,
+        [key]: value,
+      }));
+    },
+    [],
+  );
 
   const resetFilters = useCallback(() => {
     setFilters(initialFilters);

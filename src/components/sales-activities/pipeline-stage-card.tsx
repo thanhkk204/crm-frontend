@@ -42,7 +42,6 @@ const PipelineStageCard: FC<PipelineStageCardProps> = ({
       <div className="flex justify-between items-center text-xs mt-1">
         <span>
           T.trước:
-          {' '}
           {previousCount}
         </span>
         <span className={percentageColor}>

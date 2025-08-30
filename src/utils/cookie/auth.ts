@@ -3,10 +3,7 @@ import type { ISetCookieExtend } from '@/types/cookie';
 import { ACCESS_TOKEN, REFRESH_TOKEN } from '@/constants/auth';
 import { getCookie, removeCookie, setCookie } from '.';
 
-export const setAccessToken = ({
-  data,
-  expiresIn,
-}: ISetCookieExtend) => {
+export const setAccessToken = ({ data, expiresIn }: ISetCookieExtend) => {
   return setCookie({
     data,
     expiresIn,
@@ -14,10 +11,7 @@ export const setAccessToken = ({
   });
 };
 
-export const setRefreshToken = ({
-  data,
-  expiresIn,
-}: ISetCookieExtend) => {
+export const setRefreshToken = ({ data, expiresIn }: ISetCookieExtend) => {
   return setCookie({
     data,
     expiresIn,
@@ -41,7 +35,9 @@ export const removeRefreshToken = () => {
   return removeCookie(REFRESH_TOKEN);
 };
 
-export const setAuthToken = (object?: GetAuthTokensFromLoginTokenMutation | null) => {
+export const setAuthToken = (
+  object?: GetAuthTokensFromLoginTokenMutation | null,
+) => {
   if (!object) {
     return;
   }

@@ -75,7 +75,12 @@ const CellDisplayValue: React.FC<CellDisplayValueProps> = ({
   const value = useRecordFieldValue(recordId, fieldName);
 
   // Use the helper function to get the display value
-  const displayValue = getDisplayValue(value, fieldType, { name: fieldName } as FieldMetadataItem, objectMetadataItem);
+  const displayValue = getDisplayValue(
+    value,
+    fieldType,
+    { name: fieldName } as FieldMetadataItem,
+    objectMetadataItem,
+  );
 
   // If displayValue is an array, use ChipGroup
   if (Array.isArray(displayValue)) {
@@ -87,11 +92,7 @@ const CellDisplayValue: React.FC<CellDisplayValueProps> = ({
   }
 
   // Otherwise, display as string
-  return (
-    <div className="min-w-[100px]">
-      {displayValue}
-    </div>
-  );
+  return <div className="min-w-[100px]">{displayValue}</div>;
 };
 
 export default CellDisplayValue;

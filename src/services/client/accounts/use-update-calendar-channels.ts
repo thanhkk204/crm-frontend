@@ -9,30 +9,41 @@ export const useUpdateCalendarChannels = () => {
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
     objectNameSingular: CoreObjectNameSingular.CalendarChannel,
   });
-  const [updateRecord, { loading, ...state }] = useMutation(updateOneRecordMutation);
+  const [updateRecord, { loading, ...state }] = useMutation(
+    updateOneRecordMutation,
+  );
 
-  const handleUpdateRecord = useCallback((id: string, object: Partial<Omit<CalendarChannel, 'id'>>) => {
-    if (!loading) {
-      updateRecord({
-        variables: {
-          idToUpdate: id,
-          input: object,
-        },
+  const handleUpdateRecord = useCallback(
+    (id: string, object: Partial<Omit<CalendarChannel, 'id'>>) => {
+      if (!loading) {
+        updateRecord({
+          variables: {
+            idToUpdate: id,
+            input: object,
+          },
+        });
+      }
+    },
+    [updateRecord, loading],
+  );
+
+  const handleVisibilityChange = useCallback(
+    (id: string, value: CalendarChannelVisibility) => {
+      handleUpdateRecord(id, {
+        visibility: value,
       });
-    }
-  }, [updateRecord, loading]);
+    },
+    [handleUpdateRecord],
+  );
 
-  const handleVisibilityChange = useCallback((id: string, value: CalendarChannelVisibility) => {
-    handleUpdateRecord(id, {
-      visibility: value,
-    });
-  }, [handleUpdateRecord]);
-
-  const handleContactAutoCreationToggle = useCallback((id: string, value: boolean) => {
-    handleUpdateRecord(id, {
-      isContactAutoCreationEnabled: value,
-    });
-  }, [handleUpdateRecord]);
+  const handleContactAutoCreationToggle = useCallback(
+    (id: string, value: boolean) => {
+      handleUpdateRecord(id, {
+        isContactAutoCreationEnabled: value,
+      });
+    },
+    [handleUpdateRecord],
+  );
 
   return {
     handleUpdateRecord,

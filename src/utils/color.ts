@@ -4,7 +4,10 @@ export function hexToRgba(hex: string, alpha = 0.5) {
 
   // Nếu dạng rút gọn như #f00 thì mở rộng thành #ff0000
   if (hex.length === 3) {
-    hex = hex.split('').map(c => c + c).join('');
+    hex = hex
+      .split('')
+      .map(c => c + c)
+      .join('');
   }
 
   const r = Number.parseInt(hex.substring(0, 2), 16);

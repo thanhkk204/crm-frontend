@@ -1,6 +1,11 @@
 import type { IconProps } from '@tabler/icons-react';
 import type { FC } from 'react';
-import { SelectorDescription, SelectorTitle, SelectorWrapper, SelectorWrapperIcon } from '@/components/ui/selector';
+import {
+  SelectorDescription,
+  SelectorTitle,
+  SelectorWrapper,
+  SelectorWrapperIcon,
+} from '@/components/ui/selector';
 import { IconChevronRight } from '@tabler/icons-react';
 
 type SelectorAccountsBoxProps = {
@@ -9,9 +14,16 @@ type SelectorAccountsBoxProps = {
   icon?: FC<IconProps>;
 };
 
-const SelectorAccountsBox: FC<SelectorAccountsBoxProps> = ({ description, icon: Icon, title }) => {
+const SelectorAccountsBox: FC<SelectorAccountsBoxProps> = ({
+  description,
+  icon: Icon,
+  title,
+}) => {
   return (
-    <SelectorWrapper resetFlex className="p-2 transition-colors duration-300 hover:bg-silver-gray hover:cursor-pointer">
+    <SelectorWrapper
+      resetFlex
+      className="p-2 transition-colors duration-300 hover:bg-silver-gray hover:cursor-pointer"
+    >
       <div className="flex items-center gap-2">
         <SelectorWrapperIcon className="border-none w-auto h-auto bg-transparent">
           {Icon && <Icon size={24} className="text-slate-gray" />}

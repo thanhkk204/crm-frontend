@@ -32,14 +32,19 @@ export function StatusCard({ title, items }: StatusCardProps) {
   return (
     <Card className="bg-white shadow-sm hover:shadow-md transition-shadow duration-300">
       <CardHeader>
-        <CardTitle className="text-lg font-semibold text-gray-900">{title}</CardTitle>
+        <CardTitle className="text-lg font-semibold text-gray-900">
+          {title}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
           {items.map((item, index) => {
             const key = `card-${index}`;
             return (
-              <div key={key} className="flex items-center justify-between group">
+              <div
+                key={key}
+                className="flex items-center justify-between group"
+              >
                 <TextWithIcon
                   color={item?.color as any}
                   icon={item?.icon as any}
@@ -49,11 +54,14 @@ export function StatusCard({ title, items }: StatusCardProps) {
                 />
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <span className="text-sm font-semibold text-gray-900">{item.value}</span>
-                    <span className={cn(
-                      'text-xs ml-2 font-medium',
-                      textColorClasses[item.color],
-                    )}
+                    <span className="text-sm font-semibold text-gray-900">
+                      {item.value}
+                    </span>
+                    <span
+                      className={cn(
+                        'text-xs ml-2 font-medium',
+                        textColorClasses[item.color],
+                      )}
                     >
                       (
                       {item.percentage}
@@ -63,7 +71,10 @@ export function StatusCard({ title, items }: StatusCardProps) {
                   <div className="w-16">
                     <Progress
                       value={item.percentage}
-                      className={cn('h-2 [&>*]:bg-current', textColorClasses?.[item.color])}
+                      className={cn(
+                        'h-2 [&>*]:bg-current',
+                        textColorClasses?.[item.color],
+                      )}
                     />
                   </div>
                 </div>

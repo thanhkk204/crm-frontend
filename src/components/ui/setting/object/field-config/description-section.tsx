@@ -9,7 +9,10 @@ type DescriptionSectionProps = {
   setConfig: (config: FieldConfig) => void;
 };
 
-export function DescriptionSection({ config, setConfig }: DescriptionSectionProps) {
+export function DescriptionSection({
+  config,
+  setConfig,
+}: DescriptionSectionProps) {
   return (
     <div className="space-y-4">
       <h3 className="font-medium">Description</h3>
@@ -19,7 +22,8 @@ export function DescriptionSection({ config, setConfig }: DescriptionSectionProp
         <Textarea
           id="description"
           value={config.description}
-          onChange={e => setConfig({ ...config, description: e.target.value })}
+          onChange={e =>
+            setConfig({ ...config, description: e.target.value })}
           placeholder="Describe what this field is used for..."
           className="min-h-[80px]"
         />

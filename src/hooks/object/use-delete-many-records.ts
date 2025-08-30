@@ -22,8 +22,7 @@ export type DeleteManyRecordsProps = {
 export const useDeleteManyRecords = ({
   objectNameSingular,
 }: useDeleteManyRecordProps) => {
-  const mutationPageSize
-    = DEFAULT_MUTATION_BATCH_SIZE;
+  const mutationPageSize = DEFAULT_MUTATION_BATCH_SIZE;
 
   const apolloClient = useApolloClient();
 
@@ -57,13 +56,14 @@ export const useDeleteManyRecords = ({
         (batchIndex + 1) * mutationPageSize,
       );
 
-      const deletedRecordsResponse = await apolloClient
-        .mutate<Record<string, ObjectRecord[]>>({
-          mutation: deleteManyRecordsMutation,
-          variables: {
-            filter: { id: { in: batchedIdsToDelete } },
-          },
-        });
+      const deletedRecordsResponse = await apolloClient.mutate<
+        Record<string, ObjectRecord[]>
+      >({
+        mutation: deleteManyRecordsMutation,
+        variables: {
+          filter: { id: { in: batchedIdsToDelete } },
+        },
+      });
 
       const deletedRecordsForThisBatch
         = deletedRecordsResponse.data?.[mutationResponseField] ?? [];

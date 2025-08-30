@@ -1,6 +1,9 @@
 'use client';
 
-import type { DropdownValidationResult, EmployeeDropdownOption } from '@/types/dropdown-options';
+import type {
+  DropdownValidationResult,
+  EmployeeDropdownOption,
+} from '@/types/dropdown-options';
 import { useEmployeesListQuery } from '@/generated/graphql';
 import { formatEmployeeOptionLabel } from '@/types/dropdown-options';
 import { useMemo } from 'react';
@@ -26,11 +29,13 @@ export const useEmployeesForManager = () => {
   // Transform employees into dropdown options
   const employeeOptions = useMemo((): EmployeeDropdownOption[] => {
     if (!data?.employeesList?.employees) {
-      return [{
-        value: '',
-        label: 'Chọn trưởng phòng',
-        ariaLabel: 'Chọn trưởng phòng từ danh sách nhân viên',
-      }];
+      return [
+        {
+          value: '',
+          label: 'Chọn trưởng phòng',
+          ariaLabel: 'Chọn trưởng phòng từ danh sách nhân viên',
+        },
+      ];
     }
 
     const employees = data.employeesList.employees;
@@ -52,7 +57,12 @@ export const useEmployeesForManager = () => {
         const email = employee.email || '';
 
         // Use the helper function to format the label
-        const displayName = formatEmployeeOptionLabel(firstName, lastName, employeeCode, email);
+        const displayName = formatEmployeeOptionLabel(
+          firstName,
+          lastName,
+          employeeCode,
+          email,
+        );
         const fullName = `${firstName} ${lastName}`.trim();
 
         options.push({
@@ -95,13 +105,19 @@ export const useEmployeesForManager = () => {
         return null;
       }
 
-      return data.employeesList.employees.find(emp => emp?.id === employeeId) || null;
+      return (
+        data.employeesList.employees.find(emp => emp?.id === employeeId)
+        || null
+      );
     };
   }, [data]);
 
   // Validate manager selection to prevent circular references
   const validateManagerSelection = useMemo(() => {
-    return (managerId: string, departmentId?: string): DropdownValidationResult => {
+    return (
+      managerId: string,
+      departmentId?: string,
+    ): DropdownValidationResult => {
       if (!managerId || !departmentId) {
         return { isValid: true };
       }

@@ -13,17 +13,18 @@ export const numberMoneyVND = (num: string | number) => {
 };
 
 export const joinFullName = (user?: Partial<IWorkspaceMember> | null) => {
-  return (`${user?.name?.firstName?.trim() ?? ''} ${user?.name?.lastName?.trim() ?? ''}`?.trim() || user?.userEmail) || '';
+  return (
+    `${user?.name?.firstName?.trim() ?? ''} ${user?.name?.lastName?.trim() ?? ''}`?.trim()
+    || user?.userEmail
+    || ''
+  );
 };
 
 export const joinImageApi = (src?: string) => {
   return src ? joinPathParent('files', src ?? '') : '';
 };
 
-export const getInitials = (
-  name?: string,
-  limit: number = 1,
-): string => {
+export const getInitials = (name?: string, limit: number = 1): string => {
   if (!name) {
     return '';
   }
@@ -55,7 +56,10 @@ export function convertTextareaObjectToJson(raw: string): any | null {
       // Thêm dấu ngoặc kép quanh key
       .replace(/([,{]\s*)(\w+)\s*:/g, '$1"$2":')
       // Thêm dấu phẩy nếu thiếu
-      .replace(/(".*?"|\d+)[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*"?\w+":/g, match => match.replace(/\n/, ',\n'))
+      .replace(
+        /(".*?"|\d+)[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*"?\w+":/g,
+        match => match.replace(/\n/, ',\n'),
+      )
       // Bỏ dấu phẩy thừa
       .replace(/,(\s*[}\]])/g, '$1');
 

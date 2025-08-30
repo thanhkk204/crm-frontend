@@ -40,7 +40,9 @@ export default function CustomerAiTab({
               <span>
                 Khách hàng
                 {' '}
-                {customer.statusDisplay === 'Hoạt động' ? 'đang hoạt động' : 'không hoạt động'}
+                {customer.statusDisplay === 'Hoạt động'
+                  ? 'đang hoạt động'
+                  : 'không hoạt động'}
                 .
               </span>
               <span>
@@ -51,7 +53,6 @@ export default function CustomerAiTab({
               </span>
               <span>
                 Hành vi:
-                {' '}
                 {customer.behaviorDisplay}
                 .
               </span>
@@ -71,15 +72,25 @@ export default function CustomerAiTab({
                 <AlertTriangle className="w-3 h-3 text-red-600" />
               </div>
               <div className="flex-1">
-                <h6 className="font-medium text-red-900">Ưu tiên cao - Khách hàng không hoạt động</h6>
+                <h6 className="font-medium text-red-900">
+                  Ưu tiên cao - Khách hàng không hoạt động
+                </h6>
                 <p className="text-sm text-red-700 mt-1">
-                  Liên hệ ngay để tái kích hoạt khách hàng. Đề xuất ưu đãi đặc biệt hoặc lịch tư vấn.
+                  Liên hệ ngay để tái kích hoạt khách hàng. Đề xuất ưu đãi đặc
+                  biệt hoặc lịch tư vấn.
                 </p>
                 <div className="flex space-x-2 mt-2">
-                  <Button size="sm" className="bg-red-600 text-white hover:bg-red-700">
+                  <Button
+                    size="sm"
+                    className="bg-red-600 text-white hover:bg-red-700"
+                  >
                     Gọi ngay
                   </Button>
-                  <Button size="sm" variant="outline" className="border-red-200 text-red-700 hover:bg-red-50">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="border-red-200 text-red-700 hover:bg-red-50"
+                  >
                     Gửi ưu đãi
                   </Button>
                 </div>

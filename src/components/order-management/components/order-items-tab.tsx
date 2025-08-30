@@ -5,7 +5,10 @@ type OrderItemsTabProps = {
   formatCurrency: (amount: number) => string;
 };
 
-export const OrderItemsTab = ({ orderDetails, formatCurrency }: OrderItemsTabProps) => {
+export const OrderItemsTab = ({
+  orderDetails,
+  formatCurrency,
+}: OrderItemsTabProps) => {
   return (
     <div className="space-y-4 p-6">
       <h3 className="text-lg font-medium text-gray-900">Chi tiết sản phẩm</h3>
@@ -40,7 +43,9 @@ export const OrderItemsTab = ({ orderDetails, formatCurrency }: OrderItemsTabPro
                   x
                   {item.quantity}
                 </div>
-                <div className="text-lg font-bold text-blue-600">{formatCurrency(item.totalPrice)}</div>
+                <div className="text-lg font-bold text-blue-600">
+                  {formatCurrency(item.totalPrice)}
+                </div>
               </div>
             </div>
           </div>
@@ -70,7 +75,9 @@ export const OrderItemsTab = ({ orderDetails, formatCurrency }: OrderItemsTabPro
           <div className="border-t border-gray-200 pt-2">
             <div className="flex justify-between text-lg font-bold">
               <span>Tổng cộng:</span>
-              <span className="text-blue-600">{formatCurrency(orderDetails.total)}</span>
+              <span className="text-blue-600">
+                {formatCurrency(orderDetails.total)}
+              </span>
             </div>
           </div>
         </div>

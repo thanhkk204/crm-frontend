@@ -122,8 +122,16 @@ const HistoryPage = () => {
           className="space-y-5"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <SelectField options={[]} label="Danh mục" placeholder="Tất cả danh mục" />
-            <SelectField options={[]} label="Người thực hiện" placeholder="Tất cả người dùng" />
+            <SelectField
+              options={[]}
+              label="Danh mục"
+              placeholder="Tất cả danh mục"
+            />
+            <SelectField
+              options={[]}
+              label="Người thực hiện"
+              placeholder="Tất cả người dùng"
+            />
             <DatePickerField label="Ngày" placeholder="Chọn ngày" />
           </div>
         </TitleWithDescription>
@@ -137,12 +145,17 @@ const HistoryPage = () => {
         />
         <div className="space-y-6">
           {historyLogs.map(log => (
-            <Card key={log.id} className="p-5 flex flex-col md:flex-row md:justify-between gap-4">
+            <Card
+              key={log.id}
+              className="p-5 flex flex-col md:flex-row md:justify-between gap-4"
+            >
               <div className="flex-1 flex flex-col gap-2">
                 <div className="flex items-center gap-2">
                   <IconUser size={24} className="text-blue-500" />
                   <Badge variant="outline">{log.type}</Badge>
-                  <span className={`px-2 py-0.5 rounded text-xs font-medium ${statusColor[log.status]}`}>
+                  <span
+                    className={`px-2 py-0.5 rounded text-xs font-medium ${statusColor[log.status]}`}
+                  >
                     {log.status === 'success' ? 'Thành công' : 'Lỗi'}
                   </span>
                 </div>
@@ -151,22 +164,30 @@ const HistoryPage = () => {
                   Thực hiện bởi:
                   {' '}
                   <span className="font-medium">{log.actor.name}</span>
-                  <Badge className="ml-2" variant="secondary">{log.actor.role}</Badge>
+                  <Badge className="ml-2" variant="secondary">
+                    {log.actor.role}
+                  </Badge>
                 </div>
                 <div className="text-sm text-gray-600">
                   Đối tượng bị ảnh hưởng:
                   {' '}
                   <Badge variant="outline">{log.affected}</Badge>
                 </div>
-                <div className="text-sm text-gray-600 mt-2">Chi tiết thay đổi:</div>
+                <div className="text-sm text-gray-600 mt-2">
+                  Chi tiết thay đổi:
+                </div>
                 <div className="flex flex-col md:flex-row gap-4">
                   <div className="flex-1">
                     <div className="text-xs text-gray-500 mb-1">Trước:</div>
-                    <pre className="bg-gray-50 rounded p-2 text-xs overflow-x-auto">{log.before}</pre>
+                    <pre className="bg-gray-50 rounded p-2 text-xs overflow-x-auto">
+                      {log.before}
+                    </pre>
                   </div>
                   <div className="flex-1">
                     <div className="text-xs text-gray-500 mb-1">Sau:</div>
-                    <pre className="bg-gray-50 rounded p-2 text-xs overflow-x-auto">{log.after}</pre>
+                    <pre className="bg-gray-50 rounded p-2 text-xs overflow-x-auto">
+                      {log.after}
+                    </pre>
                   </div>
                 </div>
                 <div className="text-xs text-gray-400 mt-2">
@@ -174,7 +195,9 @@ const HistoryPage = () => {
                   {log.ip}
                 </div>
               </div>
-              <div className="min-w-[180px] text-right text-sm text-gray-500">{log.time}</div>
+              <div className="min-w-[180px] text-right text-sm text-gray-500">
+                {log.time}
+              </div>
             </Card>
           ))}
         </div>

@@ -13,17 +13,21 @@ const badgePanelVariants = cva(
         purple: 'bg-purple-100 text-purple-700 [&>svg]:text-purple-600',
       },
     },
-    defaultVariants: {
-
-    },
+    defaultVariants: {},
   },
 );
 
-type BadgePanelProps = {
+type BadgePanelProps = {} & VariantProps<typeof badgePanelVariants> &
+  HTMLAttributes<HTMLDivElement> &
+  Pick<IconMappingProps, 'icon'>;
 
-} & VariantProps<typeof badgePanelVariants> & HTMLAttributes<HTMLDivElement> & Pick<IconMappingProps, 'icon'>;
-
-const BadgePanel: FC<BadgePanelProps> = ({ variant, className, icon, children, ...props }) => {
+const BadgePanel: FC<BadgePanelProps> = ({
+  variant,
+  className,
+  icon,
+  children,
+  ...props
+}) => {
   return (
     <div className={cn(badgePanelVariants({ variant, className }))} {...props}>
       <IconMapping icon={icon} className="w-3 h-3" />

@@ -26,10 +26,12 @@ export type SelectFieldProps<T extends boolean = false> = {
   hiddenArrow?: boolean;
   buttonProps?: ButtonProps;
   renderValue?: (
-    item?: T extends false ? IOptionSelect : IOptionSelect[]
+    item?: T extends false ? IOptionSelect : IOptionSelect[],
   ) => ReactNode;
   disabled?: boolean;
-} & FieldWapperOmit & IFormDefault<any> & Omit<
+} & FieldWapperOmit &
+IFormDefault<any> &
+Omit<
   SelectMenuListProps<T>,
   | 'valueSearch'
   | 'setOpen'

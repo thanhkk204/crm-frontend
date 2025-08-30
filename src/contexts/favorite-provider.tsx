@@ -21,9 +21,7 @@ const FavoriteProvider: FC<PropsWithChildren> = ({ children }) => {
   const { handleFindObjItems } = useObjectItemsProvider();
   const findAllFavoritesOperationSignature = useMemo(() => {
     return findAllFavoritesOperationSignatureFactory({
-      objectMetadataItem: handleFindObjItems(
-        CoreObjectNameSingular.Favorite,
-      ),
+      objectMetadataItem: handleFindObjItems(CoreObjectNameSingular.Favorite),
     });
   }, [handleFindObjItems]);
   const { data } = useFindManyRecords({
@@ -43,11 +41,7 @@ const FavoriteProvider: FC<PropsWithChildren> = ({ children }) => {
     return { prefetchFavorites: favorites ?? [] };
   }, [favorites]);
 
-  return (
-    <FavoriteContext value={values}>
-      {children}
-    </FavoriteContext>
-  );
+  return <FavoriteContext value={values}>{children}</FavoriteContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

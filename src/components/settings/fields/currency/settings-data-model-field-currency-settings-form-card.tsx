@@ -5,7 +5,9 @@ import SettingsDataModelFieldPreviewCard from '../../objects/settings-data-model
 import SettingsDataModelPreviewFormCard from '../../objects/settings-data-model-preview-form-card';
 import { SettingsDataModelFieldCurrencyForm } from './settings-data-model-field-currency-form';
 
-const SettingsDataModelFieldCurrencySettingsFormCard: FC<SettingsDataModelFieldSettingsFormCardProps> = ({ objectMetadataItem }) => {
+const SettingsDataModelFieldCurrencySettingsFormCard: FC<
+  SettingsDataModelFieldSettingsFormCardProps
+> = ({ objectMetadataItem }) => {
   const { fieldMetadataItem } = useFormFieldsProvider();
   return (
     <SettingsDataModelPreviewFormCard

@@ -38,17 +38,28 @@ export const useCompaniesSelectSearch = ({
   }, [isSearching, searchTerm]);
 
   // Decide effective limit based on search mode vs initial fetch
-  const effectiveLimit = isSearching ? pageSize : initialFetch ? initialLimit : 0;
+  const effectiveLimit = isSearching
+    ? pageSize
+    : initialFetch
+      ? initialLimit
+      : 0;
 
   // Main query
-  const { data, loading, refetch, fetchMore, objectMetadataItem, pageInfo } = useFindManyRecords({
-    objectNameSingular: CoreObjectNameSingular.Company,
-    filter: serverFilter,
-    limit: effectiveLimit || undefined,
-    cursorFilter: cursor ? { cursor, cursorDirection: 'after' } : undefined,
-    fetchPolicy: 'cache-and-network',
-    recordGqlFields: { id: true, name: true, displayName: true, legalName: true, companyName: true },
-  });
+  const { data, loading, refetch, fetchMore, objectMetadataItem, pageInfo }
+    = useFindManyRecords({
+      objectNameSingular: CoreObjectNameSingular.Company,
+      filter: serverFilter,
+      limit: effectiveLimit || undefined,
+      cursorFilter: cursor ? { cursor, cursorDirection: 'after' } : undefined,
+      fetchPolicy: 'cache-and-network',
+      recordGqlFields: {
+        id: true,
+        name: true,
+        displayName: true,
+        legalName: true,
+        companyName: true,
+      },
+    });
 
   // Extract nodes from current data page robustly (fallback to first key if namePlural not resolved)
   const currentNodes = useMemo(() => {
@@ -58,7 +69,7 @@ export const useCompaniesSelectSearch = ({
     const pluralKey = objectMetadataItem?.namePlural || Object.keys(data)[0];
     const connection = (pluralKey && (data as any)[pluralKey]) || undefined;
     const edges = connection?.edges || [];
-    return (edges?.map((e: any) => e?.node).filter(Boolean)) as any[];
+    return edges?.map((e: any) => e?.node).filter(Boolean) as any[];
   }, [data, objectMetadataItem?.namePlural]);
 
   const hasNextPage = pageInfo?.hasNextPage;
@@ -92,18 +103,51 @@ export const useCompaniesSelectSearch = ({
 
     // Trigger refetch based on mode
     if (term.length >= minChars) {
-      refetch?.({ filter: { name: { ilike: `%${term}%` } }, limit: pageSize, lastCursor: undefined });
+      refetch?.({
+        filter: { name: { ilike: `%${term}%` } },
+        limit: pageSize,
+        lastCursor: undefined,
+      });
     } else if (initialFetch && effectiveLimit > 0) {
-      refetch?.({ filter: undefined, limit: initialLimit, lastCursor: undefined });
+      refetch?.({
+        filter: undefined,
+        limit: initialLimit,
+        lastCursor: undefined,
+      });
     }
-  }, [searchTerm, minChars, pageSize, initialFetch, initialLimit, refetch, selectedCompanyId, effectiveLimit]);
+  }, [
+    searchTerm,
+    minChars,
+    pageSize,
+    initialFetch,
+    initialLimit,
+    refetch,
+    selectedCompanyId,
+    effectiveLimit,
+  ]);
 
   // Ensure initial fetch happens on mount/open when not searching and items are empty
   useEffect(() => {
-    if (!isSearching && initialFetch && (effectiveLimit ?? 0) > 0 && itemsMap.size === 0) {
-      refetch?.({ filter: undefined, limit: initialLimit, lastCursor: undefined });
+    if (
+      !isSearching
+      && initialFetch
+      && (effectiveLimit ?? 0) > 0
+      && itemsMap.size === 0
+    ) {
+      refetch?.({
+        filter: undefined,
+        limit: initialLimit,
+        lastCursor: undefined,
+      });
     }
-  }, [isSearching, initialFetch, effectiveLimit, itemsMap.size, initialLimit, refetch]);
+  }, [
+    isSearching,
+    initialFetch,
+    effectiveLimit,
+    itemsMap.size,
+    initialLimit,
+    refetch,
+  ]);
 
   // Reset minimal state when resetKey changes (do not wipe existing options to avoid flicker)
   useEffect(() => {
@@ -113,8 +157,12 @@ export const useCompaniesSelectSearch = ({
     // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
     setSearchTerm('');
     // Only refetch initial list if we currently have no items
-    if (initialFetch && (itemsMap.size === 0)) {
-      refetch?.({ filter: undefined, limit: initialLimit, lastCursor: undefined });
+    if (initialFetch && itemsMap.size === 0) {
+      refetch?.({
+        filter: undefined,
+        limit: initialLimit,
+        lastCursor: undefined,
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetKey]);
@@ -155,10 +203,21 @@ export const useCompaniesSelectSearch = ({
     } finally {
       setLocalLoadingMore(false);
     }
-  }, [hasNextPage, endCursor, localLoadingMore, fetchMore, pageSize, serverFilter, isSearching, initialLimit]);
+  }, [
+    hasNextPage,
+    endCursor,
+    localLoadingMore,
+    fetchMore,
+    pageSize,
+    serverFilter,
+    isSearching,
+    initialLimit,
+  ]);
 
   // Hydrate selected company if not present
-  const selectedPresent = selectedCompanyId ? itemsMap.has(selectedCompanyId) : true;
+  const selectedPresent = selectedCompanyId
+    ? itemsMap.has(selectedCompanyId)
+    : true;
   const { record: selectedCompanyRecord } = useFindOneRecord<any>({
     objectNameSingular: CoreObjectNameSingular.Company,
     objectRecordId: selectedCompanyId,
@@ -184,12 +243,13 @@ export const useCompaniesSelectSearch = ({
   const options: IOptionSelect[] = useMemo(() => {
     return Array.from(itemsMap.values())
       .map((company: any) => {
-        const label = company?.name
-          ?? company?.displayName
-          ?? company?.legalName
-          ?? company?.companyName
-          ?? company?.fullName
-          ?? company?.title;
+        const label
+          = company?.name
+            ?? company?.displayName
+            ?? company?.legalName
+            ?? company?.companyName
+            ?? company?.fullName
+            ?? company?.title;
         return label && company?.id
           ? { value: company.id, label, originValue: company }
           : undefined;

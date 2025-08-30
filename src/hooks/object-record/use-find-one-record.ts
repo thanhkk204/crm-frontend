@@ -1,4 +1,9 @@
-import type { ObjectMetadataItem, ObjectMetadataItemIdentifier, RecordGqlNode, RecordGqlOperationGqlRecordFields } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  ObjectMetadataItemIdentifier,
+  RecordGqlNode,
+  RecordGqlOperationGqlRecordFields,
+} from '@/types/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useFindOneRecordQuery } from '@/hooks/object-record/use-find-one-record-query';
@@ -23,7 +28,9 @@ export const useFindOneRecord = <T extends ObjectRecord = ObjectRecord>({
   withSoftDeleted?: boolean;
 }) => {
   const { handleFindObjItems } = useObjectItemsProvider();
-  const objectMetadataItem = handleFindObjItems(objectNameSingular) as ObjectMetadataItem;
+  const objectMetadataItem = handleFindObjItems(
+    objectNameSingular,
+  ) as ObjectMetadataItem;
   const computedRecordGqlFields
     = recordGqlFields ?? generateDepthOneRecordGqlFields({ objectMetadataItem });
 

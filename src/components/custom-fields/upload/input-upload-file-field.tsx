@@ -1,5 +1,9 @@
 'use client';
-import type { TChangeFile, TCheckFileErrorType, TFileListProps } from '@/types/fields';
+import type {
+  TChangeFile,
+  TCheckFileErrorType,
+  TFileListProps,
+} from '@/types/fields';
 import type { ChangeEventHandler, FC } from 'react';
 import type { ImageUploadFieldProps } from '../image-upload-field';
 import type { InputFieldProps } from '../text-field/input-field';
@@ -10,9 +14,23 @@ import { InputField } from '../text-field/input-field';
 
 type InputUploadFileFieldProps = {
   nameFile?: string;
-} & Omit<InputFieldProps, 'formik'> & Pick<ImageUploadFieldProps, 'unitSize' | 'valueSize' | 'changeFile' | 'handleAfterRemove' | 'disabled'>;
+} & Omit<InputFieldProps, 'formik'> &
+Pick<
+  ImageUploadFieldProps,
+    'unitSize' | 'valueSize' | 'changeFile' | 'handleAfterRemove' | 'disabled'
+>;
 
-const InputUploadFileField: FC<InputUploadFileFieldProps> = ({ name, ref, unitSize, valueSize, changeFile, handleAfterRemove, disabled, nameFile, ...props }) => {
+const InputUploadFileField: FC<InputUploadFileFieldProps> = ({
+  name,
+  ref,
+  unitSize,
+  valueSize,
+  changeFile,
+  handleAfterRemove,
+  disabled,
+  nameFile,
+  ...props
+}) => {
   const refInput = useRef<HTMLInputElement>(null);
 
   const checkFileErrorMemo = useMemo(() => {
@@ -42,16 +60,19 @@ const InputUploadFileField: FC<InputUploadFileFieldProps> = ({ name, ref, unitSi
     maxFile: 2,
   });
 
-  const handleChange: ChangeEventHandler<HTMLInputElement> = useCallback((e) => {
-    if (disabled) {
-      return;
-    }
-    const files = e.target.files;
-    if (!files || !e.target) {
-      return;
-    }
-    validateFile(files, e.target);
-  }, [validateFile, disabled]);
+  const handleChange: ChangeEventHandler<HTMLInputElement> = useCallback(
+    (e) => {
+      if (disabled) {
+        return;
+      }
+      const files = e.target.files;
+      if (!files || !e.target) {
+        return;
+      }
+      validateFile(files, e.target);
+    },
+    [validateFile, disabled],
+  );
 
   return (
     <>
@@ -64,10 +85,15 @@ const InputUploadFileField: FC<InputUploadFileFieldProps> = ({ name, ref, unitSi
             refInput?.current?.click();
           }
         }}
-        onChange={() => { }}
+        onChange={() => {}}
         {...props}
       />
-      <input ref={refInput} type="file" className="hidden" onChange={handleChange} />
+      <input
+        ref={refInput}
+        type="file"
+        className="hidden"
+        onChange={handleChange}
+      />
     </>
   );
 };

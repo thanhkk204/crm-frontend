@@ -1,10 +1,5 @@
-/* eslint-disable style/indent */
 'use client';
-import type {
-  JSX,
-  Key,
-  MouseEventHandler,
-} from 'react';
+import type { JSX, Key, MouseEventHandler } from 'react';
 import type { SortColumn } from 'react-data-grid';
 import type { IPaginationText, IReactTableGridCustom } from './types';
 import { rankTopSTT } from '@/configs/rank-stt';
@@ -12,13 +7,7 @@ import { cn } from '@/utils/cn';
 import { get, orderBy } from 'lodash-es';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import {
-  memo,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { DataGrid, SelectColumn } from 'react-data-grid';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import Logo from '../ui/logo';
@@ -34,7 +23,9 @@ import './css/react-table-grid-custom.css';
 const listPageSizeDefault = [50, 100, 200, 500];
 
 // eslint-disable-next-line react-refresh/only-export-components
-export function isAtBottom({ currentTarget }: React.UIEvent<HTMLDivElement>): boolean {
+export function isAtBottom({
+  currentTarget,
+}: React.UIEvent<HTMLDivElement>): boolean {
   const { scrollTop, scrollHeight, clientHeight } = currentTarget;
   const scrollPosition = scrollTop + clientHeight;
   const threshold = scrollHeight * 0.9; // 90% của tổng chiều cao scroll
@@ -74,9 +65,9 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     () =>
       !hiddenPagination
         ? calculatorTotalPage({
-          total,
-          limit,
-        })
+            total,
+            limit,
+          })
         : 0,
     [limit, total, hiddenPagination],
   );
@@ -127,7 +118,14 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           if (rankSTT) {
             if (stt <= 3) {
               const currentSrc = rankTopSTT[stt - 1] ?? '';
-              return <Image src={currentSrc} alt={`rank-${stt}`} width={32} height={32} />;
+              return (
+                <Image
+                  src={currentSrc}
+                  alt={`rank-${stt}`}
+                  width={32}
+                  height={32}
+                />
+              );
             }
           }
           return stt;
@@ -171,12 +169,15 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     return orderBy(data, columnKey, direction);
   }, [data, sortColumns]);
 
-  const handleScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
-    if (fetching || !isAtBottom(event) || !nextPage) {
-      return undefined;
-    }
-    handleScrollBottom?.();
-  }, [handleScrollBottom, fetching, nextPage]);
+  const handleScroll = useCallback(
+    (event: React.UIEvent<HTMLDivElement>) => {
+      if (fetching || !isAtBottom(event) || !nextPage) {
+        return undefined;
+      }
+      handleScrollBottom?.();
+    },
+    [handleScrollBottom, fetching, nextPage],
+  );
 
   useEffect(() => {
     if (page && page > maxPage && maxPage > 0) {
@@ -201,8 +202,15 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           columns={newColumns}
           renderers={{
             renderSortStatus: RenderSortStatus,
-            renderCheckbox: ({ checked, onChange, indeterminate, ...props }) => {
-              const handleChange: MouseEventHandler<HTMLButtonElement> = (e): void => {
+            renderCheckbox: ({
+              checked,
+              onChange,
+              indeterminate,
+              ...props
+            }) => {
+              const handleChange: MouseEventHandler<HTMLButtonElement> = (
+                e,
+              ): void => {
                 onChange?.(!checked, (e.nativeEvent as MouseEvent).shiftKey);
               };
 
@@ -252,10 +260,10 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
                 ? paginationText({ ...toInPagination, total })
                 : total
                   ? t('' as any, {
-                    from: toInPagination?.from ?? 0,
-                    to: toInPagination?.to ?? 0,
-                    total,
-                  })
+                      from: toInPagination?.from ?? 0,
+                      to: toInPagination?.to ?? 0,
+                      total,
+                    })
                   : '...'}
             </div>
           )}

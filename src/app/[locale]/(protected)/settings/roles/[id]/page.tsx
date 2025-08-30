@@ -4,11 +4,26 @@ import { InputFilter } from '@/components/custom-fields/text-field/input-filter'
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/shadcn-ui/tabs';
 import HeadingForm from '@/components/ui/heading-form';
-import { columnTablePermissions, columnTablePermissionsSettings, columnTableRolesAssignment } from '@/configs/columns/roles';
+import {
+  columnTablePermissions,
+  columnTablePermissionsSettings,
+  columnTableRolesAssignment,
+} from '@/configs/columns/roles';
 import { useGetRolesQuery } from '@/generated/graphql';
-import { IconLockOpen, IconPlus, IconSettings, IconUserPin, IconUserPlus } from '@tabler/icons-react';
+import {
+  IconLockOpen,
+  IconPlus,
+  IconSettings,
+  IconUserPin,
+  IconUserPlus,
+} from '@tabler/icons-react';
 import { use, useMemo, useState } from 'react';
 
 const permissions = [
@@ -67,8 +82,13 @@ const permissionsSetting = [
 const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = use(params);
   const { data } = useGetRolesQuery();
-  const currentRole = useMemo(() => data?.getRoles?.find(role => role.id === id), [data, id]);
-  const [selectedRows, setSelectedRows] = useState<ReadonlySet<string>>(() => new Set<string>());
+  const currentRole = useMemo(
+    () => data?.getRoles?.find(role => role.id === id),
+    [data, id],
+  );
+  const [selectedRows, setSelectedRows] = useState<ReadonlySet<string>>(
+    () => new Set<string>(),
+  );
 
   return (
     <div className="space-y-5">
@@ -76,11 +96,17 @@ const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
 
       <Tabs defaultValue="assignment" className="space-y-8">
         <TabsList>
-          <TabsTrigger value="assignment" className="flex items-center gap-[6px]">
+          <TabsTrigger
+            value="assignment"
+            className="flex items-center gap-[6px]"
+          >
             <IconUserPlus size={18} />
             Assignment
           </TabsTrigger>
-          <TabsTrigger value="permissions" className="flex items-center gap-[6px]">
+          <TabsTrigger
+            value="permissions"
+            className="flex items-center gap-[6px]"
+          >
             <IconLockOpen size={18} />
             Permissions
           </TabsTrigger>
@@ -91,10 +117,20 @@ const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
         </TabsList>
 
         <TabsContent value="assignment">
-          <HeadingForm title="Assigned members" description="This role is assigned to these workspace members." classNameContent="space-y-5">
+          <HeadingForm
+            title="Assigned members"
+            description="This role is assigned to these workspace members."
+            classNameContent="space-y-5"
+          >
             <InputFilter placeholder="Search a team member..." />
 
-            <ReactTableGridCustom hiddenSTT hiddenPagination columns={columnTableRolesAssignment} data={currentRole?.workspaceMembers ?? []} total={currentRole?.workspaceMembers?.length} />
+            <ReactTableGridCustom
+              hiddenSTT
+              hiddenPagination
+              columns={columnTableRolesAssignment}
+              data={currentRole?.workspaceMembers ?? []}
+              total={currentRole?.workspaceMembers?.length}
+            />
 
             <div className="flex justify-end items-center mt-3">
               <Button variant="outline" size="sm" disabled>
@@ -105,12 +141,36 @@ const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
           </HeadingForm>
         </TabsContent>
         <TabsContent value="permissions" className="space-y-5">
-          <HeadingForm title="Objects" description="Ability to interact with each object" classNameContent="space-y-5">
-            <ReactTableGridCustom rowKeyGetter="icon" selectedRows={selectedRows} onSelectedRowsChange={setSelectedRows} hiddenSTT hiddenPagination columns={columnTablePermissions} data={permissions} total={permissions?.length} />
+          <HeadingForm
+            title="Objects"
+            description="Ability to interact with each object"
+            classNameContent="space-y-5"
+          >
+            <ReactTableGridCustom
+              rowKeyGetter="icon"
+              selectedRows={selectedRows}
+              onSelectedRowsChange={setSelectedRows}
+              hiddenSTT
+              hiddenPagination
+              columns={columnTablePermissions}
+              data={permissions}
+              total={permissions?.length}
+            />
           </HeadingForm>
 
-          <HeadingForm title="Settings" description="Settings permissions" classNameContent="space-y-5">
-            <ReactTableGridCustom rowKeyGetter="icon" hiddenSTT hiddenPagination columns={columnTablePermissionsSettings} data={permissionsSetting} total={permissions?.length} />
+          <HeadingForm
+            title="Settings"
+            description="Settings permissions"
+            classNameContent="space-y-5"
+          >
+            <ReactTableGridCustom
+              rowKeyGetter="icon"
+              hiddenSTT
+              hiddenPagination
+              columns={columnTablePermissionsSettings}
+              data={permissionsSetting}
+              total={permissions?.length}
+            />
           </HeadingForm>
         </TabsContent>
         <TabsContent value="settings">
@@ -119,9 +179,18 @@ const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
               <div className="border bg-white rounded-sm flex items-center justify-center h-8 w-8">
                 <IconUserPin size={16} color="rgb(153, 153, 153)" />
               </div>
-              <InputField className="h-8" classWapper="flex-1" placeholder={currentRole?.label} disabled />
+              <InputField
+                className="h-8"
+                classWapper="flex-1"
+                placeholder={currentRole?.label}
+                disabled
+              />
             </div>
-            <TextAreaField rows={3} placeholder={currentRole?.description ?? ''} disabled />
+            <TextAreaField
+              rows={3}
+              placeholder={currentRole?.description ?? ''}
+              disabled
+            />
           </div>
         </TabsContent>
       </Tabs>

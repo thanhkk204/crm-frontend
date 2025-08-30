@@ -11,12 +11,12 @@ const buttonCustomVariants = cva(
     'transition-colors disabled:pointer-events-none disabled:opacity-50',
     'h-9 rounded-md px-3',
     'border border-transparent group',
-  ]
-    .join(' '),
+  ].join(' '),
   {
     variants: {
       variant: {
-        outline: 'border-current hover:bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
+        outline:
+          'border-current hover:bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
         solid: 'bg-current text-white',
         outlineOpacity: 'border-current',
       },
@@ -43,9 +43,17 @@ const buttonCustomVariants = cva(
       variant: 'solid',
     },
     compoundVariants: [
-      { variant: 'solid', className: '[&>*]:text-white hover:bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]' },
+      {
+        variant: 'solid',
+        className:
+          '[&>*]:text-white hover:bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]',
+      },
       { variant: 'outline', className: 'hover:bg-current' },
-      { variant: 'outlineOpacity', className: 'hover:bg-[color:color-mix(in_srgb,currentColor_30%,transparent)]' },
+      {
+        variant: 'outlineOpacity',
+        className:
+          'hover:bg-[color:color-mix(in_srgb,currentColor_30%,transparent)]',
+      },
     ],
   },
 );
@@ -54,14 +62,27 @@ type ButtonCustomProps = {
   startIcon?: IconMappingProps['icon'];
   endIcon?: IconMappingProps['icon'];
   showSpin?: boolean;
-} & ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonCustomVariants>;
+} & ButtonHTMLAttributes<HTMLButtonElement> &
+VariantProps<typeof buttonCustomVariants>;
 
-const ButtonCustom: FC<ButtonCustomProps> = ({ variant, color, className, children, startIcon, showSpin, endIcon, opacity, ...props }) => {
+const ButtonCustom: FC<ButtonCustomProps> = ({
+  variant,
+  color,
+  className,
+  children,
+  startIcon,
+  showSpin,
+  endIcon,
+  opacity,
+  ...props
+}) => {
   const isVariantOutline = variant === 'outline';
   return (
     <button
       type="button"
-      className={cn(buttonCustomVariants({ variant, color, className, opacity }))}
+      className={cn(
+        buttonCustomVariants({ variant, color, className, opacity }),
+      )}
       {...props}
     >
       <div
@@ -69,9 +90,13 @@ const ButtonCustom: FC<ButtonCustomProps> = ({ variant, color, className, childr
           'group-hover:text-white': isVariantOutline,
         })}
       >
-        {startIcon && <IconMapping className="size-4 flex-shrink-0" icon={startIcon} />}
+        {startIcon && (
+          <IconMapping className="size-4 flex-shrink-0" icon={startIcon} />
+        )}
         {children}
-        {endIcon && <IconMapping className="size-4 flex-shrink-0" icon={endIcon} />}
+        {endIcon && (
+          <IconMapping className="size-4 flex-shrink-0" icon={endIcon} />
+        )}
       </div>
     </button>
   );

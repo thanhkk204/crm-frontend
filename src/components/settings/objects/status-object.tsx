@@ -8,10 +8,11 @@ type StatusObjectProps = {
 
 const StatusObject: FC<StatusObjectProps> = ({ isCustom }) => {
   return (
-    <Badge className="shadow-none" variant={isCustom ? 'lightSkin' : 'navyBlue'}>
-      {
-        isCustom ? 'Custom' : 'Standard'
-      }
+    <Badge
+      className="shadow-none"
+      variant={isCustom ? 'lightSkin' : 'navyBlue'}
+    >
+      {isCustom ? 'Custom' : 'Standard'}
     </Badge>
   );
 };

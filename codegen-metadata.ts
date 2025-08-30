@@ -11,7 +11,10 @@ const config: CodegenConfig = {
       },
     },
   },
-  documents: ['src/**/graphql/object-metadata/**/*.ts', 'src/**/graphql/databases/**/*.ts'],
+  documents: [
+    'src/**/graphql/object-metadata/**/*.ts',
+    'src/**/graphql/databases/**/*.ts',
+  ],
   overwrite: true,
   generates: {
     './src/generated-metadata/': {

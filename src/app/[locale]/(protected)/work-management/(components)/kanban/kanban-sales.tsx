@@ -1,24 +1,46 @@
-/* eslint-disable style/indent */
 import type { LeadsTableProps } from '@/components/sales-activities/leads-table';
-import type { Active, DragEndEvent, DragStartEvent, DropAnimation } from '@dnd-kit/core';
+import type {
+  Active,
+  DragEndEvent,
+  DragStartEvent,
+  DropAnimation,
+} from '@dnd-kit/core';
 import type { FC } from 'react';
 import type { ITypeSales } from '../list/work-list-kanban';
 import { Portal } from '@/components/ui/portal';
 import { optionsTaskStatus } from '@/configs/options/task';
-import { useKanbanPerformance, useMemoryOptimization, useOptimizedKanban } from '@/hooks/client/use-optimized-kanban';
-import { defaultDropAnimationSideEffects, DndContext, DragOverlay, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import {
+  useKanbanPerformance,
+  useMemoryOptimization,
+  useOptimizedKanban,
+} from '@/hooks/client/use-optimized-kanban';
+import {
+  defaultDropAnimationSideEffects,
+  DndContext,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core';
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
 import { useCallback, useEffect, useState } from 'react';
 import KanbanSaleItem from './kanban-sale-item';
 import KanbanSalesWapper from './kanban-sales-wapper';
 
 type KanbanSalesProps = {
-  uploadPosition?: (saleId: string, newValue: string, newPosition: number) => void;
+  uploadPosition?: (
+    saleId: string,
+    newValue: string,
+    newPosition: number,
+  ) => void;
 } & LeadsTableProps;
 
-const formatItems = (
-  leads?: any[],
-) => {
+const formatItems = (leads?: any[]) => {
   return (leads ?? []).reduce((total: any, current) => {
     const currentLead = current?.node;
     const leadId = currentLead?.id;
@@ -48,7 +70,10 @@ const formatItems = (
 
 // Utility function to ensure data integrity
 const validateAndCleanSalesData = (sales: ITypeSales): ITypeSales => {
-  const cleanedSales = new Map<string, { items: Map<string, any>; itemIds: string[] }>();
+  const cleanedSales = new Map<
+    string,
+    { items: Map<string, any>; itemIds: string[] }
+  >();
 
   sales.forEach((container, status) => {
     const originalLength = container.itemIds.length;
@@ -59,7 +84,9 @@ const validateAndCleanSalesData = (sales: ITypeSales): ITypeSales => {
       console.warn(`Duplicate keys found in container ${status}:`, {
         original: container.itemIds,
         cleaned: uniqueIds,
-        duplicates: container.itemIds.filter((id, index) => container.itemIds.indexOf(id) !== index),
+        duplicates: container.itemIds.filter(
+          (id, index) => container.itemIds.indexOf(id) !== index,
+        ),
       });
     }
 
@@ -91,7 +118,14 @@ const dropAnimation: DropAnimation = {
   }),
 };
 
-const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, uploadPosition, handleDelete, handleForm, handleFormDetail }) => {
+const KanbanSales: FC<KanbanSalesProps> = ({
+  data: leads,
+  loading: isLoading,
+  uploadPosition,
+  handleDelete,
+  handleForm,
+  handleFormDetail,
+}) => {
   const [sales, setSales] = useState<ITypeSales>(() => new Map());
   const [currentActiveLead, setCurrentActiveLead] = useState<any | null>(null);
   // Optimized sensors with better activation constraints
@@ -132,102 +166,122 @@ const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, up
     [leads],
   );
 
-  const getContainerId = useCallback((item?: Active['data']) => item?.current?.containerId, []);
+  const getContainerId = useCallback(
+    (item?: Active['data']) => item?.current?.containerId,
+    [],
+  );
 
   // Optimized drag handlers
   const handleDragStart = createOptimizedDragStart(
-    useCallback((event: DragStartEvent) => {
-      startDragMeasurement();
-      const activeId = event?.active?.id;
-      if (activeId === currentActiveLead?.id) {
-        return;
-      }
-      const activeItem = event?.active?.data?.current?.item;
-      setCurrentActiveLead(activeItem);
-    }, [currentActiveLead?.id, startDragMeasurement]),
+    useCallback(
+      (event: DragStartEvent) => {
+        startDragMeasurement();
+        const activeId = event?.active?.id;
+        if (activeId === currentActiveLead?.id) {
+          return;
+        }
+        const activeItem = event?.active?.data?.current?.item;
+        setCurrentActiveLead(activeItem);
+      },
+      [currentActiveLead?.id, startDragMeasurement],
+    ),
   );
 
   const handleDragEnd = createDebouncedDragEnd(
-    useCallback(({ active }: DragEndEvent) => {
-      endDragMeasurement();
-      const currentItem = active.data.current?.item;
-      const activeId = active?.id as string;
-      const currentContainerId = getContainerId(active.data);
-      const prevContainerId = currentItem?.status;
+    useCallback(
+      ({ active }: DragEndEvent) => {
+        endDragMeasurement();
+        const currentItem = active.data.current?.item;
+        const activeId = active?.id as string;
+        const currentContainerId = getContainerId(active.data);
+        const prevContainerId = currentItem?.status;
 
-      if (currentContainerId && currentContainerId !== prevContainerId) {
-        const currentContainer = sales?.get(currentContainerId);
-        const index = currentContainer?.itemIds?.indexOf(activeId);
-        uploadPosition?.(activeId, currentContainerId, index ?? 0);
-      }
+        if (currentContainerId && currentContainerId !== prevContainerId) {
+          const currentContainer = sales?.get(currentContainerId);
+          const index = currentContainer?.itemIds?.indexOf(activeId);
+          uploadPosition?.(activeId, currentContainerId, index ?? 0);
+        }
 
-      setCurrentActiveLead(null);
-    }, [endDragMeasurement, getContainerId, sales, uploadPosition]),
+        setCurrentActiveLead(null);
+      },
+      [endDragMeasurement, getContainerId, sales, uploadPosition],
+    ),
   );
 
   const handleDragOver = createOptimizedDragOver(
-    useCallback(({ active, over }: DragEndEvent) => {
-      const activeId = active?.id as string;
-      const overId = over?.id as string;
-      if (!over || activeId === overId) {
-        return;
-      }
-
-      const overType = over?.data?.current?.type;
-      const isOverContainer = overType === 'Container';
-      const fromId = getContainerId(active.data);
-      const toId = !isOverContainer ? getContainerId(over.data) : over?.id;
-
-      const from = sales.get(fromId)!;
-      const to = sales.get(toId) || { items: new Map(), itemIds: [] as string[] };
-
-      const item = from?.items?.get(activeId);
-      if (!item) {
-        return;
-      }
-
-      // Optimized state update with minimal cloning
-      setSales((prevSales) => {
-        const newSales = new Map(prevSales);
-        const newFrom = { ...from };
-        const newTo = { ...to };
-
-        if (isOverContainer) {
-          newFrom.items = new Map(from.items);
-          newFrom.items.delete(activeId);
-          newFrom.itemIds = from.itemIds.filter(id => id !== activeId);
-
-          newTo.items = new Map(to.items);
-          newTo.items.set(activeId, item);
-          // Ensure no duplicates in itemIds
-          newTo.itemIds = [...new Set([...to.itemIds.filter(id => id !== activeId), activeId])];
-        } else {
-          const fromIdx = from.itemIds.indexOf(activeId);
-          const toIdx = to.itemIds.indexOf(overId);
-          if (fromIdx === -1 || toIdx === -1) {
-            return prevSales;
-          }
-
-          newFrom.items = new Map(from.items);
-          newFrom.items.delete(activeId);
-          newFrom.itemIds = [...from.itemIds];
-          newFrom.itemIds.splice(fromIdx, 1);
-
-          newTo.items = new Map(to.items);
-          newTo.items.set(activeId, item);
-          newTo.itemIds = [...to.itemIds];
-          newTo.itemIds.splice(toIdx, 0, activeId);
-          // Remove any potential duplicates
-          newTo.itemIds = [...new Set(newTo.itemIds)];
+    useCallback(
+      ({ active, over }: DragEndEvent) => {
+        const activeId = active?.id as string;
+        const overId = over?.id as string;
+        if (!over || activeId === overId) {
+          return;
         }
 
-        newSales.set(fromId, newFrom);
-        newSales.set(toId, newTo);
+        const overType = over?.data?.current?.type;
+        const isOverContainer = overType === 'Container';
+        const fromId = getContainerId(active.data);
+        const toId = !isOverContainer ? getContainerId(over.data) : over?.id;
 
-        // Final validation to ensure data integrity
-        return validateAndCleanSalesData(newSales);
-      });
-    }, [getContainerId, sales]),
+        const from = sales.get(fromId)!;
+        const to = sales.get(toId) || {
+          items: new Map(),
+          itemIds: [] as string[],
+        };
+
+        const item = from?.items?.get(activeId);
+        if (!item) {
+          return;
+        }
+
+        // Optimized state update with minimal cloning
+        setSales((prevSales) => {
+          const newSales = new Map(prevSales);
+          const newFrom = { ...from };
+          const newTo = { ...to };
+
+          if (isOverContainer) {
+            newFrom.items = new Map(from.items);
+            newFrom.items.delete(activeId);
+            newFrom.itemIds = from.itemIds.filter(id => id !== activeId);
+
+            newTo.items = new Map(to.items);
+            newTo.items.set(activeId, item);
+            // Ensure no duplicates in itemIds
+            newTo.itemIds = [
+              ...new Set([
+                ...to.itemIds.filter(id => id !== activeId),
+                activeId,
+              ]),
+            ];
+          } else {
+            const fromIdx = from.itemIds.indexOf(activeId);
+            const toIdx = to.itemIds.indexOf(overId);
+            if (fromIdx === -1 || toIdx === -1) {
+              return prevSales;
+            }
+
+            newFrom.items = new Map(from.items);
+            newFrom.items.delete(activeId);
+            newFrom.itemIds = [...from.itemIds];
+            newFrom.itemIds.splice(fromIdx, 1);
+
+            newTo.items = new Map(to.items);
+            newTo.items.set(activeId, item);
+            newTo.itemIds = [...to.itemIds];
+            newTo.itemIds.splice(toIdx, 0, activeId);
+            // Remove any potential duplicates
+            newTo.itemIds = [...new Set(newTo.itemIds)];
+          }
+
+          newSales.set(fromId, newFrom);
+          newSales.set(toId, newTo);
+
+          // Final validation to ensure data integrity
+          return validateAndCleanSalesData(newSales);
+        });
+      },
+      [getContainerId, sales],
+    ),
   );
 
   useEffect(() => {
@@ -265,32 +319,28 @@ const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, up
                 id={containerId}
                 disabled={isLoading}
               >
-                {ids.length > 0
-                  ? (
-                    ids.map((itemId, index) => {
-                      const item = items?.get(itemId);
-                      // Ensure unique key by combining itemId with container and index
-                      const uniqueKey = `${opt.value}-${itemId}-${index}`;
-                      return (
-                        <KanbanSaleItem
-                          key={uniqueKey}
-                          item={item}
-                          containerId={containerId}
-                          handleDelete={handleDelete}
-                          handleForm={handleForm}
-                          handleFormDetail={handleFormDetail}
-                        />
-                      );
-                    })
-                  )
-                  : (
-                    <div className="min-h-[40px] px-2 py-2 text-gray-400 text-sm italic opacity-50">
-                      Kéo vào đây
-                    </div>
-                  )}
-
+                {ids.length > 0 ? (
+                  ids.map((itemId, index) => {
+                    const item = items?.get(itemId);
+                    // Ensure unique key by combining itemId with container and index
+                    const uniqueKey = `${opt.value}-${itemId}-${index}`;
+                    return (
+                      <KanbanSaleItem
+                        key={uniqueKey}
+                        item={item}
+                        containerId={containerId}
+                        handleDelete={handleDelete}
+                        handleForm={handleForm}
+                        handleFormDetail={handleFormDetail}
+                      />
+                    );
+                  })
+                ) : (
+                  <div className="min-h-[40px] px-2 py-2 text-gray-400 text-sm italic opacity-50">
+                    Kéo vào đây
+                  </div>
+                )}
               </SortableContext>
-
             </KanbanSalesWapper>
           );
         })}
@@ -299,10 +349,7 @@ const KanbanSales: FC<KanbanSalesProps> = ({ data: leads, loading: isLoading, up
       <Portal>
         <DragOverlay zIndex={9999} dropAnimation={dropAnimation}>
           {currentActiveLead && (
-            <KanbanSaleItem
-              item={currentActiveLead}
-              isCursor
-            />
+            <KanbanSaleItem item={currentActiveLead} isCursor />
           )}
         </DragOverlay>
       </Portal>

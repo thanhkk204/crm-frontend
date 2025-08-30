@@ -1,4 +1,29 @@
-import type { ActorFilter, AddressFilter, AndObjectRecordFilter, ArrayFilter, BooleanFilter, CurrencyFilter, DateFilter, EmailsFilter, FloatFilter, FullNameFilter, LeafObjectRecordFilter, LinksFilter, MultiSelectFilter, NotObjectRecordFilter, ObjectMetadataItem, OrObjectRecordFilter, PhonesFilter, RatingFilter, RawJsonFilter, RecordGqlOperationFilter, RichTextV2Filter, SelectFilter, StringFilter, UUIDFilter } from '@/types/graphql';
+import type {
+  ActorFilter,
+  AddressFilter,
+  AndObjectRecordFilter,
+  ArrayFilter,
+  BooleanFilter,
+  CurrencyFilter,
+  DateFilter,
+  EmailsFilter,
+  FloatFilter,
+  FullNameFilter,
+  LeafObjectRecordFilter,
+  LinksFilter,
+  MultiSelectFilter,
+  NotObjectRecordFilter,
+  ObjectMetadataItem,
+  OrObjectRecordFilter,
+  PhonesFilter,
+  RatingFilter,
+  RawJsonFilter,
+  RecordGqlOperationFilter,
+  RichTextV2Filter,
+  SelectFilter,
+  StringFilter,
+  UUIDFilter,
+} from '@/types/graphql';
 import { FieldMetadataType } from '@/generated/graphql';
 import { isObject } from '@sniptt/guards';
 import { isEmptyObject } from '../is-empty-object';
@@ -152,7 +177,8 @@ export const isRecordMatchingFilter = ({
         `Field metadata item "${
           filterKey
         }" not found for object metadata item ${
-          objectMetadataItem.nameSingular}`,
+          objectMetadataItem.nameSingular
+        }`,
       );
     }
 

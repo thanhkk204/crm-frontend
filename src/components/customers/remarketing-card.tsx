@@ -33,7 +33,9 @@ export function RemarketingCard({ title, items }: RemarketingCardProps) {
   return (
     <Card className="bg-white shadow-sm hover:shadow-md transition-shadow duration-300">
       <CardHeader>
-        <CardTitle className="text-lg font-semibold text-gray-900">{title}</CardTitle>
+        <CardTitle className="text-lg font-semibold text-gray-900">
+          {title}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -48,10 +50,11 @@ export function RemarketingCard({ title, items }: RemarketingCardProps) {
                 )}
               >
                 <div className="text-center">
-                  <div className={cn(
-                    'text-3xl font-bold mb-2',
-                    valueClasses[item.priority],
-                  )}
+                  <div
+                    className={cn(
+                      'text-3xl font-bold mb-2',
+                      valueClasses[item.priority],
+                    )}
                   >
                     {item.value}
                     {item.isPercentage && '%'}

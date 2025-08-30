@@ -6,7 +6,14 @@ import type { FC } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
-import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
 import { useGetHotLeadsQuery } from '@/generated/graphql';
 import { cn } from '@/utils/cn';
 import { joinFullName } from '@/utils/functions';
@@ -56,7 +63,9 @@ const getPriorityColor = (priority?: string) => {
 const formatTimeAgo = (dateString: string) => {
   const date = new Date(dateString);
   const now = new Date();
-  const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
+  const diffInHours = Math.floor(
+    (now.getTime() - date.getTime()) / (1000 * 60 * 60),
+  );
 
   if (diffInHours < 1) {
     return 'Vừa xong';
@@ -81,10 +90,7 @@ const formatPriority = (priority?: string) => {
   }
 };
 
-const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
-  open,
-  onClose,
-}) => {
+const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({ open, onClose }) => {
   const { data, loading } = useGetHotLeadsQuery({ skip: !open });
   const totalLeads = data?.getHotLeads?.length ?? 0;
 
@@ -116,9 +122,7 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
         name: 'Nguồn',
         key: 'source',
         renderCell: ({ row: { source } }) => (
-          <Badge className={getSourceColor(source)}>
-            {source}
-          </Badge>
+          <Badge className={getSourceColor(source)}>{source}</Badge>
         ),
       },
       {
@@ -172,7 +176,6 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
                   <Phone className="h-3 w-3 mr-1" />
                   Gọi ngay
                 </Link>
-
               </Button>
               <Button
                 size="sm"
@@ -190,7 +193,6 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
                   <MessageSquare className="h-3 w-3 mr-1" />
                   SMS
                 </Link>
-
               </Button>
             </div>
           );
@@ -223,9 +225,12 @@ const ModalPriorityLeads: FC<ModalPriorityLeadsProps> = ({
             <div className="flex items-start gap-3">
               <AlertTriangle className="h-5 w-5 text-yellow-600 mt-0.5" />
               <div>
-                <h4 className="font-medium text-yellow-800">Cảnh báo thời gian phản hồi</h4>
+                <h4 className="font-medium text-yellow-800">
+                  Cảnh báo thời gian phản hồi
+                </h4>
                 <p className="text-sm text-yellow-700 mt-1">
-                  Các leads này đã quá 2 giờ chưa được liên hệ. Tỷ lệ chuyển đổi sẽ giảm 50% nếu không xử lý ngay.
+                  Các leads này đã quá 2 giờ chưa được liên hệ. Tỷ lệ chuyển đổi
+                  sẽ giảm 50% nếu không xử lý ngay.
                 </p>
               </div>
             </div>

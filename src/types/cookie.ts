@@ -4,7 +4,7 @@ export type ISetCookie = {
   expiresIn?: number | Date;
 };
 
-export type ISetCookieExtend = { } & Omit<ISetCookie, 'key'>;
+export type ISetCookieExtend = {} & Omit<ISetCookie, 'key'>;
 
 export type IValueSidebarToggle = {
   handleToggle: () => void;

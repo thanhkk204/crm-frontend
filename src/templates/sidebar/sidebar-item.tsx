@@ -37,7 +37,9 @@ const SidebarItem: FC<SidebarItemProps> = ({
       'justify-center': hiddenText,
       '!pl-5': !hiddenText,
     },
-    active ? 'text-blue-500 bg-[#eff6ff] border-blue-100 hover:text-blue-500' : 'text-gray-700 hover:text-gray-900',
+    active
+      ? 'text-blue-500 bg-[#eff6ff] border-blue-100 hover:text-blue-500'
+      : 'text-gray-700 hover:text-gray-900',
     classWapper,
   );
 
@@ -55,32 +57,33 @@ const SidebarItem: FC<SidebarItemProps> = ({
               {t(title as any)}
             </span>
             {isAdvanced && (
-              <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full" title="Advanced feature" />
+              <span
+                className="inline-block w-1.5 h-1.5 bg-primary rounded-full"
+                title="Advanced feature"
+              />
             )}
           </div>
         )}
       </>
-
     );
   }, [title, isAdvanced, t, hiddenText, Icon]);
 
   return (
     <>
-      <HoverItem className={className} active={active} hover={active ? 'reset' : 'semi'}>
+      <HoverItem
+        className={className}
+        active={active}
+        hover={active ? 'reset' : 'semi'}
+      >
         {path && (
           <LinkLanguage
             href={path}
             className={cn(classNameItem, hiddenText && 'justify-center')}
           >
-
             {Content}
           </LinkLanguage>
         )}
-        {!path && (
-          <>
-            {Content}
-          </>
-        )}
+        {!path && <>{Content}</>}
       </HoverItem>
     </>
   );

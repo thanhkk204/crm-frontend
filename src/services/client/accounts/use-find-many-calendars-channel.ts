@@ -15,7 +15,7 @@ export const useFindManyCalendarsChannel = () => {
     objectNameSingular: CoreObjectNameSingular.CalendarChannel,
     filter: {
       connectedAccountId: {
-        in: accounts.map(account => (account?.node?.id)),
+        in: accounts.map(account => account?.node?.id),
       },
     },
     skip: !accounts.length,

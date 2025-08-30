@@ -1,4 +1,8 @@
-import type { ObjectMetadataItem, ObjectRecord, ObjectRecordIdentifier } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  ObjectRecord,
+  ObjectRecordIdentifier,
+} from '@/types/graphql';
 import { getAvatarType } from './get-avatar-type';
 import { getAvatarUrl } from './get-avatar-url';
 import { getLabelIdentifierFieldMetadataItem } from './get-label-identifier-field-metadata-item';

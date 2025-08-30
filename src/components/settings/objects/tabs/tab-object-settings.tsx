@@ -24,12 +24,13 @@ type TabObjectSettingProps = {
   objectMetadataItem?: ObjectMetadataItem;
 };
 
-const TabObjectSetting: FC<TabObjectSettingProps> = ({ objectMetadataItem }) => {
-  const { updateOneObjectMetadataItem, loading } = useUpdateOneObjectMetadataItem();
+const TabObjectSetting: FC<TabObjectSettingProps> = ({
+  objectMetadataItem,
+}) => {
+  const { updateOneObjectMetadataItem, loading }
+    = useUpdateOneObjectMetadataItem();
 
-  const updateObjectMetadata = async (
-    formValues: any,
-  ) => {
+  const updateObjectMetadata = async (formValues: any) => {
     const updatePayload = { ...formValues };
 
     if (!objectMetadataItem?.isCustom) {
@@ -64,7 +65,9 @@ const TabObjectSetting: FC<TabObjectSettingProps> = ({ objectMetadataItem }) => 
     onSubmit: (value) => {
       updateObjectMetadata(value);
     },
-    validationSchema: toFormikValidationSchema(settingsDataModelObjectAboutFormSchema),
+    validationSchema: toFormikValidationSchema(
+      settingsDataModelObjectAboutFormSchema,
+    ),
   });
 
   const isLabelSyncedWithName = formik?.values?.isLabelSyncedWithName;
@@ -73,7 +76,10 @@ const TabObjectSetting: FC<TabObjectSettingProps> = ({ objectMetadataItem }) => 
     if (!isDefined(labelPlural)) {
       return;
     }
-    formik.setFieldValue('namePlural', computeMetadataNameFromLabel(labelPlural));
+    formik.setFieldValue(
+      'namePlural',
+      computeMetadataNameFromLabel(labelPlural),
+    );
   };
 
   const fillLabelPlural = (labelSingular: string | undefined) => {
@@ -89,12 +95,19 @@ const TabObjectSetting: FC<TabObjectSettingProps> = ({ objectMetadataItem }) => 
     if (!isDefined(labelSingular)) {
       return;
     }
-    formik.setFieldValue('nameSingular', computeMetadataNameFromLabel(labelSingular));
+    formik.setFieldValue(
+      'nameSingular',
+      computeMetadataNameFromLabel(labelSingular),
+    );
   };
 
   return (
     <form onSubmit={formik.handleSubmit} className="space-y-5">
-      <HeadingForm title="About" description="Name in both singular (e.g., 'Invoice') and plural (e.g., 'Invoices') forms." classNameContent="space-y-5">
+      <HeadingForm
+        title="About"
+        description="Name in both singular (e.g., 'Invoice') and plural (e.g., 'Invoices') forms."
+        classNameContent="space-y-5"
+      >
         <div className="grid grid-cols-[2rem_1fr_1fr] gap-2">
           <IconsPopover
             selectedIconKey={formik?.values?.icon}
@@ -140,31 +153,59 @@ const TabObjectSetting: FC<TabObjectSettingProps> = ({ objectMetadataItem }) => 
         </div>
 
         <div className="flex justify-end items-end">
-          <Button type="submit" disabled={loading}>Save</Button>
+          <Button type="submit" disabled={loading}>
+            Save
+          </Button>
         </div>
       </HeadingForm>
 
-      <HeadingForm title="Options" description="Choose the fields that will identify your records" classNameContent="space-y-5">
+      <HeadingForm
+        title="Options"
+        description="Choose the fields that will identify your records"
+        classNameContent="space-y-5"
+      >
         <SettingsDataModelPreviewFormCard
           classNameForm="grid grid-cols-2 gap-4"
           preview={(
-            <SettingsDataModelFieldPreviewCard objectMetadataItem={objectMetadataItem}>
-              <Button variant="gray" className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 px-2">
-                <AvatarPlaceholder className="text-[#3b7010] bg-[#d6f5bc]" name={objectMetadataItem?.labelSingular?.[0]} />
+            <SettingsDataModelFieldPreviewCard
+              objectMetadataItem={objectMetadataItem}
+            >
+              <Button
+                variant="gray"
+                className="h-6 gap-1 text-sm bg-silver-gray text-333333 hover:bg-silver-gray/90 px-2"
+              >
+                <AvatarPlaceholder
+                  className="text-[#3b7010] bg-[#d6f5bc]"
+                  name={objectMetadataItem?.labelSingular?.[0]}
+                />
                 {objectMetadataItem?.labelSingular}
               </Button>
             </SettingsDataModelFieldPreviewCard>
           )}
           form={(
             <SelectorWrapper className="grid grid-cols-2 gap-5">
-              <SelectField options={[]} name="ss" label="Record label" disabled />
-              <SelectField options={[]} name="ss" label="Record image" disabled />
+              <SelectField
+                options={[]}
+                name="ss"
+                label="Record label"
+                disabled
+              />
+              <SelectField
+                options={[]}
+                name="ss"
+                label="Record image"
+                disabled
+              />
             </SelectorWrapper>
           )}
         />
       </HeadingForm>
 
-      <HeadingForm title="Danger zone" description="Deactivate object" classNameContent="space-y-5">
+      <HeadingForm
+        title="Danger zone"
+        description="Deactivate object"
+        classNameContent="space-y-5"
+      >
         <Button
           variant="outline"
           styleBtn="outline-destructive"

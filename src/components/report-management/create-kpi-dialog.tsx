@@ -5,7 +5,12 @@ import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import {
   KpiCategory,
@@ -55,18 +60,26 @@ export type KpiFormValues = {
   autoUpdate?: boolean;
 };
 
-const validationSchema = toFormikValidationSchema(z.object({
-  name: z.string().min(1, 'Tên KPI không được để trống'),
-  description: z.string().optional().or(z.literal('')),
-  type: z.nativeEnum(KpiType, { required_error: 'Loại KPI không được để trống' }),
-  category: z.nativeEnum(KpiCategory, { required_error: 'Danh mục KPI không được để trống' }),
-  subjectType: z.nativeEnum(KpiSubjectType, { required_error: 'Loại chủ thể không được để trống' }),
-  targetValue: z.number().min(0, 'Giá trị mục tiêu phải >= 0'),
-  unit: z.string().min(1, 'Đơn vị không được để trống'),
-  startDate: z.date({ required_error: 'Ngày bắt đầu không được để trống' }),
-  endDate: z.date({ required_error: 'Ngày kết thúc không được để trống' }),
-  notes: z.string().optional().or(z.literal('')),
-}));
+const validationSchema = toFormikValidationSchema(
+  z.object({
+    name: z.string().min(1, 'Tên KPI không được để trống'),
+    description: z.string().optional().or(z.literal('')),
+    type: z.nativeEnum(KpiType, {
+      required_error: 'Loại KPI không được để trống',
+    }),
+    category: z.nativeEnum(KpiCategory, {
+      required_error: 'Danh mục KPI không được để trống',
+    }),
+    subjectType: z.nativeEnum(KpiSubjectType, {
+      required_error: 'Loại chủ thể không được để trống',
+    }),
+    targetValue: z.number().min(0, 'Giá trị mục tiêu phải >= 0'),
+    unit: z.string().min(1, 'Đơn vị không được để trống'),
+    startDate: z.date({ required_error: 'Ngày bắt đầu không được để trống' }),
+    endDate: z.date({ required_error: 'Ngày kết thúc không được để trống' }),
+    notes: z.string().optional().or(z.literal('')),
+  }),
+);
 
 const CreateKpiDialog = ({
   open,
@@ -82,65 +95,140 @@ const CreateKpiDialog = ({
   const isLoading = loading || createLoading || updateLoading;
 
   // Options for select fields - Memoized for performance
-  const typeOptions = useMemo(() => [
-    { value: KpiType.REVENUE, label: KPI_TYPE_LABELS[KpiType.REVENUE] },
-    { value: KpiType.LEAD, label: KPI_TYPE_LABELS[KpiType.LEAD] },
-    { value: KpiType.OPERATING_COST, label: KPI_TYPE_LABELS[KpiType.OPERATING_COST] },
-    { value: KpiType.CONVERSION_RATE, label: KPI_TYPE_LABELS[KpiType.CONVERSION_RATE] },
-  ], []);
+  const typeOptions = useMemo(
+    () => [
+      { value: KpiType.REVENUE, label: KPI_TYPE_LABELS[KpiType.REVENUE] },
+      { value: KpiType.LEAD, label: KPI_TYPE_LABELS[KpiType.LEAD] },
+      {
+        value: KpiType.OPERATING_COST,
+        label: KPI_TYPE_LABELS[KpiType.OPERATING_COST],
+      },
+      {
+        value: KpiType.CONVERSION_RATE,
+        label: KPI_TYPE_LABELS[KpiType.CONVERSION_RATE],
+      },
+    ],
+    [],
+  );
 
-  const categoryOptions = useMemo(() => [
-    { value: KpiCategory.SALES, label: KPI_CATEGORY_LABELS[KpiCategory.SALES] },
-    { value: KpiCategory.MARKETING, label: KPI_CATEGORY_LABELS[KpiCategory.MARKETING] },
-    { value: KpiCategory.FINANCE, label: KPI_CATEGORY_LABELS[KpiCategory.FINANCE] },
-    { value: KpiCategory.OPERATIONS, label: KPI_CATEGORY_LABELS[KpiCategory.OPERATIONS] },
-  ], []);
+  const categoryOptions = useMemo(
+    () => [
+      {
+        value: KpiCategory.SALES,
+        label: KPI_CATEGORY_LABELS[KpiCategory.SALES],
+      },
+      {
+        value: KpiCategory.MARKETING,
+        label: KPI_CATEGORY_LABELS[KpiCategory.MARKETING],
+      },
+      {
+        value: KpiCategory.FINANCE,
+        label: KPI_CATEGORY_LABELS[KpiCategory.FINANCE],
+      },
+      {
+        value: KpiCategory.OPERATIONS,
+        label: KPI_CATEGORY_LABELS[KpiCategory.OPERATIONS],
+      },
+    ],
+    [],
+  );
 
-  const subjectTypeOptions = useMemo(() => [
-    { value: KpiSubjectType.EMPLOYEE, label: KPI_SUBJECT_TYPE_LABELS_ALT[KpiSubjectType.EMPLOYEE] },
-    { value: KpiSubjectType.DEPARTMENT, label: KPI_SUBJECT_TYPE_LABELS_ALT[KpiSubjectType.DEPARTMENT] },
-    { value: KpiSubjectType.TEAM, label: KPI_SUBJECT_TYPE_LABELS_ALT[KpiSubjectType.TEAM] },
-  ], []);
+  const subjectTypeOptions = useMemo(
+    () => [
+      {
+        value: KpiSubjectType.EMPLOYEE,
+        label: KPI_SUBJECT_TYPE_LABELS_ALT[KpiSubjectType.EMPLOYEE],
+      },
+      {
+        value: KpiSubjectType.DEPARTMENT,
+        label: KPI_SUBJECT_TYPE_LABELS_ALT[KpiSubjectType.DEPARTMENT],
+      },
+      {
+        value: KpiSubjectType.TEAM,
+        label: KPI_SUBJECT_TYPE_LABELS_ALT[KpiSubjectType.TEAM],
+      },
+    ],
+    [],
+  );
 
-  const priorityOptions = useMemo(() => [
-    { value: KpiPriority.LOW, label: KPI_PRIORITY_LABELS_ALT[KpiPriority.LOW] },
-    { value: KpiPriority.MEDIUM, label: KPI_PRIORITY_LABELS_ALT[KpiPriority.MEDIUM] },
-    { value: KpiPriority.HIGH, label: KPI_PRIORITY_LABELS_ALT[KpiPriority.HIGH] },
-    { value: KpiPriority.CRITICAL, label: KPI_PRIORITY_LABELS_ALT[KpiPriority.CRITICAL] },
-  ], []);
+  const priorityOptions = useMemo(
+    () => [
+      {
+        value: KpiPriority.LOW,
+        label: KPI_PRIORITY_LABELS_ALT[KpiPriority.LOW],
+      },
+      {
+        value: KpiPriority.MEDIUM,
+        label: KPI_PRIORITY_LABELS_ALT[KpiPriority.MEDIUM],
+      },
+      {
+        value: KpiPriority.HIGH,
+        label: KPI_PRIORITY_LABELS_ALT[KpiPriority.HIGH],
+      },
+      {
+        value: KpiPriority.CRITICAL,
+        label: KPI_PRIORITY_LABELS_ALT[KpiPriority.CRITICAL],
+      },
+    ],
+    [],
+  );
 
-  const statusOptions = useMemo(() => [
-    { value: KpiStatusEnum.DRAFT, label: KPI_STATUS_LABELS[KpiStatusEnum.DRAFT] },
-    { value: KpiStatusEnum.ACTIVE, label: KPI_STATUS_LABELS[KpiStatusEnum.ACTIVE] },
-    { value: KpiStatusEnum.COMPLETED, label: KPI_STATUS_LABELS[KpiStatusEnum.COMPLETED] },
-    { value: KpiStatusEnum.CANCELLED, label: KPI_STATUS_LABELS[KpiStatusEnum.CANCELLED] },
-  ], []);
+  const statusOptions = useMemo(
+    () => [
+      {
+        value: KpiStatusEnum.DRAFT,
+        label: KPI_STATUS_LABELS[KpiStatusEnum.DRAFT],
+      },
+      {
+        value: KpiStatusEnum.ACTIVE,
+        label: KPI_STATUS_LABELS[KpiStatusEnum.ACTIVE],
+      },
+      {
+        value: KpiStatusEnum.COMPLETED,
+        label: KPI_STATUS_LABELS[KpiStatusEnum.COMPLETED],
+      },
+      {
+        value: KpiStatusEnum.CANCELLED,
+        label: KPI_STATUS_LABELS[KpiStatusEnum.CANCELLED],
+      },
+    ],
+    [],
+  );
 
   // Function to get initial values based on KPI data
-  const getInitialValues = useCallback((kpiData?: any): KpiFormValues => ({
-    name: kpiData?.name || '',
-    description: kpiData?.description || '',
-    type: kpiData?.type || '',
-    category: kpiData?.category || '',
-    subjectType: kpiData?.subjectType || '',
-    priority: kpiData?.priority || KpiPriority.MEDIUM,
-    status: kpiData?.status || KpiStatusEnum.DRAFT,
-    targetValue: kpiData?.targetValue || 0,
-    unit: kpiData?.unit || '',
-    startDate: kpiData?.startDate ? new Date(kpiData.startDate) : null,
-    endDate: kpiData?.endDate ? new Date(kpiData.endDate) : null,
-    notes: kpiData?.notes || '',
-    autoUpdate: kpiData?.autoUpdate || false,
-  }), []);
+  const getInitialValues = useCallback(
+    (kpiData?: any): KpiFormValues => ({
+      name: kpiData?.name || '',
+      description: kpiData?.description || '',
+      type: kpiData?.type || '',
+      category: kpiData?.category || '',
+      subjectType: kpiData?.subjectType || '',
+      priority: kpiData?.priority || KpiPriority.MEDIUM,
+      status: kpiData?.status || KpiStatusEnum.DRAFT,
+      targetValue: kpiData?.targetValue || 0,
+      unit: kpiData?.unit || '',
+      startDate: kpiData?.startDate ? new Date(kpiData.startDate) : null,
+      endDate: kpiData?.endDate ? new Date(kpiData.endDate) : null,
+      notes: kpiData?.notes || '',
+      autoUpdate: kpiData?.autoUpdate || false,
+    }),
+    [],
+  );
 
-  const handleClose = useCallback((formikInstance: typeof formik) => {
-    formikInstance.resetForm();
-    onOpenChange(false);
-  }, [onOpenChange]);
+  const handleClose = useCallback(
+    (formikInstance: typeof formik) => {
+      formikInstance.resetForm();
+      onOpenChange(false);
+    },
+    [onOpenChange],
+  );
 
-  const handleCancel = useCallback((formikInstance: typeof formik) => {
-    handleClose(formikInstance);
-  }, [handleClose]);
+  const handleCancel = useCallback(
+    (formikInstance: typeof formik) => {
+      handleClose(formikInstance);
+    },
+    [handleClose],
+  );
 
   const formik = useFormik<KpiFormValues>({
     initialValues: getInitialValues(kpi),
@@ -219,7 +307,11 @@ const CreateKpiDialog = ({
           }
         } catch (error) {
           console.error('Error with KPI:', error);
-          toast.error(mode === 'edit' ? 'Không thể cập nhật KPI. Vui lòng thử lại.' : 'Không thể tạo KPI. Vui lòng thử lại.');
+          toast.error(
+            mode === 'edit'
+              ? 'Không thể cập nhật KPI. Vui lòng thử lại.'
+              : 'Không thể tạo KPI. Vui lòng thử lại.',
+          );
         }
       }
     },
@@ -246,7 +338,11 @@ const CreateKpiDialog = ({
           </div>
         </DialogHeader>
 
-        <form key={formKey} onSubmit={formik.handleSubmit} className="space-y-5 mt-6">
+        <form
+          key={formKey}
+          onSubmit={formik.handleSubmit}
+          className="space-y-5 mt-6"
+        >
           {/* Row 1: Tên KPI */}
           <div className="space-y-2">
             <Label htmlFor="name" className="text-sm font-medium">
@@ -388,7 +484,9 @@ const CreateKpiDialog = ({
                 hiddenTime
               />
               {formik.errors.startDate && (
-                <p className="text-xs text-red-500 mt-1">{formik.errors.startDate}</p>
+                <p className="text-xs text-red-500 mt-1">
+                  {formik.errors.startDate}
+                </p>
               )}
             </div>
             <div className="space-y-2">
@@ -403,7 +501,9 @@ const CreateKpiDialog = ({
                 hiddenTime
               />
               {formik.errors.endDate && (
-                <p className="text-xs text-red-500 mt-1">{formik.errors.endDate}</p>
+                <p className="text-xs text-red-500 mt-1">
+                  {formik.errors.endDate}
+                </p>
               )}
             </div>
           </div>
@@ -438,8 +538,12 @@ const CreateKpiDialog = ({
               className="bg-blue-600 hover:bg-blue-700 px-6"
             >
               {isLoading
-                ? (mode === 'edit' ? 'Đang cập nhật...' : 'Đang tạo...')
-                : (mode === 'edit' ? 'Cập nhật KPI' : 'Tạo KPI')}
+                ? mode === 'edit'
+                  ? 'Đang cập nhật...'
+                  : 'Đang tạo...'
+                : mode === 'edit'
+                  ? 'Cập nhật KPI'
+                  : 'Tạo KPI'}
             </Button>
           </div>
         </form>

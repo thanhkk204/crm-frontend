@@ -15,7 +15,7 @@ export const useFindManyMessageChannel = () => {
     objectNameSingular: CoreObjectNameSingular.MessageChannel,
     filter: {
       connectedAccountId: {
-        in: accounts.map(account => (account?.node?.id)),
+        in: accounts.map(account => account?.node?.id),
       },
     },
     skip: !accounts.length,

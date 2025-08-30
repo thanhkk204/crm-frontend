@@ -40,7 +40,13 @@ type IconsPopoverProps = {
   className?: string;
 } & VariantProps<typeof iconPopoverVariants>;
 
-const IconsPopover: FC<IconsPopoverProps> = ({ size, selectedIconKey, onChange, disabled, className }) => {
+const IconsPopover: FC<IconsPopoverProps> = ({
+  size,
+  selectedIconKey,
+  onChange,
+  disabled,
+  className,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchString, setSearchString] = useState('');
 
@@ -62,7 +68,10 @@ const IconsPopover: FC<IconsPopoverProps> = ({ size, selectedIconKey, onChange, 
       if (iconKey === searchString || iconLabel === searchString) {
         return 100;
       }
-      if (iconKey.startsWith(searchLower) || iconLabel.startsWith(searchLower)) {
+      if (
+        iconKey.startsWith(searchLower)
+        || iconLabel.startsWith(searchLower)
+      ) {
         return 75;
       }
       if (iconKey.includes(searchLower) || iconLabel.includes(searchLower)) {
@@ -94,16 +103,24 @@ const IconsPopover: FC<IconsPopoverProps> = ({ size, selectedIconKey, onChange, 
       : filteredAndSortedIconKeys.slice(0, 25);
   }, [searchString, selectedIconKey]);
 
-  const handleChange = useCallback((iconKey: string) => {
-    onChange?.(iconKey);
-    setIsOpen(false);
-  }, [onChange]);
+  const handleChange = useCallback(
+    (iconKey: string) => {
+      onChange?.(iconKey);
+      setIsOpen(false);
+    },
+    [onChange],
+  );
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger disabled={disabled} asChild>
         <div>
-          <SelectorWrapperIcon className={cn(iconPopoverVariants({ size, className }), disabled ? 'cursor-default' : 'cursor-pointer hover:bg-0000000a')}>
+          <SelectorWrapperIcon
+            className={cn(
+              iconPopoverVariants({ size, className }),
+              disabled ? 'cursor-default' : 'cursor-pointer hover:bg-0000000a',
+            )}
+          >
             <IconMapping icon={selectedIconKey as any} size={16}>
               <IconApps size={16} />
             </IconMapping>
@@ -127,7 +144,12 @@ const IconsPopover: FC<IconsPopoverProps> = ({ size, selectedIconKey, onChange, 
               return (
                 <HoverItem
                   key={iconKey}
-                  className={cn('w-fit rounded flex-shrink-0', active ? 'bg-00000014 hover:bg-00000014 text-charcoal-blue' : 'text-666666')}
+                  className={cn(
+                    'w-fit rounded flex-shrink-0',
+                    active
+                      ? 'bg-00000014 hover:bg-00000014 text-charcoal-blue'
+                      : 'text-666666',
+                  )}
                   onClick={() => handleChange?.(iconKey)}
                 >
                   <IconMapping icon={iconKey as any} size={16} />

@@ -7,8 +7,19 @@ import { SelectScrollKnowledgeAccessLevel } from '@/components/selects-scroll/se
 import { SelectScrollKnowledgeDepartment } from '@/components/selects-scroll/select-scroll-knowledge-department';
 import { SelectScrollKnowledgeTags } from '@/components/selects-scroll/select-scroll-knowledge-tags';
 import { SelectScrollKnowledgeType } from '@/components/selects-scroll/select-scroll-knowledge-type';
-import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { useCreateKnowledgeBaseMutation, useGetKnowledgeBaseByIdDetailedQuery, useUpdateKnowledgeBaseMutation } from '@/generated/graphql';
+import {
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
+import {
+  useCreateKnowledgeBaseMutation,
+  useGetKnowledgeBaseByIdDetailedQuery,
+  useUpdateKnowledgeBaseMutation,
+} from '@/generated/graphql';
 import { chatbotKnowledgeSchema } from '@/validations/chatbot-knowledge-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
@@ -20,13 +31,23 @@ type ModalConfigKnowledgeProps = {
   knowledId?: string;
 } & IModalDefaultProps;
 
-const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, onReload, knowledId }) => {
+const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({
+  open,
+  onClose,
+  onReload,
+  knowledId,
+}) => {
   const formId = useId();
-  const { data, loading } = useGetKnowledgeBaseByIdDetailedQuery({ skip: !knowledId, variables: {
-    id: knowledId,
-  } });
-  const [createKnowledgeBase, { loading: loadingCreate }] = useCreateKnowledgeBaseMutation();
-  const [updateKnowledgeBase, { loading: loadingUpdate }] = useUpdateKnowledgeBaseMutation();
+  const { data, loading } = useGetKnowledgeBaseByIdDetailedQuery({
+    skip: !knowledId,
+    variables: {
+      id: knowledId,
+    },
+  });
+  const [createKnowledgeBase, { loading: loadingCreate }]
+    = useCreateKnowledgeBaseMutation();
+  const [updateKnowledgeBase, { loading: loadingUpdate }]
+    = useUpdateKnowledgeBaseMutation();
   const isLoading = loadingCreate || loadingUpdate;
 
   const formik = useFormik<KnowledgeBaseCreateInput>({
@@ -65,7 +86,7 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
   const handleClose = useCallback(() => {
     formik?.resetForm();
     onClose?.();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose]);
 
   useEffect(() => {
@@ -81,7 +102,7 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
         department: currentKnowledgeBase?.department,
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, open]);
 
   return (
@@ -91,7 +112,6 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
           <DialogTitle>
             {knowledId ? 'Chỉnh sửa' : 'Thêm mới'}
             {' '}
-
             kho kiến thức
           </DialogTitle>
         </DialogHeader>
@@ -110,10 +130,7 @@ const ModalConfigKnowledge: FC<ModalConfigKnowledgeProps> = ({ open, onClose, on
               required
             />
 
-            <SelectScrollKnowledgeType
-              formik={formik}
-              required
-            />
+            <SelectScrollKnowledgeType formik={formik} required />
 
             <SelectScrollKnowledgeDepartment formik={formik} required />
 

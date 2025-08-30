@@ -22,7 +22,15 @@ type KanbanSalesActivitiesProps = {
   onChecked?: () => void;
 };
 
-const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFields, objectMetadataItem, isCursor, containerId, isChecked, onChecked }) => {
+const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({
+  item,
+  visibleFields,
+  objectMetadataItem,
+  isCursor,
+  containerId,
+  isChecked,
+  onChecked,
+}) => {
   const {
     isDragging,
     attributes,
@@ -30,18 +38,27 @@ const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFi
     setNodeRef,
     transform,
     transition,
-  } = useSortable({ id: item?.id ?? '', data: { item, type: 'Item', containerId } });
+  } = useSortable({
+    id: item?.id ?? '',
+    data: { item, type: 'Item', containerId },
+  });
 
   const { fieldLabel, fields } = useMemo(() => {
-    return (visibleFields ?? [])?.reduce((total, current) => {
-      const isLabelIdentifier = current?.isLabelIdentifier;
-      if (isLabelIdentifier) {
-        total.fieldLabel = current;
-      } else {
-        total.fields.push(current);
-      }
-      return total;
-    }, { fields: [] } as { fieldLabel?: FieldMetadataItem; fields: FieldMetadataItem[] });
+    return (visibleFields ?? [])?.reduce(
+      (total, current) => {
+        const isLabelIdentifier = current?.isLabelIdentifier;
+        if (isLabelIdentifier) {
+          total.fieldLabel = current;
+        } else {
+          total.fields.push(current);
+        }
+        return total;
+      },
+      { fields: [] } as {
+        fieldLabel?: FieldMetadataItem;
+        fields: FieldMetadataItem[];
+      },
+    );
   }, [visibleFields]);
   const label = item?.[fieldLabel?.name ?? ''];
 
@@ -56,10 +73,7 @@ const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFi
     <div
       ref={setNodeRef}
       style={style as CSSProperties}
-      className={cn(
-        'kanban-item',
-        isDragging && 'is-dragging',
-      )}
+      className={cn('kanban-item', isDragging && 'is-dragging')}
       {...attributes}
       {...listeners}
     >
@@ -79,7 +93,11 @@ const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFi
             limit={1}
           />
           <CheckboxField
-            className={cn('transition-opacity duration-200', !isChecked && 'group-hover:opacity-100 group-hover:visible opacity-0 invisible')}
+            className={cn(
+              'transition-opacity duration-200',
+              !isChecked
+              && 'group-hover:opacity-100 group-hover:visible opacity-0 invisible',
+            )}
             checked={isChecked}
             onClick={() => {
               onChecked?.();
@@ -91,15 +109,17 @@ const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFi
           {(fields ?? [])?.map((field) => {
             return (
               <div className="flex items-center gap-3" key={field?.id}>
-                <IconMapping className="text-gray-400 flex-shrink-0" icon={field?.icon as any} size={16} />
+                <IconMapping
+                  className="text-gray-400 flex-shrink-0"
+                  icon={field?.icon as any}
+                  size={16}
+                />
                 <FieldDisplay
                   field={field}
                   data={item}
                   nameSingular={objectMetadataItem?.nameSingular ?? ''}
                   emptyValue={(
-                    <TextDescription
-                      className="text-gray-300"
-                    >
+                    <TextDescription className="text-gray-300">
                       {field?.label}
                     </TextDescription>
                   )}
@@ -108,11 +128,9 @@ const KanbanSalesActivities: FC<KanbanSalesActivitiesProps> = ({ item, visibleFi
               </div>
             );
           })}
-
         </div>
       </Card>
     </div>
-
   );
 };
 

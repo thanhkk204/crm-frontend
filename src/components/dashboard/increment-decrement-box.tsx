@@ -8,18 +8,28 @@ export type IncrementDecrementBoxProps = {
   type?: 'increase' | 'reduce';
 };
 
-const IncrementDecrementBox: FC<IncrementDecrementBoxProps> = ({ content, type }) => {
+const IncrementDecrementBox: FC<IncrementDecrementBoxProps> = ({
+  content,
+  type,
+}) => {
   return (
     <>
       {type !== undefined && (
         <Tooltip content={content} disabled={!content}>
-          <div className={cn('size-5 text-base text-white flex items-center justify-center rounded-full', type === 'reduce' ? '[&>*]:-rotate-180 bg-red-500' : 'bg-green-500', !!content && 'cursor-pointer')}>
+          <div
+            className={cn(
+              'size-5 text-base text-white flex items-center justify-center rounded-full',
+              type === 'reduce'
+                ? '[&>*]:-rotate-180 bg-red-500'
+                : 'bg-green-500',
+              !!content && 'cursor-pointer',
+            )}
+          >
             <ArrowUp size={18} />
           </div>
         </Tooltip>
       )}
     </>
-
   );
 };
 

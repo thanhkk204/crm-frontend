@@ -5,10 +5,7 @@ export const useFilteredObjectMetadataItems = () => {
   const { objectItems } = useObjectItemsProvider();
 
   const activeNonSystemObjectMetadataItems = useMemo(
-    () =>
-      objectItems.filter(
-        ({ isActive, isSystem }) => isActive && !isSystem,
-      ),
+    () => objectItems.filter(({ isActive, isSystem }) => isActive && !isSystem),
     [objectItems],
   );
 
@@ -17,8 +14,8 @@ export const useFilteredObjectMetadataItems = () => {
     [objectItems],
   );
 
-  const alphaSortedActiveNonSystemObjectMetadataItems = activeObjectMetadataItems.sort(
-    (a, b) => {
+  const alphaSortedActiveNonSystemObjectMetadataItems
+    = activeObjectMetadataItems.sort((a, b) => {
       if (a.nameSingular < b.nameSingular) {
         return -1;
       }
@@ -26,8 +23,7 @@ export const useFilteredObjectMetadataItems = () => {
         return 1;
       }
       return 0;
-    },
-  );
+    });
 
   const inactiveNonSystemObjectMetadataItems = objectItems.filter(
     ({ isActive, isSystem }) => !isActive && !isSystem,
@@ -40,9 +36,7 @@ export const useFilteredObjectMetadataItems = () => {
     );
 
   const findObjectMetadataItemById = (id: string) =>
-    objectItems.find(
-      objectMetadataItem => objectMetadataItem.id === id,
-    );
+    objectItems.find(objectMetadataItem => objectMetadataItem.id === id);
 
   const findObjectMetadataItemByNamePlural = (namePlural: string) =>
     objectItems.find(

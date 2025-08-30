@@ -2,7 +2,9 @@ import type { IFieldDisplay } from '@/types/fields';
 import type { FC } from 'react';
 import { MultiSelectDisplay } from '../display/multi-select-display';
 
-export const MultiSelectFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
+export const MultiSelectFieldDisplay: FC<IFieldDisplay> = ({
+  fieldDefinition,
+}) => {
   const defaultValue = fieldDefinition?.defaultValue;
   const metadata = fieldDefinition?.metadata;
 

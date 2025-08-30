@@ -7,34 +7,42 @@ import ModalTeam from '@/components/modal/teams/modal-team';
 import { Button } from '@/components/shadcn-ui/button';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteTeamMutation, useFindManyTeamQuery } from '@/generated/graphql';
+import {
+  useDeleteTeamMutation,
+  useFindManyTeamQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { IconPlus } from '@tabler/icons-react';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
 const CompanyTeam = () => {
-  const { handleForm, isOpen, onClose, values } = useInitModal<Team | undefined>(undefined);
+  const { handleForm, isOpen, onClose, values } = useInitModal<
+    Team | undefined
+  >(undefined);
   const { data, refetch, loading } = useFindManyTeamQuery();
   const { showConfirmModal } = useConfirmModal();
   const [deleteOneTeam] = useDeleteTeamMutation();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit: (stop) => {
-        deleteOneTeam({
-          variables: {
-            deleteTeamId: id,
-          },
-          onCompleted: () => {
-            refetch();
-            stop();
-            toast.success('Xóa team thành công');
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, deleteOneTeam, refetch]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit: (stop) => {
+          deleteOneTeam({
+            variables: {
+              deleteTeamId: id,
+            },
+            onCompleted: () => {
+              refetch();
+              stop();
+              toast.success('Xóa team thành công');
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, deleteOneTeam, refetch],
+  );
 
   return (
     <>

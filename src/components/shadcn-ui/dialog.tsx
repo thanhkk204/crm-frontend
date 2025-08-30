@@ -25,7 +25,15 @@ type NonModalDialogProps = {
   disabled?: boolean;
 } & React.ComponentPropsWithoutRef<typeof DialogPrimitive.Root>;
 
-const NonModalDialog = ({ children, defaultOpen, onOpenChange, open, hiddenOverlay, disabled, ...props }: NonModalDialogProps) => {
+const NonModalDialog = ({
+  children,
+  defaultOpen,
+  onOpenChange,
+  open,
+  hiddenOverlay,
+  disabled,
+  ...props
+}: NonModalDialogProps) => {
   const newOpen = open ?? !!defaultOpen;
   return (
     <DialogPrimitive.Root
@@ -52,7 +60,15 @@ const NonModalDialog = ({ children, defaultOpen, onOpenChange, open, hiddenOverl
 };
 NonModalDialog.displayName = 'NonModalDialog';
 
-const DialogOverlay = ({ ref, className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Overlay> | null> }) => (
+const DialogOverlay = ({
+  ref,
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof DialogPrimitive.Overlay
+  > | null>;
+}) => (
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
@@ -91,9 +107,22 @@ const dialogContentVariants = cva(
 type DialogContentProps = {
   isLoading?: boolean;
   hiddentClose?: boolean;
-} & React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & VariantProps<typeof dialogContentVariants>;
+} & React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> &
+VariantProps<typeof dialogContentVariants>;
 
-const DialogContent = ({ ref, className, children, isLoading, size, hiddentClose, ...props }: DialogContentProps & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Content> | null> }) => {
+const DialogContent = ({
+  ref,
+  className,
+  children,
+  isLoading,
+  size,
+  hiddentClose,
+  ...props
+}: DialogContentProps & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof DialogPrimitive.Content
+  > | null>;
+}) => {
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -143,7 +172,12 @@ type DialogBodyProps = {
   onScrollCapture?: React.UIEventHandler<HTMLDivElement>;
 } & React.PropsWithChildren;
 
-const DialogBody = ({ ref, children, className, ...props }: DialogBodyProps & { ref?: React.RefObject<HTMLDivElement | null> }) => {
+const DialogBody = ({
+  ref,
+  children,
+  className,
+  ...props
+}: DialogBodyProps & { ref?: React.RefObject<HTMLDivElement | null> }) => {
   return (
     <ScrollArea
       ref={ref}
@@ -188,7 +222,15 @@ const DialogFooter = ({
 );
 DialogFooter.displayName = 'DialogFooter';
 
-const DialogTitle = ({ ref, className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title> & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Title> | null> }) => (
+const DialogTitle = ({
+  ref,
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title> & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof DialogPrimitive.Title
+  > | null>;
+}) => (
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
@@ -200,7 +242,15 @@ const DialogTitle = ({ ref, className, ...props }: React.ComponentPropsWithoutRe
 );
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
-const DialogDescription = ({ ref, className, ...props }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description> & { ref?: React.RefObject<React.ComponentRef<typeof DialogPrimitive.Description> | null> }) => (
+const DialogDescription = ({
+  ref,
+  className,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description> & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof DialogPrimitive.Description
+  > | null>;
+}) => (
   <DialogPrimitive.Description
     ref={ref}
     className={cn('text-sm text-muted-foreground', className)}
@@ -250,15 +300,13 @@ const DialogControl = ({
           form={formId}
           className="button-blue"
         >
-          {t(isUpdateText ? 'form_action.update' : 'form_action.agree' as any)}
+          {t(
+            isUpdateText ? 'form_action.update' : ('form_action.agree' as any),
+          )}
         </Button>
       )}
       {onlySave && (
-        <Button
-          disabled={disabled}
-          color="primary"
-          onClick={handleClose}
-        >
+        <Button disabled={disabled} color="primary" onClick={handleClose}>
           {t('form_action.save' as any)}
         </Button>
       )}

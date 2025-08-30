@@ -33,8 +33,8 @@ export default function Calendar() {
   const { state, dispatch } = useCalendar();
   const calendarRef = useRef<FullCalendar>(null);
 
-  const filteredEvents = state.events.filter(event =>
-    state.quickFilters[event.type],
+  const filteredEvents = state.events.filter(
+    event => state.quickFilters[event.type],
   );
 
   const handleDateSelect = (selectInfo: any) => {
@@ -153,7 +153,12 @@ export default function Calendar() {
         <div className="w-full h-full bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
           <FullCalendar
             ref={calendarRef}
-            plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin]}
+            plugins={[
+              dayGridPlugin,
+              timeGridPlugin,
+              interactionPlugin,
+              listPlugin,
+            ]}
             initialView="dayGridMonth"
             headerToolbar={false}
             height="100%"

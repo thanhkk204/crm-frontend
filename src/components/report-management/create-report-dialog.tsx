@@ -1,13 +1,30 @@
-/* eslint-disable style/indent */
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
-import { DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
-import { BarChart3, DollarSign, MessageSquare, Target, Users, Zap } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
+import {
+  BarChart3,
+  DollarSign,
+  MessageSquare,
+  Target,
+  Users,
+  Zap,
+} from 'lucide-react';
 import { useState } from 'react';
 
 type CreateReportDialogProps = {
@@ -67,7 +84,10 @@ const reportTypes = [
   },
 ];
 
-export default function CreateReportDialog({ open, onOpenChange }: CreateReportDialogProps) {
+export default function CreateReportDialog({
+  open,
+  onOpenChange,
+}: CreateReportDialogProps) {
   const [selectedType, setSelectedType] = useState('comparison');
   const [reportName, setReportName] = useState('');
   const [reportDescription, setReportDescription] = useState('');
@@ -111,7 +131,9 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Report Type Selection */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium text-gray-700">Loại báo cáo</Label>
+            <Label className="text-sm font-medium text-gray-700">
+              Loại báo cáo
+            </Label>
             <div className="grid grid-cols-2 gap-3">
               {reportTypes.map((type) => {
                 const isSelected = selectedType === type.id;
@@ -120,10 +142,11 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
                     key={type.id}
                     role="button"
                     tabIndex={0}
-                    className={`relative p-4 rounded-lg border-2 cursor-pointer transition-all group ${isSelected
-                      ? `${type.borderColor} ${type.bgColor} ring-2 ring-blue-500 ring-opacity-20`
-                      : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50'
-                      }`}
+                    className={`relative p-4 rounded-lg border-2 cursor-pointer transition-all group ${
+                      isSelected
+                        ? `${type.borderColor} ${type.bgColor} ring-2 ring-blue-500 ring-opacity-20`
+                        : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50'
+                    }`}
                     onClick={() => setSelectedType(type.id)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -133,20 +156,26 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
                     }}
                   >
                     <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded-lg transition-all ${isSelected
-                        ? type.bgColor
-                        : 'bg-gray-50 group-hover:bg-gray-100'
+                      <div
+                        className={`p-2 rounded-lg transition-all ${
+                          isSelected
+                            ? type.bgColor
+                            : 'bg-gray-50 group-hover:bg-gray-100'
                         }`}
                       >
-                        <type.icon className={`w-5 h-5 transition-all ${isSelected
-                          ? type.iconColor
-                          : 'text-gray-500 group-hover:text-gray-700'
+                        <type.icon
+                          className={`w-5 h-5 transition-all ${
+                            isSelected
+                              ? type.iconColor
+                              : 'text-gray-500 group-hover:text-gray-700'
                           }`}
                         />
                       </div>
-                      <span className={`font-medium transition-all ${isSelected
-                        ? 'text-gray-900'
-                        : 'text-gray-700 group-hover:text-gray-900'
+                      <span
+                        className={`font-medium transition-all ${
+                          isSelected
+                            ? 'text-gray-900'
+                            : 'text-gray-700 group-hover:text-gray-900'
                         }`}
                       >
                         {type.label}
@@ -161,7 +190,10 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
           {/* Report Name */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="reportName" className="text-sm font-medium text-gray-700">
+              <Label
+                htmlFor="reportName"
+                className="text-sm font-medium text-gray-700"
+              >
                 Tên báo cáo
               </Label>
               <Input
@@ -175,7 +207,10 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
 
             {/* Report Description */}
             <div className="space-y-2">
-              <Label htmlFor="reportDescription" className="text-sm font-medium text-gray-700">
+              <Label
+                htmlFor="reportDescription"
+                className="text-sm font-medium text-gray-700"
+              >
                 Mô tả
               </Label>
               <Input
@@ -190,7 +225,9 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
 
           {/* Date Range */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium text-gray-700">Khoảng thời gian</Label>
+            <Label className="text-sm font-medium text-gray-700">
+              Khoảng thời gian
+            </Label>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="startDate" className="text-xs text-gray-600">
@@ -224,7 +261,10 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
             <Label className="text-sm font-medium text-gray-700">Bộ lọc</Label>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="productFilter" className="text-xs text-gray-600">
+                <Label
+                  htmlFor="productFilter"
+                  className="text-xs text-gray-600"
+                >
                   Sản phẩm
                 </Label>
                 <Select value={productFilter} onValueChange={setProductFilter}>
@@ -239,10 +279,16 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="employeeFilter" className="text-xs text-gray-600">
+                <Label
+                  htmlFor="employeeFilter"
+                  className="text-xs text-gray-600"
+                >
                   Nhân viên
                 </Label>
-                <Select value={employeeFilter} onValueChange={setEmployeeFilter}>
+                <Select
+                  value={employeeFilter}
+                  onValueChange={setEmployeeFilter}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Tất cả nhân viên" />
                   </SelectTrigger>
@@ -262,14 +308,21 @@ export default function CreateReportDialog({ open, onOpenChange }: CreateReportD
               <Checkbox
                 id="autoSchedule"
                 checked={autoSchedule}
-                onCheckedChange={checked => setAutoSchedule(checked as boolean)}
+                onCheckedChange={checked =>
+                  setAutoSchedule(checked as boolean)}
               />
-              <Label htmlFor="autoSchedule" className="text-sm font-medium text-gray-700">
+              <Label
+                htmlFor="autoSchedule"
+                className="text-sm font-medium text-gray-700"
+              >
                 Lập lịch tự động
               </Label>
             </div>
             {autoSchedule && (
-              <Select value={scheduleFrequency} onValueChange={setScheduleFrequency}>
+              <Select
+                value={scheduleFrequency}
+                onValueChange={setScheduleFrequency}
+              >
                 <SelectTrigger className="w-48">
                   <SelectValue />
                 </SelectTrigger>

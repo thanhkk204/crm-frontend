@@ -8,7 +8,7 @@ export const metadata = {
 const ForgotPasswordPage = () => {
   // Instead of wrapping params in Promise.resolve,
   // adjust the component to match the expected props type
-  return (<ForgotPasswordForm />);
+  return <ForgotPasswordForm />;
 };
 
 export default ForgotPasswordPage;

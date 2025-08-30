@@ -7,9 +7,20 @@ import ButtonCustom from '@/components/core-ui/button-custom';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Textarea } from '@/components/shadcn-ui/textarea';
-import { optionSourceLead, optionsStatusLead, optionsTagsLead } from '@/configs/options/lead';
+import {
+  optionSourceLead,
+  optionsStatusLead,
+  optionsTagsLead,
+} from '@/configs/options/lead';
 import { formatDate } from '@/utils/date/date';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { IconUser } from '@tabler/icons-react';
@@ -30,10 +41,34 @@ const ModalLeadDetail: FC<ModalLeadDetailProps> = ({
   const [newNote, setNewNote] = useState('');
   const [isAddingNote, setIsAddingNote] = useState(false);
   const assignee = lead?.assignee ? joinFullName(lead?.assignee) : '-';
-  const productName = useMemo(() => (lead?.productLeads?.edges ?? [])?.map(node => node?.node?.product?.name ?? '')?.join(', '), [lead]);
-  const scoureName = useMemo(() => optionSourceLead?.find(source => (lead?.source as any) === source?.value)?.label ?? '-', [lead]);
-  const tagsName = useMemo(() => (lead?.tags ?? [])?.map(tag => optionsTagsLead?.find(item => item?.value === tag)?.label ?? '-')?.join(', '), [lead]);
-  const currentStatus = useMemo(() => optionsStatusLead?.find(item => item?.value === lead?.status), [lead]);
+  const productName = useMemo(
+    () =>
+      (lead?.productLeads?.edges ?? [])
+        ?.map(node => node?.node?.product?.name ?? '')
+        ?.join(', '),
+    [lead],
+  );
+  const scoureName = useMemo(
+    () =>
+      optionSourceLead?.find(
+        source => (lead?.source as any) === source?.value,
+      )?.label ?? '-',
+    [lead],
+  );
+  const tagsName = useMemo(
+    () =>
+      (lead?.tags ?? [])
+        ?.map(
+          tag =>
+            optionsTagsLead?.find(item => item?.value === tag)?.label ?? '-',
+        )
+        ?.join(', '),
+    [lead],
+  );
+  const currentStatus = useMemo(
+    () => optionsStatusLead?.find(item => item?.value === lead?.status),
+    [lead],
+  );
 
   const handleClose = () => {
     onClose?.();
@@ -118,7 +153,11 @@ const ModalLeadDetail: FC<ModalLeadDetailProps> = ({
                   <TextWithIcon
                     color="gray"
                     icon="IconPhone"
-                    title={lead?.lastContactedAt ? formatDate(lead?.lastContactedAt) : '-'}
+                    title={
+                      lead?.lastContactedAt
+                        ? formatDate(lead?.lastContactedAt)
+                        : '-'
+                    }
                     description="Lần liên hệ cuối"
                   />
 
@@ -213,7 +252,11 @@ const ModalLeadDetail: FC<ModalLeadDetailProps> = ({
                     rows={3}
                   />
                   <div className="flex justify-end space-x-2">
-                    <Button variant="outline" size="sm" onClick={() => setIsAddingNote(false)}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsAddingNote(false)}
+                    >
                       Hủy
                     </Button>
                     <Button size="sm" onClick={handleAddNote}>
@@ -246,17 +289,13 @@ const ModalLeadDetail: FC<ModalLeadDetailProps> = ({
               ))} */}
             </div>
           </div>
-
         </DialogBody>
 
         <DialogFooter className="flex justify-end gap-3">
           <Button variant="outline" onClick={handleClose}>
             Đóng
           </Button>
-          <ButtonCustom
-            onClick={onConvert}
-            color="green"
-          >
+          <ButtonCustom onClick={onConvert} color="green">
             <IconUser size={16} className="mr-2" />
             Chuyển đổi
           </ButtonCustom>

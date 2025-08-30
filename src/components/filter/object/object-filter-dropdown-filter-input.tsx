@@ -66,11 +66,17 @@ const ObjectFilterDropdownFilterInput = () => {
           {isFieldActor({ type }) && (
             <>
               {isActorSourceCompositeFilter
-                ? <ObjectFilterDropdownSourceSelect />
-                : <ObjectFilterDropdownTextInput />}
+                ? (
+                    <ObjectFilterDropdownSourceSelect />
+                  )
+                : (
+                    <ObjectFilterDropdownTextInput />
+                  )}
             </>
           )}
-          {(isFieldSelect({ type }) || isFieldMultiSelect({ type })) && <ObjectFilterDropdownOptionSelect />}
+          {(isFieldSelect({ type }) || isFieldMultiSelect({ type })) && (
+            <ObjectFilterDropdownOptionSelect />
+          )}
           {isFieldBoolean({ type }) && <ObjectFilterDropdownBooleanSelect />}
         </div>
       )}

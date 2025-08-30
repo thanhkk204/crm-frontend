@@ -2,7 +2,9 @@ type LoadingStateProps = {
   message?: string;
 };
 
-export const LoadingState = ({ message = 'Đang tải dữ liệu...' }: LoadingStateProps) => {
+export const LoadingState = ({
+  message = 'Đang tải dữ liệu...',
+}: LoadingStateProps) => {
   return (
     <div className="mt-5 space-y-5">
       <div className="flex items-center justify-center py-12">

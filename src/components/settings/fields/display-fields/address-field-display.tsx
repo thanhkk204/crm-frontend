@@ -14,7 +14,7 @@ const AddressFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {
     .filter(isNonEmptyString)
     .join(', ');
 
-  return (<TextDisplay text={content} />);
+  return <TextDisplay text={content} />;
 };
 
 export default AddressFieldDisplay;

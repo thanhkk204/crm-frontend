@@ -18,10 +18,14 @@ export type SettingsDataModelFieldBooleanFormValues = z.infer<
 
 export const SettingsDataModelFieldBooleanForm = () => {
   const { formik } = useFormFieldsProvider();
-  const options = useMemo(() => BOOLEAN_DATA_MODEL_SELECT_OPTIONS.map(option => ({
-    ...option,
-    label: option.label,
-  })), []);
+  const options = useMemo(
+    () =>
+      BOOLEAN_DATA_MODEL_SELECT_OPTIONS.map(option => ({
+        ...option,
+        label: option.label,
+      })),
+    [],
+  );
   return (
     <SelectorDefaultBox
       icon={<IconCheck size={19} className="text-666666" />}

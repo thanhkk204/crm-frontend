@@ -7,12 +7,17 @@ type AddressFieldConfigProps = {
   setConfig: (config: FieldConfig) => void;
 };
 
-export function AddressFieldConfig({ config, setConfig }: AddressFieldConfigProps) {
+export function AddressFieldConfig({
+  config,
+  setConfig,
+}: AddressFieldConfigProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
         <Label>Default Country</Label>
-        <p className="text-sm text-muted-foreground">Select the default country for new addresses</p>
+        <p className="text-sm text-muted-foreground">
+          Select the default country for new addresses
+        </p>
         <SelectScrollCountry
           selected={config.defaultCountry || ''}
           name="defaultCountry"

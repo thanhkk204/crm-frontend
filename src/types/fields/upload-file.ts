@@ -1,11 +1,12 @@
 export type returnCheckFuc = Omit<TCheckFileErrorType, 'checkFuc'>;
 export type argumentCheckFuc = { file: File } & returnCheckFuc;
 
-export type TCheckFucReturn = returnCheckFuc | void | Promise<returnCheckFuc | void>;
+export type TCheckFucReturn =
+  | returnCheckFuc
+  | void
+  | Promise<returnCheckFuc | void>;
 
-export type TCheckFuc = (
-  obj: argumentCheckFuc
-) => TCheckFucReturn;
+export type TCheckFuc = (obj: argumentCheckFuc) => TCheckFucReturn;
 
 export type TFileListProps = {
   id: string | number;
@@ -51,5 +52,5 @@ export type TChangeFile = (obj: TChangeFileParmas) => void;
 
 export type THandleAfterRemove = (
   id: TFileListProps['id'],
-  handleRemove: () => void
+  handleRemove: () => void,
 ) => void;

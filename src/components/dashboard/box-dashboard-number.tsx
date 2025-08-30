@@ -5,11 +5,19 @@ import { PaperItem } from '../ui/paper';
 import IncrementDecrementBox from './increment-decrement-box';
 import TrendingBox from './trending-box';
 
-type BoxDashboardNumberProps = Omit<BoxDashboardProgressProps, 'valueProgress'> & {
+type BoxDashboardNumberProps = Omit<
+  BoxDashboardProgressProps,
+  'valueProgress'
+> & {};
 
-};
-
-const BoxDashboardNumber: FC<BoxDashboardNumberProps> = ({ title, incrementDecrementConfig, ratio, money, titleSub, isUpTreding }) => {
+const BoxDashboardNumber: FC<BoxDashboardNumberProps> = ({
+  title,
+  incrementDecrementConfig,
+  ratio,
+  money,
+  titleSub,
+  isUpTreding,
+}) => {
   return (
     <PaperItem className="space-y-2 bg-primary text-white">
       <div className="flex gap-1 justify-between items-center">
@@ -21,7 +29,12 @@ const BoxDashboardNumber: FC<BoxDashboardNumberProps> = ({ title, incrementDecre
         {' '}
         đ
       </span>
-      <TrendingBox isBgNumber isUp={isUpTreding} title={titleSub} value={ratio} />
+      <TrendingBox
+        isBgNumber
+        isUp={isUpTreding}
+        title={titleSub}
+        value={ratio}
+      />
     </PaperItem>
   );
 };

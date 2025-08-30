@@ -8,18 +8,30 @@ type IUseDeleteDefaultPayload = {
   objectNameSingular: CoreObjectNameSingular;
 };
 
-export const useDeleteDefault = ({ objectNameSingular }: IUseDeleteDefaultPayload) => {
-  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({ objectNameSingular });
-  const [deleteOneRecord, { loading, ...state }] = useMutation(deleteOneRecordMutation);
-  const handleOneRecord = useCallback(async (id: string, onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void) => {
-    if (!loading) {
-      await deleteOneRecord({
-        variables: {
-          idToDelete: id,
-        },
-        onCompleted,
-      });
-    }
-  }, [loading, deleteOneRecord]);
+export const useDeleteDefault = ({
+  objectNameSingular,
+}: IUseDeleteDefaultPayload) => {
+  const { deleteOneRecordMutation } = useDeleteOneRecordMutation({
+    objectNameSingular,
+  });
+  const [deleteOneRecord, { loading, ...state }] = useMutation(
+    deleteOneRecordMutation,
+  );
+  const handleOneRecord = useCallback(
+    async (
+      id: string,
+      onCompleted?: (data: any, clientOptions?: BaseMutationOptions) => void,
+    ) => {
+      if (!loading) {
+        await deleteOneRecord({
+          variables: {
+            idToDelete: id,
+          },
+          onCompleted,
+        });
+      }
+    },
+    [loading, deleteOneRecord],
+  );
   return { handleOneRecord, loading, ...state };
 };

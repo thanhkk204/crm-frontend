@@ -2,7 +2,13 @@
 import { AISuggestionCard } from '@/components/customers/ai-suggestion-card';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { Badge } from '@/components/shadcn-ui/badge';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 
 type AISuggestion = {
   type: 'high' | 'medium' | 'low';
@@ -18,7 +24,9 @@ type AISuggestionsSectionProps = {
   aiSuggestions: AISuggestion[];
 };
 
-export const AISuggestionsSection = ({ aiSuggestions }: AISuggestionsSectionProps) => {
+export const AISuggestionsSection = ({
+  aiSuggestions,
+}: AISuggestionsSectionProps) => {
   return (
     <div className="mb-6 sm:mb-8">
       <Card className="bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border-blue-200 shadow-lg">

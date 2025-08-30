@@ -5,8 +5,19 @@ import type { FC } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputUploadFileField from '@/components/custom-fields/upload/input-upload-file-field';
-import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { FileFolder, useUploadFileToKnowledgeBaseMutation, useUploadMultipleFilesToKnowledgeBaseMutation } from '@/generated/graphql';
+import {
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
+import {
+  FileFolder,
+  useUploadFileToKnowledgeBaseMutation,
+  useUploadMultipleFilesToKnowledgeBaseMutation,
+} from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useCallback, useId } from 'react';
 import { toast } from 'sonner';
@@ -15,11 +26,18 @@ type ModalUploadDataKnowledgeProps = IModalDefaultProps & {
   knowledId?: string;
 };
 
-const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({ open, onClose, knowledId }) => {
+const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({
+  open,
+  onClose,
+  knowledId,
+}) => {
   const formId = useId();
-  const [uploadFileKnowledgePath, { loading: loadingUploadFileKnowledgePath }] = useUploadFileToKnowledgeBaseMutation();
-  const [uploadFileToKnowledgeBase, { loading: loadingUploadFileKnowledge }] = useUploadMultipleFilesToKnowledgeBaseMutation();
-  const isLoading = loadingUploadFileKnowledgePath || loadingUploadFileKnowledge;
+  const [uploadFileKnowledgePath, { loading: loadingUploadFileKnowledgePath }]
+    = useUploadFileToKnowledgeBaseMutation();
+  const [uploadFileToKnowledgeBase, { loading: loadingUploadFileKnowledge }]
+    = useUploadMultipleFilesToKnowledgeBaseMutation();
+  const isLoading
+    = loadingUploadFileKnowledgePath || loadingUploadFileKnowledge;
 
   const formik = useFormik<UploadFileToKnowledgeBaseInput>({
     initialValues: {
@@ -53,13 +71,15 @@ const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({ open, onC
         variables: {
           input: {
             knowledgeBaseId: knowledId,
-            files: [{
-              name: file.name,
-              size: file.size,
-              type: file.type,
-              // fullPath: result.data?.uploadFileToKnowledgeBase?.,
-              fullPath: result?.data?.uploadFile?.path ?? '',
-            }],
+            files: [
+              {
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                // fullPath: result.data?.uploadFileToKnowledgeBase?.,
+                fullPath: result?.data?.uploadFile?.path ?? '',
+              },
+            ],
             configuration,
           },
         },
@@ -77,18 +97,18 @@ const ModalUploadDataKnowledge: FC<ModalUploadDataKnowledgeProps> = ({ open, onC
   }, [onClose]);
 
   return (
-    <NonModalDialog
-      open={open}
-      onOpenChange={handleClose}
-      disabled={isLoading}
-    >
+    <NonModalDialog open={open} onOpenChange={handleClose} disabled={isLoading}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Tải dữ liệu vào kho kiến thức</DialogTitle>
         </DialogHeader>
 
         <DialogBody>
-          <form id={formId} onSubmit={formik.handleSubmit} className="grid grid-cols-2 gap-5">
+          <form
+            id={formId}
+            onSubmit={formik.handleSubmit}
+            className="grid grid-cols-2 gap-5"
+          >
             <InputField
               name="configuration.embeddingModel"
               placeholder="Nhập nhúng mô hình"

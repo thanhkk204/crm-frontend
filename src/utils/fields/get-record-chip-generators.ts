@@ -1,4 +1,7 @@
-import type { ChipGeneratorPerObjectNameSingularPerFieldName, IdentifierChipGeneratorPerObject } from '@/types/fields/identifier-chip';
+import type {
+  ChipGeneratorPerObjectNameSingularPerFieldName,
+  IdentifierChipGeneratorPerObject,
+} from '@/types/fields/identifier-chip';
 import type { RecordChipData } from '@/types/fields/record-chip-data';
 import type { ObjectMetadataItem, ObjectRecord } from '@/types/graphql';
 import { FieldMetadataType } from '@/generated/graphql';

@@ -1,102 +1,102 @@
 'use client';
 
+import type { Tag, TagCreateInput } from '@/generated/graphql';
+import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { SelectField } from '@/components/custom-fields/select-field';
+
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import WapperField from '@/components/custom-fields/wapper-field';
-
 // Import custom fields
 import { Button } from '@/components/shadcn-ui/button';
-import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
+import {
+  colorOptions,
+  conditionOptions,
+  operatorOptions,
+  scopeOptions,
+  typeOptions,
+} from '@/configs/options/label';
+import {
+  TagScopeEnum,
+  TagTypeEnum,
+  useCreateTagMutation,
+} from '@/generated/graphql';
 import { cn } from '@/utils/cn';
 import { useFormik } from 'formik';
 import { Plus, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
-type CreateLabelModalProps = {
-  isOpen: boolean;
-  onClose: () => void;
-  onSubmit?: (data: any) => void;
-};
+type ModalLabelProps = {
+  tag?: Tag;
+  reload?: () => void;
+} & IModalDefaultProps;
 
-// Color options
-const colorOptions = [
-  { value: '#ef4444', label: 'Đỏ', color: '#ef4444' },
-  { value: '#f97316', label: 'Cam', color: '#f97316' },
-  { value: '#10b981', label: 'Xanh lá', color: '#10b981' },
-  { value: '#3b82f6', label: 'Xanh dương', color: '#3b82f6' },
-  { value: '#8b5cf6', label: 'Tím', color: '#8b5cf6' },
-  { value: '#ec4899', label: 'Hồng', color: '#ec4899' },
-  { value: '#6366f1', label: 'Indigo', color: '#6366f1' },
-  { value: '#14b8a6', label: 'Teal', color: '#14b8a6' },
-];
+const validateSchemaLabel = z.object({
+  name: z.string({
+    required_error: 'Vui lòng nhập tên',
+  }),
+});
 
-// Type options
-const typeOptions = [
-  { value: 'lead', label: 'Lead' },
-  { value: 'deal', label: 'Deal' },
-  { value: 'customer', label: 'Khách hàng' },
-  { value: 'task', label: 'Tác vụ' },
-];
+const ModalLabel: FC<ModalLabelProps> = ({ open, onClose, tag, reload }) => {
+  const formId = useId();
+  const [createTag, { loading }] = useCreateTagMutation();
 
-// Scope options
-const scopeOptions = [
-  { value: 'global', label: 'Toàn cục' },
-  { value: 'department', label: 'Phòng ban' },
-  { value: 'team', label: 'Nhóm' },
-  { value: 'personal', label: 'Cá nhân' },
-];
-
-// Auto-assign condition options
-const conditionOptions = [
-  { value: 'status', label: 'Trạng thái' },
-  { value: 'source', label: 'Nguồn' },
-  { value: 'priority', label: 'Độ ưu tiên' },
-  { value: 'value', label: 'Giá trị' },
-  { value: 'region', label: 'Khu vực' },
-];
-
-// Operator options
-const operatorOptions = [
-  { value: 'equals', label: 'Bằng' },
-  { value: 'not_equals', label: 'Không bằng' },
-  { value: 'contains', label: 'Chứa' },
-  { value: 'greater_than', label: 'Lớn hơn' },
-  { value: 'less_than', label: 'Nhỏ hơn' },
-];
-
-const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit }) => {
   const [autoConditions, setAutoConditions] = useState([
     { field: '', operator: '', value: '' },
   ]);
 
-  const formik = useFormik({
+  const formik = useFormik<TagCreateInput>({
     initialValues: {
       name: '',
-      color: '#3b82f6',
-      type: 'lead',
-      scope: 'global',
-      isAutoAssign: false,
-      hasAutoConditions: false,
+      color: '',
+      type: TagTypeEnum.lead,
+      scope: TagScopeEnum.global,
+      autoAssign: false,
+      isDefault: false,
     },
+    validationSchema: toFormikValidationSchema(validateSchemaLabel),
     onSubmit: (values) => {
       const submitData = {
         ...values,
-        autoConditions: values.hasAutoConditions ? autoConditions : [],
       };
-      onSubmit?.(submitData);
-      onClose();
-      formik.resetForm();
-      setAutoConditions([{ field: '', operator: '', value: '' }]);
+      createTag({
+        variables: {
+          data: submitData,
+          upsert: !!tag,
+        },
+        onCompleted: () => {
+          onClose?.();
+          reload?.();
+          formik.resetForm();
+          setAutoConditions([{ field: '', operator: '', value: '' }]);
+        },
+      });
     },
   });
 
   const handleAddCondition = () => {
-    setAutoConditions(prev => [...prev, { field: '', operator: '', value: '' }]);
+    setAutoConditions(prev => [
+      ...prev,
+      { field: '', operator: '', value: '' },
+    ]);
   };
 
-  const handleConditionChange = (index: number, field: string, value: string) => {
+  const handleConditionChange = (
+    index: number,
+    field: string,
+    value: string,
+  ) => {
     setAutoConditions(prev =>
       prev.map((condition, i) =>
         i === index ? { ...condition, [field]: value } : condition,
@@ -110,18 +110,37 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
     }
   };
 
+  useEffect(() => {
+    if (tag && open) {
+      formik?.setValues({
+        autoAssign: !!tag?.autoAssign,
+        isDefault: !!tag?.isDefault,
+        color: tag?.color ?? '',
+        name: tag?.name,
+        type: tag?.type ?? TagTypeEnum.lead,
+        scope: tag?.scope ?? TagScopeEnum.global,
+        id: tag?.id ?? '',
+      });
+    }
+  }, [tag, open]);
+
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
-            Tạo nhãn mới
+            {tag ? 'Chỉnh sửa' : 'Thêm mới'}
+            {' '}
+            nhãn mới
           </DialogTitle>
         </DialogHeader>
 
         <DialogBody>
-          <form onSubmit={formik.handleSubmit} className="space-y-6">
-            {/* Tên nhãn */}
+          <form
+            id={formId}
+            onSubmit={formik.handleSubmit}
+            className="space-y-6"
+          >
             <InputField
               label="Tên nhãn"
               name="name"
@@ -130,7 +149,6 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
               required
             />
 
-            {/* Màu sắc */}
             <WapperField label="Màu sắc">
               <div className="grid grid-cols-8 gap-2">
                 {colorOptions.map(color => (
@@ -138,9 +156,12 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
                     key={color.value}
                     type="button"
                     onClick={() => formik.setFieldValue('color', color.value)}
-                    className={cn('w-8 h-8 rounded-md border-2 transition-all', formik.values.color === color.value
-                      ? 'border-gray-800 scale-110'
-                      : 'border-gray-200 hover:border-gray-400')}
+                    className={cn(
+                      'w-8 h-8 rounded-md border-2 transition-all',
+                      formik.values.color === color.value
+                        ? 'border-gray-800 scale-110'
+                        : 'border-gray-200 hover:border-gray-400',
+                    )}
                     style={{ backgroundColor: color.color }}
                     title={color.label}
                   />
@@ -156,6 +177,8 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
               options={typeOptions}
               formik={formik}
               required
+              hiddenInput
+              hiddenClearable
             />
 
             {/* Phạm vi */}
@@ -166,12 +189,14 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
               options={scopeOptions}
               formik={formik}
               required
+              hiddenInput
+              hiddenClearable
             />
 
             {/* Nhãn mặc định */}
             <SwitchField
               label="Nhãn mặc định"
-              name="isAutoAssign"
+              name="isDefault"
               formik={formik}
               position="right"
             />
@@ -179,13 +204,13 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
             {/* Tự động gán */}
             <SwitchField
               label="Tự động gán"
-              name="hasAutoConditions"
+              name="autoAssign"
               formik={formik}
               position="right"
             />
 
             {/* Điều kiện tự động gán */}
-            {formik.values.hasAutoConditions && (
+            {formik.values.autoAssign && (
               <div>
                 <WapperField label="Điều kiện tự động gán">
                   <Button
@@ -204,13 +229,21 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
                   {autoConditions.map((condition, index) => {
                     const key = `${index}`;
                     return (
-                      <div key={key} className="grid grid-cols-3 gap-2 p-3 border rounded-lg">
+                      <div
+                        key={key}
+                        className="grid grid-cols-3 gap-2 p-3 border rounded-lg"
+                      >
                         <div>
                           <SelectField
                             placeholder="Trường"
                             options={conditionOptions}
                             selected={condition.field}
-                            onChangeSelected={value => handleConditionChange(index, 'field', value as string)}
+                            onChangeSelected={value =>
+                              handleConditionChange(
+                                index,
+                                'field',
+                                value as string,
+                              )}
                           />
                         </div>
                         <div>
@@ -218,14 +251,24 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
                             placeholder="Phép so sánh"
                             options={operatorOptions}
                             selected={condition.operator}
-                            onChangeSelected={value => handleConditionChange(index, 'operator', value as string)}
+                            onChangeSelected={value =>
+                              handleConditionChange(
+                                index,
+                                'operator',
+                                value as string,
+                              )}
                           />
                         </div>
                         <div className="flex gap-1">
                           <InputField
                             placeholder="Giá trị"
                             value={condition.value}
-                            onChange={e => handleConditionChange(index, 'value', e.target.value)}
+                            onChange={e =>
+                              handleConditionChange(
+                                index,
+                                'value',
+                                e.target.value,
+                              )}
                             className="flex-1"
                           />
                           {autoConditions.length > 1 && (
@@ -255,10 +298,11 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
           </Button>
           <Button
             type="submit"
-            disabled={!formik.isValid || formik.isSubmitting}
+            form={formId}
+            disabled={!formik.isValid || formik.isSubmitting || loading}
             className="bg-blue-600 hover:bg-blue-700"
           >
-            Tạo mới
+            {tag ? 'Cập nhật' : 'Tạo mới'}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -266,4 +310,4 @@ const CreateLabelModal: FC<CreateLabelModalProps> = ({ isOpen, onClose, onSubmit
   );
 };
 
-export default CreateLabelModal;
+export default ModalLabel;

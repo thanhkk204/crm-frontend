@@ -22,7 +22,10 @@ type LeadActionPanelProps = {
   actionType?: ACTION_INSIGHTS;
 } & Pick<BadgeUrgentProps, 'isPulse'>;
 
-const objectActionType: Record<ACTION_INSIGHTS, { gradient: string; color: string; bgcolor: string; border: string }> = {
+const objectActionType: Record<
+  ACTION_INSIGHTS,
+  { gradient: string; color: string; bgcolor: string; border: string }
+> = {
   [ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS]: {
     gradient: 'from-green-500 to-green-600',
     bgcolor: 'bg-green-500',
@@ -68,35 +71,45 @@ const LeadActionPanel: FC<LeadActionPanelProps> = ({
   tags,
   actionType = ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS,
 }) => {
-  const { gradient, color, bgcolor, border } = objectActionType[actionType] ?? {};
+  const { gradient, color, bgcolor, border }
+    = objectActionType[actionType] ?? {};
 
   return (
-    <div className={cn('bg-white border rounded-xl p-4 hover:shadow-lg transition-all duration-200 group', border)}>
+    <div
+      className={cn(
+        'bg-white border rounded-xl p-4 hover:shadow-lg transition-all duration-200 group',
+        border,
+      )}
+    >
       <div className="flex items-start gap-4">
         <div className="flex-shrink-0">
-          <div className={cn('w-12 h-12 bg-gradient-to-r rounded-full flex items-center justify-center shadow-md', gradient)}>
-            <IconMapping
-              icon={icon as any}
-              size={24}
-              className="text-white"
-            />
+          <div
+            className={cn(
+              'w-12 h-12 bg-gradient-to-r rounded-full flex items-center justify-center shadow-md',
+              gradient,
+            )}
+          >
+            <IconMapping icon={icon as any} size={24} className="text-white" />
           </div>
           <div className="flex justify-center mt-1">
-            <div className={cn('w-2 h-2 rounded-full animate-pulse', bgcolor)}></div>
+            <div
+              className={cn('w-2 h-2 rounded-full animate-pulse', bgcolor)}
+            >
+            </div>
           </div>
         </div>
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-2">
-            <TextTitle headingLevel="h3" className="text-sm">{title}</TextTitle>
-            <BadgeUrgent
-              color={color as any}
-              isPulse={isPulse}
-              disableHover
-            >
+            <TextTitle headingLevel="h3" className="text-sm">
+              {title}
+            </TextTitle>
+            <BadgeUrgent color={color as any} isPulse={isPulse} disableHover>
               {textBadge}
             </BadgeUrgent>
           </div>
-          {description && <p className="text-sm text-gray-600 mb-3">{description}</p>}
+          {description && (
+            <p className="text-sm text-gray-600 mb-3">{description}</p>
+          )}
           <div className="flex items-center gap-3 mb-3">
             {tags?.map((tag) => {
               return (
@@ -121,7 +134,6 @@ const LeadActionPanel: FC<LeadActionPanelProps> = ({
                   <span className="font-medium">{estimatedTime}</span>
                 </>
               )}
-
             </div>
             <ButtonCustom
               onClick={onClickAction}

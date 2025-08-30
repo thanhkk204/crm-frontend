@@ -11,7 +11,11 @@ type CurrencyFieldConfigProps = {
   errors: ValidationErrors;
 };
 
-export function CurrencyFieldConfig({ config, setConfig, errors: _errors }: CurrencyFieldConfigProps) {
+export function CurrencyFieldConfig({
+  config,
+  setConfig,
+  errors: _errors,
+}: CurrencyFieldConfigProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
@@ -22,7 +26,10 @@ export function CurrencyFieldConfig({ config, setConfig, errors: _errors }: Curr
           placeholder="Select currency"
           selected={stripSimpleQuotesFromString(config.currency || '\'USD\'')}
           onChangeSelected={(value) => {
-            setConfig({ ...config, currency: applySimpleQuotesToString(String(value)) });
+            setConfig({
+              ...config,
+              currency: applySimpleQuotesToString(String(value)),
+            });
           }}
         />
       </div>

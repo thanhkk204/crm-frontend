@@ -22,12 +22,17 @@ type SuggestionDetailCardProps = {
   suggestion: Suggestion;
 };
 
-const SuggestionDetailCard: FC<SuggestionDetailCardProps> = ({ suggestion }) => {
+const SuggestionDetailCard: FC<SuggestionDetailCardProps> = ({
+  suggestion,
+}) => {
   return (
     <div className="p-6 bg-white rounded-lg shadow-sm border border-gray-200">
       <div className="flex justify-between items-start">
         <div className="flex items-center gap-3">
-          <CardIcon icon={<IconIllustrationStar size={16} />} color="bg-green-100 text-green-600" />
+          <CardIcon
+            icon={<IconIllustrationStar size={16} />}
+            color="bg-green-100 text-green-600"
+          />
           <div>
             <h3 className="text-lg font-semibold">
               Follow-up khẩn:

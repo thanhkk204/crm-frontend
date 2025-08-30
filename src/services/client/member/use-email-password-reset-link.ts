@@ -8,23 +8,38 @@ import { toast } from 'sonner';
 
 export const useEmailPasswordResetLink = () => {
   const { currentWorkspace, workspaceMember } = useAuth();
-  const [emailPasswordResetLink, { loading: isLoadingEmailPassword, ...props }] = useEmailPasswordResetLinkMutation();
+  const [
+    emailPasswordResetLink,
+    { loading: isLoadingEmailPassword, ...props },
+  ] = useEmailPasswordResetLinkMutation();
 
-  const handleEmailPasswordResetLink = useCallback(async (object?: EmailPasswordResetLinkMutationVariables) => {
-    if (isLoadingEmailPassword) {
-      return;
-    }
-    return await emailPasswordResetLink({
-      variables: {
-        email: workspaceMember?.userEmail ?? '',
-        workspaceId: currentWorkspace?.id,
-        ...(object ?? {}),
-      },
-      onCompleted: () => {
-        toast.success('Liên kết đặt lại mật khẩu đã được gửi đến email');
-      },
-    });
-  }, [emailPasswordResetLink, currentWorkspace?.id, workspaceMember?.userEmail, isLoadingEmailPassword]);
+  const handleEmailPasswordResetLink = useCallback(
+    async (object?: EmailPasswordResetLinkMutationVariables) => {
+      if (isLoadingEmailPassword) {
+        return;
+      }
+      return await emailPasswordResetLink({
+        variables: {
+          email: workspaceMember?.userEmail ?? '',
+          workspaceId: currentWorkspace?.id,
+          ...(object ?? {}),
+        },
+        onCompleted: () => {
+          toast.success('Liên kết đặt lại mật khẩu đã được gửi đến email');
+        },
+      });
+    },
+    [
+      emailPasswordResetLink,
+      currentWorkspace?.id,
+      workspaceMember?.userEmail,
+      isLoadingEmailPassword,
+    ],
+  );
 
-  return { loading: isLoadingEmailPassword, handleEmailPasswordResetLink, ...props };
+  return {
+    loading: isLoadingEmailPassword,
+    handleEmailPasswordResetLink,
+    ...props,
+  };
 };

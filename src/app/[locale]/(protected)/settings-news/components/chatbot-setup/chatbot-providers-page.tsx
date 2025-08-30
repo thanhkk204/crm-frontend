@@ -12,56 +12,70 @@ import ActionDelete from '@/components/table-actions/action-delete';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useAutoFetchAndSaveModelsMutation, useDeleteAiProviderMutation, useGetAiProvidersQuery, useUpdateAiProviderMutation } from '@/generated/graphql';
+import {
+  useAutoFetchAndSaveModelsMutation,
+  useDeleteAiProviderMutation,
+  useGetAiProvidersQuery,
+  useUpdateAiProviderMutation,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
 const ChatbotProvidersPage = () => {
   const { data, loading, refetch } = useGetAiProvidersQuery();
-  const { isOpen, onClose, handleForm, values } = useInitModal<AiProvider | undefined>(undefined);
+  const { isOpen, onClose, handleForm, values } = useInitModal<
+    AiProvider | undefined
+  >(undefined);
   const [autoFetchAndSaveModels] = useAutoFetchAndSaveModelsMutation();
-  const [updateAiProvider, { loading: loadingUpdate }] = useUpdateAiProviderMutation();
+  const [updateAiProvider, { loading: loadingUpdate }]
+    = useUpdateAiProviderMutation();
   const { showConfirmModal } = useConfirmModal();
   const [delteKnowledgeBase] = useDeleteAiProviderMutation();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stop) {
-        delteKnowledgeBase({
-          variables: {
-            deleteAiProviderId: id,
-          },
-          onCompleted: () => {
-            refetch();
-            stop();
-            toast.success('Xóa kho kiến thức thành công');
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, delteKnowledgeBase, refetch]);
-
-  const handleUpdateStatus = useCallback((id: string, isEnabled: boolean) => {
-    if (loadingUpdate) {
-      return;
-    }
-    updateAiProvider({
-      variables: {
-        data: {
-          isEnabled: !isEnabled,
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stop) {
+          delteKnowledgeBase({
+            variables: {
+              deleteAiProviderId: id,
+            },
+            onCompleted: () => {
+              refetch();
+              stop();
+              toast.success('Xóa kho kiến thức thành công');
+            },
+          });
         },
-        updateAiProviderId: id,
-      },
-      onCompleted: () => {
-        autoFetchAndSaveModels({
-          variables: {
-            providerId: id,
+      });
+    },
+    [showConfirmModal, delteKnowledgeBase, refetch],
+  );
+
+  const handleUpdateStatus = useCallback(
+    (id: string, isEnabled: boolean) => {
+      if (loadingUpdate) {
+        return;
+      }
+      updateAiProvider({
+        variables: {
+          data: {
+            isEnabled: !isEnabled,
           },
-        });
-      },
-    });
-  }, [loadingUpdate, updateAiProvider, autoFetchAndSaveModels]);
+          updateAiProviderId: id,
+        },
+        onCompleted: () => {
+          autoFetchAndSaveModels({
+            variables: {
+              providerId: id,
+            },
+          });
+        },
+      });
+    },
+    [loadingUpdate, updateAiProvider, autoFetchAndSaveModels],
+  );
 
   return (
     <Card className="p-4 flex flex-col gap-4">
@@ -70,7 +84,13 @@ const ChatbotProvidersPage = () => {
         title="Cấu hình nhà cung cấp"
         className="flex items-center justify-between gap-3"
       >
-        <ButtonCustom color="blue" className="h-8" onClick={() => handleForm(undefined)}>Thêm mới</ButtonCustom>
+        <ButtonCustom
+          color="blue"
+          className="h-8"
+          onClick={() => handleForm(undefined)}
+        >
+          Thêm mới
+        </ButtonCustom>
       </TitleWithDescription>
 
       <CardPlaceholderEmpty
@@ -105,8 +125,14 @@ const ChatbotProvidersPage = () => {
 
               <div className="flex justify-end mt-5">
                 <ActionWapper>
-                  <ActionEdit values={currentItem as AiProvider} onClick={handleForm} />
-                  <ActionDelete values={currentItem?.id} onClick={handleDelete} />
+                  <ActionEdit
+                    values={currentItem as AiProvider}
+                    onClick={handleForm}
+                  />
+                  <ActionDelete
+                    values={currentItem?.id}
+                    onClick={handleDelete}
+                  />
                 </ActionWapper>
               </div>
             </CardUI>

@@ -1,5 +1,9 @@
 import type { ObjectPermission } from '@/generated/graphql';
-import type { FieldMetadataItem, ObjectMetadataItem, RecordGqlFields } from '@/types/graphql';
+import type {
+  FieldMetadataItem,
+  ObjectMetadataItem,
+  RecordGqlFields,
+} from '@/types/graphql';
 import { FieldMetadataType, RelationType } from '@/generated/graphql';
 import { isUndefined } from '@sniptt/guards';
 import { getObjectPermissionsForObject } from './get-object-permissions-for-object';

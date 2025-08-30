@@ -13,14 +13,11 @@ const ContentTemplate: FC<PropsWithChildren> = ({ children }) => {
       <div
         className="w-full text-gray-700 antialiased min-h-dvh grid max-lg:!grid-cols-1 transition-all duration-300"
         style={{ gridTemplateColumns: `${size}px minmax(0, 1fr)` }}
-
       >
         <div></div>
         <main className="[&>:fisrt-child]:flex-shrink-0 max-lg:!pl-0 w-full">
           <Header />
-          <div className={cn('py-7 pr-5 sm:pl-5')}>
-            {children}
-          </div>
+          <div className={cn('py-7 pr-5 sm:pl-5')}>{children}</div>
         </main>
       </div>
     </>

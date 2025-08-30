@@ -11,10 +11,21 @@ import SelectScrollLead from '@/components/selects-scroll/select-scroll-lead';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import SelectScrollOrder from '@/components/selects-scroll/select-scroll-order';
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { Steps } from '@/components/ui/steps';
 import { optionsTaskPriority, optionsTaskType } from '@/configs/options/task';
-import { TaskType, TaskTypeEnum, useCreateTaskMutation } from '@/generated/graphql';
+import {
+  TaskType,
+  TaskTypeEnum,
+  useCreateTaskMutation,
+} from '@/generated/graphql';
 import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { useFormik } from 'formik';
 import { useEffect, useId, useState } from 'react';
@@ -66,7 +77,12 @@ const initialTouched = {
   modelId: true,
 };
 
-const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, reset, data }) => {
+const ModalWorkManagement: FC<ModalWorkManagementProps> = ({
+  open,
+  onClose,
+  reset,
+  data,
+}) => {
   const formId = useId();
   const isUpdate = !!data;
   const [createTask, { loading: loadingCreate }] = useCreateTaskMutation();
@@ -114,7 +130,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
   const handleClose = () => {
     onClose?.();
     setCurrentStep(0);
-    (formik?.resetForm());
+    formik?.resetForm();
   };
 
   const steps = [
@@ -187,7 +203,11 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
             <DatePickerV2Field
               label="Ngày đến hạn"
               placeholder="Chọn ngày đến hạn"
-              selected={formik?.values?.dueAt ? new Date(formik?.values?.dueAt) : undefined}
+              selected={
+                formik?.values?.dueAt
+                  ? new Date(formik?.values?.dueAt)
+                  : undefined
+              }
               onSelect={(date) => {
                 formik.setFieldValue('dueAt', date);
               }}
@@ -218,27 +238,15 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
             />
 
             {(formik?.values as any)?.type === TaskTypeEnum?.LEAD && (
-              <SelectScrollLead
-                name="modelId"
-                required
-                formik={formik}
-              />
+              <SelectScrollLead name="modelId" required formik={formik} />
             )}
 
             {(formik?.values as any)?.type === TaskTypeEnum?.ORDER && (
-              <SelectScrollOrder
-                name="modelId"
-                required
-                formik={formik}
-              />
+              <SelectScrollOrder name="modelId" required formik={formik} />
             )}
 
             {(formik?.values as any)?.type === TaskTypeEnum?.CUSTOMER && (
-              <SelectScrollCustomer
-                name="modelId"
-                required
-                formik={formik}
-              />
+              <SelectScrollCustomer name="modelId" required formik={formik} />
             )}
 
             <SelectScrollMembers
@@ -269,9 +277,7 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
 
   return (
     <NonModalDialog open={open} onOpenChange={handleClose}>
-      <DialogContent
-        onInteractOutside={e => e.preventDefault()}
-      >
+      <DialogContent onInteractOutside={e => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>
             {isUpdate ? 'Chỉnh sửa' : 'Tạo'}
@@ -285,39 +291,30 @@ const ModalWorkManagement: FC<ModalWorkManagementProps> = ({ open, onClose, rese
         </DialogHeader>
 
         <DialogBody>
-          <form id={formId} className="space-y-5" onSubmit={formik.handleSubmit}>
+          <form
+            id={formId}
+            className="space-y-5"
+            onSubmit={formik.handleSubmit}
+          >
             {renderStepContent()}
           </form>
         </DialogBody>
 
         <DialogFooter className="flex items-center justify-between gap-2">
           <div>
-            {currentStep > 0
-              && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handlePrevious}
-                >
-                  ← Trước
-                </Button>
-              )}
+            {currentStep > 0 && (
+              <Button type="button" variant="outline" onClick={handlePrevious}>
+                ← Trước
+              </Button>
+            )}
           </div>
 
           <div className="flex items-center justify-end gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleClose}
-            >
+            <Button type="button" variant="outline" onClick={handleClose}>
               Hủy
             </Button>
 
-            <Button
-              variant="default"
-              onClick={handleNext}
-              disabled={isLoading}
-            >
+            <Button variant="default" onClick={handleNext} disabled={isLoading}>
               {currentStep === steps.length - 1 ? 'Hoàn tất' : 'Tiếp →'}
             </Button>
           </div>

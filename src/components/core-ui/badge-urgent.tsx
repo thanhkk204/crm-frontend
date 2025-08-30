@@ -9,7 +9,8 @@ const badgeUrgentVariants = cva(
   {
     variants: {
       variant: {
-        outline: 'border-current bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
+        outline:
+          'border-current bg-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
         solid: 'bg-current text-white',
       },
       color: {
@@ -23,6 +24,8 @@ const badgeUrgentVariants = cva(
         teal: 'text-teal-600',
         yellow: 'text-yellow-600',
         pink: 'text-pink-600',
+        indigo: 'text-indigo-600',
+        cyan: 'text-cyan-600',
       },
       rounded: {
         'none': '',
@@ -64,32 +67,45 @@ export type BadgeUrgentProps = {
 } & VariantProps<typeof badgeUrgentVariants> &
   HTMLAttributes<HTMLDivElement>;
 
-const BadgeUrgent: FC<BadgeUrgentProps> = ({ isPulse, variant = 'outline', color, className, rounded, disabled, children, classNameContent, opacity, disableHover, ...props }) => {
+const BadgeUrgent: FC<BadgeUrgentProps> = ({
+  isPulse,
+  variant = 'outline',
+  color,
+  className,
+  rounded,
+  disabled,
+  children,
+  classNameContent,
+  opacity,
+  disableHover,
+  ...props
+}) => {
   const isSolid = variant === 'solid';
   const isOutline = variant === 'outline';
   return (
     <div
       data-hover={false}
-      className={
-        cn(
-          {
-            'animate-pulse': isPulse,
-            'pointer-events-none opacity-50': disabled,
-            'bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]': !disableHover && isSolid,
-            'hover:bg-current': !disableHover && isOutline,
-          },
-          badgeUrgentVariants({ variant, color, rounded, className, opacity }),
-        )
-      }
+      className={cn(
+        {
+          'animate-pulse': isPulse,
+          'pointer-events-none opacity-50': disabled,
+          'bg-[color:color-mix(in_srgb,currentColor_80%,transparent)]':
+            !disableHover && isSolid,
+          'hover:bg-current': !disableHover && isOutline,
+        },
+        badgeUrgentVariants({ variant, color, rounded, className, opacity }),
+      )}
       {...props}
     >
       <div
-        className={
-          cn('flex items-center justify-center gap-1 px-2.5 py-0.5', classNameContent, {
+        className={cn(
+          'flex items-center justify-center gap-1 px-2.5 py-0.5',
+          classNameContent,
+          {
             '!text-current': !!opacity && variant === 'solid',
             'group-hover:text-white': !disableHover && isOutline,
-          })
-        }
+          },
+        )}
       >
         {children}
       </div>

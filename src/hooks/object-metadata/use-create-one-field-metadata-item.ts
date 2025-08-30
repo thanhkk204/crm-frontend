@@ -1,4 +1,8 @@
-import type { CreateFieldInput, CreateOneFieldMetadataItemMutation, CreateOneFieldMetadataItemMutationVariables } from '@/generated-metadata/graphql';
+import type {
+  CreateFieldInput,
+  CreateOneFieldMetadataItemMutation,
+  CreateOneFieldMetadataItemMutationVariables,
+} from '@/generated-metadata/graphql';
 import apolloClientMetadata from '@/configs/apollo-client-metadata';
 import { CREATE_ONE_FIELD_METADATA_ITEM } from '@/services/graphql/object-metadata/mutations/create-one-object-metadata-item';
 import { FIND_MANY_OBJECT_METADATA_ITEMS } from '@/services/graphql/object-metadata/queries/find-many-object-metadata-items';

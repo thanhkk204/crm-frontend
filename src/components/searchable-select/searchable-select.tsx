@@ -1,9 +1,20 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/shadcn-ui/command';
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/shadcn-ui/command';
 
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { cn } from '@/utils/cn';
 import { Check, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
@@ -45,8 +56,14 @@ export function SearchableSelect({
           className={cn('w-full justify-between', className)}
         >
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            {selectedOption?.icon && <span className="text-blue-600 flex-shrink-0">{selectedOption.icon}</span>}
-            <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
+            {selectedOption?.icon && (
+              <span className="text-blue-600 flex-shrink-0">
+                {selectedOption.icon}
+              </span>
+            )}
+            <span className="truncate">
+              {selectedOption ? selectedOption.label : placeholder}
+            </span>
           </div>
           <ChevronDown className="ml-2 h-4 w-4 flex-shrink-0" />
         </Button>
@@ -67,7 +84,11 @@ export function SearchableSelect({
                   }}
                   className="flex items-center gap-2"
                 >
-                  {option.icon && <span className="text-gray-500 flex-shrink-0">{option.icon}</span>}
+                  {option.icon && (
+                    <span className="text-gray-500 flex-shrink-0">
+                      {option.icon}
+                    </span>
+                  )}
                   <span className="truncate">{option.label}</span>
                   <Check
                     className={cn(

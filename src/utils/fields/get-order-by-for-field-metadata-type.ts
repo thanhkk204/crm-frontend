@@ -1,5 +1,13 @@
-import type { FieldEmailsValue, FieldLinksValue, FieldPhonesValue } from '@/types/fieldDataTypes';
-import type { FieldMetadataItem, OrderBy, RecordGqlOperationOrderBy } from '@/types/graphql';
+import type {
+  FieldEmailsValue,
+  FieldLinksValue,
+  FieldPhonesValue,
+} from '@/types/fieldDataTypes';
+import type {
+  FieldMetadataItem,
+  OrderBy,
+  RecordGqlOperationOrderBy,
+} from '@/types/graphql';
 import { FieldMetadataType } from '@/generated/graphql';
 
 export const getOrderByForFieldMetadataType = (

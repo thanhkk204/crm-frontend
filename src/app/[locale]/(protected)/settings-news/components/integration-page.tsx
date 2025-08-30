@@ -5,7 +5,14 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { Switch } from '@/components/shadcn-ui/switch';
 import StatisticsCard from '@/components/tasks/statistics-card';
-import { IconAlertTriangle, IconCheck, IconPlus, IconQrcode, IconRefresh, IconSettings } from '@tabler/icons-react';
+import {
+  IconAlertTriangle,
+  IconCheck,
+  IconPlus,
+  IconQrcode,
+  IconRefresh,
+  IconSettings,
+} from '@tabler/icons-react';
 
 const integrations = [
   {
@@ -86,9 +93,15 @@ export const integrationStats: StatisticsCardProps[] = [
 ];
 
 const StatusBadge = ({ status, text, color }: any) => (
-  <div className={`flex items-center gap-1 text-xs font-medium ${color === 'green' ? 'text-green-700' : 'text-red-500'}`}>
-    {status === 'connected' && <IconCheck size={16} className="text-green-500" />}
-    {status === 'error' && <IconAlertTriangle size={16} className="text-red-500" />}
+  <div
+    className={`flex items-center gap-1 text-xs font-medium ${color === 'green' ? 'text-green-700' : 'text-red-500'}`}
+  >
+    {status === 'connected' && (
+      <IconCheck size={16} className="text-green-500" />
+    )}
+    {status === 'error' && (
+      <IconAlertTriangle size={16} className="text-red-500" />
+    )}
     {text}
   </div>
 );
@@ -120,7 +133,11 @@ const IntegrationCard = ({ data }: any) => (
         </div>
         <div className="text-xs text-gray-500">{data.subtitle}</div>
       </div>
-      <StatusBadge status={data.status} text={data.statusText} color={data.statusColor} />
+      <StatusBadge
+        status={data.status}
+        text={data.statusText}
+        color={data.statusColor}
+      />
     </div>
     <div className="flex flex-col gap-1 mt-2">
       {data.sync.map((item: any, idx: number) => {
@@ -141,7 +158,11 @@ const IntegrationCard = ({ data }: any) => (
         <div className="flex gap-2 mt-1">
           {data.autoReply.map((txt: string, idx: number) => {
             const key = `${idx}`;
-            return <Badge key={key} variant="outline">{txt}</Badge>;
+            return (
+              <Badge key={key} variant="outline">
+                {txt}
+              </Badge>
+            );
           })}
         </div>
       </div>
@@ -155,36 +176,38 @@ const IntegrationCard = ({ data }: any) => (
         <div className="font-medium">{data.error.title}</div>
         {data.error.messages.map((msg: string, idx: number) => {
           const key = `${idx}`;
-          return (
-            <div key={key}>{msg}</div>
-          );
+          return <div key={key}>{msg}</div>;
         })}
       </div>
     )}
     <div className="flex items-center justify-between mt-4">
       <div className="flex gap-2">
-        {data.actions.filter((a: any) => !a.align).map((a: any, idx: number) => {
-          const key = `${idx}`;
-          return (
-            <Button key={key} variant="outline" size="sm" className="gap-1">
-              {a.icon}
-              {' '}
-              {a.label}
-            </Button>
-          );
-        })}
+        {data.actions
+          .filter((a: any) => !a.align)
+          .map((a: any, idx: number) => {
+            const key = `${idx}`;
+            return (
+              <Button key={key} variant="outline" size="sm" className="gap-1">
+                {a.icon}
+                {' '}
+                {a.label}
+              </Button>
+            );
+          })}
       </div>
       <div>
-        {data.actions.filter((a: any) => a.align === 'right').map((a: any, idx: number) => {
-          const key = `${idx}`;
-          return (
-            <Button key={key} variant="outline" size="sm" className="gap-1">
-              {a.icon}
-              {' '}
-              {a.label}
-            </Button>
-          );
-        })}
+        {data.actions
+          .filter((a: any) => a.align === 'right')
+          .map((a: any, idx: number) => {
+            const key = `${idx}`;
+            return (
+              <Button key={key} variant="outline" size="sm" className="gap-1">
+                {a.icon}
+                {' '}
+                {a.label}
+              </Button>
+            );
+          })}
       </div>
     </div>
   </Card>

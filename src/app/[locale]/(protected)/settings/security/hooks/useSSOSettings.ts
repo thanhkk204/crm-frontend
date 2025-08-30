@@ -8,7 +8,9 @@ import { useCallback, useState } from 'react';
  * @param initialValue - Initial SSO active state (defaults to false)
  * @returns Object containing SSO state and setter function
  */
-export const useSSOSettings = (initialValue: boolean = false): UseSSOSettingsReturn => {
+export const useSSOSettings = (
+  initialValue: boolean = false,
+): UseSSOSettingsReturn => {
   const [ssoActive, setSsoActiveState] = useState(initialValue);
 
   /**

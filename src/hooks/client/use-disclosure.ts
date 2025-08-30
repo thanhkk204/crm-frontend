@@ -13,13 +13,16 @@ export const useDisclosure = (initOpen?: boolean): IUseDisclosureReturn => {
     setIsOpen(false);
   }, []);
 
-  const onOpenChange = useCallback((open: boolean) => {
-    if (open) {
-      onOpen();
-    } else {
-      onClose();
-    }
-  }, [onOpen, onClose]);
+  const onOpenChange = useCallback(
+    (open: boolean) => {
+      if (open) {
+        onOpen();
+      } else {
+        onClose();
+      }
+    },
+    [onOpen, onClose],
+  );
 
   return {
     isOpen,

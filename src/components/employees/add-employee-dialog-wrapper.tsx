@@ -14,10 +14,8 @@ type AddEmployeeDialogWrapperProps = {
 };
 
 const AddEmployeeDialogWrapper = (props: AddEmployeeDialogWrapperProps) => {
-  const {
-    activeDepartmentOptions: departmentOptions,
-    getDepartmentById,
-  } = useDepartmentsForEmployee();
+  const { activeDepartmentOptions: departmentOptions, getDepartmentById }
+    = useDepartmentsForEmployee();
 
   // Enhanced form submission with validation
   const handleSubmit = (values: EmployeeFormValues) => {

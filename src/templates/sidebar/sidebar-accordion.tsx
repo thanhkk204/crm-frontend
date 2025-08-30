@@ -40,7 +40,9 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
         <AccordionTrigger
           className={cn(
             '!pl-5 !pr-3 !py-2 !rounded-md flex items-center hover:no-underline [&>svg]:cursor-pointer',
-            active ? 'text-blue-500 !bg-blue-50 border-blue-100 hover:text-blue-500' : 'text-gray-700 hover:text-gray-900',
+            active
+              ? 'text-blue-500 !bg-blue-50 border-blue-100 hover:text-blue-500'
+              : 'text-gray-700 hover:text-gray-900',
           )}
         >
           <SidebarItem
@@ -54,20 +56,23 @@ const SidebarAccordion: FC<SidebarAccordionProps> = ({
             {side?.children?.map((child, indexChild) => {
               const activeChild = active ? position?.[1] === indexChild : false;
               const isHidden = child?.isHidden ?? false;
-              return !isHidden && (
-                <SidebarItemChild
-                  key={child?.path}
-                  href={child?.path ?? '/'}
-                  title={child?.title}
-                  active={activeChild}
-                  isAdvanced={child?.isAdvanced}
-                  className={cn(
-                    'relative before:-translate-y-1/2 before:-left-2 before:rounded-bl-[10px] before:absolute before:w-[18px] before:border-l-2 before:border-b-[2px] before:border-[#dbdbdb]',
-                    'before:h-[50%]',
-                    'after:absolute after:border-l-2 after:-left-2 after:top-0',
-                    indexChild !== (side?.children?.length ?? 0) - 1 && 'after:h-full',
-                  )}
-                />
+              return (
+                !isHidden && (
+                  <SidebarItemChild
+                    key={child?.path}
+                    href={child?.path ?? '/'}
+                    title={child?.title}
+                    active={activeChild}
+                    isAdvanced={child?.isAdvanced}
+                    className={cn(
+                      'relative before:-translate-y-1/2 before:-left-2 before:rounded-bl-[10px] before:absolute before:w-[18px] before:border-l-2 before:border-b-[2px] before:border-[#dbdbdb]',
+                      'before:h-[50%]',
+                      'after:absolute after:border-l-2 after:-left-2 after:top-0',
+                      indexChild !== (side?.children?.length ?? 0) - 1
+                      && 'after:h-full',
+                    )}
+                  />
+                )
               );
             })}
           </div>

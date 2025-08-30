@@ -63,7 +63,10 @@ export type UseSSOSettingsReturn = {
 export type ApprovedDomainsService = {
   getApprovedDomains: () => Promise<ApprovedAccessDomain[]>;
   deleteDomain: (domainId: string) => Promise<void>;
-  createDomain: (domain: string, email: string) => Promise<ApprovedAccessDomain>;
+  createDomain: (
+    domain: string,
+    email: string,
+  ) => Promise<ApprovedAccessDomain>;
 };
 
 // Error handling types

@@ -1,5 +1,8 @@
 import type { ObjectPermission } from '@/generated/graphql';
-import type { ObjectMetadataItem, RecordGqlOperationGqlRecordFields } from '@/types/graphql';
+import type {
+  ObjectMetadataItem,
+  RecordGqlOperationGqlRecordFields,
+} from '@/types/graphql';
 import gql from 'graphql-tag';
 import { capitalize } from './capitalize';
 import { mapObjectMetadataToGraphQLQuery } from './mapObjectMetadataToGraphQLQuery';

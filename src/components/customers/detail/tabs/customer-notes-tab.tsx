@@ -18,11 +18,11 @@ type CustomerNotesTabProps = {
   customer: CustomerDisplayData;
 };
 
-export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesTabProps) {
-  const {
-    data: dataNoteList,
-    refetch: refetchNoteList,
-  } = useFindManyRecords({
+export default function CustomerNotesTab({
+  onAddNote,
+  customer,
+}: CustomerNotesTabProps) {
+  const { data: dataNoteList, refetch: refetchNoteList } = useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.NoteTarget,
     filter: {
       personId: {
@@ -35,17 +35,20 @@ export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesT
   });
 
   // Mutation cho Note
-  const { createOneRecordMutation: createNoteMutation } = useCreateOneRecordMutation({
-    objectNameSingular: CoreObjectNameSingular.Note,
-  });
+  const { createOneRecordMutation: createNoteMutation }
+    = useCreateOneRecordMutation({
+      objectNameSingular: CoreObjectNameSingular.Note,
+    });
   // Mutation cho NoteTarget
-  const { createOneRecordMutation: createNoteTargetMutation } = useCreateOneRecordMutation({
-    objectNameSingular: CoreObjectNameSingular.NoteTarget,
-  });
+  const { createOneRecordMutation: createNoteTargetMutation }
+    = useCreateOneRecordMutation({
+      objectNameSingular: CoreObjectNameSingular.NoteTarget,
+    });
   // Mutation update nội dung Note
-  const { updateOneRecordMutation: updateNoteMutation } = useUpdateOneRecordMutation({
-    objectNameSingular: CoreObjectNameSingular.Note,
-  });
+  const { updateOneRecordMutation: updateNoteMutation }
+    = useUpdateOneRecordMutation({
+      objectNameSingular: CoreObjectNameSingular.Note,
+    });
 
   // Chuẩn bị dữ liệu note từ BE
   // ...existing code...
@@ -135,7 +138,8 @@ export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesT
   return (
     <div className="space-y-4">
       {/* Hiển thị danh sách ghi chú chung */}
-      {Array.isArray(dataNoteList?.noteTargets?.edges) && dataNoteList.noteTargets.edges.length > 0 && (
+      {Array.isArray(dataNoteList?.noteTargets?.edges)
+        && dataNoteList.noteTargets.edges.length > 0 && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm">
           <div className="p-4 border-b border-gray-200">
             <div className="flex items-start justify-between mb-3">
@@ -144,11 +148,14 @@ export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesT
                   <Plus className="w-4 h-4 text-blue-600" />
                 </div>
                 <div>
-                  <span className="text-sm font-medium text-gray-900">Ghi chú chung</span>
+                  <span className="text-sm font-medium text-gray-900">
+                    Ghi chú chung
+                  </span>
                   <p className="text-xs text-gray-500">
                     {/* Hiển thị ngày cập nhật cuối cùng của note đầu tiên */}
                     {(() => {
-                      const firstNote = dataNoteList?.noteTargets?.edges?.[0]?.node?.note;
+                      const firstNote
+                          = dataNoteList?.noteTargets?.edges?.[0]?.node?.note;
                       return firstNote?.updatedAt
                         ? `Cập nhật lần cuối: ${new Date(firstNote.updatedAt).toLocaleDateString('vi-VN', { year: 'numeric', month: '2-digit', day: '2-digit' })}`
                         : '';
@@ -180,8 +187,13 @@ export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesT
                 }
               }
               return (
-                <div key={note.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-2">
-                  <p className="text-sm text-gray-700 leading-relaxed">{noteText}</p>
+                <div
+                  key={note.id}
+                  className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-2"
+                >
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    {noteText}
+                  </p>
                 </div>
               );
             })}
@@ -199,7 +211,12 @@ export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesT
         </div>
         <div className="p-4 space-y-4">
           <div>
-            <label htmlFor="note-content" className="block text-sm font-medium text-gray-700 mb-2">Nội dung ghi chú</label>
+            <label
+              htmlFor="note-content"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
+              Nội dung ghi chú
+            </label>
             <Textarea
               id="note-content"
               placeholder="Nhập ghi chú về khách hàng..."
@@ -212,7 +229,11 @@ export default function CustomerNotesTab({ onAddNote, customer }: CustomerNotesT
           </div>
           <div className="border-t border-gray-200 pt-4">
             <div className="flex items-center justify-end">
-              <Button className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 flex items-center space-x-2" onClick={handleCreateNote} disabled={loading || !noteContent.trim()}>
+              <Button
+                className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 flex items-center space-x-2"
+                onClick={handleCreateNote}
+                disabled={loading || !noteContent.trim()}
+              >
                 <Send className="w-4 h-4" />
                 <span>{loading ? 'Đang lưu...' : 'Lưu ghi chú'}</span>
               </Button>

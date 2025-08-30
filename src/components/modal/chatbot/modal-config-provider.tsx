@@ -5,8 +5,20 @@ import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
 import SelectScrollProviderType from '@/components/selects-scroll/select-scoll-provider-type';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { AiProviderProviderTypeEnum, useAutoFetchAndSaveModelsMutation, useCreateAiProviderMutation, useUpdateAiProviderMutation } from '@/generated/graphql';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
+import {
+  AiProviderProviderTypeEnum,
+  useAutoFetchAndSaveModelsMutation,
+  useCreateAiProviderMutation,
+  useUpdateAiProviderMutation,
+} from '@/generated/graphql';
 import { chatbotProviderSchema } from '@/validations/chatbot-provider-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
@@ -18,11 +30,18 @@ type ModalConfigProviderProps = {
   provider?: AiProvider;
 } & IModalDefaultProps;
 
-const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onReload, provider }) => {
+const ModalConfigProvider: FC<ModalConfigProviderProps> = ({
+  open,
+  onClose,
+  onReload,
+  provider,
+}) => {
   const formId = useId();
   const [autoFetchAndSaveModels] = useAutoFetchAndSaveModelsMutation();
-  const [createAiProvider, { loading: loadingCreate }] = useCreateAiProviderMutation();
-  const [updateAiProvider, { loading: loadingUpdate }] = useUpdateAiProviderMutation();
+  const [createAiProvider, { loading: loadingCreate }]
+    = useCreateAiProviderMutation();
+  const [updateAiProvider, { loading: loadingUpdate }]
+    = useUpdateAiProviderMutation();
   const isLoading = loadingCreate || loadingUpdate;
 
   const formik = useFormik<AiProviderCreateInput>({
@@ -32,7 +51,11 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
       isEnabled: false,
       providerType: AiProviderProviderTypeEnum.OPENAI,
     },
-    validationSchema: toFormikValidationSchema(provider ? chatbotProviderSchema.omit({ credentials: true }) : chatbotProviderSchema),
+    validationSchema: toFormikValidationSchema(
+      provider
+        ? chatbotProviderSchema.omit({ credentials: true })
+        : chatbotProviderSchema,
+    ),
     onSubmit: (values, { resetForm }) => {
       if (provider) {
         updateAiProvider({
@@ -62,7 +85,8 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
           onClose?.();
           onReload?.();
           resetForm();
-          providerId && autoFetchAndSaveModels({
+          providerId
+          && autoFetchAndSaveModels({
             variables: {
               providerId,
             },
@@ -85,7 +109,8 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
         name: provider?.name ?? '',
         credentials: provider?.credentials ?? {},
         isEnabled: provider?.isEnabled ?? false,
-        providerType: provider?.providerType ?? AiProviderProviderTypeEnum.OPENAI,
+        providerType:
+          provider?.providerType ?? AiProviderProviderTypeEnum.OPENAI,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -152,9 +177,14 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({ open, onClose, onRe
             <SwitchField
               name="isEnabled"
               checked={!!formik?.values?.isEnabled}
-              onCheckedChange={checked => formik?.setFieldValue('isEnabled', checked)}
+              onCheckedChange={checked =>
+                formik?.setFieldValue('isEnabled', checked)}
               labelProps={{
-                onClick: () => formik?.setFieldValue('isEnabled', !formik?.values?.isEnabled),
+                onClick: () =>
+                  formik?.setFieldValue(
+                    'isEnabled',
+                    !formik?.values?.isEnabled,
+                  ),
               }}
               label="Trạng thái"
               position="right"

@@ -2,9 +2,10 @@ import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { GenerateDepthOneRecordGqlFields } from './generateDepthOneRecordGqlFields';
 import { generateDepthOneRecordGqlFields } from './generateDepthOneRecordGqlFields';
 
-type ComputeDepthOneRecordGqlFieldsFromRecordArgs = GenerateDepthOneRecordGqlFields & {
-  record: Partial<ObjectRecord>;
-};
+type ComputeDepthOneRecordGqlFieldsFromRecordArgs =
+  GenerateDepthOneRecordGqlFields & {
+    record: Partial<ObjectRecord>;
+  };
 
 export const computeDepthOneRecordGqlFieldsFromRecord = ({
   objectMetadataItem,

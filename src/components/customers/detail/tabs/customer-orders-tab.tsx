@@ -1,6 +1,4 @@
-/* eslint-disable style/multiline-ternary */
 'use client';
-
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import { useFindOneRecord } from '@/hooks/object-record/use-find-one-record';
 import { CoreObjectNameSingular } from '@/types/graphql';
@@ -10,7 +8,9 @@ type CustomerOrdersTabProps = {
   customer: CustomerDisplayData;
 };
 
-export default function CustomerOrdersTab({ customer }: CustomerOrdersTabProps) {
+export default function CustomerOrdersTab({
+  customer,
+}: CustomerOrdersTabProps) {
   const { record: data } = useFindOneRecord({
     objectNameSingular: CoreObjectNameSingular.Person,
     objectRecordId: customer.id,
@@ -27,7 +27,9 @@ export default function CustomerOrdersTab({ customer }: CustomerOrdersTabProps) 
         <div className="text-sm text-gray-600 bg-white px-3 py-1 rounded-full border border-green-200">
           Tổng giá trị:
           {' '}
-          <span className="font-medium text-green-600">{customer.formattedRevenue}</span>
+          <span className="font-medium text-green-600">
+            {customer.formattedRevenue}
+          </span>
         </div>
       </div>
 
@@ -38,15 +40,23 @@ export default function CustomerOrdersTab({ customer }: CustomerOrdersTabProps) 
         </h6>
         <div className="grid grid-cols-3 gap-4">
           <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
-            <div className="text-lg font-bold text-green-600">{customer.formattedRevenue}</div>
+            <div className="text-lg font-bold text-green-600">
+              {customer.formattedRevenue}
+            </div>
             <div className="text-xs text-green-700 mt-1">Tổng giá trị</div>
           </div>
           <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <div className="text-lg font-bold text-blue-600">{customer.formattedAverageRevenue}</div>
-            <div className="text-xs text-blue-700 mt-1">Giá trị đơn hàng TB</div>
+            <div className="text-lg font-bold text-blue-600">
+              {customer.formattedAverageRevenue}
+            </div>
+            <div className="text-xs text-blue-700 mt-1">
+              Giá trị đơn hàng TB
+            </div>
           </div>
           <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
-            <div className="text-lg font-bold text-purple-600">{customer.daysSinceLastOrderDisplay}</div>
+            <div className="text-lg font-bold text-purple-600">
+              {customer.daysSinceLastOrderDisplay}
+            </div>
             <div className="text-xs text-purple-700 mt-1">Lần mua cuối</div>
           </div>
         </div>
@@ -64,11 +74,16 @@ export default function CustomerOrdersTab({ customer }: CustomerOrdersTabProps) 
               <Package className="w-8 h-8 text-gray-400" />
             </div>
             <h6 className="font-medium text-gray-900 mb-2">Chưa có đơn hàng</h6>
-            <p className="text-gray-500 mb-4">Khách hàng chưa có đơn hàng nào</p>
+            <p className="text-gray-500 mb-4">
+              Khách hàng chưa có đơn hàng nào
+            </p>
           </div>
         ) : (
           orderHistories.map((order: any, index: number) => (
-            <div key={order.id} className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
+            <div
+              key={order.id}
+              className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow"
+            >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center border border-blue-200">
@@ -81,7 +96,9 @@ export default function CustomerOrdersTab({ customer }: CustomerOrdersTabProps) 
                     </h6>
                     <p className="text-sm text-gray-600">
                       Ngày mua:
-                      {order.eventAt ? new Date(order.eventAt).toLocaleDateString() : '-'}
+                      {order.eventAt
+                        ? new Date(order.eventAt).toLocaleDateString()
+                        : '-'}
                     </p>
                   </div>
                 </div>
@@ -92,19 +109,29 @@ export default function CustomerOrdersTab({ customer }: CustomerOrdersTabProps) 
               </div>
               <div className="grid grid-cols-4 gap-4 py-3 border-t border-gray-100">
                 <div className="text-center">
-                  <div className="text-sm font-medium text-gray-900">{order.totalOrders}</div>
+                  <div className="text-sm font-medium text-gray-900">
+                    {order.totalOrders}
+                  </div>
                   <div className="text-xs text-gray-500">Số lượng đơn</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-sm font-medium text-gray-900">{order.averageOrderValue?.toLocaleString()}</div>
+                  <div className="text-sm font-medium text-gray-900">
+                    {order.averageOrderValue?.toLocaleString()}
+                  </div>
                   <div className="text-xs text-gray-500">Giá trị TB</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-sm font-medium text-gray-900">{order.totalOrderValue?.toLocaleString()}</div>
+                  <div className="text-sm font-medium text-gray-900">
+                    {order.totalOrderValue?.toLocaleString()}
+                  </div>
                   <div className="text-xs text-gray-500">Tổng tiền</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-sm font-medium text-gray-900">{order.eventAt ? new Date(order.eventAt).toLocaleDateString() : '-'}</div>
+                  <div className="text-sm font-medium text-gray-900">
+                    {order.eventAt
+                      ? new Date(order.eventAt).toLocaleDateString()
+                      : '-'}
+                  </div>
                   <div className="text-xs text-gray-500">Ngày mua</div>
                 </div>
               </div>

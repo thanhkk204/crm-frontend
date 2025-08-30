@@ -12,7 +12,8 @@ type DateDisplayProps = {
 
 export const DateDisplay = ({ value, dateFieldSettings }: DateDisplayProps) => {
   const { workspaceMember } = useAuth();
-  const dateFormat = ((workspaceMember?.dateFormat) ?? DateFormat.SYSTEM) as DateFormat;
+  const dateFormat = (workspaceMember?.dateFormat
+    ?? DateFormat.SYSTEM) as DateFormat;
   const timeZone = workspaceMember?.timeZone ?? '';
   const { localeCatalog } = useLocaleCatalog();
 

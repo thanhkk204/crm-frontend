@@ -10,7 +10,9 @@ export const useProviderAccounts = () => {
   const { workspaceMember } = useAuth();
   const { handleFindObjItems } = useObjectItemsProvider();
 
-  const objectMetadataItem = handleFindObjItems(CoreObjectNameSingular.ConnectedAccount) as ObjectMetadataItem;
+  const objectMetadataItem = handleFindObjItems(
+    CoreObjectNameSingular.ConnectedAccount,
+  ) as ObjectMetadataItem;
 
   return useFindManyRecords({
     objectNameSingular: CoreObjectNameSingular.ConnectedAccount,

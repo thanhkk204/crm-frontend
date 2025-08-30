@@ -54,16 +54,21 @@ type FieldDisplayProps = {
   emptyValue?: ReactNode;
 };
 
-const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, nameSingular, emptyValue = '-' }) => {
+const FieldDisplay: FC<FieldDisplayProps> = ({
+  field,
+  isLabelIdentifier,
+  data,
+  nameSingular,
+  emptyValue = '-',
+}) => {
   const { handleFindObjItemsById } = useObjectItemsProvider();
   const type = field?.type;
   const currentValue = data?.[field?.name];
 
-  const isChipDisplay = isFieldIdentifierDisplay(
-    field,
-    isLabelIdentifier,
+  const isChipDisplay = isFieldIdentifierDisplay(field, isLabelIdentifier);
+  const currentObjectMetadata = handleFindObjItemsById(
+    field?.relation?.targetObjectMetadata?.id,
   );
-  const currentObjectMetadata = handleFindObjItemsById(field?.relation?.targetObjectMetadata?.id);
 
   const fieldDefinition: IFieldDisplay['fieldDefinition'] = useMemo(() => {
     return {
@@ -73,16 +78,30 @@ const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, n
       label: field?.label ?? '',
       metadata: {
         objectMetadataNameSingular: nameSingular ?? '',
-        relationObjectMetadataNameSingular: currentObjectMetadata?.nameSingular ?? '',
+        relationObjectMetadataNameSingular:
+          currentObjectMetadata?.nameSingular ?? '',
         settings: field?.settings ?? { displayFormat: 'RELATIVE' },
         options: field?.options ?? [],
         fieldName: field?.name ?? '',
       },
       type,
     };
-  }, [type, currentValue, field?.id, field?.label, nameSingular, currentObjectMetadata?.nameSingular, field?.settings, field?.options, field?.name]);
+  }, [
+    type,
+    currentValue,
+    field?.id,
+    field?.label,
+    nameSingular,
+    currentObjectMetadata?.nameSingular,
+    field?.settings,
+    field?.options,
+    field?.name,
+  ]);
 
-  const objectRelation = { type, metadata: { relationType: field?.relation?.type } as any };
+  const objectRelation = {
+    type,
+    metadata: { relationType: field?.relation?.type } as any,
+  };
 
   return (
     <>
@@ -98,32 +117,75 @@ const FieldDisplay: FC<FieldDisplayProps> = ({ field, isLabelIdentifier, data, n
                   )
                 : (
                     <>
-                      {isFieldBoolean({ type }) && <BooleanFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldAddress({ type }) && <AddressFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldCurrency({ type }) && <CurrencyFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldText({ type }) && <TextFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldDate({ type }) && <DateFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldDateTime({ type }) && <DateTimeFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldFullName({ type }) && <FullNameFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldRawJson({ type }) && <JsonFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldNumber({ type }) && <NumberFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldRichText({ type }) && <RichTextFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldRichTextV2({ type }) && <RichTextV2FieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldUuid({ type }) && <UuidFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldArray({ type }) && <ArrayFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldLinks({ type }) && <LinksFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldRating({ type }) && <RatingFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldSelect({ type }) && <SelectFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldMultiSelect({ type }) && <MultiSelectFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldActor({ type }) && <ActorFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldRelationToOneObject(objectRelation) && <RelationToOneFieldDisplay fieldDefinition={fieldDefinition} />}
-                      {isFieldRelationFromManyObjects(objectRelation) && <RelationFromManyFieldDisplay fieldDefinition={fieldDefinition} />}
+                      {isFieldBoolean({ type }) && (
+                        <BooleanFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldAddress({ type }) && (
+                        <AddressFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldCurrency({ type }) && (
+                        <CurrencyFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldText({ type }) && (
+                        <TextFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldDate({ type }) && (
+                        <DateFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldDateTime({ type }) && (
+                        <DateTimeFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldFullName({ type }) && (
+                        <FullNameFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldRawJson({ type }) && (
+                        <JsonFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldNumber({ type }) && (
+                        <NumberFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldRichText({ type }) && (
+                        <RichTextFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldRichTextV2({ type }) && (
+                        <RichTextV2FieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldUuid({ type }) && (
+                        <UuidFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldArray({ type }) && (
+                        <ArrayFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldLinks({ type }) && (
+                        <LinksFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldRating({ type }) && (
+                        <RatingFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldSelect({ type }) && (
+                        <SelectFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldMultiSelect({ type }) && (
+                        <MultiSelectFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldActor({ type }) && (
+                        <ActorFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldRelationToOneObject(objectRelation) && (
+                        <RelationToOneFieldDisplay fieldDefinition={fieldDefinition} />
+                      )}
+                      {isFieldRelationFromManyObjects(objectRelation) && (
+                        <RelationFromManyFieldDisplay
+                          fieldDefinition={fieldDefinition}
+                        />
+                      )}
                     </>
                   )}
             </>
           )
-        : emptyValue}
-
+        : (
+            emptyValue
+          )}
     </>
   );
 };

@@ -18,26 +18,22 @@ export const EmailsDisplay = ({ value, isFocused }: EmailsDisplayProps) => {
     [value?.primaryEmail, value?.additionalEmails],
   );
 
-  return isFocused
-    ? (
-        <></>
-        // <ExpandableList isChipCountDisplayed>
-        //   {emails.map((email, index) => {
-        //     const key = `${email}-${index}`;
-        //     return (
-        //       <RoundedLink key={key} label={email} href={`mailto:${email}`} />
-        //     );
-        //   })}
-        // </ExpandableList>
-      )
-    : (
-        <div className="flex items-center gap-3 justify-start max-w-full overflow-hidden w-full">
-          {emails.map((email, index) => {
-            const key = `${email}-${index}`;
-            return (
-              <RoundedLink key={key} label={email} href={`mailto:${email}`} />
-            );
-          })}
-        </div>
-      );
+  return isFocused ? (
+    <></>
+  ) : (
+    // <ExpandableList isChipCountDisplayed>
+    //   {emails.map((email, index) => {
+    //     const key = `${email}-${index}`;
+    //     return (
+    //       <RoundedLink key={key} label={email} href={`mailto:${email}`} />
+    //     );
+    //   })}
+    // </ExpandableList>
+    <div className="flex items-center gap-3 justify-start max-w-full overflow-hidden w-full">
+      {emails.map((email, index) => {
+        const key = `${email}-${index}`;
+        return <RoundedLink key={key} label={email} href={`mailto:${email}`} />;
+      })}
+    </div>
+  );
 };

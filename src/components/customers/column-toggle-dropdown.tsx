@@ -22,7 +22,10 @@ export type ColumnToggleProps = {
   onToggleColumn: (columnId: string, visible: boolean) => void;
 };
 
-export const ColumnToggleDropdown = ({ columns, onToggleColumn }: ColumnToggleProps) => {
+export const ColumnToggleDropdown = ({
+  columns,
+  onToggleColumn,
+}: ColumnToggleProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -52,9 +55,7 @@ export const ColumnToggleDropdown = ({ columns, onToggleColumn }: ColumnTogglePr
                 checked={column.visible}
                 className="h-4 w-4 pointer-events-none"
               />
-              <label
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1 pointer-events-none"
-              >
+              <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer flex-1 pointer-events-none">
                 {column.label}
               </label>
             </div>

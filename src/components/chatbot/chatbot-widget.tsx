@@ -8,7 +8,9 @@ import { ChatbotPopup } from './chatbot-popup';
 
 export function ChatbotWidget() {
   const { widgetAgent } = useGetWidgetAgentProvider();
-  const [isOpen, setIsOpen] = useState(() => widgetAgent?.widgetAutoOpen ?? false);
+  const [isOpen, setIsOpen] = useState(
+    () => widgetAgent?.widgetAutoOpen ?? false,
+  );
   const [isMinimized, setIsMinimized] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -97,7 +99,6 @@ export function ChatbotWidget() {
           )}
         </>
       )}
-
     </>,
     document.body,
   );

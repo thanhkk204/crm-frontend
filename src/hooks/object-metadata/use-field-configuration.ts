@@ -2,12 +2,18 @@ import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
 import { mapFrontendToBackendRelationType } from '@/constants/relation-metadata-types';
 import { FieldMetadataType } from '@/generated/graphql';
-import { generateFieldName, validateFieldConfig } from '@/utils/validations/validation';
+import {
+  generateFieldName,
+  validateFieldConfig,
+} from '@/utils/validations/validation';
 
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-export const useFieldConfiguration = (fieldType: string | null, objectMetadataId: string | undefined) => {
+export const useFieldConfiguration = (
+  fieldType: string | null,
+  objectMetadataId: string | undefined,
+) => {
   const [config, setConfig] = useState<FieldConfig>({
     icon: 'Database',
     label: '',
@@ -111,13 +117,26 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
   const prepareFieldInput = (config: FieldConfig, fieldType: string) => {
     // Xử lý đặc biệt cho RELATION
     if (fieldType?.toUpperCase() === 'RELATION') {
-      console.warn('prepareFieldInput - Preparing RELATION field with config:', config);
+      console.warn(
+        'prepareFieldInput - Preparing RELATION field with config:',
+        config,
+      );
       // Kiểm tra xem relatedObject có giá trị hợp lệ không
 
       // Chuyển đổi relationType từ frontend sang backend enum
-      const backendRelationType = mapFrontendToBackendRelationType(config.relationType);
-      console.warn('Mapped relationType:', config.relationType, 'to', backendRelationType);
-      console.warn('config.relatedObject khi gọi prepareFieldInput:', config.relatedObject);
+      const backendRelationType = mapFrontendToBackendRelationType(
+        config.relationType,
+      );
+      console.warn(
+        'Mapped relationType:',
+        config.relationType,
+        'to',
+        backendRelationType,
+      );
+      console.warn(
+        'config.relatedObject khi gọi prepareFieldInput:',
+        config.relatedObject,
+      );
 
       // Trả về cấu trúc đặc biệt cho RELATION dựa trên dữ liệu thực tế
       const relationInput = {
@@ -139,30 +158,51 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
         },
       };
 
-      console.warn('Final relationInput:', JSON.stringify(relationInput, null, 2));
+      console.warn(
+        'Final relationInput:',
+        JSON.stringify(relationInput, null, 2),
+      );
       return relationInput;
     }
 
     // Xử lý bình thường cho các loại field khác
     const settings = getFieldSettings(fieldType, config);
-    const isSelectType = fieldType?.toUpperCase() === 'SELECT' || fieldType?.toUpperCase() === 'MULTI_SELECT';
+    const isSelectType
+      = fieldType?.toUpperCase() === 'SELECT'
+        || fieldType?.toUpperCase() === 'MULTI_SELECT';
     const isPhoneType = fieldType?.toUpperCase() === 'PHONES';
 
     let options;
     if (isSelectType && Array.isArray(settings.options)) {
-      const COLORS = ['sky', 'green', 'turquoise', 'yellow', 'red', 'purple', 'blue', 'orange'];
+      const COLORS = [
+        'sky',
+        'green',
+        'turquoise',
+        'yellow',
+        'red',
+        'purple',
+        'blue',
+        'orange',
+      ];
       options = settings.options.map((opt: any, idx: number) => ({
-        id: opt.id || (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${idx}`),
+        id:
+          opt.id
+          || (typeof crypto !== 'undefined' && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `${Date.now()}-${idx}`),
         label: opt.label,
-        value: (opt.value || opt.label || `OPTION_${idx + 1}`).toUpperCase().replace(/\s+/g, '_'),
+        value: (opt.value || opt.label || `OPTION_${idx + 1}`)
+          .toUpperCase()
+          .replace(/\s+/g, '_'),
         color: opt.color || COLORS[idx % COLORS.length],
         position: idx,
       }));
     }
 
-    const finalFieldName = config.syncLabelWithName && config.label
-      ? generateFieldName(config.label)
-      : config.name;
+    const finalFieldName
+      = config.syncLabelWithName && config.label
+        ? generateFieldName(config.label)
+        : config.name;
 
     let defaultValue;
     if (isPhoneType) {
@@ -179,7 +219,9 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
         addressCity: config.defaultValue?.addressCity || null,
         addressState: config.defaultValue?.addressState || null,
         addressPostcode: config.defaultValue?.addressPostcode || null,
-        addressCountry: config.defaultCountry ? `'${config.defaultCountry}'` : null,
+        addressCountry: config.defaultCountry
+          ? `'${config.defaultCountry}'`
+          : null,
         addressLat: config.defaultValue?.addressLat || null,
         addressLng: config.defaultValue?.addressLng || null,
       };
@@ -190,14 +232,20 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
 
       // Strip any existing quotes first
       let cleanCurrencyCode = currencyCode;
-      if (cleanCurrencyCode.startsWith('\'') && cleanCurrencyCode.endsWith('\'')) {
+      if (
+        cleanCurrencyCode.startsWith('\'')
+        && cleanCurrencyCode.endsWith('\'')
+      ) {
         cleanCurrencyCode = cleanCurrencyCode.slice(1, -1);
       }
 
       // Then add exactly one set of quotes
       const processedCurrencyCode = `${cleanCurrencyCode}`;
 
-      console.warn('Currency defaultValue after processing:', processedCurrencyCode);
+      console.warn(
+        'Currency defaultValue after processing:',
+        processedCurrencyCode,
+      );
 
       defaultValue = {
         amountMicros: null,
@@ -207,10 +255,18 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
       defaultValue = `'${config.defaultValue}'`;
     }
 
-    const textSettings = fieldType?.toUpperCase() === 'TEXT' ? { displayedMaxRows: settings.displayedMaxRows } : {};
-    const dateTimeSettings = (fieldType?.toUpperCase() === 'DATE' || fieldType?.toUpperCase() === 'DATE_TIME')
-      ? { displayFormat: settings.displayFormat, customFormat: settings.customFormat }
-      : {};
+    const textSettings
+      = fieldType?.toUpperCase() === 'TEXT'
+        ? { displayedMaxRows: settings.displayedMaxRows }
+        : {};
+    const dateTimeSettings
+      = fieldType?.toUpperCase() === 'DATE'
+        || fieldType?.toUpperCase() === 'DATE_TIME'
+        ? {
+            displayFormat: settings.displayFormat,
+            customFormat: settings.customFormat,
+          }
+        : {};
 
     return {
       description: config.description || '',
@@ -222,12 +278,19 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
       type: getFieldMetadataType(fieldType),
       defaultValue,
       ...(isSelectType && options ? { options } : {}),
-      ...(fieldType?.toUpperCase() === 'TEXT' ? { settings: textSettings } : {}),
-      ...((fieldType?.toUpperCase() === 'DATE' || fieldType?.toUpperCase() === 'DATE_TIME') ? { settings: dateTimeSettings } : {}),
+      ...(fieldType?.toUpperCase() === 'TEXT'
+        ? { settings: textSettings }
+        : {}),
+      ...(fieldType?.toUpperCase() === 'DATE'
+        || fieldType?.toUpperCase() === 'DATE_TIME'
+        ? { settings: dateTimeSettings }
+        : {}),
     };
   };
 
-  const validateAndSave = async (onSave: (fieldInput: any) => Promise<void>) => {
+  const validateAndSave = async (
+    onSave: (fieldInput: any) => Promise<void>,
+  ) => {
     setHasAttemptedSave(true);
 
     if (!fieldType) {
@@ -240,12 +303,18 @@ export const useFieldConfiguration = (fieldType: string | null, objectMetadataId
       return;
     }
 
-    console.warn('IMPORTANT: useFieldConfiguration - config before validation:', JSON.stringify(config, null, 2)); // Log full config with better formatting
+    console.warn(
+      'IMPORTANT: useFieldConfiguration - config before validation:',
+      JSON.stringify(config, null, 2),
+    ); // Log full config with better formatting
     const validationErrors = validateFieldConfig(config, fieldType);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
-      console.error('Validation Errors (useFieldConfiguration):', validationErrors); // Đổi tên log để phân biệt
+      console.error(
+        'Validation Errors (useFieldConfiguration):',
+        validationErrors,
+      ); // Đổi tên log để phân biệt
       toast.error('Please fix the validation errors before saving');
       return;
     }

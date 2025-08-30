@@ -4,14 +4,30 @@ import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import WebhookForm from '@/components/settings/webhooks/webhook-form';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 import { Label } from '@/components/shadcn-ui/label';
 import { routerPath } from '@/configs/router-path';
 import { useFindOneRecord } from '@/hooks/object-record/use-find-one-record';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
-import { AlertCircle, ArrowLeft, CheckCircle2, Clock, Copy, Edit, Eye, EyeOff, Globe } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Edit,
+  Eye,
+  EyeOff,
+  Globe,
+} from 'lucide-react';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -35,7 +51,11 @@ export default function WebhookDetailPage() {
   const [showSecret, setShowSecret] = useState(false);
   const [secretCopied, setSecretCopied] = useState(false);
   // Fetch webhook details using the webhookId
-  const { record: webhook, loading, error } = useFindOneRecord<WebhookRecord>({
+  const {
+    record: webhook,
+    loading,
+    error,
+  } = useFindOneRecord<WebhookRecord>({
     objectNameSingular: CoreObjectNameSingular.Webhook,
     objectRecordId: webhookId,
   });
@@ -45,7 +65,9 @@ export default function WebhookDetailPage() {
     objectNameSingular: CoreObjectNameSingular.Webhook,
   });
 
-  const [updateWebhook, { loading: isUpdating }] = useMutation(updateOneRecordMutation);
+  const [updateWebhook, { loading: isUpdating }] = useMutation(
+    updateOneRecordMutation,
+  );
 
   const handleEdit = () => {
     setIsEditing(true);
@@ -54,7 +76,12 @@ export default function WebhookDetailPage() {
   const handleCancelEdit = () => {
     setIsEditing(false);
   };
-  const handleUpdateWebhook = async (data: { targetUrl: string; description: string; secret: string; operations: string[] }) => {
+  const handleUpdateWebhook = async (data: {
+    targetUrl: string;
+    description: string;
+    secret: string;
+    operations: string[];
+  }) => {
     try {
       await updateWebhook({
         variables: {
@@ -99,7 +126,10 @@ export default function WebhookDetailPage() {
         );
       case 'inactive':
         return (
-          <Badge variant="outline" className="text-gray-500 flex items-center gap-1">
+          <Badge
+            variant="outline"
+            className="text-gray-500 flex items-center gap-1"
+          >
             <Clock className="h-3 w-3" />
             Inactive
           </Badge>
@@ -139,7 +169,9 @@ export default function WebhookDetailPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center h-64">
-        <div className="text-sm text-red-600 mb-4">Failed to load webhook details</div>
+        <div className="text-sm text-red-600 mb-4">
+          Failed to load webhook details
+        </div>
         <Button
           variant="outline"
           onClick={() => router.push(routerPath.settingWebhooks)}
@@ -189,11 +221,7 @@ export default function WebhookDetailPage() {
           {!isEditing && (
             <>
               {getStatusBadge(webhook.status || 'active')}
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleEdit}
-              >
+              <Button variant="outline" size="sm" onClick={handleEdit}>
                 <Edit className="h-4 w-4 mr-2" />
                 Edit
               </Button>
@@ -203,93 +231,108 @@ export default function WebhookDetailPage() {
       </div>
 
       {/* Main Content */}
-      {isEditing
-        ? (
-            <WebhookForm
-              initialData={{
-                targetUrl: webhook.targetUrl,
-                description: webhook.description,
-                secret: webhook.secret,
-                operations: webhook.operations,
-              }}
-              onSubmit={handleUpdateWebhook}
-              onCancel={handleCancelEdit}
-              isEditing={true}
-              isSubmitting={isUpdating}
-            />
-          )
-        : (
-            <div className="space-y-6">
-              {' '}
-              <WebhookForm
-                initialData={{
-                  targetUrl: webhook.targetUrl,
-                  description: webhook.description,
-                  secret: webhook.secret,
-                  operations: webhook.operations,
-                }}
-                onSubmit={() => Promise.resolve()} // Not used in read-only mode
-                onCancel={() => {}} // Not used in read-only mode
-                readOnly={true}
-                showSecret={showSecret}
-              />
-
-              {/* Additional Metadata Card */}
-              <Card>
-                <CardHeader>
-                  <CardTitle>Metadata</CardTitle>
-                  <CardDescription>
-                    Creation and modification information
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                      <Label className="text-sm font-medium text-gray-700">Status</Label>
-                      <div className="mt-1">
-                        {getStatusBadge(webhook.status || 'active')}
-                      </div>
-                    </div>
-                    <div>
-                      <Label className="text-sm font-medium text-gray-700">Created</Label>
-                      <div className="mt-1 text-sm text-gray-600">{formatDate(webhook.createdAt)}</div>
-                    </div>
-                    <div>
-                      <Label className="text-sm font-medium text-gray-700">Last Updated</Label>
-                      <div className="mt-1 text-sm text-gray-600">{formatDate(webhook.updatedAt)}</div>
-                    </div>
+      {isEditing ? (
+        <WebhookForm
+          initialData={{
+            targetUrl: webhook.targetUrl,
+            description: webhook.description,
+            secret: webhook.secret,
+            operations: webhook.operations,
+          }}
+          onSubmit={handleUpdateWebhook}
+          onCancel={handleCancelEdit}
+          isEditing={true}
+          isSubmitting={isUpdating}
+        />
+      ) : (
+        <div className="space-y-6">
+          {' '}
+          <WebhookForm
+            initialData={{
+              targetUrl: webhook.targetUrl,
+              description: webhook.description,
+              secret: webhook.secret,
+              operations: webhook.operations,
+            }}
+            onSubmit={() => Promise.resolve()} // Not used in read-only mode
+            onCancel={() => {}} // Not used in read-only mode
+            readOnly={true}
+            showSecret={showSecret}
+          />
+          {/* Additional Metadata Card */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Metadata</CardTitle>
+              <CardDescription>
+                Creation and modification information
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <Label className="text-sm font-medium text-gray-700">
+                    Status
+                  </Label>
+                  <div className="mt-1">
+                    {getStatusBadge(webhook.status || 'active')}
                   </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-gray-700">
+                    Created
+                  </Label>
+                  <div className="mt-1 text-sm text-gray-600">
+                    {formatDate(webhook.createdAt)}
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-gray-700">
+                    Last Updated
+                  </Label>
+                  <div className="mt-1 text-sm text-gray-600">
+                    {formatDate(webhook.updatedAt)}
+                  </div>
+                </div>
+              </div>
 
-                  {webhook.secret && (
-                    <div className="mt-4 pt-4 border-t">
-                      <Label className="text-sm font-medium text-gray-700">Quick Actions</Label>
-                      <div className="mt-2 flex gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setShowSecret(!showSecret)}
-                        >
-                          {showSecret ? <EyeOff className="h-4 w-4 mr-2" /> : <Eye className="h-4 w-4 mr-2" />}
-                          {showSecret ? 'Hide' : 'Show'}
-                          {' '}
-                          Secret
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={copySecret}
-                          disabled={secretCopied}
-                        >
-                          <Copy className="h-4 w-4 mr-2" />
-                          {secretCopied ? 'Copied!' : 'Copy Secret'}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          )}
+              {webhook.secret && (
+                <div className="mt-4 pt-4 border-t">
+                  <Label className="text-sm font-medium text-gray-700">
+                    Quick Actions
+                  </Label>
+                  <div className="mt-2 flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowSecret(!showSecret)}
+                    >
+                      {showSecret
+                        ? (
+                            <EyeOff className="h-4 w-4 mr-2" />
+                          )
+                        : (
+                            <Eye className="h-4 w-4 mr-2" />
+                          )}
+                      {showSecret ? 'Hide' : 'Show'}
+                      {' '}
+                      Secret
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={copySecret}
+                      disabled={secretCopied}
+                    >
+                      <Copy className="h-4 w-4 mr-2" />
+                      {secretCopied ? 'Copied!' : 'Copy Secret'}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

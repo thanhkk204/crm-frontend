@@ -1,5 +1,8 @@
-/* eslint-disable style/indent */
-import { OrderPaymentMethodEnum, OrderStateEnum, useFindManyOrderQuery } from '@/generated/graphql';
+import {
+  OrderPaymentMethodEnum,
+  OrderStateEnum,
+  useFindManyOrderQuery,
+} from '@/generated/graphql';
 import { OrderState, PaymentMethod } from '@/types/order';
 import { useMemo } from 'react';
 
@@ -7,7 +10,9 @@ import { useMemo } from 'react';
  * Maps OrderStateEnum from GraphQL to local OrderState enum
  * Falls back to DRAFT for unmapped states (CANCELLED, COMPLETED)
  */
-const mapOrderStateEnumToOrderState = (state: OrderStateEnum | null | undefined): OrderState => {
+const mapOrderStateEnumToOrderState = (
+  state: OrderStateEnum | null | undefined,
+): OrderState => {
   switch (state) {
     case OrderStateEnum.DRAFT:
       return OrderState.DRAFT;
@@ -26,7 +31,9 @@ const mapOrderStateEnumToOrderState = (state: OrderStateEnum | null | undefined)
  * Maps OrderPaymentMethodEnum from GraphQL to local PaymentMethod enum
  * Falls back to CUSTOM for unmapped methods (CREDIT_CARD)
  */
-const mapOrderPaymentMethodEnumToPaymentMethod = (method: OrderPaymentMethodEnum | null | undefined): PaymentMethod => {
+const mapOrderPaymentMethodEnumToPaymentMethod = (
+  method: OrderPaymentMethodEnum | null | undefined,
+): PaymentMethod => {
   switch (method) {
     case OrderPaymentMethodEnum.CASH:
       return PaymentMethod.CASH;
@@ -52,10 +59,10 @@ export const useOrderDetailByNumber = (orderNumber: string | null) => {
     variables: {
       filter: orderNumber
         ? {
-          orderNumber: {
-            eq: orderNumber,
-          },
-        }
+            orderNumber: {
+              eq: orderNumber,
+            },
+          }
         : undefined,
       limit: 1,
     },
@@ -73,11 +80,18 @@ export const useOrderDetailByNumber = (orderNumber: string | null) => {
     const node = data.orders.edges[0].node;
 
     // Get product information
-    const productItems = node.productOrders?.edges?.map(edge => edge.node?.name).filter(Boolean).join(', ') || 'Không có sản phẩm';
+    const productItems
+      = node.productOrders?.edges
+        ?.map(edge => edge.node?.name)
+        .filter(Boolean)
+        .join(', ') || 'Không có sản phẩm';
 
     // Get customer information
-    const customerName = `${node.person?.name?.firstName ?? ''} ${node.person?.name?.lastName ?? ''}`.trim() || 'Không có tên';
-    const customerPhone = node.person?.phones?.primaryPhoneNumber || 'Không có số điện thoại';
+    const customerName
+      = `${node.person?.name?.firstName ?? ''} ${node.person?.name?.lastName ?? ''}`.trim()
+        || 'Không có tên';
+    const customerPhone
+      = node.person?.phones?.primaryPhoneNumber || 'Không có số điện thoại';
     const customerEmail = node.person?.emails?.primaryEmail || 'Không có email';
 
     return {
@@ -92,14 +106,23 @@ export const useOrderDetailByNumber = (orderNumber: string | null) => {
         currency: 'VND',
       }).format(node.totalAmount ?? 0),
       status: mapOrderStateEnumToOrderState(node.state),
-      paymentStatus: mapOrderPaymentMethodEnumToPaymentMethod(node.paymentMethod),
-      orderDate: node.orderDate ? new Date(node.orderDate).toLocaleDateString('vi-VN') : '',
-      dueDate: node.dueDate ? new Date(node.dueDate).toLocaleDateString('vi-VN') : '',
+      paymentStatus: mapOrderPaymentMethodEnumToPaymentMethod(
+        node.paymentMethod,
+      ),
+      orderDate: node.orderDate
+        ? new Date(node.orderDate).toLocaleDateString('vi-VN')
+        : '',
+      dueDate: node.dueDate
+        ? new Date(node.dueDate).toLocaleDateString('vi-VN')
+        : '',
       note: node.note ?? '',
       // Additional detailed information for potential future use
       rawData: node, // Keep the raw data for more detailed access
-      histories: node.histories?.edges?.map(edge => edge.node).filter(Boolean) || [],
-      productOrders: node.productOrders?.edges?.map(edge => edge.node).filter(Boolean) || [],
+      histories:
+        node.histories?.edges?.map(edge => edge.node).filter(Boolean) || [],
+      productOrders:
+        node.productOrders?.edges?.map(edge => edge.node).filter(Boolean)
+        || [],
       person: node.person,
       createdAt: node.createdAt,
       updatedAt: node.updatedAt,

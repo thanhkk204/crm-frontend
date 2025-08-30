@@ -4,21 +4,23 @@ import { useGetAiModelsQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
-const SelectScrollModels = <T extends boolean,>({ ...props }: SelectScrollBaseProps<T>) => {
+const SelectScrollModels = <T extends boolean>({
+  ...props
+}: SelectScrollBaseProps<T>) => {
   const { data } = useGetAiModelsQuery();
   const options = useMemo(() => {
-    return (data?.aiModels?.edges ?? [])?.map((
-      { node: model },
-    ): IOptionSelect => {
-      return {
-        value: model?.id,
-        label: model?.name ?? '',
-        originValue: model,
-      };
-    });
+    return (data?.aiModels?.edges ?? [])?.map(
+      ({ node: model }): IOptionSelect => {
+        return {
+          value: model?.id,
+          label: model?.name ?? '',
+          originValue: model,
+        };
+      },
+    );
   }, [data]);
 
-  return (<SelectField options={options} {...props} />);
+  return <SelectField options={options} {...props} />;
 };
 
 export default SelectScrollModels;

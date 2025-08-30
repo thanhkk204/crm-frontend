@@ -15,16 +15,24 @@ import { useCallback } from 'react';
 const PageProfile = () => {
   const { workspaceMember } = useAuth();
   const { isOpen, onClose, onOpen } = useDisclosure();
-  const { handleUploadPicture, loading } = useUploadProfile(workspaceMember?.id);
-  const { handleEmailPasswordResetLink, loading: isLoadingEmailPassword } = useEmailPasswordResetLink();
+  const { handleUploadPicture, loading } = useUploadProfile(
+    workspaceMember?.id,
+  );
+  const { handleEmailPasswordResetLink, loading: isLoadingEmailPassword }
+    = useEmailPasswordResetLink();
   const { handleUpdateMember } = useMutationMember(true);
   const firstName = workspaceMember?.name?.firstName ?? '';
   const lastName = workspaceMember?.name?.lastName ?? '';
   const userEmail = workspaceMember?.userEmail ?? '';
 
-  const handleMember = useCallback(async (name: string, search?: string) => {
-    await handleUpdateMember(workspaceMember?.id, { name: { [name]: search } });
-  }, [workspaceMember?.id, handleUpdateMember]);
+  const handleMember = useCallback(
+    async (name: string, search?: string) => {
+      await handleUpdateMember(workspaceMember?.id, {
+        name: { [name]: search },
+      });
+    },
+    [workspaceMember?.id, handleUpdateMember],
+  );
 
   return (
     <>
@@ -32,11 +40,16 @@ const PageProfile = () => {
         <ImageUploadField
           disabled={loading}
           thumbnailUrl={workspaceMember?.avatarUrl ?? ''}
-          changeFile={async ({ fileList }) => handleUploadPicture(fileList?.[0]?.originFileObj)}
+          changeFile={async ({ fileList }) =>
+            handleUploadPicture(fileList?.[0]?.originFileObj)}
         />
       </HeadingForm>
 
-      <HeadingForm title="Name" description="Your name as it will be displayed" classNameContent="grid grid-cols-2 gap-5">
+      <HeadingForm
+        title="Name"
+        description="Your name as it will be displayed"
+        classNameContent="grid grid-cols-2 gap-5"
+      >
         <InputDebouncedField
           label="First Name"
           name="firstName"
@@ -55,19 +68,52 @@ const PageProfile = () => {
         />
       </HeadingForm>
 
-      <HeadingForm title="Email" description="The email associated to your account">
-        <InputField readOnly disabled name="userEmail" placeholder={userEmail} value={userEmail} />
+      <HeadingForm
+        title="Email"
+        description="The email associated to your account"
+      >
+        <InputField
+          readOnly
+          disabled
+          name="userEmail"
+          placeholder={userEmail}
+          value={userEmail}
+        />
       </HeadingForm>
 
-      <HeadingForm title="Change Password" description="Receive an email containing password update link">
-        <Button variant="outline" disabled={isLoadingEmailPassword} onClick={() => handleEmailPasswordResetLink()}>Change Password</Button>
+      <HeadingForm
+        title="Change Password"
+        description="Receive an email containing password update link"
+      >
+        <Button
+          variant="outline"
+          disabled={isLoadingEmailPassword}
+          onClick={() => handleEmailPasswordResetLink()}
+        >
+          Change Password
+        </Button>
       </HeadingForm>
 
-      <HeadingForm title="Danger zone" description="Delete account and all the associated data">
-        <Button onClick={onOpen} variant="outline" styleBtn="outline-destructive">Delete account</Button>
+      <HeadingForm
+        title="Danger zone"
+        description="Delete account and all the associated data"
+      >
+        <Button
+          onClick={onOpen}
+          variant="outline"
+          styleBtn="outline-destructive"
+        >
+          Delete account
+        </Button>
       </HeadingForm>
 
-      <ModalActionDelete textButton="Delete account" title="Account Deletion" description="This action cannot be undone. This will permanently delete your entire account." open={isOpen} onClose={onClose} />
+      <ModalActionDelete
+        textButton="Delete account"
+        title="Account Deletion"
+        description="This action cannot be undone. This will permanently delete your entire account."
+        open={isOpen}
+        onClose={onClose}
+      />
     </>
   );
 };

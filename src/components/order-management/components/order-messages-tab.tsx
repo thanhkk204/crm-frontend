@@ -10,11 +10,18 @@ type OrderMessagesTabProps = {
   onSendMessage: () => void;
 };
 
-export const OrderMessagesTab = ({ orderDetails, newMessage, onNewMessageChange, onSendMessage }: OrderMessagesTabProps) => {
+export const OrderMessagesTab = ({
+  orderDetails,
+  newMessage,
+  onNewMessageChange,
+  onSendMessage,
+}: OrderMessagesTabProps) => {
   return (
     <div className="space-y-4 p-6">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-medium text-gray-900">Tin nhắn Zalo/Facebook</h3>
+        <h3 className="text-lg font-medium text-gray-900">
+          Tin nhắn Zalo/Facebook
+        </h3>
       </div>
 
       {/* Send Message */}
@@ -42,17 +49,24 @@ export const OrderMessagesTab = ({ orderDetails, newMessage, onNewMessageChange,
       {/* Messages List */}
       <div className="space-y-3 max-h-96 overflow-y-auto">
         {orderDetails.zaloMessages.map((message: any) => (
-          <div key={message.id} className={`flex ${message.direction === 'outgoing' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-              message.direction === 'outgoing'
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-200 text-gray-900'
-            }`}
+          <div
+            key={message.id}
+            className={`flex ${message.direction === 'outgoing' ? 'justify-end' : 'justify-start'}`}
+          >
+            <div
+              className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                message.direction === 'outgoing'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-gray-200 text-gray-900'
+              }`}
             >
               <div className="text-sm">{message.content}</div>
-              <div className={`text-xs mt-1 ${
-                message.direction === 'outgoing' ? 'text-blue-100' : 'text-gray-500'
-              }`}
+              <div
+                className={`text-xs mt-1 ${
+                  message.direction === 'outgoing'
+                    ? 'text-blue-100'
+                    : 'text-gray-500'
+                }`}
               >
                 {message.sender}
                 {' '}

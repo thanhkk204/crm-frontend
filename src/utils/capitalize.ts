@@ -5,5 +5,7 @@ export const capitalize = (stringToCapitalize: string) => {
     return '';
   }
 
-  return stringToCapitalize.charAt(0).toUpperCase() + stringToCapitalize.slice(1);
+  return (
+    stringToCapitalize.charAt(0).toUpperCase() + stringToCapitalize.slice(1)
+  );
 };

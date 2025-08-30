@@ -1,7 +1,25 @@
-import type { ArrayFilter, DateFilter, Field, FloatFilter, RawJsonFilter, StringFilter } from '@/generated/graphql';
+import type {
+  ArrayFilter,
+  DateFilter,
+  Field,
+  FloatFilter,
+  RawJsonFilter,
+  StringFilter,
+} from '@/generated/graphql';
 import type { FilterableFieldType } from '@/types/fields';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import type { ActorFilter, AddressFilter, CurrencyFilter, EmailsFilter, MultiSelectFilter, RatingFilter, RecordGqlOperationFilter, RelationFilter, SelectFilter, URLFilter } from '@/types/graphql';
+import type {
+  ActorFilter,
+  AddressFilter,
+  CurrencyFilter,
+  EmailsFilter,
+  MultiSelectFilter,
+  RatingFilter,
+  RecordGqlOperationFilter,
+  RelationFilter,
+  SelectFilter,
+  URLFilter,
+} from '@/types/graphql';
 import { ViewFilterOperand } from '@/types/views';
 import { isNonEmptyString } from '@sniptt/guards';
 import { generateILikeFiltersForCompositeFields } from './generate-ilike-filters-for-composite-fields';
@@ -23,7 +41,7 @@ export const getEmptyRecordGqlOperationFilter = ({
 
   const isCompositeField = isNonEmptyString(compositeFieldName);
 
-  const filterType = (correspondingField.type) as FilterableFieldType;
+  const filterType = correspondingField.type as FilterableFieldType;
 
   switch (filterType) {
     case 'TEXT':

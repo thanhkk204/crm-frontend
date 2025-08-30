@@ -33,9 +33,12 @@ export const ApprovedDomainsSection: React.FC<ApprovedDomainsSectionProps> = ({
       return (
         <div className="flex items-center justify-center py-8">
           <div className="text-center">
-            <div className="text-sm text-gray-500 mb-2">No approved domains yet</div>
+            <div className="text-sm text-gray-500 mb-2">
+              No approved domains yet
+            </div>
             <div className="text-xs text-gray-400">
-              Add a domain to allow users with email addresses at that domain to sign up
+              Add a domain to allow users with email addresses at that domain to
+              sign up
             </div>
           </div>
         </div>
@@ -57,12 +60,11 @@ export const ApprovedDomainsSection: React.FC<ApprovedDomainsSectionProps> = ({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-medium text-gray-900">
-        Approved Domains
-      </h2>
+      <h2 className="text-lg font-medium text-gray-900">Approved Domains</h2>
 
       <p className="text-sm text-gray-500">
-        Anyone with an email address at these domains is allowed to sign up for this workspace.
+        Anyone with an email address at these domains is allowed to sign up for
+        this workspace.
       </p>
 
       {/* Domain List */}

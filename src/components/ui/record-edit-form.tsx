@@ -44,13 +44,18 @@ export function RecordEditForm({
 
       switch (field.type) {
         case 'BOOLEAN':
-          initialValues[field.name] = currentValue === true || currentValue === 'true' || currentValue === 'Yes';
+          initialValues[field.name]
+            = currentValue === true
+              || currentValue === 'true'
+              || currentValue === 'Yes';
           break;
 
         case 'CURRENCY':
           if (typeof currentValue === 'object' && currentValue !== null) {
             initialValues[field.name] = {
-              amount: currentValue.amountMicros ? currentValue.amountMicros / 1000000 : 0,
+              amount: currentValue.amountMicros
+                ? currentValue.amountMicros / 1000000
+                : 0,
               currency: currentValue.currencyCode || 'USD',
             };
           } else {
@@ -61,7 +66,9 @@ export function RecordEditForm({
         case 'DATE':
         case 'DATE_TIME':
           try {
-            initialValues[field.name] = currentValue ? new Date(currentValue) : null;
+            initialValues[field.name] = currentValue
+              ? new Date(currentValue)
+              : null;
           } catch {
             initialValues[field.name] = null;
           }
@@ -121,7 +128,9 @@ export function RecordEditForm({
           break;
 
         case 'MULTI_SELECT':
-          initialValues[field.name] = Array.isArray(currentValue) ? currentValue : [];
+          initialValues[field.name] = Array.isArray(currentValue)
+            ? currentValue
+            : [];
           break;
 
         case 'NUMBER':
@@ -167,7 +176,8 @@ export function RecordEditForm({
               if (typeof value === 'string') {
                 processedValues[field.name] = {
                   primaryEmail: value,
-                  additionalEmails: recordData[field.name]?.additionalEmails || [],
+                  additionalEmails:
+                    recordData[field.name]?.additionalEmails || [],
                 };
               }
               break;
@@ -176,9 +186,12 @@ export function RecordEditForm({
               if (typeof value === 'string') {
                 processedValues[field.name] = {
                   primaryPhoneNumber: value,
-                  primaryPhoneCountryCode: recordData[field.name]?.primaryPhoneCountryCode || '+84',
-                  primaryPhoneCallingCode: recordData[field.name]?.primaryPhoneCallingCode || '+84',
-                  additionalPhones: recordData[field.name]?.additionalPhones || [],
+                  primaryPhoneCountryCode:
+                    recordData[field.name]?.primaryPhoneCountryCode || '+84',
+                  primaryPhoneCallingCode:
+                    recordData[field.name]?.primaryPhoneCallingCode || '+84',
+                  additionalPhones:
+                    recordData[field.name]?.additionalPhones || [],
                 };
               }
               break;
@@ -241,7 +254,9 @@ export function RecordEditForm({
           <div key={field.name} className="space-y-2">
             <label className="text-sm font-medium text-gray-700">
               {field.label}
-              {!field.isNullable && <span className="text-red-500 ml-1">*</span>}
+              {!field.isNullable && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </label>
             <div className="grid grid-cols-2 gap-2">
               <InputField
@@ -316,7 +331,9 @@ export function RecordEditForm({
           <div key={field.name} className="space-y-2">
             <label className="text-sm font-medium text-gray-700">
               {field.label}
-              {!field.isNullable && <span className="text-red-500 ml-1">*</span>}
+              {!field.isNullable && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </label>
             <div className="grid grid-cols-2 gap-2">
               <InputField
@@ -342,7 +359,9 @@ export function RecordEditForm({
           <div key={field.name} className="space-y-2">
             <label className="text-sm font-medium text-gray-700">
               {field.label}
-              {!field.isNullable && <span className="text-red-500 ml-1">*</span>}
+              {!field.isNullable && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </label>
             <div className="space-y-2">
               <InputField
@@ -392,21 +411,25 @@ export function RecordEditForm({
 
       case 'SELECT': {
         // Get options from field metadata
-        const selectOptions = field.options?.map((option: any) => ({
-          label: option.label,
-          value: option.value,
-        })) || [];
+        const selectOptions
+          = field.options?.map((option: any) => ({
+            label: option.label,
+            value: option.value,
+          })) || [];
 
         return (
           <div key={field.name}>
             <label className="text-sm font-medium text-gray-700 block mb-1">
               {field.label}
-              {!field.isNullable && <span className="text-red-500 ml-1">*</span>}
+              {!field.isNullable && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </label>
             <SelectField
               options={selectOptions}
               selected={value}
-              onChangeSelected={selected => formik.setFieldValue(field.name, selected)}
+              onChangeSelected={selected =>
+                formik.setFieldValue(field.name, selected)}
               placeholder="Chọn tùy chọn"
             />
           </div>
@@ -415,21 +438,25 @@ export function RecordEditForm({
 
       case 'MULTI_SELECT': {
         // Get options from field metadata
-        const multiSelectOptions = field.options?.map((option: any) => ({
-          label: option.label,
-          value: option.value,
-        })) || [];
+        const multiSelectOptions
+          = field.options?.map((option: any) => ({
+            label: option.label,
+            value: option.value,
+          })) || [];
 
         return (
           <div key={field.name}>
             <label className="text-sm font-medium text-gray-700 block mb-1">
               {field.label}
-              {!field.isNullable && <span className="text-red-500 ml-1">*</span>}
+              {!field.isNullable && (
+                <span className="text-red-500 ml-1">*</span>
+              )}
             </label>
             <SelectField
               options={multiSelectOptions}
               selected={value}
-              onChangeSelected={selected => formik.setFieldValue(field.name, selected)}
+              onChangeSelected={selected =>
+                formik.setFieldValue(field.name, selected)}
               placeholder="Chọn nhiều tùy chọn"
               isMulti={true}
             />
@@ -514,7 +541,9 @@ export function RecordEditForm({
         </div>
 
         <div className="border-t pt-4">
-          <h4 className="text-sm font-medium text-gray-700 mb-2">Dữ liệu gốc:</h4>
+          <h4 className="text-sm font-medium text-gray-700 mb-2">
+            Dữ liệu gốc:
+          </h4>
           <div className="bg-gray-50 rounded-md p-3 max-h-32 overflow-y-auto">
             <pre className="text-xs text-gray-600 whitespace-pre-wrap">
               {JSON.stringify(recordData, null, 2)}
@@ -524,11 +553,7 @@ export function RecordEditForm({
       </div>
 
       <div className="flex gap-3 pt-4 border-t">
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          className="flex-1"
-        >
+        <Button type="submit" disabled={isSubmitting} className="flex-1">
           {isSubmitting ? 'Đang lưu...' : 'Lưu thay đổi'}
         </Button>
         <Button

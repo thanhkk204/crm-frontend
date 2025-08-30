@@ -18,8 +18,13 @@ import { Lightbulb, LineChart, Timer } from 'lucide-react';
 
 type ModalConversionAnalysisProps = {} & IModalDefaultProps;
 
-const ModalConversionAnalysis = ({ open, onClose }: ModalConversionAnalysisProps) => {
-  const { data: dataConversionBy } = useGetConversionBySourceQuery({ skip: !open });
+const ModalConversionAnalysis = ({
+  open,
+  onClose,
+}: ModalConversionAnalysisProps) => {
+  const { data: dataConversionBy } = useGetConversionBySourceQuery({
+    skip: !open,
+  });
 
   const timeFrames = [
     { label: 'Trong 24h đầu', value: 45 },
@@ -49,40 +54,50 @@ const ModalConversionAnalysis = ({ open, onClose }: ModalConversionAnalysisProps
                 Kênh conversion cao nhất
               </h3>
               <div className="space-y-4">
-                {(dataConversionBy?.getConversionBySource?.sources ?? []).map((channel, index) => {
-                  const key = `${index}`;
-                  const conversionRate = channel?.conversionRate ?? 0;
-                  const convertedLeads = channel?.convertedLeads ?? 0;
-                  const source = channel?.source ?? '';
-                  const totalLeads = channel?.totalLeads ?? 0;
-                  const leadRate = totalLeads > 0 ? Math.round((convertedLeads / totalLeads) * 100) : 0;
+                {(dataConversionBy?.getConversionBySource?.sources ?? []).map(
+                  (channel, index) => {
+                    const key = `${index}`;
+                    const conversionRate = channel?.conversionRate ?? 0;
+                    const convertedLeads = channel?.convertedLeads ?? 0;
+                    const source = channel?.source ?? '';
+                    const totalLeads = channel?.totalLeads ?? 0;
+                    const leadRate
+                      = totalLeads > 0
+                        ? Math.round((convertedLeads / totalLeads) * 100)
+                        : 0;
 
-                  return (
-                    <div key={key} className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-600">{source}</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-medium">
-                            {conversionRate}
-                            %
+                    return (
+                      <div key={key} className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-600">
+                            {source}
                           </span>
-                          <span className="text-xs text-green-500">
-                            {leadRate}
-                            %
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-medium">
+                              {conversionRate}
+                              %
+                            </span>
+                            <span className="text-xs text-green-500">
+                              {leadRate}
+                              %
+                            </span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Progress
+                            value={conversionRate}
+                            className="h-2 flex-1"
+                          />
+                          <span className="text-xs text-gray-500 truncate">
+                            {totalLeads}
+                            {' '}
+                            leads
                           </span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Progress value={conversionRate} className="h-2 flex-1" />
-                        <span className="text-xs text-gray-500 truncate">
-                          {totalLeads}
-                          {' '}
-                          leads
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  },
+                )}
               </div>
             </Card>
 
@@ -92,17 +107,19 @@ const ModalConversionAnalysis = ({ open, onClose }: ModalConversionAnalysisProps
                 Gợi ý tối ưu
               </h3>
               <div className="space-y-3">
-                {dataConversionBy?.getConversionBySource?.recommendations.map((tip, index) => {
-                  const key = `${index}`;
-                  return (
-                    <div
-                      key={key}
-                      className="flex items-start gap-3 p-3 rounded-lg border"
-                    >
-                      <p className="text-sm text-gray-600">{tip}</p>
-                    </div>
-                  );
-                })}
+                {dataConversionBy?.getConversionBySource?.recommendations.map(
+                  (tip, index) => {
+                    const key = `${index}`;
+                    return (
+                      <div
+                        key={key}
+                        className="flex items-start gap-3 p-3 rounded-lg border"
+                      >
+                        <p className="text-sm text-gray-600">{tip}</p>
+                      </div>
+                    );
+                  },
+                )}
               </div>
             </Card>
 
@@ -115,7 +132,9 @@ const ModalConversionAnalysis = ({ open, onClose }: ModalConversionAnalysisProps
                 {timeFrames.map(frame => (
                   <div key={frame.label} className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">{frame.label}</span>
+                      <span className="text-sm text-gray-600">
+                        {frame.label}
+                      </span>
                       <span className="text-sm font-medium">
                         {frame.value}
                         %
@@ -127,7 +146,6 @@ const ModalConversionAnalysis = ({ open, onClose }: ModalConversionAnalysisProps
               </div>
             </Card>
           </div>
-
         </DialogBody>
 
         <DialogFooter className="flex items-center justify-between flex-wrap gap-2">

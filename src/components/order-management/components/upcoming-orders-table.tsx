@@ -1,7 +1,10 @@
 'use client';
 
 import type { PaymentReminder } from '@/types/payment-reminder';
-import { calculateTimeRemaining, formatCurrency } from '@/utils/payment-reminder-utils';
+import {
+  calculateTimeRemaining,
+  formatCurrency,
+} from '@/utils/payment-reminder-utils';
 import { Eye, Send } from 'lucide-react';
 
 type UpcomingOrdersTableProps = {
@@ -22,7 +25,9 @@ export const UpcomingOrdersTable = ({
   return (
     <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
       <div className="px-6 py-4 border-b border-gray-200 bg-yellow-50">
-        <h3 className="text-lg font-semibold text-yellow-800">Đơn hàng sắp đến hạn thanh toán</h3>
+        <h3 className="text-lg font-semibold text-yellow-800">
+          Đơn hàng sắp đến hạn thanh toán
+        </h3>
       </div>
       <div
         className="overflow-x-auto max-h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 hover:scrollbar-thumb-gray-400"
@@ -35,27 +40,45 @@ export const UpcomingOrdersTable = ({
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50 sticky top-0 z-10">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mã đơn</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Khách hàng</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tổng tiền</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Còn lại</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Thao tác</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                Mã đơn
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                Khách hàng
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                Tổng tiền
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                Còn lại
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                Thao tác
+              </th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
             {orders.map(order => (
               <tr key={order.id} className="hover:bg-gray-50">
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="font-medium text-gray-900">{order.orderNumber}</div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div>
-                    <div className="font-medium text-gray-900">{order.customer.name}</div>
-                    <div className="text-sm text-gray-500">{order.customer.phone}</div>
+                  <div className="font-medium text-gray-900">
+                    {order.orderNumber}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="font-medium text-yellow-600">{formatCurrency(order.total)}</div>
+                  <div>
+                    <div className="font-medium text-gray-900">
+                      {order.customer.name}
+                    </div>
+                    <div className="text-sm text-gray-500">
+                      {order.customer.phone}
+                    </div>
+                  </div>
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className="font-medium text-yellow-600">
+                    {formatCurrency(order.total)}
+                  </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-yellow-600">

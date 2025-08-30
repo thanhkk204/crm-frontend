@@ -16,7 +16,10 @@ import { useCallback, useState } from 'react';
 import { PiUpload } from 'react-icons/pi';
 import { RiUserAddLine } from 'react-icons/ri';
 
-const tabsList = [{ active: 'data', title: 'DATA KHÁCH HÀNG MỚI' }, { active: 'advise', title: 'KHÁCH HÀNG ĐANG TƯ VẤN' }];
+const tabsList = [
+  { active: 'data', title: 'DATA KHÁCH HÀNG MỚI' },
+  { active: 'advise', title: 'KHÁCH HÀNG ĐANG TƯ VẤN' },
+];
 
 const NotPurchasedCustomer = () => {
   const [currentTab, setCurrentTab] = useState('data');
@@ -25,7 +28,12 @@ const NotPurchasedCustomer = () => {
     setCurrentTab(active);
   }, []);
 
-  const { newShowhideColumns, hiddenColumns, changeHiddenColumn, columnsTable } = useShowHideColumn({
+  const {
+    newShowhideColumns,
+    hiddenColumns,
+    changeHiddenColumn,
+    columnsTable,
+  } = useShowHideColumn({
     columns: columnTableCustomers(),
     nameLocal: 'test',
   });
@@ -56,9 +64,15 @@ const NotPurchasedCustomer = () => {
               Thêm mới
             </Button>
             <div className="flex items-center gap-2">
-              <ButtonActionShowHideColumns columns={newShowhideColumns} hiddenColumns={hiddenColumns} changeHiddenColumn={changeHiddenColumn} />
+              <ButtonActionShowHideColumns
+                columns={newShowhideColumns}
+                hiddenColumns={hiddenColumns}
+                changeHiddenColumn={changeHiddenColumn}
+              />
               <ButtonActionFilter />
-              <Button size="icon"><GiftIcon className="text-white" size={22} /></Button>
+              <Button size="icon">
+                <GiftIcon className="text-white" size={22} />
+              </Button>
             </div>
           </div>
         </div>
@@ -66,10 +80,25 @@ const NotPurchasedCustomer = () => {
       <Paper className="space-y-5">
         <Tabs>
           {tabsList?.map((item) => {
-            return <TabItem key={item?.active} active={item?.active === currentTab} onClick={() => handleActiveTab(item?.active)}>{item?.title}</TabItem>;
+            return (
+              <TabItem
+                key={item?.active}
+                active={item?.active === currentTab}
+                onClick={() => handleActiveTab(item?.active)}
+              >
+                {item?.title}
+              </TabItem>
+            );
           })}
         </Tabs>
-        <ReactTableGridCustom enableVirtualization columns={columnsTable} data={dataFakeCustomer} total={dataFakeCustomer?.length} page={1} limit={50} />
+        <ReactTableGridCustom
+          enableVirtualization
+          columns={columnsTable}
+          data={dataFakeCustomer}
+          total={dataFakeCustomer?.length}
+          page={1}
+          limit={50}
+        />
       </Paper>
     </div>
   );

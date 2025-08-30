@@ -25,7 +25,8 @@ export const useRecordDrawer = ({
   onSave,
 }: UseRecordDrawerProps = {}): UseRecordDrawerReturn => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [selectedRecordData, setSelectedRecordData] = useState<RecordGqlNode | null>(null);
+  const [selectedRecordData, setSelectedRecordData]
+    = useState<RecordGqlNode | null>(null);
   const [isAddingNew, setIsAddingNew] = useState(false);
   const drawerContentRef = useRef<HTMLDivElement>(null);
 

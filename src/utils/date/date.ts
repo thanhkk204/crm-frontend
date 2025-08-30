@@ -8,6 +8,9 @@ export const formatDate = (
   return format(date, template);
 };
 
-export const isBeforeDate = (startDate: DateArg<Date>, endDate: DateArg<Date>) => {
+export const isBeforeDate = (
+  startDate: DateArg<Date>,
+  endDate: DateArg<Date>,
+) => {
   return isBefore(startDate, endDate);
 };

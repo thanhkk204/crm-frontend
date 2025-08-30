@@ -4,10 +4,21 @@ import type { FieldConfig } from '@/types/fields/fields-config';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectScrollCountry } from '@/components/selects-scroll/select-scroll-country';
 import { Badge } from '@/components/shadcn-ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 import { Switch } from '@/components/shadcn-ui/switch';
 import { Textarea } from '@/components/shadcn-ui/textarea';
 import { format, formatDistanceToNowStrict } from 'date-fns';
@@ -32,10 +43,18 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
-            <Input placeholder={config.placeholder || 'Enter text'} defaultValue={config.defaultValue} />
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            <Input
+              placeholder={config.placeholder || 'Enter text'}
+              defaultValue={config.defaultValue}
+            />
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
-        ); case 'NUMBER': {
+        );
+      case 'NUMBER': {
         const formatNumberValue = (value: number) => {
           const decimals = config.precision || 0;
           if (config.numberType === 'percentage') {
@@ -53,19 +72,29 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             <div className="relative">
               <Input
                 type="number"
-                placeholder={config.numberType === 'percentage' ? 'Enter percentage' : 'Enter number'}
+                placeholder={
+                  config.numberType === 'percentage'
+                    ? 'Enter percentage'
+                    : 'Enter number'
+                }
                 defaultValue="2000"
                 className="pr-8"
               />
               {config.numberType === 'percentage' && (
-                <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">%</span>
+                <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">
+                  %
+                </span>
               )}
             </div>
             {' '}
             <div className="text-xs text-muted-foreground">
               {`Preview: ${formatNumberValue(2000)}`}
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
       }
@@ -81,9 +110,14 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               </Label>
             </div>
             {' '}
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
-        ); case 'DATE':
+        );
+      case 'DATE':
       case 'DATETIME':
       case 'date':
       case 'datetime': {
@@ -107,8 +141,12 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               year: 'numeric',
               month: 'short',
               day: 'numeric',
-              hour: fieldType?.toLowerCase().includes('datetime') ? 'numeric' : undefined,
-              minute: fieldType?.toLowerCase().includes('datetime') ? 'numeric' : undefined,
+              hour: fieldType?.toLowerCase().includes('datetime')
+                ? 'numeric'
+                : undefined,
+              minute: fieldType?.toLowerCase().includes('datetime')
+                ? 'numeric'
+                : undefined,
             });
           }
         };
@@ -120,7 +158,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
             <DatePickerV2Field
-              placeholder={fieldType?.toLowerCase().includes('datetime') ? 'Select date and time' : 'Select date'}
+              placeholder={
+                fieldType?.toLowerCase().includes('datetime')
+                  ? 'Select date and time'
+                  : 'Select date'
+              }
               selected={now}
               hiddenTime={fieldType?.toLowerCase() === 'date'}
               classWapper="w-full"
@@ -139,7 +181,9 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             </div>
 
             {config.description && (
-              <p className="text-xs text-muted-foreground">{config.description}</p>
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
             )}
           </div>
         );
@@ -159,7 +203,10 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {' '}
               <SelectContent>
                 {(config.options || []).map(option => (
-                  <SelectItem key={option.value || option.label} value={option.value}>
+                  <SelectItem
+                    key={option.value || option.label}
+                    value={option.value}
+                  >
                     {option.label}
                   </SelectItem>
                 ))}
@@ -170,7 +217,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
                 )}
               </SelectContent>
             </Select>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -184,15 +235,25 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             {' '}
             <div className="min-h-[40px] border rounded-md p-2 flex flex-wrap gap-1">
               {(config.options || []).slice(0, 2).map(option => (
-                <Badge key={option.value || option.label} variant="secondary" className="text-xs">
+                <Badge
+                  key={option.value || option.label}
+                  variant="secondary"
+                  className="text-xs"
+                >
                   {option.label}
                 </Badge>
               ))}
               {(!config.options || config.options.length === 0) && (
-                <span className="text-sm text-muted-foreground">Selected options will appear here</span>
+                <span className="text-sm text-muted-foreground">
+                  Selected options will appear here
+                </span>
               )}
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -219,7 +280,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               </span>
               <Input className="pl-8" placeholder="0.00" />
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -232,7 +297,9 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             </Label>
             <Select>
               <SelectTrigger>
-                <SelectValue placeholder={`Select ${config.relatedObject || 'related item'}`} />
+                <SelectValue
+                  placeholder={`Select ${config.relatedObject || 'related item'}`}
+                />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="sample1">Sample Item 1</SelectItem>
@@ -243,9 +310,15 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
             <div className="text-xs text-muted-foreground">
               Relation type:
               {' '}
-              {config.relationType === 'belongs_to_one' ? 'Belongs to one' : 'Has many'}
+              {config.relationType === 'belongs_to_one'
+                ? 'Belongs to one'
+                : 'Has many'}
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -257,7 +330,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
             <Input placeholder="Address Field: 456 Oak Street, Springfield" />
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -282,7 +359,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
                 <Input placeholder="Phone number" className="flex-1" />
               </div>
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -297,7 +378,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               <Input placeholder="email@example.com" className="pr-10" />
               <FiMail className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -309,7 +394,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
             <Input placeholder="https://example.com" />
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -324,7 +413,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               <Input placeholder="First name" />
               <Input placeholder="Last name" />
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -343,7 +436,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
                 />
               ))}
             </div>
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -354,8 +451,16 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {label}
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
-            <Textarea placeholder='{"key": "value"}' className="font-mono text-sm" rows={4} />
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            <Textarea
+              placeholder='{"key": "value"}'
+              className="font-mono text-sm"
+              rows={4}
+            />
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
 
@@ -367,7 +472,11 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
               {isRequired && <span className="text-destructive ml-1">*</span>}
             </Label>
             <Input placeholder={`Enter ${fieldType.toLowerCase()}`} />
-            {config.description && <p className="text-xs text-muted-foreground">{config.description}</p>}
+            {config.description && (
+              <p className="text-xs text-muted-foreground">
+                {config.description}
+              </p>
+            )}
           </div>
         );
     }
@@ -382,7 +491,9 @@ export function PreviewSection({ config, fieldType }: PreviewSectionProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="p-4 border rounded-lg bg-muted/30">{renderPreviewField()}</div>
+        <div className="p-4 border rounded-lg bg-muted/30">
+          {renderPreviewField()}
+        </div>
         <p className="text-xs text-muted-foreground mt-3">
           This is how your field will appear when creating or editing records.
         </p>

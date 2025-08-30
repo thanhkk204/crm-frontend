@@ -1,4 +1,7 @@
-import { CalendarChannelVisibility, MessageChannelVisibility } from '@/generated/graphql';
+import {
+  CalendarChannelVisibility,
+  MessageChannelVisibility,
+} from '@/generated/graphql';
 import { MessageChannelContactAutoCreationPolicy } from '@/types/graphql';
 
 export const listVisibility = [

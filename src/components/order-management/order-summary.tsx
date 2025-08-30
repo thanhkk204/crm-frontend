@@ -10,13 +10,24 @@ type OrderSummaryProps = {
   discount?: number;
 };
 
-const OrderSummary = ({ subtotal, vatRate = 0.1, creatorName = 'Nguyễn Sales Manager', discount = 0 }: OrderSummaryProps) => {
+const OrderSummary = ({
+  subtotal,
+  vatRate = 0.1,
+  creatorName = 'Nguyễn Sales Manager',
+  discount = 0,
+}: OrderSummaryProps) => {
   const vatAmount = useMemo(() => subtotal * vatRate, [subtotal, vatRate]);
-  const total = useMemo(() => subtotal + vatAmount - discount, [subtotal, vatAmount, discount]);
+  const total = useMemo(
+    () => subtotal + vatAmount - discount,
+    [subtotal, vatAmount, discount],
+  );
   const currentTime = useMemo(() => new Date().toLocaleString('vi-VN'), []);
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+    return new Intl.NumberFormat('vi-VN', {
+      style: 'currency',
+      currency: 'VND',
+    }).format(amount);
   };
 
   return (

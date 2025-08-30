@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 'use client';
 import type { Lead } from '@/generated/graphql';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
@@ -9,7 +8,10 @@ import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { columnTableLeads } from '@/configs/columns/leads';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteLeadMutation, useFindManyLeadQuery } from '@/generated/graphql';
+import {
+  useDeleteLeadMutation,
+  useFindManyLeadQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { IconPlus } from '@tabler/icons-react';
 import { useCallback, useMemo, useState } from 'react';
@@ -19,44 +21,53 @@ const LeadPage = () => {
   const [isProvinceModalOpen, setIsProvinceModalOpen] = useState(false);
   const [nameFilter, setNameFilter] = useState('');
 
-  const { data: dataLead, loading, refetch } = useFindManyLeadQuery({
+  const {
+    data: dataLead,
+    loading,
+    refetch,
+  } = useFindManyLeadQuery({
     variables: {
       filter: nameFilter
         ? {
-          or: [
-            { name: { ilike: nameFilter } },
-          ],
-        }
+            or: [{ name: { ilike: nameFilter } }],
+          }
         : {},
     },
   });
-  const { handleForm, isOpen, onClose, values } = useInitModal<Lead | undefined>(undefined);
+  const { handleForm, isOpen, onClose, values } = useInitModal<
+    Lead | undefined
+  >(undefined);
   const [deleteLead] = useDeleteLeadMutation();
   const { showConfirmModal } = useConfirmModal();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stopFetching) {
-        deleteLead({
-          variables: {
-            deleteLeadId: id,
-          },
-          onCompleted: () => {
-            toast.success('Xoá lead thành công');
-            refetch();
-            stopFetching();
-          },
-          onError: (error) => {
-            toast.error(`Lỗi khi xóa lead: ${error.message}`);
-            stopFetching();
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, refetch, deleteLead]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stopFetching) {
+          deleteLead({
+            variables: {
+              deleteLeadId: id,
+            },
+            onCompleted: () => {
+              toast.success('Xoá lead thành công');
+              refetch();
+              stopFetching();
+            },
+            onError: (error) => {
+              toast.error(`Lỗi khi xóa lead: ${error.message}`);
+              stopFetching();
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, refetch, deleteLead],
+  );
 
-  const newColumnTableLeads
-    = useMemo(() => columnTableLeads({ handleDelete, handleForm }), [handleDelete, handleForm]);
+  const newColumnTableLeads = useMemo(
+    () => columnTableLeads({ handleDelete, handleForm }),
+    [handleDelete, handleForm],
+  );
 
   return (
     <TitleWithDescription
@@ -75,7 +86,10 @@ const LeadPage = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button onClick={() => setIsProvinceModalOpen(true)} className="button-blue">
+          <Button
+            onClick={() => setIsProvinceModalOpen(true)}
+            className="button-blue"
+          >
             Hiển thị khu vực
           </Button>
 

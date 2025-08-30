@@ -3,5 +3,7 @@ import { CoreObjectNameSingular } from '@/types/graphql';
 import { useUpdateDefault } from '../default/use-update-default';
 
 export const useUpdateViewField = () => {
-  return useUpdateDefault<ViewField>({ objectNameSingular: CoreObjectNameSingular.ViewField });
+  return useUpdateDefault<ViewField>({
+    objectNameSingular: CoreObjectNameSingular.ViewField,
+  });
 };

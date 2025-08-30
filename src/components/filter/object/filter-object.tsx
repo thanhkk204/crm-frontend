@@ -4,8 +4,20 @@ import type { View } from '@/generated/graphql';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectFilterViewsProps } from './object-filter-views';
 // Import Button
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/shadcn-ui/dropdown-menu';
-import { FilterBackButtonHeader, FilterDropdownButton, FilterDropdownMenuItem } from '@/components/ui/filter-dropdown';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
+import {
+  FilterBackButtonHeader,
+  FilterDropdownButton,
+  FilterDropdownMenuItem,
+} from '@/components/ui/filter-dropdown';
 import IconMapping from '@/components/ui/icon-mapping';
 import ObjectOptionsDropdownViewProvider from '@/contexts/object-options-dropdown-view-provider';
 import { useViews } from '@/contexts/views-provider';
@@ -20,9 +32,21 @@ import EditViewForm from './edit-view-form';
 import ObjectFilterViews from './object-filter-views';
 import ViewOptions from './view-options';
 
-const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setApplyRecordFilter }: { objectMetadataItem: ObjectMetadataItem; totalCount?: number } & ObjectFilterViewsProps) => {
-  const { filterableFieldMetadataItems } = useFilterableFieldMetadataItems(objectMetadataItem?.id ?? '');
-  const sortableFieldMetadataItems = useAvailableFieldMetadataItemsForSort(objectMetadataItem?.id ?? '');
+const FilterObject = ({
+  objectMetadataItem,
+  totalCount,
+  applyRecordFilter,
+  setApplyRecordFilter,
+}: {
+  objectMetadataItem: ObjectMetadataItem;
+  totalCount?: number;
+} & ObjectFilterViewsProps) => {
+  const { filterableFieldMetadataItems } = useFilterableFieldMetadataItems(
+    objectMetadataItem?.id ?? '',
+  );
+  const sortableFieldMetadataItems = useAvailableFieldMetadataItemsForSort(
+    objectMetadataItem?.id ?? '',
+  );
   const [showCreateView, setShowCreateView] = useState(false);
   const [editingView, setEditingView] = useState<View | null>(null);
   const [selectedView, setSelectedView] = useState<View | null>(null);
@@ -32,7 +56,9 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
     if (!objectMetadataItem?.id) {
       return [];
     }
-    return views.filter(view => view.objectMetadataId === objectMetadataItem.id);
+    return views.filter(
+      view => view.objectMetadataId === objectMetadataItem.id,
+    );
   }, [views, objectMetadataItem]);
 
   const handleSelectView = (view: View | null) => {
@@ -57,11 +83,12 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
   return (
     <div className="bg-white rounded-tl-xl rounded-tr-xl border border-b-0">
       <div className="flex items-center justify-between gap-5 h-10 px-1">
-        <DropdownMenu onOpenChange={(open) => {
-          if (!open) {
-            handleBack();
-          }
-        }}
+        <DropdownMenu
+          onOpenChange={(open) => {
+            if (!open) {
+              handleBack();
+            }
+          }}
         >
           <DropdownMenuTrigger asChild>
             <FilterDropdownButton className="text-sm flex items-center justify-between gap-1">
@@ -78,13 +105,20 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
           <DropdownMenuContent align="start" className="min-w-52 p-0">
             {editingView
               ? (
-                  <EditViewForm view={editingView} refetch={refetch} onCancel={handleBack} />
+                  <EditViewForm
+                    view={editingView}
+                    refetch={refetch}
+                    onCancel={handleBack}
+                  />
                 )
               : showCreateView
                 ? (
                     <>
                       <DropdownMenuLabel className="p-1 border-b">
-                        <FilterBackButtonHeader onBack={handleBack} label="Create view" />
+                        <FilterBackButtonHeader
+                          onBack={handleBack}
+                          label="Create view"
+                        />
                       </DropdownMenuLabel>
 
                       <div className="p-1">
@@ -120,14 +154,24 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
                               icon={view?.icon as any}
                               label={view.name ?? ''}
                               className="[&>*]:text-666666"
-                              endContent={<ViewOptions refetch={refetch} view={view} onEdit={() => handleEdit(view)} />}
+                              endContent={(
+                                <ViewOptions
+                                  refetch={refetch}
+                                  view={view}
+                                  onEdit={() => handleEdit(view)}
+                                />
+                              )}
                             />
                           </DropdownMenuItem>
                         ))}
                       </DropdownMenuGroup>
 
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem className="flex items-center gap-2" onSelect={e => e.preventDefault()} onClick={handleCreate}>
+                      <DropdownMenuItem
+                        className="flex items-center gap-2"
+                        onSelect={e => e.preventDefault()}
+                        onClick={handleCreate}
+                      >
                         <IconPlus size={16} />
                         Add view
                       </DropdownMenuItem>
@@ -151,7 +195,9 @@ const FilterObject = ({ objectMetadataItem, totalCount, applyRecordFilter, setAp
             Sort
           </FilterApplyRecordDropdown>
 
-          <ObjectOptionsDropdownViewProvider objectMetadataItem={objectMetadataItem}>
+          <ObjectOptionsDropdownViewProvider
+            objectMetadataItem={objectMetadataItem}
+          >
             <FilterOptionsDropDown />
           </ObjectOptionsDropdownViewProvider>
         </div>

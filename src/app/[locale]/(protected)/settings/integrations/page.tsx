@@ -15,22 +15,26 @@ const IntegrationsPage = () => {
             key={setting?.key}
             title={setting?.title}
             classNameContent="space-y-4"
-            className={cn(setting?.hyperlink && '[&>:first-child]:flex-row [&>:first-child]:justify-between [&>:first-child]:gap-1')}
-            description={(
+            className={cn(
               setting?.hyperlink
-              && (
-                <Link className="flex items-center gap-1 text-333333" href={setting?.hyperlink} target="_blank" rel="noopener noreferrer">
+              && '[&>:first-child]:flex-row [&>:first-child]:justify-between [&>:first-child]:gap-1',
+            )}
+            description={
+              setting?.hyperlink && (
+                <Link
+                  className="flex items-center gap-1 text-333333"
+                  href={setting?.hyperlink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {setting?.hyperlinkText}
                   <span>→</span>
                 </Link>
               )
-            )}
+            }
           >
             {setting?.integrations?.map(integration => (
-              <IntegrationBox
-                {...integration}
-                key={integration?.key}
-              />
+              <IntegrationBox {...integration} key={integration?.key} />
             ))}
           </HeadingForm>
         );

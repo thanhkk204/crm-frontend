@@ -7,7 +7,9 @@ type PersonalInfoSectionProps = {
   customer: CustomerDisplayData;
 };
 
-export default function PersonalInfoSection({ customer }: PersonalInfoSectionProps) {
+export default function PersonalInfoSection({
+  customer,
+}: PersonalInfoSectionProps) {
   if (!customer.birthday) {
     return null;
   }
@@ -19,13 +21,17 @@ export default function PersonalInfoSection({ customer }: PersonalInfoSectionPro
       </h5>
       <div className="grid grid-cols-2 gap-4">
         <div className="border-r border-yellow-300 pr-4">
-          <span className="block text-sm font-medium text-gray-700 mb-1">Sinh nhật</span>
+          <span className="block text-sm font-medium text-gray-700 mb-1">
+            Sinh nhật
+          </span>
           <p className="text-sm text-gray-900">
             {formatDate(new Date(customer.birthday), 'dd/MM/yyyy')}
           </p>
         </div>
         <div>
-          <span className="block text-sm font-medium text-gray-700 mb-1">Tuổi</span>
+          <span className="block text-sm font-medium text-gray-700 mb-1">
+            Tuổi
+          </span>
           <p className="text-sm text-gray-900">
             {customer.age ? `${customer.age} tuổi` : 'N/A'}
           </p>

@@ -1,5 +1,9 @@
 type Stat = { label: string; value: React.ReactNode; icon?: React.ReactNode };
-type ListItem = { left: React.ReactNode; center: React.ReactNode; right?: React.ReactNode };
+type ListItem = {
+  left: React.ReactNode;
+  center: React.ReactNode;
+  right?: React.ReactNode;
+};
 
 type DashboardSectionProps = {
   stats?: Stat[];

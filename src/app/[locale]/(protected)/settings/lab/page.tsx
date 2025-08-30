@@ -4,12 +4,17 @@
 import type { FeatureFlagKey } from '@/generated/graphql';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import HeadingForm from '@/components/ui/heading-form';
-import { SelectorDescription, SelectorTitle, SelectorWrapper } from '@/components/ui/selector';
+import {
+  SelectorDescription,
+  SelectorTitle,
+  SelectorWrapper,
+} from '@/components/ui/selector';
 import { useLabPublicFeatureFlags } from '@/hooks/lab/use-lab-public-feature-flags';
 import Image from 'next/image';
 
 const LabPage = () => {
-  const { labPublicFeatureFlags, handleLabPublicFeatureFlagUpdate } = useLabPublicFeatureFlags();
+  const { labPublicFeatureFlags, handleLabPublicFeatureFlagUpdate }
+    = useLabPublicFeatureFlags();
 
   const handleToggle = async (key: FeatureFlagKey, value: boolean) => {
     await handleLabPublicFeatureFlagUpdate(key, value);
@@ -48,18 +53,23 @@ const LabPage = () => {
 
             <div
               className="p-4 flex items-start gap-4 cursor-pointer"
-              onClick={() => handleToggle(flag.key as unknown as FeatureFlagKey, !flag?.value)}
+              onClick={() =>
+                handleToggle(
+                  flag.key as unknown as FeatureFlagKey,
+                  !flag?.value,
+                )}
             >
               <div className="flex-1">
                 <SelectorTitle>{flag?.metadata?.label}</SelectorTitle>
-                <SelectorDescription>{flag?.metadata?.description}</SelectorDescription>
+                <SelectorDescription>
+                  {flag?.metadata?.description}
+                </SelectorDescription>
               </div>
 
               <SwitchField checked={flag?.value} />
             </div>
           </SelectorWrapper>
         ))}
-
     </HeadingForm>
   );
 };

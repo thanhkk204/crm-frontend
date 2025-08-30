@@ -30,83 +30,88 @@ const timePeriodOptions = [
   { value: TimePeriod.THIS_YEAR, label: 'Năm này' },
 ];
 
-const scopeOptions = [{
-  label: 'Toàn bộ',
-  value: 'all',
-}, {
-  label: 'Theo phòng ban',
-  value: 'department',
-  subSelections: [
-    {
-      label: 'Tất cả phòng ban',
-      value: 'all-departments',
-    },
-    {
-      label: 'Phòng kinh doanh',
-      value: 'sales',
-    },
-    {
-      label: 'Phòng marketing',
-      value: 'marketing',
-    },
-    { label: 'Phòng CSKH', value: 'support' },
-    { label: 'Phòng kế toán', value: 'accounting' },
-  ],
-}, {
-  label: 'Theo team',
-  value: 'team',
-  subSelections: [
-    {
-      label: 'Tất cả team',
-      value: 'all-teams',
-    },
-    {
-      label: 'Team Sales 1',
-      value: 'team-sales-1',
-    },
-    {
-      label: 'Team Sales 2',
-      value: 'team-sales-2',
-    },
-    {
-      label: 'Team Marketing Content',
-      value: 'team-marketing-content',
-    },
-    {
-      label: 'Team CSKH Online',
-      value: 'team-support-online',
-    },
-    {
-      label: 'Team CSKH Offline',
-      value: 'team-support-offline',
-    },
-  ],
-}, {
-  label: 'Theo cá nhân',
-  value: 'individual',
-  subSelections: [
-    {
-      label: 'Tất cả nhân viên',
-      value: 'all-employees',
-    },
-    {
-      label: 'Nguyễn Văn A',
-      value: 'nguyen-van-a',
-    },
-    {
-      label: 'Nguyễn Văn B',
-      value: 'nguyen-van-b',
-    },
-    {
-      label: 'Nguyễn Thị C',
-      value: 'nguyen-thi-c',
-    },
-    {
-      label: 'Nguyễn Thị D',
-      value: 'nguyen-thi-d',
-    },
-  ],
-}];
+const scopeOptions = [
+  {
+    label: 'Toàn bộ',
+    value: 'all',
+  },
+  {
+    label: 'Theo phòng ban',
+    value: 'department',
+    subSelections: [
+      {
+        label: 'Tất cả phòng ban',
+        value: 'all-departments',
+      },
+      {
+        label: 'Phòng kinh doanh',
+        value: 'sales',
+      },
+      {
+        label: 'Phòng marketing',
+        value: 'marketing',
+      },
+      { label: 'Phòng CSKH', value: 'support' },
+      { label: 'Phòng kế toán', value: 'accounting' },
+    ],
+  },
+  {
+    label: 'Theo team',
+    value: 'team',
+    subSelections: [
+      {
+        label: 'Tất cả team',
+        value: 'all-teams',
+      },
+      {
+        label: 'Team Sales 1',
+        value: 'team-sales-1',
+      },
+      {
+        label: 'Team Sales 2',
+        value: 'team-sales-2',
+      },
+      {
+        label: 'Team Marketing Content',
+        value: 'team-marketing-content',
+      },
+      {
+        label: 'Team CSKH Online',
+        value: 'team-support-online',
+      },
+      {
+        label: 'Team CSKH Offline',
+        value: 'team-support-offline',
+      },
+    ],
+  },
+  {
+    label: 'Theo cá nhân',
+    value: 'individual',
+    subSelections: [
+      {
+        label: 'Tất cả nhân viên',
+        value: 'all-employees',
+      },
+      {
+        label: 'Nguyễn Văn A',
+        value: 'nguyen-van-a',
+      },
+      {
+        label: 'Nguyễn Văn B',
+        value: 'nguyen-van-b',
+      },
+      {
+        label: 'Nguyễn Thị C',
+        value: 'nguyen-thi-c',
+      },
+      {
+        label: 'Nguyễn Thị D',
+        value: 'nguyen-thi-d',
+      },
+    ],
+  },
+];
 
 export default function Dashboard() {
   const [showComparison, setShowComparison] = useState(false);
@@ -118,8 +123,13 @@ export default function Dashboard() {
   // Reset subScope khi scope thay đổi
   const handleScopeChange = (newScope: string) => {
     setScope(newScope);
-    const newScopeOption = scopeOptions.find(option => option.value === newScope);
-    if (newScopeOption?.subSelections && newScopeOption.subSelections.length > 0) {
+    const newScopeOption = scopeOptions.find(
+      option => option.value === newScope,
+    );
+    if (
+      newScopeOption?.subSelections
+      && newScopeOption.subSelections.length > 0
+    ) {
       setSubScope(newScopeOption.subSelections[0]?.value || '');
     } else {
       setSubScope('');
@@ -154,7 +164,10 @@ export default function Dashboard() {
     {
       title: 'Tỷ lệ chuyển đổi',
       icon: 'IconPercentage',
-      revenue: data?.overview?.conversionRate?.thisMonthValue !== undefined ? `${data.overview.conversionRate.thisMonthValue.toLocaleString()}%` : '0%',
+      revenue:
+        data?.overview?.conversionRate?.thisMonthValue !== undefined
+          ? `${data.overview.conversionRate.thisMonthValue.toLocaleString()}%`
+          : '0%',
       kpi: data?.overview?.conversionRate?.kpiProgress?.toString() || '0',
       color: 'orange',
       lastMonth: data?.overview?.conversionRate?.lastMonthValue,
@@ -219,7 +232,6 @@ export default function Dashboard() {
         topEmployees={topPerformersData?.performance?.topEmployees || []}
         topProducts={topPerformersData?.performance?.topProducts || []}
       />
-
     </TitleWithDescription>
   );
 }

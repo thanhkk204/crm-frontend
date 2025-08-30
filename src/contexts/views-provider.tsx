@@ -29,9 +29,7 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
   const { isWorkspaceActive } = useAuth();
   const { handleFindObjItems } = useObjectItemsProvider();
   const findAllViewsOperationSignature = findAllViewsOperationSignatureFactory({
-    objectMetadataItem: handleFindObjItems(
-      CoreObjectNameSingular.View,
-    ),
+    objectMetadataItem: handleFindObjItems(CoreObjectNameSingular.View),
   });
 
   const { data, refetch } = useFindManyRecords({
@@ -47,27 +45,46 @@ const ViewsProvider: FC<PropsWithChildren> = ({ children }) => {
     });
   }, [data]);
 
-  const handleFindViewByObjectItem = useCallback((objectId?: string) => {
-    return views?.find(view => view?.objectMetadataId === objectId);
-  }, [views]);
+  const handleFindViewByObjectItem = useCallback(
+    (objectId?: string) => {
+      return views?.find(view => view?.objectMetadataId === objectId);
+    },
+    [views],
+  );
 
-  const handleFindViewById = useCallback((viewId?: string) => {
-    return views?.find(view => view?.id === viewId);
-  }, [views]);
+  const handleFindViewById = useCallback(
+    (viewId?: string) => {
+      return views?.find(view => view?.id === viewId);
+    },
+    [views],
+  );
 
-  const handleFilterViewByObjectItem = useCallback((objectId?: string) => {
-    return views?.filter(view => view?.objectMetadataId === objectId).sort((a, b) => a.position - b.position);
-  }, [views]);
+  const handleFilterViewByObjectItem = useCallback(
+    (objectId?: string) => {
+      return views
+        ?.filter(view => view?.objectMetadataId === objectId)
+        .sort((a, b) => a.position - b.position);
+    },
+    [views],
+  );
 
   const values = useMemo(() => {
-    return { views: views ?? [], handleFindViewByObjectItem, refetch, handleFilterViewByObjectItem, handleFindViewById };
-  }, [views, handleFindViewByObjectItem, refetch, handleFilterViewByObjectItem, handleFindViewById]);
+    return {
+      views: views ?? [],
+      handleFindViewByObjectItem,
+      refetch,
+      handleFilterViewByObjectItem,
+      handleFindViewById,
+    };
+  }, [
+    views,
+    handleFindViewByObjectItem,
+    refetch,
+    handleFilterViewByObjectItem,
+    handleFindViewById,
+  ]);
 
-  return (
-    <ViewsContext value={values}>
-      {children}
-    </ViewsContext>
-  );
+  return <ViewsContext value={values}>{children}</ViewsContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

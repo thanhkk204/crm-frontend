@@ -1,7 +1,12 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/shadcn-ui/card';
 import BadgeStatus from '@/components/ui/badge-status';
 import { Download, Eye, FileText } from 'lucide-react';
 
@@ -33,8 +38,12 @@ export default function RecentReports() {
   return (
     <Card className="border-0 shadow-xl shadow-slate-500/10 bg-white/80 backdrop-blur-sm">
       <CardHeader className="pb-4">
-        <CardTitle className="text-lg font-semibold text-slate-900">Báo cáo gần đây</CardTitle>
-        <p className="text-sm text-slate-600 mt-1">Các báo cáo được tạo trong 7 ngày qua</p>
+        <CardTitle className="text-lg font-semibold text-slate-900">
+          Báo cáo gần đây
+        </CardTitle>
+        <p className="text-sm text-slate-600 mt-1">
+          Các báo cáo được tạo trong 7 ngày qua
+        </p>
       </CardHeader>
       <CardContent className="space-y-4">
         {recentReportsData.map((report, index) => (
@@ -53,13 +62,14 @@ export default function RecentReports() {
                   {report.type}
                   {' '}
                   •
-                  {' '}
                   {report.date}
                 </p>
               </div>
             </div>
             <div className="flex items-center space-x-3">
-              <BadgeStatus className={report.statusColor}>{report.status}</BadgeStatus>
+              <BadgeStatus className={report.statusColor}>
+                {report.status}
+              </BadgeStatus>
               <Button variant="ghost" size="sm" className="hover:bg-slate-100">
                 <Eye className="w-4 h-4" />
               </Button>

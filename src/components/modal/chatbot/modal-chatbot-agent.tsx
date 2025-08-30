@@ -5,8 +5,19 @@ import CheckboxField from '@/components/custom-fields/control-field/checkbox-fie
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SelectScrollModels from '@/components/selects-scroll/select-scroll-models';
-import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
-import { useCreateAgentMutation, useGetAgentQuery, useUpdateAgentMutation } from '@/generated/graphql';
+import {
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
+import {
+  useCreateAgentMutation,
+  useGetAgentQuery,
+  useUpdateAgentMutation,
+} from '@/generated/graphql';
 import { parseJson } from '@/utils/parse-json';
 import { chatbotAgentSchema } from '@/validations/chatbot-agent-token-schema';
 import { useFormik } from 'formik';
@@ -20,9 +31,17 @@ type ModalChatbotAgentProps = {
   reload?: () => void;
 } & IModalDefaultProps;
 
-const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId, reload }) => {
+const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({
+  open,
+  onClose,
+  agentId,
+  reload,
+}) => {
   const formId = useId();
-  const { data, loading } = useGetAgentQuery({ skip: !agentId, variables: { agentId: agentId ?? '' } });
+  const { data, loading } = useGetAgentQuery({
+    skip: !agentId,
+    variables: { agentId: agentId ?? '' },
+  });
   const [createAgent, { loading: loadingCreate }] = useCreateAgentMutation();
   const [updateAgent, { loading: loadingUpdate }] = useUpdateAgentMutation();
   const isLoading = loadingCreate || loadingUpdate;
@@ -86,7 +105,10 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
         enableFunctionCalling: current?.enableFunctionCalling ?? false,
         enableInternet: current?.enableInternet ?? false,
         enableRAG: current?.enableRAG ?? false,
-        knowledgeBaseIds: (parseJson((parseJson(current?.metadata as any) as any)?.knowledgeBaseIds)) || [],
+        knowledgeBaseIds:
+          parseJson(
+            (parseJson(current?.metadata as any) as any)?.knowledgeBaseIds,
+          ) || [],
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -125,10 +147,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
               required
             />
 
-            <SelectScrollKnowledge
-              formik={formik}
-              isMulti
-            />
+            <SelectScrollKnowledge formik={formik} isMulti />
 
             <InputField
               type="number"

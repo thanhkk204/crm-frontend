@@ -45,7 +45,10 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
-export default async function RootLayout({ params, children }: IPayloadParamsProps<object, object, true>) {
+export default async function RootLayout({
+  params,
+  children,
+}: IPayloadParamsProps<object, object, true>) {
   const { locale } = await params;
   // Using internationalization in Client Components
   const messages = await getMessages();
@@ -55,12 +58,13 @@ export default async function RootLayout({ params, children }: IPayloadParamsPro
 
   return (
     <html lang={locale}>
-      <body suppressHydrationWarning className={cn('bg-[#f9fafc]', nutito.className)}>
+      <body
+        suppressHydrationWarning
+        className={cn('bg-[#f9fafc]', nutito.className)}
+      >
         <ApolloWrapperProvider>
           <NextIntlClientCustomProvider locale={locale} messages={messages}>
-            <PostHogProvider>
-              {children}
-            </PostHogProvider>
+            <PostHogProvider>{children}</PostHogProvider>
           </NextIntlClientCustomProvider>
         </ApolloWrapperProvider>
 

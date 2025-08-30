@@ -73,7 +73,18 @@ export type CheckboxProps = {
   'checked'
 >;
 
-const Checkbox = ({ ref, className, checked, isIndeterminate, disabled, ...props }: CheckboxProps & { ref?: React.RefObject<React.ComponentRef<typeof CheckboxPrimitive.Root> | null> }) => (
+const Checkbox = ({
+  ref,
+  className,
+  checked,
+  isIndeterminate,
+  disabled,
+  ...props
+}: CheckboxProps & {
+  ref?: React.RefObject<React.ComponentRef<
+    typeof CheckboxPrimitive.Root
+  > | null>;
+}) => (
   <CheckboxPrimitive.Root
     ref={ref}
     disabled={disabled}
@@ -89,7 +100,11 @@ const Checkbox = ({ ref, className, checked, isIndeterminate, disabled, ...props
     )}
     {...props}
   >
-    <CheckboxIcon className="text-white z-10 w-4 h-3" checked={checked} isIndeterminate={isIndeterminate} />
+    <CheckboxIcon
+      className="text-white z-10 w-4 h-3"
+      checked={checked}
+      isIndeterminate={isIndeterminate}
+    />
   </CheckboxPrimitive.Root>
 );
 Checkbox.displayName = CheckboxPrimitive.Root.displayName;

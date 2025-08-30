@@ -9,14 +9,20 @@ import type {
   TransformedKpiData,
   TransformedKpiHistoryData,
 } from '@/types/kpi';
-import { useFetchKpiReportLazyQuery, useGetListKpisLazyQuery } from '@/generated/graphql';
+import {
+  useFetchKpiReportLazyQuery,
+  useGetListKpisLazyQuery,
+} from '@/generated/graphql';
 import {
   transformKpiHistory,
   transformKpiNodes,
   transformKpiOverview,
   transformKpiReport,
 } from '@/utils/kpi-data-transformers';
-import { getKpiFilterOptions, KPI_CATEGORY_LABELS } from '@/utils/kpi-enum-mappings';
+import {
+  getKpiFilterOptions,
+  KPI_CATEGORY_LABELS,
+} from '@/utils/kpi-enum-mappings';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type UseKpiDataOptions = {
@@ -30,7 +36,9 @@ export type UseKpiDataOptions = {
 };
 
 // Function to build KpiFilterInput from our filters
-const buildKpiFilter = (filters: UseKpiDataOptions['filters']): KpiFilterInput => {
+const buildKpiFilter = (
+  filters: UseKpiDataOptions['filters'],
+): KpiFilterInput => {
   const filterInput: KpiFilterInput = {};
 
   // Search filter - search in name and description
@@ -107,7 +115,9 @@ export type UseKpiDataReturn = {
   clearFilters: () => void;
 };
 
-export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn => {
+export const useKpiData = (
+  options: UseKpiDataOptions = {},
+): UseKpiDataReturn => {
   const { autoFetch = true, filters: initialFilters = {} } = options;
 
   // Local state for filters - sync with initialFilters
@@ -122,12 +132,15 @@ export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn =>
   }, [filters]);
 
   // Memoized initialFilters to prevent infinite re-renders
-  const memoizedInitialFilters = useMemo(() => initialFilters, [
-    initialFilters?.search,
-    initialFilters?.category,
-    initialFilters?.status,
-    initialFilters?.priority,
-  ]);
+  const memoizedInitialFilters = useMemo(
+    () => initialFilters,
+    [
+      initialFilters?.search,
+      initialFilters?.category,
+      initialFilters?.status,
+      initialFilters?.priority,
+    ],
+  );
 
   // Update filters when initialFilters change
   useEffect(() => {
@@ -135,7 +148,10 @@ export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn =>
   }, [memoizedInitialFilters]);
 
   // GraphQL query hooks
-  const [fetchKpisQuery, { data, loading: kpiLoading, error: apolloError, refetch }] = useGetListKpisLazyQuery({
+  const [
+    fetchKpisQuery,
+    { data, loading: kpiLoading, error: apolloError, refetch },
+  ] = useGetListKpisLazyQuery({
     fetchPolicy: 'cache-and-network',
     errorPolicy: 'all',
     onError: (error) => {
@@ -147,14 +163,15 @@ export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn =>
     },
   });
 
-  const [fetchKpiReportQuery, { data: reportData, loading: reportLoading }] = useFetchKpiReportLazyQuery({
-    fetchPolicy: 'cache-and-network',
-    errorPolicy: 'all',
-    onError: (error) => {
-      console.error('Error fetching KPI report:', error);
-      setError(error.message || 'Có lỗi xảy ra khi tải báo cáo KPI');
-    },
-  });
+  const [fetchKpiReportQuery, { data: reportData, loading: reportLoading }]
+    = useFetchKpiReportLazyQuery({
+      fetchPolicy: 'cache-and-network',
+      errorPolicy: 'all',
+      onError: (error) => {
+        console.error('Error fetching KPI report:', error);
+        setError(error.message || 'Có lỗi xảy ra khi tải báo cáo KPI');
+      },
+    });
 
   // Combined loading state
   const loading = kpiLoading || reportLoading;
@@ -221,9 +238,12 @@ export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn =>
   }, [stableFetchKpis]);
 
   // Apply filters function
-  const applyFilters = useCallback((newFilters: UseKpiDataOptions['filters']) => {
-    setFilters(prev => ({ ...prev, ...newFilters }));
-  }, []);
+  const applyFilters = useCallback(
+    (newFilters: UseKpiDataOptions['filters']) => {
+      setFilters(prev => ({ ...prev, ...newFilters }));
+    },
+    [],
+  );
 
   // Clear filters function
   const clearFilters = useCallback(() => {
@@ -240,7 +260,8 @@ export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn =>
   // Refetch when filters change with debounce
   useEffect(() => {
     // Skip if no filters are set initially and autoFetch is false
-    const hasAnyFilter = filters.search || filters.category || filters.status || filters.priority;
+    const hasAnyFilter
+      = filters.search || filters.category || filters.status || filters.priority;
     if (!hasAnyFilter && !autoFetch) {
       return;
     }
@@ -269,7 +290,14 @@ export const useKpiData = (options: UseKpiDataOptions = {}): UseKpiDataReturn =>
         clearTimeout(debounceTimeoutRef.current);
       }
     };
-  }, [filters.search, filters.category, filters.status, filters.priority, autoFetch, stableFetchKpis]);
+  }, [
+    filters.search,
+    filters.category,
+    filters.status,
+    filters.priority,
+    autoFetch,
+    stableFetchKpis,
+  ]);
 
   // Handle Apollo errors
   useEffect(() => {

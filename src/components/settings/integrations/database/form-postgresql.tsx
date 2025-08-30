@@ -4,7 +4,12 @@ import InputPasswordField from '@/components/custom-fields/text-field/input-pass
 const FormPostgresql = () => {
   return (
     <div className="grid grid-cols-2 gap-4">
-      <InputField name="ss" label="Database Name" placeholder="Default" classWapper="col-span-2" />
+      <InputField
+        name="ss"
+        label="Database Name"
+        placeholder="Default"
+        classWapper="col-span-2"
+      />
       <InputField name="ss" label="Host" placeholder="host" />
       <InputField name="ss" label="Port" placeholder="5432" />
       <InputField name="ss" label="User" placeholder="user" />

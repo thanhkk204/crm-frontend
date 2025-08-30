@@ -1,11 +1,22 @@
 import type { CreateTeamInput, Team } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
-import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { useCreateOneTeamMutation, useUpdateOneTeamMutation } from '@/generated/graphql';
+import SelectScrollDepartment from '@/components/selects-scroll/select-scroll-department';
+import SelectScrollEmployee from '@/components/selects-scroll/select-scroll-employee';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
+import {
+  useCreateOneTeamMutation,
+  useUpdateOneTeamMutation,
+} from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
@@ -25,8 +36,10 @@ const validateSchemaTeam = z.object({
 
 const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
   const formId = useId();
-  const [createOneTeam, { loading: loadingCreate }] = useCreateOneTeamMutation();
-  const [updateOneTeam, { loading: loadingUpdate }] = useUpdateOneTeamMutation();
+  const [createOneTeam, { loading: loadingCreate }]
+    = useCreateOneTeamMutation();
+  const [updateOneTeam, { loading: loadingUpdate }]
+    = useUpdateOneTeamMutation();
   const isLoading = loadingCreate || loadingUpdate;
   const isUpdate = !!team;
 
@@ -42,7 +55,9 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
       const onCompleted = (isUpdate: boolean) => {
         onClose?.();
         resetForm();
-        toast.success(isUpdate ? 'Cập nhật team thành công' : 'Thêm team thành công');
+        toast.success(
+          isUpdate ? 'Cập nhật team thành công' : 'Thêm team thành công',
+        );
         onReload?.();
       };
 
@@ -77,8 +92,8 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
       formik.setValues({
         name: team.name ?? '',
         description: team.description ?? '',
-        departmentId: team.departmentId ?? '',
-        teamLeaderId: team.teamLeadId ?? '',
+        departmentId: team?.department?.id ?? '',
+        teamLeaderId: team.teamLead?.id ?? '',
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -96,7 +111,11 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
         </DialogHeader>
 
         <DialogBody>
-          <form id={formId} onSubmit={formik?.handleSubmit} className="space-y-5">
+          <form
+            id={formId}
+            onSubmit={formik?.handleSubmit}
+            className="space-y-5"
+          >
             <InputField
               name="name"
               placeholder="Nhập tên team"
@@ -106,19 +125,17 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
             />
 
             <div className="grid grid-cols-2 gap-5">
-              <SelectField
+              <SelectScrollDepartment
                 name="departmentId"
                 label="Phòng ban"
                 placeholder="Chọn phòng ban"
-                options={[]}
                 formik={formik}
               />
 
-              <SelectField
+              <SelectScrollEmployee
                 name="teamLeaderId"
                 label="Trưởng nhóm"
                 placeholder="Chọn trưởng nhóm"
-                options={[]}
                 formik={formik}
               />
             </div>

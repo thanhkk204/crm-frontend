@@ -5,10 +5,14 @@ type BoxDashboardChannelProps = {
   startContent?: ReactNode;
 };
 
-const BoxDashboardChannel: FC<BoxDashboardChannelProps> = ({ startContent }) => {
+const BoxDashboardChannel: FC<BoxDashboardChannelProps> = ({
+  startContent,
+}) => {
   return (
     <div className="relative flex items-center gap-2">
-      {startContent && <div className="flex items-center justify-center">{startContent}</div>}
+      {startContent && (
+        <div className="flex items-center justify-center">{startContent}</div>
+      )}
       <div className="flex gap-1 justify-between items-center">
         <div className="flex items-center gap-1 text-[#233F80] font-medium">
           <span>130 khách</span>
@@ -19,7 +23,6 @@ const BoxDashboardChannel: FC<BoxDashboardChannelProps> = ({ startContent }) => 
         </div>
         <ArrowUpRight size={18} />
       </div>
-
     </div>
   );
 };

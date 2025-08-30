@@ -5,7 +5,8 @@ import { capitalize } from '@/utils/capitalize';
 import { IconCheck } from '@tabler/icons-react';
 
 const ObjectFilterDropdownBooleanSelect = () => {
-  const { applyOneRecordFilter, handleSetApplyRecordFilter } = useApplyOneRecordFilterProvider();
+  const { applyOneRecordFilter, handleSetApplyRecordFilter }
+    = useApplyOneRecordFilterProvider();
   const newValue = applyOneRecordFilter?.value;
   return (
     <div className="flex flex-col gap-1">
@@ -23,7 +24,7 @@ const ObjectFilterDropdownBooleanSelect = () => {
             }}
           >
             <BooleanDisplay value={item} />
-            {newValue === value && <IconCheck size={16} /> }
+            {newValue === value && <IconCheck size={16} />}
           </HoverItem>
         );
       })}

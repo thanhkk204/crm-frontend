@@ -7,9 +7,15 @@ export type IFormDefault<Values extends FormikValues = FormikValues> = {
   formik?: FormikProps<Values>;
   msgError?: string;
 };
-export type FieldWapperOmit = {} & Omit<WapperFieldProps, 'name' | 'children' | 'formik'>;
+export type FieldWapperOmit = {} & Omit<
+  WapperFieldProps,
+  'name' | 'children' | 'formik'
+>;
 
-export type FieldWapperControlOmit = {} & Omit<WapperControlProps, 'name' | 'children' | 'formik'>;
+export type FieldWapperControlOmit = {} & Omit<
+  WapperControlProps,
+  'name' | 'children' | 'formik'
+>;
 
 export type IConditionSegment = {
   field: string;

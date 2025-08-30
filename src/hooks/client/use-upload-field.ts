@@ -1,6 +1,9 @@
 'use client';
 import type { TFileListProps } from '@/types/fields';
-import type { IUseUploadField, IUseUploadFieldReturn } from '@/types/hooks/use-upload-field';
+import type {
+  IUseUploadField,
+  IUseUploadFieldReturn,
+} from '@/types/hooks/use-upload-field';
 import { videoSupportExtension } from '@/configs/validate-file';
 import { randomUUID } from '@/utils/clients/functions';
 import { checkValidateFiles, sliceFile } from '@/utils/clients/validate-file';

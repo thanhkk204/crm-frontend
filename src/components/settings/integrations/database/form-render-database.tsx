@@ -17,11 +17,7 @@ const FormRenderDatabase: FC<FormRenderDatabaseProps> = ({ type }) => {
     return null;
   }, [type]);
 
-  return (
-    <>
-      {Component && <Component />}
-    </>
-  );
+  return <>{Component && <Component />}</>;
 };
 
 export default FormRenderDatabase;

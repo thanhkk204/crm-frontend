@@ -4,8 +4,18 @@ import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { useCreateOneProductMutation, useUpdateProductMutation } from '@/generated/graphql';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
+import {
+  useCreateOneProductMutation,
+  useUpdateProductMutation,
+} from '@/generated/graphql';
 import { useFormik } from 'formik';
 import { useEffect, useId } from 'react';
 import { toast } from 'sonner';
@@ -26,10 +36,17 @@ const productValidationSchema = z.object({
   }),
 });
 
-const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleRefetch }) => {
+const ModalProducts: FC<ModalProductsProps> = ({
+  open,
+  onClose,
+  product,
+  handleRefetch,
+}) => {
   const formId = useId();
-  const [createOneProduct, { loading: loadingCreate }] = useCreateOneProductMutation();
-  const [updateProduct, { loading: loadingUpdate }] = useUpdateProductMutation();
+  const [createOneProduct, { loading: loadingCreate }]
+    = useCreateOneProductMutation();
+  const [updateProduct, { loading: loadingUpdate }]
+    = useUpdateProductMutation();
   const isLoading = loadingCreate || loadingUpdate;
   const isEdit = !!product?.id;
 
@@ -59,7 +76,10 @@ const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleR
       }
       createOneProduct({
         variables: {
-          createOneProductArgs: { ...values, price: Number(values?.price ?? 0) },
+          createOneProductArgs: {
+            ...values,
+            price: Number(values?.price ?? 0),
+          },
         },
         onCompleted: () => {
           toast.success('Thêm mới sản phẩm thành công');
@@ -83,7 +103,7 @@ const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleR
         imageUrl: product.imageUrl ?? '',
       });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product, open]);
 
   const handleClose = () => {
@@ -103,7 +123,11 @@ const ModalProducts: FC<ModalProductsProps> = ({ open, onClose, product, handleR
         </DialogHeader>
 
         <DialogBody>
-          <form id={formId} className="grid grid-cols-2 gap-4" onSubmit={formik.handleSubmit}>
+          <form
+            id={formId}
+            className="grid grid-cols-2 gap-4"
+            onSubmit={formik.handleSubmit}
+          >
             <InputField
               name="sku"
               label="Mã sản phẩm"

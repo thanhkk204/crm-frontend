@@ -44,8 +44,12 @@ const DashboardHeader = ({
   onSubScopeChange,
 }: DashboardHeaderProps) => {
   // Tìm scope option hiện tại để kiểm tra có subSelections không
-  const currentScopeOption = scopeOptions.find(option => option.value === scope);
-  const hasSubSelections = currentScopeOption?.subSelections && currentScopeOption.subSelections.length > 0;
+  const currentScopeOption = scopeOptions.find(
+    option => option.value === scope,
+  );
+  const hasSubSelections
+    = currentScopeOption?.subSelections
+      && currentScopeOption.subSelections.length > 0;
   return (
     <Card className="flex items-center justify-between px-4 py-3 rounded-lg shadow-sm">
       <div className="flex items-center gap-4">
@@ -55,7 +59,8 @@ const DashboardHeader = ({
             options={timePeriodOptions}
             placeholder="Thời gian"
             selected={period}
-            onChangeSelected={(value: unknown) => onPeriodChange(value as TimePeriod)}
+            onChangeSelected={(value: unknown) =>
+              onPeriodChange(value as TimePeriod)}
           />
         </div>
         <div className="flex items-center gap-2">
@@ -66,16 +71,24 @@ const DashboardHeader = ({
                 options={scopeOptions}
                 placeholder="Toàn bộ"
                 selected={scope}
-                onChangeSelected={(value: unknown) => onScopeChange(value as string)}
+                onChangeSelected={(value: unknown) =>
+                  onScopeChange(value as string)}
               />
             </div>
-            {hasSubSelections && currentScopeOption?.subSelections && onSubScopeChange && (
+            {hasSubSelections
+              && currentScopeOption?.subSelections
+              && onSubScopeChange && (
               <div className="w-48">
                 <SelectField
                   options={currentScopeOption.subSelections}
                   placeholder="Chọn..."
-                  selected={subScope || currentScopeOption.subSelections[0]?.value || ''}
-                  onChangeSelected={(value: unknown) => onSubScopeChange(value as string)}
+                  selected={
+                    subScope
+                    || currentScopeOption.subSelections[0]?.value
+                    || ''
+                  }
+                  onChangeSelected={(value: unknown) =>
+                    onSubScopeChange(value as string)}
                 />
               </div>
             )}

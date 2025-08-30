@@ -5,17 +5,18 @@ import { useMemo } from 'react';
 
 export type IconMappingProps = {
   icon?: keyof typeof SidebarIconMapping;
-} & Omit<IDefaultIcon, 'ref'> & PropsWithChildren;
+} & Omit<IDefaultIcon, 'ref'> &
+PropsWithChildren;
 
 const IconMapping: FC<IconMappingProps> = ({ icon, children, ...props }) => {
   const Icon = useMemo(() => {
-    return icon ? SidebarIconMapping[icon as keyof typeof SidebarIconMapping] : undefined;
+    return icon
+      ? SidebarIconMapping[icon as keyof typeof SidebarIconMapping]
+      : undefined;
   }, [icon]);
   return (
     <>
-      {
-        Icon && <Icon {...props} />
-      }
+      {Icon && <Icon {...props} />}
       {!Icon && children}
     </>
   );

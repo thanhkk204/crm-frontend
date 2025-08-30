@@ -1,29 +1,28 @@
 import { gql } from '@apollo/client';
 
 export const GET_AI_MODEL = gql`
-query getAiModels($first: Int, $after: String) {
-  aiModels(first: $first, after: $after) {
-    edges {
-      node {
-        id
-        name
-        createdAt
-        provider {
+  query getAiModels($first: Int, $after: String) {
+    aiModels(first: $first, after: $after) {
+      edges {
+        node {
           id
           name
-          isEnabled
+          createdAt
+          provider {
+            id
+            name
+            isEnabled
+          }
         }
+        cursor
       }
-      cursor
+      pageInfo {
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+      totalCount
     }
-    pageInfo {
-      hasNextPage
-      hasPreviousPage
-      startCursor
-      endCursor
-    }
-    totalCount
   }
-}
-
 `;

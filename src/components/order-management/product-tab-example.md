@@ -1,9 +1,9 @@
-  const renderProductsManagement = () => {
-    // Calculate product performance
-    const productPerformance = products.map((product) => {
-      const productOrders = orders.filter(order =>
-        order.items.some(item => item.productId === product.id),
-      );
+const renderProductsManagement = () => {
+// Calculate product performance
+const productPerformance = products.map((product) => {
+const productOrders = orders.filter(order =>
+order.items.some(item => item.productId === product.id),
+);
 
       const totalQuantity = productOrders.reduce((sum, order) =>
         sum + order.items.filter(item => item.productId === product.id)
@@ -200,4 +200,5 @@
         </div>
       </div>
     );
-  };
+
+};

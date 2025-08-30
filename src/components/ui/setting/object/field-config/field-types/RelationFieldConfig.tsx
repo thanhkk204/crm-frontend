@@ -13,18 +13,31 @@ type RelationFieldConfigProps = {
   objectMetadataItem?: ObjectMetadataItem;
 };
 
-export function RelationFieldConfig({ config, setConfig, errors: _errors, objectMetadataItem }: RelationFieldConfigProps) {
+export function RelationFieldConfig({
+  config,
+  setConfig,
+  errors: _errors,
+  objectMetadataItem,
+}: RelationFieldConfigProps) {
   // Sử dụng useEffect để log config sau khi thực sự được cập nhật
   useEffect(() => {
-    console.warn('RelationFieldConfig - UPDATED config.relatedObject:', config.relatedObject);
+    console.warn(
+      'RelationFieldConfig - UPDATED config.relatedObject:',
+      config.relatedObject,
+    );
   }, [config.relatedObject]);
 
-  const handleFormChange = (values: SettingsDataModelFieldRelationFormValues) => {
+  const handleFormChange = (
+    values: SettingsDataModelFieldRelationFormValues,
+  ) => {
     console.warn('RelationFieldConfig - values from form:', values); // Log values from form
 
     // Kiểm tra và log chi tiết về objectMetadataId
     if (!values.relation.objectMetadataId) {
-      console.error('WARNING: objectMetadataId is empty or undefined!', values.relation);
+      console.error(
+        'WARNING: objectMetadataId is empty or undefined!',
+        values.relation,
+      );
     }
 
     // Sử dụng String để đảm bảo luôn trả về một chuỗi, không bao giờ null/undefined
@@ -36,7 +49,9 @@ export function RelationFieldConfig({ config, setConfig, errors: _errors, object
     // Tạo bản sao của config để chỉnh sửa
     const updatedConfig: FieldConfig = {
       ...config,
-      relationType: values.relation.type as unknown as ('has_many' | 'belongs_to_one'),
+      relationType: values.relation.type as unknown as
+      | 'has_many'
+      | 'belongs_to_one',
       relatedObject: safeRelatedObject,
       icon: safeIcon,
       label: values.relation.field.label || '',

@@ -64,12 +64,11 @@ export const getRecordNodeFromRecord = <T extends ObjectRecord>({
         }
 
         if (
-          isFieldRelation({ type: fieldType }) && isFieldRelationOneToMany(relationType)
+          isFieldRelation({ type: fieldType })
+          && isFieldRelationOneToMany(relationType)
         ) {
           const oneToManyObjectMetadataItem = objectMetadataItems.find(
-            item =>
-              item.namePlural
-              === namePlural,
+            item => item.namePlural === namePlural,
           );
 
           if (!oneToManyObjectMetadataItem) {
@@ -96,11 +95,7 @@ export const getRecordNodeFromRecord = <T extends ObjectRecord>({
 
         switch (field.type) {
           case FieldMetadataType.RELATION: {
-            if (
-              isUndefined(
-                nameSingular,
-              )
-            ) {
+            if (isUndefined(nameSingular)) {
               return undefined;
             }
 
@@ -112,9 +107,7 @@ export const getRecordNodeFromRecord = <T extends ObjectRecord>({
               return undefined;
             }
 
-            const typeName = getObjectTypename(
-              nameSingular,
-            );
+            const typeName = getObjectTypename(nameSingular);
 
             if (computeReferences) {
               return [

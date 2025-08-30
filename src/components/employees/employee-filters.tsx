@@ -6,7 +6,11 @@ import { InputFilter } from '@/components/custom-fields/text-field/input-filter'
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { Label } from '@/components/shadcn-ui/label';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { EmployeeStatusEnum, EmploymentTypeEnum } from '@/generated/graphql';
 import { useDepartmentsForEmployee } from '@/hooks/employees/use-departments-for-employee';
 import { IconFilter, IconX } from '@tabler/icons-react';
@@ -32,7 +36,10 @@ const EmployeeFilters = ({
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
 
   // Get real department data from backend
-  const { departmentOptions: realDepartmentOptions, loading: _departmentsLoading } = useDepartmentsForEmployee();
+  const {
+    departmentOptions: realDepartmentOptions,
+    loading: _departmentsLoading,
+  } = useDepartmentsForEmployee();
 
   // Filter options using enums
   const statusOptions = [
@@ -63,8 +70,8 @@ const EmployeeFilters = ({
   ];
 
   // Count active filters
-  const activeFiltersCount = Object.values(filters).filter(value =>
-    value !== undefined && value !== null && value !== '',
+  const activeFiltersCount = Object.values(filters).filter(
+    value => value !== undefined && value !== null && value !== '',
   ).length;
 
   const hasActiveFilters = activeFiltersCount > 0 || searchText.trim() !== '';
@@ -82,7 +89,10 @@ const EmployeeFilters = ({
           disabled={loading}
         />
 
-        <Popover open={showAdvancedFilters} onOpenChange={setShowAdvancedFilters}>
+        <Popover
+          open={showAdvancedFilters}
+          onOpenChange={setShowAdvancedFilters}
+        >
           <PopoverTrigger asChild>
             <Button variant="outline" className="relative">
               <IconFilter size={18} />
@@ -121,7 +131,8 @@ const EmployeeFilters = ({
                     options={statusOptions}
                     placeholder="Chọn trạng thái"
                     selected={filters.status || ''}
-                    onChangeSelected={value => onFilterChange('status', value)}
+                    onChangeSelected={value =>
+                      onFilterChange('status', value)}
                     disabled={loading}
                   />
                 </div>
@@ -134,7 +145,8 @@ const EmployeeFilters = ({
                     options={departmentOptions}
                     placeholder="Chọn phòng ban"
                     selected={filters.departmentId || ''}
-                    onChangeSelected={value => onFilterChange('departmentId', value)}
+                    onChangeSelected={value =>
+                      onFilterChange('departmentId', value)}
                     disabled={loading}
                   />
                 </div>
@@ -147,7 +159,8 @@ const EmployeeFilters = ({
                     options={employmentTypeOptions}
                     placeholder="Chọn loại hợp đồng"
                     selected={filters.employmentType || ''}
-                    onChangeSelected={value => onFilterChange('employmentType', value)}
+                    onChangeSelected={value =>
+                      onFilterChange('employmentType', value)}
                     disabled={loading}
                   />
                 </div>
@@ -161,7 +174,9 @@ const EmployeeFilters = ({
       {hasActiveFilters && (
         <Card className="p-3">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-medium text-gray-600">Bộ lọc đang áp dụng:</span>
+            <span className="text-xs font-medium text-gray-600">
+              Bộ lọc đang áp dụng:
+            </span>
 
             {searchText.trim() && (
               <div className="flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">
@@ -183,7 +198,10 @@ const EmployeeFilters = ({
               <div className="flex items-center gap-1 bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
                 <span>
                   Trạng thái:
-                  {statusOptions.find(opt => opt.value === filters.status)?.label}
+                  {
+                    statusOptions.find(opt => opt.value === filters.status)
+                      ?.label
+                  }
                 </span>
                 <Button
                   onClick={() => onFilterChange('status', '')}
@@ -198,7 +216,11 @@ const EmployeeFilters = ({
               <div className="flex items-center gap-1 bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">
                 <span>
                   Phòng ban:
-                  {departmentOptions.find(opt => opt.value === filters.departmentId)?.label}
+                  {
+                    departmentOptions.find(
+                      opt => opt.value === filters.departmentId,
+                    )?.label
+                  }
                 </span>
                 <Button
                   onClick={() => onFilterChange('departmentId', '')}
@@ -213,7 +235,11 @@ const EmployeeFilters = ({
               <div className="flex items-center gap-1 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">
                 <span>
                   Hợp đồng:
-                  {employmentTypeOptions.find(opt => opt.value === filters.employmentType)?.label}
+                  {
+                    employmentTypeOptions.find(
+                      opt => opt.value === filters.employmentType,
+                    )?.label
+                  }
                 </span>
                 <Button
                   onClick={() => onFilterChange('employmentType', '')}
@@ -259,11 +285,15 @@ const EmployeeFilters = ({
                 <span>
                   Lương:
                   {' '}
-                  {filters.salaryMin ? `${filters.salaryMin.toLocaleString()}` : '0'}
+                  {filters.salaryMin
+                    ? `${filters.salaryMin.toLocaleString()}`
+                    : '0'}
                   {' '}
                   -
                   {' '}
-                  {filters.salaryMax ? `${filters.salaryMax.toLocaleString()}` : '∞'}
+                  {filters.salaryMax
+                    ? `${filters.salaryMax.toLocaleString()}`
+                    : '∞'}
                   {' '}
                   VND
                 </span>

@@ -1,4 +1,3 @@
-/* eslint-disable style/indent */
 'use client';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { RecordGqlEdge } from '@/types/graphql/record/RecordGqlEdge';
@@ -6,7 +5,16 @@ import FilterObject from '@/components/filter/object/filter-object';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { LoadingIcon } from '@/components/react-table-grid-custom/components/icons';
 import { Button } from '@/components/shadcn-ui/button';
-import { CustomDrawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerHeader, DrawerOverlay, DrawerTitle } from '@/components/ui/custom-drawer';
+import {
+  CustomDrawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerOverlay,
+  DrawerTitle,
+} from '@/components/ui/custom-drawer';
 import IconMapping from '@/components/ui/icon-mapping';
 import FieldsCard from '@/components/ui/record-display/FieldsCard';
 import { RecordDataProvider } from '@/contexts/RecordDataContext';
@@ -24,17 +32,15 @@ type ObjectMetadataComponentProps = {
   namePlural: string;
 };
 
-export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataComponentProps) {
-  const [applyRecordFilter, setApplyRecordFilter] = useState<IApplyOneRecordFilter[]>([]);
+export default function ObjectMetadataComponent({
+  namePlural,
+}: ObjectMetadataComponentProps) {
+  const [applyRecordFilter, setApplyRecordFilter] = useState<
+    IApplyOneRecordFilter[]
+  >([]);
   // Use custom hooks for logic separation
-  const {
-    objectMetadataItem,
-    records,
-    columns,
-    refetch,
-    totalCount,
-    loading,
-  } = useObjectMetadataComponent({ namePlural, applyRecordFilter });
+  const { objectMetadataItem, records, columns, refetch, totalCount, loading }
+    = useObjectMetadataComponent({ namePlural, applyRecordFilter });
 
   // Hook for updating records
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({
@@ -78,7 +84,10 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
       setIsSaving(true);
 
       // Filter out null and undefined values before updating
-      const filteredData = sanitizeRecordInput({ objectMetadataItem, recordInput: updatedData });
+      const filteredData = sanitizeRecordInput({
+        objectMetadataItem,
+        recordInput: updatedData,
+      });
 
       try {
         // Luôn xử lý như update, không phụ thuộc vào isAddingNew
@@ -189,7 +198,7 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
           size="sm"
           className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          {isCreating && (<LoadingIcon className="animate-spin h-4 w-4" />)}
+          {isCreating && <LoadingIcon className="animate-spin h-4 w-4" />}
           {!isCreating && <Plus className="h-4 w-4" />}
           {isCreating ? 'Đang tạo...' : 'Thêm record'}
         </Button>
@@ -205,7 +214,11 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
       )}
 
       {/* Drawer for record editing/creation */}
-      <CustomDrawer open={isDrawerOpen} onOpenChange={closeDrawer} position="right">
+      <CustomDrawer
+        open={isDrawerOpen}
+        onOpenChange={closeDrawer}
+        position="right"
+      >
         <DrawerOverlay />
         <DrawerContent className="flex flex-col" width="400px">
           <DrawerHeader>
@@ -236,18 +249,18 @@ export default function ObjectMetadataComponent({ namePlural }: ObjectMetadataCo
             <div ref={drawerContentRef} className="h-full overflow-y-auto">
               {selectedRecordData && objectMetadataItem
                 ? (
-                  <FieldsCard
-                    objectMetadataItem={objectMetadataItem}
-                    recordData={selectedRecordData}
-                    onSave={handleSave}
-                    loading={isSaving}
-                  />
-                )
+                    <FieldsCard
+                      objectMetadataItem={objectMetadataItem}
+                      recordData={selectedRecordData}
+                      onSave={handleSave}
+                      loading={isSaving}
+                    />
+                  )
                 : (
-                  <div className="text-center text-gray-500">
-                    Click vào một ô để chỉnh sửa toàn bộ bản ghi
-                  </div>
-                )}
+                    <div className="text-center text-gray-500">
+                      Click vào một ô để chỉnh sửa toàn bộ bản ghi
+                    </div>
+                  )}
             </div>
           </DrawerBody>
         </DrawerContent>

@@ -1,6 +1,10 @@
 'use client';
 
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { useState } from 'react';
 
 type FunnelStageData = {
@@ -16,7 +20,11 @@ type FunnelStagePopoverProps = {
   dropoffRate?: string;
 };
 
-const FunnelStagePopover = ({ stage, children, dropoffRate }: FunnelStagePopoverProps) => {
+const FunnelStagePopover = ({
+  stage,
+  children,
+  dropoffRate,
+}: FunnelStagePopoverProps) => {
   const [open, setOpen] = useState(false);
 
   return (

@@ -28,11 +28,23 @@ type AvatarPlaceholderProps = {
   color?: string;
   placeholderColorSeed?: string;
   limit?: number;
-} & VariantProps<typeof avatarPlaceholderVariants> & HTMLAttributes<HTMLDivElement>;
+} & VariantProps<typeof avatarPlaceholderVariants> &
+HTMLAttributes<HTMLDivElement>;
 
-const AvatarPlaceholder: FC<AvatarPlaceholderProps> = ({ name, className, size, placeholderColorSeed, color, style, limit = 1, ...props }) => {
-  const fixedColor = color || stringToHslColor(placeholderColorSeed ?? '', 75, 25);
-  const fixedBackgroundColor = color || stringToHslColor(placeholderColorSeed ?? '', 75, 85);
+const AvatarPlaceholder: FC<AvatarPlaceholderProps> = ({
+  name,
+  className,
+  size,
+  placeholderColorSeed,
+  color,
+  style,
+  limit = 1,
+  ...props
+}) => {
+  const fixedColor
+    = color || stringToHslColor(placeholderColorSeed ?? '', 75, 25);
+  const fixedBackgroundColor
+    = color || stringToHslColor(placeholderColorSeed ?? '', 75, 85);
 
   const viewName = useMemo(() => {
     return getInitials(name ?? '', limit);
@@ -40,8 +52,15 @@ const AvatarPlaceholder: FC<AvatarPlaceholderProps> = ({ name, className, size, 
 
   return (
     <div
-      className={cn(avatarPlaceholderVariants({ className, size }), 'flex items-center justify-center')}
-      style={{ color: fixedColor, backgroundColor: fixedBackgroundColor, ...(style || {}) }}
+      className={cn(
+        avatarPlaceholderVariants({ className, size }),
+        'flex items-center justify-center',
+      )}
+      style={{
+        color: fixedColor,
+        backgroundColor: fixedBackgroundColor,
+        ...(style || {}),
+      }}
       {...props}
     >
       {viewName}

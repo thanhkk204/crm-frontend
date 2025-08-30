@@ -1,5 +1,9 @@
 import type { FC } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import HoverItem from '@/components/ui/hover-item';
 import { SelectorWithIcon } from '@/components/ui/selector';
@@ -12,7 +16,8 @@ type SettingsSelectColorProps = {
 };
 
 const SettingsSelectColor: FC<SettingsSelectColorProps> = ({ color }) => {
-  const { backgroundColor: bgActive, textColor: textActive } = getBackgroundAndColor(color);
+  const { backgroundColor: bgActive, textColor: textActive }
+    = getBackgroundAndColor(color);
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -28,7 +33,10 @@ const SettingsSelectColor: FC<SettingsSelectColorProps> = ({ color }) => {
             const { backgroundColor, textColor } = getBackgroundAndColor(item);
             const isActive = item === color;
             return (
-              <HoverItem key={item} className="text-666666 rounded-sm p-[6px] flex items-center gap-3">
+              <HoverItem
+                key={item}
+                className="text-666666 rounded-sm p-[6px] flex items-center gap-3"
+              >
                 <SelectorWithIcon
                   icon={(
                     <div
@@ -40,7 +48,7 @@ const SettingsSelectColor: FC<SettingsSelectColorProps> = ({ color }) => {
                   title={item}
                   className="flex-1 [&>span]:capitalize"
                 />
-                {isActive && <IconCheck size={16} /> }
+                {isActive && <IconCheck size={16} />}
               </HoverItem>
             );
           })}

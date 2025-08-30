@@ -6,8 +6,12 @@ type DecorativeCircleProps = {
   className: string;
 };
 
-export const DecorativeCircle: React.FC<DecorativeCircleProps> = ({ className }) => (
-  <div className={`rounded-full bg-gradient-to-t from-[#FF9500] to-[#FFC76B] absolute ${className}`} />
+export const DecorativeCircle: React.FC<DecorativeCircleProps> = ({
+  className,
+}) => (
+  <div
+    className={`rounded-full bg-gradient-to-t from-[#FF9500] to-[#FFC76B] absolute ${className}`}
+  />
 );
 
 export const DecorativeElements: React.FC = () => (

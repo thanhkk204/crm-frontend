@@ -33,10 +33,7 @@ export const settingsDataModelFieldRelationFormSchema = z.object({
       ),
     objectMetadataId: z.string().uuid(),
     type: z.enum(
-      Object.keys(RELATION_TYPES) as [
-        RelationType,
-        ...RelationType[],
-      ],
+      Object.keys(RELATION_TYPES) as [RelationType, ...RelationType[]],
     ),
   }),
 });
@@ -54,8 +51,7 @@ type SettingsDataModelFieldRelationFormProps = {
 const RELATION_TYPE_OPTIONS = Object.entries(RELATION_TYPES)
   .filter(
     ([value]) =>
-      RelationType.ONE_TO_MANY !== value
-      && RelationType.MANY_TO_ONE !== value,
+      RelationType.ONE_TO_MANY !== value && RelationType.MANY_TO_ONE !== value,
   )
   .map(([value, { label, Icon }]) => ({
     label,
@@ -81,22 +77,33 @@ export const SettingsDataModelFieldRelationForm = ({
     objectMetadataItem,
   });
 
-  const [selectedRelationType, setSelectedRelationType] = useState(initialRelationType);
-  const [selectedObjectId, setSelectedObjectId] = useState(initialRelationObjectMetadataItem?.id || '');
-  const [fieldIcon, _setFieldIcon] = useState(initialRelationFieldMetadataItem.icon || '');
-  const [fieldLabel, setFieldLabel] = useState(initialRelationFieldMetadataItem.label || '');
+  const [selectedRelationType, setSelectedRelationType]
+    = useState(initialRelationType);
+  const [selectedObjectId, setSelectedObjectId] = useState(
+    initialRelationObjectMetadataItem?.id || '',
+  );
+  const [fieldIcon, _setFieldIcon] = useState(
+    initialRelationFieldMetadataItem.icon || '',
+  );
+  const [fieldLabel, setFieldLabel] = useState(
+    initialRelationFieldMetadataItem.label || '',
+  );
 
   const selectedObjectMetadataItem = useMemo(() => {
     return objectItems.find(item => item.id === selectedObjectId);
   }, [objectItems, selectedObjectId]);
 
-  const optionsObject = useMemo(() => objectItems
-    .filter(isObjectMetadataAvailableForRelation)
-    .map(objectMetadataItem => ({
-      label: objectMetadataItem.labelPlural,
-      value: objectMetadataItem.id,
-      Icon: objectMetadataItem.icon,
-    })), [objectItems]);
+  const optionsObject = useMemo(
+    () =>
+      objectItems
+        .filter(isObjectMetadataAvailableForRelation)
+        .map(objectMetadataItem => ({
+          label: objectMetadataItem.labelPlural,
+          value: objectMetadataItem.id,
+          Icon: objectMetadataItem.icon,
+        })),
+    [objectItems],
+  );
 
   // Notify parent component of form changes
   useEffect(() => {
@@ -130,7 +137,7 @@ export const SettingsDataModelFieldRelationForm = ({
       // Luôn gọi onFormChange để truyền dữ liệu lên component cha
       onFormChange(formValues);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedRelationType, selectedObjectId, fieldIcon, fieldLabel]);
 
   return (
@@ -170,8 +177,8 @@ export const SettingsDataModelFieldRelationForm = ({
           selectedObjectMetadataItem
             ? `Field on ${
                 selectedRelationType === RelationType.MANY_TO_ONE
-                  ? (selectedObjectMetadataItem.labelSingular || '')
-                  : (selectedObjectMetadataItem.labelPlural || '')
+                  ? selectedObjectMetadataItem.labelSingular || ''
+                  : selectedObjectMetadataItem.labelPlural || ''
               }`.trim()
             : 'Field on'
         }

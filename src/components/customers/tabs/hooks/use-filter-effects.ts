@@ -13,23 +13,24 @@ export const useFilterEffects = (
 ) => {
   // Debounced filter fetch
   const debouncedFetchFilters = useMemo(
-    () => debounce(() => {
-      fetchCustomers({
-        sortBy: filters.sortBy,
-        status: filters.status,
-        tier: filters.tier,
-        product: filters.product,
-        behavior: filters.behavior,
-        page: filters.page,
-        limit: filters.limit,
-        minOrderValue: filters.minOrderValue,
-        maxOrderValue: filters.maxOrderValue,
-        lastOrderAfter: filters.lastOrderAfter,
-        lastOrderBefore: filters.lastOrderBefore,
-        joinedAfter: filters.joinedAfter,
-        joinedBefore: filters.joinedBefore,
-      });
-    }, 100),
+    () =>
+      debounce(() => {
+        fetchCustomers({
+          sortBy: filters.sortBy,
+          status: filters.status,
+          tier: filters.tier,
+          product: filters.product,
+          behavior: filters.behavior,
+          page: filters.page,
+          limit: filters.limit,
+          minOrderValue: filters.minOrderValue,
+          maxOrderValue: filters.maxOrderValue,
+          lastOrderAfter: filters.lastOrderAfter,
+          lastOrderBefore: filters.lastOrderBefore,
+          joinedAfter: filters.joinedAfter,
+          joinedBefore: filters.joinedBefore,
+        });
+      }, 100),
     [fetchCustomers, filters],
   );
 

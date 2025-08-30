@@ -29,8 +29,12 @@ export const useRelationSettingsFormInitialValues = ({
     () =>
       relationObjectMetadataItemFromFieldMetadata
       ?? objectMetadataItem
-      ?? objectItems.filter(isObjectMetadataAvailableForRelation)[0]
-      ?? { id: '', icon: 'IconUsers', labelSingular: '', labelPlural: '' }, // Thêm giá trị mặc định đầy đủ
+      ?? objectItems.filter(isObjectMetadataAvailableForRelation)[0] ?? {
+        id: '',
+        icon: 'IconUsers',
+        labelSingular: '',
+        labelPlural: '',
+      }, // Thêm giá trị mặc định đầy đủ
     [
       objectMetadataItem,
       objectItems,
@@ -41,8 +45,14 @@ export const useRelationSettingsFormInitialValues = ({
   const initialRelationType
     = relationTypeFromFieldMetadata ?? RelationType.ONE_TO_MANY;
 
-  console.warn('useRelationSettingsFormInitialValues - initialRelationObjectMetadataItem:', initialRelationObjectMetadataItem); // Log initial object
-  console.warn('useRelationSettingsFormInitialValues - initialRelationType:', initialRelationType); // Log initial type
+  console.warn(
+    'useRelationSettingsFormInitialValues - initialRelationObjectMetadataItem:',
+    initialRelationObjectMetadataItem,
+  ); // Log initial object
+  console.warn(
+    'useRelationSettingsFormInitialValues - initialRelationType:',
+    initialRelationType,
+  ); // Log initial type
 
   return {
     disableFieldEdition:

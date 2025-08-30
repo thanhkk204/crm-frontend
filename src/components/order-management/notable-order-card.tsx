@@ -11,7 +11,12 @@ type NotableOrderCardProps = {
   isDue?: boolean;
 };
 
-const NotableOrderCard: FC<NotableOrderCardProps> = ({ id, customer, isDue, status }) => {
+const NotableOrderCard: FC<NotableOrderCardProps> = ({
+  id,
+  customer,
+  isDue,
+  status,
+}) => {
   const currentOption = (ORDER_STATE_LABELS as any)?.[status as any] ?? '';
   return (
     <div className="p-4 rounded-lg shadow-sm bg-red-50">
@@ -28,20 +33,12 @@ const NotableOrderCard: FC<NotableOrderCardProps> = ({ id, customer, isDue, stat
         </div>
         <div className="flex gap-2">
           {isDue && (
-            <BadgeUrgent
-              variant="solid"
-              color="red"
-              disableHover
-            >
+            <BadgeUrgent variant="solid" color="red" disableHover>
               Quá hạn
             </BadgeUrgent>
           )}
           {currentOption && (
-            <BadgeUrgent
-              variant="solid"
-              color="red"
-              disableHover
-            >
+            <BadgeUrgent variant="solid" color="red" disableHover>
               {currentOption}
             </BadgeUrgent>
           )}

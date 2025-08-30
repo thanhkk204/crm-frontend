@@ -14,20 +14,25 @@ const PageWorkspace = () => {
   const { currentWorkspace } = useAuth();
   const { isOpen, onClose, onOpen } = useDisclosure();
   const { handleUploadPicture, loading } = useUploadWorkspace();
-  const [updateWorkspace, { loading: isLoadingWorkspace }] = useUpdateWorkspaceMutation();
+  const [updateWorkspace, { loading: isLoadingWorkspace }]
+    = useUpdateWorkspaceMutation();
 
-  const handleUpdateWorkspace = useCallback((name: string, value: string) => {
-    if (!isLoadingWorkspace) {
-      updateWorkspace({ variables: { input: { [name]: value } } });
-    }
-  }, [isLoadingWorkspace, updateWorkspace]);
+  const handleUpdateWorkspace = useCallback(
+    (name: string, value: string) => {
+      if (!isLoadingWorkspace) {
+        updateWorkspace({ variables: { input: { [name]: value } } });
+      }
+    },
+    [isLoadingWorkspace, updateWorkspace],
+  );
 
   return (
     <>
       <HeadingForm title="Picture">
         <ImageUploadField
           disabled={loading}
-          changeFile={async ({ fileList }) => handleUploadPicture(fileList?.[0]?.originFileObj)}
+          changeFile={async ({ fileList }) =>
+            handleUploadPicture(fileList?.[0]?.originFileObj)}
           thumbnailUrl={currentWorkspace?.logo ?? ''}
         />
       </HeadingForm>
@@ -44,11 +49,26 @@ const PageWorkspace = () => {
         />
       </HeadingForm>
 
-      <HeadingForm title="Danger zone" description="Delete your whole workspace">
-        <Button onClick={onOpen} variant="outline" styleBtn="outline-destructive">Delete workspace</Button>
+      <HeadingForm
+        title="Danger zone"
+        description="Delete your whole workspace"
+      >
+        <Button
+          onClick={onOpen}
+          variant="outline"
+          styleBtn="outline-destructive"
+        >
+          Delete workspace
+        </Button>
       </HeadingForm>
 
-      <ModalActionDelete textButton="Delete workspace" title="Workspace Deletion" description="This action cannot be undone. This will permanently delete your entire workspace." open={isOpen} onClose={onClose} />
+      <ModalActionDelete
+        textButton="Delete workspace"
+        title="Workspace Deletion"
+        description="This action cannot be undone. This will permanently delete your entire workspace."
+        open={isOpen}
+        onClose={onClose}
+      />
     </>
   );
 };

@@ -17,11 +17,15 @@ type IValueProvider = {
 };
 
 const ActiveTabContext = createContext<IValueProvider>({
-  handleTab: () => { },
-  handleSubTab: () => { },
+  handleTab: () => {},
+  handleSubTab: () => {},
 });
 
-const ActiveTabProvider: FC<ActiveTabProviderProps> = ({ children, initValue, initSubTab }) => {
+const ActiveTabProvider: FC<ActiveTabProviderProps> = ({
+  children,
+  initValue,
+  initSubTab,
+}) => {
   const searchParams = useSearchParams();
   const tab = searchParams?.get('tab') || initValue;
   const subTab = searchParams?.get('sub') || initSubTab;
@@ -31,9 +35,12 @@ const ActiveTabProvider: FC<ActiveTabProviderProps> = ({ children, initValue, in
     router.replace(`?tab=${value}`);
   }, []);
 
-  const handleSubTab = useCallback((value: string) => {
-    router.replace(`?tab=${tab}&sub=${value}`);
-  }, [tab]);
+  const handleSubTab = useCallback(
+    (value: string) => {
+      router.replace(`?tab=${tab}&sub=${value}`);
+    },
+    [tab],
+  );
 
   const values = useMemo(() => {
     return {
@@ -44,7 +51,7 @@ const ActiveTabProvider: FC<ActiveTabProviderProps> = ({ children, initValue, in
     };
   }, [tab, subTab, handleTab, handleSubTab]);
 
-  return (<ActiveTabContext value={values}>{children}</ActiveTabContext>);
+  return <ActiveTabContext value={values}>{children}</ActiveTabContext>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

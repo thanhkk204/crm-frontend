@@ -1,4 +1,3 @@
-/* eslint-disable style/semi-spacing */
 import type { PaymentReminder } from '@/types/payment-reminder';
 import { isNaN } from 'lodash-es';
 
@@ -88,7 +87,10 @@ export const getReminderBadgeColor = (count: number): string => {
 /**
  * Filter orders by status
  */
-export const filterOrdersByStatus = (orders: PaymentReminder[], status: 'overdue' | 'upcoming' | 'multiple_reminders'): PaymentReminder[] => {
+export const filterOrdersByStatus = (
+  orders: PaymentReminder[],
+  status: 'overdue' | 'upcoming' | 'multiple_reminders',
+): PaymentReminder[] => {
   const now = new Date();
 
   switch (status) {
@@ -118,15 +120,21 @@ export const filterOrdersByStatus = (orders: PaymentReminder[], status: 'overdue
           if (isNaN(deadline.getTime())) {
             return false;
           }
-          const diffDays = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-          return diffDays >= 0 && diffDays <= 7 && order.paymentStatus !== 'paid';
+          const diffDays = Math.ceil(
+            (deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24),
+          );
+          return (
+            diffDays >= 0 && diffDays <= 7 && order.paymentStatus !== 'paid'
+          );
         } catch {
           return false;
         }
       });
 
     case 'multiple_reminders':
-      return orders.filter(order => order.remindersSent >= 2 && order.paymentStatus !== 'paid');
+      return orders.filter(
+        order => order.remindersSent >= 2 && order.paymentStatus !== 'paid',
+      );
 
     default:
       return orders;
@@ -143,7 +151,10 @@ export const calculateTotalReminders = (orders: PaymentReminder[]): number => {
 /**
  * Export orders to Excel
  */
-export const exportOrdersToExcel = async (orders: PaymentReminder[], filename: string = 'don-hang-qua-han.xlsx'): Promise<void> => {
+export const exportOrdersToExcel = async (
+  orders: PaymentReminder[],
+  filename: string = 'don-hang-qua-han.xlsx',
+): Promise<void> => {
   try {
     // Import xlsx dynamically to avoid SSR issues
     const XLSX = await import('xlsx');
@@ -169,10 +180,14 @@ export const exportOrdersToExcel = async (orders: PaymentReminder[], filename: s
         order.customer.email || '',
         order.product,
         formatCurrency(order.total),
-        order.deadline ? new Date(order.deadline).toLocaleDateString('vi-VN') : '',
+        order.deadline
+          ? new Date(order.deadline).toLocaleDateString('vi-VN')
+          : '',
         order.status,
         order.remindersSent.toString(),
-        order.lastReminderSent ? new Date(order.lastReminderSent).toLocaleDateString('vi-VN') : '',
+        order.lastReminderSent
+          ? new Date(order.lastReminderSent).toLocaleDateString('vi-VN')
+          : '',
       ]),
     ];
 
@@ -195,7 +210,7 @@ export const exportOrdersToExcel = async (orders: PaymentReminder[], filename: s
 
     // Style header row
     const headerRange = XLSX.utils.decode_range(worksheet['!ref'] || 'A1');
-    for (let col = headerRange.s.c;col <= headerRange.e.c;col++) {
+    for (let col = headerRange.s.c; col <= headerRange.e.c; col++) {
       const cellAddress = XLSX.utils.encode_cell({ r: 0, c: col });
       if (!worksheet[cellAddress]) {
         continue;
@@ -219,7 +234,10 @@ export const exportOrdersToExcel = async (orders: PaymentReminder[], filename: s
 /**
  * Export orders to CSV (legacy function - kept for backward compatibility)
  */
-export const exportOrdersToCSV = (orders: PaymentReminder[], filename: string = 'payment-reminders.csv'): void => {
+export const exportOrdersToCSV = (
+  orders: PaymentReminder[],
+  filename: string = 'payment-reminders.csv',
+): void => {
   const headers = [
     'Mã đơn',
     'Khách hàng',
@@ -235,18 +253,26 @@ export const exportOrdersToCSV = (orders: PaymentReminder[], filename: string = 
 
   const csvContent = [
     headers.join(','),
-    ...orders.map(order => [
-      order.orderNumber,
-      order.customer.name,
-      order.customer.phone,
-      order.customer.email || '',
-      order.product,
-      formatCurrency(order.total),
-      order.deadline ? new Date(order.deadline).toLocaleDateString('vi-VN') : '',
-      order.status,
-      order.remindersSent.toString(),
-      order.lastReminderSent ? new Date(order.lastReminderSent).toLocaleDateString('vi-VN') : '',
-    ].map(field => `"${field}"`).join(',')),
+    ...orders.map(order =>
+      [
+        order.orderNumber,
+        order.customer.name,
+        order.customer.phone,
+        order.customer.email || '',
+        order.product,
+        formatCurrency(order.total),
+        order.deadline
+          ? new Date(order.deadline).toLocaleDateString('vi-VN')
+          : '',
+        order.status,
+        order.remindersSent.toString(),
+        order.lastReminderSent
+          ? new Date(order.lastReminderSent).toLocaleDateString('vi-VN')
+          : '',
+      ]
+        .map(field => `"${field}"`)
+        .join(','),
+    ),
   ].join('\n');
 
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });

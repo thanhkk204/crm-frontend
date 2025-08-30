@@ -22,9 +22,7 @@ const CardIcon: FC<CardIconProps> = ({ icon, className, color }) => {
   const selectedColor = color || colors[0]; // Fallback to the first color if none is provided
 
   return (
-    <div className={cn('p-2 rounded-lg', selectedColor, className)}>
-      {icon}
-    </div>
+    <div className={cn('p-2 rounded-lg', selectedColor, className)}>{icon}</div>
   );
 };
 

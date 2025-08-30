@@ -17,8 +17,7 @@ type SocialLinkProps = {
 };
 
 export const SocialLink = ({ label, href, onClick, type }: SocialLinkProps) => {
-  const displayValue
-    = getDisplayValueByUrlType({ type, href }) ?? label;
+  const displayValue = getDisplayValueByUrlType({ type, href }) ?? label;
 
   return <RoundedLink href={href} onClick={onClick} label={displayValue} />;
 };

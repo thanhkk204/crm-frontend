@@ -5,7 +5,14 @@ import * as ProgressPrimitive from '@radix-ui/react-progress';
 
 import * as React from 'react';
 
-const Progress = ({ ref, className, value, ...props }: React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> & { ref?: React.RefObject<React.ElementRef<typeof ProgressPrimitive.Root> | null> }) => (
+const Progress = ({
+  ref,
+  className,
+  value,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> & {
+  ref?: React.RefObject<React.ElementRef<typeof ProgressPrimitive.Root> | null>;
+}) => (
   <ProgressPrimitive.Root
     ref={ref}
     className={cn(

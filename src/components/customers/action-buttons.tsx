@@ -3,7 +3,12 @@ import ButtonCustom from '@/components/core-ui/button-custom';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Download, Plus } from 'lucide-react';
 import { Button } from '../shadcn-ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../shadcn-ui/dropdown-menu';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../shadcn-ui/dropdown-menu';
 
 type ActionButtonsProps = {
   onExportExcel?: () => void;
@@ -13,7 +18,12 @@ type ActionButtonsProps = {
   recordCount?: number;
 };
 
-export function ActionButtons({ onExportExcel, onExportCSV, onAddCustomerAction, recordCount }: ActionButtonsProps) {
+export function ActionButtons({
+  onExportExcel,
+  onExportCSV,
+  onAddCustomerAction,
+  recordCount,
+}: ActionButtonsProps) {
   return (
     <div className="hidden lg:flex items-center gap-3">
       <DropdownMenu>
@@ -25,16 +35,19 @@ export function ActionButtons({ onExportExcel, onExportCSV, onAddCustomerAction,
           >
             <Download className="w-4 h-4 mr-2" />
             Xuất dữ liệu
-            <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700 hover:!bg-green-100">{recordCount ?? 0}</Badge>
+            <Badge
+              variant="secondary"
+              className="ml-2 bg-green-100 text-green-700 hover:!bg-green-100"
+            >
+              {recordCount ?? 0}
+            </Badge>
           </ButtonCustom>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={onExportExcel}>
             Xuất Excel
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={onExportCSV}>
-            Xuất CSV
-          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={onExportCSV}>Xuất CSV</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 

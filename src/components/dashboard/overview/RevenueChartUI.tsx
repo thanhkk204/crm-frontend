@@ -1,11 +1,23 @@
 'use client';
 
 import type { ChartPeriod } from '@/generated/graphql';
-import type { ChartDataPoint, RevenueChartSummaryData } from './hooks/useRevenueChart';
+import type {
+  ChartDataPoint,
+  RevenueChartSummaryData,
+} from './hooks/useRevenueChart';
 import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
 import TextWithIcon from '@/components/design/text-with-icon';
 import React from 'react';
-import { Bar, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Bar,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { CustomRangeDialog } from './custom-range-dialog';
 
 export type RevenueChartUIProps = {
@@ -23,11 +35,11 @@ export type RevenueChartUIProps = {
 
 export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
   isDialogOpen = false,
-  setIsDialogOpen = () => { },
+  setIsDialogOpen = () => {},
   chartData,
   summaryData,
   loading,
-  selectCustomDate = () => { },
+  selectCustomDate = () => {},
 }) => (
   <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm mb-8">
     <div className="flex items-center justify-between">
@@ -85,19 +97,35 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
       <EnhancedSummaryCards
         cardType="revenue"
         value={summaryData?.thisMonthRevenue?.toLocaleString('vi-VN') || '0'}
-        growth={summaryData?.revenueGrowthPct !== undefined ? `${summaryData.revenueGrowthPct}%` : '+0%'}
-        growthDirection={summaryData?.revenueGrowthPct && summaryData.revenueGrowthPct >= 0 ? 'up' : 'down'}
+        growth={
+          summaryData?.revenueGrowthPct !== undefined
+            ? `${summaryData.revenueGrowthPct}%`
+            : '+0%'
+        }
+        growthDirection={
+          summaryData?.revenueGrowthPct && summaryData.revenueGrowthPct >= 0
+            ? 'up'
+            : 'down'
+        }
         isLoading={loading}
       />
       <EnhancedSummaryCards
         cardType="target"
         value={summaryData?.thisMonthKpiTarget?.toLocaleString('vi-VN') || '0'}
-        completion={summaryData?.kpiProgress !== undefined ? `${summaryData.kpiProgress}% hoàn thành` : '0% hoàn thành'}
+        completion={
+          summaryData?.kpiProgress !== undefined
+            ? `${summaryData.kpiProgress}% hoàn thành`
+            : '0% hoàn thành'
+        }
         isLoading={loading}
       />
       <EnhancedSummaryCards
         cardType="growth"
-        value={summaryData?.avgGrowthPct !== undefined ? `${summaryData.avgGrowthPct}%` : '+0%'}
+        value={
+          summaryData?.avgGrowthPct !== undefined
+            ? `${summaryData.avgGrowthPct}%`
+            : '+0%'
+        }
         subtitle="Tăng trưởng trung bình"
         isLoading={loading}
       />
@@ -106,14 +134,21 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
     <div className="relative">
       <div className="h-80 bg-gradient-to-br from-white via-blue-50/20 to-blue-100/30 rounded-xl p-6 border border-blue-100/40 shadow-inner">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
+          <ComposedChart
+            data={chartData}
+            margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
+          >
             <defs>
               <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#3b82f6" stopOpacity={0.8} />
                 <stop offset="100%" stopColor="#93c5fd" stopOpacity={0.3} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" strokeOpacity={0.5} />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke="#e2e8f0"
+              strokeOpacity={0.5}
+            />
             <XAxis
               dataKey="date"
               stroke="#64748b"
@@ -128,7 +163,8 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
               fontWeight="500"
               tickLine={false}
               axisLine={{ stroke: '#cbd5e1', strokeWidth: 1 }}
-              tickFormatter={value => `${Number(value).toLocaleString('vi-VN')}`}
+              tickFormatter={value =>
+                `${Number(value).toLocaleString('vi-VN')}`}
               width={120}
             />
             <Tooltip
@@ -152,7 +188,9 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
                     <div key="tooltip-content" className="space-y-1">
                       <div>
                         <span className="text-[#151D48] text-[16px] font-semibold">{`${formattedValue} VND`}</span>
-                        <span className="block font-medium text-blue-600">💰 Doanh thu</span>
+                        <span className="block font-medium text-blue-600">
+                          💰 Doanh thu
+                        </span>
                       </div>
                       <div className="pt-1 border-t border-gray-200">
                         <span className="text-[14px] font-medium text-green-600">
@@ -176,7 +214,12 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
               strokeWidth={3}
               strokeDasharray="8 4"
               dot={false}
-              activeDot={{ r: 6, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }}
+              activeDot={{
+                r: 6,
+                fill: '#10b981',
+                stroke: '#fff',
+                strokeWidth: 2,
+              }}
               name="KPI"
               isAnimationActive={false}
             />
@@ -193,7 +236,9 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
         <div className="absolute bottom-4 left-6 flex items-center space-x-6 bg-white/90 px-4 py-2 rounded-full shadow-md backdrop-blur-sm">
           <div className="flex items-center space-x-2">
             <div className="w-3 h-3 bg-blue-500 rounded" />
-            <span className="text-xs font-semibold text-gray-700">Doanh thu</span>
+            <span className="text-xs font-semibold text-gray-700">
+              Doanh thu
+            </span>
           </div>
           <div className="flex items-center space-x-2">
             <div

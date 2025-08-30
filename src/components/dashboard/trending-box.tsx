@@ -12,7 +12,13 @@ type TrendingBoxProps = {
   isBgNumber?: boolean;
 };
 
-const TrendingBox: FC<TrendingBoxProps> = ({ isUp, title, value, isReset, isBgNumber }) => {
+const TrendingBox: FC<TrendingBoxProps> = ({
+  isUp,
+  title,
+  value,
+  isReset,
+  isBgNumber,
+}) => {
   const isOther = isReset || isBgNumber;
   return (
     <div className="flex items-center gap-1">

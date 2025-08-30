@@ -5,7 +5,11 @@ import type { ValidationErrors } from '@/utils/validations/validation';
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn-ui/popover';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { Switch } from '@/components/shadcn-ui/switch';
 import { ICONS } from '@/types/fields/fields-type';
 import { generateFieldName } from '@/utils/validations/validation';
@@ -18,7 +22,12 @@ type IconAndNameSectionProps = {
   errors: ValidationErrors;
 };
 
-export function IconAndNameSection({ config, setConfig, fieldType, errors }: IconAndNameSectionProps) {
+export function IconAndNameSection({
+  config,
+  setConfig,
+  fieldType,
+  errors,
+}: IconAndNameSectionProps) {
   const [iconPopoverOpen, setIconPopoverOpen] = useState(false);
 
   const handleLabelChange = (label: string) => {
@@ -33,7 +42,8 @@ export function IconAndNameSection({ config, setConfig, fieldType, errors }: Ico
     setConfig(newConfig);
   };
 
-  const SelectedIcon = ICONS[config.icon as keyof typeof ICONS] || ICONS.Database;
+  const SelectedIcon
+    = ICONS[config.icon as keyof typeof ICONS] || ICONS.Database;
 
   return (
     <div className="space-y-4">
@@ -79,7 +89,9 @@ export function IconAndNameSection({ config, setConfig, fieldType, errors }: Ico
             placeholder="Enter field label"
             className={errors.label ? 'border-destructive' : ''}
           />
-          {errors.label && <p className="text-sm text-destructive">{errors.label}</p>}
+          {errors.label && (
+            <p className="text-sm text-destructive">{errors.label}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -91,7 +103,9 @@ export function IconAndNameSection({ config, setConfig, fieldType, errors }: Ico
             placeholder="field_name"
             className={errors.name ? 'border-destructive' : ''}
           />
-          {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
+          {errors.name && (
+            <p className="text-sm text-destructive">{errors.name}</p>
+          )}
         </div>
       </div>
 
@@ -100,7 +114,8 @@ export function IconAndNameSection({ config, setConfig, fieldType, errors }: Ico
           <Switch
             id="sync"
             checked={config.syncLabelWithName}
-            onCheckedChange={checked => setConfig({ ...config, syncLabelWithName: checked })}
+            onCheckedChange={checked =>
+              setConfig({ ...config, syncLabelWithName: checked })}
           />
           <Label htmlFor="sync" className="text-sm">
             Sync field name with label

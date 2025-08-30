@@ -7,19 +7,16 @@ export type IDefaultFieldItem = {
 };
 
 export type IKeyField =
-  FieldMetadataType.ADDRESS |
-  FieldMetadataType.BOOLEAN |
-  FieldMetadataType.TEXT |
-  FieldMetadataType.NUMBER |
-  FieldMetadataType.DATE_TIME |
-  FieldMetadataType.DATE |
-  FieldMetadataType.SELECT |
-  FieldMetadataType.MULTI_SELECT |
-  FieldMetadataType.CURRENCY |
-  FieldMetadataType.PHONES |
-  FieldMetadataType.RELATION;
+  | FieldMetadataType.ADDRESS
+  | FieldMetadataType.BOOLEAN
+  | FieldMetadataType.TEXT
+  | FieldMetadataType.NUMBER
+  | FieldMetadataType.DATE_TIME
+  | FieldMetadataType.DATE
+  | FieldMetadataType.SELECT
+  | FieldMetadataType.MULTI_SELECT
+  | FieldMetadataType.CURRENCY
+  | FieldMetadataType.PHONES
+  | FieldMetadataType.RELATION;
 
-export type IDefaultFields = Record<
-  IKeyField,
-  IDefaultFieldItem
->;
+export type IDefaultFields = Record<IKeyField, IDefaultFieldItem>;

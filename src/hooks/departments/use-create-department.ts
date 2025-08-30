@@ -6,17 +6,18 @@ import { use_CreateOneDepartmentMutation } from '@/generated/graphql';
 import { toast } from 'sonner';
 
 export const useCreateDepartment = (onSuccess?: () => void) => {
-  const [createDepartmentMutation, { loading, error }] = use_CreateOneDepartmentMutation({
-    onCompleted: () => {
-      toast.success('Tạo phòng ban thành công!');
-      onSuccess?.();
-    },
-    onError: (error) => {
-      toast.error(`Lỗi khi tạo phòng ban: ${error.message}`);
-    },
-    // Refetch queries after successful mutation
-    refetchQueries: ['_GetAllDepartment'],
-  });
+  const [createDepartmentMutation, { loading, error }]
+    = use_CreateOneDepartmentMutation({
+      onCompleted: () => {
+        toast.success('Tạo phòng ban thành công!');
+        onSuccess?.();
+      },
+      onError: (error) => {
+        toast.error(`Lỗi khi tạo phòng ban: ${error.message}`);
+      },
+      // Refetch queries after successful mutation
+      refetchQueries: ['_GetAllDepartment'],
+    });
 
   const createDepartment = async (values: DepartmentFormValues) => {
     try {

@@ -32,10 +32,11 @@ export function MetricCustomerCard({
   color,
 }: MetricCustomerCardProps) {
   return (
-    <Card className={cn(
-      'transition-all duration-300 hover:shadow-lg hover:scale-105 cursor-pointer',
-      colorClasses[color],
-    )}
+    <Card
+      className={cn(
+        'transition-all duration-300 hover:shadow-lg hover:scale-105 cursor-pointer',
+        colorClasses[color],
+      )}
     >
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
@@ -47,10 +48,11 @@ export function MetricCustomerCard({
         <div className="space-y-2">
           <h3 className="text-2xl font-bold text-gray-900">{value}</h3>
           <div className="flex items-center gap-2">
-            <div className={cn(
-              'flex items-center gap-1 text-sm font-medium',
-              changeType === 'increase' ? 'text-green-600' : 'text-red-600',
-            )}
+            <div
+              className={cn(
+                'flex items-center gap-1 text-sm font-medium',
+                changeType === 'increase' ? 'text-green-600' : 'text-red-600',
+              )}
             >
               {changeType === 'increase'
                 ? (

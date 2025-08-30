@@ -6,7 +6,10 @@ import type { RecordGqlNode } from '@/types/graphql/record/RecordGqlNode';
 import { Button } from '@/components/shadcn-ui/button';
 import { PropertyBox } from '@/components/ui/property-box/PropertyBox';
 import { PropertyBoxSkeletonLoader } from '@/components/ui/property-box/PropertyBoxSkeletonLoader';
-import { renderAddressField, renderNameField } from '@/components/ui/record-display/address-field-renderer';
+import {
+  renderAddressField,
+  renderNameField,
+} from '@/components/ui/record-display/address-field-renderer';
 import {
   renderActorField,
   renderBooleanField,
@@ -44,7 +47,9 @@ export function FieldsCard({
   useEffect(() => {
     setFormData((prevFormData) => {
       // Only update if recordData has changed
-      return JSON.stringify(prevFormData) !== JSON.stringify(recordData) ? recordData : prevFormData;
+      return JSON.stringify(prevFormData) !== JSON.stringify(recordData)
+        ? recordData
+        : prevFormData;
     });
     setHasChanges(false);
   }, [recordData]);
@@ -100,7 +105,12 @@ export function FieldsCard({
 
     // For non-editable fields, use the display value utility
     if (!isEditable) {
-      const displayValue = getDisplayValue(currentValue, field.type, field, objectMetadataItem);
+      const displayValue = getDisplayValue(
+        currentValue,
+        field.type,
+        field,
+        objectMetadataItem,
+      );
       return renderReadOnlyField(displayValue);
     }
 
@@ -118,11 +128,26 @@ export function FieldsCard({
       case 'NUMBER':
         return renderNumberField(field, currentValue, handleFieldChange);
       case 'LINKS':
-        return renderComplexField(field, 'LINKS', currentValue, handleFieldChange);
+        return renderComplexField(
+          field,
+          'LINKS',
+          currentValue,
+          handleFieldChange,
+        );
       case 'EMAILS':
-        return renderComplexField(field, 'EMAILS', currentValue, handleFieldChange);
+        return renderComplexField(
+          field,
+          'EMAILS',
+          currentValue,
+          handleFieldChange,
+        );
       case 'PHONES':
-        return renderComplexField(field, 'PHONES', currentValue, handleFieldChange);
+        return renderComplexField(
+          field,
+          'PHONES',
+          currentValue,
+          handleFieldChange,
+        );
       case 'ADDRESS':
         return renderAddressField(field, currentValue, handleFieldChange);
       case 'FULL_NAME':
@@ -171,9 +196,25 @@ export function FieldsCard({
               {loading
                 ? (
                     <div className="flex items-center">
-                      <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                      <svg
+                        className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                        />
                       </svg>
                       Đang lưu...
                     </div>

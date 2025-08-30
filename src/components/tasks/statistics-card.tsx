@@ -74,7 +74,6 @@ export const cardHoverColorVariants = cva(
           'hover:data-[active=false]:from-teal-100 hover:data-[active=false]:to-teal-50 hover:data-[active=false]:border-teal-200',
           'text-teal-600 [&>div>div[data-type=desc]]:text-teal-500',
         ].join(' '),
-
       } satisfies Record<keyColorHover, string>,
     },
     defaultVariants: {
@@ -94,14 +93,26 @@ export type StatisticsCardProps = {
   rato?: ReactNode;
 };
 
-const StatisticsCard: FC<StatisticsCardProps> = ({ title, color = 'blue', active, icon, fallBackIcon, value = 0, suffix = 'so với tháng trước', rato }) => {
+const StatisticsCard: FC<StatisticsCardProps> = ({
+  title,
+  color = 'blue',
+  active,
+  icon,
+  fallBackIcon,
+  value = 0,
+  suffix = 'so với tháng trước',
+  rato,
+}) => {
   return (
     <CardUI
       data-active={!!active}
       rounded="lg"
       gradientForm={color}
       border={color}
-      className={cn('cursor-pointer transition-all duration-200 flex items-center justify-between', cardHoverColorVariants({ color }))}
+      className={cn(
+        'cursor-pointer transition-all duration-200 flex items-center justify-between',
+        cardHoverColorVariants({ color }),
+      )}
       shadow="md"
     >
       <div>

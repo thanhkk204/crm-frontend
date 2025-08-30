@@ -1,9 +1,16 @@
 /* eslint-disable unicorn/throw-new-error */
 import { GRAPHQL_ENDPOINT } from '@/constants/graphql';
 import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
-import { ApolloHttpLinkInit, ApolloHttpSetContext, ApolloOnError } from './apollo-partial';
+import {
+  ApolloHttpLinkInit,
+  ApolloHttpSetContext,
+  ApolloOnError,
+} from './apollo-partial';
 
-export const apolloInit = (url: string = GRAPHQL_ENDPOINT, serverToken?: string) => {
+export const apolloInit = (
+  url: string = GRAPHQL_ENDPOINT,
+  serverToken?: string,
+) => {
   // Bước 1: Tạo link HTTP tới server GraphQL
   const httpLink = ApolloHttpLinkInit(url);
 

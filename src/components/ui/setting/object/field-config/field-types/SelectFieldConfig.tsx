@@ -11,7 +11,11 @@ type SelectFieldConfigProps = {
   errors: ValidationErrors;
 };
 
-export function SelectFieldConfig({ config, setConfig, errors }: SelectFieldConfigProps) {
+export function SelectFieldConfig({
+  config,
+  setConfig,
+  errors,
+}: SelectFieldConfigProps) {
   const addOption = () => {
     const options = config.options || [];
     let nextIndex = 1;
@@ -79,10 +83,15 @@ export function SelectFieldConfig({ config, setConfig, errors }: SelectFieldConf
         </Button>
       </div>
 
-      {errors.options && <p className="text-sm text-destructive">{errors.options}</p>}
+      {errors.options && (
+        <p className="text-sm text-destructive">{errors.options}</p>
+      )}
       <div className="space-y-2 max-h-60 overflow-y-auto">
         {(config.options || []).map((option, index) => (
-          <div key={option.value || `option-${index}`} className="flex items-center gap-2">
+          <div
+            key={option.value || `option-${index}`}
+            className="flex items-center gap-2"
+          >
             <Input
               placeholder="Option label"
               value={option.label}
@@ -91,7 +100,9 @@ export function SelectFieldConfig({ config, setConfig, errors }: SelectFieldConf
             />
             <Button
               type="button"
-              variant={config.defaultValue === option.value ? 'default' : 'ghost'}
+              variant={
+                config.defaultValue === option.value ? 'default' : 'ghost'
+              }
               size="sm"
               onClick={() => handleSetDefaultValue(option.value)}
               className="shrink-0"
@@ -129,7 +140,10 @@ export function SelectFieldConfig({ config, setConfig, errors }: SelectFieldConf
           <span>
             Default value:
             {' '}
-            {config.options?.find(opt => opt.value === config.defaultValue)?.label}
+            {
+              config.options?.find(opt => opt.value === config.defaultValue)
+                ?.label
+            }
           </span>
         </div>
       )}

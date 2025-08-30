@@ -95,8 +95,16 @@ const EnhancedDepartmentCard = ({
             </div>
           </div>
           <div className="flex items-center space-x-2">
-            <BadgeStatus color={(status === DepartmentStatusEnum.ACTIVE || isActive) ? 'green' : 'gray'}>
-              {(status === DepartmentStatusEnum.ACTIVE || isActive) ? 'Hoạt động' : 'Không hoạt động'}
+            <BadgeStatus
+              color={
+                status === DepartmentStatusEnum.ACTIVE || isActive
+                  ? 'green'
+                  : 'gray'
+              }
+            >
+              {status === DepartmentStatusEnum.ACTIVE || isActive
+                ? 'Hoạt động'
+                : 'Không hoạt động'}
             </BadgeStatus>
             <DepartmentActionsPopover
               department={department}

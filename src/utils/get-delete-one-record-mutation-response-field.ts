@@ -1,4 +1,4 @@
-'';
+('');
 
 import { capitalize } from './capitalize';
 

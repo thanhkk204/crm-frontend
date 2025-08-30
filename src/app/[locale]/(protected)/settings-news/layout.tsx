@@ -3,10 +3,7 @@ import ActiveTabProvider from '@/contexts/active-tab-provider';
 
 const LayoutSetting: FC<PropsWithChildren> = ({ children }) => {
   return (
-    <ActiveTabProvider
-      initValue="company"
-      initSubTab="employee"
-    >
+    <ActiveTabProvider initValue="company" initSubTab="employee">
       {children}
     </ActiveTabProvider>
   );

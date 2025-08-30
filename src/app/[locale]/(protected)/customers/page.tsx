@@ -9,7 +9,12 @@ import { CustomerListTab } from '@/components/customers/tabs/customer-list-tab';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { ModalCustomer } from '@/components/modal/customers/modal-customer';
 import { ModalCustomerTier } from '@/components/modal/customers/modal-customer-tier';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/shadcn-ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/shadcn-ui/tabs';
 import { aiSuggestions } from '@/configs/fake-data/customers-analytics-data';
 import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analytics-real';
 import { useCustomerFilters } from '@/hooks/customers/use-customer-filters';
@@ -26,7 +31,10 @@ const CustomersPage = () => {
   const [customerCount, setCustomerCount] = useState<number>(0);
 
   // Ref để lấy dữ liệu export từ CustomerListTab
-  const exportDataRef = useRef<{ customers: any[]; columns: ExcelColumn[] } | null>(null);
+  const exportDataRef = useRef<{
+    customers: any[];
+    columns: ExcelColumn[];
+  } | null>(null);
 
   const handleCustomerCreated = () => {
     setRefreshKey(prev => prev + 1);
@@ -97,21 +105,13 @@ const CustomersPage = () => {
         onTierClick={handleTierClick}
       />
 
-      <AISuggestionsSection
-        aiSuggestions={aiSuggestions}
-      />
+      <AISuggestionsSection aiSuggestions={aiSuggestions} />
 
       <Tabs defaultValue="list">
         <TabsList>
-          <TabsTrigger value="list">
-            🗂️ Danh sách
-          </TabsTrigger>
-          <TabsTrigger value="analysis">
-            📊 Phân tích
-          </TabsTrigger>
-          <TabsTrigger value="ai">
-            🤖 AI Insights
-          </TabsTrigger>
+          <TabsTrigger value="list">🗂️ Danh sách</TabsTrigger>
+          <TabsTrigger value="analysis">📊 Phân tích</TabsTrigger>
+          <TabsTrigger value="ai">🤖 AI Insights</TabsTrigger>
         </TabsList>
 
         <TabsContent value="list">

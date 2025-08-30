@@ -1,9 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import type {
-  CreateOneLeadReq,
-  Lead,
-  LeadSource,
-} from '@/generated/graphql';
+import type { CreateOneLeadReq, Lead, LeadSource } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -16,8 +12,21 @@ import SelectScrollPriorityLead from '@/components/selects-scroll/select-scoll-p
 import SelectScrollSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
-import { Dialog, DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle } from '@/components/shadcn-ui/dialog';
-import { optionsCompanySize, optionsIndustry, optionsPreferredContactMethod, optionsPreferredTime, optionsTimeline } from '@/configs/options/lead';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogControl,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/shadcn-ui/dialog';
+import {
+  optionsCompanySize,
+  optionsIndustry,
+  optionsPreferredContactMethod,
+  optionsPreferredTime,
+  optionsTimeline,
+} from '@/configs/options/lead';
 import {
   useCreateOneLeadMutation,
   useUpdateOneLeadMutation,
@@ -54,7 +63,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       source: undefined,
       priority: undefined,
       assigneeId: '',
-      tags: [], // Array of tag values
+      tagIds: [], // Array of tag values
       productIds: [], // Array of product IDs
       content: '',
       description: '',
@@ -70,12 +79,18 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
       if (lead) {
         const dataUpdate = {
           id: lead?.id,
-          ...(diffObjects(lead, newValues)),
+          ...diffObjects(lead, newValues),
         };
 
         updateLead({
           variables: {
-            input: omit(dataUpdate, ['company', 'facebook', 'website', 'linkedin', 'sourceDetail']) as any,
+            input: omit(dataUpdate, [
+              'company',
+              'facebook',
+              'website',
+              'linkedin',
+              'sourceDetail',
+            ]) as any,
           },
           onCompleted: () => {
             toast.success('Cập nhật lead thành công!');
@@ -128,8 +143,10 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         source: lead?.source as unknown as LeadSource,
         priority: lead?.priority ?? undefined,
         assigneeId: lead?.assigneeId ?? '',
-        tags: lead?.tags?.filter(Boolean).map(String) ?? [],
-        productIds: lead?.productLeads?.edges?.map((edge: any) => edge.node.product.id) ?? [],
+        tagIds: lead?.tags?.filter(Boolean).map(String) ?? [],
+        productIds:
+          lead?.productLeads?.edges?.map((edge: any) => edge.node.product.id)
+          ?? [],
         content: lead?.content ?? '',
         description: lead?.description ?? '',
         leadScore: lead?.leadScore ?? 0,
@@ -295,7 +312,9 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
                   formik={formik}
                   className="h-4 px-0"
                   classWapper="md:col-span-2 [&>div]:flex [&>div]:items-center [&>div]:gap-2"
-                  endContent={<div className="w-8">{formik?.values?.leadScore ?? 0}</div>}
+                  endContent={
+                    <div className="w-8">{formik?.values?.leadScore ?? 0}</div>
+                  }
                 />
               </div>
             </WapperField>
@@ -362,7 +381,6 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
         />
       </DialogContent>
     </Dialog>
-
   );
 };
 

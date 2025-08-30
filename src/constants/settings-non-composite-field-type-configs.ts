@@ -1,7 +1,37 @@
-import type { FieldBooleanValue, FieldDateTimeValue, FieldDateValue, FieldJsonValue, FieldNumberValue, FieldRelationValue, FieldTextValue, FieldUUidValue } from '@/types/fieldDataTypes';
-import type { SettingsFieldTypeCategoryType, SettingsNonCompositeFieldType } from '@/types/graphql';
-import type { FieldArrayValue, FieldMultiSelectValue, FieldRatingValue, FieldSelectValue } from '@/types/record-fields/FieldMetadata';
-import { IconIllustrationArray, IconIllustrationCalendarEvent, IconIllustrationCalendarTime, IconIllustrationJson, IconIllustrationNumbers, IconIllustrationOneToMany, IconIllustrationStar, IconIllustrationTag, IconIllustrationTags, IconIllustrationText, IconIllustrationToggle, IconIllustrationUid } from '@/components/icons';
+import type {
+  FieldBooleanValue,
+  FieldDateTimeValue,
+  FieldDateValue,
+  FieldJsonValue,
+  FieldNumberValue,
+  FieldRelationValue,
+  FieldTextValue,
+  FieldUUidValue,
+} from '@/types/fieldDataTypes';
+import type {
+  SettingsFieldTypeCategoryType,
+  SettingsNonCompositeFieldType,
+} from '@/types/graphql';
+import type {
+  FieldArrayValue,
+  FieldMultiSelectValue,
+  FieldRatingValue,
+  FieldSelectValue,
+} from '@/types/record-fields/FieldMetadata';
+import {
+  IconIllustrationArray,
+  IconIllustrationCalendarEvent,
+  IconIllustrationCalendarTime,
+  IconIllustrationJson,
+  IconIllustrationNumbers,
+  IconIllustrationOneToMany,
+  IconIllustrationStar,
+  IconIllustrationTag,
+  IconIllustrationTags,
+  IconIllustrationText,
+  IconIllustrationToggle,
+  IconIllustrationUid,
+} from '@/components/icons';
 import { FieldMetadataType } from '@/generated/graphql';
 
 export type SettingsFieldTypeConfig<T> = {
@@ -28,7 +58,8 @@ export const SETTINGS_NON_COMPOSITE_FIELD_TYPE_CONFIGS: SettingsNonCompositeFiel
     [FieldMetadataType.TEXT]: {
       label: 'Text',
       Icon: IconIllustrationText,
-      exampleValue: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum magna enim, dapibus non enim in, lacinia faucibus nunc. Sed interdum ante sed felis facilisis, eget ultricies neque molestie. Mauris auctor, justo eu volutpat cursus, libero erat tempus nulla, non sodales lorem lacus a est.',
+      exampleValue:
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum magna enim, dapibus non enim in, lacinia faucibus nunc. Sed interdum ante sed felis facilisis, eget ultricies neque molestie. Mauris auctor, justo eu volutpat cursus, libero erat tempus nulla, non sodales lorem lacus a est.',
       category: 'Basic',
     } as const satisfies SettingsFieldTypeConfig<FieldTextValue>,
     [FieldMetadataType.NUMERIC]: {

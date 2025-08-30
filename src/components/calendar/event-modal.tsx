@@ -6,10 +6,23 @@ import { format } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { BsSave } from 'react-icons/bs';
 import { Button } from '../shadcn-ui/button';
-import { Dialog, DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '../shadcn-ui/dialog';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '../shadcn-ui/dialog';
 import { Input } from '../shadcn-ui/input';
 import { Label } from '../shadcn-ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../shadcn-ui/select';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../shadcn-ui/select';
 import { Textarea } from '../shadcn-ui/textarea';
 import { useCalendar } from './calendar-context';
 
@@ -121,7 +134,11 @@ export default function EventModal() {
                 <Input
                   id="start"
                   type="datetime-local"
-                  value={formData.start ? format(new Date(formData.start), 'yyyy-MM-dd\'T\'HH:mm') : ''}
+                  value={
+                    formData.start
+                      ? format(new Date(formData.start), 'yyyy-MM-dd\'T\'HH:mm')
+                      : ''
+                  }
                   onChange={e => updateFormData('start', e.target.value)}
                   className="focus:ring-blue-500 focus:border-blue-500"
                 />
@@ -131,7 +148,11 @@ export default function EventModal() {
                 <Input
                   id="end"
                   type="datetime-local"
-                  value={formData.end ? format(new Date(formData.end), 'yyyy-MM-dd\'T\'HH:mm') : ''}
+                  value={
+                    formData.end
+                      ? format(new Date(formData.end), 'yyyy-MM-dd\'T\'HH:mm')
+                      : ''
+                  }
                   onChange={e => updateFormData('end', e.target.value)}
                   className="focus:ring-blue-500 focus:border-blue-500"
                 />
@@ -144,7 +165,8 @@ export default function EventModal() {
                 id="duration"
                 type="number"
                 value={formData.duration || 60}
-                onChange={e => updateFormData('duration', Number.parseInt(e.target.value))}
+                onChange={e =>
+                  updateFormData('duration', Number.parseInt(e.target.value))}
                 className="focus:ring-blue-500 focus:border-blue-500"
               />
             </div>
@@ -188,7 +210,6 @@ export default function EventModal() {
             </div>
           </div>
         </DialogFooter>
-
       </DialogContent>
     </Dialog>
   );

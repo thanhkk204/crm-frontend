@@ -31,7 +31,10 @@ const Sidebar = () => {
   return (
     <>
       <div
-        className={cn('z-[22] fixed top-0 left-0 bottom-0 bg-white shadow-xl flex flex-col pb-2 max-lg:w-60 transition-all duration-300', isCollapsed && 'max-lg:-left-[200%]')}
+        className={cn(
+          'z-[22] fixed top-0 left-0 bottom-0 bg-white shadow-xl flex flex-col pb-2 max-lg:w-60 transition-all duration-300',
+          isCollapsed && 'max-lg:-left-[200%]',
+        )}
         style={{ width: `${size}px` }}
       >
         <div className="flex items-center justify-between p-4 border-b border-gray-200 h-[80px] flex-shrink-0 gap-2 transition-none">
@@ -48,10 +51,11 @@ const Sidebar = () => {
         </div>
         <ScrollArea className="h-[calc(100%_-_16px)] p-4">
           <div className="space-y-1">
-            {(configSidebar)?.map((side, index) => {
+            {configSidebar?.map((side, index) => {
               const newPath = side?.path;
               const isChildren = side?.children && side?.children?.length > 0;
-              const activeParent = currentActiveSidebar?.position?.[0] === index;
+              const activeParent
+                = currentActiveSidebar?.position?.[0] === index;
 
               return (
                 <Fragment key={side.title}>
@@ -79,7 +83,13 @@ const Sidebar = () => {
                   )}
 
                   {isCollapsed && (
-                    <SidebarCollapsed isChildren={isChildren} side={side} index={index} position={currentActiveSidebar?.position} active={activeParent} />
+                    <SidebarCollapsed
+                      isChildren={isChildren}
+                      side={side}
+                      index={index}
+                      position={currentActiveSidebar?.position}
+                      active={activeParent}
+                    />
                   )}
                 </Fragment>
               );
@@ -102,7 +112,15 @@ const Sidebar = () => {
           </div>
         )} */}
       </div>
-      <div role="button" className={cn('fixed inset-0 bg-black/40 z-10 lg:hidden', isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible')} onClick={handleToggle}></div>
+      <div
+        role="button"
+        className={cn(
+          'fixed inset-0 bg-black/40 z-10 lg:hidden',
+          isCollapsed ? 'opacity-0 invisible' : 'opacity-100 visible',
+        )}
+        onClick={handleToggle}
+      >
+      </div>
     </>
   );
 };

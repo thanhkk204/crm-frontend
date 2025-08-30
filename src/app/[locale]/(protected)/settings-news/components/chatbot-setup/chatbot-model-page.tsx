@@ -11,33 +11,41 @@ import ActionDelete from '@/components/table-actions/action-delete';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
-import { useDeleteAiModelMutation, useGetAiModelsQuery } from '@/generated/graphql';
+import {
+  useDeleteAiModelMutation,
+  useGetAiModelsQuery,
+} from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
 const ChatbotModelPage = () => {
   const { data, refetch, loading } = useGetAiModelsQuery();
-  const { isOpen, onClose, handleForm, values } = useInitModal<AiModel | undefined>(undefined);
+  const { isOpen, onClose, handleForm, values } = useInitModal<
+    AiModel | undefined
+  >(undefined);
   const { showConfirmModal } = useConfirmModal();
   const [deleteModelBase] = useDeleteAiModelMutation();
 
-  const handleDelete = useCallback((id: string) => {
-    showConfirmModal({
-      onSubmit(stop) {
-        deleteModelBase({
-          variables: {
-            deleteAiModelId: id,
-          },
-          onCompleted: () => {
-            refetch();
-            stop();
-            toast.success('Xóa kho kiến thức thành công');
-          },
-        });
-      },
-    });
-  }, [showConfirmModal, deleteModelBase, refetch]);
+  const handleDelete = useCallback(
+    (id: string) => {
+      showConfirmModal({
+        onSubmit(stop) {
+          deleteModelBase({
+            variables: {
+              deleteAiModelId: id,
+            },
+            onCompleted: () => {
+              refetch();
+              stop();
+              toast.success('Xóa kho kiến thức thành công');
+            },
+          });
+        },
+      });
+    },
+    [showConfirmModal, deleteModelBase, refetch],
+  );
   return (
     <Card className="p-4 flex flex-col gap-4">
       <TitleWithDescription
@@ -45,7 +53,13 @@ const ChatbotModelPage = () => {
         title="Danh sách mô hình"
         className="flex items-center justify-between gap-3"
       >
-        <ButtonCustom color="blue" className="h-8" onClick={() => handleForm(undefined)}>Thêm mới</ButtonCustom>
+        <ButtonCustom
+          color="blue"
+          className="h-8"
+          onClick={() => handleForm(undefined)}
+        >
+          Thêm mới
+        </ButtonCustom>
       </TitleWithDescription>
 
       <CardPlaceholderEmpty
@@ -72,8 +86,14 @@ const ChatbotModelPage = () => {
 
               <div className="flex justify-end mt-5">
                 <ActionWapper>
-                  <ActionEdit values={currentItem as AiModel} onClick={handleForm} />
-                  <ActionDelete values={currentItem?.id} onClick={handleDelete} />
+                  <ActionEdit
+                    values={currentItem as AiModel}
+                    onClick={handleForm}
+                  />
+                  <ActionDelete
+                    values={currentItem?.id}
+                    onClick={handleDelete}
+                  />
                 </ActionWapper>
               </div>
             </CardUI>

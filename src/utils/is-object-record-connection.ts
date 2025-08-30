@@ -2,7 +2,9 @@ import type { FieldMetadataItem } from '@/types/graphql';
 import { RelationType } from '@/generated/graphql';
 
 export const assertUnreachable = (x: never, errorMessage?: string): never => {
-  throw new Error(errorMessage ?? `Didn't expect to get here with value: ${String(x)}`);
+  throw new Error(
+    errorMessage ?? `Didn't expect to get here with value: ${String(x)}`,
+  );
 };
 
 export const isObjectRecordConnection = (

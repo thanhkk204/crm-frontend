@@ -1,7 +1,13 @@
 'use client';
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
-import { DialogBody, DialogContent, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { useState } from 'react';
 import CustomerDetailTabs from './customer-detail-tabs';
 import CustomerHeader from './customer-header';
@@ -51,13 +57,22 @@ export default function CustomerDetailModal({
       case 'details':
         return <CustomerOverviewTab customer={customer} />;
       case 'interactions':
-        return <CustomerInteractionsTab onAddInteraction={handleAddInteraction} />;
+        return (
+          <CustomerInteractionsTab onAddInteraction={handleAddInteraction} />
+        );
       case 'orders':
         return <CustomerOrdersTab customer={customer} />;
       case 'notes':
-        return <CustomerNotesTab onAddNote={handleAddNote} customer={customer} />;
+        return (
+          <CustomerNotesTab onAddNote={handleAddNote} customer={customer} />
+        );
       case 'ai-suggestions':
-        return <CustomerAiTab customer={customer} onRefreshSuggestions={handleRefreshSuggestions} />;
+        return (
+          <CustomerAiTab
+            customer={customer}
+            onRefreshSuggestions={handleRefreshSuggestions}
+          />
+        );
       default:
         return <CustomerOverviewTab customer={customer} />;
     }
@@ -67,15 +82,18 @@ export default function CustomerDetailModal({
     <NonModalDialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-4 border-b border-gray-200">
-          <DialogTitle className="text-lg font-semibold text-gray-900">Chi tiết khách hàng</DialogTitle>
+          <DialogTitle className="text-lg font-semibold text-gray-900">
+            Chi tiết khách hàng
+          </DialogTitle>
         </DialogHeader>
 
         <DialogBody>
-          <CustomerHeader
-            customer={customer}
-          />
+          <CustomerHeader customer={customer} />
 
-          <CustomerDetailTabs activeTab={activeTab} onTabChange={setActiveTab} />
+          <CustomerDetailTabs
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+          />
 
           <div className="min-h-[400px]">{renderTabContent()}</div>
         </DialogBody>

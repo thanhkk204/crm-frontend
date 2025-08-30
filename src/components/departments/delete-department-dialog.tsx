@@ -1,7 +1,14 @@
 'use client';
 
 import { Button } from '@/components/shadcn-ui/button';
-import { DialogBody, DialogContent, DialogFooter, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
+import {
+  DialogBody,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  NonModalDialog,
+} from '@/components/shadcn-ui/dialog';
 import { IconAlertTriangle } from '@tabler/icons-react';
 
 type DeleteDepartmentDialogProps = {
@@ -69,7 +76,10 @@ const DeleteDepartmentDialog = ({
             {department.employeeCount && department.employeeCount > 0 && (
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-3">
                 <div className="flex items-start space-x-2">
-                  <IconAlertTriangle size={16} className="text-yellow-600 mt-0.5" />
+                  <IconAlertTriangle
+                    size={16}
+                    className="text-yellow-600 mt-0.5"
+                  />
                   <div className="text-sm text-yellow-800">
                     <p className="font-medium">Cảnh báo:</p>
                     <p>
@@ -90,10 +100,14 @@ const DeleteDepartmentDialog = ({
 
             {/* Consequences */}
             <div className="space-y-2">
-              <p className="text-sm font-medium text-gray-900">Hành động này sẽ:</p>
+              <p className="text-sm font-medium text-gray-900">
+                Hành động này sẽ:
+              </p>
               <ul className="text-sm text-gray-600 space-y-1 ml-4">
                 <li>• Xóa vĩnh viễn phòng ban khỏi hệ thống</li>
-                <li>• Có thể ảnh hưởng đến dữ liệu nhân viên thuộc phòng ban này</li>
+                <li>
+                  • Có thể ảnh hưởng đến dữ liệu nhân viên thuộc phòng ban này
+                </li>
                 <li>• Không thể hoàn tác sau khi thực hiện</li>
               </ul>
             </div>

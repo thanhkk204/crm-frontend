@@ -15,7 +15,8 @@ export function DefaultFieldConfig({ fieldType }: DefaultFieldConfigProps) {
         {fieldType}
       </Badge>
       <p className="text-sm text-muted-foreground">
-        This field type has a simple configuration and will be available in the preview.
+        This field type has a simple configuration and will be available in the
+        preview.
       </p>
     </div>
   );

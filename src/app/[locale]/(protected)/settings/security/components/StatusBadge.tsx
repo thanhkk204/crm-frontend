@@ -13,7 +13,8 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
     switch (status) {
       case DomainStatus.ACTIVE:
         return {
-          className: 'bg-green-50 text-green-700 hover:bg-green-50 hover:text-green-700 flex items-center gap-1',
+          className:
+            'bg-green-50 text-green-700 hover:bg-green-50 hover:text-green-700 flex items-center gap-1',
           icon: <FiCheckCircle className="h-3 w-3" />,
           label: 'Active',
         };
@@ -26,13 +27,15 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
         };
       case DomainStatus.PENDING:
         return {
-          className: 'bg-orange-50 text-orange-700 hover:bg-orange-50 hover:text-orange-700 flex items-center gap-1',
+          className:
+            'bg-orange-50 text-orange-700 hover:bg-orange-50 hover:text-orange-700 flex items-center gap-1',
           icon: <FaClock className="h-3 w-3" />,
           label: 'Pending',
         };
       case DomainStatus.ERROR:
         return {
-          className: 'bg-red-50 text-red-700 hover:bg-red-50 hover:text-red-700 flex items-center gap-1',
+          className:
+            'bg-red-50 text-red-700 hover:bg-red-50 hover:text-red-700 flex items-center gap-1',
           icon: <FiAlertCircle className="h-3 w-3" />,
           label: 'Error',
         };
@@ -50,10 +53,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   const combinedClassName = `${config.className} ${className}`.trim();
 
   return (
-    <Badge
-      variant={config.variant}
-      className={combinedClassName}
-    >
+    <Badge variant={config.variant} className={combinedClassName}>
       {config.icon}
       {config.label}
     </Badge>

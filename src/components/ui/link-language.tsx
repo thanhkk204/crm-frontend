@@ -9,12 +9,24 @@ import { useMemo } from 'react';
 
 type LinkLanguageProps = {
   isExternal?: boolean;
-} & LinkProps & PropsWithChildren & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps>;
+} & LinkProps &
+PropsWithChildren &
+Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkProps>;
 
-const LinkLanguage: FC<LinkLanguageProps> = ({ ref, href, children, isExternal, ...props }: LinkLanguageProps & { ref?: React.RefObject<HTMLAnchorElement | null> }) => {
+const LinkLanguage: FC<LinkLanguageProps> = ({
+  ref,
+  href,
+  children,
+  isExternal,
+  ...props
+}: LinkLanguageProps & { ref?: React.RefObject<HTMLAnchorElement | null> }) => {
   const locale = useLocale();
   const newHref = useMemo(
-    () => joinPathParent(locale === AppConfig.defaultLocale ? '' : locale, href as string),
+    () =>
+      joinPathParent(
+        locale === AppConfig.defaultLocale ? '' : locale,
+        href as string,
+      ),
     [href, locale],
   );
   return (

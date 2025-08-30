@@ -1,5 +1,10 @@
 'use client';
-import type { ApplyRecordFilterValue, IApplyOneRecordFilter, IApplyViewFilter, PlayloadHandleClickObjFilter } from '@/types/fields/apply-record-filter';
+import type {
+  ApplyRecordFilterValue,
+  IApplyOneRecordFilter,
+  IApplyViewFilter,
+  PlayloadHandleClickObjFilter,
+} from '@/types/fields/apply-record-filter';
 import type { ViewFilterOperand } from '@/types/views';
 import type { FC, PropsWithChildren } from 'react';
 import { RECORD_SORT_DIRECTIONS } from '@/types/fields';
@@ -11,11 +16,11 @@ import { createContext, use, useCallback, useMemo, useState } from 'react';
 
 const ApplyOneRecordFilterContext = createContext<ApplyRecordFilterValue>({
   isViewShowFilter: () => false,
-  handleClearFilter: () => { },
-  handleClick: () => { },
-  handleSetApplyRecordFilter: () => { },
+  handleClearFilter: () => {},
+  handleClick: () => {},
+  handleSetApplyRecordFilter: () => {},
   isSort: false,
-  handleDefaultDirection: () => { },
+  handleDefaultDirection: () => {},
 });
 
 export type ApplyOneRecordFilterProviderProps = PropsWithChildren & {
@@ -26,28 +31,44 @@ export type ApplyOneRecordFilterProviderProps = PropsWithChildren & {
   isNoReset?: boolean;
 };
 
-const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({ children, onSaveFilter, isSort, initApplyOneRecordFilter, initViewFilter, isNoReset }) => {
-  const [applyOneRecordFilter, setApplyOneRecordFilter] = useState<IApplyOneRecordFilter | undefined>(initApplyOneRecordFilter);
-  const [viewFilter, setViewFilter] = useState<IApplyViewFilter>(initViewFilter ?? ApplyViewFilter.FILTER_INPUT);
+const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({
+  children,
+  onSaveFilter,
+  isSort,
+  initApplyOneRecordFilter,
+  initViewFilter,
+  isNoReset,
+}) => {
+  const [applyOneRecordFilter, setApplyOneRecordFilter] = useState<
+    IApplyOneRecordFilter | undefined
+  >(initApplyOneRecordFilter);
+  const [viewFilter, setViewFilter] = useState<IApplyViewFilter>(
+    initViewFilter ?? ApplyViewFilter.FILTER_INPUT,
+  );
 
-  const isViewShowFilter = useCallback((view: IApplyViewFilter) => {
-    return viewFilter === view;
-  }, [viewFilter]);
+  const isViewShowFilter = useCallback(
+    (view: IApplyViewFilter) => {
+      return viewFilter === view;
+    },
+    [viewFilter],
+  );
 
-  const handleSetApplyRecordFilter = useCallback((obj: Partial<IApplyOneRecordFilter>) => {
-    setApplyOneRecordFilter({
-      ...(applyOneRecordFilter ?? {}),
-      ...obj,
-    } as IApplyOneRecordFilter);
-  }, [applyOneRecordFilter]);
+  const handleSetApplyRecordFilter = useCallback(
+    (obj: Partial<IApplyOneRecordFilter>) => {
+      setApplyOneRecordFilter({
+        ...(applyOneRecordFilter ?? {}),
+        ...obj,
+      } as IApplyOneRecordFilter);
+    },
+    [applyOneRecordFilter],
+  );
 
   const handleSetViewFilter = useCallback((shouldShowSubMenu?: boolean) => {
-    const typeView: IApplyViewFilter
-      = isUndefined(shouldShowSubMenu)
-        ? ApplyViewFilter.FILTER_INPUT
-        : shouldShowSubMenu
-          ? ApplyViewFilter.FILTER_SUBMEMU
-          : ApplyViewFilter.FILTER_END;
+    const typeView: IApplyViewFilter = isUndefined(shouldShowSubMenu)
+      ? ApplyViewFilter.FILTER_INPUT
+      : shouldShowSubMenu
+        ? ApplyViewFilter.FILTER_SUBMEMU
+        : ApplyViewFilter.FILTER_END;
     setViewFilter(typeView);
   }, []);
 
@@ -60,44 +81,78 @@ const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({ c
     });
   }, [handleSetApplyRecordFilter, isSort]);
 
-  const handleClick = useCallback(({ e, field, subFieldName, shouldShowSubMenu }: PlayloadHandleClickObjFilter) => {
-    !isSort && handleSetViewFilter(shouldShowSubMenu);
-
-    let operands: ViewFilterOperand[] = [];
-    if (!shouldShowSubMenu) {
-      operands = getRecordFilterOperands({
-        filterType: field?.type as any,
-        subFieldName,
-      }) || [];
-    }
-
-    handleSetApplyRecordFilter({
+  const handleClick = useCallback(
+    ({
+      e,
       field,
-      ...(!shouldShowSubMenu && !isSort && {
-        subFieldName,
-        operands,
-        operand: operands?.[0],
-      }),
-      id: randomUUID(),
-    });
-    !isSort && e?.preventDefault();
-  }, [handleSetViewFilter, handleSetApplyRecordFilter, isSort]);
+      subFieldName,
+      shouldShowSubMenu,
+    }: PlayloadHandleClickObjFilter) => {
+      !isSort && handleSetViewFilter(shouldShowSubMenu);
+
+      let operands: ViewFilterOperand[] = [];
+      if (!shouldShowSubMenu) {
+        operands
+          = getRecordFilterOperands({
+            filterType: field?.type as any,
+            subFieldName,
+          }) || [];
+      }
+
+      handleSetApplyRecordFilter({
+        field,
+        ...(!shouldShowSubMenu
+          && !isSort && {
+          subFieldName,
+          operands,
+          operand: operands?.[0],
+        }),
+        id: randomUUID(),
+      });
+      !isSort && e?.preventDefault();
+    },
+    [handleSetViewFilter, handleSetApplyRecordFilter, isSort],
+  );
 
   const handleClearFilter = useCallback(() => {
     if (
       (isViewShowFilter('FILTER_END') && applyOneRecordFilter?.value)
-      || (isSort && applyOneRecordFilter?.field)) {
+      || (isSort && applyOneRecordFilter?.field)
+    ) {
       onSaveFilter?.(applyOneRecordFilter);
     }
     if (!isNoReset) {
       setApplyOneRecordFilter(undefined);
       handleSetViewFilter();
     }
-  }, [handleSetViewFilter, isViewShowFilter, onSaveFilter, applyOneRecordFilter, isSort, isNoReset]);
+  }, [
+    handleSetViewFilter,
+    isViewShowFilter,
+    onSaveFilter,
+    applyOneRecordFilter,
+    isSort,
+    isNoReset,
+  ]);
 
   const values = useMemo((): ApplyRecordFilterValue => {
-    return { handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter, handleSetApplyRecordFilter, isSort: !!isSort, handleDefaultDirection };
-  }, [handleClick, isViewShowFilter, handleClearFilter, applyOneRecordFilter, handleSetApplyRecordFilter, isSort, handleDefaultDirection]);
+    return {
+      handleClick,
+      isViewShowFilter,
+      handleClearFilter,
+      applyOneRecordFilter,
+      handleSetApplyRecordFilter,
+      isSort: !!isSort,
+      handleDefaultDirection,
+    };
+  }, [
+    handleClick,
+    isViewShowFilter,
+    handleClearFilter,
+    applyOneRecordFilter,
+    handleSetApplyRecordFilter,
+    isSort,
+    handleDefaultDirection,
+  ]);
 
   return (
     <ApplyOneRecordFilterContext value={values}>
@@ -107,6 +162,7 @@ const ApplyOneRecordFilterProvider: FC<ApplyOneRecordFilterProviderProps> = ({ c
 };
 
 // eslint-disable-next-line react-refresh/only-export-components
-export const useApplyOneRecordFilterProvider = () => use(ApplyOneRecordFilterContext);
+export const useApplyOneRecordFilterProvider = () =>
+  use(ApplyOneRecordFilterContext);
 
 export default ApplyOneRecordFilterProvider;

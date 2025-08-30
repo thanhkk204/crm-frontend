@@ -15,25 +15,37 @@ const OrderManagementTabs: React.FC = () => {
   return (
     <div className="mt-6">
       <Tabs>
-        <TabItem active={activeTab === 'overview'} onClick={() => setActiveTab('overview')}>
+        <TabItem
+          active={activeTab === 'overview'}
+          onClick={() => setActiveTab('overview')}
+        >
           <div className="flex items-center gap-2">
             <FiActivity size={18} />
             <span>Tổng quan</span>
           </div>
         </TabItem>
-        <TabItem active={activeTab === 'orders'} onClick={() => setActiveTab('orders')}>
+        <TabItem
+          active={activeTab === 'orders'}
+          onClick={() => setActiveTab('orders')}
+        >
           <div className="flex items-center gap-2">
             <FiShoppingCart size={18} />
             <span>Đơn hàng</span>
           </div>
         </TabItem>
-        <TabItem active={activeTab === 'products'} onClick={() => setActiveTab('products')}>
+        <TabItem
+          active={activeTab === 'products'}
+          onClick={() => setActiveTab('products')}
+        >
           <div className="flex items-center gap-2">
             <FiCodesandbox size={18} />
             <span>Sản phẩm</span>
           </div>
         </TabItem>
-        <TabItem active={activeTab === 'payment-reminders'} onClick={() => setActiveTab('payment-reminders')}>
+        <TabItem
+          active={activeTab === 'payment-reminders'}
+          onClick={() => setActiveTab('payment-reminders')}
+        >
           <div className="flex items-center gap-2">
             <PiBellRingingThin size={18} />
             <span>Nhắc thanh toán</span>

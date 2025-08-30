@@ -21,7 +21,14 @@ type LeadsActionBarProps = {
   setConfigSearch?: Dispatch<SetStateAction<Record<string, any>>>;
 };
 
-const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCreate, setConfigSearch, configSearch }: LeadsActionBarProps) => {
+const LeadsActionBar = ({
+  activeView,
+  setActiveView,
+  handleAddLead,
+  isLoadingCreate,
+  setConfigSearch,
+  configSearch,
+}: LeadsActionBarProps) => {
   const { isOpen, onClose, onOpen } = useDisclosure();
 
   return (
@@ -31,7 +38,12 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
           <div className="flex rounded-md overflow-hidden border border-gray-200">
             <button
               type="button"
-              className={cn(`px-4 py-2 flex items-center gap-2`, activeView === 'table' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600')}
+              className={cn(
+                `px-4 py-2 flex items-center gap-2`,
+                activeView === 'table'
+                  ? 'bg-white shadow-sm'
+                  : 'bg-gray-50 text-gray-600',
+              )}
               onClick={() => setActiveView('table')}
             >
               <IconTable size={20} />
@@ -39,7 +51,12 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
             </button>
             <button
               type="button"
-              className={cn(`px-4 py-2 flex items-center gap-2`, activeView === 'kanban' ? 'bg-white shadow-sm' : 'bg-gray-50 text-gray-600')}
+              className={cn(
+                `px-4 py-2 flex items-center gap-2`,
+                activeView === 'kanban'
+                  ? 'bg-white shadow-sm'
+                  : 'bg-gray-50 text-gray-600',
+              )}
               onClick={() => setActiveView('kanban')}
             >
               <IconLayoutKanban size={20} />
@@ -54,26 +71,37 @@ const LeadsActionBar = ({ activeView, setActiveView, handleAddLead, isLoadingCre
             onChangeValue={(value) => {
               const { success } = emailSchema?.safeParse(value);
               if (success) {
-                setConfigSearch?.(prev => ({ ...prev, email: value, phoneNumber: '' }));
+                setConfigSearch?.(prev => ({
+                  ...prev,
+                  email: value,
+                  phoneNumber: '',
+                }));
               } else {
-                setConfigSearch?.(prev => ({ ...prev, phoneNumber: value, email: '' }));
+                setConfigSearch?.(prev => ({
+                  ...prev,
+                  phoneNumber: value,
+                  email: '',
+                }));
               }
             }}
           />
           <SelectScrollStatusLead
             selected={configSearch?.status}
-            onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, status: selected }))}
+            onChangeSelected={selected =>
+              setConfigSearch?.(prev => ({ ...prev, status: selected }))}
             placeholder="Chọn trạng thái"
           />
           <SelectScrollCity
             placeholder="Chọn khu vực"
             selected={configSearch?.provinceId}
-            onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, provinceId: selected }))}
+            onChangeSelected={selected =>
+              setConfigSearch?.(prev => ({ ...prev, provinceId: selected }))}
           />
           <SelectScrollSourceLead
             placeholder="Chọn nguồn"
             selected={configSearch?.source}
-            onChangeSelected={selected => setConfigSearch?.(prev => ({ ...prev, source: selected }))}
+            onChangeSelected={selected =>
+              setConfigSearch?.(prev => ({ ...prev, source: selected }))}
           />
 
           <ButtonCustom

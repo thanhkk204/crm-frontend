@@ -11,18 +11,22 @@ export const useDebouncedSearch = (
   const [searchInput, setSearchInput] = useState(initialValue);
 
   const debouncedSearch = useMemo(
-    () => debounce((value: string) => {
-      updateFilter('search', value);
-      updateFilter('page', 1);
-      fetchCustomers({ search: value, page: 1 });
-    }, delay),
+    () =>
+      debounce((value: string) => {
+        updateFilter('search', value);
+        updateFilter('page', 1);
+        fetchCustomers({ search: value, page: 1 });
+      }, delay),
     [fetchCustomers, updateFilter, delay],
   );
 
-  const handleSearchChange = useCallback((value: string) => {
-    setSearchInput(value);
-    debouncedSearch(value);
-  }, [debouncedSearch]);
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchInput(value);
+      debouncedSearch(value);
+    },
+    [debouncedSearch],
+  );
 
   const resetSearch = useCallback(() => {
     setSearchInput('');

@@ -40,7 +40,18 @@ export const MAIN_COLORS = {
   gray: GRAY_SCALE.gray30,
 };
 
-export declare const MAIN_COLOR_NAMES: ('blue' | 'gray' | 'green' | 'orange' | 'pink' | 'purple' | 'red' | 'turquoise' | 'yellow' | 'sky')[];
+export declare const MAIN_COLOR_NAMES: (
+  | 'blue'
+  | 'gray'
+  | 'green'
+  | 'orange'
+  | 'pink'
+  | 'purple'
+  | 'red'
+  | 'turquoise'
+  | 'yellow'
+  | 'sky'
+)[];
 export type ThemeColor = keyof typeof MAIN_COLORS;
 
 type BaseFieldMetadata = {

@@ -25,7 +25,8 @@ export const useCustomerAnalytics = () => {
 
   const totalRevenue = useMemo(() => {
     // Extract numeric value from the revenue string
-    const revenueString = metrics.find(m => m.title === 'Tổng doanh thu')?.value || '0';
+    const revenueString
+      = metrics.find(m => m.title === 'Tổng doanh thu')?.value || '0';
     const numericValue = revenueString.replace(/\D/g, '');
     return Number.parseInt(numericValue, 10);
   }, [metrics]);
@@ -35,7 +36,9 @@ export const useCustomerAnalytics = () => {
   }, [totalRevenue, totalCustomers]);
 
   const highRiskCustomers = useMemo(() => {
-    return statusData.items.find(item => item.label === 'Có nguy cơ')?.value || 0;
+    return (
+      statusData.items.find(item => item.label === 'Có nguy cơ')?.value || 0
+    );
   }, [statusData]);
 
   return {

@@ -12,12 +12,17 @@ export const getInitDefaultValue = (fieldMetadataItem?: FieldMetadataItem) => {
   return initDefaultValue;
 };
 
-export const getObjectDefaultValue = (fieldMetadataItem?: FieldMetadataItem, values?: FormikProps<any>['values']): object | undefined => {
+export const getObjectDefaultValue = (
+  fieldMetadataItem?: FieldMetadataItem,
+  values?: FormikProps<any>['values'],
+): object | undefined => {
   const initDefaultValue = getInitDefaultValue(fieldMetadataItem);
   if (initDefaultValue) {
     const fieldsObj = Object?.keys(initDefaultValue).reduce((total, key) => {
       const currentValue = initDefaultValue?.[key as keyof IDefaultFieldItem];
-      const newValue = values ? values?.[key] : (fieldMetadataItem as any)?.[key];
+      const newValue = values
+        ? values?.[key]
+        : (fieldMetadataItem as any)?.[key];
       return { ...total, [key]: newValue ?? currentValue };
     }, {});
     return fieldsObj;
@@ -25,7 +30,10 @@ export const getObjectDefaultValue = (fieldMetadataItem?: FieldMetadataItem, val
   return undefined;
 };
 
-export const getFieldDefaultValue = (fieldMetadataItem?: FieldMetadataItem, values?: FormikProps<any>['values']): FieldMetadataItem | undefined => {
+export const getFieldDefaultValue = (
+  fieldMetadataItem?: FieldMetadataItem,
+  values?: FormikProps<any>['values'],
+): FieldMetadataItem | undefined => {
   const fieldsObj = getObjectDefaultValue(fieldMetadataItem, values);
   if (!fieldsObj) {
     return fieldMetadataItem;
