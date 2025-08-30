@@ -54,6 +54,8 @@ export default antfu(
       'react/no-unescaped-entities': 'off',
       '@next/next/no-page-custom-font': 'off',
       'style/multiline-ternary': 'off',
+      'react/no-array-index-key': 'off',
+      'jsx-quotes': 'off',
     },
     plugins: [
       {

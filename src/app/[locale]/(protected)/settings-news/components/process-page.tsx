@@ -280,8 +280,8 @@ const ProcessPage = () => {
                   <StageCard
                     key={item?.id}
                     {...item}
-                    onDelete={() => {}}
-                    onEdit={() => {}}
+                    onDelete={() => { }}
+                    onEdit={() => { }}
                   />
                 );
               })}
@@ -480,7 +480,13 @@ const ProcessPage = () => {
       <div className="grid grid-cols-4 gap-4">
         {quickStats?.map((card, index) => {
           const key = `${index}`;
-          return <StatisticsCard key={key} suffix="" {...card} />;
+          return (
+            <StatisticsCard
+              key={key}
+              suffix=""
+              {...card}
+            />
+          );
         })}
       </div>
 
