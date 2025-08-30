@@ -7,11 +7,13 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import SelectScrollModels from '@/components/selects-scroll/select-scroll-models';
 import { DialogBody, DialogContent, DialogControl, DialogHeader, DialogTitle, NonModalDialog } from '@/components/shadcn-ui/dialog';
 import { useCreateAgentMutation, useGetAgentQuery, useUpdateAgentMutation } from '@/generated/graphql';
+import { parseJson } from '@/utils/parse-json';
 import { chatbotAgentSchema } from '@/validations/chatbot-agent-token-schema';
 import { useFormik } from 'formik';
 import { useCallback, useEffect, useId } from 'react';
 import { toast } from 'sonner';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
+import { SelectScrollKnowledge } from '../../selects-scroll/select-scroll-knowledge';
 
 type ModalChatbotAgentProps = {
   agentId?: string;
@@ -32,6 +34,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
       creativity: 0,
       maxTokens: 0,
       systemPrompt: '',
+      knowledgeBaseIds: [],
     },
     onSubmit: (values, { resetForm }) => {
       if (agentId) {
@@ -83,6 +86,7 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
         enableFunctionCalling: current?.enableFunctionCalling ?? false,
         enableInternet: current?.enableInternet ?? false,
         enableRAG: current?.enableRAG ?? false,
+        knowledgeBaseIds: (parseJson((parseJson(current?.metadata as any) as any)?.knowledgeBaseIds)) || [],
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,6 +123,11 @@ const ModalChatbotAgent: FC<ModalChatbotAgentProps> = ({ open, onClose, agentId,
               placeholder="Chọn mô hình AI"
               formik={formik}
               required
+            />
+
+            <SelectScrollKnowledge
+              formik={formik}
+              isMulti
             />
 
             <InputField

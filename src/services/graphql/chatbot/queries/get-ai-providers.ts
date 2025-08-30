@@ -10,6 +10,7 @@ export const GET_AI_PROVIDERS = gql`
           isEnabled
           createdAt
           credentials
+          providerType
         }
       }
     }

@@ -16,6 +16,7 @@ import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { optionsTaskPriority, optionsTaskStatusNew, optionsTaskStatusProgress, optionsTaskType, optionTasks } from '@/configs/options/task';
 import { OrderByDirection, useFindManyTasksQuery, useGetDashboardTasksQuery, useGetTaskClassificationDtoQuery, useGetTaskOverviewQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
+import { useInitModal } from '@/hooks/client/use-init-modal';
 import { cn } from '@/utils/cn';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { formatReplaceKey } from '@/utils/join-url';
@@ -33,7 +34,7 @@ const WorkManagement = () => {
   const [selectedStatsFilter] = useState<string>('');
   const [activeTask, setActiveTask] = useState('overview');
   const { isOpen, onClose, onOpen } = useDisclosure();
-  const { isOpen: isOpenDef, onClose: onCloseDef, onOpen: onOpenDef } = useDisclosure();
+  const { isOpen: isOpenDef, onClose: onCloseDef, handleForm: onOpenDef, values: workData } = useInitModal<any>(undefined);
   const { data } = useGetTaskOverviewQuery();
   const { data: dataTaskClassification } = useGetTaskClassificationDtoQuery();
   const { data: dataTask, loading: loadingTask } = useFindManyTasksQuery({
@@ -361,12 +362,12 @@ const WorkManagement = () => {
                           <RecentTask
                             key={task?.id ?? ''}
                             title={task?.title ?? ''}
-                            description={task?.bodyV2?.markdown ?? ''}
+                            description={task?.body ?? ''}
                             dueDate={task?.dueAt ?? undefined}
                             assigneeName={joinFullName(task?.assignee)}
                             priority={task?.priority}
                             status={task?.status}
-                            onClickAction={onOpenDef}
+                            onClickAction={() => onOpenDef(task)}
                           />
                         );
                       })}
@@ -408,6 +409,7 @@ const WorkManagement = () => {
       <ModalTaskDEFTechnology
         open={isOpenDef}
         onClose={onCloseDef}
+        workData={workData}
       />
     </div>
   );

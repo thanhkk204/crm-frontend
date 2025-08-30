@@ -41,6 +41,12 @@ const WorkList = () => {
             in: [configSearch?.assigneeId as any],
           },
         },
+
+        ...(configSearch?.title && {
+          title: {
+            ilike: `%${configSearch?.title}%`,
+          },
+        }),
       },
       limit: 20,
       orderBy: {
@@ -49,7 +55,7 @@ const WorkList = () => {
     },
   });
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
-  const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView } = useInitModal('');
+  const { isOpen: isOpenView, handleForm: handleFormView, onClose: onCloseView, values: workData } = useInitModal<any>('');
   const { handleUpdateRecord } = useUpdateOneTask();
   const [deleteTask] = useDeleteTaskMutation();
 
@@ -90,7 +96,13 @@ const WorkList = () => {
         </TabsList>
 
         <div className="ml-auto flex flex-wrap items-center gap-3 [&>*]:w-52">
-          <InputFilter className="bg-white" />
+          <InputFilter
+            className="bg-white"
+            placeholder="Tìm kiếm theo tên công việc"
+            onChangeValue={(value) => {
+              setConfigSearch(prev => ({ ...prev, title: value as string }));
+            }}
+          />
           <SelectField
             options={optionsTaskStatus}
             selected={configSearch?.status}
@@ -160,6 +172,8 @@ const WorkList = () => {
           uploadPosition={(saleId, newValue) => {
             handleUpdateRecord(saleId, {
               status: newValue as any,
+            }, () => {
+              refetch();
             });
           }}
         />
@@ -175,6 +189,7 @@ const WorkList = () => {
       <ModalTaskDEFTechnology
         open={isOpenView}
         onClose={onCloseView}
+        workData={workData}
       />
     </Tabs>
   );

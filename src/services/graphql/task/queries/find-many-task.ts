@@ -3,199 +3,98 @@ import { gql } from '@apollo/client';
 export const GET_MANY_TASK = gql`
 query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $lastCursor: String, $limit: Int) {
   tasks(filter: $filter, orderBy: $orderBy, first: $limit, after: $lastCursor) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
     edges {
       node {
-        __typename
-        assignee {
-          __typename
-          avatarUrl
-          colorScheme
-          createdAt
-          dateFormat
-          deletedAt
-          id
-          locale
-          name {
-            firstName
-            lastName
-            __typename
-          }
-          position
-          teamId
-          timeFormat
-          timeZone
-          updatedAt
-          userEmail
-          userId
-        }
+        modelId
+        position
+        title
         body
         bodyV2 {
           blocknote
           markdown
-          __typename
         }
-        createdAt
+        dueAt
+        status
         createdBy {
           source
           workspaceMemberId
           name
           context
-          __typename
         }
-        deletedAt
-        dueAt
-        id
-        modelId
+        searchVector
         note
-        position
         priority
-        status
-        taskTargets {
-          edges {
-            node {
-              __typename
-              company {
-                __typename
-                accountOwnerId
-                address {
-                  addressStreet1
-                  addressStreet2
-                  addressCity
-                  addressState
-                  addressCountry
-                  addressPostcode
-                  addressLat
-                  addressLng
-                  __typename
-                }
-                annualRecurringRevenue {
-                  amountMicros
-                  currencyCode
-                  __typename
-                }
-                createdAt
-                createdBy {
-                  source
-                  workspaceMemberId
-                  name
-                  context
-                  __typename
-                }
-                deletedAt
-                domainName {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
-                employees
-                id
-                idealCustomerProfile
-                linkedinLink {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
-                name
-                position
-                updatedAt
-                xLink {
-                  primaryLinkUrl
-                  primaryLinkLabel
-                  secondaryLinks
-                  __typename
-                }
-              }
-              companyId
-              createdAt
-              deletedAt
-              id
-              opportunity {
-                __typename
-                amount {
-                  amountMicros
-                  currencyCode
-                  __typename
-                }
-                closeDate
-                companyId
-                createdAt
-                createdBy {
-                  source
-                  workspaceMemberId
-                  name
-                  context
-                  __typename
-                }
-                deletedAt
-                id
-                name
-                pointOfContactId
-                pointOfLeadId
-                position
-                stage
-                updatedAt
-              }
-              opportunityId
-              task {
-                __typename
-                assigneeId
-                body
-                bodyV2 {
-                  blocknote
-                  markdown
-                  __typename
-                }
-                createdAt
-                createdBy {
-                  source
-                  workspaceMemberId
-                  name
-                  context
-                  __typename
-                }
-                customerId
-                deletedAt
-                dueAt
-                employeeId
-                id
-                leadId
-                modelId
-                note
-                orderId
-                position
-                priority
-                status
-                title
-                type
-                updatedAt
-              }
-              taskId
-              updatedAt
-            }
-            __typename
-          }
-          __typename
-        }
-        title
         type
+        state
+        id
+        createdAt
         updatedAt
-        lead {
-          name
-          email
-          phone
-          id
-        }
-        order {
-          orderNumber
-          id
-        }
-        customer {
+        deletedAt
+        assigneeId
+        assignee {
           id
           name {
             firstName
             lastName
+          }
+        }
+        employeeId
+        employee {
+          id
+          employeeCode
+          email
+          phone
+          firstName
+          lastName
+        }
+        leadId
+        lead {
+          name
+          description
+          email
+          address
+          source
+          industry
+          jobTitle
+          status
+          id
+          phone
+        }
+        orderId
+        order {
+          orderNumber
+          orderDate
+          dueDate
+          reminderCount
+          reminderDate
+          totalAmount
+          note
+          state
+          paymentMethod
+          discountType
+          discountPercent
+          discount
+          id
+          createdAt
+          updatedAt
+          deletedAt
+        }
+        customerId
+        customer {
+          intro
+          name {
+            firstName
+            lastName
+          }
+          emails {
+            primaryEmail
+            additionalEmails
           }
           phones {
             primaryPhoneNumber
@@ -203,22 +102,16 @@ query findManyTasks($filter: TaskFilterInput, $orderBy: [TaskOrderByInput], $las
             primaryPhoneCallingCode
             additionalPhones
           }
+          city
+          avatarUrl
+          jobTitle
+          xLink {
+            primaryLinkLabel
+            primaryLinkUrl
+            secondaryLinks
+          }
         }
-        leadId
-        orderId
-        customerId
       }
-      cursor
-      __typename
     }
-    pageInfo {
-      hasNextPage
-      hasPreviousPage
-      startCursor
-      endCursor
-      __typename
-    }
-    totalCount
-    __typename
   }
 }`;

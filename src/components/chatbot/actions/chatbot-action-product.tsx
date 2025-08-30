@@ -1,16 +1,18 @@
 'use client';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import LinkLanguage from '@/components/ui/link-language';
-import { routerPath } from '@/configs/router-path';
+import { dynamicPaths } from '@/configs/dynamic-paths';
+import { formatReplaceKey } from '@/utils/join-url';
 
 const ChatbotActionProduct = () => {
   return (
-    <LinkLanguage href={routerPath.settings}>
+    <LinkLanguage
+      href={formatReplaceKey(dynamicPaths.settingTab, 'company', 'product')}
+    >
       <BadgeUrgent
         color="blue"
         className="cursor-pointer h-8 flex items-center justify-center "
         rounded="sm"
-        disabled
       >
         Sản phẩm
       </BadgeUrgent>

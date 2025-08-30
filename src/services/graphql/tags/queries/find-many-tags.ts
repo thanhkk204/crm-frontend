@@ -1,8 +1,14 @@
 import { gql } from '@apollo/client';
 
 export const GET_TAGS = gql`
-          query FindManyTags($filter: TagFilterInput) {
+query FindManyTags($filter: TagFilterInput) {
   tags(filter: $filter) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
     edges {
       node {
         name
@@ -17,4 +23,4 @@ export const GET_TAGS = gql`
     }
   }
 }
-          `;
+`;
