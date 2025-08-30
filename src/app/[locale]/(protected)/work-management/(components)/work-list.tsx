@@ -199,7 +199,7 @@ const WorkList = () => {
           handleFormDetail={handleFormView as any}
           loading={loading}
           uploadPosition={(saleId, newValue) => {
-          handleUpdateRecord(
+            handleUpdateRecord(
               saleId,
               {
                 status: newValue as any,
