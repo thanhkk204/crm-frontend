@@ -53,7 +53,7 @@ const CompanyTeam = () => {
         classNameTitle="text-base"
       >
         <div className="flex items-center gap-5">
-          <Button onClick={() => handleForm(undefined)}>
+          <Button onClick={() => handleForm(undefined)} className="button-blue">
             <IconPlus size={16} />
             Tạo team mới
           </Button>

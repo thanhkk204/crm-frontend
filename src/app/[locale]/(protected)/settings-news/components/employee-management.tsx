@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 
 import TitleWithDescription from '@/components/design/title-with-description';
@@ -153,20 +154,21 @@ const EmployeeManagement = () => {
           <Button
             onClick={handleCreateEmployee}
             disabled={createLoading || updateLoading}
+            className="button-blue"
           >
             {createLoading
               ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    Đang thêm...
-                  </>
-                )
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  Đang thêm...
+                </>
+              )
               : (
-                  <>
-                    <IconPlus size={16} />
-                    Thêm mới nhân viên
-                  </>
-                )}
+                <>
+                  <IconPlus size={16} />
+                  Thêm mới nhân viên
+                </>
+              )}
           </Button>
         </div>
       </TitleWithDescription>
@@ -183,28 +185,27 @@ const EmployeeManagement = () => {
       {/* Show loading, error, or empty states */}
       {loading || error || (employees.length === 0 && !loading)
         ? (
-            <EmployeeListStates
-              loading={loading}
-              error={error}
-              isEmpty={employees.length === 0 && !loading && !error}
-              onRetry={() => refetch()}
-              onAddEmployee={handleCreateEmployee}
-            />
-          )
+          <EmployeeListStates
+            loading={loading}
+            error={error}
+            isEmpty={employees.length === 0 && !loading && !error}
+            onRetry={() => refetch()}
+          />
+        )
         : (
-            <ReactTableGridCustom
-              data={employees}
-              columns={columnTableEmployee({
-                onViewDetails: handleViewDetails,
-                onEdit: handleEditEmployee,
-                onDelete: handleDeleteEmployee,
-              })}
-              total={total}
-              page={page}
-              limit={limit}
-              onChange={setPage}
-            />
-          )}
+          <ReactTableGridCustom
+            data={employees}
+            columns={columnTableEmployee({
+              onViewDetails: handleViewDetails,
+              onEdit: handleEditEmployee,
+              onDelete: handleDeleteEmployee,
+            })}
+            total={total}
+            page={page}
+            limit={limit}
+            onChange={setPage}
+          />
+        )}
 
       {/* Add/Edit Employee Dialog */}
       <AddEmployeeDialogWrapper

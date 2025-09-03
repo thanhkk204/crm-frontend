@@ -2,21 +2,19 @@
 
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
-import { IconRefresh, IconUserPlus, IconUsers } from '@tabler/icons-react';
+import { IconRefresh, IconUsers } from '@tabler/icons-react';
 
 type EmployeeListStatesProps = {
   loading?: boolean;
   error?: Error | null;
   isEmpty?: boolean;
   onRetry?: () => void;
-  onAddEmployee?: () => void;
 };
 
 const EmployeeListStates = ({
   error = null,
   isEmpty = false,
   onRetry,
-  onAddEmployee,
 }: EmployeeListStatesProps) => {
   // Error state
   if (error) {
@@ -59,12 +57,6 @@ const EmployeeListStates = ({
               Bắt đầu bằng cách thêm nhân viên đầu tiên vào hệ thống
             </p>
           </div>
-          {onAddEmployee && (
-            <Button onClick={onAddEmployee} className="mt-4">
-              <IconUserPlus className="w-4 h-4 mr-2" />
-              Thêm nhân viên đầu tiên
-            </Button>
-          )}
         </div>
       </Card>
     );

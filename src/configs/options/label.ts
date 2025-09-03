@@ -1,4 +1,4 @@
-import { TagScopeEnum, TagTypeEnum } from '@/generated/graphql';
+import type { IOptionSelect } from '@/types/fields';
 
 // Color options
 export const colorOptions = [
@@ -13,18 +13,18 @@ export const colorOptions = [
 ];
 
 // Type options
-export const typeOptions = [
-  { value: TagTypeEnum.lead, label: 'Lead', color: 'blue' },
-  { value: TagTypeEnum.deal, label: 'Deal', color: 'purple' },
-  { value: TagTypeEnum.customer, label: 'Khách hàng', color: 'green' },
-  { value: TagTypeEnum.task, label: 'Tác vụ', color: 'orange' },
+export const typeOptions: IOptionSelect[] = [
+  // { value: TagTypeEnum.lead, label: 'Lead', color: 'blue' },
+  // { value: TagTypeEnum.deal, label: 'Deal', color: 'purple' },
+  // { value: TagTypeEnum.customer, label: 'Khách hàng', color: 'green' },
+  // { value: TagTypeEnum.task, label: 'Tác vụ', color: 'orange' },
 ];
 
 // Scope options
-export const scopeOptions = [
-  { value: TagScopeEnum.global, label: 'Toàn cục', color: 'indigo' },
-  { value: TagScopeEnum.group, label: 'Nhóm', color: 'cyan' },
-  { value: TagScopeEnum.personal, label: 'Cá nhân', color: 'blue' },
+export const scopeOptions: IOptionSelect[] = [
+  // { value: TagScopeEnum.global, label: 'Toàn cục', color: 'indigo' },
+  // { value: TagScopeEnum.group, label: 'Nhóm', color: 'cyan' },
+  // { value: TagScopeEnum.personal, label: 'Cá nhân', color: 'blue' },
 ];
 
 // Auto-assign condition options
