@@ -10,7 +10,17 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
+import { numberMoneyVND } from '@/utils/functions';
 import { useState } from 'react';
+
+// Helper function to format revenue string
+const formatRevenueString = (revenue: string): string => {
+  const numericValue = Number.parseFloat(revenue);
+  if (Number.isNaN(numericValue)) {
+    return revenue; // Return original if not a valid number
+  }
+  return numberMoneyVND(numericValue);
+};
 
 type TopEmployee = {
   firstName: string;
@@ -92,7 +102,7 @@ const TopPerformersAndProducts = ({
                     </div>
                   </td>
                   <td className="text-right py-3 font-medium text-sm">
-                    {performer.revenue}
+                    {formatRevenueString(performer.revenue)}
                   </td>
                   <td className="text-right py-3 text-sm">{performer.deal}</td>
                   <td className="text-right py-3">
@@ -159,7 +169,7 @@ const TopPerformersAndProducts = ({
                     </div>
                   </td>
                   <td className="text-right py-3 font-medium text-sm">
-                    {product.revenue}
+                    {formatRevenueString(product.revenue)}
                   </td>
                   <td className="text-right py-3 text-sm">{product.deal}</td>
                   <td className="text-right py-3">
@@ -204,7 +214,7 @@ const TopPerformersAndProducts = ({
                                 {emp.fullName}
                               </td>
                               <td className="py-3 px-4 text-right">
-                                {emp.revenue}
+                                {formatRevenueString(emp.revenue)}
                               </td>
                               <td className="py-3 px-4 text-right">
                                 {emp.deal}
@@ -255,7 +265,7 @@ const TopPerformersAndProducts = ({
                                 {p.name}
                               </td>
                               <td className="py-3 px-4 text-right">
-                                {p.revenue}
+                                {formatRevenueString(p.revenue)}
                               </td>
                               <td className="py-3 px-4 text-right">{p.deal}</td>
                               <td className="py-3 px-4 text-right">{p.rate}</td>
