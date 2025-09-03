@@ -19,8 +19,6 @@ export const GET_TAGS = gql`
           createdAt
           updatedAt
           deletedAt
-          type
-          scope
         }
       }
     }

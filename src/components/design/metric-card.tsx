@@ -12,6 +12,7 @@ export type MetricCardProps = {
   title?: string;
   childrenWrapper?: ReactNode;
   lastMonth?: number;
+  percentageChange?: number;
 } & Pick<IconWapperProps, 'icon' | 'color'>;
 
 // Use the type of 'color' property directly as the key type
@@ -30,15 +31,7 @@ const formColor: Record<
   teal: 'from-teal-50',
 };
 
-const MetricCard: FC<MetricCardProps> = ({
-  childrenWrapper,
-  icon,
-  kpi = 0,
-  revenue = 0,
-  title,
-  color,
-  lastMonth,
-}) => {
+const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, revenue = 0, title, color, lastMonth, percentageChange }) => {
   // const newRevenue = numberMoneyVND(revenue);
   // const newLastMonth = numberMoneyVND(lastMonth ?? 0);
   const currentForm = color ? formColor?.[color] : undefined;
@@ -80,7 +73,7 @@ const MetricCard: FC<MetricCardProps> = ({
               )}
             >
               <div className="flex items-center text-sm font-medium">
-                <TrendingBox value={12.0} isReset />
+                <TrendingBox value={percentageChange} isReset />
                 <span className="text-gray-400 mx-1">|</span>
                 <span className="text-gray-500 text-xs">{lastMonth}</span>
               </div>

@@ -355,11 +355,11 @@ const ProcessPage = () => {
               {(dataTags?.tags?.edges ?? [])?.map(({ node: tag }, index) => {
                 const key = `${index}`;
                 const currentScroce = scopeOptions?.find((scope) => {
-                  return scope?.value === tag?.scope;
-                });
+                  return scope?.value === (tag as any)?.scope;
+                }) as any;
                 const currentType = typeOptions?.find((type) => {
-                  return type?.value === tag?.type;
-                });
+                  return type?.value === (tag as any)?.type;
+                }) as any;
                 return (
                   <div
                     key={key}

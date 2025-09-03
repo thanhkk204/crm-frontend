@@ -112,7 +112,6 @@ assigneeId
               primaryPhoneCallingCode
               additionalPhones
             }
-            city
             avatarUrl
             jobTitle
             xLink {
@@ -120,14 +119,6 @@ assigneeId
               primaryLinkUrl
               secondaryLinks
             }
-          }
-          city
-          avatarUrl
-          jobTitle
-          xLink {
-            primaryLinkLabel
-            primaryLinkUrl
-            secondaryLinks
           }
         }
       }

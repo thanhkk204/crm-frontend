@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 
 import type {
@@ -238,64 +239,67 @@ const DepartmentManagement = () => {
           <Button
             onClick={handleCreateDepartment}
             disabled={createLoading || updateLoading}
+            className="button-blue"
           >
             {createLoading
               ? (
-                  <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    Đang thêm...
-                  </>
-                )
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  Đang thêm...
+                </>
+              )
               : (
-                  <>
-                    <IconPlus size={16} />
-                    Thêm phòng ban
-                  </>
-                )}
+                <>
+                  <IconPlus size={16} />
+                  Thêm phòng ban
+                </>
+              )}
           </Button>
         </div>
       </TitleWithDescription>
 
       {/* Show loading, error, or empty states */}
-      {shouldShowStates ? (
-        <DepartmentListStates
-          loading={isLoading}
-          error={error}
-          isEmpty={isEmpty}
-          hasFilters={hasActiveFilters}
-          onRetry={() => refetch()}
-          onAddDepartment={handleCreateDepartment}
-          onClearFilters={clearFilters}
-        />
-      ) : (
-        /* Department Cards Grid */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {departmentCards.map(department => (
-            <EnhancedDepartmentCard
-              key={department.id}
-              id={department.id}
-              name={department.name}
-              description={department.description}
-              manager={department.manager}
-              employeeCount={department.employeeCount}
-              isActive={department.isActive}
-              status={department.status}
-              createdAt={undefined}
-              type="DEPARTMENT"
-              employees={transformEmployeeData(department.employees || [])}
-              onViewDetails={handleViewDetails}
-              onEdit={handleEditDepartment}
-              onDelete={handleDeleteDepartment}
-              onViewEmployees={handleViewEmployees}
-              onAddEmployee={handleAddEmployee}
-              onManageSettings={handleManageSettings}
-              isDeleting={deleteLoading}
-              isUpdating={updateLoading}
-              isManagingEmployees={employeeActionLoading}
-            />
-          ))}
-        </div>
-      )}
+      {shouldShowStates
+        ? (
+          <DepartmentListStates
+            loading={isLoading}
+            error={error}
+            isEmpty={isEmpty}
+            hasFilters={hasActiveFilters}
+            onRetry={() => refetch()}
+            onAddDepartment={handleCreateDepartment}
+            onClearFilters={clearFilters}
+          />
+        )
+        : (
+          /* Department Cards Grid */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {departmentCards.map(department => (
+              <EnhancedDepartmentCard
+                key={department.id}
+                id={department.id}
+                name={department.name}
+                description={department.description}
+                manager={department.manager}
+                employeeCount={department.employeeCount}
+                isActive={department.isActive}
+                status={department.status}
+                createdAt={undefined}
+                type="DEPARTMENT"
+                employees={transformEmployeeData(department.employees || [])}
+                onViewDetails={handleViewDetails}
+                onEdit={handleEditDepartment}
+                onDelete={handleDeleteDepartment}
+                onViewEmployees={handleViewEmployees}
+                onAddEmployee={handleAddEmployee}
+                onManageSettings={handleManageSettings}
+                isDeleting={deleteLoading}
+                isUpdating={updateLoading}
+                isManagingEmployees={employeeActionLoading}
+              />
+            ))}
+          </div>
+        )}
 
       {/* Add/Edit Department Dialog */}
       <AddDepartmentDialogWrapper
@@ -313,34 +317,30 @@ const DepartmentManagement = () => {
         onOpenChange={setDeleteDialogOpen}
         onConfirm={handleDeleteConfirm}
         loading={deleteLoading}
-        department={
-          departmentToDelete
-            ? {
-                id: departmentToDelete.id,
-                name: departmentToDelete.name,
-                employeeCount: departmentToDelete.employeeCount,
-              }
-            : undefined
-        }
+        department={departmentToDelete
+          ? {
+            id: departmentToDelete.id,
+            name: departmentToDelete.name,
+            employeeCount: departmentToDelete.employeeCount,
+          }
+          : undefined}
       />
 
       {/* Department Detail Modal */}
       <DepartmentDetailModal
         open={detailModalOpen}
         onOpenChange={setDetailModalOpen}
-        department={
-          departmentToView
-            ? {
-                id: departmentToView.id,
-                name: departmentToView.name,
-                description: departmentToView.description,
-                status: departmentToView.status,
-                managerId: departmentToView.managerId,
-                employeeCount: departmentToView.employeeCount,
-                employees: departmentToView.employees,
-              }
-            : undefined
-        }
+        department={departmentToView
+          ? {
+            id: departmentToView.id,
+            name: departmentToView.name,
+            description: departmentToView.description,
+            status: departmentToView.status,
+            managerId: departmentToView.managerId,
+            employeeCount: departmentToView.employeeCount,
+            employees: departmentToView.employees,
+          }
+          : undefined}
         onEdit={handleEditDepartment}
         onDelete={handleDeleteDepartment}
         onViewEmployees={handleViewEmployees}
