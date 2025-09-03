@@ -8,8 +8,7 @@ import ReactTableGridCustom from '../react-table-grid-custom';
 export type LeadsTableProps = {
   data?: any[];
   loading?: boolean;
-  hasNextPage?: boolean;
-  handleScrollBottom?: () => void;
+  handleScrollBottom?: any;
 } & Pick<
   IColumnSalesActivities,
   | 'handleDelete'
@@ -26,7 +25,6 @@ const LeadsTable: FC<LeadsTableProps> = ({
   handleDelete,
   handleForm,
   loading,
-  hasNextPage,
   handleScrollBottom,
   handleFormConversion,
   handleFormDetail,
@@ -54,13 +52,11 @@ const LeadsTable: FC<LeadsTableProps> = ({
     <ReactTableGridCustom
       data={data}
       columns={newColumnTableLeads}
-      hiddenPagination
       fetching={loading}
       rowKeyGetter={(row: any) => {
         return row?.node?.id;
       }}
-      nextPage={hasNextPage}
-      handleScrollBottom={handleScrollBottom}
+      onScroll={handleScrollBottom}
       rowHeight={80}
       headerRowHeight={50}
     />

@@ -9,6 +9,7 @@ import { useMemo } from 'react';
 type WorkListTableProps = {
   data?: any[];
   loading?: boolean;
+  handleScrollBottom?: any;
 } & Pick<
   IColumnTask,
   | 'fields'
@@ -26,6 +27,7 @@ const WorkListTable: FC<WorkListTableProps> = ({
   handleDelete,
   handleFormView,
   handleForm,
+  handleScrollBottom,
 }) => {
   const newColumnTableWorkManagement = useMemo(() => {
     return columnTableTask({
@@ -47,6 +49,7 @@ const WorkListTable: FC<WorkListTableProps> = ({
         return isBeforeDate(row?.node?.dueAt, new Date()) ? 'bg-[#fef2f2]' : '';
       }}
       hiddenPagination
+      onScroll={handleScrollBottom}
     />
   );
 };

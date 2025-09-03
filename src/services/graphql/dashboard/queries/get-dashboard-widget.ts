@@ -7,7 +7,11 @@ export const GET_DASHBOARD_WIDGET = gql`
         id
         title
         dueAt
-        priority
+         priority {
+            value
+            label
+            color
+          }
         status
       }
       meetings {

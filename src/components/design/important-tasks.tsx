@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 import type { ColorStyleType } from '@/types/color-style';
 import type { FC } from 'react';
 import {
@@ -12,8 +13,8 @@ import { useState } from 'react';
 function isHexColor(color?: string): boolean {
   return (
     !!color
-    && color.startsWith('#')
-    && (color.length === 7 || color.length === 4)
+    && color?.startsWith('#')
+    && (color?.length === 7 || color?.length === 4)
   );
 }
 
@@ -147,9 +148,9 @@ const ImportantTasks: FC<ImportantTasksProps> = ({
                     style={
                       isHex
                         ? {
-                            backgroundColor: hexToRgba(color as string, 0.2),
-                            color,
-                          }
+                          backgroundColor: hexToRgba(color as string, 0.2),
+                          color,
+                        }
                         : undefined
                     }
                     title={priorityText}

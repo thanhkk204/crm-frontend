@@ -32,3 +32,27 @@ export const diffObjects = (obj1: object, obj2: object) => {
     {},
   );
 };
+
+export const getFirstValue = (prevData: object = {}) => {
+  const key = Object.keys(prevData)?.[0] ?? '';
+  return {
+    value: (prevData as any)?.[key],
+    key,
+  };
+};
+
+export const updateQueryData = (prevData?: object, fetchMoreResult?: object): any => {
+  const key = Object.keys(prevData ?? {})?.[0] ?? '';
+  if (!fetchMoreResult) {
+    return prevData;
+  }
+  const currentPrev = (prevData as any)?.[key] ?? {};
+  const currentResult = (fetchMoreResult as any)?.[key] ?? {};
+  return {
+    [key]: {
+      ...currentPrev,
+      edges: [...(currentPrev?.edges ?? []), ...(currentResult?.edges ?? [])],
+      pageInfo: currentResult?.pageInfo,
+    },
+  };
+};

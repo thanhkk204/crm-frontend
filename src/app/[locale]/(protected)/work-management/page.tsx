@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 
 import Calendar from '@/components/calendar/calendar';
@@ -65,6 +66,8 @@ const WorkManagement = () => {
     },
   });
   const { data: datatDashboardTasks } = useGetDashboardTasksQuery();
+
+  const tasks = (dataTask?.tasks?.edges ?? []);
 
   const totalCountPriorities = useMemo(() => {
     return (
@@ -293,9 +296,9 @@ const WorkManagement = () => {
                           const isDynamic = arrDynamic?.length > 0;
                           const desc = isDynamic
                             ? formatReplaceKey(
-                                opt?.desc ?? '',
-                                ...arrDynamic?.map(key => get(values, key)),
-                              )
+                              opt?.desc ?? '',
+                              ...arrDynamic?.map(key => get(values, key)),
+                            )
                             : opt?.desc;
 
                           return (
@@ -514,7 +517,7 @@ const WorkManagement = () => {
                       renderLoading={<RecentTask isSkeleton />}
                       loop={5}
                     >
-                      {(dataTask?.tasks?.edges ?? [])?.map((item) => {
+                      {(tasks)?.map((item) => {
                         const task = item?.node;
                         return (
                           <RecentTask
@@ -530,20 +533,23 @@ const WorkManagement = () => {
                         );
                       })}
 
-                      {(dataTask?.tasks?.edges ?? [])?.length <= 0 && (
+                      {(tasks)?.length <= 0 && (
                         <EmtyCard />
                       )}
                     </RenderLoopChildren>
                   </div>
-                  <div className="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
-                    <button
-                      type="button"
-                      className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-medium"
-                      onClick={() => setActiveTask('list')}
-                    >
-                      Xem tất cả công việc →
-                    </button>
-                  </div>
+                  {tasks?.length > 0 && (
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
+                      <button
+                        type="button"
+                        className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-medium"
+                        onClick={() => setActiveTask('list')}
+                      >
+                        Xem tất cả công việc →
+                      </button>
+                    </div>
+                  )}
+
                 </div>
               </div>
             </TabsContent>

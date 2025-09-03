@@ -355,10 +355,10 @@ const ProcessPage = () => {
               {(dataTags?.tags?.edges ?? [])?.map(({ node: tag }, index) => {
                 const key = `${index}`;
                 const currentScroce = scopeOptions?.find((scope) => {
-                  return scope?.value === tag?.scope;
+                  return scope?.value === (tag as any)?.scope;
                 });
                 const currentType = typeOptions?.find((type) => {
-                  return type?.value === tag?.type;
+                  return type?.value === (tag as any)?.type;
                 });
                 return (
                   <div
@@ -393,7 +393,7 @@ const ProcessPage = () => {
                           {currentType && (
                             <BadgeUrgent
                               variant="solid"
-                              color={currentType?.color as any}
+                              color={(currentType as any)?.color as any}
                               disableHover
                             >
                               {currentType?.label}
@@ -403,7 +403,7 @@ const ProcessPage = () => {
                           {currentScroce && (
                             <BadgeUrgent
                               variant="solid"
-                              color={currentScroce?.color as any}
+                              color={(currentType as any)?.color as any}
                               disableHover
                             >
                               {currentScroce?.label}

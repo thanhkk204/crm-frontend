@@ -1,6 +1,6 @@
 'use client';
-
-import type { Dispatch, SetStateAction } from 'react';
+import type { LeadFilterInput } from '@/generated/graphql';
+import type { IHandleFilter } from '@/types/hooks/use-scroll-table';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
 import { emailSchema } from '@/utils/fields/guards/is-field-emails-value';
@@ -18,7 +18,7 @@ type LeadsActionBarProps = {
   handleAddLead?: () => void;
   isLoadingCreate?: boolean;
   configSearch?: Record<string, any>;
-  setConfigSearch?: Dispatch<SetStateAction<Record<string, any>>>;
+  handleFilter?: <K extends keyof LeadFilterInput>({ key, operation, value }: IHandleFilter<LeadFilterInput, K>) => void;
 };
 
 const LeadsActionBar = ({
@@ -26,8 +26,8 @@ const LeadsActionBar = ({
   setActiveView,
   handleAddLead,
   isLoadingCreate,
-  setConfigSearch,
   configSearch,
+  handleFilter,
 }: LeadsActionBarProps) => {
   const { isOpen, onClose, onOpen } = useDisclosure();
 
@@ -70,38 +70,56 @@ const LeadsActionBar = ({
             className="h-10"
             onChangeValue={(value) => {
               const { success } = emailSchema?.safeParse(value);
+              let key: any = 'phone';
+              let keyReset: any = 'email';
               if (success) {
-                setConfigSearch?.(prev => ({
-                  ...prev,
-                  email: value,
-                  phoneNumber: '',
-                }));
-              } else {
-                setConfigSearch?.(prev => ({
-                  ...prev,
-                  phoneNumber: value,
-                  email: '',
-                }));
+                key = 'email';
+                keyReset = 'phone';
               }
+              handleFilter?.({
+                key,
+                operation: 'in',
+                value,
+              });
+
+              handleFilter?.({
+                key: keyReset,
+                operation: 'in',
+                value: '',
+              });
             }}
           />
           <SelectScrollStatusLead
             selected={configSearch?.status}
-            onChangeSelected={selected =>
-              setConfigSearch?.(prev => ({ ...prev, status: selected }))}
+            onChangeSelected={(selected) => {
+              handleFilter?.({
+                key: 'status',
+                operation: 'in',
+                value: selected,
+              });
+            }}
             placeholder="Chọn trạng thái"
           />
           <SelectScrollCity
             placeholder="Chọn khu vực"
             selected={configSearch?.provinceId}
-            onChangeSelected={selected =>
-              setConfigSearch?.(prev => ({ ...prev, provinceId: selected }))}
+            onChangeSelected={(selected) => {
+              handleFilter?.({
+                key: 'provinceId',
+                operation: 'in',
+                value: selected,
+              });
+            }}
           />
           <SelectScrollSourceLead
             placeholder="Chọn nguồn"
             selected={configSearch?.source}
             onChangeSelected={selected =>
-              setConfigSearch?.(prev => ({ ...prev, source: selected }))}
+              handleFilter?.({
+                key: 'source',
+                operation: 'in',
+                value: selected,
+              })}
           />
 
           <ButtonCustom
