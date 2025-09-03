@@ -14,6 +14,26 @@ import {
 } from '@/components/shadcn-ui/dialog';
 import { useDashboardTaskMeetingQuery } from '@/generated/graphql';
 
+function formatMeetingTime(timestamp?: string | number): string {
+  if (!timestamp) {
+    return '-';
+  }
+
+  try {
+    const timestampNum = typeof timestamp === 'string' ? Number.parseInt(timestamp, 10) : timestamp;
+    const date = new Date(timestampNum);
+
+    if (Number.isNaN(date.getTime())) {
+      return '-';
+    }
+
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  } catch {
+    return '-';
+  }
+}
+
 const TasksAndSchedule = () => {
   const { data } = useDashboardTaskMeetingQuery();
 
@@ -22,7 +42,7 @@ const TasksAndSchedule = () => {
   // meetingStats: tổng số, sắp diễn ra, cuộc họp tiếp theo (tùy logic FE, vì API mới chỉ trả mảng meetings)
   const meetingStats = {
     totalTodayMeetings: todayMeetings.length,
-    nextMeetingIn: todayMeetings[0]?.startsAt ? todayMeetings[0].startsAt : '-',
+    nextMeetingIn: todayMeetings[0]?.startsAt ? formatMeetingTime(todayMeetings[0].startsAt) : '-',
   };
   const upcomingMeetingsCount = todayMeetings.filter((m) => {
     if (!m.startsAt) {
@@ -53,14 +73,14 @@ const TasksAndSchedule = () => {
           {importantTasks.slice(0, 4).map((task, idx) => {
             const key = `${idx}`;
             // Map lại props cho đúng API mới
-            // deadline: dùng dueAt, priorityText: dùng priority, color: dùng priority (hoặc status)
+            // deadline: dùng dueAt, priorityText: dùng priority.label, color: dùng priority.color
             return (
               <ImportantTasks
                 key={key}
                 title={task.title}
                 deadline={task.dueAt}
-                priorityText={(task as any)?.priority}
-                color={task.priority as any}
+                priorityText={task.priority.label}
+                color={task.priority.color}
               />
             );
           })}
@@ -85,8 +105,8 @@ const TasksAndSchedule = () => {
                     key={key}
                     title={task.title}
                     deadline={task.dueAt}
-                    priorityText={(task as any)?.priority}
-                    color={task.priority as any}
+                    priorityText={task.priority.label}
+                    color={task.priority.color}
                   />
                 );
               })}
@@ -184,19 +204,10 @@ const TasksAndSchedule = () => {
               }
               let time = '';
               if (meeting.startsAt && meeting.endsAt) {
-                // Nếu là kiểu string chứa số (timestamp dạng string), parse về number
-                const startNum
-                  = typeof meeting.startsAt === 'string'
-                    ? Number(meeting.startsAt)
-                    : meeting.startsAt;
-                const endNum
-                  = typeof meeting.endsAt === 'string'
-                    ? Number(meeting.endsAt)
-                    : meeting.endsAt;
-                const start = new Date(startNum);
-                const end = new Date(endNum);
-                const pad = (n: number) => n.toString().padStart(2, '0');
-                time = `${pad(start.getHours())}:${pad(start.getMinutes())} - ${pad(end.getHours())}:${pad(end.getMinutes())}`;
+                // Sử dụng function formatMeetingTime để format thời gian
+                const startTime = formatMeetingTime(meeting.startsAt);
+                const endTime = formatMeetingTime(meeting.endsAt);
+                time = `${startTime} - ${endTime}`;
               }
 
               return (

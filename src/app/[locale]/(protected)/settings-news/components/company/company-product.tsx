@@ -73,12 +73,12 @@ const CompanyProduct = () => {
             Xuất danh sách
           </Button>
 
-          <Button onClick={() => handleForm(undefined)}>
+          <Button onClick={() => handleForm(undefined)} className="button-blue">
             <IconPlus size={16} />
             Thêm sản phẩm
           </Button>
 
-          <Button onClick={handleOpenAddPackageModal}>
+          <Button onClick={handleOpenAddPackageModal} className="button-blue">
             <IconPlus size={16} />
             Thêm gói
           </Button>

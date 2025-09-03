@@ -3,6 +3,7 @@ import MetricCards from '@/components/design/metric-card';
 
 type MetricCardsItemsItem = {
   lastMonth?: number;
+  percentageChange?: number;
 } & Pick<MetricCardProps, 'icon' | 'title' | 'revenue' | 'kpi' | 'color'>;
 
 type MetricCardsGridProps = {
@@ -23,6 +24,7 @@ const MetricCardsGrid = ({ metricCardsItems }: MetricCardsGridProps) => {
             kpi={item.kpi}
             color={item?.color}
             lastMonth={item?.lastMonth}
+            percentageChange={item?.percentageChange}
           />
         );
       })}

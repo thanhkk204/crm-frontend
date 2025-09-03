@@ -98,6 +98,42 @@ const AddEmployeeDialog = ({
     { value: EmployeeStatusEnum.TERMINATED, label: 'Đã nghỉ việc' },
   ];
 
+  const employmentTypeOptions = [
+    { value: EmploymentTypeEnum.FULL_TIME, label: 'Toàn thời gian' },
+    { value: EmploymentTypeEnum.PART_TIME, label: 'Bán thời gian' },
+    { value: EmploymentTypeEnum.CONTRACT, label: 'Hợp đồng' },
+    { value: EmploymentTypeEnum.INTERN, label: 'Thực tập' },
+    { value: EmploymentTypeEnum.FREELANCE, label: 'Freelance' },
+    { value: EmploymentTypeEnum.CONSULTANT, label: 'Tư vấn' },
+  ];
+
+  const levelOptions = [
+    { value: EmployeeLevelEnum.INTERN, label: 'Thực tập' },
+    { value: EmployeeLevelEnum.JUNIOR, label: 'Junior' },
+    { value: EmployeeLevelEnum.SENIOR, label: 'Senior' },
+    { value: EmployeeLevelEnum.LEAD, label: 'Lead' },
+    { value: EmployeeLevelEnum.MANAGER, label: 'Manager' },
+    { value: EmployeeLevelEnum.CEO, label: 'CEO' },
+  ];
+
+  const positionOptions = [
+    { value: EmployeePositionEnum.STAFF, label: 'Nhân viên' },
+    { value: EmployeePositionEnum.LEADER, label: 'Nhóm trưởng' },
+    { value: EmployeePositionEnum.DEPUTY_MANAGER, label: 'Phó phòng' },
+    { value: EmployeePositionEnum.MANAGER, label: 'Trưởng phòng' },
+    { value: EmployeePositionEnum.SENIOR_MANAGER, label: 'Trưởng phòng cấp cao' },
+    { value: EmployeePositionEnum.DEPUTY_DIRECTOR, label: 'Phó giám đốc' },
+    { value: EmployeePositionEnum.DIRECTOR, label: 'Giám đốc' },
+    { value: EmployeePositionEnum.GENERAL_DIRECTOR, label: 'Tổng giám đốc' },
+    { value: EmployeePositionEnum.SUPERVISOR, label: 'Giám sát' },
+    { value: EmployeePositionEnum.CTO, label: 'CTO' },
+    { value: EmployeePositionEnum.CFO, label: 'CFO' },
+    { value: EmployeePositionEnum.COO, label: 'COO' },
+    { value: EmployeePositionEnum.CEO, label: 'CEO' },
+    { value: EmployeePositionEnum.CHAIRMAN, label: 'Chủ tịch' },
+    { value: EmployeePositionEnum.VICE_CHAIRMAN, label: 'Phó chủ tịch' },
+  ];
+
   // Helper function to safely parse date
   const parseDate = (dateValue?: string | number): Date | null => {
     if (!dateValue) {
@@ -232,7 +268,8 @@ const AddEmployeeDialog = ({
   const formKey = `${mode}-${employee?.id || 'new'}`;
   return (
     <NonModalDialog open={open} onOpenChange={onOpenChange} modal={false}>
-      <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto p-6">
+
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-6">
         <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <div>
             <DialogTitle className="text-lg font-semibold text-gray-900">
@@ -245,26 +282,40 @@ const AddEmployeeDialog = ({
             </p>
           </div>
         </DialogHeader>
-        <form
-          key={formKey}
-          onSubmit={formik.handleSubmit}
-          className="space-y-5 mt-6"
-        >
-          {/* Row 1: Họ tên và Email */}
+
+        <form key={formKey} onSubmit={formik.handleSubmit} className="space-y-5 mt-6">
+          {/* Row 1: Họ và Tên */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="lastName" className="text-sm font-medium">
-                Họ tên
+                Họ
                 <span className="text-red-500 ml-1">*</span>
               </Label>
               <InputField
                 id="lastName"
                 name="lastName"
-                placeholder="Nhập họ tên"
+                placeholder="Nhập họ"
                 formik={formik}
                 label=""
               />
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="firstName" className="text-sm font-medium">
+                Tên
+                <span className="text-red-500 ml-1">*</span>
+              </Label>
+              <InputField
+                id="firstName"
+                name="firstName"
+                placeholder="Nhập tên"
+                formik={formik}
+                label=""
+              />
+            </div>
+          </div>
+
+          {/* Row 2: Email và Mã nhân viên */}
+          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="email" className="text-sm font-medium">
                 Email
@@ -279,9 +330,6 @@ const AddEmployeeDialog = ({
                 label=""
               />
             </div>
-          </div>
-          {/* Row 2: Số điện thoại và Vị trí */}
-          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="phone" className="text-sm font-medium">
                 Số điện thoại
@@ -295,6 +343,10 @@ const AddEmployeeDialog = ({
                 label=""
               />
             </div>
+          </div>
+
+          {/* Row 3: Vị trí và Phòng ban */}
+          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="jobTitle" className="text-sm font-medium">
                 Vị trí
@@ -307,13 +359,9 @@ const AddEmployeeDialog = ({
                 label=""
               />
             </div>
-          </div>
-          {/* Row 3: Phòng ban và Lương */}
-          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="departmentId" className="text-sm font-medium">
                 Phòng ban
-                <span className="text-red-500 ml-1">*</span>
               </Label>
               <SelectField
                 key={`departmentId-${employee?.id || 'new'}-${mode}`}
@@ -322,6 +370,23 @@ const AddEmployeeDialog = ({
                 placeholder="Chọn phòng ban"
                 formik={formik}
                 selected={formik.values.departmentId}
+              />
+            </div>
+          </div>
+
+          {/* Row 4: Loại hợp đồng và Lương */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="employmentType" className="text-sm font-medium">
+                Loại hợp đồng
+                <span className="text-red-500 ml-1">*</span>
+              </Label>
+              <SelectField
+                name="employmentType"
+                options={employmentTypeOptions}
+                placeholder="Chọn loại hợp đồng"
+                formik={formik}
+                selected={formik.values.employmentType}
               />
             </div>
             <div className="space-y-2">
@@ -339,7 +404,8 @@ const AddEmployeeDialog = ({
               />
             </div>
           </div>
-          {/* Row 4: Ngày vào làm và Ngày chính thức */}
+
+          {/* Row 5: Ngày vào làm và Trạng thái */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="hireDate" className="text-sm font-medium">
@@ -354,28 +420,6 @@ const AddEmployeeDialog = ({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="officialDate" className="text-sm font-medium">
-                Ngày chính thức
-              </Label>
-              <DatePickerField
-                selected={
-                  formik.values.officialDate
-                    ? parseDate(formik.values.officialDate) || undefined
-                    : undefined
-                }
-                onSelect={date =>
-                  formik.setFieldValue(
-                    'officialDate',
-                    date ? date.toISOString().split('T')[0] : '',
-                  )}
-                mode="single"
-                placeholder="dd/mm/yyyy"
-              />
-            </div>
-          </div>
-          {/* Row 5: Trạng thái và Hiệu suất */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
               <Label htmlFor="status" className="text-sm font-medium">
                 Trạng thái
                 <span className="text-red-500 ml-1">*</span>
@@ -388,6 +432,54 @@ const AddEmployeeDialog = ({
                 selected={formik.values.status}
               />
             </div>
+          </div>
+
+          {/* Row 6: Ghi chú */}
+          <div className="space-y-2">
+            <Label htmlFor="notes" className="text-sm font-medium">
+              Ghi chú
+            </Label>
+            <InputField
+              id="notes"
+              name="notes"
+              placeholder="Nhập ghi chú về nhân viên..."
+              formik={formik}
+              label=""
+            />
+          </div>
+
+          {/* Row 7: Cấp bậc và Chức vụ */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="level" className="text-sm font-medium">
+                Cấp bậc
+                <span className="text-red-500 ml-1">*</span>
+              </Label>
+              <SelectField
+                name="level"
+                options={levelOptions}
+                placeholder="Chọn cấp bậc"
+                formik={formik}
+                selected={formik.values.level}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="position" className="text-sm font-medium">
+                Chức vụ
+                <span className="text-red-500 ml-1">*</span>
+              </Label>
+              <SelectField
+                name="position"
+                options={positionOptions}
+                placeholder="Chọn chức vụ"
+                formik={formik}
+                selected={formik.values.position}
+              />
+            </div>
+          </div>
+
+          {/* Row 8: Hiệu suất và Ngày chính thức */}
+          <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="performance" className="text-sm font-medium">
                 Hiệu suất (%)
@@ -403,7 +495,19 @@ const AddEmployeeDialog = ({
                 max={100}
               />
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="officialDate" className="text-sm font-medium">
+                Ngày chính thức
+              </Label>
+              <DatePickerField
+                selected={formik.values.officialDate ? parseDate(formik.values.officialDate) || undefined : undefined}
+                onSelect={date => formik.setFieldValue('officialDate', date ? date.toISOString().split('T')[0] : '')}
+                mode="single"
+                placeholder="dd/mm/yyyy"
+              />
+            </div>
           </div>
+
           {/* Action Buttons */}
           <div className="flex justify-end gap-3 pt-6 border-t border-gray-200">
             <Button
@@ -417,14 +521,7 @@ const AddEmployeeDialog = ({
             </Button>
             <Button
               type="submit"
-              disabled={
-                loading
-                || !formik.values.lastName
-                || !formik.values.email
-                || !formik.values.phone
-                || !formik.values.departmentId
-                || !formik.values.status
-              }
+              disabled={loading || !formik.values.firstName || !formik.values.lastName || !formik.values.email || !formik.values.phone || !formik.values.status || !formik.values.level || !formik.values.position}
               className="bg-blue-600 hover:bg-blue-700 px-6"
             >
               {loading

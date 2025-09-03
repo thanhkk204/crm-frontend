@@ -12,7 +12,6 @@ import TasksAndSchedule from '@/components/dashboard/overview/tasks-and-schedule
 import TopPerformersAndProducts from '@/components/dashboard/overview/top-performers-and-products';
 import TitleWithDescription from '@/components/design/title-with-description';
 import {
-  TimePeriod,
   useDashboardQuery,
   useDashboardTopPerformersQuery,
 } from '@/generated/graphql';
@@ -20,98 +19,86 @@ import { useState } from 'react';
 
 type MetricCardsItemsItem = {
   lastMonth?: number;
+  percentageChange?: number;
 } & Pick<MetricCardProps, 'icon' | 'title' | 'revenue' | 'kpi' | 'color'>;
 
-const timePeriodOptions = [
-  { value: TimePeriod.LAST_7_DAYS, label: '7 ngày qua' },
-  { value: TimePeriod.THIS_MONTH, label: 'Tháng này' },
-  { value: TimePeriod.LAST_MONTH, label: 'Tháng trước' },
-  { value: TimePeriod.THIS_QUARTER, label: 'Quý này' },
-  { value: TimePeriod.THIS_YEAR, label: 'Năm này' },
-];
-
-const scopeOptions = [
-  {
-    label: 'Toàn bộ',
-    value: 'all',
-  },
-  {
-    label: 'Theo phòng ban',
-    value: 'department',
-    subSelections: [
-      {
-        label: 'Tất cả phòng ban',
-        value: 'all-departments',
-      },
-      {
-        label: 'Phòng kinh doanh',
-        value: 'sales',
-      },
-      {
-        label: 'Phòng marketing',
-        value: 'marketing',
-      },
-      { label: 'Phòng CSKH', value: 'support' },
-      { label: 'Phòng kế toán', value: 'accounting' },
-    ],
-  },
-  {
-    label: 'Theo team',
-    value: 'team',
-    subSelections: [
-      {
-        label: 'Tất cả team',
-        value: 'all-teams',
-      },
-      {
-        label: 'Team Sales 1',
-        value: 'team-sales-1',
-      },
-      {
-        label: 'Team Sales 2',
-        value: 'team-sales-2',
-      },
-      {
-        label: 'Team Marketing Content',
-        value: 'team-marketing-content',
-      },
-      {
-        label: 'Team CSKH Online',
-        value: 'team-support-online',
-      },
-      {
-        label: 'Team CSKH Offline',
-        value: 'team-support-offline',
-      },
-    ],
-  },
-  {
-    label: 'Theo cá nhân',
-    value: 'individual',
-    subSelections: [
-      {
-        label: 'Tất cả nhân viên',
-        value: 'all-employees',
-      },
-      {
-        label: 'Nguyễn Văn A',
-        value: 'nguyen-van-a',
-      },
-      {
-        label: 'Nguyễn Văn B',
-        value: 'nguyen-van-b',
-      },
-      {
-        label: 'Nguyễn Thị C',
-        value: 'nguyen-thi-c',
-      },
-      {
-        label: 'Nguyễn Thị D',
-        value: 'nguyen-thi-d',
-      },
-    ],
-  },
-];
+const scopeOptions = [{
+  label: 'Toàn bộ',
+  value: 'all',
+}, {
+  label: 'Theo phòng ban',
+  value: 'department',
+  subSelections: [
+    {
+      label: 'Tất cả phòng ban',
+      value: 'all-departments',
+    },
+    {
+      label: 'Phòng kinh doanh',
+      value: 'sales',
+    },
+    {
+      label: 'Phòng marketing',
+      value: 'marketing',
+    },
+    { label: 'Phòng CSKH', value: 'support' },
+    { label: 'Phòng kế toán', value: 'accounting' },
+  ],
+}, {
+  label: 'Theo team',
+  value: 'team',
+  subSelections: [
+    {
+      label: 'Tất cả team',
+      value: 'all-teams',
+    },
+    {
+      label: 'Team Sales 1',
+      value: 'team-sales-1',
+    },
+    {
+      label: 'Team Sales 2',
+      value: 'team-sales-2',
+    },
+    {
+      label: 'Team Marketing Content',
+      value: 'team-marketing-content',
+    },
+    {
+      label: 'Team CSKH Online',
+      value: 'team-support-online',
+    },
+    {
+      label: 'Team CSKH Offline',
+      value: 'team-support-offline',
+    },
+  ],
+}, {
+  label: 'Theo cá nhân',
+  value: 'individual',
+  subSelections: [
+    {
+      label: 'Tất cả nhân viên',
+      value: 'all-employees',
+    },
+    {
+      label: 'Nguyễn Văn A',
+      value: 'nguyen-van-a',
+    },
+    {
+      label: 'Nguyễn Văn B',
+      value: 'nguyen-van-b',
+    },
+    {
+      label: 'Nguyễn Thị C',
+      value: 'nguyen-thi-c',
+    },
+    {
+      label: 'Nguyễn Thị D',
+      value: 'nguyen-thi-d',
+    },
+  ],
+}];
 
 export default function Dashboard() {
   const [showComparison, setShowComparison] = useState(false);
@@ -136,10 +123,8 @@ export default function Dashboard() {
     }
   };
 
-  // Gọi API lấy dữ liệu dashboard (không truyền biến lọc thời gian)
   const { data } = useDashboardQuery();
-  // Nếu vẫn cần lọc thời gian cho top performers thì giữ lại period cho phần đó
-  const [period, setPeriod] = useState<TimePeriod>(TimePeriod.LAST_7_DAYS);
+
   const { data: topPerformersData } = useDashboardTopPerformersQuery();
 
   // Chuẩn bị dữ liệu cho các thẻ metric
@@ -152,6 +137,7 @@ export default function Dashboard() {
       kpi: data?.overview?.revenue?.kpiProgress?.toString() || '0',
       color: 'blue',
       lastMonth: data?.overview?.revenue?.lastMonthValue,
+      percentageChange: data?.overview?.revenue?.percentageChange,
     },
     {
       title: 'Số lượng leads',
@@ -160,6 +146,7 @@ export default function Dashboard() {
       kpi: data?.overview?.leads?.kpiProgress?.toString() || '0',
       color: 'purple',
       lastMonth: data?.overview?.leads?.lastMonthValue,
+      percentageChange: data?.overview?.revenue?.percentageChange,
     },
     {
       title: 'Tỷ lệ chuyển đổi',
@@ -171,6 +158,7 @@ export default function Dashboard() {
       kpi: data?.overview?.conversionRate?.kpiProgress?.toString() || '0',
       color: 'orange',
       lastMonth: data?.overview?.conversionRate?.lastMonthValue,
+      percentageChange: data?.overview?.revenue?.percentageChange,
     },
     {
       title: 'Số lượng công việc',
@@ -179,6 +167,7 @@ export default function Dashboard() {
       kpi: data?.overview?.tasks?.kpiProgress?.toString() || '0',
       color: 'green',
       lastMonth: data?.overview?.tasks?.lastMonthValue,
+      percentageChange: data?.overview?.revenue?.percentageChange,
     },
   ];
 
@@ -198,11 +187,8 @@ export default function Dashboard() {
       className="w-full space-y-6"
     >
       <DashboardHeader
-        timePeriodOptions={timePeriodOptions}
         scopeOptions={scopeOptions}
         scope={scope}
-        period={period}
-        onPeriodChange={setPeriod}
         onScopeChange={handleScopeChange}
         subScope={subScope}
         onSubScopeChange={setSubScope}

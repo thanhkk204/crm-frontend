@@ -26,8 +26,6 @@ import {
   typeOptions,
 } from '@/configs/options/label';
 import {
-  TagScopeEnum,
-  TagTypeEnum,
   useCreateTagMutation,
 } from '@/generated/graphql';
 import { cn } from '@/utils/cn';
@@ -60,8 +58,8 @@ const ModalLabel: FC<ModalLabelProps> = ({ open, onClose, tag, reload }) => {
     initialValues: {
       name: '',
       color: '',
-      type: TagTypeEnum.lead,
-      scope: TagScopeEnum.global,
+      // type: TagTypeEnum.LEAD,
+      // scope: TagScopeEnum.GLOBAL,
       autoAssign: false,
       isDefault: false,
     },
@@ -117,8 +115,8 @@ const ModalLabel: FC<ModalLabelProps> = ({ open, onClose, tag, reload }) => {
         isDefault: !!tag?.isDefault,
         color: tag?.color ?? '',
         name: tag?.name,
-        type: tag?.type ?? TagTypeEnum.lead,
-        scope: tag?.scope ?? TagScopeEnum.global,
+        // type: tag?.type ?? TagTypeEnum.LEAD,
+        // scope: tag?.scope ?? TagScopeEnum.GLOBAL,
         id: tag?.id ?? '',
       });
     }

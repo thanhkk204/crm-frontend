@@ -1,5 +1,6 @@
+/* eslint-disable style/indent-binary-ops */
+/* eslint-disable style/indent */
 'use client';
-import type { TimePeriod } from '@/generated/graphql';
 import CircleFilled from '@/components/core-ui/circle-filled';
 import CompareButton from '@/components/core-ui/compare-button';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -15,9 +16,6 @@ type ScopeOption = {
 };
 
 type DashboardHeaderProps = {
-  timePeriodOptions: { value: TimePeriod; label: string }[];
-  period: TimePeriod;
-  onPeriodChange: (value: TimePeriod) => void;
   showComparison: boolean;
   onShowComparisonChange: (value: boolean) => void;
   showAIInsights: boolean;
@@ -30,9 +28,6 @@ type DashboardHeaderProps = {
 };
 
 const DashboardHeader = ({
-  timePeriodOptions,
-  period,
-  onPeriodChange,
   showComparison,
   onShowComparisonChange,
   showAIInsights,
@@ -49,20 +44,10 @@ const DashboardHeader = ({
   );
   const hasSubSelections
     = currentScopeOption?.subSelections
-      && currentScopeOption.subSelections.length > 0;
+    && currentScopeOption.subSelections.length > 0;
   return (
     <Card className="flex items-center justify-between px-4 py-3 rounded-lg shadow-sm">
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2 w-48">
-          <span className="text-sm whitespace-nowrap">Thời gian: </span>
-          <SelectField
-            options={timePeriodOptions}
-            placeholder="Thời gian"
-            selected={period}
-            onChangeSelected={(value: unknown) =>
-              onPeriodChange(value as TimePeriod)}
-          />
-        </div>
         <div className="flex items-center gap-2">
           <PiUsersLight />
           <div className="flex items-center gap-2">
@@ -78,20 +63,20 @@ const DashboardHeader = ({
             {hasSubSelections
               && currentScopeOption?.subSelections
               && onSubScopeChange && (
-              <div className="w-48">
-                <SelectField
-                  options={currentScopeOption.subSelections}
-                  placeholder="Chọn..."
-                  selected={
-                    subScope
-                    || currentScopeOption.subSelections[0]?.value
-                    || ''
-                  }
-                  onChangeSelected={(value: unknown) =>
-                    onSubScopeChange(value as string)}
-                />
-              </div>
-            )}
+                <div className="w-48">
+                  <SelectField
+                    options={currentScopeOption.subSelections}
+                    placeholder="Chọn..."
+                    selected={
+                      subScope
+                      || currentScopeOption.subSelections[0]?.value
+                      || ''
+                    }
+                    onChangeSelected={(value: unknown) =>
+                      onSubScopeChange(value as string)}
+                  />
+                </div>
+              )}
           </div>
         </div>
       </div>
