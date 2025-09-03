@@ -209,7 +209,7 @@ export const useCustomerData = (filters: CustomerFilters) => {
         const key = (keyRaw || '').toLowerCase();
         const dir = (dirRaw || '').toLowerCase();
         const sortMapping: Record<string, string> = {
-          name: 'fullName',
+          name: 'lastName',
           created: 'createdAt',
           last: 'lastOrderDate',
           value: 'totalOrderValue',
@@ -218,7 +218,7 @@ export const useCustomerData = (filters: CustomerFilters) => {
         if (mapped) {
           graphqlFilter.sort = {
             field: mapped,
-            direction: dir === 'asc' ? 'ASC' : 'DESC',
+            order: dir === 'asc' ? 'ASC' : 'DESC',
           } as any; // 'as any' if Sort type is not imported, otherwise use correct type
         }
       }
