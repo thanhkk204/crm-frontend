@@ -168,17 +168,3 @@
 .button-blue {
   @apply bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl transition-all duration-200;
 }
-
-/* Ensure dropdowns and popovers appear above dialogs */
-[data-radix-popper-content-wrapper] {
-  z-index: 10000 !important;
-}
-
-[data-radix-popover-content] {
-  z-index: 10000 !important;
-}
-
-/* Specific for command dropdowns */
-.command-dropdown {
-  z-index: 10000 !important;
-}
