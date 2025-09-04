@@ -9,10 +9,15 @@ import type {
 import type { ReactNode } from 'react';
 import type { SelectMenuListProps } from './select-menu-list';
 import { Button } from '@/components/shadcn-ui/button';
+import {
+  Popover,
+  PopoverContent,
+
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 import { useSelectValues } from '@/hooks/client/use-select-values';
 import { cn } from '@/utils/cn';
 import { ChevronDown } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
 import WapperField from '../wapper-field';
 import RenderValueOption from './render-value-option';
 import SelectMenuList from './select-menu-list';
@@ -26,12 +31,10 @@ export type SelectFieldProps<T extends boolean = false> = {
   hiddenArrow?: boolean;
   buttonProps?: ButtonProps;
   renderValue?: (
-    item?: T extends false ? IOptionSelect : IOptionSelect[],
+    item?: T extends false ? IOptionSelect : IOptionSelect[]
   ) => ReactNode;
   disabled?: boolean;
-} & FieldWapperOmit &
-IFormDefault<any> &
-Omit<
+} & FieldWapperOmit & IFormDefault<any> & Omit<
   SelectMenuListProps<T>,
   | 'valueSearch'
   | 'setOpen'
@@ -70,17 +73,16 @@ export const SelectField = <T extends boolean = false>({
   classWapper,
   renderItem,
 }: SelectFieldProps<T>) => {
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
-
   const {
     isActiveValue,
+    open,
     originValue,
     values,
     search,
     filterOptions,
     handleChangeValue,
+    handleOpenChange,
+    setOpen,
     setSearch,
   } = useSelectValues<T>({
     options,
@@ -90,37 +92,6 @@ export const SelectField = <T extends boolean = false>({
     selected,
     valuesForm: formik?.values,
   });
-
-  // Handle click outside to close dropdown
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        isOpen
-        && triggerRef.current
-        && dropdownRef.current
-        && !triggerRef.current.contains(event.target as Node)
-        && !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-        setSearch('');
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => {
-        document.removeEventListener('mousedown', handleClickOutside);
-      };
-    }
-    return undefined;
-  }, [isOpen, setSearch]);
-
-  const handleToggleOpen = () => {
-    setIsOpen(!isOpen);
-    if (isOpen) {
-      setSearch('');
-    }
-  };
 
   return (
     <WapperField
@@ -132,70 +103,60 @@ export const SelectField = <T extends boolean = false>({
       formik={formik}
       classWapper={classWapper}
     >
-      <div className="relative">
-        <Button
-          ref={triggerRef}
-          variant="outline"
-          role="combobox"
-          aria-expanded={isOpen}
-          disabled={disabled}
-          onClick={(e) => {
-            e.preventDefault();
-            handleToggleOpen();
-          }}
-          {...buttonProps}
-          className={cn(
-            'w-full justify-between shadow-sm font-normal h-10',
-            buttonProps?.className,
-          )}
-        >
-          <RenderValueOption
-            isActiveValue={isActiveValue}
-            isMulti={isMulti}
-            originValue={originValue}
-            placeholder={placeholder}
-            renderValue={renderValue as any}
-          />
-          {!hiddenArrow && <ChevronDown className="opacity-50" />}
-        </Button>
-
-        {isOpen && (
-          <div
-            ref={dropdownRef}
+      <Popover open={open} onOpenChange={handleOpenChange}>
+        <PopoverTrigger asChild disabled={disabled}>
+          <Button
+            variant="outline"
+            role="combobox"
+            aria-expanded={open}
+            {...buttonProps}
             className={cn(
-              'absolute top-full left-0 right-0 z-[9999] mt-1',
-              'rounded-md border bg-popover shadow-md outline-none p-0',
-              'min-w-[200px]',
-              classNameContent,
+              'w-full justify-between shadow-sm font-normal',
+              buttonProps?.className,
             )}
-            style={{
-              width: triggerRef.current?.offsetWidth || 'auto',
-            }}
-            onWheel={e => e.stopPropagation()}
           >
-            <SelectMenuList
-              placeholderInput={placeholderInput}
-              isMulti={isMulti}
-              name={name}
-              onChangeSelected={onChangeSelected}
-              setFieldValue={formik?.setFieldValue}
-              valueSearch={search}
-              hiddenInput={hiddenInput}
+            <RenderValueOption
               isActiveValue={isActiveValue}
-              hiddenClearable={hiddenClearable}
-              filterOptions={filterOptions}
-              handleFilter={handleChangeValue}
-              handleScrollPagination={handleScrollPagination}
-              setOpen={setIsOpen}
-              values={values as any}
-              disabledKeys={disabledKeys}
-              setSearch={setSearch}
-              classNameCommandItem={classNameCommandItem}
-              renderItem={renderItem}
+              isMulti={isMulti}
+              originValue={originValue}
+              placeholder={placeholder}
+              renderValue={renderValue as any}
             />
-          </div>
-        )}
-      </div>
+            {!hiddenArrow && <ChevronDown className="opacity-50" />}
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent
+          className={cn(
+            'min-w-[200px] p-0',
+            // isActiveValue ? 'h-[255px]' : 'h-[215px]',
+            classNameContent,
+          )}
+          style={{ width: 'var(--radix-popover-trigger-width)' }}
+          align="start"
+          onWheel={e => e.stopPropagation()}
+        >
+          <SelectMenuList
+            placeholderInput={placeholderInput}
+            isMulti={isMulti}
+            name={name}
+            onChangeSelected={onChangeSelected}
+            setFieldValue={formik?.setFieldValue}
+            valueSearch={search}
+            hiddenInput={hiddenInput}
+            isActiveValue={isActiveValue}
+            hiddenClearable={hiddenClearable}
+            filterOptions={filterOptions}
+            handleFilter={handleChangeValue}
+            handleScrollPagination={handleScrollPagination}
+            setOpen={setOpen}
+            values={values as any}
+            disabledKeys={disabledKeys}
+            setSearch={setSearch}
+            classNameCommandItem={classNameCommandItem}
+            renderItem={renderItem}
+          />
+        </PopoverContent>
+      </Popover>
     </WapperField>
   );
 };
