@@ -35,11 +35,11 @@ export type RevenueChartUIProps = {
 
 export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
   isDialogOpen = false,
-  setIsDialogOpen = () => {},
+  setIsDialogOpen = () => { },
   chartData,
   summaryData,
   loading,
-  selectCustomDate = () => {},
+  selectCustomDate = () => { },
 }) => (
   <div className="lg:col-span-2 bg-gradient-to-br from-white via-blue-50/30 to-blue-100/20 p-8 rounded-2xl shadow-xl border border-blue-100/60 backdrop-blur-sm mb-8">
     <div className="flex items-center justify-between">
@@ -103,7 +103,7 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
             : '+0%'
         }
         growthDirection={
-          summaryData?.revenueGrowthPct && summaryData.revenueGrowthPct >= 0
+          (summaryData?.revenueGrowthPct ?? 0) >= 0
             ? 'up'
             : 'down'
         }
