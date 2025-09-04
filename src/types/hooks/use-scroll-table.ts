@@ -15,4 +15,5 @@ export type IHandleFilter<
   key: K;
   value?: any;
   operation?: keyof NonNullable<NonNullable<T>[K]>;
+  omitFilter?: K[];
 };

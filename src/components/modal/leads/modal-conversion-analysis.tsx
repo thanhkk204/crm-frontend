@@ -1,6 +1,9 @@
 'use client';
 
 import type { IModalDefaultProps } from '@/types/default';
+import ConversionRecommendationItem from '@/components/conversion/conversion-recommendation-item';
+import ConversionSourceItem from '@/components/conversion/conversion-source-item';
+import ConversionTimeFrameItem from '@/components/conversion/conversion-time-frame-item';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import {
@@ -11,27 +14,31 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
-import { Progress } from '@/components/shadcn-ui/progress';
+import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { useGetConversionBySourceQuery } from '@/generated/graphql';
 import { IconFileExport, IconX } from '@tabler/icons-react';
+import { get } from 'lodash-es';
 import { Lightbulb, LineChart, Timer } from 'lucide-react';
 
 type ModalConversionAnalysisProps = {} & IModalDefaultProps;
+
+const timeFrames = [
+  { label: 'Trong 24h đầu', key: 'within24h' },
+  { label: 'Trong 3 ngày', key: 'within3days' },
+  { label: 'Trong 1 tuần', key: 'within1week' },
+  { label: 'Sau 1 tuần', key: 'after1week' },
+];
 
 const ModalConversionAnalysis = ({
   open,
   onClose,
 }: ModalConversionAnalysisProps) => {
-  const { data: dataConversionBy } = useGetConversionBySourceQuery({
+  const { data: dataConversionBy, loading } = useGetConversionBySourceQuery({
     skip: !open,
   });
-
-  const timeFrames = [
-    { label: 'Trong 24h đầu', value: 45 },
-    { label: 'Trong 3 ngày', value: 73 },
-    { label: 'Trong 1 tuần', value: 89 },
-    { label: 'Sau 1 tuần', value: 11 },
-  ];
+  const recommendations = dataConversionBy?.getConversionBySource?.recommendations ?? [];
+  const sources = dataConversionBy?.getConversionBySource?.sources ?? [];
+  const conversionByTime = dataConversionBy?.getConversionBySource?.conversionByTime ?? {};
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -41,7 +48,7 @@ const ModalConversionAnalysis = ({
             <DialogTitle className="flex items-center gap-2 text-xl">
               <LineChart className="h-5 w-5" />
               Phân tích tỷ lệ chuyển đổi chi tiết
-              <span className="text-green-500 text-sm ml-2">+18.5%</span>
+              {/* <span className="text-green-500 text-sm ml-2">+18.5%</span> */}
             </DialogTitle>
           </div>
         </DialogHeader>
@@ -54,50 +61,35 @@ const ModalConversionAnalysis = ({
                 Kênh conversion cao nhất
               </h3>
               <div className="space-y-4">
-                {(dataConversionBy?.getConversionBySource?.sources ?? []).map(
-                  (channel, index) => {
-                    const key = `${index}`;
-                    const conversionRate = channel?.conversionRate ?? 0;
-                    const convertedLeads = channel?.convertedLeads ?? 0;
-                    const source = channel?.source ?? '';
-                    const totalLeads = channel?.totalLeads ?? 0;
-                    const leadRate
-                      = totalLeads > 0
-                        ? Math.round((convertedLeads / totalLeads) * 100)
-                        : 0;
+                <RenderLoopChildren
+                  loading={loading}
+                  renderLoading={<ConversionSourceItem isSkeleton />}
+                >
+                  {sources.map(
+                    (channel, index) => {
+                      const key = `${index}`;
+                      const conversionRate = channel?.conversionRate ?? 0;
+                      const convertedLeads = channel?.convertedLeads ?? 0;
+                      const source = channel?.source ?? '';
+                      const totalLeads = channel?.totalLeads ?? 0;
+                      const leadRate
+                        = totalLeads > 0
+                          ? Math.round((convertedLeads / totalLeads) * 100)
+                          : 0;
 
-                    return (
-                      <div key={key} className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-gray-600">
-                            {source}
-                          </span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium">
-                              {conversionRate}
-                              %
-                            </span>
-                            <span className="text-xs text-green-500">
-                              {leadRate}
-                              %
-                            </span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Progress
-                            value={conversionRate}
-                            className="h-2 flex-1"
-                          />
-                          <span className="text-xs text-gray-500 truncate">
-                            {totalLeads}
-                            {' '}
-                            leads
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  },
-                )}
+                      return (
+                        <ConversionSourceItem
+                          key={key}
+                          source={source}
+                          conversionRate={conversionRate}
+                          leadRate={leadRate}
+                          totalLeads={totalLeads}
+                        />
+                      );
+                    },
+                  )}
+                </RenderLoopChildren>
+
               </div>
             </Card>
 
@@ -107,19 +99,22 @@ const ModalConversionAnalysis = ({
                 Gợi ý tối ưu
               </h3>
               <div className="space-y-3">
-                {dataConversionBy?.getConversionBySource?.recommendations.map(
-                  (tip, index) => {
-                    const key = `${index}`;
-                    return (
-                      <div
-                        key={key}
-                        className="flex items-start gap-3 p-3 rounded-lg border"
-                      >
-                        <p className="text-sm text-gray-600">{tip}</p>
-                      </div>
-                    );
-                  },
-                )}
+                <RenderLoopChildren
+                  loading={loading}
+                  renderLoading={<ConversionRecommendationItem isSkeleton />}
+                >
+                  {recommendations.map(
+                    (tip, index) => {
+                      const key = `${index}`;
+                      return (
+                        <ConversionRecommendationItem key={key}>
+                          {tip}
+                        </ConversionRecommendationItem>
+                      );
+                    },
+                  )}
+                </RenderLoopChildren>
+
               </div>
             </Card>
 
@@ -129,30 +124,32 @@ const ModalConversionAnalysis = ({
                 Conversion theo thời gian
               </h3>
               <div className="space-y-3">
-                {timeFrames.map(frame => (
-                  <div key={frame.label} className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">
-                        {frame.label}
-                      </span>
-                      <span className="text-sm font-medium">
-                        {frame.value}
-                        %
-                      </span>
-                    </div>
-                    <Progress value={frame.value} className="h-2" />
-                  </div>
-                ))}
+                <RenderLoopChildren
+                  loading={loading}
+                  renderLoading={<ConversionTimeFrameItem isSkeleton />}
+                >
+                  {timeFrames.map((frame) => {
+                    const currentConversion = get(conversionByTime, frame?.key);
+                    return (
+                      <ConversionTimeFrameItem
+                        key={frame?.key}
+                        label={frame?.label}
+                        value={currentConversion?.rate ?? 0}
+                      />
+                    );
+                  })}
+                </RenderLoopChildren>
+
               </div>
             </Card>
           </div>
         </DialogBody>
 
-        <DialogFooter className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center justify-between gap-1 text-sm text-gray-500">
+        <DialogFooter className="flex items-center justify-end flex-wrap gap-2">
+          {/* <div className="flex items-center justify-between gap-1 text-sm text-gray-500">
             <span>Dữ liệu cập nhật: 5 phút trước | Độ tin cậy: </span>
             <span className="text-green-600 font-medium">95%</span>
-          </div>
+          </div> */}
 
           <div className="flex items-center justify-end gap-2">
             <Button variant="outline" size="sm" onClick={onClose}>

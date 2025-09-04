@@ -78,14 +78,9 @@ const LeadsActionBar = ({
               }
               handleFilter?.({
                 key,
-                operation: 'in',
                 value,
-              });
-
-              handleFilter?.({
-                key: keyReset,
                 operation: 'in',
-                value: '',
+                omitFilter: [keyReset],
               });
             }}
           />

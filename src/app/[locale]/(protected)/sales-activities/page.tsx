@@ -169,7 +169,7 @@ const SalesActivities = () => {
                   iconBgColor="bg-green-100"
                 >
                   <span
-                    className="text-sm truncate"
+                    className="text-sm"
                     title={content}
                   >
                     {content}
