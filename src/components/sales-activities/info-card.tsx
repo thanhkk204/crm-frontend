@@ -1,4 +1,5 @@
 import type { FC, ReactNode } from 'react';
+import { cn } from '@/utils/cn';
 
 type InfoCardProps = {
   title: string;
@@ -6,6 +7,7 @@ type InfoCardProps = {
   bgColor?: string;
   borderColor?: string;
   children: ReactNode;
+  classNameContent?: string;
 };
 
 const InfoCard: FC<InfoCardProps> = ({
@@ -14,11 +16,12 @@ const InfoCard: FC<InfoCardProps> = ({
   bgColor = 'bg-white',
   borderColor = 'border-gray-200',
   children,
+  classNameContent,
 }) => {
   return (
-    <div className={`p-4 rounded-lg border ${bgColor} ${borderColor}`}>
-      <h3 className={`font-bold mb-2 ${titleClassName}`}>{title}</h3>
-      <ul>{children}</ul>
+    <div className={cn(`p-4 rounded-lg border`, bgColor, borderColor)}>
+      <h3 className={cn(`font-bold mb-2`, titleClassName)}>{title}</h3>
+      <ul className={classNameContent}>{children}</ul>
     </div>
   );
 };

@@ -13,16 +13,25 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
   defaultLimit,
   selector = '.wapper_table_empty > div',
   nameLimit = 'limit',
+  initVariables,
 }: IUseScrollTablePayload<TData, TVariables>) => {
   const [configSearch, setConfigSearch] = useState<any>({});
   const { data, fetchMore, refetch, variables, ...props } = callApi({
     variables: {
+      ...(initVariables ?? {}),
       [nameLimit]: defaultLimit,
     } as any,
     returnPartialData: true,
   });
   const { value: currentData } = getFirstValue(data ?? {});
   const pageInfo = (currentData as any)?.pageInfo as PageInfo;
+
+  const handleResetTop = useCallback(() => {
+    const elem = document?.querySelector(selector);
+    elem?.scrollTo({
+      top: 0,
+    });
+  }, [selector]);
 
   const handleScroll = useCallback(() => {
     if (!pageInfo?.hasNextPage) {
@@ -56,11 +65,13 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
         })),
       },
     } as any);
-    const elem = document?.querySelector(selector);
-    elem?.scrollTo({
-      top: 0,
-    });
-  }, [refetch, selector, variables]);
+    handleResetTop();
+  }, [refetch, handleResetTop, variables]);
+
+  const handleRefetch = useCallback(() => {
+    refetch();
+    handleResetTop();
+  }, [handleResetTop, refetch]);
 
   const handleScrollBottom = useThrottledScroll({
     onScrollAction: handleScroll,
@@ -71,11 +82,12 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
     return {
       configSearch,
       setConfigSearch,
-      result: (currentData as any)?.edges ?? [],
+      result: ((currentData as any)?.edges ?? []),
       handleScrollBottom,
       handleFilter,
       refetch,
+      handleRefetch,
       ...props,
     };
-  }, [configSearch, setConfigSearch, props, handleScrollBottom, currentData, handleFilter, refetch]);
+  }, [configSearch, setConfigSearch, props, handleScrollBottom, currentData, handleFilter, refetch, handleRefetch]);
 };

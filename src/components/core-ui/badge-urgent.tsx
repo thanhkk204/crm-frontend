@@ -44,6 +44,16 @@ const badgeUrgentVariants = cva(
         50: 'bg-[color:color-mix(in_srgb,currentColor_50%,transparent)]',
         60: 'bg-[color:color-mix(in_srgb,currentColor_60%,transparent)]',
       },
+      borderOpacity: {
+        10: 'border-[color:color-mix(in_srgb,currentColor_10%,transparent)]',
+        20: 'border-[color:color-mix(in_srgb,currentColor_20%,transparent)]',
+        30: 'border-[color:color-mix(in_srgb,currentColor_30%,transparent)]',
+        40: 'border-[color:color-mix(in_srgb,currentColor_40%,transparent)]',
+        50: 'border-[color:color-mix(in_srgb,currentColor_50%,transparent)]',
+        60: 'border-[color:color-mix(in_srgb,currentColor_60%,transparent)]',
+        70: 'border-[color:color-mix(in_srgb,currentColor_70%,transparent)]',
+        80: 'border-[color:color-mix(in_srgb,currentColor_80%,transparent)]',
+      },
     },
     defaultVariants: {
       variant: 'outline',
@@ -78,6 +88,7 @@ const BadgeUrgent: FC<BadgeUrgentProps> = ({
   classNameContent,
   opacity,
   disableHover,
+  borderOpacity,
   ...props
 }) => {
   const isSolid = variant === 'solid';
@@ -93,7 +104,7 @@ const BadgeUrgent: FC<BadgeUrgentProps> = ({
             !disableHover && isSolid,
           'hover:bg-current': !disableHover && isOutline,
         },
-        badgeUrgentVariants({ variant, color, rounded, className, opacity }),
+        badgeUrgentVariants({ variant, color, rounded, className, opacity, borderOpacity }),
       )}
       {...props}
     >

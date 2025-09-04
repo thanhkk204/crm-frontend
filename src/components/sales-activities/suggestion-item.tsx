@@ -18,7 +18,7 @@ const SuggestionItem: FC<SuggestionItemProps> = ({
       >
         {icon}
       </div>
-      <span>{children}</span>
+      <span className="truncate">{children}</span>
     </li>
   );
 };

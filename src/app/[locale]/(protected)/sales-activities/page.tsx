@@ -2,9 +2,6 @@
 import {
   CustomersIcon,
   HelphoneIcon,
-  IconIllustrationCalendarEvent,
-  IconIllustrationMail,
-  IconIllustrationPhone,
   ReportIcon,
 } from '@/components/icons';
 import AiSuggestionCard from '@/components/sales-activities/ai-suggestion-card';
@@ -13,7 +10,10 @@ import MainTabs from '@/components/sales-activities/main-tabs';
 import SalesActivitiesHeader from '@/components/sales-activities/sales-activities-header';
 import StatCard from '@/components/sales-activities/stat-card';
 import SuggestionItem from '@/components/sales-activities/suggestion-item';
-import { useGetLeadOverviewStatsQuery } from '@/generated/graphql';
+import { Skeleton } from '@/components/shadcn-ui/skeleton';
+import RenderLoopChildren from '@/components/ui/render-loop-chilren';
+import { useGetComprehensiveInsightsQuery, useGetLeadOverviewStatsQuery } from '@/generated/graphql';
+import { cn } from '@/utils/cn';
 import { useMemo, useState } from 'react';
 import { MdAttachMoney } from 'react-icons/md';
 import { toast } from 'sonner';
@@ -22,6 +22,8 @@ const SalesActivities = () => {
   const [selectedCard, setSelectedCard] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('leads');
   const { data: dataLeadOverview } = useGetLeadOverviewStatsQuery();
+  const { data: dataComprehensiveInsights, loading: loadingCompre } = useGetComprehensiveInsightsQuery();
+  const currentComprehensiveInsights = dataComprehensiveInsights?.getComprehensiveInsights;
 
   const stats = useMemo(() => {
     const currentData = dataLeadOverview?.getLeadOverviewStats;
@@ -62,42 +64,6 @@ const SalesActivities = () => {
       },
     ];
   }, [dataLeadOverview]);
-
-  const highPriorityLeads = [
-    'Nguyễn Văn A (Enterprise) - Chưa liên hệ 3 ngày',
-    'Công ty XYZ (Hot lead) - Cần gọi lại hôm nay',
-    'Trần Thị B - Lead từ Zalo OA, quan tâm cao',
-  ];
-
-  const optimalActions = [
-    {
-      text: 'Gọi điện cho 5 leads "Đã liên hệ" trong khung 9-11h',
-      icon: <IconIllustrationPhone size={20} />,
-    },
-    {
-      text: 'Gửi email follow-up cho 8 leads đã báo giá',
-      icon: <IconIllustrationMail size={20} />,
-    },
-    {
-      text: 'Lên lịch demo cho 3 leads "Đã xác định"',
-      icon: <IconIllustrationCalendarEvent size={20} />,
-    },
-  ];
-
-  const improvementSuggestions = [
-    {
-      text: 'Tỷ lệ chuyển đổi từ "Báo giá" sang "Đàm phán" thấp (40%)',
-      icon: <ReportIcon size={20} />,
-    },
-    {
-      text: 'Phân bổ lại 4 leads cho nhân viên ít việc hơn',
-      icon: <CustomersIcon size={20} />,
-    },
-    {
-      text: 'Thời gian phản hồi trung bình: 6h (nên < 2h)',
-      icon: <IconIllustrationCalendarEvent size={20} />,
-    },
-  ];
 
   const handleCardClick = (cardTitle: string) => {
     setSelectedCard(cardTitle);
@@ -146,48 +112,99 @@ const SalesActivities = () => {
           titleClassName="text-red-800"
           bgColor="bg-red-50"
           borderColor="border-red-100"
+          classNameContent={cn(loadingCompre && 'space-y-1')}
         >
-          {highPriorityLeads.map((lead, index) => (
-            <SuggestionItem
-              key={index}
-              icon={<span className="text-red-500">!</span>}
-              iconBgColor="bg-red-100"
-            >
-              {lead}
-            </SuggestionItem>
-          ))}
+          <RenderLoopChildren
+            loading={loadingCompre}
+            loop={3}
+            renderLoading={(
+              <Skeleton
+                className="h-4 w-full"
+              />
+            )}
+          >
+            {currentComprehensiveInsights?.highPriorityLeads?.map((lead) => {
+              const label = lead?.label;
+              const lastContactTime = lead?.lastContactTime;
+              return (
+                <SuggestionItem
+                  key={lead?.id}
+                  icon={<span className="text-red-500">!</span>}
+                  iconBgColor="bg-red-100"
+                >
+                  <span className="text-sm">
+                    {lead?.name ?? ''}
+                    {' '}
+                    {label ? `(${label})` : ''}
+                    {lastContactTime ? ` - ${lastContactTime}` : ''}
+                  </span>
+                </SuggestionItem>
+              );
+            })}
+          </RenderLoopChildren>
+
         </InfoCard>
         <InfoCard
           title="Hành động tối ưu"
           titleClassName="text-green-800"
           bgColor="bg-green-50"
           borderColor="border-green-100"
+          classNameContent={cn(loadingCompre && 'space-y-1')}
         >
-          {optimalActions.map((action, index) => (
-            <SuggestionItem
-              key={index}
-              icon={action.icon}
-              iconBgColor="bg-green-100"
-            >
-              {action.text}
-            </SuggestionItem>
-          ))}
+          <RenderLoopChildren
+            loading={loadingCompre}
+            loop={3}
+            renderLoading={(
+              <Skeleton
+                className="h-4 w-full"
+              />
+            )}
+          >
+            {currentComprehensiveInsights?.optimalActions?.map((action, index) => {
+              const content = `${action?.description ?? ''} ${action?.timeframe ?? ''}`?.trim();
+              return (
+                <SuggestionItem
+                  key={index}
+                  icon={action?.icon}
+                  iconBgColor="bg-green-100"
+                >
+                  <span
+                    className="text-sm truncate"
+                    title={content}
+                  >
+                    {content}
+                  </span>
+                </SuggestionItem>
+              );
+            })}
+          </RenderLoopChildren>
         </InfoCard>
         <InfoCard
           title="Cải thiện hiệu quả"
           titleClassName="text-blue-800"
           bgColor="bg-blue-50"
           borderColor="border-blue-100"
+          classNameContent={cn(loadingCompre && 'space-y-1')}
         >
-          {improvementSuggestions.map((suggestion, index) => (
-            <SuggestionItem
-              key={index}
-              icon={suggestion.icon}
-              iconBgColor="bg-blue-100"
-            >
-              {suggestion.text}
-            </SuggestionItem>
-          ))}
+          <RenderLoopChildren
+            loading={loadingCompre}
+            loop={3}
+            renderLoading={(
+              <Skeleton
+                className="h-4 w-full"
+              />
+            )}
+          >
+            {currentComprehensiveInsights?.performanceInsights?.map((suggestion, index) => (
+              <SuggestionItem
+                key={index}
+                icon={suggestion.icon}
+                iconBgColor="bg-blue-100"
+              >
+                <span className="text-sm">{suggestion?.description}</span>
+              </SuggestionItem>
+            ))}
+          </RenderLoopChildren>
         </InfoCard>
       </AiSuggestionCard>
       <MainTabs activeTab={activeTab} onTabChange={setActiveTab} />

@@ -12,6 +12,12 @@ export const GET_CONVERSION_BY_SOURCE = gql`
         revenue
         insights
       }
+      conversionByTime {
+        within24h { count, rate }
+        within3days { count, rate }
+        within1week { count, rate }
+        after1week { count, rate }
+      }
       recommendations
       bestPerformingSource
       worstPerformingSource

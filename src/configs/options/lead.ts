@@ -1,4 +1,6 @@
 import {
+  AiSuggestionPriorityEnum,
+  AiSuggestionSuggestionTypeEnum,
   BestContactTimeEnum,
   ExpectedTimelineEnum,
   IndustryEnum,
@@ -139,4 +141,19 @@ export const optionsCompanySize = [
     value: LeadCompanySizeEnum.FIVE_HUNDRED_ONE_TO_ONE_THOUSAND,
   },
   { label: '1000+ nhân viên', value: LeadCompanySizeEnum.ONE_THOUSAND_PLUS },
+];
+
+export const optionsAiSuggestions = [
+  { label: 'Thấp', value: AiSuggestionPriorityEnum.low, color: 'gray' },
+  { label: 'Trung bình', value: AiSuggestionPriorityEnum.medium, color: 'yellow' },
+  { label: 'Cao', value: AiSuggestionPriorityEnum.high, color: 'red' },
+  { label: 'Gấp', value: AiSuggestionPriorityEnum.critical, color: 'orange' },
+];
+
+export const optionsAiSuggestionType = [
+  { label: 'Gọi khách', value: AiSuggestionSuggestionTypeEnum.call_leads, color: 'blue' },
+  { label: 'Theo dõi', value: AiSuggestionSuggestionTypeEnum.follow_up, color: 'yellow' },
+  { label: 'Tối ưu', value: AiSuggestionSuggestionTypeEnum.optimize_process, color: 'purple' },
+  { label: 'Hẹn demo', value: AiSuggestionSuggestionTypeEnum.schedule_demo, color: 'orange' },
+  { label: 'Gửi mail', value: AiSuggestionSuggestionTypeEnum.send_email, color: 'green' },
 ];
