@@ -5,6 +5,7 @@ export type IUseScrollTablePayload<TData = any, TVariables extends OperationVari
   defaultLimit?: number;
   selector?: string;
   nameLimit?: string;
+  initVariables?: TVariables;
 };
 
 export type IHandleFilter<

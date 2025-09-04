@@ -8,10 +8,15 @@ import {
 } from '@/components/icons';
 import { Button } from '@/components/shadcn-ui/button';
 import { TabItem, Tabs } from '@/components/ui/tabs';
-import { useGetAiInsightsQuery } from '@/generated/graphql';
+import { optionsAiSuggestions, optionsAiSuggestionType } from '@/configs/options/lead';
+import { AiSuggestionTypeEnum, useAiSuggestionsQuery } from '@/generated/graphql';
+import { useScrollTable } from '@/hooks/client/use-scroll-table';
 import React, { useState } from 'react';
 import { LuRefreshCw } from 'react-icons/lu';
+import EmtyCard from '../core-ui/emty-card';
 import { SelectField } from '../custom-fields/select-field';
+import { ScrollArea } from '../shadcn-ui/scroll-area';
+import RenderLoopChildren from '../ui/render-loop-chilren';
 import AIChatTab from './ai-chat-tab';
 import StatCard from './stat-card';
 import SuggestionDetailCard from './suggestion-detail-card';
@@ -27,7 +32,26 @@ type StatCardData = {
 
 const AISuggestionsDashboard = () => {
   const [activeTab, setActiveTab] = useState('aiSuggestions');
-  const { data } = useGetAiInsightsQuery();
+  const {
+    result:
+    dataAiSuggestions,
+    loading: loadingSuggest,
+    handleScrollBottom,
+    handleRefetch,
+    configSearch,
+    handleFilter,
+  } = useScrollTable({
+    callApi: useAiSuggestionsQuery,
+    selector: '.suggestion > div',
+    initVariables: {
+      filter: {
+        type: {
+          eq: AiSuggestionTypeEnum.LEAD,
+        },
+      },
+      first: 10,
+    },
+  });
 
   const statCardsData: StatCardData[] = [
     {
@@ -82,7 +106,6 @@ const AISuggestionsDashboard = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
         {statCardsData.map((card, index) => (
           <StatCard
-            // eslint-disable-next-line react/no-array-index-key
             key={index}
             title={card.title}
             value={card.value}
@@ -115,51 +138,79 @@ const AISuggestionsDashboard = () => {
           </TabItem>
         </Tabs>
         <div className="flex items-center gap-2">
-          <Button variant="outline" className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            className="flex items-center flex-wrap gap-2"
+            onClick={handleRefetch}
+          >
             <LuRefreshCw size={16} />
             Cập nhật gợi ý
           </Button>
           <SelectField
-            options={[
-              { label: 'Ưu tiên cao', value: 'cao' },
-              { label: 'Ưu tiên trung bình', value: 'trung bình' },
-              { label: 'Ưu tiên thấp', value: 'thấp' },
-            ]}
+            selected={configSearch?.priority}
+            options={optionsAiSuggestions}
             placeholder="Tất cả độ ưu tiên"
+            classWapper="w-[200px]"
+            onChangeSelected={(selected) => {
+              handleFilter({
+                key: 'priority',
+                value: selected,
+                operation: 'in',
+              });
+            }}
           />
 
           <SelectField
-            options={[
-              { label: 'Follow-up', value: 'Follow-up' },
-              { label: 'Cơ hội', value: 'Cơ hội' },
-              { label: 'Chưa đọc', value: 'Chưa đọc' },
-            ]}
+            classWapper="w-[200px]"
+            selected={configSearch?.suggestionType}
+            options={optionsAiSuggestionType}
             placeholder="Tất cả danh mục"
+            onChangeSelected={(selected) => {
+              handleFilter({
+                key: 'suggestionType',
+                value: selected,
+                operation: 'in',
+              });
+            }}
+            isMulti
           />
         </div>
       </div>
 
       <div className="mt-6 space-y-4">
         {activeTab === 'aiSuggestions' && (
-          <>
-            {data?.getAIInsights?.cards?.map((suggestion) => {
-              return (
-                <SuggestionDetailCard
-                  key={suggestion.id}
-                  suggestion={{
-                    id: suggestion.id,
-                    name: suggestion.title,
-                    priority: suggestion.priority,
-                    value: suggestion.metadata?.tags?.[0] ?? '',
-                    daysUncontacted: 0,
-                    reason: suggestion.description,
-                    actions: [suggestion.action],
-                    percentage: 0,
-                  }}
-                />
-              );
-            })}
-          </>
+          <ScrollArea
+            className="[&>div]:max-h-[715px] suggestion"
+            onScroll={handleScrollBottom as any}
+          >
+            <div className="space-y-3">
+              {dataAiSuggestions?.map(({ node: suggestion }: any, index: number) => {
+                const key = `${suggestion}${index}`;
+                return (
+                  <SuggestionDetailCard
+                    key={key}
+                    name={suggestion?.title ?? ''}
+                    priority={suggestion?.priority ?? ''}
+                    description={suggestion?.description ?? ''}
+                    reasoning={suggestion?.actionParameters?.reasoning ?? ''}
+                    actions={suggestion?.actionParameters?.suggestedActions ?? []}
+                    percentage={(suggestion?.confidenceScore ?? 0) * 100}
+                  />
+                );
+              })}
+              <RenderLoopChildren
+                loop={3}
+                loading={loadingSuggest}
+                renderLoading={<SuggestionDetailCard isSkeleton />}
+              >
+                <></>
+              </RenderLoopChildren>
+
+              {(dataAiSuggestions)?.length <= 0 && !loadingSuggest && (
+                <EmtyCard className="bg-white border shadow-sm" />
+              )}
+            </div>
+          </ScrollArea>
         )}
         {activeTab === 'chatWithAI' && <AIChatTab />}
       </div>
