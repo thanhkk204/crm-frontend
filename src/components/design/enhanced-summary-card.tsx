@@ -1,3 +1,5 @@
+/* eslint-disable style/indent-binary-ops */
+/* eslint-disable style/indent */
 import React from 'react';
 
 export type EnhancedSummaryCardsProps = {
@@ -19,6 +21,7 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
   title,
   value = DEFAULT_REVENUE_VALUE,
   growth = 0,
+  growthDirection = 'up',
   isLoading = false,
   empty = false,
   subtitle,
@@ -49,20 +52,52 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
       : cardType === 'target'
         ? { dot: 'bg-green-500', icon: 'text-green-500', iconBg: 'bg-green-50' }
         : {
-            dot: 'bg-purple-500',
-            icon: 'text-purple-500',
-            iconBg: 'bg-purple-50',
-          };
+          dot: 'bg-purple-500',
+          icon: 'text-purple-500',
+          iconBg: 'bg-purple-50',
+        };
 
   const cardSub
     = subtitle
-      || (cardType === 'revenue'
-        ? 'so với kỳ trước'
-        : cardType === 'target'
-          ? completion || '206.7% hoàn thành'
-          : 'Trung bình hàng ngày');
+    || (cardType === 'revenue'
+      ? 'so với kỳ trước'
+      : cardType === 'target'
+        ? completion || '206.7% hoàn thành'
+        : 'Trung bình hàng ngày');
 
   const showGrowth = cardType === 'revenue';
+
+  // Growth direction styling
+  const getGrowthStyle = () => {
+    switch (growthDirection) {
+      case 'up':
+        return {
+          iconClass: 'text-green-500',
+          textClass: 'text-green-500',
+          iconPath: 'M7 11l5-5m0 0l5 5m-5-5v12', // Arrow up
+        };
+      case 'down':
+        return {
+          iconClass: 'text-red-500',
+          textClass: 'text-red-500',
+          iconPath: 'M17 13l-5 5m0 0l-5-5m5 5V6', // Arrow down
+        };
+      case 'neutral':
+        return {
+          iconClass: 'text-gray-500',
+          textClass: 'text-gray-500',
+          iconPath: 'M8 12h8', // Horizontal line
+        };
+      default:
+        return {
+          iconClass: 'text-green-500',
+          textClass: 'text-green-500',
+          iconPath: 'M7 11l5-5m0 0l5 5m-5-5v12',
+        };
+    }
+  };
+
+  const growthStyle = getGrowthStyle();
 
   return (
     <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-100">
@@ -135,7 +170,7 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
           {showGrowth && (
             <>
               <svg
-                className="w-4 h-4 text-green-500"
+                className={`w-4 h-4 ${growthStyle.iconClass}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -144,10 +179,10 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M7 11l5-5m0 0l5 5m-5-5v12"
+                  d={growthStyle.iconPath}
                 />
               </svg>
-              <span className="text-green-500 text-sm font-medium">
+              <span className={`${growthStyle.textClass} text-sm font-medium`}>
                 {cardGrowth}
               </span>
               <span
