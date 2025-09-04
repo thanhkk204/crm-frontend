@@ -71,6 +71,7 @@ import {
   IconChartLine,
   IconCheck,
   IconCheckbox,
+  IconChecklist,
   IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
@@ -697,4 +698,5 @@ export const SidebarIconMapping = {
   IconIllustrationStar,
   IconIllustrationCalendarEvent,
   IconAddressBook,
+  IconChecklist,
 };

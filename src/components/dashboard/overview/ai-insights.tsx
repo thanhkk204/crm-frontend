@@ -4,14 +4,18 @@ import TextWithIcon from '@/components/design/text-with-icon';
 import ModalConversionAnalysis from '@/components/modal/leads/modal-conversion-analysis';
 import ModalPriorityLeads from '@/components/modal/leads/modal-priority-leads';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
+import { dynamicPaths } from '@/configs/dynamic-paths';
 import {
   useGetAiInsightsQuery,
   useGetSmartInsightsQuery,
 } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { ACTION_INSIGHTS } from '@/types/ai';
+import { formatReplaceKey, removeLanguagePathName } from '@/utils/join-url';
+import { useRouter } from 'next/navigation';
 
 const AiInsights = () => {
+  const router = useRouter();
   const { data: smartInsightsData, loading: isLoadingSmart }
     = useGetSmartInsightsQuery();
   const { isOpen, onClose, onOpen } = useDisclosure();
@@ -36,8 +40,10 @@ const AiInsights = () => {
           Live AI
         </div>
       </div>
+
       <div className="space-y-3 mb-6">
         {data?.getAIInsights?.cards?.map((card) => {
+          const actionType = card?.actionType;
           return (
             <LeadActionPanel
               key={card?.id}
@@ -47,12 +53,14 @@ const AiInsights = () => {
               estimatedTime={card?.estimatedDuration}
               actionText={card?.action ?? ''}
               onClickAction={() => {
-                if (card?.actionType === ACTION_INSIGHTS.VIEW_HOT_LEADS) {
+                if (actionType === ACTION_INSIGHTS.VIEW_HOT_LEADS) {
                   onOpen();
                 } else if (
-                  card?.actionType === ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS
+                  actionType === ACTION_INSIGHTS.ANALYTICS_SOURCE_LEADS
                 ) {
                   onOpenAnalysis();
+                } else if (actionType === ACTION_INSIGHTS.VIEW_OVERDUE_TASKS) {
+                  router.push(removeLanguagePathName(formatReplaceKey(dynamicPaths.workTab, 'list')));
                 }
               }}
               icon={card?.icon}

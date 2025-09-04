@@ -97,7 +97,6 @@ export const GET_MANY_TASK = gql`
           }
           customerId
           customer {
-            intro
             name {
               firstName
               lastName
