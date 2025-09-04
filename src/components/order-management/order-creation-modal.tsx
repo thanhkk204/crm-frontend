@@ -26,6 +26,8 @@ import { Plus, Trash2, Zap } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
+import { SearchableCustomerSelect } from './searchable-customer-select';
+import { SearchableProductSelect } from './searchable-product-select';
 
 type OrderModalProps = {
   open: boolean;
@@ -268,19 +270,12 @@ export default function OrderCreationModal({
       // Optionally, you might want to remove the product from suggestions or mark it as added.
       // For now, we'll just add it to the order.
     },
-    [formik.values.selectedItems, formik.setFieldValue],
+    [formik],
   );
 
   if (loading) {
     return null;
   }
-
-  const customerOptions = customers.map((c) => {
-    return {
-      value: c.id as string,
-      label: c.fullName,
-    };
-  });
 
   return (
     <NonModalDialog open={open} onOpenChange={onOpenChange} modal={false}>
@@ -296,10 +291,10 @@ export default function OrderCreationModal({
             {/* Customer Selection */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <SelectField
+                <SearchableCustomerSelect
                   formik={formik}
                   name="customer"
-                  options={customerOptions}
+                  defaultCustomers={customers}
                   label="Khách hàng"
                   required
                   buttonProps={{
@@ -314,13 +309,13 @@ export default function OrderCreationModal({
                       <div className="text-sm">
                         <div>
                           <strong>Email:</strong>
-{' '}
-{selectedCustomer.email}
+                          {' '}
+                          {selectedCustomer.primaryEmail}
                         </div>
                         {selectedCustomer.companyName && (
                           <div className="mt-2">
                             <strong>Công ty:</strong>
-{' '}
+                            {' '}
                             {selectedCustomer.companyName}
                           </div>
                         )}
@@ -386,13 +381,10 @@ export default function OrderCreationModal({
                   <Label className="block text-sm font-medium text-gray-700 mb-1">
                     Sản phẩm
                   </Label>
-                  <SelectField
-                    name="selectedProduct"
+                  <SearchableProductSelect
                     formik={formik}
-                    options={products.map(product => ({
-                      value: product.id as string,
-                      label: `${product.name}`,
-                    }))}
+                    name="selectedProduct"
+                    defaultProducts={products}
                     placeholder="Chọn sản phẩm"
                     buttonProps={{
                       className:
@@ -408,35 +400,35 @@ export default function OrderCreationModal({
                     );
                     return selectedProduct?.variants
                       && selectedProduct.variants.length > 0
-? (
-                      <div>
-                        <Label className="block text-sm font-medium text-gray-700 mb-1">
-                          Chọn gói
-                        </Label>
-                        <SelectField
-                          name="productVariant"
-                          formik={formik}
-                          options={(() => {
-                            const prod = products.find(
-                              p => p.id === formik.values.selectedProduct,
-                            );
-                            return prod?.variants
-                              ? (prod.variants as any[]).map(v => ({
+                      ? (
+                        <div>
+                          <Label className="block text-sm font-medium text-gray-700 mb-1">
+                            Chọn gói
+                          </Label>
+                          <SelectField
+                            name="productVariant"
+                            formik={formik}
+                            options={(() => {
+                              const prod = products.find(
+                                p => p.id === formik.values.selectedProduct,
+                              );
+                              return prod?.variants
+                                ? (prod.variants as any[]).map(v => ({
                                   value: v.id,
                                   label: `${v.name} (${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(v.price))})`,
                                 }))
-                              : [];
-                          })()}
-                          placeholder="Mặc định"
-                          disabled={!formik.values.selectedProduct}
-                          buttonProps={{
-                            className:
-                              'w-full border border-gray-300 rounded px-3 py-2 text-sm h-10',
-                          }}
-                        />
-                      </div>
-                    )
-: null;
+                                : [];
+                            })()}
+                            placeholder="Mặc định"
+                            disabled={!formik.values.selectedProduct}
+                            buttonProps={{
+                              className:
+                                'w-full border border-gray-300 rounded px-3 py-2 text-sm h-10',
+                            }}
+                          />
+                        </div>
+                      )
+                      : null;
                   })()}
 
                 <div>
@@ -680,8 +672,8 @@ export default function OrderCreationModal({
                     {formik.values.discount > 0 && (
                       <div className="mt-2 text-sm text-green-600">
                         Giảm:
-{' '}
-{formatCurrency(totals.discountAmount)}
+                        {' '}
+                        {formatCurrency(totals.discountAmount)}
                       </div>
                     )}
                   </div>
@@ -717,11 +709,10 @@ export default function OrderCreationModal({
                           key={tag}
                           type="button"
                           onClick={() => toggleTag(tag)}
-                          className={`px-3 py-1 rounded text-sm border ${
-                            formik.values.tags.includes(tag)
-                              ? 'bg-blue-100 border-blue-300 text-blue-800'
-                              : 'bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200'
-                          }`}
+                          className={`px-3 py-1 rounded text-sm border ${formik.values.tags.includes(tag)
+                            ? 'bg-blue-100 border-blue-300 text-blue-800'
+                            : 'bg-gray-100 border-gray-300 text-gray-700 hover:bg-gray-200'
+                            }`}
                         >
                           {tag}
                         </button>
@@ -759,8 +750,8 @@ export default function OrderCreationModal({
                       <div className="flex justify-between text-sm text-green-600">
                         <span>Giảm giá:</span>
                         <span>
--
-{formatCurrency(totals.discountAmount)}
+                          -
+                          {formatCurrency(totals.discountAmount)}
                         </span>
                       </div>
                     )}
