@@ -146,7 +146,7 @@ export default function Dashboard() {
       kpi: data?.overview?.leads?.kpiProgress?.toString() || '0',
       color: 'purple',
       lastMonth: data?.overview?.leads?.lastMonthValue,
-      percentageChange: data?.overview?.revenue?.percentageChange,
+      percentageChange: data?.overview?.leads?.percentageChange,
     },
     {
       title: 'Tỷ lệ chuyển đổi',
@@ -158,7 +158,7 @@ export default function Dashboard() {
       kpi: data?.overview?.conversionRate?.kpiProgress?.toString() || '0',
       color: 'orange',
       lastMonth: data?.overview?.conversionRate?.lastMonthValue,
-      percentageChange: data?.overview?.revenue?.percentageChange,
+      percentageChange: data?.overview?.conversionRate?.percentageChange,
     },
     {
       title: 'Số lượng công việc',
@@ -167,7 +167,7 @@ export default function Dashboard() {
       kpi: data?.overview?.tasks?.kpiProgress?.toString() || '0',
       color: 'green',
       lastMonth: data?.overview?.tasks?.lastMonthValue,
-      percentageChange: data?.overview?.revenue?.percentageChange,
+      percentageChange: data?.overview?.tasks?.percentageChange,
     },
   ];
 

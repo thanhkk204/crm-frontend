@@ -73,7 +73,7 @@ const MetricCard: FC<MetricCardProps> = ({ childrenWrapper, icon, kpi = 0, reven
               )}
             >
               <div className="flex items-center text-sm font-medium">
-                <TrendingBox value={percentageChange} isReset />
+                <TrendingBox value={percentageChange ?? 0} isReset isUp={(percentageChange ?? 0) >= 0} />
                 <span className="text-gray-400 mx-1">|</span>
                 <span className="text-gray-500 text-xs">{lastMonth}</span>
               </div>
