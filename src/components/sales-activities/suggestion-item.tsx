@@ -12,13 +12,13 @@ const SuggestionItem: FC<SuggestionItemProps> = ({
   children,
 }) => {
   return (
-    <li className="flex items-center mb-2">
+    <li className="flex mb-2">
       <div
         className={`w-6 h-6 flex items-center justify-center rounded-full mr-2 ${iconBgColor}`}
       >
         {icon}
       </div>
-      <span className="truncate">{children}</span>
+      <span>{children}</span>
     </li>
   );
 };

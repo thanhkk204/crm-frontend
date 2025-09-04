@@ -6,7 +6,7 @@ const isValueArray = (operation: string) => {
 };
 
 const isValueSearch = (operation: string) => {
-  return ['like']?.includes(operation);
+  return ['like', 'ilike']?.includes(operation);
 };
 
 export const builderFilter = <TVariables extends OperationVariables = OperationVariables>({

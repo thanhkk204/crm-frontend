@@ -50,10 +50,10 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
   }, [pageInfo?.endCursor, pageInfo?.hasNextPage, variables, fetchMore]);
 
   const handleFilter = useCallback(<K extends keyof NonNullable<TVariables['filter']>>(
-    { key, operation, value }: IHandleFilter<NonNullable<TVariables['filter']>, K>,
+    { key, operation, value, omitFilter }: IHandleFilter<NonNullable<TVariables['filter']>, K>,
   ) => {
     setConfigSearch((prev: any) => ({ ...(prev), [key]: value }));
-    const currentFilter = omit(variables?.filter ?? {}, key, 'lastCursor');
+    const currentFilter = omit(variables?.filter ?? {}, key, 'lastCursor', ...(omitFilter ?? []));
     refetch({
       ...variables,
       filter: {
@@ -63,6 +63,36 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
           operation,
           value,
         })),
+      },
+    } as any);
+    handleResetTop();
+  }, [refetch, handleResetTop, variables]);
+
+  const handleFilters = useCallback(<K extends keyof NonNullable<TVariables['filter']>>(arrFilter: IHandleFilter<NonNullable<TVariables['filter']>, K>[]) => {
+    let currentFilter = variables?.filter ?? {};
+    let newBuilderFilter = {};
+    const objFilter = (arrFilter ?? [])?.reduce((total, current) => {
+      const key = current?.key;
+      if (!key) {
+        return total;
+      }
+      currentFilter = omit(variables?.filter ?? {}, key, 'lastCursor');
+      newBuilderFilter = {
+        ...newBuilderFilter,
+        ...builderFilter({
+          key,
+          operation: current?.operation,
+          value: current?.value,
+        }),
+      };
+      return { ...total, [key]: current?.value };
+    }, {});
+    setConfigSearch((prev: any) => ({ ...(prev), ...(objFilter) }));
+    refetch({
+      ...variables,
+      filter: {
+        ...currentFilter,
+        ...newBuilderFilter,
       },
     } as any);
     handleResetTop();
@@ -87,7 +117,8 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
       handleFilter,
       refetch,
       handleRefetch,
+      handleFilters,
       ...props,
     };
-  }, [configSearch, setConfigSearch, props, handleScrollBottom, currentData, handleFilter, refetch, handleRefetch]);
+  }, [configSearch, setConfigSearch, props, handleScrollBottom, currentData, handleFilter, refetch, handleRefetch, handleFilters]);
 };

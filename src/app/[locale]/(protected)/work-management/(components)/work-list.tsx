@@ -16,6 +16,7 @@ import {
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import {
+  OrderByDirection,
   useDeleteTaskMutation,
   useFindManyTasksQuery,
 } from '@/generated/graphql';
@@ -33,6 +34,11 @@ const WorkList = () => {
   const { result, handleScrollBottom, handleFilter, configSearch, refetch, loading } = useScrollTable({
     callApi: useFindManyTasksQuery,
     defaultLimit: 40,
+    initVariables: {
+      orderBy: {
+        createdAt: OrderByDirection.DescNullsFirst,
+      },
+    },
   });
 
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
