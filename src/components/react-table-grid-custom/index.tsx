@@ -1,36 +1,23 @@
 'use client';
 import type { JSX, Key, MouseEventHandler } from 'react';
 import type { SortColumn } from 'react-data-grid';
-import type { IPaginationText, IReactTableGridCustom } from './types';
+import type { IReactTableGridCustom } from './types';
 import { rankTopSTT } from '@/configs/rank-stt';
 import { cn } from '@/utils/cn';
 import { get, orderBy } from 'lodash-es';
-import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { DataGrid, SelectColumn } from 'react-data-grid';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import Logo from '../ui/logo';
-import Pagination from '../ui/pagination';
-import ComboboxTable from './components/combobox-table';
+
 import { LoadingIcon } from './components/icons';
 import RenderSortStatus from './components/render-sort-status';
-
-import { calculatorTotalPage, STT } from './helpers';
+import { STT } from './helpers';
 import { useTranslationTable } from './hooks';
 import './css/react-table-grid-custom.css';
 
-const listPageSizeDefault = [50, 100, 200, 500];
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function isAtBottom({
-  currentTarget,
-}: React.UIEvent<HTMLDivElement>): boolean {
-  const { scrollTop, scrollHeight, clientHeight } = currentTarget;
-  const scrollPosition = scrollTop + clientHeight;
-  const threshold = scrollHeight * 0.9; // 90% của tổng chiều cao scroll
-  return scrollPosition >= threshold;
-}
+// const listPageSizeDefault = [50, 100, 200, 500];
 
 const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   classNamePaginationTable,
@@ -43,55 +30,17 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
   limit,
   total = 0,
   onChange,
-  setConfigPagination,
   columns,
   rowKeyGetter = 'id',
   selectedRows,
-  hiddenPaginationText,
-  paginationText,
-  listPageSize = listPageSizeDefault,
+  // listPageSize = listPageSizeDefault,
   fetching,
   rankSTT,
-  nextPage,
-  handleScrollBottom,
   ...spread
 }: IReactTableGridCustom<T, SR, K>): JSX.Element => {
-  const t = useTranslations();
   const [sortColumns, setSortColumns] = useState<readonly SortColumn[]>([]);
   const isSelectRow = selectedRows !== undefined;
   const isShowEmpty = total === 0 && data?.length <= 0;
-
-  const maxPage = useMemo(
-    () =>
-      !hiddenPagination
-        ? calculatorTotalPage({
-            total,
-            limit,
-          })
-        : 0,
-    [limit, total, hiddenPagination],
-  );
-
-  const toInPagination = useMemo(() => {
-    const initPage: IPaginationText = {
-      from: 0,
-      to: 0,
-    };
-    if (!hiddenPaginationText && limit && page) {
-      const from = STT(
-        {
-          page,
-          limit,
-        },
-        0,
-      );
-      return {
-        from,
-        to: maxPage === page ? total : page * limit,
-      };
-    }
-    return initPage;
-  }, [limit, page, hiddenPaginationText, maxPage, total]);
 
   const columnTranslation = useTranslationTable<T, SR>(columns);
 
@@ -144,20 +93,6 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     };
   }, [rowKeyGetter]);
 
-  const handlePageChange = useCallback(
-    (page: number) => {
-      if (onChange) {
-        onChange(page);
-        return;
-      }
-
-      if (setConfigPagination) {
-        setConfigPagination(prev => ({ ...prev, page }));
-      }
-    },
-    [setConfigPagination, onChange],
-  );
-
   const sortedRows = useMemo((): readonly T[] => {
     if (sortColumns.length === 0) {
       return data;
@@ -168,22 +103,6 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
     const columnKey = sortColumns[0]?.columnKey;
     return orderBy(data, columnKey, direction);
   }, [data, sortColumns]);
-
-  const handleScroll = useCallback(
-    (event: React.UIEvent<HTMLDivElement>) => {
-      if (fetching || !isAtBottom(event) || !nextPage) {
-        return undefined;
-      }
-      handleScrollBottom?.();
-    },
-    [handleScrollBottom, fetching, nextPage],
-  );
-
-  useEffect(() => {
-    if (page && page > maxPage && maxPage > 0) {
-      handlePageChange(1);
-    }
-  }, [page, maxPage, handlePageChange]);
 
   return (
     <div
@@ -235,7 +154,6 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
           sortColumns={sortColumns}
           onSortColumnsChange={setSortColumns}
           rowHeight={45}
-          onScroll={handleScroll}
           {...spread}
         />
         {isShowEmpty && (
@@ -247,46 +165,19 @@ const ReactTableGridCustom = <T, SR = unknown, K extends Key = Key>({
         )}
       </div>
 
-      {!hiddenPagination && (
+      {/* {!hiddenPagination && (
         <div
           className={cn(
             'flex justify-between items-center flex-wrap wapper_pagination p-[10px] pl-2 mt-auto',
             classNamePaginationTable,
           )}
         >
-          {!hiddenPaginationText && page && limit && (
-            <div className="text-sm">
-              {paginationText
-                ? paginationText({ ...toInPagination, total })
-                : total
-                  ? t('' as any, {
-                      from: toInPagination?.from ?? 0,
-                      to: toInPagination?.to ?? 0,
-                      total,
-                    })
-                  : '...'}
-            </div>
-          )}
           <ComboboxTable
             options={listPageSize}
             value={limit}
-            onChangeSelected={(limit) => {
-              setConfigPagination?.(prev => ({
-                ...prev,
-                limit,
-                page: 1,
-              }));
-            }}
           />
-          {!!maxPage && (
-            <Pagination
-              page={page ?? 1}
-              maxPage={maxPage}
-              onChange={handlePageChange}
-            />
-          )}
         </div>
-      )}
+      )} */}
 
       {fetching && (
         <div className="absolute inset-0 bg-gray-50/45 flex justify-center items-center">

@@ -46,7 +46,7 @@ export const GET_MANY_TASK = gql`
           createdAt
           updatedAt
           deletedAt
-assigneeId
+          assigneeId
           assignee {
             id
             name {
@@ -97,7 +97,6 @@ assigneeId
           }
           customerId
           customer {
-            intro
             name {
               firstName
               lastName

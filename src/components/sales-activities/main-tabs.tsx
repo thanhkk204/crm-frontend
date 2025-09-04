@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 
 import type { Lead } from '@/generated/graphql';
@@ -6,13 +7,13 @@ import { TabItem, Tabs } from '@/components/ui/tabs';
 import { optionsStatusLead } from '@/configs/options/lead';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import {
-  OrderByDirection,
   useDeleteLeadMutation,
   useFindManyLeadQuery,
   useGetLeadPinelineQuery,
   useUpdateOneLeadMutation,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { useScrollTable } from '@/hooks/client/use-scroll-table';
 import { cn } from '@/utils/cn';
 import React, { useCallback, useState } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
@@ -37,48 +38,13 @@ const MainTabs = ({
   activeTab: externalActiveTab,
   onTabChange,
 }: MainTabsProps = {}) => {
-  const [configSearch, setConfigSearch] = useState<Record<string, any>>({});
   const { showConfirmModal } = useConfirmModal();
   const [deleteLead] = useDeleteLeadMutation();
   const [updateOneLead] = useUpdateOneLeadMutation();
-  const {
-    data: dataLead,
-    loading: loadingLead,
-    refetch,
-  } = useFindManyLeadQuery({
-    variables: {
-      filter: {
-        ...(configSearch?.status && {
-          status: {
-            in: [configSearch?.status],
-          },
-        }),
-        ...(configSearch?.provinceId && {
-          provinceId: {
-            in: [configSearch?.provinceId],
-          },
-        }),
-        ...(configSearch?.source && {
-          source: {
-            in: [configSearch?.source],
-          },
-        }),
-        ...(configSearch?.email && {
-          email: {
-            in: [configSearch?.email],
-          },
-        }),
-
-        ...(configSearch?.phoneNumber && {
-          phone: {
-            in: [configSearch?.phoneNumber],
-          },
-        }),
-      },
-      orderBy: {
-        createdAt: OrderByDirection.DescNullsLast,
-      },
-    },
+  const { result, handleScrollBottom, handleFilter, configSearch, refetch, loading: loadingLead } = useScrollTable({
+    callApi: useFindManyLeadQuery,
+    defaultLimit: 40,
+    nameLimit: 'first',
   });
   const [internalActiveTab, setInternalActiveTab] = useState('leads');
   const activeTab = externalActiveTab || internalActiveTab;
@@ -187,11 +153,13 @@ const MainTabs = ({
                         percentage={currentValue?.changePercent ?? 0}
                         previousCount={currentValue?.prevCount ?? 0}
                         count={currentValue?.currentCount ?? 0}
-                        onClickAction={() =>
-                          setConfigSearch(prev => ({
-                            ...prev,
-                            status: value,
-                          }))}
+                        onClickAction={() => {
+                          handleFilter({
+                            key: 'status',
+                            value,
+                            operation: 'in',
+                          });
+                        }}
                         className={cn(
                           'border border-transparent cursor-pointer',
                           isActive && 'border-blue-500',
@@ -212,45 +180,46 @@ const MainTabs = ({
               activeView={activeView}
               setActiveView={setActiveView}
               configSearch={configSearch}
-              setConfigSearch={setConfigSearch}
+              handleFilter={handleFilter}
             />
             <div className="mt-6">
               {activeView === 'table'
                 ? (
-                    <LeadsTable
-                      data={dataLead?.leads?.edges ?? []}
-                      handleForm={handleForm}
-                      handleDelete={handleDelete}
-                      loading={loadingLead}
-                      handleFormConversion={handleFormConversions}
-                      handleFormDetail={handleFormDetail}
-                      handleExportLead={handleExportLead}
-                    />
-                  )
+                  <LeadsTable
+                    data={result ?? []}
+                    handleForm={handleForm}
+                    handleDelete={handleDelete}
+                    loading={loadingLead}
+                    handleFormConversion={handleFormConversions}
+                    handleFormDetail={handleFormDetail}
+                    handleExportLead={handleExportLead}
+                    handleScrollBottom={handleScrollBottom}
+                  />
+                )
                 : (
-                    <KanbanSales
-                      data={dataLead?.leads?.edges ?? []}
-                      loading={loadingLead}
-                      handleForm={handleForm}
-                      handleDelete={handleDelete}
-                      handleFormConversion={handleFormConversions}
-                      handleFormDetail={handleFormDetail}
-                      handleExportLead={handleExportLead}
-                      uploadPosition={(saleId, newValue) => {
-                        updateOneLead({
-                          variables: {
-                            input: {
-                              id: saleId,
-                              status: newValue as any,
-                            },
+                  <KanbanSales
+                    data={result ?? []}
+                    loading={loadingLead}
+                    handleForm={handleForm}
+                    handleDelete={handleDelete}
+                    handleFormConversion={handleFormConversions}
+                    handleFormDetail={handleFormDetail}
+                    handleExportLead={handleExportLead}
+                    uploadPosition={(saleId, newValue) => {
+                      updateOneLead({
+                        variables: {
+                          input: {
+                            id: saleId,
+                            status: newValue as any,
                           },
-                          onCompleted: () => {
-                            refetch();
-                          },
-                        });
-                      }}
-                    />
-                  )}
+                        },
+                        onCompleted: () => {
+                          refetch();
+                        },
+                      });
+                    }}
+                  />
+                )}
             </div>
           </>
         )}

@@ -2,18 +2,18 @@ import { gql } from '@apollo/client';
 
 export const FIND_MANY_LEAD = gql`
   query FindManyLead(
-    $filter: LeadFilterInput
-    $orderBy: [LeadOrderByInput]
-    $limit: Int
-    $before: String
-    $after: String
+  $lastCursor: String, 
+  $limit: Int, 
+  $filter: LeadFilterInput, 
+  $orderBy: [LeadOrderByInput]
+  $first: Int
   ) {
     leads(
       filter: $filter
       orderBy: $orderBy
       limit: $limit
-      before: $before
-      after: $after
+      after: $lastCursor
+      first: $first
     ) {
       pageInfo {
         hasNextPage

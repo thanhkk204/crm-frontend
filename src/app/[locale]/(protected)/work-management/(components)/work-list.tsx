@@ -16,56 +16,25 @@ import {
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import {
-  OrderByDirection,
   useDeleteTaskMutation,
   useFindManyTasksQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { useScrollTable } from '@/hooks/client/use-scroll-table';
 import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
 import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { toast } from 'sonner';
 import KanbanSales from './kanban/kanban-sales';
 import WorkListTable from './list/work-list-table';
 
 const WorkList = () => {
-  const [configSearch, setConfigSearch] = useState<Record<string, string>>({});
   const { showConfirmModal } = useConfirmModal();
-  const {
-    data: records,
-    loading,
-    refetch,
-  } = useFindManyTasksQuery({
-    variables: {
-      filter: {
-        ...(configSearch?.status && {
-          status: {
-            in: [configSearch?.status as any],
-          },
-        }),
-        ...(configSearch?.priority && {
-          priority: {
-            in: [configSearch?.priority as any],
-          },
-        }),
-
-        ...(configSearch?.assigneeId && {
-          assigneeId: {
-            in: [configSearch?.assigneeId as any],
-          },
-        }),
-        ...(configSearch?.title && {
-          title: {
-            ilike: `%${configSearch?.title}%`,
-          },
-        }),
-      },
-      limit: 20,
-      orderBy: {
-        createdAt: OrderByDirection.DescNullsFirst,
-      },
-    },
+  const { result, handleScrollBottom, handleFilter, configSearch, refetch, loading } = useScrollTable({
+    callApi: useFindManyTasksQuery,
+    defaultLimit: 40,
   });
+
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const {
     isOpen: isOpenView,
@@ -120,17 +89,22 @@ const WorkList = () => {
             className="bg-white"
             placeholder="Tìm kiếm theo tên công việc"
             onChangeValue={(value) => {
-              setConfigSearch(prev => ({ ...prev, title: value as string }));
+              handleFilter({
+                key: 'title',
+                value,
+                operation: 'ilike',
+              });
             }}
           />
           <SelectField
             options={optionsTaskStatus}
             selected={configSearch?.status}
             onChangeSelected={(seleted) => {
-              setConfigSearch(prev => ({
-                ...prev,
-                status: seleted as string,
-              }));
+              handleFilter({
+                key: 'status',
+                value: seleted,
+                operation: 'in',
+              });
             }}
             placeholder="Tất cả trạng thái"
           />
@@ -138,20 +112,22 @@ const WorkList = () => {
             options={optionsTaskPriority}
             selected={configSearch?.priority}
             onChangeSelected={(seleted) => {
-              setConfigSearch(prev => ({
-                ...prev,
-                priority: seleted as string,
-              }));
+              handleFilter({
+                key: 'priority',
+                value: seleted,
+                operation: 'in',
+              });
             }}
             placeholder="Tất cả ưu tiên"
           />
           <SelectScrollMembers
             selected={configSearch?.assigneeId}
             onChangeSelected={(seleted) => {
-              setConfigSearch(prev => ({
-                ...prev,
-                assigneeId: seleted as string,
-              }));
+              handleFilter({
+                key: 'assigneeId',
+                value: seleted,
+                operation: 'in',
+              });
             }}
             label=""
             placeholder="Tất cả nhân viên"
@@ -183,17 +159,18 @@ const WorkList = () => {
 
       <TabsContent value="table">
         <WorkListTable
-          data={records?.tasks?.edges ?? []}
+          data={result ?? []}
           loading={loading}
           handleDelete={handleDelete}
           handleFormView={handleFormView}
           handleForm={handleForm}
+          handleScrollBottom={handleScrollBottom}
         />
       </TabsContent>
 
       <TabsContent value="Kanban">
         <KanbanSales
-          data={records?.tasks?.edges ?? []}
+          data={result ?? []}
           handleDelete={handleDelete}
           handleForm={handleForm}
           handleFormDetail={handleFormView as any}

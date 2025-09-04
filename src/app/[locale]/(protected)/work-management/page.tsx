@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 
 import Calendar from '@/components/calendar/calendar';
@@ -25,8 +26,12 @@ import {
   optionsTaskType,
   optionTasks,
 } from '@/configs/options/task';
+import { useActiveTabProvider } from '@/contexts/active-tab-provider';
 import {
+  AiSuggestionStatusEnum,
+  AiSuggestionTypeEnum,
   OrderByDirection,
+  useAiSuggestionsQuery,
   useFindManyTasksQuery,
   useGetDashboardTasksQuery,
   useGetTaskClassificationDtoQuery,
@@ -45,8 +50,8 @@ import RecentTask from './(components)/recent-task';
 import WorkList from './(components)/work-list';
 
 const WorkManagement = () => {
+  const { tab, handleTab } = useActiveTabProvider();
   const [selectedStatsFilter] = useState<string>('');
-  const [activeTask, setActiveTask] = useState('overview');
   const { isOpen, onClose, onOpen } = useDisclosure();
   const {
     isOpen: isOpenDef,
@@ -65,6 +70,21 @@ const WorkManagement = () => {
     },
   });
   const { data: datatDashboardTasks } = useGetDashboardTasksQuery();
+  const { data: dataAiSuggestions } = useAiSuggestionsQuery({
+    variables: {
+      first: 3,
+      filter: {
+        type: {
+          eq: AiSuggestionTypeEnum.LEAD,
+        },
+        status: {
+          in: [AiSuggestionStatusEnum.active, AiSuggestionStatusEnum.expired],
+        },
+      },
+    },
+  });
+
+  const tasks = (dataTask?.tasks?.edges ?? []);
 
   const totalCountPriorities = useMemo(() => {
     return (
@@ -82,8 +102,8 @@ const WorkManagement = () => {
         headingLevel="h1"
       >
         <Tabs
-          value={activeTask}
-          onValueChange={setActiveTask}
+          value={tab}
+          onValueChange={handleTab}
           className="w-full mt-5"
         >
           <TabsList>
@@ -176,32 +196,42 @@ const WorkManagement = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <CardUI bg="blue" border="blue" rounded="lg" shadow="md">
-                    <h4 className="font-medium text-blue-800 mb-2">
-                      Công việc ưu tiên
-                    </h4>
-                    <ul className="space-y-2">
-                      <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
-                          Hoàn thiện báo cáo quý II - Deadline: 16/06/2025
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
-                          Cập nhật nội dung website mới - Deadline: 18/06/2025
-                        </span>
-                      </li>
-                      <li className="flex items-start">
-                        <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
-                          Liên hệ với khách hàng VIP về gia hạn hợp đồng -
-                          Deadline: 20/06/2025
-                        </span>
-                      </li>
-                    </ul>
-                  </CardUI>
+                  {dataAiSuggestions?.aiSuggestions?.edges?.map(({ node: suggest }) => {
+                    return (
+                      <CardUI
+                        key={suggest?.id}
+                        bg="blue"
+                        border="blue"
+                        rounded="lg"
+                        shadow="md"
+                      >
+                        <h4 className="font-medium text-blue-800 mb-2">
+                          {suggest?.title ?? ''}
+                        </h4>
+                        <ul className="space-y-2">
+                          <li className="flex items-start">
+                            <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">
+                              Hoàn thiện báo cáo quý II - Deadline: 16/06/2025
+                            </span>
+                          </li>
+                          <li className="flex items-start">
+                            <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">
+                              Cập nhật nội dung website mới - Deadline: 18/06/2025
+                            </span>
+                          </li>
+                          <li className="flex items-start">
+                            <AlertTriangle className="w-4 h-4 text-red-500 mt-1 mr-2 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">
+                              Liên hệ với khách hàng VIP về gia hạn hợp đồng -
+                              Deadline: 20/06/2025
+                            </span>
+                          </li>
+                        </ul>
+                      </CardUI>
+                    );
+                  })}
 
                   <CardUI bg="green" border="green" rounded="lg" shadow="md">
                     <h4 className="font-medium text-blue-800 mb-2">
@@ -293,9 +323,9 @@ const WorkManagement = () => {
                           const isDynamic = arrDynamic?.length > 0;
                           const desc = isDynamic
                             ? formatReplaceKey(
-                                opt?.desc ?? '',
-                                ...arrDynamic?.map(key => get(values, key)),
-                              )
+                              opt?.desc ?? '',
+                              ...arrDynamic?.map(key => get(values, key)),
+                            )
                             : opt?.desc;
 
                           return (
@@ -514,7 +544,7 @@ const WorkManagement = () => {
                       renderLoading={<RecentTask isSkeleton />}
                       loop={5}
                     >
-                      {(dataTask?.tasks?.edges ?? [])?.map((item) => {
+                      {(tasks)?.map((item) => {
                         const task = item?.node;
                         return (
                           <RecentTask
@@ -530,20 +560,23 @@ const WorkManagement = () => {
                         );
                       })}
 
-                      {(dataTask?.tasks?.edges ?? [])?.length <= 0 && (
+                      {(tasks)?.length <= 0 && (
                         <EmtyCard />
                       )}
                     </RenderLoopChildren>
                   </div>
-                  <div className="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
-                    <button
-                      type="button"
-                      className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-medium"
-                      onClick={() => setActiveTask('list')}
-                    >
-                      Xem tất cả công việc →
-                    </button>
-                  </div>
+                  {tasks?.length > 0 && (
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 mt-auto">
+                      <button
+                        type="button"
+                        className="w-full text-center text-sm text-blue-600 hover:text-blue-800 font-medium"
+                        onClick={() => handleTab('list')}
+                      >
+                        Xem tất cả công việc →
+                      </button>
+                    </div>
+                  )}
+
                 </div>
               </div>
             </TabsContent>
