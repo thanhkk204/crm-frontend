@@ -56,7 +56,7 @@ export function ChatbotPopup({
   const [chatWithAI, { loading }] = useChatWithAgentMutation();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [lastMessageCount, setLastMessageCount] = useState(1);
-  const [isCollapse, setIsCollapse] = useState(false);
+  const [isCollapse, setIsCollapse] = useState(true);
 
   // State for messages and input, replacing useChat
   const [messages, setMessages] = useState<ChatResponseType[]>([]);

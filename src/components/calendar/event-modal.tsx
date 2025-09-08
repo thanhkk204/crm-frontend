@@ -1,193 +1,167 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 'use client';
+import type { CalendarEvent, CalendarEventCreateInput } from '@/generated/graphql';
+import type { IModalDefaultProps } from '@/types/default';
+import { optionCalendars } from '@/configs/options/calendar';
+import { useCreateCalendarEventMutation } from '@/generated/graphql';
+import { diffObjects } from '@/utils/clients/functions';
+import { IconCalendar } from '@tabler/icons-react';
+import { useFormik } from 'formik';
 
-import type { CalendarEvent } from './calendar-context';
-import { IconCalendar, IconTrash } from '@tabler/icons-react';
-import { format } from 'date-fns';
-import { useEffect, useState } from 'react';
+import { useEffect, useId } from 'react';
 import { BsSave } from 'react-icons/bs';
+import { toast } from 'sonner';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
+import DatePickerV2Field from '../custom-fields/date-picker-field/date-picker-v2-field';
+import { SelectField } from '../custom-fields/select-field';
+import { InputField } from '../custom-fields/text-field/input-field';
+import TextAreaField from '../custom-fields/text-field/textarea-field';
 import { Button } from '../shadcn-ui/button';
 import {
-  Dialog,
   DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  NonModalDialog,
 } from '../shadcn-ui/dialog';
-import { Input } from '../shadcn-ui/input';
-import { Label } from '../shadcn-ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../shadcn-ui/select';
-import { Textarea } from '../shadcn-ui/textarea';
-import { useCalendar } from './calendar-context';
 
-export default function EventModal() {
-  const { state, dispatch } = useCalendar();
-  const [formData, setFormData] = useState<Partial<CalendarEvent>>({});
+type EventModalProps = {
+  reload?: () => void;
+  event?: CalendarEvent;
+} & IModalDefaultProps;
 
-  useEffect(() => {
-    if (state.selectedEvent) {
-      // eslint-disable-next-line react-hooks-extra/no-direct-set-state-in-use-effect
-      setFormData(state.selectedEvent);
-    }
-  }, [state.selectedEvent]);
+const validateEventModalSchema = z.object({
+  title: z.string({
+    required_error: 'Vui lòng nhập trên công việc',
+  }).min(1),
+  conferenceSolution: z.string({
+    required_error: 'Vui lòng chọn lại sự kiện',
+  }).min(1),
+});
+
+export default function EventModal({ open, onClose, reload, event }: EventModalProps) {
+  const formId = useId();
+  const [createCalendarEvent, { loading }] = useCreateCalendarEventMutation();
+
+  const formik = useFormik<CalendarEventCreateInput>({
+    initialValues: {
+      title: '',
+      conferenceSolution: '',
+      startsAt: '',
+      endsAt: '',
+    },
+    validationSchema: toFormikValidationSchema(validateEventModalSchema),
+    onSubmit: (values) => {
+      const newValues = event?.id ? { ...diffObjects(event, values), id: event?.id } : values;
+      createCalendarEvent({
+        variables: {
+          data: newValues,
+          upsert: !!event?.id,
+        },
+        onCompleted: () => {
+          reload?.();
+          onClose?.();
+          toast.success(event?.id ? 'Cập nhật sự kiện thành công' : 'Thêm mới sự kiện thành công');
+        },
+      });
+    },
+  });
 
   const handleClose = () => {
-    dispatch({ type: 'SET_MODAL_OPEN', payload: false });
-    dispatch({ type: 'SET_SELECTED_EVENT', payload: null });
-    setFormData({});
+    formik?.resetForm();
+    onClose?.();
   };
 
-  const handleSave = () => {
-    if (!formData.title || !formData.start || !formData.end) {
-      return;
+  useEffect(() => {
+    if (event && open) {
+      formik?.setValues({
+        id: event?.id ?? '',
+        endsAt: event?.endsAt,
+        startsAt: event?.startsAt,
+        description: event?.description ?? '',
+        title: event?.title ?? '',
+        conferenceSolution: event?.conferenceSolution ?? '',
+      });
     }
-
-    const eventData: CalendarEvent = {
-      id: formData.id || Date.now().toString(),
-      title: formData.title,
-      start: new Date(formData.start),
-      end: new Date(formData.end),
-      type: formData.type || 'meeting',
-      description: formData.description,
-      duration: formData.duration || 60,
-    };
-
-    if (formData.id) {
-      dispatch({ type: 'UPDATE_EVENT', payload: eventData });
-    } else {
-      dispatch({ type: 'ADD_EVENT', payload: eventData });
-    }
-
-    handleClose();
-  };
-
-  const handleDelete = () => {
-    if (formData.id) {
-      dispatch({ type: 'DELETE_EVENT', payload: formData.id });
-      handleClose();
-    }
-  };
-
-  const updateFormData = (field: keyof CalendarEvent, value: any) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const eventTypeLabels = {
-    meeting: 'Họp khách hàng',
-    internal: 'Họp nội bộ',
-    break: 'Nghỉ giải lao',
-    important: 'Quan trọng',
-    holiday: 'Nghỉ lễ',
-  };
+  }, [event, open]);
 
   return (
-    <Dialog open={state.isModalOpen} onOpenChange={handleClose}>
+    <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <IconCalendar className="h-5 w-5" />
-            {formData.id ? 'Chỉnh sửa sự kiện' : 'Tạo sự kiện mới'}
+            {event?.id ? 'Chỉnh sửa sự kiện' : 'Tạo sự kiện mới'}
           </DialogTitle>
         </DialogHeader>
 
         <DialogBody>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="title">Tiêu đề sự kiện</Label>
-              <Input
-                id="title"
-                value={formData.title || ''}
-                onChange={e => updateFormData('title', e.target.value)}
+          <form onSubmit={formik.handleSubmit} id={formId}>
+            <div className="space-y-4">
+              <InputField
+                formik={formik}
+                name="title"
+                label="Tiêu đề sự kiện"
                 placeholder="Nhập tiêu đề sự kiện..."
-                className="focus:ring-blue-500 focus:border-blue-500"
+                required
               />
-            </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="type">Loại sự kiện</Label>
-              <Select
-                value={formData.type}
-                onValueChange={value => updateFormData('type', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Chọn loại sự kiện" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.entries(eventTypeLabels).map(([key, label]) => (
-                    <SelectItem key={key} value={key}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+              <SelectField
+                name="conferenceSolution"
+                label="Loại sự kiện"
+                placeholder="Chọn loại sự kiện"
+                formik={formik}
+                options={optionCalendars}
+                required
+              />
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="start">Thời gian bắt đầu</Label>
-                <Input
-                  id="start"
-                  type="datetime-local"
-                  value={
-                    formData.start
-                      ? format(new Date(formData.start), 'yyyy-MM-dd\'T\'HH:mm')
-                      : ''
-                  }
-                  onChange={e => updateFormData('start', e.target.value)}
-                  className="focus:ring-blue-500 focus:border-blue-500"
+              <div className="grid grid-cols-2 gap-4">
+                <DatePickerV2Field
+                  label="Thời gian bắt đầu"
+                  placeholder="Chọn thời gian bắt đầu"
+                  selected={formik?.values?.startsAt
+                    ? new Date(formik?.values?.startsAt)
+                    : undefined}
+                  onSelect={(e) => {
+                    formik?.setFieldValue('startsAt', e);
+                  }}
+                />
+
+                <DatePickerV2Field
+                  label="Thời gian kết thúc"
+                  placeholder="Chọn thời gian kết thúc"
+                  selected={formik?.values?.endsAt
+                    ? new Date(formik?.values?.endsAt)
+                    : undefined}
+                  onSelect={(e) => {
+                    formik?.setFieldValue('endsAt', e);
+                  }}
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="end">Thời gian kết thúc</Label>
-                <Input
-                  id="end"
-                  type="datetime-local"
-                  value={
-                    formData.end
-                      ? format(new Date(formData.end), 'yyyy-MM-dd\'T\'HH:mm')
-                      : ''
-                  }
-                  onChange={e => updateFormData('end', e.target.value)}
-                  className="focus:ring-blue-500 focus:border-blue-500"
-                />
-              </div>
-            </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="duration">Thời lượng (phút)</Label>
-              <Input
-                id="duration"
+              {/* <InputField
                 type="number"
-                value={formData.duration || 60}
-                onChange={e =>
-                  updateFormData('duration', Number.parseInt(e.target.value))}
-                className="focus:ring-blue-500 focus:border-blue-500"
-              />
-            </div>
+                name="duration"
+                label="Thời lượng (phút)"
+              /> */}
 
-            <div className="space-y-2">
-              <Label htmlFor="description">Mô tả</Label>
-              <Textarea
-                id="description"
-                value={formData.description || ''}
-                onChange={e => updateFormData('description', e.target.value)}
+              <TextAreaField
+                formik={formik}
+                name="description"
+                label="Mô tả"
                 placeholder="Thêm mô tả cho sự kiện..."
-                className="focus:ring-blue-500 focus:border-blue-500"
                 rows={3}
               />
             </div>
-          </div>
+          </form>
+
         </DialogBody>
 
         <DialogFooter>
           <div className="flex justify-between pt-4">
-            <div>
+            {/* <div>
               {formData.id && (
                 <Button
                   variant="destructive"
@@ -198,12 +172,17 @@ export default function EventModal() {
                   Xóa
                 </Button>
               )}
-            </div>
+            </div> */}
             <div className="flex gap-2">
               <Button variant="outline" onClick={handleClose}>
                 Hủy
               </Button>
-              <Button onClick={handleSave} className="flex items-center gap-2">
+              <Button
+                type="submit"
+                form={formId}
+                disabled={loading}
+                className="flex items-center gap-2"
+              >
                 <BsSave className="h-4 w-4" />
                 Lưu
               </Button>
@@ -211,6 +190,6 @@ export default function EventModal() {
           </div>
         </DialogFooter>
       </DialogContent>
-    </Dialog>
+    </NonModalDialog>
   );
 }

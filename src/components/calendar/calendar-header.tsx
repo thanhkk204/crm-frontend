@@ -4,38 +4,20 @@ import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight, Plus, Settings } from 'lucide-react';
 import { Button } from '../shadcn-ui/button';
-import { useCalendar } from './calendar-context';
 
 type CalendarHeaderProps = {
   onTodayClickAction: () => void;
   onNavigateAction: (direction: 'prev' | 'next') => void;
   currentDate: Date;
+  onClickOpenAction?: () => void;
 };
 
 export default function CalendarHeader({
   onTodayClickAction,
   onNavigateAction,
   currentDate,
+  onClickOpenAction,
 }: CalendarHeaderProps) {
-  const { dispatch } = useCalendar();
-
-  const handleCreateEvent = () => {
-    const now = new Date();
-    const endTime = new Date(now.getTime() + 60 * 60 * 1000); // 1 hour later
-
-    dispatch({
-      type: 'SET_SELECTED_EVENT',
-      payload: {
-        id: '',
-        title: '',
-        start: now,
-        end: endTime,
-        type: 'meeting',
-      },
-    });
-    dispatch({ type: 'SET_MODAL_OPEN', payload: true });
-  };
-
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center space-x-4">
@@ -82,7 +64,7 @@ export default function CalendarHeader({
           Tất cả sự kiện
         </Button>
         <Button
-          onClick={handleCreateEvent}
+          onClick={onClickOpenAction}
           className="bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-200"
           size="sm"
         >

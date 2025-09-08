@@ -1,81 +1,83 @@
 'use client';
 
+import type { CalendarEvent, CalendarEventEdge } from '@/generated/graphql';
+import type { EventInput } from '@fullcalendar/core';
+import type { Dispatch, SetStateAction } from 'react';
+import { useCreateCalendarEventMutation } from '@/generated/graphql';
+import { useInitModal } from '@/hooks/client/use-init-modal';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { IconTable } from '@tabler/icons-react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import TitleWithDescription from '../design/title-with-description';
-import { useCalendar } from './calendar-context';
 import CalendarHeaderFullCalendar from './calendar-header';
 import EventModalFullCalendar from './event-modal';
 import '../../styles/_full-calendar.css';
 
-const eventTypeColors = {
-  meeting: '#FEF3C7', // Yellow
-  internal: '#DBEAFE', // Blue
-  break: '#D1FAE5', // Green
-  important: '#FEE2E2', // Red
-  holiday: '#F3E8FF', // Purple
+type CalendarProps = {
+  events?: CalendarEventEdge[];
+  currentDate: Date;
+  reload?: () => void;
+  setCurrentDate?: Dispatch<SetStateAction<Date>>;
 };
 
-const eventTypeBorders = {
-  meeting: '#F59E0B',
-  internal: '#3B82F6',
-  break: '#10B981',
-  important: '#EF4444',
-  holiday: '#8B5CF6',
-};
-
-export default function Calendar() {
-  const { state, dispatch } = useCalendar();
+export default function Calendar({ events, currentDate, reload, setCurrentDate }: CalendarProps) {
   const calendarRef = useRef<FullCalendar>(null);
+  const { handleForm, isOpen, onClose, values } = useInitModal<CalendarEvent | undefined>(undefined);
+  const [createCalendarEvent] = useCreateCalendarEventMutation();
 
-  const filteredEvents = state.events.filter(
-    event => state.quickFilters[event.type],
-  );
+  const newEvents = useMemo(() => (events ?? [])?.map(({ node: event }): EventInput => {
+    return {
+      id: event?.id,
+      title: event?.title ?? '',
+      start: event?.startsAt ?? '',
+      end: event?.endsAt ?? '',
+      classNames: ['event-item'],
+    };
+  }, []), [events]);
 
   const handleDateSelect = (selectInfo: any) => {
-    dispatch({ type: 'SET_MODAL_OPEN', payload: true });
-    dispatch({
-      type: 'SET_SELECTED_EVENT',
-      payload: {
-        id: '',
-        title: '',
-        start: selectInfo.start,
-        end: selectInfo.end,
-        type: 'meeting',
-      },
+    handleForm({
+      id: '',
+      title: '',
+      startsAt: selectInfo?.start,
+      endsAt: selectInfo?.end,
     });
   };
 
   const handleEventClick = (clickInfo: any) => {
-    const event = state.events.find(e => e.id === clickInfo.event.id);
+    const event = (events ?? [])?.find(e => e?.node?.id === clickInfo.event.id);
     if (event) {
-      dispatch({ type: 'SET_SELECTED_EVENT', payload: event });
-      dispatch({ type: 'SET_MODAL_OPEN', payload: true });
+      handleForm(event?.node as CalendarEvent);
     }
   };
 
   const handleEventDrop = (dropInfo: any) => {
-    const event = state.events.find(e => e.id === dropInfo.event.id);
-    if (event) {
-      dispatch({
-        type: 'UPDATE_EVENT',
-        payload: {
-          ...event,
-          start: dropInfo.event.start,
-          end: dropInfo.event.end,
-        },
-      });
+    const currentEvent = dropInfo.event;
+    const id = currentEvent?.id;
+    const startsAt = currentEvent.start;
+    const endsAt = currentEvent.end;
+    if (!currentEvent) {
+      return;
     }
+    createCalendarEvent({
+      variables: {
+        data: {
+          id,
+          startsAt,
+          endsAt,
+        },
+        upsert: true,
+      },
+    });
   };
 
   const goToToday = () => {
     const today = new Date();
-    dispatch({ type: 'SET_CURRENT_DATE', payload: today });
+    setCurrentDate?.(today);
     calendarRef.current?.getApi().gotoDate(today);
   };
 
@@ -86,21 +88,27 @@ export default function Calendar() {
     } else {
       calendarApi?.next();
     }
+
+    const currentStart = calendarApi?.view?.currentStart;
+    if (currentStart) {
+      setCurrentDate?.(currentStart);
+    }
   };
 
   useEffect(() => {
     const calendarApi = calendarRef.current?.getApi();
     if (calendarApi) {
-      calendarApi.gotoDate(state.currentDate);
+      calendarApi.gotoDate(currentDate);
     }
-  }, [state.currentDate]);
+  }, [currentDate]);
 
   return (
     <div className="flex flex-col gap-4 h-dvh">
       <CalendarHeaderFullCalendar
         onTodayClickAction={goToToday}
         onNavigateAction={navigateDate}
-        currentDate={state.currentDate}
+        currentDate={currentDate}
+        onClickOpenAction={() => handleForm(undefined)}
       />
 
       <div className="bg-white p-4 rounded-lg space-y-2 border">
@@ -162,16 +170,7 @@ export default function Calendar() {
             initialView="dayGridMonth"
             headerToolbar={false}
             height="100%"
-            events={filteredEvents.map(event => ({
-              id: event.id,
-              title: event.title,
-              start: event.start,
-              end: event.end,
-              backgroundColor: eventTypeColors[event.type],
-              borderColor: eventTypeBorders[event.type],
-              textColor: '#374151',
-              classNames: ['event-item'],
-            }))}
+            events={newEvents}
             selectable={true}
             selectMirror={true}
             dayMaxEvents={true}
@@ -190,7 +189,12 @@ export default function Calendar() {
         </div>
       </div>
 
-      <EventModalFullCalendar />
+      <EventModalFullCalendar
+        open={isOpen}
+        onClose={onClose}
+        reload={reload}
+        event={values}
+      />
     </div>
   );
 }
