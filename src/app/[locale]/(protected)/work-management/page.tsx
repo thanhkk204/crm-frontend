@@ -1,8 +1,6 @@
 /* eslint-disable style/indent */
 'use client';
 
-import Calendar from '@/components/calendar/calendar';
-import { CalendarProvider } from '@/components/calendar/calendar-context';
 import CardUI from '@/components/core-ui/card-ui';
 import EmtyCard from '@/components/core-ui/emty-card';
 import TextWithIcon from '@/components/design/text-with-icon';
@@ -43,6 +41,7 @@ import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
 import { get } from 'lodash-es';
 import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import CalendarTimeline from './(components)/calendar-timeline';
 import RecentTask from './(components)/recent-task';
 import WorkList from './(components)/work-list';
 
@@ -565,9 +564,7 @@ const WorkManagement = () => {
             </TabsContent>
 
             <TabsContent value="calendar">
-              <CalendarProvider>
-                <Calendar />
-              </CalendarProvider>
+              <CalendarTimeline />
             </TabsContent>
           </div>
         </Tabs>

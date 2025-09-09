@@ -5,11 +5,12 @@ import TextDescription from '@/components/design/text-description';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalRole from '@/components/modal/role/modal-role';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
+import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import HoverItem from '@/components/ui/hover-item';
 import { columnsRolePermission } from '@/configs/columns/settings';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
-import { IconDotsVertical, IconUsers } from '@tabler/icons-react';
+import { IconDotsVertical, IconPlus, IconUsers } from '@tabler/icons-react';
 
 export type RolePermissionRow = {
   role: string;
@@ -98,6 +99,19 @@ const CompanyRole = () => {
 
   return (
     <div className="space-y-5">
+      <TitleWithDescription
+        title="Quản lý vai trò"
+        description="Phân quyền và quản lý vai trò người dùng"
+        className="flex items-center justify-between gap-5"
+        classNameTitle="text-base"
+      >
+        <div className="flex items-center gap-5">
+          <Button className="button-blue">
+            <IconPlus size={16} />
+            Thêm vai trò
+          </Button>
+        </div>
+      </TitleWithDescription>
       {/* Search Bar */}
       <div className="flex items-center justify-between gap-2">
         <InputFilter
