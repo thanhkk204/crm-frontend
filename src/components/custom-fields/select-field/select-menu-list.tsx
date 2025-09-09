@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 'use client';
 import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
 import type { FormikHelpers } from 'formik';

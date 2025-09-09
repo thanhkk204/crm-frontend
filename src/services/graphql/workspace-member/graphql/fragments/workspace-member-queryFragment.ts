@@ -17,3 +17,21 @@ export const WORKSPACE_MEMBER_QUERY_FRAGMENT = gql`
     avatarUrl
   }
 `;
+
+export const WORKSPACE_MEMBER_ROLE_QUERY_FRAGMENT = gql`
+  fragment WorkspaceMemberRoleQueryFragment on WorkspaceMember {
+    id
+    team {
+      id
+      name
+      department {
+        name
+        id
+      }
+    }
+    name {
+      firstName
+      lastName
+    }
+  }
+`;

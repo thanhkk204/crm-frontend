@@ -48,7 +48,7 @@ const RolesPage = () => {
           hiddenPagination
           hiddenSTT
           fetching={loading}
-          columns={columnTableRoles}
+          columns={columnTableRoles as any}
           data={data?.getRoles}
           total={data?.getRoles?.length}
         />

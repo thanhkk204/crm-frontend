@@ -6,8 +6,9 @@ import { optionCalendars } from '@/configs/options/calendar';
 import { useCreateCalendarEventMutation } from '@/generated/graphql';
 import { diffObjects } from '@/utils/clients/functions';
 import { IconCalendar } from '@tabler/icons-react';
-import { useFormik } from 'formik';
 
+import { useFormik } from 'formik';
+import { omit } from 'lodash-es';
 import { useEffect, useId } from 'react';
 import { BsSave } from 'react-icons/bs';
 import { toast } from 'sonner';
@@ -39,6 +40,12 @@ const validateEventModalSchema = z.object({
   conferenceSolution: z.string({
     required_error: 'Vui lòng chọn lại sự kiện',
   }).min(1),
+  startsAt: z.string({
+    required_error: 'Vui lòng chọn ngày bắt đầu',
+  }),
+  endsAt: z.string({
+    required_error: 'Vui lòng chọn ngày kết thúc',
+  }),
 });
 
 export default function EventModal({ open, onClose, reload, event }: EventModalProps) {
@@ -53,14 +60,15 @@ export default function EventModal({ open, onClose, reload, event }: EventModalP
       endsAt: '',
     },
     validationSchema: toFormikValidationSchema(validateEventModalSchema),
-    onSubmit: (values) => {
-      const newValues = event?.id ? { ...diffObjects(event, values), id: event?.id } : values;
+    onSubmit: (values, { resetForm }) => {
+      const newValues = event?.id ? { ...diffObjects(event, values), id: event?.id } : omit(values, ['id']);
       createCalendarEvent({
         variables: {
           data: newValues,
           upsert: !!event?.id,
         },
         onCompleted: () => {
+          resetForm();
           reload?.();
           onClose?.();
           toast.success(event?.id ? 'Cập nhật sự kiện thành công' : 'Thêm mới sự kiện thành công');
@@ -76,10 +84,12 @@ export default function EventModal({ open, onClose, reload, event }: EventModalP
 
   useEffect(() => {
     if (event && open) {
+      const startsAt = event?.startsAt;
+      const endsAt = event?.endsAt;
       formik?.setValues({
         id: event?.id ?? '',
-        endsAt: event?.endsAt,
-        startsAt: event?.startsAt,
+        endsAt: endsAt ? new Date(endsAt).toISOString() : undefined,
+        startsAt: startsAt ? new Date(startsAt)?.toISOString() : undefined,
         description: event?.description ?? '',
         title: event?.title ?? '',
         conferenceSolution: event?.conferenceSolution ?? '',
@@ -121,12 +131,14 @@ export default function EventModal({ open, onClose, reload, event }: EventModalP
                 <DatePickerV2Field
                   label="Thời gian bắt đầu"
                   placeholder="Chọn thời gian bắt đầu"
+                  required
                   selected={formik?.values?.startsAt
                     ? new Date(formik?.values?.startsAt)
                     : undefined}
                   onSelect={(e) => {
-                    formik?.setFieldValue('startsAt', e);
+                    formik?.setFieldValue('startsAt', e?.toISOString());
                   }}
+                  msgError={formik?.errors?.startsAt ?? ''}
                 />
 
                 <DatePickerV2Field
@@ -136,8 +148,10 @@ export default function EventModal({ open, onClose, reload, event }: EventModalP
                     ? new Date(formik?.values?.endsAt)
                     : undefined}
                   onSelect={(e) => {
-                    formik?.setFieldValue('endsAt', e);
+                    formik?.setFieldValue('endsAt', e?.toISOString());
                   }}
+                  required
+                  msgError={formik?.errors?.endsAt ?? ''}
                 />
               </div>
 

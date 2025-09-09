@@ -105,13 +105,13 @@ export const columnTableTask = ({
           node: { dueAt },
         },
       }) => {
-        const isBefore = isBeforeDate(dueAt, new Date());
+        const isBefore = dueAt ? isBeforeDate(dueAt, new Date()) : false;
         return (
           <div className={cn('flex flex-col gap-[2px]')}>
             <span className={cn('font-semibold', isBefore && 'text-red-500')}>
-              {formatDate(dueAt)}
+              {dueAt ? formatDate(dueAt) : '-'}
             </span>
-            <span className="text-gray-400">{formatDate(dueAt, 'HH:mm')}</span>
+            <span className="text-gray-400">{dueAt ? formatDate(dueAt, 'HH:mm') : ''}</span>
             {isBefore && (
               <div className="flex items-center gap-1 text-red-500">
                 <IconAlertSquareRounded size={14} />

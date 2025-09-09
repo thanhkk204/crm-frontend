@@ -1,16 +1,16 @@
 'use client';
+import CardRole from '@/components/core-ui/card-role';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
-import TextDescription from '@/components/design/text-description';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalRole from '@/components/modal/role/modal-role';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
-import HoverItem from '@/components/ui/hover-item';
 import { columnsRolePermission } from '@/configs/columns/settings';
+import { useGetRolesQuery } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
-import { IconDotsVertical, IconPlus, IconUsers } from '@tabler/icons-react';
+import { IconPlus } from '@tabler/icons-react';
 
 export type RolePermissionRow = {
   role: string;
@@ -96,6 +96,7 @@ export const fakeRolePermissionRows: RolePermissionRow[] = [
 
 const CompanyRole = () => {
   const { isOpen, onClose } = useDisclosure();
+  const { data: dataRole } = useGetRolesQuery();
 
   return (
     <div className="space-y-5">
@@ -132,78 +133,12 @@ const CompanyRole = () => {
 
       {/* Role Cards */}
       <div className="grid grid-cols-3 gap-6">
-        {fakeRoleData.map(role => (
-          <Card key={role.id} className="p-6 space-y-4 relative">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="font-semibold text-lg">{role.title}</h3>
-                <p className="text-sm text-gray-600 mt-1">{role.description}</p>
-                <span className="inline-block mt-2 px-2 py-1 bg-green-100 text-green-800 text-xs rounded">
-                  {role.status}
-                </span>
-              </div>
-              <HoverItem>
-                <IconDotsVertical size={20} />
-              </HoverItem>
-            </div>
-
-            <div className="space-y-3">
-              <div>
-                <h4 className="font-medium text-sm mb-2">Quyền hạn:</h4>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="flex justify-between">
-                    <span>Leads:</span>
-                    <span className="px-2 py-1 rounded text-xs bg-green-100 text-green-800">
-                      {role.permissions.leads}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Deals:</span>
-                    <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">
-                      {role.permissions.deals}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Khách hàng:</span>
-                    <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">
-                      {role.permissions.customers}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Báo cáo:</span>
-                    <span className="px-2 py-1 rounded text-xs bg-blue-100 text-blue-800">
-                      {role.permissions.reports}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-sm mb-1">Phòng ban:</h4>
-                <p className="text-sm text-gray-600">{role.department}</p>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-sm mb-1">Nhóm:</h4>
-                <p className="text-sm text-gray-600">{role.team}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-4 border-t">
-              <div className="flex items-center space-x-2">
-                <IconUsers size={16} />
-                <span className="text-sm text-gray-600">
-                  {role.userCount}
-                  {' '}
-                  người dùng
-                </span>
-              </div>
-              <TextDescription>
-                Cập nhật:
-                {role.lastUpdated}
-              </TextDescription>
-            </div>
-          </Card>
+        {dataRole?.getRoles.map(role => (
+          <CardRole
+            key={role?.id}
+            title={role?.label}
+            description={role?.description ?? ''}
+          />
         ))}
       </div>
 

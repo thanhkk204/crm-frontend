@@ -1,6 +1,7 @@
 import type { Customer, CustomerFilterInput } from '@/generated/graphql';
 import type { CustomerFilters } from './use-customer-filters';
 import {
+  CustomerStatus,
   // CustomerBehaviorType, (no longer exists)
   useGetCustomersWithTiersAndBehaviorsLazyQuery,
 } from '@/generated/graphql';
@@ -114,7 +115,7 @@ export const useCustomerData = (filters: CustomerFilters) => {
         const customer = edge.node;
         return {
           ...customer,
-          statusDisplay: customer.behavior?.isActive
+          statusDisplay: customer?.status === CustomerStatus.ACTIVE
             ? 'Hoạt động'
             : 'Không hoạt động',
           tierDisplay: customer.tier?.displayName || 'Chưa phân hạng',
