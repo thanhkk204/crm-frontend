@@ -6,8 +6,8 @@ export const ROLE_FRAGMENT = gql`
     label
     description
     icon
-    canUpdateAllSettings
     isEditable
+    canUpdateAllSettings
     canReadAllObjectRecords
     canUpdateAllObjectRecords
     canSoftDeleteAllObjectRecords

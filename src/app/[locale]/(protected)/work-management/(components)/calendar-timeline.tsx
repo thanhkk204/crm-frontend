@@ -19,6 +19,7 @@ const CalendarTimeline = () => {
           },
         }),
       },
+      first: 10000,
     },
   });
   return (

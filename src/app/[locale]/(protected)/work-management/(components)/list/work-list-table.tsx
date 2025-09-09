@@ -46,7 +46,11 @@ const WorkListTable: FC<WorkListTableProps> = ({
       rowHeight={80}
       fetching={loading}
       rowClass={(row) => {
-        return isBeforeDate(row?.node?.dueAt, new Date()) ? 'bg-[#fef2f2]' : '';
+        const dueAt = row?.node?.dueAt;
+        if (!dueAt) {
+          return;
+        }
+        return isBeforeDate(dueAt, new Date()) ? 'bg-[#fef2f2]' : '';
       }}
       hiddenPagination
       onScroll={handleScrollBottom}

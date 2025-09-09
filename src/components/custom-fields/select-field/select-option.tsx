@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 'use client';
 import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
 import type { ReactNode } from 'react';
@@ -31,8 +32,8 @@ const SelectOption = <T extends boolean = false>({
   const isDisabled = disabledKeys?.includes(option?.value);
   const isActive = isMulti
     ? ((values as IGetValueSelect<true>['values']) || [])?.includes(
-        option?.value,
-      )
+      option?.value,
+    )
     : values === option.value;
 
   const classNameItem = useMemo(
@@ -63,7 +64,7 @@ const SelectOption = <T extends boolean = false>({
       onSelect={() => changeValue(option, isActive)}
       data-selected={isActive}
       value={option?.value?.toString()}
-      className={classNameItem}
+      className={cn('w-full', classNameItem)}
     >
       <div
         title={option.label}

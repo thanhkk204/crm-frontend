@@ -127,7 +127,7 @@ const RoleOnePage = ({ params }: { params: Promise<{ id: string }> }) => {
             <ReactTableGridCustom
               hiddenSTT
               hiddenPagination
-              columns={columnTableRolesAssignment}
+              columns={columnTableRolesAssignment as any}
               data={currentRole?.workspaceMembers ?? []}
               total={currentRole?.workspaceMembers?.length}
             />

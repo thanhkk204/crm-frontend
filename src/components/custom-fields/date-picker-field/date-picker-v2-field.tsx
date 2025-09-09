@@ -21,7 +21,7 @@ const DatePickerV2Field: FC<DatePickerV2FieldProps> = ({
   return (
     <>
       <DatePickerField
-        formatStr="dd.MM.yyyy HH:mm a"
+        formatStr={`dd.MM.yyyy${!hiddenTime ? ' HH:mm a' : ''}`.trim()}
         calendarProps={{
           captionLayout: 'dropdown',
           toYear: toYear ?? getYear(new Date()),

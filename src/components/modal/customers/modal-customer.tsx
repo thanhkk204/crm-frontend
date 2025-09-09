@@ -1,28 +1,41 @@
+/* eslint-disable style/indent */
 /* eslint-disable react-hooks/exhaustive-deps */
 
 'use client';
 import type { IModalDefaultProps } from '@/types/default';
 
+import type { IOptionSelect } from '@/types/fields';
+import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
+import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
+import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
+import TextareaDebouncedField from '@/components/custom-fields/text-field/textarea-debounced-field';
+import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
+import TextTitle from '@/components/design/text-title';
+import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   DialogBody,
   DialogContent,
+  DialogDescription,
   DialogFooter,
+
   DialogHeader,
   NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
-import { Label } from '@/components/shadcn-ui/label';
+import { optionsCompanySize, optionsGender, optionsProfession } from '@/configs/options/default';
+import { use_CreateOneOrderMutation } from '@/generated/graphql';
 import { useCompaniesSelectSearch } from '@/hooks/companies/use-companies-select-search';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { cn } from '@/utils/cn';
 import { useMutation } from '@apollo/client';
 import { DialogTitle } from '@radix-ui/react-dialog';
 import { useFormik } from 'formik';
-import { useCallback, useEffect } from 'react';
-import { LuUserRoundPlus } from 'react-icons/lu';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { IoMdTrash } from 'react-icons/io';
 import { toast } from 'sonner';
 import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
@@ -36,14 +49,22 @@ type ModalCustomerProps = {
 
 // Schema validation cho customer theo cấu trúc Person đầy đủ
 const customerSchema = z.object({
-  firstName: z.string().min(1, 'Họ không được để trống'),
-  lastName: z.string().min(1, 'Tên không được để trống'),
-  primaryPhone: z.string().min(1, 'Số điện thoại không được để trống'),
+  firstName: z.string({
+    required_error: 'Họ không được để trống',
+  }),
+  lastName: z.string({
+    required_error: 'Tên không được để trống',
+  }),
+  primaryPhone: z.string({
+    required_error: 'Số điện thoại không được để trống',
+  }),
   primaryEmail: z
-    .string()
-    .email('Email không hợp lệ')
-    .optional()
-    .or(z.literal('')),
+    .string({
+      message: 'Email không hợp lệ',
+    })
+    .email({
+      message: 'Email không hợp lệ',
+    }),
   jobTitle: z.string().optional(),
   city: z.string().optional(),
   avatarUrl: z.string().url('URL không hợp lệ').optional().or(z.literal('')),
@@ -62,7 +83,18 @@ const customerSchema = z.object({
   birthday: z.string().optional(),
 });
 
-type CustomerFormValues = z.infer<typeof customerSchema>;
+type CustomerFormValues = z.infer<typeof customerSchema> & {
+  dueDate?: Date;
+};
+
+type IOrderItem = {
+  productId?: string;
+  note?: string;
+  quantity?: number;
+  nameProduct?: string;
+};
+
+type IValueChange = { key: keyof IOrderItem; value: any };
 
 export function ModalCustomer({
   open,
@@ -71,6 +103,10 @@ export function ModalCustomer({
   customer,
   isEdit = false,
 }: ModalCustomerProps) {
+  const [orders, setOrders] = useState<IOrderItem[]>([]);
+  const [createOneOrder] = use_CreateOneOrderMutation();
+  const selectedProduct = useMemo(() => (orders ?? [])?.map(order => order?.productId), [orders]);
+
   // Hook để tạo customer mới
   const { createOneRecordMutation } = useCreateOneRecordMutation({
     objectNameSingular: CoreObjectNameSingular.Person,
@@ -130,7 +166,7 @@ export function ModalCustomer({
     },
     enableReinitialize: true, // Cho phép reinitialize khi customer data thay đổi
     validationSchema: toFormikValidationSchema(customerSchema),
-    onSubmit: async (values, { resetForm }) => {
+    onSubmit: async ({ dueDate, ...values }, { resetForm }) => {
       try {
         if (isEdit && customer?.id) {
           // Update existing customer
@@ -152,10 +188,10 @@ export function ModalCustomer({
                 }),
                 ...(values.primaryEmail
                   ? {
-                      emails: {
-                        primaryEmail: values.primaryEmail,
-                      },
-                    }
+                    emails: {
+                      primaryEmail: values.primaryEmail,
+                    },
+                  }
                   : {}),
                 ...(values.jobTitle && { jobTitle: values.jobTitle }),
                 ...(values.city && { city: values.city }),
@@ -242,6 +278,25 @@ export function ModalCustomer({
 
           await mutateCreateRecord({
             variables: { input },
+            onCompleted: (data) => {
+              const customerId = data?.createPerson?.id ?? '';
+              if (selectedProduct?.length > 0) {
+                const newDueDate = dueDate ? new Date(dueDate) : new Date();
+                createOneOrder({
+                  variables: {
+                    data: {
+                      dueDate: newDueDate?.toISOString(),
+                      customerId,
+                      productItems: (orders ?? [])?.map(item => ({
+                        productId: item?.productId ?? '',
+                        note: item?.note ?? '',
+                        quantity: Number(item?.quantity ?? 0),
+                      })),
+                    },
+                  },
+                });
+              }
+            },
           });
 
           toast.success('Thêm khách hàng thành công!');
@@ -263,6 +318,16 @@ export function ModalCustomer({
     validateOnBlur: true, // Chỉ validate khi blur
   });
 
+  const handleChange = useCallback((index: number, values: IValueChange[] = []) => {
+    setOrders((prev) => {
+      const newPrev = [...prev];
+      values?.forEach(({ key, value }) => {
+        (newPrev[index] as IOrderItem)[key] = value;
+      });
+      return newPrev;
+    });
+  }, []);
+
   // Force update formik when customer data changes and companies are loaded
   useEffect(() => {
     if (customer && companyOptions.length > 0 && !companiesLoading && isEdit) {
@@ -281,356 +346,309 @@ export function ModalCustomer({
 
   return (
     <NonModalDialog open={open} onOpenChange={handleClose} modal={false}>
-      <DialogContent className="max-w-4xl max-h-[95vh] overflow-y-auto p-6">
-        <DialogHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <div className="flex items-center gap-3">
+      <DialogContent size="4xl">
+        {/* className="flex flex-row items-center justify-between space-y-0" */}
+        <DialogHeader>
+          <DialogTitle className="text-xl font-bold">
+            {isEdit ? 'Chỉnh sửa khách hàng' : 'Thêm khách hàng mới'}
+          </DialogTitle>
+          <DialogDescription>
+            {isEdit
+              ? 'Cập nhật thông tin khách hàng'
+              : 'Nhập thông tin chi tiết khách hàng'}
+          </DialogDescription>
+          {/* <div className="flex items-center gap-3">
             <LuUserRoundPlus size={20} color="blue" />
             <div>
               <DialogTitle className="text-xl font-bold">
                 {isEdit ? 'Chỉnh sửa khách hàng' : 'Thêm khách hàng mới'}
               </DialogTitle>
-              <p className="text-base text-gray-600 mt-1">
+              <DialogDescription>
                 {isEdit
                   ? 'Cập nhật thông tin khách hàng'
                   : 'Nhập thông tin chi tiết khách hàng'}
-              </p>
+              </DialogDescription>
             </div>
-          </div>
+          </div> */}
         </DialogHeader>
         <DialogBody>
           <form onSubmit={formik.handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Basic Information */}
               <div className="space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">
+                <TextTitle className="text-base">
                   🏷️ Thông tin cơ bản
-                </h3>
+                </TextTitle>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">
-                      Họ *
-                    </Label>
-                    <InputField
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
-                      id="firstName"
-                      name="firstName"
-                      placeholder="Nguyễn"
-                      formik={formik}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">
-                      Tên *
-                    </Label>
-                    <InputField
-                      id="lastName"
-                      name="lastName"
-                      placeholder="Văn An"
-                      formik={formik}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email *
-                  </Label>
                   <InputField
-                    id="primaryEmail"
-                    name="primaryEmail"
-                    type="email"
-                    placeholder="email@company.com"
+                    name="firstName"
+                    placeholder="Nguyễn"
+                    label="Họ"
                     formik={formik}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
+                    required
+                  />
+
+                  <InputField
+                    name="lastName"
+                    placeholder="Văn An"
+                    label="Tên"
+                    formik={formik}
                     required
                   />
                 </div>
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Số điện thoại *
-                  </Label>
-                  <InputField
-                    id="primaryPhone"
-                    name="primaryPhone"
-                    placeholder="0987654321"
-                    formik={formik}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
-                    required
-                  />
-                </div>
+                <InputField
+                  id="primaryEmail"
+                  name="primaryEmail"
+                  type="email"
+                  placeholder="email@company.com"
+                  label="Email"
+                  formik={formik}
+                  required
+                />
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Tên công ty
-                  </Label>
-                  <InputField
-                    id="companyName"
-                    name="companyName"
-                    placeholder="Nhập tên công ty..."
-                    formik={formik}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
-                  />
-                </div>
+                <InputField
+                  id="primaryPhone"
+                  name="primaryPhone"
+                  placeholder="0987654321"
+                  formik={formik}
+                  label="Số điện thoại"
+                  required
+                />
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Chức vụ
-                  </Label>
-                  <InputField
-                    id="jobTitle"
-                    name="jobTitle"
-                    placeholder="Senior Software Engineer"
-                    formik={formik}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
-                  />
-                </div>
+                <InputField
+                  id="companyName"
+                  name="companyName"
+                  placeholder="Nhập tên công ty..."
+                  label="Tên công ty"
+                  formik={formik}
+                />
+
+                <InputField
+                  id="jobTitle"
+                  name="jobTitle"
+                  placeholder="Senior Software Engineer"
+                  label="Chức vụ"
+                  formik={formik}
+                />
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">
-                      Giới tính
-                    </Label>
-                    <SelectField
-                      name="gender"
-                      placeholder="Chọn giới tính"
-                      options={[
-                        { value: 'male', label: 'Nam' },
-                        { value: 'female', label: 'Nữ' },
-                        { value: 'other', label: 'Khác' },
-                      ]}
-                      formik={formik}
-                      selected={formik.values.gender || ''}
-                      onChangeSelected={(value) => {
-                        formik.setFieldValue('gender', value || '');
-                      }}
-                      label=""
-                    />
-                  </div>
-                  <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">
-                      Ngày sinh
-                    </Label>
-                    <InputField
-                      id="birthday"
-                      name="birthday"
-                      type="date"
-                      placeholder="Chọn ngày sinh"
-                      formik={formik}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-base"
-                    />
-                  </div>
+                  <SelectField
+                    name="gender"
+                    placeholder="Chọn giới tính"
+                    options={optionsGender}
+                    formik={formik}
+                    label="Giới tính"
+                  />
+
+                  <DatePickerV2Field
+                    placeholder="Chọn ngày sinh"
+                    label="Ngày sinh"
+                    selected={formik?.values?.birthday ? new Date(formik?.values?.birthday) : undefined}
+                    onSelect={(date) => {
+                      formik?.setFieldValue('birthday', date?.toISOString());
+                    }}
+                    hiddenTime
+                  />
                 </div>
               </div>
 
               {/* Business Information */}
               <div className="space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">
+                <TextTitle className="text-base">
                   🏢 Thông tin doanh nghiệp
-                </h3>
+                </TextTitle>
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Ngành nghề
-                  </Label>
-                  <SelectField
-                    name="profession"
-                    placeholder="Chọn ngành nghề"
-                    options={[
-                      { value: '', label: 'Chọn ngành nghề' },
-                      { value: 'technology', label: 'Công nghệ' },
-                      { value: 'finance', label: 'Tài chính' },
-                      { value: 'healthcare', label: 'Y tế' },
-                      { value: 'retail', label: 'Bán lẻ' },
-                      { value: 'manufacturing', label: 'Sản xuất' },
-                      { value: 'education', label: 'Giáo dục' },
-                      { value: 'real_estate', label: 'Bất động sản' },
-                      { value: 'other', label: 'Khác' },
-                    ]}
-                    formik={formik}
-                    selected={formik.values.profession || ''}
-                    onChangeSelected={(value) => {
-                      formik.setFieldValue('profession', value || '');
-                    }}
-                    label=""
-                  />
-                </div>
+                <SelectField
+                  name="profession"
+                  placeholder="Chọn ngành nghề"
+                  options={optionsProfession}
+                  formik={formik}
+                  label="Ngành nghề"
+                />
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Quy mô công ty
-                  </Label>
-                  <SelectField
-                    name="companySize"
-                    placeholder="Chọn quy mô công ty"
-                    options={[
-                      { value: 'small', label: 'Nhỏ (1-50 nhân viên)' },
-                      {
-                        value: 'medium',
-                        label: 'Trung bình (51-200 nhân viên)',
-                      },
-                      { value: 'large', label: 'Lớn (201-1000 nhân viên)' },
-                      {
-                        value: 'enterprise',
-                        label: 'Doanh nghiệp (1000+ nhân viên)',
-                      },
-                    ]}
-                    formik={formik}
-                    selected={formik.values.companySize || ''}
-                    onChangeSelected={(value) => {
-                      formik.setFieldValue('companySize', value || '');
-                    }}
-                    label=""
-                  />
-                </div>
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Trạng thái
-                  </Label>
-                  <SelectField
-                    name="status"
-                    placeholder="Chọn trạng thái"
-                    options={[
-                      { value: 'active', label: 'Hoạt động' },
-                      { value: 'inactive', label: 'Không hoạt động' },
-                      { value: 'at-risk', label: 'Có rủi ro' },
-                      { value: 'vip', label: 'VIP' },
-                    ]}
-                    formik={formik}
-                    selected={formik.values.status || ''}
-                    onChangeSelected={(value) => {
-                      formik.setFieldValue('status', value || '');
-                    }}
-                    label=""
-                  />
-                </div>
+                <SelectField
+                  name="companySize"
+                  placeholder="Chọn quy mô công ty"
+                  options={optionsCompanySize}
+                  formik={formik}
+                  label="Quy mô công ty"
+                />
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Kênh liên lạc ưa thích
-                  </Label>
-                  <SelectField
-                    name="favorCommunicationChannel"
-                    placeholder="Chọn kênh liên lạc"
-                    options={[
-                      { value: 'email', label: 'Email' },
-                      { value: 'phone', label: 'Phone' },
-                      { value: 'chat', label: 'Chat' },
-                      { value: 'in_person', label: 'In Person' },
-                      { value: 'social', label: 'Social' },
-                    ]}
-                    formik={formik}
-                    selected={formik.values.favorCommunicationChannel || ''}
-                    onChangeSelected={(value) => {
-                      formik.setFieldValue(
-                        'favorCommunicationChannel',
-                        value || '',
-                      );
-                    }}
-                    label=""
-                  />
-                </div>
+                <SelectField
+                  name="status"
+                  placeholder="Chọn trạng thái"
+                  options={[
+                    { value: 'active', label: 'Hoạt động' },
+                    { value: 'inactive', label: 'Không hoạt động' },
+                    { value: 'at-risk', label: 'Có rủi ro' },
+                    { value: 'vip', label: 'VIP' },
+                  ]}
+                  label="Trạng thái"
+                  formik={formik}
+                />
+
+                <SelectField
+                  name="favorCommunicationChannel"
+                  placeholder="Chọn kênh liên lạc"
+                  options={[
+                    { value: 'email', label: 'Email' },
+                    { value: 'phone', label: 'Phone' },
+                    { value: 'chat', label: 'Chat' },
+                    { value: 'in_person', label: 'In Person' },
+                    { value: 'social', label: 'Social' },
+                  ]}
+                  formik={formik}
+                  label="Kênh liên lạc ưa thích"
+                />
               </div>
 
               {/* Address Information */}
               <div className="md:col-span-2 space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">
+                <TextTitle className="text-base">
                   📍 Thông tin địa chỉ
-                </h3>
+                </TextTitle>
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Địa chỉ
-                  </Label>
-                  <InputField
-                    id="address"
-                    name="address"
-                    placeholder="123 Phường XYZ"
-                    formik={formik}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-lg"
-                  />
-                </div>
+                <InputField
+                  name="address"
+                  placeholder="123 Phường XYZ"
+                  label="Địa chỉ"
+                  formik={formik}
+                />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">
-                      Thành phố
-                    </Label>
-                    <InputField
-                      id="city"
-                      name="city"
-                      placeholder="Ho Chi Minh City"
-                      formik={formik}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10 text-base"
-                    />
-                  </div>
-                  <div>
-                    <Label className="block text-sm font-medium text-gray-700 mb-2">
-                      Mã bưu điện
-                    </Label>
-                    <InputField
-                      id="postalCode"
-                      name="postalCode"
-                      placeholder="100000"
-                      formik={formik}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-10"
-                    />
-                  </div>
+                  <InputField
+                    id="city"
+                    name="city"
+                    placeholder="Ho Chi Minh City"
+                    label="Thành phố"
+                    formik={formik}
+                  />
+
+                  <InputField
+                    name="postalCode"
+                    placeholder="100000"
+                    label="Mã bưu điện"
+                    formik={formik}
+                  />
                 </div>
               </div>
 
               {/* Additional Information */}
               <div className="md:col-span-2 space-y-4">
-                <h3 className="font-semibold text-gray-900 mb-4">
+                <TextTitle className="text-base">
                   📝 Thông tin bổ sung
-                </h3>
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Ghi chú
-                  </Label>
-                  <textarea
-                    id="notes"
-                    name="notes"
-                    rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="Ghi chú về khách hàng..."
-                    value={formik.values.notes || ''}
-                    onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                  />
-                </div>
+                </TextTitle>
+
+                <TextAreaField
+                  name="notes"
+                  rows={3}
+                  placeholder="Ghi chú về khách hàng..."
+                  label="Ghi chú"
+                  formik={formik}
+                />
 
                 <div className="flex items-center space-x-6">
-                  <Label className="flex items-center">
-                    <input
-                      id="emailMarketing"
-                      name="emailMarketing"
-                      type="checkbox"
-                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                      checked={formik.values.emailMarketing || false}
-                      onChange={formik.handleChange}
-                    />
-                    <span className="ml-2 text-sm text-gray-700">
-                      Đồng ý nhận email marketing
-                    </span>
-                  </Label>
-                  <Label className="flex items-center">
-                    <input
-                      id="smsMarketing"
-                      name="smsMarketing"
-                      type="checkbox"
-                      className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-                      checked={formik.values.smsMarketing || false}
-                      onChange={formik.handleChange}
-                    />
-                    <span className="ml-2 text-sm text-gray-700">
-                      Đồng ý nhận SMS
-                    </span>
-                  </Label>
+                  <CheckboxField
+                    name="emailMarketing"
+                    value={true}
+                    label="Đồng ý nhận email marketing"
+                    formik={formik}
+                  />
+
+                  <CheckboxField
+                    name="smsMarketing"
+                    value={true}
+                    label="Đồng ý nhận SMS"
+                    formik={formik}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-5 col-span-2">
+                <div className="flex items-center justify-between gap-3">
+                  <TextTitle className="text-base">
+                    📦 Đơn hàng
+                  </TextTitle>
+                  <Button
+                    size="sm"
+                    onClick={() => setOrders(prev => ([...prev, { productId: '', note: '', quantity: 0 }]))}
+                  >
+                    Thêm mới
+                  </Button>
+                </div>
+
+                <DatePickerV2Field
+                  selected={formik?.values?.dueDate}
+                  placeholder="Chọn thời hạn thanh toán"
+                  label="Thời hạn thanh toán"
+                  onSelect={(seleted) => {
+                    formik?.setFieldValue('dueDate', seleted);
+                  }}
+                />
+
+                <div className="space-y-3">
+                  {orders?.map((order, index) => {
+                    const productId = order?.productId;
+                    return (
+                      <div
+                        key={productId || index}
+                        className={cn('grid grid-cols-2 gap-4', index > 0 && 'border-t pt-4')}
+                      >
+                        <div className="flex items-end col-span-2 gap-4 pr-4">
+                          <SelectScrollProduct
+                            placeholder="Chọn sản phẩm"
+                            label="Sản phẩm"
+                            disabledKeys={selectedProduct}
+                            selected={productId}
+                            classWapper="flex-1"
+                            onChangeSelected={(selected, originValue) => {
+                              handleChange(index, [
+                                { key: 'productId', value: selected },
+                                { key: 'nameProduct', value: (originValue as IOptionSelect)?.label ?? '' },
+                              ]);
+                            }}
+                          />
+
+                          <InputDebouncedField
+                            type="number"
+                            label="Số lượng"
+                            placeholder="0"
+                            min={1}
+                            classWapper="flex-1"
+                            onValueChange={(value) => {
+                              handleChange(index, [
+                                { key: 'quantity', value },
+                              ]);
+                            }}
+                          />
+
+                          <IoMdTrash
+                            size={25}
+                            className="text-red-500 cursor-pointer"
+                            onClick={() => {
+                              setOrders((prev) => {
+                                return prev?.filter((_, indexItem) => indexItem !== index);
+                              });
+                            }}
+                          />
+                        </div>
+
+                        <TextareaDebouncedField
+                          placeholder="Nhập ghi chú"
+                          label="Ghi chú"
+                          classWapper="col-span-2"
+                          onValueChange={(value) => {
+                            handleChange(index, [{
+                              key: 'note',
+                              value,
+                            }]);
+                          }}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
