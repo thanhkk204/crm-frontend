@@ -1,11 +1,12 @@
 'use client';
-import type { CreateRoleInput, Role } from '@/generated/graphql';
+import type { CreateRoleInput, ObjectPermission, Role } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import WapperField from '@/components/custom-fields/wapper-field';
+import IconWapper from '@/components/design/icon-wapper';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Dialog,
@@ -15,45 +16,59 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
-import { useObjectItemsProvider } from '@/contexts/object-items-provider';
+import { Label } from '@/components/shadcn-ui/label';
+import IconMapping from '@/components/ui/icon-mapping';
 import { useCreateOneRoleMutation } from '@/generated/graphql';
+import { isWorkflowRelatedObjectMetadata } from '@/hooks/object-metadata/is-workflow-related-object-metadata';
+import { useFilteredObjectMetadataItems } from '@/hooks/object-metadata/use-filtered-object-metadata-items';
+import { Icon123 } from '@tabler/icons-react';
 import { useFormik } from 'formik';
-import { useCallback, useId } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 type ModalRoleProps = {
   role?: Role;
 } & IModalDefaultProps;
 
-// const actionRecord = [
-//   {
-//     key: '',
-//     label: '',
-//   },
+const actionRecords = [
+  {
+    key: 'canReadObjectRecords',
+    label: 'Xem hồ sơ',
+  },
 
-//   {
-//     key: '',
-//     label: '',
-//   },
+  {
+    key: 'canUpdateObjectRecords',
+    label: 'Chỉnh sửa hồ sơ',
+  },
 
-//   {
-//     key: '',
-//     label: '',
-//   },
+  {
+    key: 'canSoftDeleteObjectRecords',
+    label: 'Xóa hồ sơ',
+  },
 
-//   {
-//     key: '',
-//     label: '',
-//   },
-// ];
+  {
+    key: 'canDestroyObjectRecords',
+    label: 'Hủy hồ sơ',
+  },
+];
 
 const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
   const formId = useId();
+  const [objectPermissions, setObjectPermissions] = useState(() => new Map());
   const [createOneRole, { loading: loadingRole }] = useCreateOneRoleMutation();
-  const { objectItems } = useObjectItemsProvider();
+  const { alphaSortedActiveNonSystemObjectMetadataItems: objectMetadataItems } = useFilteredObjectMetadataItems();
   const isLoading = loadingRole;
 
-  const formik = useFormik<CreateRoleInput>({
+  const filteredObjectMetadataItems = useMemo(
+    () =>
+      objectMetadataItems.filter(
+        objectMetadataItem =>
+          !isWorkflowRelatedObjectMetadata(objectMetadataItem.nameSingular),
+      ),
+    [objectMetadataItems],
+  );
+
+  const formik = useFormik<CreateRoleInput & { objectPermissions?: ObjectPermission[] }>({
     initialValues: {
       label: '',
     },
@@ -73,6 +88,18 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
       });
     },
   });
+
+  const handleChangePermission = useCallback((objectMetadataId: string, key: string, value: any) => {
+    if (objectPermissions.has(objectMetadataId)) {
+      const current = objectPermissions.get(objectMetadataId);
+      objectPermissions.set(objectMetadataId, { ...current, [key]: value });
+    } else {
+      objectPermissions.set(objectMetadataId, {
+        [key]: value,
+      });
+    }
+    setObjectPermissions(() => new Map(objectPermissions));
+  }, [objectPermissions]);
 
   const handleClose = useCallback(() => {
     onClose?.();
@@ -107,52 +134,63 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
               formik={formik}
             />
 
-            {/* Department Permissions */}
-            {/* <div className="space-y-7">
-              <WapperField label="Phòng ban áp dụng">
-                <div className="grid grid-cols-2 gap-4 mt-3">
-                  <CheckboxField
-                    name="dept-kinh-doanh"
-                    label="Phòng kinh doanh"
-                  />
-                  <CheckboxField
-                    name="dept-marketing"
-                    label="Phòng Marketing"
-                  />
-                  <CheckboxField name="dept-nhan-su" label="Phòng Nhân sự" />
-                  <CheckboxField
-                    name="dept-cong-nghe"
-                    label="Phòng Công nghệ"
-                  />
-                </div>
-              </WapperField>
-
-              <WapperField label="Nhóm áp dụng">
-                <div className="grid grid-cols-2 gap-4 mt-3">
-                  <CheckboxField name="team-sales-a" label="Sales Team A" />
-                  <CheckboxField name="team-sales-b" label="Sales Team B" />
-                  <CheckboxField name="team-marketing" label="Phòng Nhân sự" />
-                  <CheckboxField name="dept-cong-nghe" label="Marketing Team" />
-                </div>
-              </WapperField>
-            </div> */}
-
             <WapperField label="Phân quyền" classWapper="!mt-8">
               <div className="grid grid-cols-2 gap-4">
-                {objectItems?.map((object) => {
+                {filteredObjectMetadataItems?.map((object) => {
+                  const nameSingular = object?.nameSingular;
+                  const currentPermission = objectPermissions?.get(object?.id);
                   return (
-                    <div key={object?.id} className="border p-3 rounded-md space-y-5">
-                      <WapperField
-                        label={object?.labelPlural}
-                        classWapper="space-y-3"
-                      >
-                        <div className="grid grid-cols-2 gap-4">
-                          <CheckboxField name="leads-create" label="Tạo mới" />
-                          <CheckboxField name="leads-edit" label="Chỉnh sửa" />
-                          <CheckboxField name="leads-delete" label="Xóa" />
-                          <CheckboxField name="leads-export" label="Xuất dữ liệu" />
+                    <div key={object?.id} className="border rounded-md">
+                      <div className="flex items-center justify-between border-b p-3">
+                        <div className="flex items-center gap-2 text-gray-500">
+                          <IconWapper rounded="lg">
+                            <IconMapping
+                              size={18}
+                              icon={object?.icon as any}
+                            >
+                              <Icon123 size={18} />
+                            </IconMapping>
+                          </IconWapper>
+                          <Label
+                            htmlFor={nameSingular}
+                            className="text-sm font-medium"
+                          >
+                            {object?.labelPlural}
+                          </Label>
                         </div>
-                      </WapperField>
+
+                        <Label
+                          className="p-1 bg-gray-100 rounded hover:bg-blue-100 transition-all duration-100 cursor-pointer"
+                        >
+                          <CheckboxField
+                            name={nameSingular}
+                            label="Tất cả"
+                            position="left"
+                            color="green"
+                          />
+                        </Label>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 p-3">
+                        {actionRecords?.map((action) => {
+                          const key = action?.key as keyof ObjectPermission;
+                          const value = currentPermission ? currentPermission[key] : false;
+                          const actionKey = `${nameSingular}${key}`;
+                          return (
+                            <Label
+                              key={actionKey}
+                              htmlFor={actionKey}
+                              className="p-2 bg-gray-100 rounded hover:bg-blue-100 transition-all duration-100 cursor-pointer"
+                            >
+                              <CheckboxField
+                                name={actionKey}
+                                label={action?.label}
+                                checked={!!value}
+                                onClick={() => handleChangePermission(object?.id, key, !value)}
+                              />
+                            </Label>
+                          );
+                        })}
+                      </div>
                     </div>
                   );
                 })}

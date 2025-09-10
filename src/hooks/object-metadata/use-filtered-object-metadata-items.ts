@@ -15,7 +15,7 @@ export const useFilteredObjectMetadataItems = () => {
   );
 
   const alphaSortedActiveNonSystemObjectMetadataItems
-    = activeObjectMetadataItems.sort((a, b) => {
+    = activeNonSystemObjectMetadataItems.sort((a, b) => {
       if (a.nameSingular < b.nameSingular) {
         return -1;
       }
