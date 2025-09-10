@@ -37,7 +37,7 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
     = cardType === 'revenue'
       ? title || 'DOANH THU HIỆN TẠI'
       : cardType === 'target'
-        ? title || 'MỤC TIÊU THÁNG'
+        ? title || 'MỤC TIÊU NGÀY'
         : cardType === 'growth'
           ? title || 'TĂNG TRƯỞNG TB'
           : title;
@@ -60,7 +60,7 @@ const EnhancedSummaryCards: React.FC<EnhancedSummaryCardsProps> = ({
   const cardSub
     = subtitle
     || (cardType === 'revenue'
-      ? 'so với kỳ trước'
+      ? 'so với hôm qua'
       : cardType === 'target'
         ? completion || '206.7% hoàn thành'
         : 'Trung bình hàng ngày');

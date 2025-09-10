@@ -1,3 +1,4 @@
+/* eslint-disable style/indent */
 import type { ChartPeriod } from '@/generated/graphql';
 import { useDashboardChartQuery } from '@/generated/graphql';
 
@@ -36,13 +37,13 @@ export function useRevenueChart() {
   // Map dữ liệu tổng quan
   const summaryData: RevenueChartSummaryData | null = data?.chartDaily?.cards
     ? {
-        thisMonthRevenue: data.chartDaily.cards.thisMonthRevenue,
-        lastMonthRevenue: data.chartDaily.cards.lastMonthRevenue,
-        thisMonthKpiTarget: data.chartDaily.cards.thisMonthKpiTarget,
-        avgGrowthPct: data.chartDaily.cards.avgGrowthPct,
-        kpiProgress: data.chartDaily.cards.kpiProgress,
-        revenueGrowthPct: data.chartDaily.cards.revenueGrowthPct,
-      }
+      thisMonthRevenue: data.chartDaily.cards.todayRevenue,
+      lastMonthRevenue: data.chartDaily.cards.yesterdayRevenue,
+      thisMonthKpiTarget: data.chartDaily.cards.dayKpiTarget,
+      avgGrowthPct: data.chartDaily.cards.revenueGrowthPct,
+      kpiProgress: data.chartDaily.cards.kpiProgress,
+      revenueGrowthPct: data.chartDaily.cards.revenueGrowthPct,
+    }
     : null;
 
   return {

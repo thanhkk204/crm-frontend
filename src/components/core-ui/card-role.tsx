@@ -1,7 +1,8 @@
 import type { FC } from 'react';
+import { cn } from '@/utils/cn';
 import { IconDotsVertical, IconUsers } from '@tabler/icons-react';
-import TextDescription from '../design/text-description';
 import { Card } from '../shadcn-ui/card';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../shadcn-ui/dropdown-menu';
 import HoverItem from '../ui/hover-item';
 
 type CardRoleProps = {
@@ -9,22 +10,54 @@ type CardRoleProps = {
   description?: string;
   status?: boolean;
   countMember?: number;
+  isEditable?: boolean;
+  onEditAction?: () => void;
+  onDeleteAction?: () => void;
 };
 
-const CardRole: FC<CardRoleProps> = ({ title, description, countMember = 0 }) => {
+const CardRole: FC<CardRoleProps> = ({
+  title,
+  description,
+  countMember = 0,
+  isEditable,
+  onEditAction,
+  onDeleteAction,
+}) => {
   return (
     <Card className="p-6 space-y-4 relative">
       <div className="flex items-start justify-between">
         <div>
           <h3 className="font-semibold text-lg">{title}</h3>
           <p className="text-sm text-gray-600 mt-1">{description}</p>
-          {/* <span className="inline-block mt-2 px-2 py-1 bg-green-100 text-green-800 text-xs rounded">
-            {role.status}
-          </span> */}
         </div>
-        <HoverItem>
-          <IconDotsVertical size={20} />
-        </HoverItem>
+        {isEditable && (
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger>
+              <HoverItem>
+                <IconDotsVertical
+                  className={cn(isEditable && 'opacity-50')}
+                  size={20}
+                />
+              </HoverItem>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem
+                onClick={onEditAction}
+              >
+                Chỉnh sửa
+              </DropdownMenuItem>
+
+              <DropdownMenuItem
+                className="cursor-pointer data-[highlighted]:text-red-600 data-[highlighted]:bg-red-500/15"
+                onClick={onDeleteAction}
+              >
+                Xóa
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+        )}
+
       </div>
 
       <div className="space-y-3">
@@ -79,10 +112,6 @@ const CardRole: FC<CardRoleProps> = ({ title, description, countMember = 0 }) =>
             người dùng
           </span>
         </div>
-        <TextDescription>
-          Cập nhật:
-          shshs
-        </TextDescription>
       </div>
     </Card>
   );

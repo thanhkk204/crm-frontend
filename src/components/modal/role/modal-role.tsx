@@ -1,8 +1,8 @@
 'use client';
+import type { CreateRoleInput, Role } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
-import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import WapperField from '@/components/custom-fields/wapper-field';
@@ -15,11 +15,65 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
-import { useCallback } from 'react';
+import { useObjectItemsProvider } from '@/contexts/object-items-provider';
+import { useCreateOneRoleMutation } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { useCallback, useId } from 'react';
+import { toast } from 'sonner';
 
-type ModalRoleProps = {} & IModalDefaultProps;
+type ModalRoleProps = {
+  role?: Role;
+} & IModalDefaultProps;
+
+// const actionRecord = [
+//   {
+//     key: '',
+//     label: '',
+//   },
+
+//   {
+//     key: '',
+//     label: '',
+//   },
+
+//   {
+//     key: '',
+//     label: '',
+//   },
+
+//   {
+//     key: '',
+//     label: '',
+//   },
+// ];
 
 const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
+  const formId = useId();
+  const [createOneRole, { loading: loadingRole }] = useCreateOneRoleMutation();
+  const { objectItems } = useObjectItemsProvider();
+  const isLoading = loadingRole;
+
+  const formik = useFormik<CreateRoleInput>({
+    initialValues: {
+      label: '',
+    },
+    onSubmit: (values, {
+      resetForm,
+    }) => {
+      createOneRole({
+        refetchQueries: ['GetRoles'],
+        variables: {
+          createRoleInput: values,
+        },
+        onCompleted: () => {
+          resetForm();
+          onClose?.();
+          toast.success('Thêm mới vai trò thành công');
+        },
+      });
+    },
+  });
+
   const handleClose = useCallback(() => {
     onClose?.();
   }, [onClose]);
@@ -32,29 +86,29 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
         </DialogHeader>
 
         <DialogBody>
-          <form className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <InputField
-                required
-                label="Tên vai trò"
-                placeholder="Nhập tên vai trò"
-              />
-              <SelectField
-                options={[]}
-                placeholder="Chọn trạng thái"
-                label="Trạng thái"
-              />
-            </div>
+          <form
+            id={formId}
+            className="space-y-4"
+            onSubmit={formik.handleSubmit}
+          >
+            <InputField
+              name="label"
+              required
+              label="Tên vai trò"
+              placeholder="Nhập tên vai trò"
+              formik={formik}
+            />
 
             <TextAreaField
+              name="description"
               label="Mô tả"
               placeholder="Mô tả vai trò và trách nhiệm"
               rows={3}
-              required
+              formik={formik}
             />
 
             {/* Department Permissions */}
-            <div className="space-y-7">
+            {/* <div className="space-y-7">
               <WapperField label="Phòng ban áp dụng">
                 <div className="grid grid-cols-2 gap-4 mt-3">
                   <CheckboxField
@@ -81,77 +135,47 @@ const ModalRole: FC<ModalRoleProps> = ({ open, onClose }) => {
                   <CheckboxField name="dept-cong-nghe" label="Marketing Team" />
                 </div>
               </WapperField>
-            </div>
+            </div> */}
 
             <WapperField label="Phân quyền" classWapper="!mt-8">
-              <div className="border p-3 rounded-md space-y-5">
-                <WapperField label="Leads" classWapper="space-y-3">
-                  <SelectField options={[]} label="Quyền xem" />
-                  <div className="grid grid-cols-2 gap-4">
-                    <CheckboxField name="leads-create" label="Tạo mới" />
-                    <CheckboxField name="leads-edit" label="Chỉnh sửa" />
-                    <CheckboxField name="leads-delete" label="Xóa" />
-                    <CheckboxField name="leads-export" label="Xuất dữ liệu" />
-                  </div>
-                </WapperField>
-
-                <WapperField label="Deals" classWapper="space-y-3">
-                  <SelectField options={[]} label="Quyền xem" />
-                  <div className="grid grid-cols-2 gap-4">
-                    <CheckboxField name="leads-create" label="Tạo mới" />
-                    <CheckboxField name="leads-edit" label="Chỉnh sửa" />
-                    <CheckboxField name="leads-delete" label="Xóa" />
-                    <CheckboxField name="leads-export" label="Xuất dữ liệu" />
-                  </div>
-                </WapperField>
-
-                <WapperField label="Khách hàng" classWapper="space-y-3">
-                  <SelectField options={[]} label="Quyền xem" />
-                  <div className="grid grid-cols-2 gap-4">
-                    <CheckboxField name="leads-create" label="Tạo mới" />
-                    <CheckboxField name="leads-edit" label="Chỉnh sửa" />
-                    <CheckboxField name="leads-delete" label="Xóa" />
-                    <CheckboxField name="leads-export" label="Xuất dữ liệu" />
-                  </div>
-                </WapperField>
-
-                <WapperField label="Báo cáo" classWapper="space-y-3">
-                  <SelectField options={[]} label="Quyền xem" />
-                  <div className="grid grid-cols-2 gap-4">
-                    <CheckboxField name="leads-create" label="Tạo báo cáo" />
-                    <CheckboxField name="leads-edit" label="Xuất báo cáo" />
-                    <CheckboxField
-                      name="leads-delete"
-                      label="Báo cáo tùy chỉnh"
-                    />
-                  </div>
-                </WapperField>
-
-                <WapperField label="Cài đặt hệ thống" classWapper="space-y-3">
-                  <SelectField options={[]} label="Quyền xem" />
-                  <div className="grid grid-cols-2 gap-4">
-                    <CheckboxField
-                      name="leads-create"
-                      label="Quản lý người dùng"
-                    />
-                    <CheckboxField
-                      name="leads-edit"
-                      label=">Cài đặt hệ thống"
-                    />
-                    <CheckboxField name="leads-delete" label="Tích hợp" />
-                    <CheckboxField name="leads-delete" label="Bảo mật" />
-                  </div>
-                </WapperField>
+              <div className="grid grid-cols-2 gap-4">
+                {objectItems?.map((object) => {
+                  return (
+                    <div key={object?.id} className="border p-3 rounded-md space-y-5">
+                      <WapperField
+                        label={object?.labelPlural}
+                        classWapper="space-y-3"
+                      >
+                        <div className="grid grid-cols-2 gap-4">
+                          <CheckboxField name="leads-create" label="Tạo mới" />
+                          <CheckboxField name="leads-edit" label="Chỉnh sửa" />
+                          <CheckboxField name="leads-delete" label="Xóa" />
+                          <CheckboxField name="leads-export" label="Xuất dữ liệu" />
+                        </div>
+                      </WapperField>
+                    </div>
+                  );
+                })}
               </div>
+
             </WapperField>
           </form>
         </DialogBody>
 
         <DialogFooter>
-          <Button variant="outline" onClick={handleClose}>
+          <Button
+            variant="outline"
+            onClick={handleClose}
+          >
             Hủy
           </Button>
-          <Button>Tạo vai trò</Button>
+          <Button
+            type="submit"
+            form={formId}
+            disabled={isLoading}
+          >
+            Tạo vai trò
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -6,12 +6,12 @@ import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
 import SelectScrollProviderType from '@/components/selects-scroll/select-scoll-provider-type';
 import {
-  Dialog,
   DialogBody,
   DialogContent,
   DialogControl,
   DialogHeader,
   DialogTitle,
+  NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
 import {
   AiProviderProviderTypeEnum,
@@ -85,12 +85,13 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({
           onClose?.();
           onReload?.();
           resetForm();
-          providerId
-          && autoFetchAndSaveModels({
-            variables: {
-              providerId,
-            },
-          });
+          if (providerId) {
+            autoFetchAndSaveModels({
+              variables: {
+                providerId,
+              },
+            });
+          }
           toast.success('Thêm cấu hình nhà cung cấp thành công');
         },
       });
@@ -117,7 +118,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({
   }, [provider, open]);
 
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
+    <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -199,7 +200,7 @@ const ModalConfigProvider: FC<ModalConfigProviderProps> = ({
           isUpdateText={!!provider}
         />
       </DialogContent>
-    </Dialog>
+    </NonModalDialog>
   );
 };
 
