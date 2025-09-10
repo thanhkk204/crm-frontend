@@ -27,6 +27,13 @@ export const optionsTaskPriority = [
     bgColor: 'bg-gray-50',
     text: 'text-gray-500',
   },
+  {
+    label: 'Gấp',
+    value: TaskPriorityEnum.URGENT,
+    color: 'orange',
+    bgColor: 'bg-orange-50',
+    text: 'text-orange-500',
+  },
 ];
 
 export const optionsTaskStatus = [

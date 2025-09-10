@@ -4,12 +4,12 @@ export const GET_REVENUE_CHART = gql`
   query DashboardChart {
     chartDaily {
       cards {
-        thisMonthRevenue
-        lastMonthRevenue
-        thisMonthKpiTarget
-        avgGrowthPct
+        todayRevenue
+        yesterdayRevenue
+        dayGrowthPct
         kpiProgress
         revenueGrowthPct
+        dayKpiTarget
       }
       columns {
         revenue

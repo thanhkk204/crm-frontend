@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unstable-default-props */
 'use client';
 
 import type { ChartPeriod } from '@/generated/graphql';
@@ -45,7 +46,7 @@ export const RevenueChartUI: React.FC<RevenueChartUIProps> = ({
     <div className="flex items-center justify-between">
       <TextWithIcon
         icon="IconTrendingUp"
-        title="Doanh thu theo tháng (năm)"
+        title="Doanh thu theo ngày"
         description="Theo dõi xu hướng tăng trưởng • Cập nhật realtime"
         classNameTitle="tracking-tight font-black text-2xl font-bold"
         rounded="lg"
