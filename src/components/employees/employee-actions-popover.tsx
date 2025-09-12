@@ -1,11 +1,5 @@
 'use client';
 
-import { Button } from '@/components/shadcn-ui/button';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/shadcn-ui/popover';
 import {
   IconBuilding,
   IconCalendar,
@@ -18,6 +12,12 @@ import {
   IconUserCheck,
 } from '@tabler/icons-react';
 import { useState } from 'react';
+import { Button } from '@/components/shadcn-ui/button';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 
 type EmployeeActionsPopoverProps = {
   employee: any;
@@ -48,7 +48,6 @@ const EmployeeActionsPopover = ({
   isUpdating = false,
 }: EmployeeActionsPopoverProps) => {
   const [open, setOpen] = useState(false);
-
   const handleAction = (action: () => void) => {
     action();
     setOpen(false);
@@ -58,7 +57,7 @@ const EmployeeActionsPopover = ({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="ghost"
+          variant="secondary"
           size="sm"
           className="h-8 w-8 p-0 hover:bg-gray-100"
         >
@@ -76,6 +75,7 @@ const EmployeeActionsPopover = ({
 
           <Button
             type="button"
+            variant="secondary"
             onClick={() => handleAction(() => onViewDetails?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -84,6 +84,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             type="button"
             onClick={() => handleAction(() => onEdit?.(employee))}
             disabled={isUpdating || isDeleting}
@@ -119,6 +120,7 @@ const EmployeeActionsPopover = ({
           </div>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onTransferPosition?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -127,6 +129,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onTransferDepartment?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -135,6 +138,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onChangeStatus?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -143,6 +147,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onUpdateOfficialDate?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -151,6 +156,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onAdjustSalary?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -169,6 +175,7 @@ const EmployeeActionsPopover = ({
           </div>
 
           <Button
+            variant="secondary"
             type="button"
             onClick={() => handleAction(() => onDelete?.(employee))}
             disabled={isDeleting || isUpdating}

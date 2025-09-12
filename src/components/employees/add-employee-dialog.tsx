@@ -1,6 +1,10 @@
 /* eslint-disable react/no-unstable-default-props */
 'use client';
 
+import { useFormik } from 'formik';
+import { useCallback, useEffect } from 'react';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { DatePickerField } from '@/components/custom-fields/date-picker-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -19,11 +23,8 @@ import {
   EmployeeStatusEnum,
   EmploymentTypeEnum,
 } from '@/generated/graphql';
-import { useFormik } from 'formik';
-import { useCallback, useEffect } from 'react';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 import TextAreaField from '../custom-fields/text-field/textarea-field';
+import SelectScrollDepartment from '../selects-scroll/select-scroll-department';
 import { Button } from '../shadcn-ui/button';
 
 type AddEmployeeDialogProps = {
@@ -108,7 +109,6 @@ const AddEmployeeDialog = ({
     { value: EmployeeStatusEnum.ON_LEAVE, label: 'Nghỉ phép' },
     { value: EmployeeStatusEnum.TERMINATED, label: 'Đã nghỉ việc' },
   ];
-
   const employmentTypeOptions = [
     { value: EmploymentTypeEnum.FULL_TIME, label: 'Toàn thời gian' },
     { value: EmploymentTypeEnum.PART_TIME, label: 'Bán thời gian' },
@@ -144,7 +144,6 @@ const AddEmployeeDialog = ({
     { value: EmployeePositionEnum.CHAIRMAN, label: 'Chủ tịch' },
     { value: EmployeePositionEnum.VICE_CHAIRMAN, label: 'Phó chủ tịch' },
   ];
-
   // Helper function to safely parse date
   const parseDate = (dateValue?: string | number): Date | null => {
     if (!dateValue) {
@@ -258,6 +257,7 @@ const AddEmployeeDialog = ({
         console.error('Form submission error:', error);
       }
     },
+    enableReinitialize: true,
   });
 
   // Reset form when dialog closes
@@ -332,8 +332,7 @@ const AddEmployeeDialog = ({
               formik={formik}
             />
 
-            <SelectField
-              options={departmentOptions}
+            <SelectScrollDepartment
               name="departmentId"
               label="Phòng ban"
               placeholder="Chọn phòng ban"

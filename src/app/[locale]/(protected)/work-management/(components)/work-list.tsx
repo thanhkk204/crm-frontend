@@ -1,4 +1,7 @@
 'use client';
+import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
@@ -23,9 +26,6 @@ import {
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useScrollTable } from '@/hooks/client/use-scroll-table';
 import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
-import { IconGrid3x3, IconPlus, IconTable } from '@tabler/icons-react';
-import { useCallback } from 'react';
-import { toast } from 'sonner';
 import KanbanSales from './kanban/kanban-sales';
 import WorkListTable from './list/work-list-table';
 
