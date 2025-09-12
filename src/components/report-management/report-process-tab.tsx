@@ -79,7 +79,7 @@ export default function ProcessReportTab() {
               width: '39%',
             },
           ].map((stage, index) => (
-            // eslint-disable-next-line react/no-array-index-key
+
             <div key={index} className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">

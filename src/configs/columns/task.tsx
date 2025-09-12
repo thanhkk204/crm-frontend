@@ -148,15 +148,18 @@ export const columnTableTask = ({
 
     {
       name: 'Tiến độ',
-      key: 'assignee222222',
-      renderCell: () => {
+      key: 'progress',
+      renderCell: ({ row: { progress = 0 } }) => {
         return (
           <div>
             <div className="flex items-center justify-between gap-5 text-gray-600">
               <span>Tiến độ</span>
-              <span>10%</span>
+              <span>
+                {progress}
+                %
+              </span>
             </div>
-            <Progress value={10} />
+            <Progress value={progress} />
           </div>
         );
       },

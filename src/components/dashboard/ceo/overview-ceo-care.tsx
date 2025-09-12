@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Paper, PaperHeading, PaperItem } from '@/components/ui/paper';
 import {

@@ -51,7 +51,7 @@ const Pagination: FC<PaginationProps> = ({
         {pagesToShow?.map((pageShow, index) => {
           const isDot = pageShow === dot;
           return (
-            // eslint-disable-next-line react/no-array-index-key
+
             <Fragment key={index}>
               {!isDot && (
                 <PaginationItem

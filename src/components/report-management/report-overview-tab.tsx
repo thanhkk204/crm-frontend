@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 /* eslint-disable react-dom/no-missing-button-type */
 /* eslint-disable react/no-nested-component-definitions */
 
