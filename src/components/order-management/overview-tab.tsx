@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 'use client';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';

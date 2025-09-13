@@ -136,7 +136,10 @@ const LeadsActionBar = ({
           </ButtonCustom>
         </div>
       </div>
-      <AutoAssignLeadsModal isOpen={isOpen} onClose={onClose} />
+      <AutoAssignLeadsModal
+        open={isOpen}
+        onClose={onClose}
+      />
     </div>
   );
 };

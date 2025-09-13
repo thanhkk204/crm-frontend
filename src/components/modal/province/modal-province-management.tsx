@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable ts/no-use-before-define */
 'use client';
 import type { Province, ProvinceCreateInput } from '@/generated/graphql';

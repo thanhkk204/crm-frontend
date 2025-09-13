@@ -1,5 +1,5 @@
 /* eslint-disable style/indent */
-/* eslint-disable react/no-array-index-key */
+
 'use client';
 
 import type { TransformedKpiData } from '@/types/kpi';

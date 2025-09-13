@@ -1,58 +1,86 @@
 'use client';
+import type { BatchAssignmentInput } from '@/generated/graphql';
+import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
-  Dialog,
   DialogBody,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/shadcn-ui/select';
+import { useExecuteBatchAssignmentMutation, useGetAllAssignmentRulesQuery } from '@/generated/graphql';
+import { useFormik } from 'formik';
 import { AlertTriangle, Info } from 'lucide-react';
-import { useState } from 'react';
+import { useId } from 'react';
+import { toast } from 'sonner';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
+import { InputField } from '../custom-fields/text-field/input-field';
+import TitleWithDescription from '../design/title-with-description';
+import SelectScrollCity from '../selects-scroll/select-scoll-city';
+import SelectScrollPriorityLead from '../selects-scroll/select-scoll-priority-lead';
+import SelectScrollSourceLead from '../selects-scroll/select-scoll-source-lead';
+import SelectScrollStatusLead from '../selects-scroll/select-scoll-status-lead';
 import { Label } from '../shadcn-ui/label';
 
 type AutoAssignLeadsModalProps = {
-  isOpen: boolean;
-  onClose: () => void;
-};
+
+} & IModalDefaultProps;
 
 const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({
-  isOpen,
+  open,
   onClose,
 }) => {
-  const [assignmentStrategy, setAssignmentStrategy] = useState('skill');
-  const [filterStatus, setFilterStatus] = useState('all');
-  const [filterPriority, setFilterPriority] = useState('all');
-  const [filterSource, setFilterSource] = useState('all');
-  const [filterRegion, setFilterRegion] = useState('all');
-  const [assignUnassignedOnly, setAssignUnassignedOnly] = useState(true);
-  const [overwriteCurrent, setOverwriteCurrent] = useState(false);
-  const [sendNotification, setSendNotification] = useState(true);
-  const [autoCreateFollowUp, setAutoCreateFollowUp] = useState(false);
+  const formId = useId();
+  const { data: dataAllAssignmentRules } = useGetAllAssignmentRulesQuery({
+    skip: !open,
+    // variables: {
+    //   isActive: true,
+    // },
+  });
 
-  // Dummy data for preview results
-  const totalLeads = 18;
-  const unassignedLeads = 0;
-  const activeSalesStaff = 6;
-  const avgLeadsPerPerson = 0;
+  const [executeBatchAssignment] = useExecuteBatchAssignmentMutation();
 
-  const handleAssign = () => {
+  const getAssignmentRules = dataAllAssignmentRules?.getAssignmentRules ?? [];
+
+  const formik = useFormik<BatchAssignmentInput>({
+    initialValues: {
+      ruleId: '',
+      filters: {
+        statuses: [],
+        region: '',
+        source: '',
+        priorities: [],
+        onlyUnassigned: false,
+      },
+      createFollowUpTasks: false,
+      dryRun: false,
+      overrideExisting: false,
+      sendNotifications: false,
+    },
+    onSubmit: (values, { resetForm }) => {
+      executeBatchAssignment({
+        variables: {
+          input: values,
+        },
+        onCompleted: () => {
+          resetForm();
+          onClose?.();
+          toast.success('Phân lead tự động thành công');
+        },
+      });
+    },
+  });
+
+  const handleClose = () => {
     // Logic for assigning leads
-    onClose();
+    onClose?.();
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between">
@@ -61,289 +89,184 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({
         </DialogHeader>
 
         <DialogBody>
-          <div className="space-y-6">
-            {/* Chiến lược phân công */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3 flex items-center">
-                <Info className="h-5 w-5 mr-2 text-blue-500" />
-                Chiến lược phân công
-              </h3>
+          <form id={formId} onSubmit={formik?.handleSubmit}>
+            <div className="space-y-6">
+              {/* Chiến lược phân công */}
+              <div>
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
+                  <Info className="h-5 w-5 mr-2 text-blue-500" />
+                  Chiến lược phân công
+                </h3>
 
-              {/* Gợi ý lựa chọn */}
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
-                <div className="flex items-start">
-                  <Info className="h-4 w-4 text-blue-500 mt-0.5 mr-2 flex-shrink-0" />
-                  <div className="text-sm text-blue-700">
-                    <p className="font-medium mb-1">Gợi ý lựa chọn:</p>
-                    <ul className="space-y-1 text-xs">
-                      <li>
-                        •
-                        <strong>Đội mới/cùng trình độ:</strong>
-                        {' '}
-                        Chọn "Phân bổ
-                        đều"
-                      </li>
-                      <li>
-                        •
-                        <strong>Có chuyên gia từng lĩnh vực:</strong>
-                        {' '}
-                        Chọn "Dựa
-                        trên kỹ năng"
-                      </li>
-                      <li>
-                        •
-                        <strong>Muốn khen thưởng người giỏi:</strong>
-                        {' '}
-                        Chọn "Dựa
-                        trên hiệu suất"
-                      </li>
-                      <li>
-                        •
-                        <strong>Cần băng khôi lượng:</strong>
-                        {' '}
-                        Chọn "Dựa trên
-                        công việc"
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
-                  <input
-                    type="radio"
-                    name="assignmentStrategy"
-                    value="even"
-                    checked={assignmentStrategy === 'even'}
-                    onChange={() => setAssignmentStrategy('even')}
-                    className="mt-1 h-4 w-4 text-blue-600"
-                  />
-                  <div className="ml-3">
-                    <div className="flex items-center">
-                      <span className="text-lg mr-2">🎯</span>
-                      <span className="font-medium">Phân bổ đều</span>
+                {/* Gợi ý lựa chọn */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+                  <div className="flex items-start">
+                    <Info className="h-4 w-4 text-blue-500 mt-0.5 mr-2 flex-shrink-0" />
+                    <div className="text-sm text-blue-700">
+                      <p className="font-medium mb-1">Gợi ý lựa chọn:</p>
+                      <ul className="space-y-1 text-xs">
+                        <li>
+                          •
+                          <strong>Đội mới/cùng trình độ:</strong>
+                          {' '}
+                          Chọn "Phân bổ
+                          đều"
+                        </li>
+                        <li>
+                          •
+                          <strong>Có chuyên gia từng lĩnh vực:</strong>
+                          {' '}
+                          Chọn "Dựa
+                          trên kỹ năng"
+                        </li>
+                        <li>
+                          •
+                          <strong>Muốn khen thưởng người giỏi:</strong>
+                          {' '}
+                          Chọn "Dựa
+                          trên hiệu suất"
+                        </li>
+                        <li>
+                          •
+                          <strong>Cần băng khôi lượng:</strong>
+                          {' '}
+                          Chọn "Dựa trên
+                          công việc"
+                        </li>
+                      </ul>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">
-                      Phân leads đều cho tất cả nhân viên sales
-                    </p>
                   </div>
-                </Label>
+                </div>
 
-                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
-                  <input
-                    type="radio"
-                    name="assignmentStrategy"
-                    value="skill"
-                    checked={assignmentStrategy === 'skill'}
-                    onChange={() => setAssignmentStrategy('skill')}
-                    className="mt-1 h-4 w-4 text-blue-600"
-                  />
-                  <div className="ml-3">
-                    <div className="flex items-center">
-                      <span className="text-lg mr-2">🎓</span>
-                      <span className="font-medium">Dựa trên kỹ năng</span>
+                <div className="space-y-3">
+                  {getAssignmentRules?.map((item) => {
+                    const id = item?.id;
+                    const isChecked = id === formik?.values?.ruleId;
+                    return (
+                      <Label
+                        key={id}
+                        htmlFor={id}
+                        className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50 gap-2"
+                      >
+                        <InputField
+                          type="radio"
+                          name={id}
+                          checked={isChecked}
+                          onChange={() => formik.setFieldValue('ruleId', id)}
+                          className="h-4 w-4 p-0 text-blue-600"
+                        />
+                        <TitleWithDescription
+                          title={item?.name}
+                          description={item?.description ?? ''}
+                          classNameTitle="text-sm"
+                        />
+                      </Label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bộ lọc leads */}
+              <div>
+                <h3 className="text-lg font-semibold mb-3">Bộ lọc leads</h3>
+
+                {/* Cảnh báo lưu ý */}
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
+                  <div className="flex items-start">
+                    <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
+                    <div className="text-sm text-yellow-700">
+                      <p className="font-medium">Lưu ý khi sử dụng bộ lọc:</p>
+                      <p className="text-xs mt-1">
+                        Chỉ những leads thỏa mãn
+                        {' '}
+                        <strong>TẤT CẢ</strong>
+                        {' '}
+                        điều kiện
+                        được chọn mới được phân công. Bỏ trống các trường không
+                        cần lọc.
+                      </p>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">
-                      Phân leads theo chuyên môn và kinh nghiệm
-                    </p>
                   </div>
-                </Label>
+                </div>
 
-                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
-                  <input
-                    type="radio"
-                    name="assignmentStrategy"
-                    value="performance"
-                    checked={assignmentStrategy === 'performance'}
-                    onChange={() => setAssignmentStrategy('performance')}
-                    className="mt-1 h-4 w-4 text-blue-600"
+                <div className="grid grid-cols-2 gap-4">
+                  <SelectScrollStatusLead
+                    name="filters.statuses"
+                    label="Trạng thái"
+                    placeholder="Chọn trạng thái"
+                    formik={formik}
+                    isMulti
                   />
-                  <div className="ml-3">
-                    <div className="flex items-center">
-                      <span className="text-lg mr-2">👑</span>
-                      <span className="font-medium">Dựa trên hiệu suất</span>
-                    </div>
-                    <p className="text-sm text-gray-500 mt-1">
-                      Ưu tiên nhân viên có tỷ lệ chuyển đổi cao
-                    </p>
-                  </div>
-                </Label>
 
-                <Label className="flex items-start p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
-                  <input
-                    type="radio"
-                    name="assignmentStrategy"
-                    value="workload"
-                    checked={assignmentStrategy === 'workload'}
-                    onChange={() => setAssignmentStrategy('workload')}
-                    className="mt-1 h-4 w-4 text-blue-600"
+                  <SelectScrollPriorityLead
+                    name="filters.priorities"
+                    label="Độ ưu tiên"
+                    placeholder="Chọn độ ưu tiên"
+                    formik={formik}
+                    isMulti
                   />
-                  <div className="ml-3">
-                    <div className="flex items-center">
-                      <span className="text-lg mr-2">📊</span>
-                      <span className="font-medium">
-                        Dựa trên khối lượng công việc
-                      </span>
+
+                  <SelectScrollSourceLead
+                    name="filters.source"
+                    label="Nguồn"
+                    placeholder="Chọn nguồn"
+                    formik={formik}
+                  />
+
+                  <SelectScrollCity
+                    name="filters.region"
+                    label="Khu vực"
+                    placeholder="Chọn khu vực"
+                    formik={formik}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-semibold mb-3">Quy tắc phân công</h3>
+
+                <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
+                  <div className="flex items-start">
+                    <div className="bg-green-100 rounded-full p-1 mr-2 mt-0.5">
+                      <span className="text-green-600 text-xs">✓</span>
                     </div>
-                    <p className="text-sm text-gray-500 mt-1">
-                      Phân leads cho nhân viên có ít công việc nhất
-                    </p>
-                  </div>
-                </Label>
-              </div>
-            </div>
-
-            {/* Bộ lọc leads */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Bộ lọc leads</h3>
-
-              {/* Cảnh báo lưu ý */}
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
-                <div className="flex items-start">
-                  <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
-                  <div className="text-sm text-yellow-700">
-                    <p className="font-medium">Lưu ý khi sử dụng bộ lọc:</p>
-                    <p className="text-xs mt-1">
-                      Chỉ những leads thỏa mãn
-                      {' '}
-                      <strong>TẤT CẢ</strong>
-                      {' '}
-                      điều kiện
-                      được chọn mới được phân công. Bỏ trống các trường không
-                      cần lọc.
-                    </p>
+                    <div className="text-sm text-green-700">
+                      <p className="font-medium">Quy tắc được khuyến nghị:</p>
+                      <p className="text-xs mt-1">
+                        Nên bật "Chỉ phân leads chưa được phân công" và "Gửi thông
+                        báo" để đảm bảo hoạt động hiệu quả.
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+                <div className="space-y-3">
+                  <CheckboxField
+                    name="filters.onlyUnassigned"
+                    label="Chỉ phân leads chưa được phân công"
+                    formik={formik}
+                  />
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Trạng thái
-                  </Label>
-                  <Select value={filterStatus} onValueChange={setFilterStatus}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Tất cả trạng thái" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tất cả trạng thái</SelectItem>
-                      <SelectItem value="new">Mới</SelectItem>
-                      <SelectItem value="contacted">Đã liên hệ</SelectItem>
-                      <SelectItem value="qualified">Đã xác thực</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+                  <CheckboxField
+                    name="overrideExisting"
+                    formik={formik}
+                    label=" Ghi đè phân công hiện tại"
+                  />
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Độ ưu tiên
-                  </Label>
-                  <Select
-                    value={filterPriority}
-                    onValueChange={setFilterPriority}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Tất cả mức độ" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tất cả mức độ</SelectItem>
-                      <SelectItem value="high">Cao</SelectItem>
-                      <SelectItem value="medium">Trung bình</SelectItem>
-                      <SelectItem value="low">Thấp</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+                  <CheckboxField
+                    name="sendNotifications"
+                    formik={formik}
+                    label="Gửi thông báo cho nhân viên được phân công"
+                  />
 
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Nguồn
-                  </Label>
-                  <Select value={filterSource} onValueChange={setFilterSource}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Tất cả nguồn" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tất cả nguồn</SelectItem>
-                      <SelectItem value="facebook">Facebook</SelectItem>
-                      <SelectItem value="website">Website</SelectItem>
-                      <SelectItem value="zalo">Zalo</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div>
-                  <Label className="block text-sm font-medium text-gray-700 mb-2">
-                    Khu vực
-                  </Label>
-                  <Select value={filterRegion} onValueChange={setFilterRegion}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Tất cả khu vực" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Tất cả khu vực</SelectItem>
-                      <SelectItem value="north">Miền Bắc</SelectItem>
-                      <SelectItem value="central">Miền Trung</SelectItem>
-                      <SelectItem value="south">Miền Nam</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-            </div>
-
-            {/* Quy tắc phân công */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Quy tắc phân công</h3>
-
-              {/* Quy tắc được khuyến nghị */}
-              <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
-                <div className="flex items-start">
-                  <div className="bg-green-100 rounded-full p-1 mr-2 mt-0.5">
-                    <span className="text-green-600 text-xs">✓</span>
-                  </div>
-                  <div className="text-sm text-green-700">
-                    <p className="font-medium">Quy tắc được khuyến nghị:</p>
-                    <p className="text-xs mt-1">
-                      Nên bật "Chỉ phân leads chưa được phân công" và "Gửi thông
-                      báo" để đảm bảo hoạt động hiệu quả.
-                    </p>
-                  </div>
+                  <CheckboxField
+                    name="createFollowUpTasks"
+                    formik={formik}
+                    label="Tự động tạo tác vụ follow-up"
+                  />
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <CheckboxField
-                  name="assignUnassignedOnly"
-                  checked={assignUnassignedOnly}
-                  onClick={() => setAssignUnassignedOnly(!assignUnassignedOnly)}
-                  label="Chỉ phân leads chưa được phân công"
-                />
-
-                <CheckboxField
-                  name="overwriteCurrent"
-                  checked={overwriteCurrent}
-                  onClick={() => setOverwriteCurrent(!overwriteCurrent)}
-                  label=" Ghi đè phân công hiện tại"
-                />
-
-                <CheckboxField
-                  name="sendNotification"
-                  checked={sendNotification}
-                  onClick={() => setSendNotification(!sendNotification)}
-                  label="Gửi thông báo cho nhân viên được phân công"
-                />
-
-                <CheckboxField
-                  name="autoCreateFollowUp"
-                  checked={autoCreateFollowUp}
-                  onClick={() => setAutoCreateFollowUp(!autoCreateFollowUp)}
-                  label="Tự động tạo tác vụ follow-up"
-                />
-              </div>
-            </div>
-
-            {/* Xem trước kết quả */}
-            <div>
+              {/* <div>
               <h3 className="text-lg font-semibold mb-3">Xem trước kết quả</h3>
               <ul className="space-y-2 text-sm">
                 <li className="flex justify-between">
@@ -380,7 +303,6 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({
                 </li>
               </ul>
 
-              {/* Cảnh báo không có leads */}
               {unassignedLeads === 0 && (
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mt-4">
                   <div className="flex items-center">
@@ -391,24 +313,25 @@ const AutoAssignLeadsModal: FC<AutoAssignLeadsModalProps> = ({
                   </div>
                 </div>
               )}
+            </div> */}
             </div>
-          </div>
+          </form>
+
         </DialogBody>
         <DialogFooter className="flex justify-end space-x-3 pt-4">
-          <Button type="button" variant="outline" onClick={onClose}>
+          <Button type="button" variant="outline" onClick={handleClose}>
             Hủy
           </Button>
           <Button
-            type="button"
-            onClick={handleAssign}
-            disabled={unassignedLeads === 0}
+            type="submit"
+            form={formId}
             className="bg-purple-600 hover:bg-purple-700"
           >
             Thực hiện phân công
           </Button>
         </DialogFooter>
       </DialogContent>
-    </Dialog>
+    </NonModalDialog>
   );
 };
 

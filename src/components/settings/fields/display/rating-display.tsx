@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable react/no-array-index-key */
+
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import type { FieldRatingValue } from '@/types/record-fields/FieldMetadata';
 import { IconStar } from '@/components/icons';

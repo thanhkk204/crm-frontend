@@ -39,7 +39,7 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({
         <div className="flex items-center gap-2 text-d6d6d6">
           {newImages?.map((image, idx) => {
             return (
-              // eslint-disable-next-line react/no-array-index-key
+
               <Fragment key={`${image}-${idx}`}>
                 {idx > 0 && <div>→</div>}
                 <Image src={image} alt="image" width={24} height={24} />

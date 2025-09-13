@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 import { Paper, PaperHeading, PaperIconWapper } from '@/components/ui/paper';
 import { imagePath } from '@/configs/image-path';
 import { numberMoneyVND } from '@/utils/functions';

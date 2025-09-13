@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable react/no-array-index-key */
+
 import type { ISetPage } from '@/types/dashboard';
 import type { FC } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';

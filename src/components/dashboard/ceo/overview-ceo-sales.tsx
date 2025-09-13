@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 import { Paper, PaperHeading } from '@/components/ui/paper';
 import { dataFakeDashboardProgress } from '@/configs/fake-data';
 import { numberMoneyVND } from '@/utils/functions';
