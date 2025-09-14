@@ -1,9 +1,9 @@
-import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { GenerateDepthOneRecordGqlFields } from './generateDepthOneRecordGqlFields';
+import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import { generateDepthOneRecordGqlFields } from './generateDepthOneRecordGqlFields';
 
-type ComputeDepthOneRecordGqlFieldsFromRecordArgs =
-  GenerateDepthOneRecordGqlFields & {
+type ComputeDepthOneRecordGqlFieldsFromRecordArgs
+  = GenerateDepthOneRecordGqlFields & {
     record: Partial<ObjectRecord>;
   };
 

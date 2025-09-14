@@ -1,10 +1,10 @@
 'use client';
-import type { Favorite } from '@/types/favorites';
 import type { FC, PropsWithChildren } from 'react';
+import type { Favorite } from '@/types/favorites';
+import { createContext, use, useMemo } from 'react';
 import { findAllFavoritesOperationSignatureFactory } from '@/helpers/operation-signatures/find-all-favorites-operation-signature-factory';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import { createContext, use, useMemo } from 'react';
 import { useAuth } from './auth-provider';
 import { useObjectItemsProvider } from './object-items-provider';
 

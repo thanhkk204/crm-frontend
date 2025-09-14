@@ -1,4 +1,12 @@
 'use client';
+import { IconMail, IconTarget } from '@tabler/icons-react';
+import {
+  AlertTriangle,
+  BarChart3,
+  DollarSign,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
@@ -13,14 +21,6 @@ import {
   aiActions,
   statsCards,
 } from '@/configs/fake-data/customers-analytics-data';
-import { IconMail, IconTarget } from '@tabler/icons-react';
-import {
-  AlertTriangle,
-  BarChart3,
-  DollarSign,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
 
 // Icon mapping for dynamic rendering
 const iconMap = {

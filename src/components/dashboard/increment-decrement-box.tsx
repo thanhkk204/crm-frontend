@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from 'react';
-import { cn } from '@/utils/cn';
 import { ArrowUp } from 'lucide-react';
+import { cn } from '@/utils/cn';
 import Tooltip from '../ui/tooltip';
 
 export type IncrementDecrementBoxProps = {

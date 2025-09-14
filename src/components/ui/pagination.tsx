@@ -1,8 +1,8 @@
 'use client';
 import type { FC } from 'react';
-import { usePagination } from '@/hooks/client/use-pagination';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Fragment } from 'react';
+import { usePagination } from '@/hooks/client/use-pagination';
 import {
   PaginationContent,
   PaginationEllipsis,

@@ -1,7 +1,7 @@
 'use client';
 import type { IUseMediaFallback, IUseMediaFallbackReturn } from '@/types/hooks';
-import { joinImageApi } from '@/utils/functions';
 import { useCallback, useMemo, useState } from 'react';
+import { joinImageApi } from '@/utils/functions';
 
 export const useMediaFallback = ({
   isLocal,

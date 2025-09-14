@@ -1,5 +1,5 @@
-import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type { FC } from 'react';
+import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import { FieldMetadataType } from '@/generated/graphql';
 import { isFieldAddress } from '@/utils/fields/guards/is-field-address';
 import { isFieldBoolean } from '@/utils/fields/guards/is-field-boolean';
@@ -28,8 +28,8 @@ export type SettingsDataModelFieldSettingsFormCardProps = {
   fieldMetadataItem?: Pick<
     FieldMetadataItem,
     'icon' | 'label' | 'type' | 'isCustom' | 'settings'
-  > &
-  Partial<Omit<FieldMetadataItem, 'icon' | 'label' | 'type'>>;
+  >
+  & Partial<Omit<FieldMetadataItem, 'icon' | 'label' | 'type'>>;
 
   objectMetadataItem?: ObjectMetadataItem;
   onFormChange?: (values: any) => void;

@@ -1,5 +1,6 @@
-import type { ColorStyleType } from '@/types/color-style';
 import type { FC } from 'react';
+import type { ColorStyleType } from '@/types/color-style';
+import { useState } from 'react';
 import {
   Popover,
   PopoverContent,
@@ -8,7 +9,6 @@ import {
 import { cn } from '@/utils/cn';
 import { hexToRgba } from '@/utils/color';
 import { formatDate } from '@/utils/kpi-data-transformers';
-import { useState } from 'react';
 
 function isHexColor(color?: string): boolean {
   return !!color && color.startsWith('#') && (color.length === 7 || color.length === 4);

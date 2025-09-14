@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   analysisMetrics,
   categoryAnalysis,
@@ -5,7 +6,6 @@ import {
   remarketingData,
   statusDistribution,
 } from '@/configs/fake-data/customers-metrics-data';
-import { useMemo } from 'react';
 
 export const useCustomerAnalytics = () => {
   const metrics = useMemo(() => analysisMetrics, []);

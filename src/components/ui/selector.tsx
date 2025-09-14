@@ -65,8 +65,8 @@ export const SelectorWrapperIcon: FC<ISelectorDefaultProps> = ({
 
 export type ISelectorTitleProps = {
   as?: keyof JSX.IntrinsicElements;
-} & PropsWithChildren &
-Pick<HTMLProps<HTMLElement>, 'className' | 'id' | 'style'>;
+} & PropsWithChildren
+& Pick<HTMLProps<HTMLElement>, 'className' | 'id' | 'style'>;
 
 export const SelectorTitle: FC<ISelectorTitleProps> = ({
   children,

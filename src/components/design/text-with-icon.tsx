@@ -10,8 +10,8 @@ import TextTitle from './text-title';
 type TextWithIconProps = Pick<
   IconWapperProps,
   'color' | 'icon' | 'rounded' | 'iconProps'
-> &
-Pick<TitleWithDescriptionProps, 'title' | 'description' | 'headingLevel'> & {
+>
+& Pick<TitleWithDescriptionProps, 'title' | 'description' | 'headingLevel'> & {
   childrenWrapper?: ReactNode;
   classNameIcon?: IconWapperProps['className'];
   classNameTitle?: TextTitleProps['className'];

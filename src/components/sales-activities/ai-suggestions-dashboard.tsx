@@ -1,5 +1,7 @@
 'use client';
 
+import React, { useState } from 'react';
+import { LuRefreshCw } from 'react-icons/lu';
 import {
   CustomersIcon,
   IconIllustrationCalendarEvent,
@@ -11,8 +13,6 @@ import { TabItem, Tabs } from '@/components/ui/tabs';
 import { optionsAiSuggestions, optionsAiSuggestionType } from '@/configs/options/lead';
 import { AiSuggestionTypeEnum, useAiSuggestionsQuery } from '@/generated/graphql';
 import { useScrollTable } from '@/hooks/client/use-scroll-table';
-import React, { useState } from 'react';
-import { LuRefreshCw } from 'react-icons/lu';
 import EmtyCard from '../core-ui/emty-card';
 import { SelectField } from '../custom-fields/select-field';
 import { ScrollArea } from '../shadcn-ui/scroll-area';

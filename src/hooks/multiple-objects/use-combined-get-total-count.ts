@@ -3,8 +3,8 @@ import type {
   ObjectMetadataItem,
   RecordGqlOperationSignature,
 } from '@/types/graphql';
-import { EMPTY_QUERY } from '@/constants/empty-query';
 import { useQuery } from '@apollo/client';
+import { EMPTY_QUERY } from '@/constants/empty-query';
 import { useGenerateCombinedFindManyRecordsQuery } from './use-generate-combined-find-many-records-query';
 
 export const useCombinedGetTotalCount = ({

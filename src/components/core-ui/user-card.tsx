@@ -12,8 +12,8 @@ type UserCardProps = {
   limit?: number;
   classNameIcon?: string;
   textIcon?: ReactNode;
-} & TitleWithDescriptionProps &
-Pick<IconWapperProps, 'rounded' | 'color'>;
+} & TitleWithDescriptionProps
+& Pick<IconWapperProps, 'rounded' | 'color'>;
 
 const UserCard: FC<UserCardProps> = ({
   classNameWrapper,

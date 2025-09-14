@@ -5,6 +5,15 @@
 import type { IModalDefaultProps } from '@/types/default';
 
 import type { IOptionSelect } from '@/types/fields';
+import { useMutation } from '@apollo/client';
+import { DialogTitle } from '@radix-ui/react-dialog';
+import { useFormik } from 'formik';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { IoMdTrash } from 'react-icons/io';
+import { toast } from 'sonner';
+import { v4 as uuidv4 } from 'uuid';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -31,15 +40,6 @@ import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { cn } from '@/utils/cn';
-import { useMutation } from '@apollo/client';
-import { DialogTitle } from '@radix-ui/react-dialog';
-import { useFormik } from 'formik';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { IoMdTrash } from 'react-icons/io';
-import { toast } from 'sonner';
-import { v4 as uuidv4 } from 'uuid';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalCustomerProps = {
   onSuccess?: () => void;

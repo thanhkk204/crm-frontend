@@ -1,14 +1,5 @@
 'use client';
 
-import { Button } from '@/components/shadcn-ui/button';
-import { Card, CardContent } from '@/components/shadcn-ui/card';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/shadcn-ui/select';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -21,6 +12,15 @@ import {
   Target,
   Users,
 } from 'lucide-react';
+import { Button } from '@/components/shadcn-ui/button';
+import { Card, CardContent } from '@/components/shadcn-ui/card';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/shadcn-ui/select';
 
 export default function ComparisonReportTab() {
   return (

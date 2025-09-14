@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from 'react';
-import { numberMoneyVND } from '@/utils/functions';
 import { User } from 'lucide-react';
+import { numberMoneyVND } from '@/utils/functions';
 import { PaperIconWapper, PaperItem } from '../ui/paper';
 import TrendingBox from './trending-box';
 

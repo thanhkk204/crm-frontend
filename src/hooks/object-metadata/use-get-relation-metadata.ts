@@ -1,8 +1,8 @@
 'use client';
 import type { FieldMetadataItem } from '@/types/graphql';
+import { useCallback } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { FieldMetadataType } from '@/generated/graphql';
-import { useCallback } from 'react';
 
 export const useGetRelationMetadata = () => {
   const { handleFindObjItems } = useObjectItemsProvider();

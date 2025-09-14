@@ -1,11 +1,11 @@
 'use client';
 import type { FeatureFlagKey } from '@/generated/graphql';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useAuth } from '@/contexts/auth-provider';
 import { useUpdateLabPublicFeatureFlagMutation } from '@/generated/graphql';
 import { useGetClientConfigQuery } from '@/hooks/client/use-get-client-config-query';
 import { isDefined } from '@/utils/isDefined';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
 
 export const useLabPublicFeatureFlags = () => {
   const router = useRouter();

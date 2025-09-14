@@ -1,11 +1,11 @@
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FieldMultiSelectValue } from '@/types/record-fields/FieldMetadata';
+import { isNonEmptyArray } from '@apollo/client/utilities';
+import { isNonEmptyString } from '@sniptt/guards';
 import { FieldMetadataType } from '@/generated/graphql';
 import { isDefined } from '@/utils/isDefined';
 import { stripSimpleQuotesFromString } from '@/utils/string/stripSimpleQuotesFromString';
 import { multiSelectFieldDefaultValueSchema } from '@/validations/multi-select-field-default-value-schema';
-import { isNonEmptyArray } from '@apollo/client/utilities';
-import { isNonEmptyString } from '@sniptt/guards';
 
 export const getMultiSelectFieldPreviewValue = ({
   fieldMetadataItem,

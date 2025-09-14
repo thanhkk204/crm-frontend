@@ -1,5 +1,9 @@
 'use client';
 
+import { IconArchive } from '@tabler/icons-react';
+import { useFormik } from 'formik';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect, useMemo } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SettingsDataModelFieldSettingsFormCard from '@/components/settings/objects/settings-data-model-field-settings-form-card';
@@ -13,10 +17,6 @@ import { isLabelIdentifierField } from '@/helpers/object-metadata/is-label-ident
 import { useUpdateOneFieldMetadataItem } from '@/hooks/object-metadata/use-update-one-field-metadata-item';
 import { getObjectDefaultValue } from '@/utils/fields/get-default-value';
 import { formatReplaceKey } from '@/utils/join-url';
-import { IconArchive } from '@tabler/icons-react';
-import { useFormik } from 'formik';
-import { useParams, useRouter } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
 
 const FieldObject = () => {
   const router = useRouter();

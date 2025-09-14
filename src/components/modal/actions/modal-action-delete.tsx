@@ -1,6 +1,6 @@
 'use client';
-import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
+import type { IModalDefaultProps } from '@/types/default';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
 import {

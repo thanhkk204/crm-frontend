@@ -1,18 +1,18 @@
 'use client';
-import type { FieldWapperOmit, IFormDefault } from '@/types/fields';
 import type { ComponentProps, ReactNode } from 'react';
-import { Input } from '@/components/shadcn-ui/input';
-import { cn } from '@/utils/cn';
+import type { FieldWapperOmit, IFormDefault } from '@/types/fields';
 import { get } from 'lodash-es';
 import { useMemo } from 'react';
+import { Input } from '@/components/shadcn-ui/input';
+import { cn } from '@/utils/cn';
 import WapperField from '../wapper-field';
 
 export type InputFieldProps = {
   startContent?: ReactNode;
   endContent?: ReactNode;
-} & IFormDefault<any> &
-ComponentProps<'input'> &
-FieldWapperOmit;
+} & IFormDefault<any>
+& ComponentProps<'input'>
+& FieldWapperOmit;
 
 const InputField = ({
   ref,

@@ -6,12 +6,12 @@ import type {
   ITableColumnFields,
   ITableColumnSlice,
 } from '@/types/columns';
+import { get } from 'lodash-es';
 import FieldDisplay from '@/components/settings/fields/display/field-display';
 import { isLabelIdentifierField } from '@/helpers/object-metadata/is-label-identifier-field';
 import { sliceString } from '@/utils/clients/functions';
 import { cn } from '@/utils/cn';
 import { numberMoneyVND } from '@/utils/functions';
-import { get } from 'lodash-es';
 
 export const hiddenColumns = <T,>({
   hidden,

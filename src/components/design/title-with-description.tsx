@@ -9,8 +9,8 @@ export type TitleWithDescriptionProps = {
   description?: string;
   classNameHeader?: string;
   classNameTitle?: string;
-} & HTMLAttributes<HTMLElement> &
-Pick<TextTitleProps, 'headingLevel'>;
+} & HTMLAttributes<HTMLElement>
+& Pick<TextTitleProps, 'headingLevel'>;
 
 const TitleWithDescription = ({
   title,

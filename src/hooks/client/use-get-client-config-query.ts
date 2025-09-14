@@ -1,3 +1,4 @@
+import type { Telemetry } from 'next/dist/telemetry/storage';
 import type {
   ApiConfig,
   AuthProviders,
@@ -8,7 +9,6 @@ import type {
   Sentry,
   Support,
 } from '@/generated/graphql';
-import type { Telemetry } from 'next/dist/telemetry/storage';
 import { use } from 'react';
 
 export type ClientConfig = {

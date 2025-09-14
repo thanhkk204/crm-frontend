@@ -1,11 +1,11 @@
 'use client';
-import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import type { FC, HTMLAttributes, PropsWithChildren, ReactNode } from 'react';
 import type { BadgeProps } from '../shadcn-ui/badge';
 import type { ButtonProps } from '../shadcn-ui/button';
 import type { IconMappingProps } from './icon-mapping';
-import { cn } from '@/utils/cn';
+import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
 import { Icon123, IconChevronLeft, IconX } from '@tabler/icons-react';
+import { cn } from '@/utils/cn';
 import { Badge } from '../shadcn-ui/badge';
 import { Button } from '../shadcn-ui/button';
 import HoverItem from './hover-item';
@@ -42,8 +42,8 @@ type FilterDropdownMenuItemProps = {
   isChevron?: boolean;
   iconChevron?: IconMappingProps['icon'];
   endContent?: ReactNode;
-} & ElementDefaultProps &
-Pick<IconMappingProps, 'icon'>;
+} & ElementDefaultProps
+& Pick<IconMappingProps, 'icon'>;
 
 export const FilterDropdownMenuItem = ({
   icon,

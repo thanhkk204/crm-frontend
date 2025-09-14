@@ -1,9 +1,9 @@
+import type { FieldMetadataItem } from './field-metadata-item';
+import type { IndexMetadataItem } from './index-metadata-item';
 import type {
   Object as GeneratedObject,
   ObjectMetadataItemsQuery,
 } from '@/generated-metadata/graphql';
-import type { FieldMetadataItem } from './field-metadata-item';
-import type { IndexMetadataItem } from './index-metadata-item';
 
 export type ObjectMetadataItem = Omit<
   GeneratedObject,
@@ -21,5 +21,5 @@ export type ObjectMetadataItem = Omit<
   indexMetadatas: IndexMetadataItem[];
 };
 
-export type ObjectMetadataItemsQueryList =
-  ObjectMetadataItemsQuery['objects']['edges'];
+export type ObjectMetadataItemsQueryList
+  = ObjectMetadataItemsQuery['objects']['edges'];

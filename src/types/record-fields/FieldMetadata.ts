@@ -2,8 +2,8 @@ import type { RelationType } from '@/generated/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import type { ZodHelperLiteral } from '@/types/record-fields/ZodHelperLiteral';
-import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';
 import * as z from 'zod';
+import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';
 
 export const GRAY_SCALE = {
   gray100: '#000000',
@@ -81,8 +81,8 @@ export enum FieldDateDisplayFormat {
   CUSTOM = 'CUSTOM',
 }
 
-export type FieldDateMetadataSettings =
-  | {
+export type FieldDateMetadataSettings
+  = | {
     displayFormat?: FieldDateDisplayFormat.CUSTOM;
     customUnicodeDateFormat: string;
   }
@@ -212,29 +212,29 @@ export type FieldTsVectorMetadata = BaseFieldMetadata & {
   settings?: null;
 };
 
-export type FieldMetadata =
-  | FieldBooleanMetadata
-  | FieldCurrencyMetadata
-  | FieldDateTimeMetadata
-  | FieldDateMetadata
-  | FieldEmailMetadata
-  | FieldFullNameMetadata
-  | FieldLinkMetadata
-  | FieldNumberMetadata
-  | FieldPhoneMetadata
-  | FieldRatingMetadata
-  | FieldRelationMetadata
-  | FieldRichTextMetadata
-  | FieldSelectMetadata
-  | FieldMultiSelectMetadata
-  | FieldTextMetadata
-  | FieldUuidMetadata
-  | FieldAddressMetadata
-  | FieldActorMetadata
-  | FieldArrayMetadata
-  | FieldTsVectorMetadata
-  | FieldRichTextV2Metadata
-  | FieldRichTextMetadata;
+export type FieldMetadata
+  = | FieldBooleanMetadata
+    | FieldCurrencyMetadata
+    | FieldDateTimeMetadata
+    | FieldDateMetadata
+    | FieldEmailMetadata
+    | FieldFullNameMetadata
+    | FieldLinkMetadata
+    | FieldNumberMetadata
+    | FieldPhoneMetadata
+    | FieldRatingMetadata
+    | FieldRelationMetadata
+    | FieldRichTextMetadata
+    | FieldSelectMetadata
+    | FieldMultiSelectMetadata
+    | FieldTextMetadata
+    | FieldUuidMetadata
+    | FieldAddressMetadata
+    | FieldActorMetadata
+    | FieldArrayMetadata
+    | FieldTsVectorMetadata
+    | FieldRichTextV2Metadata
+    | FieldRichTextMetadata;
 
 export type FieldTextValue = string;
 export type FieldUUidValue = string; // TODO: can we replace with a template literal type, or maybe overkill ?

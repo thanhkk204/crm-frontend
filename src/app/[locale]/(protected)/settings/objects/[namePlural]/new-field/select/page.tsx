@@ -1,14 +1,14 @@
 'use client';
 
 import type { FieldType } from '@/types/fields/fields-config';
+import { useParams, useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { FcGrid, FcSearch } from 'react-icons/fc';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Input } from '@/components/shadcn-ui/input';
 import { routerPath } from '@/configs/router-path';
 import { EXCLUDED_TYPES, FIELD_TYPES } from '@/types/fields/fields-type';
-import { useParams, useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { FcGrid, FcSearch } from 'react-icons/fc';
 
 export default function SelectFieldTypePage() {
   const [searchTerm, setSearchTerm] = useState('');

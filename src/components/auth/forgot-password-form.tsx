@@ -1,13 +1,13 @@
 'use client';
 
 import type { ForgotPasswordFormValues } from '@/types/auth/auth';
+import { useFormik } from 'formik';
+import React from 'react';
 import { INPUT_FIELD_CLASS } from '@/components/auth/auth';
 import { LoginButton } from '@/components/button-actions/button-login';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import LinkLanguage from '@/components/ui/link-language';
 import { routerPath } from '@/configs/router-path';
-import { useFormik } from 'formik';
-import React from 'react';
 
 export const ForgotPasswordForm = () => {
   const handleForgotPassword = async (values: ForgotPasswordFormValues) => {

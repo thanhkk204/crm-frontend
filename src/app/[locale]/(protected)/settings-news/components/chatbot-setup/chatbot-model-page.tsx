@@ -1,5 +1,7 @@
 'use client';
 import type { AiModel } from '@/generated/graphql';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import CardPlaceholderEmpty from '@/components/core-ui/card-placeholder-empty';
 import CardUI from '@/components/core-ui/card-ui';
@@ -16,8 +18,6 @@ import {
   useGetAiModelsQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useCallback } from 'react';
-import { toast } from 'sonner';
 
 const ChatbotModelPage = () => {
   const { data, refetch, loading } = useGetAiModelsQuery();

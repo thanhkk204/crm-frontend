@@ -1,4 +1,7 @@
 'use client';
+import { IconPlus, IconUserPin } from '@tabler/icons-react';
+import { useRouter } from 'next/navigation';
+import React, { useCallback, useState } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import SelectScrollRoles from '@/components/selects-scroll/select-scroll-roles';
 import SelectorDefaultBox from '@/components/settings/default/selector-default-box';
@@ -12,9 +15,6 @@ import {
   useUpdateWorkspaceMutation,
 } from '@/generated/graphql';
 import { formatReplaceKey } from '@/utils/join-url';
-import { IconPlus, IconUserPin } from '@tabler/icons-react';
-import { useRouter } from 'next/navigation';
-import React, { useCallback, useState } from 'react';
 
 const RolesPage = () => {
   const router = useRouter();

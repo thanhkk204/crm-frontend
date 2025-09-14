@@ -1,9 +1,9 @@
 'use client';
 import type { IOptionSelect } from '@/types/fields';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { useFindOneRecord } from '@/hooks/object-record/use-find-one-record';
 import { CoreObjectNameSingular } from '@/types/graphql';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export type UseCompaniesSelectSearchOptions = {
   pageSize?: number; // default 100 for subsequent pages

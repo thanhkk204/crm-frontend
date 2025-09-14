@@ -4,6 +4,21 @@
 'use client';
 
 import type { KpiHistoryItem, TransformedKpiData } from '@/types/kpi';
+import {
+  Calendar,
+  Clock,
+  Edit3,
+  FileText,
+  History,
+  RefreshCw,
+  Settings,
+  Target,
+  Trash2,
+  TrendingUp,
+  User,
+} from 'lucide-react';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
@@ -24,21 +39,6 @@ import {
   getKpiStatusLabel,
   getKpiTypeLabel,
 } from '@/utils/kpi-enum-mappings';
-import {
-  Calendar,
-  Clock,
-  Edit3,
-  FileText,
-  History,
-  RefreshCw,
-  Settings,
-  Target,
-  Trash2,
-  TrendingUp,
-  User,
-} from 'lucide-react';
-import { useCallback } from 'react';
-import { toast } from 'sonner';
 
 type KpiDetailDialogProps = {
   open: boolean;

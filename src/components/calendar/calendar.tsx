@@ -1,10 +1,8 @@
 'use client';
 
-import type { CalendarEvent, CalendarEventEdge } from '@/generated/graphql';
 import type { EventInput } from '@fullcalendar/core';
 import type { Dispatch, SetStateAction } from 'react';
-import { useCreateCalendarEventMutation } from '@/generated/graphql';
-import { useInitModal } from '@/hooks/client/use-init-modal';
+import type { CalendarEvent, CalendarEventEdge } from '@/generated/graphql';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
@@ -12,6 +10,8 @@ import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import { IconTable } from '@tabler/icons-react';
 import { useEffect, useMemo, useRef } from 'react';
+import { useCreateCalendarEventMutation } from '@/generated/graphql';
+import { useInitModal } from '@/hooks/client/use-init-modal';
 import TitleWithDescription from '../design/title-with-description';
 import CalendarHeaderFullCalendar from './calendar-header';
 import EventModalFullCalendar from './event-modal';

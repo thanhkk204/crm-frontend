@@ -2,10 +2,10 @@
 
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import type { FieldRatingValue } from '@/types/record-fields/FieldMetadata';
+import { useState } from 'react';
 import { IconStar } from '@/components/icons';
 import { RATING_VALUES } from '@/types/record-fields/FieldMetadata';
 import { cn } from '@/utils/cn';
-import { useState } from 'react';
 
 type RatingInputProps = {
   onChange?: (newValue: FieldRatingValue) => void;

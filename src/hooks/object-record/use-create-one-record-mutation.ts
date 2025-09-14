@@ -1,5 +1,6 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
+import gql from 'graphql-tag';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
 import { capitalize } from '@/utils/capitalize';
@@ -7,7 +8,6 @@ import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordG
 import { getCreateOneRecordMutationResponseField } from '@/utils/get-create-one-record-mutation-response-field';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
-import gql from 'graphql-tag';
 import { useObjectPermissions } from './use-object-permissions';
 
 export const useCreateOneRecordMutation = ({

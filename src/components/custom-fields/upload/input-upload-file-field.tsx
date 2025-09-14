@@ -1,21 +1,21 @@
 'use client';
+import type { ChangeEventHandler, FC } from 'react';
+import type { ImageUploadFieldProps } from '../image-upload-field';
+import type { InputFieldProps } from '../text-field/input-field';
 import type {
   TChangeFile,
   TCheckFileErrorType,
   TFileListProps,
 } from '@/types/fields';
-import type { ChangeEventHandler, FC } from 'react';
-import type { ImageUploadFieldProps } from '../image-upload-field';
-import type { InputFieldProps } from '../text-field/input-field';
+import { useCallback, useMemo, useRef } from 'react';
 import { useUploadField } from '@/hooks/client/use-upload-field';
 import { renderFileCheckFileError } from '@/utils/clients/validate-file';
-import { useCallback, useMemo, useRef } from 'react';
 import { InputField } from '../text-field/input-field';
 
 type InputUploadFileFieldProps = {
   nameFile?: string;
-} & Omit<InputFieldProps, 'formik'> &
-Pick<
+} & Omit<InputFieldProps, 'formik'>
+& Pick<
   ImageUploadFieldProps,
     'unitSize' | 'valueSize' | 'changeFile' | 'handleAfterRemove' | 'disabled'
 >;

@@ -1,8 +1,14 @@
 /* eslint-disable react-hooks-extra/no-direct-set-state-in-use-effect */
 'use client';
+import type { FC } from 'react';
 import type { CreateRoleInput, ObjectPermission, Role } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import type { FC } from 'react';
+import { Icon123 } from '@tabler/icons-react';
+import { useFormik } from 'formik';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
@@ -22,12 +28,6 @@ import IconMapping from '@/components/ui/icon-mapping';
 import { useCreateOneRoleMutation, useUpdateOneRoleMutation, useUpsertObjectPermissionsMutation } from '@/generated/graphql';
 import { isWorkflowRelatedObjectMetadata } from '@/hooks/object-metadata/is-workflow-related-object-metadata';
 import { useFilteredObjectMetadataItems } from '@/hooks/object-metadata/use-filtered-object-metadata-items';
-import { Icon123 } from '@tabler/icons-react';
-import { useFormik } from 'formik';
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
-import { toast } from 'sonner';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalRoleProps = {
   role?: Role;

@@ -1,9 +1,9 @@
 // Auth page types
-export type AuthType =
-  | 'signin'
-  | 'signup'
-  | 'forgot-password'
-  | 'reset-password';
+export type AuthType
+  = | 'signin'
+    | 'signup'
+    | 'forgot-password'
+    | 'reset-password';
 
 // Form value types
 export type SignInFormValues = {
@@ -29,8 +29,8 @@ export type ResetPasswordFormValues = {
   confirmPassword: string;
 };
 
-export type FormValues =
-  | SignInFormValues
-  | ForgotPasswordFormValues
-  | SignUpFormValues
-  | ResetPasswordFormValues;
+export type FormValues
+  = | SignInFormValues
+    | ForgotPasswordFormValues
+    | SignUpFormValues
+    | ResetPasswordFormValues;

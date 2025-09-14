@@ -1,4 +1,7 @@
 'use client';
+import { useCallback, useState } from 'react';
+import { PiUpload } from 'react-icons/pi';
+import { RiUserAddLine } from 'react-icons/ri';
 import ButtonActionFilter from '@/components/button-actions/button-action-filter';
 import ButtonActionShowHideColumns from '@/components/button-actions/button-action-show-hide-columns';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
@@ -12,9 +15,6 @@ import { Paper } from '@/components/ui/paper';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { columnTableCustomers } from '@/configs/columns/customers';
 import { dataFakeCustomer } from '@/configs/fake-data';
-import { useCallback, useState } from 'react';
-import { PiUpload } from 'react-icons/pi';
-import { RiUserAddLine } from 'react-icons/ri';
 
 const tabsList = [
   { active: 'data', title: 'DATA KHÁCH HÀNG MỚI' },

@@ -3,6 +3,8 @@
 
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlNode } from '@/types/graphql/record/RecordGqlNode';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/shadcn-ui/button';
 import { PropertyBox } from '@/components/ui/property-box/PropertyBox';
 import { PropertyBoxSkeletonLoader } from '@/components/ui/property-box/PropertyBoxSkeletonLoader';
@@ -22,8 +24,6 @@ import {
   renderTextField,
 } from '@/components/ui/record-display/field-renderers';
 import { getDisplayValue } from '@/utils/displayValueHelpers';
-import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 
 type FieldsCardProps = {
   objectMetadataItem: ObjectMetadataItem;

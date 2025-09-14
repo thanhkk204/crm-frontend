@@ -1,10 +1,10 @@
 'use client';
 import type { LeadFilterInput } from '@/generated/graphql';
 import type { IHandleFilter } from '@/types/hooks/use-scroll-table';
+import { IconLayoutKanban, IconTable } from '@tabler/icons-react';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
 import { emailSchema } from '@/utils/fields/guards/is-field-emails-value';
-import { IconLayoutKanban, IconTable } from '@tabler/icons-react';
 import ButtonCustom from '../core-ui/button-custom';
 import { InputFilter } from '../custom-fields/text-field/input-filter';
 import SelectScrollCity from '../selects-scroll/select-scoll-city';

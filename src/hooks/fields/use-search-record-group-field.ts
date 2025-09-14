@@ -1,6 +1,6 @@
 import type { IUseSearchRecordGroupFieldPayload } from '@/types/hooks';
-import { FieldMetadataType } from '@/generated/graphql';
 import { useMemo } from 'react';
+import { FieldMetadataType } from '@/generated/graphql';
 
 export const useSearchRecordGroupField = ({
   input,

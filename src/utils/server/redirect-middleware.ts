@@ -1,8 +1,8 @@
 import type { IRedirectUrl } from '@/types/default';
 import type { IPayloadDefaultRequest } from '@/types/middleware';
+import { NextResponse } from 'next/server';
 import { routerPath } from '@/configs/router-path';
 import { removeTokenMiddleware } from '@/helpers/middleware';
-import { NextResponse } from 'next/server';
 import { AppConfig } from '../app-config';
 import { joinPathParent } from '../join-url';
 

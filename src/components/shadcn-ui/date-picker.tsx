@@ -1,5 +1,7 @@
 'use client';
 
+import { format } from 'date-fns';
+import { CalendarIcon } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Calendar } from '@/components/shadcn-ui/calendar';
 import {
@@ -8,8 +10,6 @@ import {
   PopoverTrigger,
 } from '@/components/shadcn-ui/popover';
 import { cn } from '@/utils/cn';
-import { format } from 'date-fns';
-import { CalendarIcon } from 'lucide-react';
 
 type DatePickerProps = {
   value?: Date;

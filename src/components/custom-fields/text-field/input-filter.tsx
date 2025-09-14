@@ -1,11 +1,11 @@
 'use client';
 import type { ChangeEvent } from 'react';
 import type { InputFieldProps } from './input-field';
-import { useInputDebounced } from '@/hooks/client/use-input-debounced';
-import { cn } from '@/utils/cn';
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
+import { useInputDebounced } from '@/hooks/client/use-input-debounced';
+import { cn } from '@/utils/cn';
 import { InputField } from './input-field';
 
 type InputFilterProps = {

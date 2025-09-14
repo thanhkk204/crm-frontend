@@ -1,5 +1,8 @@
 'use client';
 
+import { Check, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Command,
@@ -9,15 +12,12 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/shadcn-ui/command';
-
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/shadcn-ui/popover';
 import { cn } from '@/utils/cn';
-import { Check, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
 
 type Option = {
   value: string;

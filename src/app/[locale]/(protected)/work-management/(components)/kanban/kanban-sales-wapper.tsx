@@ -1,9 +1,9 @@
 import type { FC, PropsWithChildren } from 'react';
+import { useDroppable } from '@dnd-kit/core';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import { Card, CardContent, CardTitle } from '@/components/shadcn-ui/card';
 import { cn } from '@/utils/cn';
-import { useDroppable } from '@dnd-kit/core';
 
 type KanbanSalesWapperProps = {
   label?: string;

@@ -1,7 +1,8 @@
 /* eslint-disable jsx-a11y/no-autofocus */
+import type { FC } from 'react';
 import type { ApplyRecordFilterValue } from '@/types/fields/apply-record-filter';
 import type { FieldMetadataItem } from '@/types/graphql';
-import type { FC } from 'react';
+import { useMemo, useState } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import SelectScrollSortDirection from '@/components/selects-scroll/select-scoll-sort-direction';
 import {
@@ -13,7 +14,6 @@ import {
   FilterWrapperScroll,
 } from '@/components/ui/filter-dropdown';
 import { isCompositeField } from '@/utils/fields/is-composite-field';
-import { useMemo, useState } from 'react';
 
 export type ObjectFilterDropdownFilterSelectProps = {
   fields?: FieldMetadataItem[];

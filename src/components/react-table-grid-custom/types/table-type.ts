@@ -17,8 +17,8 @@ export type IPaginationText = {
   to?: number;
 };
 export type ISetConfigPagination = {} & IPaginationParams & IObjectDynamic;
-export type IPaginationTextFunc = {} & IPaginationText &
-  Pick<ICalculatorTotalPage, 'total'>;
+export type IPaginationTextFunc = {} & IPaginationText
+  & Pick<ICalculatorTotalPage, 'total'>;
 //
 
 // table
@@ -41,9 +41,9 @@ export type IReactTableGridCustom<
   fetching?: boolean;
   reRender?: boolean;
   rankSTT?: boolean;
-} & Omit<DataGridProps<T, SR, K>, 'rows' | 'rowKeyGetter'> &
+} & Omit<DataGridProps<T, SR, K>, 'rows' | 'rowKeyGetter'>
   // eslint-disable-next-line style/indent-binary-ops
-  ICalculatorTotalPage;
+  & ICalculatorTotalPage;
 
 export type TColumnsTable<
   T = unknown,

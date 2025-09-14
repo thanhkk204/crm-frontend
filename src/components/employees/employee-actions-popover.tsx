@@ -1,11 +1,5 @@
 'use client';
 
-import { Button } from '@/components/shadcn-ui/button';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/shadcn-ui/popover';
 import {
   IconBuilding,
   IconCalendar,
@@ -18,6 +12,12 @@ import {
   IconUserCheck,
 } from '@tabler/icons-react';
 import { useState } from 'react';
+import { Button } from '@/components/shadcn-ui/button';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/shadcn-ui/popover';
 
 type EmployeeActionsPopoverProps = {
   employee: any;

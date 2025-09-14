@@ -1,3 +1,5 @@
+import { IconCheck } from '@tabler/icons-react';
+import { useState } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import {
   DropdownMenuGroup,
@@ -18,8 +20,6 @@ import { useSearchRecordGroupField } from '@/hooks/fields/use-search-record-grou
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { ViewType } from '@/types/views';
 import { isDefined } from '@/utils/isDefined';
-import { IconCheck } from '@tabler/icons-react';
-import { useState } from 'react';
 
 const ObjectOptionsDropdownRecordGroupFieldsContent = () => {
   const { objectMetadataItem, view, recordGroupFieldMetadata }

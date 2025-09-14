@@ -1,8 +1,11 @@
 'use client';
+import type { FC } from 'react';
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { HotLead } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import type { FC } from 'react';
+import { AlertTriangle, MessageSquare, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { useMemo } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
@@ -17,9 +20,6 @@ import {
 import { useGetHotLeadsQuery } from '@/generated/graphql';
 import { cn } from '@/utils/cn';
 import { joinFullName } from '@/utils/functions';
-import { AlertTriangle, MessageSquare, Phone } from 'lucide-react';
-import Link from 'next/link';
-import { useMemo } from 'react';
 
 type ModalPriorityLeadsProps = {
   leads?: HotLead[];

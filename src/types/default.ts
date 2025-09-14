@@ -1,6 +1,6 @@
-import type { SelectFieldProps } from '@/components/custom-fields/select-field';
 import type { PropsWithChildren, RefAttributes, SVGProps } from 'react';
 import type { IOptionSelect } from './fields';
+import type { SelectFieldProps } from '@/components/custom-fields/select-field';
 
 export type AvatarType = 'squared' | 'rounded' | 'icon';
 
@@ -10,8 +10,8 @@ export type ILocaleSupport = {
   locale: string;
 };
 
-export type IDefaultIcon = RefAttributes<SVGSVGElement> &
-  SVGProps<SVGSVGElement> & {
+export type IDefaultIcon = RefAttributes<SVGSVGElement>
+  & SVGProps<SVGSVGElement> & {
     size?: number;
   };
 
@@ -21,8 +21,8 @@ export type IPayloadParamsProps<
   WithChildren extends boolean = false,
 > = {
   params: Promise<{ locale: string } & P>;
-} & T &
-(WithChildren extends true ? PropsWithChildren : object);
+} & T
+& (WithChildren extends true ? PropsWithChildren : object);
 
 export type IRedirectUrl = {
   path: string;

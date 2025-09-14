@@ -1,5 +1,5 @@
-import type { IOptionSelect } from '@/types/fields';
 import type { Dropdown as DropDownDayPicker } from 'react-day-picker';
+import type { IOptionSelect } from '@/types/fields';
 import React, { useMemo } from 'react';
 import { SelectField } from '../select-field';
 

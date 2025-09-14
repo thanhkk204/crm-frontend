@@ -2,12 +2,12 @@
 import type { JSX, Key, MouseEventHandler } from 'react';
 import type { SortColumn } from 'react-data-grid';
 import type { IReactTableGridCustom } from './types';
-import { rankTopSTT } from '@/configs/rank-stt';
-import { cn } from '@/utils/cn';
 import { get, orderBy } from 'lodash-es';
 import Image from 'next/image';
 import { memo, useMemo, useState } from 'react';
 import { DataGrid, SelectColumn } from 'react-data-grid';
+import { rankTopSTT } from '@/configs/rank-stt';
+import { cn } from '@/utils/cn';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import Logo from '../ui/logo';
 

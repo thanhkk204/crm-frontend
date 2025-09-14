@@ -1,9 +1,9 @@
 'use client';
 
 import type { ObjectRecord } from '@/types/graphql';
+import { useCallback, useMemo, useState } from 'react';
 import { useFindManyProductLazyQuery } from '@/generated/graphql';
 import { useInputDebounced } from '@/hooks/client/use-input-debounced';
-import { useCallback, useMemo, useState } from 'react';
 
 export const useProductSearch = () => {
   const [searchTerm, setSearchTerm] = useState('');

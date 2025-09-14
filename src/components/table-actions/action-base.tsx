@@ -1,9 +1,9 @@
 'use client';
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, PropsWithChildren, ReactNode } from 'react';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
 import { useTranslations } from 'next-intl';
+import { cn } from '@/utils/cn';
 import Tooltip from '../ui/tooltip';
 
 const actionVariants = cva(
@@ -28,8 +28,8 @@ export type ActionBaseProps = {
   disabled?: boolean;
   classNameTrigger?: string;
   enabled?: boolean;
-} & PropsWithChildren &
-VariantProps<typeof actionVariants>;
+} & PropsWithChildren
+& VariantProps<typeof actionVariants>;
 
 const ActionBase: FC<ActionBaseProps> = ({
   children,

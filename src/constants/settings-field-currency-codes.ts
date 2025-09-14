@@ -1,6 +1,6 @@
-import type { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import type { Icon, IconProps } from '@tabler/icons-react';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
+import type { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import {
   IconCoins,
   IconCurrencyAfghani,

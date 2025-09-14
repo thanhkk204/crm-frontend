@@ -1,4 +1,6 @@
 import type { SelectableItem } from '@/types/fields';
+import { uniqBy } from 'lodash-es';
+import { useCallback, useMemo, useState } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
@@ -10,8 +12,6 @@ import { getRelationObjectMetadataNameSingular } from '@/helpers/object-metadata
 import { useRecordsForSelect } from '@/hooks/multiple-objects/use-records-for-select';
 import { checkboxValueSelected } from '@/utils/clients/control-form-selected';
 import { parseJson } from '@/utils/parse-json';
-import { uniqBy } from 'lodash-es';
-import { useCallback, useMemo, useState } from 'react';
 
 const ObjectFilterDropdownRecordSelect = () => {
   const [search, setSearch] = useState('');

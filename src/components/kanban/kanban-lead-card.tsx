@@ -1,13 +1,6 @@
 'use client';
-import type { SalesActivityCardData } from '@/types/kanban';
 import type { FC } from 'react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/shadcn-ui/dropdown-menu';
-import { cn } from '@/utils/cn';
+import type { SalesActivityCardData } from '@/types/kanban';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import {
@@ -22,6 +15,13 @@ import {
   FaTrash,
 } from 'react-icons/fa';
 import { FiMoreVertical } from 'react-icons/fi';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
+import { cn } from '@/utils/cn';
 import ImageCustom from '../ui/image-custom';
 
 type KanbanLeadCardProps = {

@@ -1,5 +1,14 @@
 'use client';
 
+import {
+  BarChart3,
+  DollarSign,
+  MessageSquare,
+  Target,
+  Users,
+  Zap,
+} from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import {
@@ -17,15 +26,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/shadcn-ui/select';
-import {
-  BarChart3,
-  DollarSign,
-  MessageSquare,
-  Target,
-  Users,
-  Zap,
-} from 'lucide-react';
-import { useState } from 'react';
 
 type CreateReportDialogProps = {
   open: boolean;

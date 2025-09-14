@@ -1,5 +1,8 @@
 'use client';
 
+import { BsGraphUpArrow } from 'react-icons/bs';
+import { FiPackage, FiTrendingUp } from 'react-icons/fi';
+import { MdAttachMoney } from 'react-icons/md';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -12,9 +15,6 @@ import {
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
 import { Progress } from '@/components/shadcn-ui/progress';
-import { BsGraphUpArrow } from 'react-icons/bs';
-import { FiPackage, FiTrendingUp } from 'react-icons/fi';
-import { MdAttachMoney } from 'react-icons/md';
 
 export type ProductDetailData = {
   id: string;

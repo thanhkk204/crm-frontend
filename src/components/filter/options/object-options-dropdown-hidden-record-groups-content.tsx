@@ -1,4 +1,6 @@
 import type { ViewGroupCreateInput } from '@/generated/graphql';
+import { IconEye, IconGripVertical } from '@tabler/icons-react';
+import { useEffect, useMemo } from 'react';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import {
   DropdownMenuGroup,
@@ -16,8 +18,6 @@ import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-
 import { useUpdateViewGroup } from '@/services/client/metadata/use-update-view-group';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { cn } from '@/utils/cn';
-import { IconEye, IconGripVertical } from '@tabler/icons-react';
-import { useEffect, useMemo } from 'react';
 
 const ObjectOptionsDropdownHiddenRecordGroupsContent = () => {
   const { handleContentChange } = useObjectOptionsDropdownViewContentProvider();

@@ -1,9 +1,9 @@
+import type { ApprovedDomainsService, SecuritySettingsError } from '../types';
 import type {
   ApprovedAccessDomain,
   useCreateApprovedAccessDomainMutation,
   useDeleteApprovedAccessDomainMutation,
 } from '@/generated/graphql';
-import type { ApprovedDomainsService, SecuritySettingsError } from '../types';
 
 import { toast } from 'sonner';
 

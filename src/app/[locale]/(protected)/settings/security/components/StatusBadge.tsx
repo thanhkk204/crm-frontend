@@ -1,8 +1,8 @@
 import type { StatusBadgeProps } from '../types';
-import { Badge } from '@/components/shadcn-ui/badge';
 import React from 'react';
 import { FaClock } from 'react-icons/fa6';
 import { FiAlertCircle, FiCheckCircle } from 'react-icons/fi';
+import { Badge } from '@/components/shadcn-ui/badge';
 import { DomainStatus } from '../types';
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({

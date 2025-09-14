@@ -1,8 +1,8 @@
 'use client';
 import type { InputFieldProps } from './input-field';
-import { Button } from '@/components/shadcn-ui/button';
 import { Eye, EyeClosed } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { Button } from '@/components/shadcn-ui/button';
 import { InputField } from './input-field';
 
 type InputPasswordFieldProps = {} & Omit<InputFieldProps, 'type'>;

@@ -30,16 +30,16 @@ type CalendarState = {
   };
 };
 
-type CalendarAction =
-  | { type: 'ADD_EVENT'; payload: CalendarEvent }
-  | { type: 'UPDATE_EVENT'; payload: CalendarEvent }
-  | { type: 'DELETE_EVENT'; payload: string }
-  | { type: 'SET_CURRENT_DATE'; payload: Date }
-  | { type: 'SET_VIEW'; payload: 'month' | 'week' | 'day' }
-  | { type: 'SET_SELECTED_EVENT'; payload: CalendarEvent | null }
-  | { type: 'SET_MODAL_OPEN'; payload: boolean }
-  | { type: 'TOGGLE_LUNAR_CALENDAR' }
-  | { type: 'TOGGLE_FILTER'; payload: keyof CalendarState['quickFilters'] };
+type CalendarAction
+  = | { type: 'ADD_EVENT'; payload: CalendarEvent }
+    | { type: 'UPDATE_EVENT'; payload: CalendarEvent }
+    | { type: 'DELETE_EVENT'; payload: string }
+    | { type: 'SET_CURRENT_DATE'; payload: Date }
+    | { type: 'SET_VIEW'; payload: 'month' | 'week' | 'day' }
+    | { type: 'SET_SELECTED_EVENT'; payload: CalendarEvent | null }
+    | { type: 'SET_MODAL_OPEN'; payload: boolean }
+    | { type: 'TOGGLE_LUNAR_CALENDAR' }
+    | { type: 'TOGGLE_FILTER'; payload: keyof CalendarState['quickFilters'] };
 
 // Vietnamese holidays for 2025
 const vietnameseHolidays = [

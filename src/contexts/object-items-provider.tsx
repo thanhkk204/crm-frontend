@@ -1,6 +1,6 @@
 'use client';
-import type { ObjectMetadataItem } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
+import type { ObjectMetadataItem } from '@/types/graphql';
 import { createContext, use, useCallback, useMemo } from 'react';
 
 type ObjectItemsProviderProps = {

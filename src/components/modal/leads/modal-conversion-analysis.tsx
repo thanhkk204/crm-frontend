@@ -1,6 +1,9 @@
 'use client';
 
 import type { IModalDefaultProps } from '@/types/default';
+import { IconFileExport, IconX } from '@tabler/icons-react';
+import { get } from 'lodash-es';
+import { Lightbulb, LineChart, Timer } from 'lucide-react';
 import ConversionRecommendationItem from '@/components/conversion/conversion-recommendation-item';
 import ConversionSourceItem from '@/components/conversion/conversion-source-item';
 import ConversionTimeFrameItem from '@/components/conversion/conversion-time-frame-item';
@@ -16,9 +19,6 @@ import {
 } from '@/components/shadcn-ui/dialog';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { useGetConversionBySourceQuery } from '@/generated/graphql';
-import { IconFileExport, IconX } from '@tabler/icons-react';
-import { get } from 'lodash-es';
-import { Lightbulb, LineChart, Timer } from 'lucide-react';
 
 type ModalConversionAnalysisProps = {} & IModalDefaultProps;
 

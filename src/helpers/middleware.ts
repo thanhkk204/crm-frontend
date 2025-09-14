@@ -1,5 +1,5 @@
-import type { AuthTokenPair } from '@/generated/graphql';
 import type { NextRequest, NextResponse } from 'next/server';
+import type { AuthTokenPair } from '@/generated/graphql';
 import { ACCESS_TOKEN, REFRESH_TOKEN } from '@/constants/auth';
 
 export const getAccessTokenMiddleware = (request: NextRequest) => {

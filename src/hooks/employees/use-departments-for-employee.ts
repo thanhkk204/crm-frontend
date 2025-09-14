@@ -1,12 +1,12 @@
 'use client';
 
 import type { DepartmentDropdownOption } from '@/types/dropdown-options';
+import { useMemo } from 'react';
 import {
   DepartmentStatusEnum,
   use_GetAllDepartmentQuery,
 } from '@/generated/graphql';
 import { formatDepartmentOptionLabel } from '@/types/dropdown-options';
-import { useMemo } from 'react';
 
 /**
  * Hook to fetch departments for employee assignment

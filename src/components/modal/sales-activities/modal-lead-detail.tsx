@@ -1,7 +1,9 @@
 'use client';
+import type { FC } from 'react';
 import type { Lead } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import type { FC } from 'react';
+import { IconUser } from '@tabler/icons-react';
+import { useMemo, useState } from 'react';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import TextWithIcon from '@/components/design/text-with-icon';
@@ -23,8 +25,6 @@ import {
 } from '@/configs/options/lead';
 import { formatDate } from '@/utils/date/date';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
-import { IconUser } from '@tabler/icons-react';
-import { useMemo, useState } from 'react';
 
 type ModalLeadDetailProps = {
   lead?: Lead;

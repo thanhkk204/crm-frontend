@@ -137,23 +137,23 @@ export type RichTextV2Filter = {
   markdown?: RichTextV2LeafFilter;
 };
 
-export type LeafFilter =
-  | UUIDFilter
-  | StringFilter
-  | FloatFilter
-  | DateFilter
-  | CurrencyFilter
-  | URLFilter
-  | FullNameFilter
-  | BooleanFilter
-  | AddressFilter
-  | LinksFilter
-  | ActorFilter
-  | PhonesFilter
-  | ArrayFilter
-  | RawJsonFilter
-  | RichTextV2Filter
-  | undefined;
+export type LeafFilter
+  = | UUIDFilter
+    | StringFilter
+    | FloatFilter
+    | DateFilter
+    | CurrencyFilter
+    | URLFilter
+    | FullNameFilter
+    | BooleanFilter
+    | AddressFilter
+    | LinksFilter
+    | ActorFilter
+    | PhonesFilter
+    | ArrayFilter
+    | RawJsonFilter
+    | RichTextV2Filter
+    | undefined;
 
 export type AndObjectRecordFilter = {
   and?: RecordGqlOperationFilter[];
@@ -171,8 +171,8 @@ export type LeafObjectRecordFilter = {
   [fieldName: string]: LeafFilter;
 };
 
-export type RecordGqlOperationFilter =
-  | LeafObjectRecordFilter
-  | AndObjectRecordFilter
-  | OrObjectRecordFilter
-  | NotObjectRecordFilter;
+export type RecordGqlOperationFilter
+  = | LeafObjectRecordFilter
+    | AndObjectRecordFilter
+    | OrObjectRecordFilter
+    | NotObjectRecordFilter;

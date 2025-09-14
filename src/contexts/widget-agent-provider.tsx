@@ -1,6 +1,6 @@
 'use client';
-import type { WidgetAgentSettings } from '@/generated/graphql';
 import type { FC, PropsWithChildren } from 'react';
+import type { WidgetAgentSettings } from '@/generated/graphql';
 import { createContext, use, useMemo } from 'react';
 
 type WidgetAgentProviderProps = {

@@ -1,9 +1,9 @@
-import type { BlocklistItem, CoreObjectNameSingular } from '@/types/graphql';
 import type { BaseMutationOptions } from '@apollo/client';
-import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
+import type { BlocklistItem, CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
 import { useCallback } from 'react';
 import { v4 } from 'uuid';
+import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
 
 type IUseCreateDefaultPayload = {
   objectNameSingular: CoreObjectNameSingular;

@@ -1,10 +1,12 @@
+import type { ApolloClient } from '@apollo/client';
 import type {
   CombinedFindManyRecordsQueryResult,
   ObjectMetadataItem,
   RecordGqlFields,
   RecordGqlOperationSignature,
 } from '@/types/graphql';
-import type { ApolloClient } from '@apollo/client';
+import { gql, useApolloClient } from '@apollo/client';
+import { isUndefined } from '@sniptt/guards';
 import { EMPTY_QUERY } from '@/constants/empty-query';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { capitalize } from '@/utils/capitalize';
@@ -13,8 +15,6 @@ import { getRecordsFromRecordConnection } from '@/utils/getRecordFromRecordConne
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import { generateCombinedFindManyRecordsQueryVariables } from '@/utils/multiple-objects/generate-combined-find-many-records-query-variables';
 import { getCombinedFindManyRecordsQueryFilteringPart } from '@/utils/multiple-objects/get-combined-find-many-records-query-filtering-part';
-import { gql, useApolloClient } from '@apollo/client';
-import { isUndefined } from '@sniptt/guards';
 import { useObjectPermissions } from '../object-record/use-object-permissions';
 
 export const usePerformCombinedFindManyRecords = () => {

@@ -1,8 +1,8 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { ButtonHTMLAttributes, FC, ReactNode } from 'react';
 import type { IconWapperProps } from '../design/icon-wapper';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
+import { cn } from '@/utils/cn';
 import IconWapper from '../design/icon-wapper';
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -30,9 +30,9 @@ type CompareButtonProps = {
   classNameHeading?: string;
   classNameTitle?: string;
   active?: boolean;
-} & VariantProps<typeof compareButtonUIVariants> &
-ButtonHTMLAttributes<HTMLButtonElement> &
-Pick<IconWapperProps, 'icon'>;
+} & VariantProps<typeof compareButtonUIVariants>
+& ButtonHTMLAttributes<HTMLButtonElement>
+& Pick<IconWapperProps, 'icon'>;
 
 const CompareButton: FC<CompareButtonProps> = ({
   color,

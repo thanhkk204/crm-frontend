@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
+import { useMemo } from 'react';
 import { cn } from '@/utils/cn';
 import { getInitials } from '@/utils/functions';
-import { useMemo } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '../shadcn-ui/avatar';
 
 export type UserProps = {

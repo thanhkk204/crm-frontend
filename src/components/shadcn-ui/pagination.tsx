@@ -1,10 +1,10 @@
 'use client';
 import type { ButtonProps } from './button';
 
-import { cn } from '@/utils/cn';
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
+import { cn } from '@/utils/cn';
 import { buttonVariants } from './button';
 
 const Pagination = ({ className, ...props }: React.ComponentProps<'nav'>) => (
@@ -35,8 +35,8 @@ PaginationContent.displayName = 'PaginationContent';
 type PaginationItemProps = {
   isActive?: boolean;
   disabled?: boolean;
-} & Pick<ButtonProps, 'size'> &
-React.ComponentProps<'li'>;
+} & Pick<ButtonProps, 'size'>
+& React.ComponentProps<'li'>;
 
 const PaginationItem = ({
   ref,
@@ -66,8 +66,8 @@ PaginationItem.displayName = 'PaginationItem';
 
 type PaginationLinkProps = {
   isActive?: boolean;
-} & Pick<ButtonProps, 'size'> &
-React.ComponentProps<'a'>;
+} & Pick<ButtonProps, 'size'>
+& React.ComponentProps<'a'>;
 
 const PaginationLink = ({
   className,

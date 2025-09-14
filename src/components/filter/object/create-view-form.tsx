@@ -1,21 +1,21 @@
 'use client';
 
 import type { ObjectMetadataItem } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import { useState } from 'react';
+
+import { v4 as uuidv4 } from 'uuid';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
-
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
 import { optionsViewType } from '@/configs/options/default';
+
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
-
 import { CoreObjectNameSingular } from '@/types/graphql';
-import { useMutation } from '@apollo/client';
-import { useState } from 'react';
-import { v4 as uuidv4 } from 'uuid';
 
 type CreateViewFormProps = {
   onBack: () => void;

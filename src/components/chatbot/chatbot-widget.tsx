@@ -1,8 +1,8 @@
 'use client';
 
-import { useGetWidgetAgentProvider } from '@/contexts/widget-agent-provider';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useGetWidgetAgentProvider } from '@/contexts/widget-agent-provider';
 import { ChatbotButton } from './chatbot-button';
 import { ChatbotPopup } from './chatbot-popup';
 

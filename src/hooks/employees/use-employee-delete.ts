@@ -1,5 +1,5 @@
-import { useDeleteEmployeeMutation } from '@/generated/graphql';
 import { toast } from 'sonner';
+import { useDeleteEmployeeMutation } from '@/generated/graphql';
 
 export const useEmployeeDelete = (onSuccess?: () => void) => {
   const [deleteEmployeeMutation, { loading, error }]

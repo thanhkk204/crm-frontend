@@ -1,5 +1,4 @@
 import type { ViewFilter } from '@/generated/graphql';
-import { ViewFilterOperand } from '@/types/views';
 import {
   addDays,
   addMonths,
@@ -19,8 +18,9 @@ import {
   subWeeks,
   subYears,
 } from 'date-fns';
-
 import { z } from 'zod';
+
+import { ViewFilterOperand } from '@/types/views';
 
 const variableDateViewFilterValueDirectionSchema = z.enum([
   'NEXT',
@@ -172,8 +172,8 @@ const resolveVariableDateViewFilterValue = (value?: string | null) => {
   return resolveVariableDateViewFilterValueFromRelativeDate(relativeDate);
 };
 
-export type ResolvedDateViewFilterValue<O extends ViewFilterOperand> =
-  O extends ViewFilterOperand.IsRelative
+export type ResolvedDateViewFilterValue<O extends ViewFilterOperand>
+  = O extends ViewFilterOperand.IsRelative
     ? ReturnType<typeof resolveVariableDateViewFilterValue>
     : Date | null;
 

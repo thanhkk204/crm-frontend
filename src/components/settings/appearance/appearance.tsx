@@ -1,15 +1,15 @@
 import type { FC, HTMLAttributes } from 'react';
 import type { AppearanceItemProps } from './appearance-item';
-import { cn } from '@/utils/cn';
 import { IconCheck } from '@tabler/icons-react';
+import { cn } from '@/utils/cn';
 import AppearanceItem from './appearance-item';
 
 type AppearanceProps = {
   color?: AppearanceItemProps['color'] | 'system';
   isChecked?: boolean;
   text?: string;
-} & Omit<AppearanceItemProps, 'color' | 'className'> &
-Pick<HTMLAttributes<HTMLDivElement>, 'onClick' | 'className'>;
+} & Omit<AppearanceItemProps, 'color' | 'className'>
+& Pick<HTMLAttributes<HTMLDivElement>, 'onClick' | 'className'>;
 
 const Appearance: FC<AppearanceProps> = ({
   color = 'light',

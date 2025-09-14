@@ -1,8 +1,8 @@
 'use client';
 import type { CommandInputProps } from '@/components/shadcn-ui/command';
+import { useTranslations } from 'next-intl';
 import { CommandInput } from '@/components/shadcn-ui/command';
 import { useInputDebounced } from '@/hooks/client/use-input-debounced';
-import { useTranslations } from 'next-intl';
 
 type SelectInputSearchProps = CommandInputProps & {
   ref?: React.RefObject<HTMLInputElement | null>;

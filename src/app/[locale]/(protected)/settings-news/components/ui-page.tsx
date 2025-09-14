@@ -1,4 +1,7 @@
 'use client';
+import { IconPlus } from '@tabler/icons-react';
+import { useFormik } from 'formik';
+import { useEffect } from 'react';
 import UserCard from '@/components/core-ui/user-card';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import ImageUploadField from '@/components/custom-fields/image-upload-field';
@@ -31,9 +34,6 @@ import { getDateFormatFromWorkspaceDateFormat } from '@/utils/date/get-date-form
 import { getTimeFormatFromWorkspaceTimeFormat } from '@/utils/date/get-time-format-from-workspace-time-format';
 import { getWorkspaceDateFormatFromDateFormat } from '@/utils/date/get-workspace-date-format-from-date-format';
 import { isDefined } from '@/utils/isDefined';
-import { IconPlus } from '@tabler/icons-react';
-import { useFormik } from 'formik';
-import { useEffect } from 'react';
 
 const mainColors = [
   'bg-blue-500',

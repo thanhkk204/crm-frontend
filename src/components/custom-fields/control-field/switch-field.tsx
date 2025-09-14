@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
-import type { FieldWapperControlOmit, IFormDefault } from '@/types/fields';
 import type { FC } from 'react';
 import type { SwitchProps } from '../../shadcn-ui/switch';
+import type { FieldWapperControlOmit, IFormDefault } from '@/types/fields';
 import { get } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
 import { Switch } from '../../shadcn-ui/switch';
@@ -10,9 +10,9 @@ import WapperControl from '../wapper-control';
 
 export type SwitchFieldProps = {
   value?: number | string | boolean;
-} & IFormDefault<any> &
-Omit<SwitchProps, 'value'> &
-FieldWapperControlOmit;
+} & IFormDefault<any>
+& Omit<SwitchProps, 'value'>
+& FieldWapperControlOmit;
 
 const SwitchField: FC<SwitchFieldProps> = ({
   formik,

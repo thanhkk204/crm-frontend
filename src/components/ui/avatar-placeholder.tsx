@@ -1,10 +1,10 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
+import { cva } from 'class-variance-authority';
+import { useMemo } from 'react';
 import { cn } from '@/utils/cn';
 import { getInitials } from '@/utils/functions';
 import { stringToHslColor } from '@/utils/string-to-hsl-color';
-import { cva } from 'class-variance-authority';
-import { useMemo } from 'react';
 
 const avatarPlaceholderVariants = cva(
   'text-center rounded-full font-medium flex-shrink-0',
@@ -28,8 +28,8 @@ type AvatarPlaceholderProps = {
   color?: string;
   placeholderColorSeed?: string;
   limit?: number;
-} & VariantProps<typeof avatarPlaceholderVariants> &
-HTMLAttributes<HTMLDivElement>;
+} & VariantProps<typeof avatarPlaceholderVariants>
+& HTMLAttributes<HTMLDivElement>;
 
 const AvatarPlaceholder: FC<AvatarPlaceholderProps> = ({
   name,

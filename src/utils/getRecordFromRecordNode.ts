@@ -1,9 +1,9 @@
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { RecordGqlNode } from '@/types/graphql/record/RecordGqlNode';
+import { pick } from 'lodash-es';
 import { getRecordsFromRecordConnection } from '@/utils/getRecordFromRecordConnection';
 import { isDefined } from '@/utils/isDefined';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
-import { pick } from 'lodash-es';
 
 export const getRecordFromRecordNode = <T extends ObjectRecord>({
   recordNode,

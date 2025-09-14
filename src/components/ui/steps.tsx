@@ -1,7 +1,7 @@
 'use client';
 
-import { cn } from '@/utils/cn';
 import React, { Fragment } from 'react';
+import { cn } from '@/utils/cn';
 import { CheckboxIcon } from '../shadcn-ui/checkbox';
 
 type StepProps = {

@@ -1,14 +1,14 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import type { TaskPriorityEnum, TaskStatusEnum } from '@/generated/graphql';
 import type { FC } from 'react';
+import type { TaskPriorityEnum, TaskStatusEnum } from '@/generated/graphql';
+import { IconClock, IconUser } from '@tabler/icons-react';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { formatDate } from '@/utils/date/date';
-import { IconClock, IconUser } from '@tabler/icons-react';
 
 type RecentTaskProps = {
   title?: string;

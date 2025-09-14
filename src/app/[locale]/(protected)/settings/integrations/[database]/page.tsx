@@ -1,5 +1,8 @@
 'use client';
 import type { IPayloadDatabase } from '@/types/settings/Integration/payload-database-parmas';
+import { IconPlus } from '@tabler/icons-react';
+import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { IconSync } from '@/components/icons';
 import HeadingForm from '@/components/ui/heading-form';
 import HoverItem from '@/components/ui/hover-item';
@@ -9,9 +12,6 @@ import { dynamicPaths } from '@/configs/dynamic-paths';
 import { imagePath } from '@/configs/image-path';
 import { useSettingsIntegrationCategories } from '@/hooks/integrations/use-settings-integration-categories';
 import { formatReplaceKey } from '@/utils/join-url';
-import { IconPlus } from '@tabler/icons-react';
-import Image from 'next/image';
-import { useParams } from 'next/navigation';
 
 const DatabasePage = () => {
   const { database } = useParams<IPayloadDatabase>();

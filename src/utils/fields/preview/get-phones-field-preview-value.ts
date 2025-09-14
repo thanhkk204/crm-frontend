@@ -1,9 +1,9 @@
+import type { CountryCode } from 'libphonenumber-js';
 import type { FieldPhonesValue } from '@/types/fieldDataTypes';
 import type { FieldMetadataItem } from '@/types/graphql';
-import type { CountryCode } from 'libphonenumber-js';
+import { getCountries, getCountryCallingCode } from 'libphonenumber-js';
 import { FieldMetadataType } from '@/generated/graphql';
 import { stripSimpleQuotesFromString } from '@/utils/string/stripSimpleQuotesFromString';
-import { getCountries, getCountryCallingCode } from 'libphonenumber-js';
 import { getSettingsFieldTypeConfig } from './get-settings-field-type-config';
 
 export const DEFAULT_PHONE_CALLING_CODE = '1';

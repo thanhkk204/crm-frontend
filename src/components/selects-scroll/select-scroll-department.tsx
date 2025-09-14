@@ -1,6 +1,6 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { use_GetAllDepartmentQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
+import { use_GetAllDepartmentQuery } from '@/generated/graphql';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 

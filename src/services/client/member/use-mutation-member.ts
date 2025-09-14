@@ -2,12 +2,12 @@
 
 import type { WorkspaceMemberUpdateInput } from '@/generated/graphql';
 import type { uploadPayload } from '@/types/default';
-import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
-import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
+import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
+import { CoreObjectNameSingular } from '@/types/graphql';
 
 export const useMutationMember = (hiddenToast?: boolean) => {
   const router = useRouter();

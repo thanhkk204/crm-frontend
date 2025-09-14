@@ -2,6 +2,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 import type { FeatureFlagKey } from '@/generated/graphql';
+import Image from 'next/image';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import HeadingForm from '@/components/ui/heading-form';
 import {
@@ -10,7 +11,6 @@ import {
   SelectorWrapper,
 } from '@/components/ui/selector';
 import { useLabPublicFeatureFlags } from '@/hooks/lab/use-lab-public-feature-flags';
-import Image from 'next/image';
 
 const LabPage = () => {
   const { labPublicFeatureFlags, handleLabPublicFeatureFlagUpdate }

@@ -1,8 +1,8 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
 import type { IconMappingProps } from '../ui/icon-mapping';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
+import { cn } from '@/utils/cn';
 import IconMapping from '../ui/icon-mapping';
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -33,9 +33,9 @@ export const iconWapperVariants = cva('', {
 
 export type IconWapperProps = {
   iconProps?: Omit<IconMappingProps, 'icon'>;
-} & HTMLAttributes<HTMLDivElement> &
-Pick<IconMappingProps, 'icon'> &
-VariantProps<typeof iconWapperVariants>;
+} & HTMLAttributes<HTMLDivElement>
+& Pick<IconMappingProps, 'icon'>
+& VariantProps<typeof iconWapperVariants>;
 
 const IconWapper: FC<IconWapperProps> = ({
   icon,

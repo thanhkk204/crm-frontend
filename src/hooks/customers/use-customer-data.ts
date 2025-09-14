@@ -1,11 +1,11 @@
-import type { Customer, CustomerFilterInput } from '@/generated/graphql';
 import type { CustomerFilters } from './use-customer-filters';
+import type { Customer, CustomerFilterInput } from '@/generated/graphql';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CustomerStatus,
   // CustomerBehaviorType, (no longer exists)
   useGetCustomersWithTiersAndBehaviorsLazyQuery,
 } from '@/generated/graphql';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 // Extended customer type for UI display
 export type CustomerDisplayData = {

@@ -1,7 +1,7 @@
+import { UsersRound } from 'lucide-react';
 import { Paper, PaperHeading } from '@/components/ui/paper';
 import { dataFakeDashboardProgress } from '@/configs/fake-data';
 import { numberMoneyVND } from '@/utils/functions';
-import { UsersRound } from 'lucide-react';
 import BoxDashboardApprovedOrNot from '../box-dashboard-approved-or-not';
 import BoxDashboardProgress from '../box-dashboard-progress';
 

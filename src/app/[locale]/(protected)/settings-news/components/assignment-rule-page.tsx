@@ -1,6 +1,8 @@
 'use client';
 
 import type { LeadAssignmentRuleDto } from '@/generated/graphql';
+import { useCallback, useMemo } from 'react';
+import { toast } from 'sonner';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalAssignmentRule from '@/components/modal/assignment-rule/modal-assignment-rule';
@@ -9,8 +11,6 @@ import { columnTableAssignmentRule } from '@/configs/columns/assignment-rule';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useDeleteAssignmentRuleMutation, useGetAllAssignmentRulesQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { useCallback, useMemo } from 'react';
-import { toast } from 'sonner';
 
 const AssignmentRulePage = () => {
   const { isOpen, onClose, handleForm, values } = useInitModal<LeadAssignmentRuleDto | undefined>(undefined);

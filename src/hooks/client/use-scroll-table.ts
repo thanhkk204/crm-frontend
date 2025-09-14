@@ -1,11 +1,11 @@
 'use client';
+import type { OperationVariables } from '@apollo/client';
 import type { PageInfo } from '@/generated/graphql';
 import type { IHandleFilter, IUseScrollTablePayload } from '@/types/hooks/use-scroll-table';
-import type { OperationVariables } from '@apollo/client';
-import { builderFilter } from '@/helpers/filter/builder-filter';
-import { getFirstValue, updateQueryData } from '@/utils/clients/functions';
 import { omit } from 'lodash-es';
 import { useCallback, useMemo, useState } from 'react';
+import { builderFilter } from '@/helpers/filter/builder-filter';
+import { getFirstValue, updateQueryData } from '@/utils/clients/functions';
 import { useThrottledScroll } from './use-throttled-scroll';
 
 export const useScrollTable = <TData = any, TVariables extends OperationVariables = OperationVariables>({

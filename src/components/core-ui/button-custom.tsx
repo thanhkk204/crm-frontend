@@ -1,8 +1,8 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { ButtonHTMLAttributes, FC } from 'react';
 import type { IconMappingProps } from '../ui/icon-mapping';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
+import { cn } from '@/utils/cn';
 import IconMapping from '../ui/icon-mapping';
 
 const buttonCustomVariants = cva(
@@ -62,8 +62,8 @@ type ButtonCustomProps = {
   startIcon?: IconMappingProps['icon'];
   endIcon?: IconMappingProps['icon'];
   showSpin?: boolean;
-} & ButtonHTMLAttributes<HTMLButtonElement> &
-VariantProps<typeof buttonCustomVariants>;
+} & ButtonHTMLAttributes<HTMLButtonElement>
+& VariantProps<typeof buttonCustomVariants>;
 
 const ButtonCustom: FC<ButtonCustomProps> = ({
   variant,

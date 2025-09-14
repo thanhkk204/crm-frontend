@@ -1,6 +1,9 @@
+import type { FC } from 'react';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { SettingsDataModelObjectAboutFormValues } from '@/validations/settings-data-model-object-about-form-schema';
-import type { FC } from 'react';
+import { useFormik } from 'formik';
+import plural from 'pluralize';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
@@ -14,9 +17,6 @@ import { capitalize } from '@/utils/capitalize';
 import { isDefined } from '@/utils/isDefined';
 import { computeMetadataNameFromLabel } from '@/utils/multiple-objects/compute-metadata-name-from-label';
 import { settingsDataModelObjectAboutFormSchema } from '@/validations/settings-data-model-object-about-form-schema';
-import { useFormik } from 'formik';
-import plural from 'pluralize';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 import SettingsDataModelFieldPreviewCard from '../settings-data-model-field-preview-card';
 import SettingsDataModelPreviewFormCard from '../settings-data-model-preview-form-card';
 

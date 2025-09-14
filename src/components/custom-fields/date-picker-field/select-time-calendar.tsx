@@ -1,7 +1,7 @@
 'use client';
-import type { IOptionSelect } from '@/types/fields';
 import type { FC } from 'react';
 import type { SelectFieldProps } from '../select-field';
+import type { IOptionSelect } from '@/types/fields';
 import { formatDate, setHours, setMinutes } from 'date-fns';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo } from 'react';

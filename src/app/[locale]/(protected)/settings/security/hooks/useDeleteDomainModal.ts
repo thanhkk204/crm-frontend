@@ -1,5 +1,5 @@
-import type { ApprovedAccessDomain } from '@/generated/graphql';
 import type { UseDeleteDomainModalReturn } from '../types';
+import type { ApprovedAccessDomain } from '@/generated/graphql';
 import { useCallback, useState } from 'react';
 
 /**

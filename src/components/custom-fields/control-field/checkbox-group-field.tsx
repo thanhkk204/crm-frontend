@@ -4,8 +4,8 @@
 
 import type { CheckboxProps } from '@/components/shadcn-ui/checkbox';
 import type { FieldWapperControlOmit, IFormDefault } from '@/types/fields';
-import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import { useCallback, useEffect, useState } from 'react';
+import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import WapperControl from '../wapper-control';
 
 export type CheckboxOption = {
@@ -18,9 +18,9 @@ export type CheckboxGroupFieldProps = {
   values?: string[];
   onChangeValues?: (values: string[]) => void;
   direction?: 'horizontal' | 'vertical';
-} & IFormDefault<any> &
-Omit<CheckboxProps, 'value'> &
-FieldWapperControlOmit;
+} & IFormDefault<any>
+& Omit<CheckboxProps, 'value'>
+& FieldWapperControlOmit;
 
 const CheckboxGroupField = ({
   options,

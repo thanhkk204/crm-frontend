@@ -5,9 +5,9 @@ import { ScrollArea } from '../shadcn-ui/scroll-area';
 import RenderLoopChildren from '../ui/render-loop-chilren';
 import EmtyCard from './emty-card';
 
-type CardPlaceholderEmptyProps = PropsWithChildren &
-  RenderLoopChildrenProps &
-  EmtyCardProps & {
+type CardPlaceholderEmptyProps = PropsWithChildren
+  & RenderLoopChildrenProps
+  & EmtyCardProps & {
     total?: number;
   };
 

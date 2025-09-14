@@ -6,8 +6,8 @@ import { InputField } from './input-field';
 
 type InputGroupProps = {
   isStartContent?: boolean;
-} & PropsWithChildren &
-InputFieldProps;
+} & PropsWithChildren
+& InputFieldProps;
 
 const InputGroup = ({
   ref,

@@ -1,5 +1,3 @@
-('');
-
 import { capitalize } from './capitalize';
 
 export const getDeleteOneRecordMutationResponseField = (

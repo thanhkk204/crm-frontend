@@ -1,5 +1,8 @@
 'use client';
 import type { Product } from '@/generated/graphql';
+import { IconDownload, IconPlus } from '@tabler/icons-react';
+import { useCallback, useState } from 'react';
+import { toast } from 'sonner';
 import { CardProduct } from '@/components/core-ui/card-product';
 import EmtyCard from '@/components/core-ui/emty-card';
 import TitleWithDescription from '@/components/design/title-with-description';
@@ -13,9 +16,6 @@ import {
   useFindManyProductQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
-import { IconDownload, IconPlus } from '@tabler/icons-react';
-import { useCallback, useState } from 'react';
-import { toast } from 'sonner';
 
 const CompanyProduct = () => {
   const [deleteProduct] = useDeleteProductMutation();

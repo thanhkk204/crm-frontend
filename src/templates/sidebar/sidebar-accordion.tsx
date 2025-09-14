@@ -1,6 +1,7 @@
 'use client';
-import type { ISidebar } from '@/types/sidebar';
 import type { FC } from 'react';
+import type { ISidebar } from '@/types/sidebar';
+import { memo } from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -8,7 +9,6 @@ import {
   AccordionTrigger,
 } from '@/components/shadcn-ui/accordion';
 import { cn } from '@/utils/cn';
-import { memo } from 'react';
 import SidebarItem from './sidebar-item';
 import SidebarItemChild from './sidebar-item-child';
 

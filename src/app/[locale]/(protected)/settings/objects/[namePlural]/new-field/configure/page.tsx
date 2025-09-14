@@ -1,5 +1,10 @@
 'use client';
 
+import { Separator } from '@radix-ui/react-dropdown-menu';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
+import { FiAlertCircle } from 'react-icons/fi';
+import { toast } from 'sonner';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Card,
@@ -18,11 +23,6 @@ import { useCreateOneRelationMetadataItem } from '@/hooks/object-metadata/use-cr
 import { useFieldConfiguration } from '@/hooks/object-metadata/use-field-configuration';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
 import { FIELD_TYPES } from '@/types/fields/fields-type';
-import { Separator } from '@radix-ui/react-dropdown-menu';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
-import { FiAlertCircle } from 'react-icons/fi';
-import { toast } from 'sonner';
 
 export default function ConfigureFieldPage() {
   const router = useRouter();

@@ -1,6 +1,8 @@
 'use client';
 
 import type { PaymentMethod } from '@/types/order';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import {
   DialogBody,
   DialogContent,
@@ -11,8 +13,6 @@ import {
 } from '@/components/shadcn-ui/dialog';
 import { OrderStateEnum, useUpdateOrderMutation } from '@/generated/graphql';
 import { OrderState, PAYMENT_METHOD_LABELS } from '@/types/order';
-import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 import { OrderDetailTabs } from './components/order-detail-tabs';
 import { OrderHistoryTab } from './components/order-history-tab';
 import { OrderItemsTab } from './components/order-items-tab';

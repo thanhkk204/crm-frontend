@@ -1,4 +1,6 @@
 'use client';
+import { IconBriefcase, IconUserPin, IconUsers } from '@tabler/icons-react';
+import { Fragment } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import SelectorDefaultBox from '@/components/settings/default/selector-default-box';
 import HeadingForm from '@/components/ui/heading-form';
@@ -6,8 +8,6 @@ import { SelectorListWrapper } from '@/components/ui/selector';
 import { autoCreationOptions, listVisibility } from '@/configs/accounts';
 import { useFindManyMessageChannel } from '@/services/client/accounts/use-find-many-message-channel';
 import { useUpdateMessageChannels } from '@/services/client/accounts/use-update-message-channels';
-import { IconBriefcase, IconUserPin, IconUsers } from '@tabler/icons-react';
-import { Fragment } from 'react';
 
 const Emails = () => {
   const { data } = useFindManyMessageChannel();
