@@ -9,6 +9,7 @@ import { DeleteEmployeeConfirmation } from '@/components/employees/delete-employ
 import EmployeeDetailsDialog from '@/components/employees/employee-details-dialog';
 import EmployeeFilters from '@/components/employees/employee-filters';
 import EmployeeListStates from '@/components/employees/employee-list-states';
+import GivePermissionDialog from '@/components/employees/give-permission-dialog';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { columnTableEmployee } from '@/configs/columns/settings';
@@ -16,6 +17,7 @@ import { useCreateEmployee } from '@/hooks/employees/use-create-employee';
 import { useEmployeeDelete } from '@/hooks/employees/use-employee-delete';
 import { useEmployeeUpdate } from '@/hooks/employees/use-employee-update';
 import { useEmployeesList } from '@/hooks/employees/use-employees-list';
+import { useGivePermission } from '@/hooks/employees/use-give-permission';
 
 const EmployeeManagement = () => {
   // State for modals
@@ -53,6 +55,16 @@ const EmployeeManagement = () => {
     setIsDialogOpen,
     loading: createLoading,
   } = useCreateEmployee(() => {
+    // Refetch employees list after successful creation
+    refetch();
+  });
+  // Use give permission hook
+  const {
+    givePermission,
+    isPermisDialogOpen,
+    setIsPermisDialogOpen,
+    loading: permissionLoading,
+  } = useGivePermission(() => {
     // Refetch employees list after successful creation
     refetch();
   });
@@ -137,6 +149,12 @@ const EmployeeManagement = () => {
     }
   };
 
+  // Handle give employee permission
+  const handleGivePermission = (employee: any) => {
+    console.warn('permiss employee', employee);
+    setSelectedEmployee(employee);
+    setIsPermisDialogOpen(true);
+  };
   return (
     <div className="space-y-5">
       <TitleWithDescription
@@ -199,6 +217,7 @@ const EmployeeManagement = () => {
               onViewDetails: handleViewDetails,
               onEdit: handleEditEmployee,
               onDelete: handleDeleteEmployee,
+              onGivePermission: handleGivePermission,
             })}
             total={total}
             page={page}
@@ -206,6 +225,15 @@ const EmployeeManagement = () => {
             onChange={setPage}
           />
         )}
+
+        {/* give employee permission */}
+      <GivePermissionDialog
+        open={isPermisDialogOpen}
+        onOpenChange={setIsPermisDialogOpen}
+        onSubmit={givePermission}
+        loading={permissionLoading}
+        employee={selectedEmployee}
+      />
 
       {/* Add/Edit Employee Dialog */}
       <AddEmployeeDialogWrapper

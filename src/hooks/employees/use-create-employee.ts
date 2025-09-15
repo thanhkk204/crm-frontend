@@ -2,13 +2,13 @@ import type { EmployeeFormValues } from '@/components/employees/add-employee-dia
 import { useMutation } from '@apollo/client';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { CREATE_EMPLOYEE } from '@/services/graphql/employees/mutations/create-employee';
+import { CREATE_EMPLOYEE_WITH_AUTH } from '@/services/graphql/employees/mutations/create-employee';
 
 export const useCreateEmployee = (onSuccess?: () => void) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   const [createEmployeeMutation, { loading, error }] = useMutation(
-    CREATE_EMPLOYEE,
+    CREATE_EMPLOYEE_WITH_AUTH,
     {
       onCompleted: (data) => {
         console.warn('Create employee data:', data);
@@ -41,8 +41,10 @@ export const useCreateEmployee = (onSuccess?: () => void) => {
         position: values.position || null,
         performance: values.performance || null,
         officialDate: values.officialDate || null,
+        // replce with grantAccess returned in employee
+        grantAccess: values.grantAccess || null,
+        password: values.officialDate || '',
       };
-
       await createEmployeeMutation({
         variables: { input },
         // Refetch employees list after creating

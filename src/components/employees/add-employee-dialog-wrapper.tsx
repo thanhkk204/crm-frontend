@@ -33,12 +33,12 @@ const AddEmployeeDialogWrapper = (props: AddEmployeeDialogWrapperProps) => {
       props.onSubmit(values);
     }
   };
-
   return (
     <AddEmployeeDialog
       {...props}
       onSubmit={handleSubmit}
       departmentOptions={departmentOptions}
+      employee={props.employee}
     />
   );
 };

@@ -12,6 +12,7 @@ import {
   IconUserCheck,
 } from '@tabler/icons-react';
 import { useState } from 'react';
+import { RiShieldKeyholeLine } from 'react-icons/ri';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Popover,
@@ -29,6 +30,7 @@ type EmployeeActionsPopoverProps = {
   onChangeStatus?: (employee: any) => void;
   onUpdateOfficialDate?: (employee: any) => void;
   onAdjustSalary?: (employee: any) => void;
+  onGiveLogInPermisstion?: (employee: any) => void;
   // Loading states for individual operations
   isDeleting?: boolean;
   isUpdating?: boolean;
@@ -44,11 +46,11 @@ const EmployeeActionsPopover = ({
   onChangeStatus,
   onUpdateOfficialDate,
   onAdjustSalary,
+  onGiveLogInPermisstion,
   isDeleting = false,
   isUpdating = false,
 }: EmployeeActionsPopoverProps) => {
   const [open, setOpen] = useState(false);
-
   const handleAction = (action: () => void) => {
     action();
     setOpen(false);
@@ -58,7 +60,7 @@ const EmployeeActionsPopover = ({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="ghost"
+          variant="secondary"
           size="sm"
           className="h-8 w-8 p-0 hover:bg-gray-100"
         >
@@ -76,6 +78,7 @@ const EmployeeActionsPopover = ({
 
           <Button
             type="button"
+            variant="secondary"
             onClick={() => handleAction(() => onViewDetails?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -84,6 +87,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             type="button"
             onClick={() => handleAction(() => onEdit?.(employee))}
             disabled={isUpdating || isDeleting}
@@ -119,6 +123,16 @@ const EmployeeActionsPopover = ({
           </div>
 
           <Button
+            variant="secondary"
+            onClick={() => handleAction(() => onGiveLogInPermisstion?.(employee))}
+            className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            <RiShieldKeyholeLine size={16} className="mr-3 text-gray-500" />
+            Cấp quyền đăng nhập
+          </Button>
+
+          <Button
+            variant="secondary"
             onClick={() => handleAction(() => onTransferPosition?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -127,6 +141,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onTransferDepartment?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -135,6 +150,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onChangeStatus?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -143,6 +159,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onUpdateOfficialDate?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -151,6 +168,7 @@ const EmployeeActionsPopover = ({
           </Button>
 
           <Button
+            variant="secondary"
             onClick={() => handleAction(() => onAdjustSalary?.(employee))}
             className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
           >
@@ -169,6 +187,7 @@ const EmployeeActionsPopover = ({
           </div>
 
           <Button
+            variant="secondary"
             type="button"
             onClick={() => handleAction(() => onDelete?.(employee))}
             disabled={isDeleting || isUpdating}

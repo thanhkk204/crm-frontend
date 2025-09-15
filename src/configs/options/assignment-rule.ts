@@ -5,7 +5,7 @@ export const objectLeadAssignmentType: Record<LeadAssignmentRuleAssignmentTypeEn
   [LeadAssignmentRuleAssignmentTypeEnum.AI_OPTIMIZED]: 'Tối ưu bằng AI',
   [LeadAssignmentRuleAssignmentTypeEnum.LOAD_BALANCED]: 'Cân bằng tải',
   [LeadAssignmentRuleAssignmentTypeEnum.MANUAL_OVERRIDE]: 'Gán thủ công',
-  [LeadAssignmentRuleAssignmentTypeEnum.PERFORMANCE_BASED]: 'Dựa trên hiệu suất',
+  // [LeadAssignmentRuleAssignmentTypeEnum.PERFORMANCE_BASED]: 'Dựa trên hiệu suất',
   [LeadAssignmentRuleAssignmentTypeEnum.PRODUCT_BASED]: 'Dựa trên sản phẩm',
   [LeadAssignmentRuleAssignmentTypeEnum.REGION_BASED]: 'Dựa trên khu vực',
   [LeadAssignmentRuleAssignmentTypeEnum.ROUND_ROBIN]: 'Vòng tròn luân phiên',
