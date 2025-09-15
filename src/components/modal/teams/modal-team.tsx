@@ -1,15 +1,16 @@
 import type { FC } from 'react';
-import type { CreateTeamInput, Team } from '@/generated/graphql';
+import type { CreateTeamInput, EmployeeOutput, Team } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
+import type { IOptionSelect } from '@/types/fields';
 import { useFormik } from 'formik';
-import { useCallback, useEffect, useId } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
+import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import SelectScrollDepartment from '@/components/selects-scroll/select-scroll-department';
-import SelectScrollEmployee from '@/components/selects-scroll/select-scroll-employee';
 import {
   DialogBody,
   DialogContent,
@@ -22,6 +23,7 @@ import {
   useCreateOneTeamMutation,
   useUpdateOneTeamMutation,
 } from '@/generated/graphql';
+import { joinFullName } from '@/utils/functions';
 
 type ModalTeamProps = {
   onReload?: () => void;
@@ -42,6 +44,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
     = useUpdateOneTeamMutation();
   const isLoading = loadingCreate || loadingUpdate;
   const isUpdate = !!team;
+  const [filteredEmployees, setFilteredEmployees] = useState<IOptionSelect[]>([]);
 
   const formik = useFormik<CreateTeamInput>({
     initialValues: {
@@ -98,7 +101,6 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [team, open]);
-
   return (
     <NonModalDialog open={open} onOpenChange={isLoading ? undefined : handleClose}>
       <DialogContent>
@@ -106,7 +108,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
           <DialogTitle>
             {isUpdate ? 'Chinh sửa' : 'Thêm mới'}
             {' '}
-            team mới
+            team
           </DialogTitle>
         </DialogHeader>
 
@@ -130,13 +132,25 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
                 label="Phòng ban"
                 placeholder="Chọn phòng ban"
                 formik={formik}
+                onChangeSelected={(_, { originValue }: any) => {
+                  if (originValue) {
+                    const options: IOptionSelect[] = (originValue?.employees as EmployeeOutput[]).map((option) => {
+                      return {
+                        label: joinFullName({ name: option as any }),
+                        value: option.id,
+                      };
+                    });
+                    setFilteredEmployees(options);
+                  }
+                }}
               />
-
-              <SelectScrollEmployee
+              <SelectField
                 name="teamLeaderId"
                 label="Trưởng nhóm"
                 placeholder="Chọn trưởng nhóm"
                 formik={formik}
+                options={filteredEmployees}
+                selected
               />
             </div>
 

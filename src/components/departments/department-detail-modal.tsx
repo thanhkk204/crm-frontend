@@ -23,13 +23,7 @@ type DepartmentDetailModalProps = {
     description?: string;
     status: DepartmentStatusEnum;
     managerId?: string;
-    manager?: {
-      id: string;
-      firstName?: string;
-      lastName?: string;
-      employeeCode?: string;
-      email?: string;
-    };
+    manager?: string;
     employeeCount?: number;
     budget?: number;
     employees?: Array<{
@@ -61,9 +55,8 @@ const DepartmentDetailModal = ({
   }
 
   const managerName = department.manager
-    ? `${department.manager.firstName || ''} ${department.manager.lastName || ''}`.trim()
+    ? department.manager
     : 'Chưa có trưởng phòng';
-
   return (
     <NonModalDialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -145,7 +138,7 @@ const DepartmentDetailModal = ({
                   <p className="text-sm font-medium text-gray-900">
                     {managerName}
                   </p>
-                  {department.manager?.email && (
+                  {/* {department.manager?.email && (
                     <p className="text-xs text-gray-500">
                       {department.manager.email}
                     </p>
@@ -155,7 +148,7 @@ const DepartmentDetailModal = ({
                       Mã NV:
                       {department.manager.employeeCode}
                     </p>
-                  )}
+                  )} */}
                 </div>
               </div>
             </div>

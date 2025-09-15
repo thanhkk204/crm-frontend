@@ -50,7 +50,7 @@ export type DepartmentCardData = {
   id: string;
   name: string;
   description: string;
-  manager: string;
+  manager?: string;
   employeeCount: number;
   isActive: boolean;
   status: DepartmentStatus;

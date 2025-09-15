@@ -215,13 +215,11 @@ const DepartmentManagement = () => {
       }
     }
   };
-
   // Determine if we should show loading/error/empty states
   const isLoading = loading;
   const isError = !!error;
   const isEmpty = departmentCards.length === 0 && !loading && !error;
   const shouldShowStates = isLoading || isError || isEmpty;
-
   return (
     <div className="space-y-5">
       <TitleWithDescription
@@ -339,6 +337,7 @@ const DepartmentManagement = () => {
             managerId: departmentToView.managerId,
             employeeCount: departmentToView.employeeCount,
             employees: departmentToView.employees,
+            manager: departmentToView.manager,
           }
           : undefined}
         onEdit={handleEditDepartment}
