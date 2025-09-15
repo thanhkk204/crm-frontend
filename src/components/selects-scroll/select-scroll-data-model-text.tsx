@@ -1,6 +1,6 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { TEXT_DATA_MODEL_SELECT_OPTIONS } from '@/constants/text-data-model-select-options';
 import { useMemo } from 'react';
+import { TEXT_DATA_MODEL_SELECT_OPTIONS } from '@/constants/text-data-model-select-options';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollDataModelText = <T extends boolean>({

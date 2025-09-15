@@ -1,12 +1,9 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable react/no-array-index-key */
+
 'use client';
-import type { ISetPage } from '@/types/dashboard';
 import type { FC } from 'react';
-import { Button } from '@/components/shadcn-ui/button';
-import CalendarView from '@/components/ui/calendar-view';
-import { Paper, PaperHeading, PaperIconWapper } from '@/components/ui/paper';
+import type { ISetPage } from '@/types/dashboard';
 import { addDays } from 'date-fns';
 import {
   CalendarDays,
@@ -15,6 +12,9 @@ import {
   NotebookText,
   Users,
 } from 'lucide-react';
+import { Button } from '@/components/shadcn-ui/button';
+import CalendarView from '@/components/ui/calendar-view';
+import { Paper, PaperHeading, PaperIconWapper } from '@/components/ui/paper';
 import BoxDashboardLead from '../box-dashboard-lead';
 import LineChartOverview from '../line-chart-overview';
 

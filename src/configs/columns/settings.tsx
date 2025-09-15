@@ -54,6 +54,7 @@ export const columnTableEmployee = (handlers?: {
   onViewDetails?: (employee: any) => void;
   onEdit?: (employee: any) => void;
   onDelete?: (employee: any) => void;
+  onGivePermission?: (employee: any) => void;
 }): TColumnsTable<any> => [
   {
     key: 'employee',
@@ -382,6 +383,10 @@ export const columnTableEmployee = (handlers?: {
         // TODO: Implement adjust salary functionality
       };
 
+      const handleGiveLogInPermisstion = (employee: any) => {
+        handlers?.onGivePermission?.(employee);
+      };
+
       return (
         <EmployeeActionsPopover
           employee={row}
@@ -393,6 +398,7 @@ export const columnTableEmployee = (handlers?: {
           onChangeStatus={handleChangeStatus}
           onUpdateOfficialDate={handleUpdateOfficialDate}
           onAdjustSalary={handleAdjustSalary}
+          onGiveLogInPermisstion={handleGiveLogInPermisstion}
         />
       );
     },

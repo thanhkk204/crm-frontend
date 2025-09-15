@@ -1,12 +1,12 @@
-import type { ApprovedAccessDomain } from '@/generated/graphql';
 import type { UseApprovedDomainsReturn } from '../types';
+import type { ApprovedAccessDomain } from '@/generated/graphql';
+import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import {
   useCreateApprovedAccessDomainMutation,
   useDeleteApprovedAccessDomainMutation,
   useGetApprovedAccessDomainsQuery,
 } from '@/generated/graphql';
-import { useCallback, useEffect, useState } from 'react';
-import { toast } from 'sonner';
 import { createApprovedDomainsService } from '../services/approvedDomainsService';
 
 /**

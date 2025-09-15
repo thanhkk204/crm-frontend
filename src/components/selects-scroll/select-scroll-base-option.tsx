@@ -1,6 +1,6 @@
 'use client';
-import type { IOptionSelect } from '@/types/fields';
 import type { SelectFieldProps } from '../custom-fields/select-field';
+import type { IOptionSelect } from '@/types/fields';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';

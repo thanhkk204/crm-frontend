@@ -1,4 +1,5 @@
 'use client';
+import { IconCalendarEvent, IconMailCog } from '@tabler/icons-react';
 import ProviderBox from '@/components/settings/accounts/provider-box';
 import SelectorAccountsBox from '@/components/settings/accounts/selector-accounts-box';
 import SettingsAccountsBlockListSection from '@/components/settings/accounts/settings-accounts-blocklist-section';
@@ -6,7 +7,6 @@ import HeadingForm from '@/components/ui/heading-form';
 import LinkLanguage from '@/components/ui/link-language';
 import { routerPath } from '@/configs/router-path';
 import { useProviderAccounts } from '@/services/client/accounts/use-provider-accounts';
-import { IconCalendarEvent, IconMailCog } from '@tabler/icons-react';
 
 const AccountsPage = () => {
   const { data } = useProviderAccounts();

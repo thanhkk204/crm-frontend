@@ -1,6 +1,6 @@
 'use client';
-import type { IModalDefaultProps } from '@/types/default';
 import type { FC, ReactNode } from 'react';
+import type { IModalDefaultProps } from '@/types/default';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import {

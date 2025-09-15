@@ -2,10 +2,10 @@
 /* eslint-disable ts/no-use-before-define */
 'use client';
 
-import { cn } from '@/utils/cn';
 import * as React from 'react';
-
 import * as RechartsPrimitive from 'recharts';
+
+import { cn } from '@/utils/cn';
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: '', dark: '.dark' } as const;
@@ -93,8 +93,8 @@ ${prefix} [data-chart=${id}] {
 ${colorConfig
       .map(([key, itemConfig]) => {
         const color
-      = itemConfig.theme?.[theme as keyof typeof itemConfig.theme]
-        || itemConfig.color;
+          = itemConfig.theme?.[theme as keyof typeof itemConfig.theme]
+            || itemConfig.color;
         return color ? `  --color-${key}: ${color};` : null;
       })
       .join('\n')}
@@ -124,8 +124,8 @@ const ChartTooltipContent = ({
   color,
   nameKey,
   labelKey,
-}: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
-  React.ComponentProps<'div'> & {
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip>
+  & React.ComponentProps<'div'> & {
     hideLabel?: boolean;
     hideIndicator?: boolean;
     indicator?: 'line' | 'dot' | 'dashed';
@@ -269,8 +269,8 @@ const ChartLegendContent = ({
   payload,
   verticalAlign = 'bottom',
   nameKey,
-}: React.ComponentProps<'div'> &
-  Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
+}: React.ComponentProps<'div'>
+  & Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
     hideIcon?: boolean;
     nameKey?: string;
   } & { ref?: React.RefObject<HTMLDivElement | null> }) => {

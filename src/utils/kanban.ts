@@ -1,7 +1,7 @@
 import type { FindManyLeadQuery } from '@/generated/graphql';
 import type { KanbanColumn, SalesActivityCardData } from '@/types/kanban';
-import { initObjectTranslateStatusLead } from '@/configs/status-lead';
 import { unionBy } from 'lodash-es';
+import { initObjectTranslateStatusLead } from '@/configs/status-lead';
 import { formatDate } from './date/date';
 import { joinFullName } from './functions';
 

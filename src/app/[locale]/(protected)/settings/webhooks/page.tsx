@@ -1,18 +1,5 @@
 'use client';
 
-import { DeleteConfirmationModal } from '@/components/modal/actions/delete-confirmation-modal';
-import { Badge } from '@/components/shadcn-ui/badge';
-import { Button } from '@/components/shadcn-ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/shadcn-ui/dropdown-menu';
-import { routerPath } from '@/configs/router-path';
-import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
-import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
-import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
 import {
   AlertCircle,
@@ -26,6 +13,19 @@ import {
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { DeleteConfirmationModal } from '@/components/modal/actions/delete-confirmation-modal';
+import { Badge } from '@/components/shadcn-ui/badge';
+import { Button } from '@/components/shadcn-ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/shadcn-ui/dropdown-menu';
+import { routerPath } from '@/configs/router-path';
+import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
+import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
+import { CoreObjectNameSingular } from '@/types/graphql';
 
 type WebhookStatus = 'active' | 'inactive' | 'error';
 

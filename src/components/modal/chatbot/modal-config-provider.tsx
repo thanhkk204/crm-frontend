@@ -1,6 +1,10 @@
+import type { FC } from 'react';
 import type { AiProvider, AiProviderCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import type { FC } from 'react';
+import { useFormik } from 'formik';
+import { useCallback, useEffect, useId } from 'react';
+import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputPasswordField from '@/components/custom-fields/text-field/input-password-field';
@@ -20,10 +24,6 @@ import {
   useUpdateAiProviderMutation,
 } from '@/generated/graphql';
 import { chatbotProviderSchema } from '@/validations/chatbot-provider-token-schema';
-import { useFormik } from 'formik';
-import { useCallback, useEffect, useId } from 'react';
-import { toast } from 'sonner';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalConfigProviderProps = {
   onReload?: () => void;

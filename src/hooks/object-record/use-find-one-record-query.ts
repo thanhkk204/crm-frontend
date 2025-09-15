@@ -2,10 +2,10 @@ import type {
   ObjectMetadataItem,
   RecordGqlOperationGqlRecordFields,
 } from '@/types/graphql';
+import gql from 'graphql-tag';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { capitalize } from '@/utils/capitalize';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
-import gql from 'graphql-tag';
 import { useObjectPermissions } from './use-object-permissions';
 
 export const useFindOneRecordQuery = ({

@@ -1,11 +1,11 @@
 /* eslint-disable style/indent */
 'use client';
-import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
 import type { ReactNode } from 'react';
-import { CommandItem } from '@/components/shadcn-ui/command';
-import { cn } from '@/utils/cn';
+import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
 import { Check } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
+import { CommandItem } from '@/components/shadcn-ui/command';
+import { cn } from '@/utils/cn';
 
 export type SelectOptionProps<T extends boolean = false> = {
   option: IOptionSelect;

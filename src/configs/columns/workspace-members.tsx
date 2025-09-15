@@ -2,13 +2,13 @@ import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { GetWorkspaceInvitationsQuery } from '@/generated/graphql';
 import type { ColumnTableInviteByEmail } from '@/types/columns';
 import type { IWorkspaceMember } from '@/types/graphql';
+import { IconMail, IconReload, IconTrash } from '@tabler/icons-react';
+import { formatDistance } from 'date-fns';
 import BadgeStatus from '@/components/ui/badge-status';
 import HoverItem from '@/components/ui/hover-item';
 import { SelectorWithIcon } from '@/components/ui/selector';
 import User from '@/components/ui/user';
 import { joinFullName, joinImageApi } from '@/utils/functions';
-import { IconMail, IconReload, IconTrash } from '@tabler/icons-react';
-import { formatDistance } from 'date-fns';
 
 export const columnTableInviteByEmail = ({
   handleResendWorkspaceInvitation,

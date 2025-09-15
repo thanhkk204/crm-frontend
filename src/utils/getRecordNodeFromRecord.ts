@@ -2,14 +2,14 @@ import type { RelationType } from '@/generated/graphql';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { RecordGqlNode } from '@/types/graphql/record/RecordGqlNode';
-import { FieldMetadataType } from '@/generated/graphql';
+import { isNull, isUndefined } from '@sniptt/guards';
 
+import { FieldMetadataType } from '@/generated/graphql';
 import { getNodeTypename, getObjectTypename } from '@/utils/get-node-type-name';
 import { getRecordConnectionFromRecords } from '@/utils/get-record-connection-from-record';
 import { getRefName } from '@/utils/get-ref-name';
 import { isDefined } from '@/utils/isDefined';
 import { pascalCase } from '@/utils/string/pascalCase';
-import { isNull, isUndefined } from '@sniptt/guards';
 import { isFieldRelation } from './fields/guards/is-field-relation';
 import { isFieldRelationOneToMany } from './fields/guards/is-field-relation-one-to-many';
 

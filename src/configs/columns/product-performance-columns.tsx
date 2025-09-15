@@ -1,8 +1,8 @@
 'use client';
 
 import type { Column } from 'react-data-grid';
-import { Progress } from '@/components/shadcn-ui/progress';
 import { useTranslations } from 'next-intl';
+import { Progress } from '@/components/shadcn-ui/progress';
 
 export const GetProductPerformanceColumns = (): Column<any>[] => {
   const t = useTranslations();

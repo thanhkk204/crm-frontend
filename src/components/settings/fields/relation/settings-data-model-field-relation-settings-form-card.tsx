@@ -1,11 +1,11 @@
 import type { FC } from 'react';
 import type { SettingsDataModelFieldSettingsFormCardProps } from '../../objects/settings-data-model-field-settings-form-card';
+import Image from 'next/image';
 import { SelectorWrapper } from '@/components/ui/selector';
 import { RELATION_TYPES } from '@/constants/relation-types';
 import { RelationType } from '@/generated/graphql';
 import { useFilteredObjectMetadataItems } from '@/hooks/object-metadata/use-filtered-object-metadata-items';
 import { cn } from '@/utils/cn';
-import Image from 'next/image';
 import SettingsDataModelFieldPreviewCard from '../../objects/settings-data-model-field-preview-card';
 import SettingsDataModelPreviewFormCard from '../../objects/settings-data-model-preview-form-card';
 import { SettingsDataModelFieldRelationForm } from './settings-data-model-field-relation-form';

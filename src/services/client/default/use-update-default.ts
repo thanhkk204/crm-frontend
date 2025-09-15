@@ -1,8 +1,8 @@
-import type { CoreObjectNameSingular } from '@/types/graphql';
 import type { BaseMutationOptions } from '@apollo/client';
-import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
+import type { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
 import { useCallback } from 'react';
+import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 
 type IUseUpdateDefaultPayload = {
   objectNameSingular: CoreObjectNameSingular;

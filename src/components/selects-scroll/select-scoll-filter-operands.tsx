@@ -1,8 +1,8 @@
 'use client';
-import type { IOptionSelect } from '@/types/fields';
 import type { SelectScrollStatusDefaultProps } from './select-scroll-base-option';
-import { getOperandLabel } from '@/utils/multiple-objects/get-operand-label';
+import type { IOptionSelect } from '@/types/fields';
 import { useMemo } from 'react';
+import { getOperandLabel } from '@/utils/multiple-objects/get-operand-label';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollFilterOperands = <T extends boolean>({

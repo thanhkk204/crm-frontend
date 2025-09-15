@@ -11,8 +11,8 @@ export type EmtyCardProps = {
   title?: string;
   description?: string;
   className?: string;
-} & Pick<IconMappingProps, 'icon'> &
-Pick<TitleWithDescriptionProps, 'classNameTitle'>;
+} & Pick<IconMappingProps, 'icon'>
+& Pick<TitleWithDescriptionProps, 'classNameTitle'>;
 
 const EmtyCard: FC<EmtyCardProps> = ({
   icon = 'IconFolder',

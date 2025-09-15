@@ -4,9 +4,9 @@ import type {
   DropdownValidationResult,
   EmployeeDropdownOption,
 } from '@/types/dropdown-options';
+import { useMemo } from 'react';
 import { useEmployeesListQuery } from '@/generated/graphql';
 import { formatEmployeeOptionLabel } from '@/types/dropdown-options';
-import { useMemo } from 'react';
 
 /**
  * Hook to fetch employees for manager selection in department forms

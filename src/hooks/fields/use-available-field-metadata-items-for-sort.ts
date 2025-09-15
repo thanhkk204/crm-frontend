@@ -1,7 +1,7 @@
+import { useMemo } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { filterSortableFieldMetadataItems } from '@/helpers/filter/filter-sortable-field-meta-data-items';
 import { isDefined } from '@/utils/isDefined';
-import { useMemo } from 'react';
 
 export const useAvailableFieldMetadataItemsForSort = (
   objectMetadataItemId?: string,

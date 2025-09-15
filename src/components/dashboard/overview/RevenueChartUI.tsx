@@ -1,13 +1,11 @@
 /* eslint-disable react/no-unstable-default-props */
 'use client';
 
-import type { ChartPeriod } from '@/generated/graphql';
 import type {
   ChartDataPoint,
   RevenueChartSummaryData,
 } from './hooks/useRevenueChart';
-import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
-import TextWithIcon from '@/components/design/text-with-icon';
+import type { ChartPeriod } from '@/generated/graphql';
 import React from 'react';
 import {
   Bar,
@@ -19,6 +17,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import EnhancedSummaryCards from '@/components/design/enhanced-summary-card';
+import TextWithIcon from '@/components/design/text-with-icon';
 import { CustomRangeDialog } from './custom-range-dialog';
 
 export type RevenueChartUIProps = {

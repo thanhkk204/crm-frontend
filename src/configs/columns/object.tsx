@@ -1,6 +1,12 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { IColumnTableObjectFields } from '@/types/columns/object';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
+import {
+  IconDotsVertical,
+  IconEye,
+  IconPower,
+  IconTrash,
+} from '@tabler/icons-react';
 import StatusObject from '@/components/settings/objects/status-object';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -19,12 +25,6 @@ import { dynamicPaths } from '@/configs/dynamic-paths';
 import { SETTINGS_FIELD_TYPE_CONFIGS } from '@/constants/settings-field-type-configs';
 import { cn } from '@/utils/cn';
 import { formatReplaceKey } from '@/utils/join-url';
-import {
-  IconDotsVertical,
-  IconEye,
-  IconPower,
-  IconTrash,
-} from '@tabler/icons-react';
 
 export const columnTableObjects = (
   totalCountByObjectMetadataItemNamePlural?: Record<string, number | undefined>,

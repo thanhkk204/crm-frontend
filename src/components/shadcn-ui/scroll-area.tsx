@@ -1,10 +1,10 @@
 /* eslint-disable ts/no-use-before-define */
 'use client';
 
-import { cn } from '@/utils/cn';
 import * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area';
-
 import * as React from 'react';
+
+import { cn } from '@/utils/cn';
 
 const ScrollArea = ({
   ref,

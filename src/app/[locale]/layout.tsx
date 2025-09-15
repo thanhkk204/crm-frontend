@@ -1,13 +1,13 @@
-import type { IPayloadParamsProps } from '@/types/default';
 import type { Metadata } from 'next';
+import type { IPayloadParamsProps } from '@/types/default';
+import { getMessages } from 'next-intl/server';
+import { Nunito } from 'next/font/google';
 import { PostHogProvider } from '@/components/analytics/PostHogProvider';
 import { Toaster } from '@/components/shadcn-ui/sonner';
 import ApolloWrapperProvider from '@/contexts/apollo-provider';
 import NextIntlClientCustomProvider from '@/contexts/next-intl-client-custom-provider';
 import { routing } from '@/libs/i18nNavigation';
 import { cn } from '@/utils/cn';
-import { getMessages } from 'next-intl/server';
-import { Nunito } from 'next/font/google';
 import '@/styles/global.css';
 
 export const metadata: Metadata = {

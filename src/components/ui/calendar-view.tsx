@@ -1,10 +1,10 @@
 /* eslint-disable react/no-unstable-default-props */
 import type { CalendarOptions } from '@fullcalendar/core';
-import { cn } from '@/utils/cn';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
+import { cn } from '@/utils/cn';
 import '@/styles/_full-calendar.css';
 
 type EventColors = Record<

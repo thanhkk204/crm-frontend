@@ -1,16 +1,16 @@
 'use client';
 /* eslint-disable react-hooks/exhaustive-deps */
-import type { useInputDebouncedPayload } from '@/types/hooks/use-input-debounced';
 import type { ChangeEvent, FC } from 'react';
 import type { TextAreaFieldProps } from './textarea-field';
-import { useInputDebounced } from '@/hooks/client/use-input-debounced';
+import type { useInputDebouncedPayload } from '@/types/hooks/use-input-debounced';
 import { get } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
+import { useInputDebounced } from '@/hooks/client/use-input-debounced';
 import WapperField from '../wapper-field';
 import TextAreaField from './textarea-field';
 
-type TextareaDebouncedFieldProps = {} & Omit<TextAreaFieldProps, 'value'> &
-  useInputDebouncedPayload;
+type TextareaDebouncedFieldProps = {} & Omit<TextAreaFieldProps, 'value'>
+  & useInputDebouncedPayload;
 
 const TextareaDebouncedField: FC<TextareaDebouncedFieldProps> = ({
   value,

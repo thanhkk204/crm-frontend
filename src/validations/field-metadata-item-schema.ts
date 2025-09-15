@@ -1,7 +1,7 @@
 import type { FieldMetadataItem } from '@/types/graphql';
+import { z } from 'zod';
 import { RelationType } from '@/generated-metadata/graphql';
 import { FieldMetadataType } from '@/generated/graphql';
-import { z } from 'zod';
 import { camelCaseStringSchema } from './camel-case-string-schema';
 import { metadataLabelSchema } from './metadata-label-schema';
 

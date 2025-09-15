@@ -1,9 +1,9 @@
+import type { Dispatch, FC, PropsWithChildren, SetStateAction } from 'react';
 import type { FilterableFieldType } from '@/types/fields';
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { ViewFilterOperand } from '@/types/views';
-import type { Dispatch, FC, PropsWithChildren, SetStateAction } from 'react';
-import { getRecordFilterOperands } from '@/utils/multiple-objects/get-record-filter-operands';
 import { createContext, use, useCallback, useMemo } from 'react';
+import { getRecordFilterOperands } from '@/utils/multiple-objects/get-record-filter-operands';
 
 const ApplyRecordFilterContext = createContext<ApplyFilterValues>({});
 

@@ -1,11 +1,11 @@
 'use client';
 
+import { useState } from 'react';
 import AppointmentTab from '@/app/[locale]/(protected)/customers/care/components/AppointmentTab';
 import GeneralTab from '@/app/[locale]/(protected)/customers/care/components/GeneralTab';
 import { TabButton } from '@/components/button-tab/button-tab';
 import LinkLanguage from '@/components/ui/link-language';
 import { routerPath } from '@/configs/router-path';
-import { useState } from 'react';
 
 // Tab type and constants
 type TabType = 'general' | 'appointment';

@@ -1,6 +1,10 @@
 /* eslint-disable react/no-unstable-default-props */
 'use client';
 
+import { useFormik } from 'formik';
+import { useCallback } from 'react';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
@@ -12,10 +16,6 @@ import {
 } from '@/components/shadcn-ui/dialog';
 import { Label } from '@/components/shadcn-ui/label';
 import { DepartmentStatusEnum } from '@/generated/graphql';
-import { useFormik } from 'formik';
-import { useCallback } from 'react';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type AddDepartmentDialogProps = {
   open: boolean;

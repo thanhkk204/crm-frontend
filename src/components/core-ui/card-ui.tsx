@@ -1,7 +1,7 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { ElementType, HTMLAttributes, PropsWithChildren } from 'react';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
+import { cn } from '@/utils/cn';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const cardUIVariants = cva('p-4', {
@@ -91,9 +91,9 @@ export type CardUIProps<T extends ElementType = 'div'> = {
   shadow?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
   interactive?: boolean;
   disabled?: boolean;
-} & VariantProps<typeof cardUIVariants> &
-PropsWithChildren &
-HTMLAttributes<HTMLDivElement>;
+} & VariantProps<typeof cardUIVariants>
+& PropsWithChildren
+& HTMLAttributes<HTMLDivElement>;
 
 const CardUI = <T extends ElementType = 'div'>({
   as,

@@ -1,16 +1,16 @@
-import type { ButtonProps } from '@/components/shadcn-ui/button';
 import type { Column } from 'react-data-grid';
 import type { useShowHideColumnReturn } from '../react-table-grid-custom/types';
-import { Button } from '@/components/shadcn-ui/button';
+import type { ButtonProps } from '@/components/shadcn-ui/button';
 import { PopoverTrigger } from '@radix-ui/react-popover';
 import { FiEye } from 'react-icons/fi';
+import { Button } from '@/components/shadcn-ui/button';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import { Popover, PopoverContent } from '../shadcn-ui/popover';
 
 type ButtonActionShowHideColumnsProps<T> = {
   columns?: useShowHideColumnReturn<T, unknown>['newShowhideColumns'];
-} & ButtonProps &
-Partial<
+} & ButtonProps
+& Partial<
   Pick<
     useShowHideColumnReturn<T, unknown>,
       'hiddenColumns' | 'changeHiddenColumn'

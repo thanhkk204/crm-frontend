@@ -1,5 +1,6 @@
 'use client';
 
+import { Download, Eye, FileText } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Card,
@@ -8,7 +9,6 @@ import {
   CardTitle,
 } from '@/components/shadcn-ui/card';
 import BadgeStatus from '@/components/ui/badge-status';
-import { Download, Eye, FileText } from 'lucide-react';
 
 export default function RecentReports() {
   const recentReportsData = [
@@ -48,7 +48,7 @@ export default function RecentReports() {
       <CardContent className="space-y-4">
         {recentReportsData.map((report, index) => (
           <div
-            // eslint-disable-next-line react/no-array-index-key
+
             key={index}
             className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 hover:shadow-md transition-shadow"
           >

@@ -1,6 +1,6 @@
-import type { QueryCursorDirection } from '@/utils/generateFindManyRecordsQuery';
 import type { RecordGqlOperationFilter } from './record-gql-operation-filter';
 import type { RecordGqlOperationOrderBy } from './record-gql-operation-order-by';
+import type { QueryCursorDirection } from '@/utils/generateFindManyRecordsQuery';
 
 export type RecordGqlOperationVariables = {
   filter?: RecordGqlOperationFilter;

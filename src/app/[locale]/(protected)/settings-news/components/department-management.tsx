@@ -5,6 +5,8 @@ import type {
   DepartmentCardData,
   DepartmentFormValues,
 } from '@/hooks/departments/types';
+import { IconDownload, IconPlus } from '@tabler/icons-react';
+import { useState } from 'react';
 import AddDepartmentDialogWrapper from '@/components/departments/add-department-dialog-wrapper';
 import DeleteDepartmentDialog from '@/components/departments/delete-department-dialog';
 import DepartmentDetailModal from '@/components/departments/department-detail-modal';
@@ -18,8 +20,6 @@ import { useDeleteDepartment } from '@/hooks/departments/use-delete-department';
 import { useDepartmentEmployeeManagement } from '@/hooks/departments/use-department-employee-management';
 import { useDepartmentsList } from '@/hooks/departments/use-departments-list';
 import { useUpdateDepartment } from '@/hooks/departments/use-update-department';
-import { IconDownload, IconPlus } from '@tabler/icons-react';
-import { useState } from 'react';
 
 const DepartmentManagement = () => {
   // State for modals

@@ -1,8 +1,11 @@
 'use client';
 
+import type { FC } from 'react';
 import type { ChatResponseType } from '@/generated/graphql';
 import type { IOptionSelect } from '@/types/fields';
-import type { FC } from 'react';
+import { IconArrowUp, IconEdit } from '@tabler/icons-react';
+import { uniqBy } from 'lodash-es';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   useChatWithAgentMutation,
   useGetAgentChatHistoryQuery,
@@ -10,9 +13,6 @@ import {
 } from '@/generated/graphql';
 import { randomUUID } from '@/utils/clients/functions';
 import { cn } from '@/utils/cn';
-import { IconArrowUp, IconEdit } from '@tabler/icons-react';
-import { uniqBy } from 'lodash-es';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import ChatbotMessage from '../chatbot/chatbot-message';
 import ChatbotTyping from '../chatbot/chatbot-typing';
 import ChatbotWrapperMessage from '../chatbot/chatbot-wrapper-message';

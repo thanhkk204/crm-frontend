@@ -23,6 +23,7 @@ import {
   EmployeeStatusEnum,
   EmploymentTypeEnum,
 } from '@/generated/graphql';
+import { RadioField } from '../custom-fields/radio/add-permission-radio';
 import TextAreaField from '../custom-fields/text-field/textarea-field';
 import SelectScrollDepartment from '../selects-scroll/select-scroll-department';
 import { Button } from '../shadcn-ui/button';
@@ -53,6 +54,9 @@ export type EmployeeFormValues = {
   position: EmployeePositionEnum;
   performance: number;
   officialDate: string;
+  // replce with grantAccess returned in employee
+  grantAccess: boolean;
+  password: string;
 };
 
 const validationSchema = z.object({
@@ -204,6 +208,9 @@ const AddEmployeeDialog = ({
         position: employeeData?.position || EmployeePositionEnum.STAFF,
         performance: employeeData?.performance || 0,
         officialDate: employeeData?.officialDate || '',
+        // replce with grantAccess returned in employee
+        grantAccess: employeeData?.grantAccess || false,
+        password: '',
       };
     },
     [departmentOptions, mode],
@@ -227,6 +234,9 @@ const AddEmployeeDialog = ({
       position: EmployeePositionEnum.STAFF,
       performance: 0,
       officialDate: '',
+      // replce with grantAccess returned in employee
+      grantAccess: false,
+      password: '',
     }),
     [],
   );
@@ -292,7 +302,7 @@ const AddEmployeeDialog = ({
         </DialogHeader>
 
         <DialogBody>
-          <form key={formKey} onSubmit={formik.handleSubmit} className="grid grid-cols-2 gap-4">
+          <form id={formKey} onSubmit={formik.handleSubmit} className="grid grid-cols-2 gap-4">
             <InputField
               name="lastName"
               label="Họ"
@@ -405,6 +415,16 @@ const AddEmployeeDialog = ({
               max={100}
             />
 
+            <RadioField
+              name="grantAccess" // replace with grantAccess returned in employee
+              label="Cấp quyền đăng nhập"
+              formik={formik}
+              options={[
+                { value: true, label: 'Có' },
+                { value: false, label: 'Không' },
+              ]}
+            />
+
             <DatePickerField
               selected={formik.values.officialDate ? parseDate(formik.values.officialDate) || undefined : undefined}
               onSelect={date => formik.setFieldValue('officialDate', date ? date.toISOString().split('T')[0] : '')}
@@ -412,6 +432,18 @@ const AddEmployeeDialog = ({
               placeholder="dd/mm/yyyy"
               label="Ngày chính thức"
             />
+
+            {/* Nếu chọn "Có" → hiển thị thêm field mật khẩu */}
+            {formik.values.grantAccess === true && (
+              <InputField
+                name="password"
+                type="password"
+                label="Mật khẩu đăng nhập"
+                placeholder="Nhập mật khẩu..."
+                formik={formik}
+                required
+              />
+            )}
 
             <TextAreaField
               name="notes"
@@ -436,6 +468,7 @@ const AddEmployeeDialog = ({
           <Button
             type="submit"
             disabled={loading || !formik.isValid}
+            form={formKey}
             className="bg-blue-600 hover:bg-blue-700 px-6"
           >
             {loading

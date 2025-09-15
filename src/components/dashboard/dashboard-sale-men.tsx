@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 import { Paper, PaperHeading, PaperItem } from '../ui/paper';
 import BoxDashboardLead from './box-dashboard-lead';
 import BoxDashboardNumber from './box-dashboard-number';

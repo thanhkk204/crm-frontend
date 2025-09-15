@@ -1,8 +1,8 @@
 'use client';
 
 import type { DepartmentFilters } from './types';
-import { use_GetAllDepartmentQuery } from '@/generated/graphql';
 import { useMemo, useState } from 'react';
+import { use_GetAllDepartmentQuery } from '@/generated/graphql';
 import { DepartmentStatusEnum } from './types';
 
 export const useDepartmentsList = () => {

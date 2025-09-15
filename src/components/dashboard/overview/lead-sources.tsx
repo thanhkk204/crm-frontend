@@ -1,5 +1,8 @@
 'use client';
 
+import { useState } from 'react';
+import { FaFacebookF, FaGlobe, FaRobot, FaUserEdit } from 'react-icons/fa';
+import { SiZalo } from 'react-icons/si';
 import CardUI from '@/components/core-ui/card-ui';
 import CircleFilled from '@/components/core-ui/circle-filled';
 import BottleneckItemPopover from '@/components/dashboard/overview/bottleneck-item-popover';
@@ -14,9 +17,6 @@ import {
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
 import { useDashboardFunnelQuery } from '@/generated/graphql';
-import { useState } from 'react';
-import { FaFacebookF, FaGlobe, FaRobot, FaUserEdit } from 'react-icons/fa';
-import { SiZalo } from 'react-icons/si';
 
 const LeadSources = () => {
   const [open, setOpen] = useState(false);

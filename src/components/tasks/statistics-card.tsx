@@ -1,9 +1,9 @@
 import type { FC, ReactNode } from 'react';
 import type { CardUIProps } from '../core-ui/card-ui';
 import type { IconMappingProps } from '../ui/icon-mapping';
-import { cn } from '@/utils/cn';
-
 import { cva } from 'class-variance-authority';
+
+import { cn } from '@/utils/cn';
 import CardUI from '../core-ui/card-ui';
 import IconMapping from '../ui/icon-mapping';
 

@@ -24,8 +24,8 @@ import type {
   StringFilter,
   UUIDFilter,
 } from '@/types/graphql';
-import { FieldMetadataType } from '@/generated/graphql';
 import { isObject } from '@sniptt/guards';
+import { FieldMetadataType } from '@/generated/graphql';
 import { isEmptyObject } from '../is-empty-object';
 import { isDefined } from '../isDefined';
 import { isMatchingArrayFilter } from './is-matching-array-filter';

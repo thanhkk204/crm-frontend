@@ -1,7 +1,4 @@
 'use client';
-import type { View } from '@/generated/graphql';
-import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
-import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type {
   Active,
   DragEndEvent,
@@ -9,14 +6,9 @@ import type {
   DropAnimation,
 } from '@dnd-kit/core';
 import type { FC } from 'react';
-import { OBJECTS_HARD } from '@/constants/object';
-import {
-  useKanbanPerformance,
-  useMemoryOptimization,
-  useOptimizedKanban,
-} from '@/hooks/client/use-optimized-kanban';
-import updateOneRecord from '@/services/client/object/update-one-record';
-import { checkboxValueSelected } from '@/utils/clients/control-form-selected';
+import type { View } from '@/generated/graphql';
+import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
+import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import {
   defaultDropAnimationSideEffects,
   DndContext,
@@ -33,6 +25,14 @@ import {
 } from '@dnd-kit/sortable';
 import { get } from 'lodash-es';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { OBJECTS_HARD } from '@/constants/object';
+import {
+  useKanbanPerformance,
+  useMemoryOptimization,
+  useOptimizedKanban,
+} from '@/hooks/client/use-optimized-kanban';
+import updateOneRecord from '@/services/client/object/update-one-record';
+import { checkboxValueSelected } from '@/utils/clients/control-form-selected';
 import { Portal } from '../ui/portal';
 import KanbanSalesActivities from './kanban-sales-activities';
 import KanbanSalesActivitiesWrapper from './kanban-sales-activities-wrapper';

@@ -39,19 +39,19 @@ const useShowHideColumn = <T, SR>({
     (filterColumns: TColumnsTable<T, SR>, arrLoctions = locationColumns) => {
       return arrLoctions?.length > 0
         ? arrLoctions?.reduce(
-          (total, current) => {
-            const currentColumns = filterColumns?.find((item) => {
-              const newItem = item as Column<T>;
-              return newItem?.key === current;
-            });
+            (total, current) => {
+              const currentColumns = filterColumns?.find((item) => {
+                const newItem = item as Column<T>;
+                return newItem?.key === current;
+              });
 
-            if (currentColumns) {
-              total = [...total, currentColumns];
-            }
-            return total;
-          },
-          [] as TColumnsTable<T, SR>,
-        )
+              if (currentColumns) {
+                total = [...total, currentColumns];
+              }
+              return total;
+            },
+            [] as TColumnsTable<T, SR>,
+          )
         : filterColumns;
     },
     [locationColumns],

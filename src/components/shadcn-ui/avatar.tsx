@@ -1,9 +1,9 @@
 'use client';
 
-import { cn } from '@/utils/cn';
 import * as AvatarPrimitive from '@radix-ui/react-avatar';
-
 import * as React from 'react';
+
+import { cn } from '@/utils/cn';
 
 const Avatar = ({
   ref,

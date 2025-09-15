@@ -1,5 +1,5 @@
-import type { ISelectorWrapperProps } from '@/components/ui/selector';
 import type { FC, PropsWithChildren, ReactNode } from 'react';
+import type { ISelectorWrapperProps } from '@/components/ui/selector';
 import {
   SelectorDescription,
   SelectorTitle,

@@ -1,13 +1,13 @@
 'use client';
 
-import { Button } from '@/components/shadcn-ui/button';
-import { Card } from '@/components/shadcn-ui/card';
 import {
   IconAlertCircle,
   IconBuilding,
   IconPlus,
   IconRefresh,
 } from '@tabler/icons-react';
+import { Button } from '@/components/shadcn-ui/button';
+import { Card } from '@/components/shadcn-ui/card';
 
 type DepartmentListStatesProps = {
   loading: boolean;

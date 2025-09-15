@@ -2,8 +2,8 @@
 'use client';
 
 import type { DepartmentFormValues } from './types';
-import { use_UpdateOneDepartmentMutation } from '@/generated/graphql';
 import { toast } from 'sonner';
+import { use_UpdateOneDepartmentMutation } from '@/generated/graphql';
 
 export const useUpdateDepartment = (onSuccess?: () => void) => {
   const [updateDepartmentMutation, { loading, error }]

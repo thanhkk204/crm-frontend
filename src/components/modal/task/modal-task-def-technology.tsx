@@ -3,6 +3,7 @@
 
 import type { Task } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
+import { useMemo, useState } from 'react';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import EmtyCard from '@/components/core-ui/emty-card';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -24,7 +25,6 @@ import { optionsTaskPriority, optionsTaskStatus } from '@/configs/options/task';
 import { getValueTask } from '@/utils/clients/get-value-task';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
-import { useMemo, useState } from 'react';
 
 type ModalTaskDEFProps = {
   workData?: Task;

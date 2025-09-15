@@ -1,5 +1,6 @@
 'use client';
 
+import { Download } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Card,
@@ -7,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/shadcn-ui/card';
-import { Download } from 'lucide-react';
 
 export default function ProcessReportTab() {
   return (
@@ -79,7 +79,7 @@ export default function ProcessReportTab() {
               width: '39%',
             },
           ].map((stage, index) => (
-            // eslint-disable-next-line react/no-array-index-key
+
             <div key={index} className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">

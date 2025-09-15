@@ -1,5 +1,10 @@
-/* eslint-disable react/no-array-index-key */
 'use client';
+import { formatDistance } from 'date-fns';
+import { useMemo } from 'react';
+import { FiShoppingCart } from 'react-icons/fi';
+import { IoWarningOutline } from 'react-icons/io5';
+import { MdAttachMoney } from 'react-icons/md';
+import { RiVipLine } from 'react-icons/ri';
 import NotableOrderCard from '@/components/order-management/notable-order-card';
 import RecentActivityCard from '@/components/order-management/recent-activity-card';
 import InfoCard from '@/components/sales-activities/info-card';
@@ -12,12 +17,6 @@ import {
 } from '@/generated/graphql';
 import { isBeforeDate } from '@/utils/date/date';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
-import { formatDistance } from 'date-fns';
-import { useMemo } from 'react';
-import { FiShoppingCart } from 'react-icons/fi';
-import { IoWarningOutline } from 'react-icons/io5';
-import { MdAttachMoney } from 'react-icons/md';
-import { RiVipLine } from 'react-icons/ri';
 import EmtyCard from '../core-ui/emty-card';
 import { ScrollArea } from '../shadcn-ui/scroll-area';
 

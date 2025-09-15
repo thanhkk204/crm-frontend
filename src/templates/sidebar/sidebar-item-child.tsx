@@ -1,8 +1,8 @@
 'use client';
 import type { FC } from 'react';
+import { useTranslations } from 'next-intl';
 import LinkLanguage from '@/components/ui/link-language';
 import { cn } from '@/utils/cn';
-import { useTranslations } from 'next-intl';
 
 type SidebarItemChildProps = {
   title?: string;

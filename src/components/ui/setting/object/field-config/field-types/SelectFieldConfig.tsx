@@ -1,9 +1,9 @@
 import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
+import { FaPlus, FaStar, FaTrash } from 'react-icons/fa6';
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
-import { FaPlus, FaStar, FaTrash } from 'react-icons/fa6';
 
 type SelectFieldConfigProps = {
   config: FieldConfig;

@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@/components/shadcn-ui/button';
 import { useState } from 'react';
+import { Button } from '@/components/shadcn-ui/button';
 import AutoAssignLeadsModal from './auto-assign-leads-modal';
 
 const DemoAutoAssign = () => {

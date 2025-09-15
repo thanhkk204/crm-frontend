@@ -1,10 +1,10 @@
 import type { ColumnData } from '@/components/customers/tabs/types/customer-list-types';
 import type { CustomerFilters } from '@/hooks/customers/use-customer-filters';
 import type { IOptionSelect } from '@/types/fields';
+import React from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import { ColumnToggleDropdown } from '@/components/customers/column-toggle-dropdown';
-import React from 'react';
 import { sortOptions, statusOptions } from '../constants/filter-options';
 
 type BasicFiltersProps = {

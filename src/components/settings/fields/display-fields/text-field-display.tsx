@@ -1,6 +1,6 @@
 'use client';
-import type { IFieldDisplay } from '@/types/fields';
 import type { FC } from 'react';
+import type { IFieldDisplay } from '@/types/fields';
 import { isFieldText } from '@/utils/fields/guards/is-field-text';
 import TextDisplay from '../display/text-display';
 

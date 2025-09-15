@@ -1,7 +1,7 @@
 import type { ImageProps } from 'next/image';
 import type { FC } from 'react';
-import { imagePath } from '@/configs/image-path';
 import Image from 'next/image';
+import { imagePath } from '@/configs/image-path';
 
 type LogoProps = Omit<ImageProps, 'src' | 'alt'>;
 

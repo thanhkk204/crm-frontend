@@ -2,11 +2,11 @@
 
 // Types
 import type { ApprovedAccessDomain } from '@/generated/graphql';
-import { DeleteConfirmationModal } from '@/components/modal/actions/delete-confirmation-modal';
-import { routerPath } from '@/configs/router-path';
-
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
+
+import { DeleteConfirmationModal } from '@/components/modal/actions/delete-confirmation-modal';
+import { routerPath } from '@/configs/router-path';
 import { ApprovedDomainsSection } from './components/ApprovedDomainsSection';
 
 import { AuthenticationSection } from './components/AuthenticationSection';

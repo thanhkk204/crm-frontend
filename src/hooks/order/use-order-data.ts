@@ -6,10 +6,10 @@ import type {
   RecordGqlOperationSignature,
 } from '@/types/graphql';
 import type { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import { useGetCustomersWithTiersAndBehaviorsQuery } from '@/generated/graphql';
-import { useCombinedFindManyRecords } from '@/hooks/multiple-objects/use-combined-find-many-records';
 import { gql } from '@apollo/client';
 import { useMemo } from 'react';
+import { useGetCustomersWithTiersAndBehaviorsQuery } from '@/generated/graphql';
+import { useCombinedFindManyRecords } from '@/hooks/multiple-objects/use-combined-find-many-records';
 
 export const useOrderData = () => {
   const { data: customerData, loading: customerLoading }

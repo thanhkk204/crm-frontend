@@ -1,15 +1,15 @@
 'use client';
-import type { FieldWapperOmit, IFormDefault } from '@/types/fields';
 import type { ComponentProps } from 'react';
-import { Textarea } from '@/components/shadcn-ui/textarea';
-import { cn } from '@/utils/cn';
+import type { FieldWapperOmit, IFormDefault } from '@/types/fields';
 import { get } from 'lodash-es';
 import { useMemo } from 'react';
+import { Textarea } from '@/components/shadcn-ui/textarea';
+import { cn } from '@/utils/cn';
 import WapperField from '../wapper-field';
 
-export type TextAreaFieldProps = {} & ComponentProps<'textarea'> &
-  IFormDefault<any> &
-  FieldWapperOmit;
+export type TextAreaFieldProps = {} & ComponentProps<'textarea'>
+  & IFormDefault<any>
+  & FieldWapperOmit;
 
 const TextAreaField = ({
   ref,

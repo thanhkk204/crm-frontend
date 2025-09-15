@@ -1,8 +1,21 @@
 /* eslint-disable style/indent */
-/* eslint-disable react/no-array-index-key */
+
 'use client';
 
 import type { TransformedKpiData } from '@/types/kpi';
+import {
+  AlertTriangle,
+  CheckCircle,
+  ChevronDown,
+  Minus,
+  Plus,
+  Search,
+  Target,
+  TrendingDown,
+  TrendingUp,
+  XCircle,
+} from 'lucide-react';
+import { useMemo, useState } from 'react';
 import CreateKpiDialog from '@/components/report-management/create-kpi-dialog';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -27,24 +40,11 @@ import {
 } from '@/components/shadcn-ui/tabs';
 import { KpiCategory } from '@/generated/graphql';
 import { useKpiData } from '@/hooks/kpi/use-kpi-data';
+
 import {
   getKpiStatusLabel,
   KPI_CATEGORY_LABELS,
 } from '@/utils/kpi-enum-mappings';
-import {
-  AlertTriangle,
-  CheckCircle,
-  ChevronDown,
-  Minus,
-  Plus,
-  Search,
-  Target,
-  TrendingDown,
-  TrendingUp,
-  XCircle,
-} from 'lucide-react';
-
-import { useMemo, useState } from 'react';
 import { KpiDetailDialog } from './kpi-detail-dialog';
 
 export default function KpisReportTab() {

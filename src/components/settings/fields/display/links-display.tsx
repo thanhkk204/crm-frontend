@@ -1,11 +1,11 @@
 import type { FieldLinksValue } from '@/types/fieldDataTypes';
+import { Fragment, useMemo } from 'react';
 import { RoundedLink } from '@/components/ui/rounded-link';
 import { LinkType, SocialLink } from '@/components/ui/social-link';
 import { isDefined } from '@/utils/isDefined';
 import { checkUrlType } from '@/utils/url/check-url-type';
 import { getAbsoluteUrlOrThrow } from '@/utils/url/get-absolute-url-or-throw';
 import { getUrlHostnameOrThrow } from '@/utils/url/get-url-hostname-or-throw';
-import { Fragment, useMemo } from 'react';
 
 type LinksDisplayProps = {
   value?: FieldLinksValue;

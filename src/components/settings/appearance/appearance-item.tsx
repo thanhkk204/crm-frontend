@@ -1,7 +1,7 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, PropsWithChildren } from 'react';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
+import { cn } from '@/utils/cn';
 
 const appearanceItemVariants = cva(
   'w-40 h-20 rounded-md border box-border flex items-end pl-6 pt-6 overflow-hidden cursor-pointer transition-all duration-300 ease-in-out',
@@ -21,8 +21,8 @@ const appearanceItemVariants = cva(
 export type AppearanceItemProps = {
   className?: string;
   isGroupHover?: boolean;
-} & VariantProps<typeof appearanceItemVariants> &
-PropsWithChildren;
+} & VariantProps<typeof appearanceItemVariants>
+& PropsWithChildren;
 
 const AppearanceItem: FC<AppearanceItemProps> = ({
   color = 'light',

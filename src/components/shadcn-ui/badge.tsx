@@ -1,9 +1,9 @@
 'use client';
 import type { VariantProps } from 'class-variance-authority';
-import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
-
 import * as React from 'react';
+
+import { cn } from '@/utils/cn';
 
 const badgeVariants = cva('inline-flex items-center', {
   variants: {
@@ -29,8 +29,8 @@ const badgeVariants = cva('inline-flex items-center', {
 
 export type BadgeProps = {
   isReset?: boolean;
-} & React.HTMLAttributes<HTMLDivElement> &
-VariantProps<typeof badgeVariants>;
+} & React.HTMLAttributes<HTMLDivElement>
+& VariantProps<typeof badgeVariants>;
 
 function Badge({ className, variant, isReset, ...props }: BadgeProps) {
   return (

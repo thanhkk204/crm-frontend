@@ -1,10 +1,10 @@
 'use client';
 
 import type { EmailPasswordResetLinkMutationVariables } from '@/generated/graphql';
-import { useAuth } from '@/contexts/auth-provider';
-import { useEmailPasswordResetLinkMutation } from '@/generated/graphql';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
+import { useAuth } from '@/contexts/auth-provider';
+import { useEmailPasswordResetLinkMutation } from '@/generated/graphql';
 
 export const useEmailPasswordResetLink = () => {
   const { currentWorkspace, workspaceMember } = useAuth();

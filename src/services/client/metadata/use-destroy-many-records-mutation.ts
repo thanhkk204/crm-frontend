@@ -1,9 +1,9 @@
+import gql from 'graphql-tag';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
 import { capitalize } from '@/utils/capitalize';
 import { getDestroyManyRecordsMutationResponseField } from '@/utils/fields/get-destroy-many-records-mutation-response-field';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
-import gql from 'graphql-tag';
 
 export const useDestroyManyRecordsMutation = ({
   objectNameSingular,

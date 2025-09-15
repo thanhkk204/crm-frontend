@@ -1,6 +1,6 @@
 'use client';
-import type { OrderState } from '@/generated/graphql';
 import type { FC } from 'react';
+import type { OrderState } from '@/generated/graphql';
 import { ORDER_STATE_LABELS } from '@/types/order';
 import BadgeUrgent from '../core-ui/badge-urgent';
 

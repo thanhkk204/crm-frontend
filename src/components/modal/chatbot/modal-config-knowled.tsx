@@ -1,6 +1,10 @@
+import type { FC } from 'react';
 import type { KnowledgeBaseCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import type { FC } from 'react';
+import { useFormik } from 'formik';
+import { useCallback, useEffect, useId } from 'react';
+import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import { SelectScrollKnowledgeAccessLevel } from '@/components/selects-scroll/select-scroll-knowledge-access-level';
@@ -21,10 +25,6 @@ import {
   useUpdateKnowledgeBaseMutation,
 } from '@/generated/graphql';
 import { chatbotKnowledgeSchema } from '@/validations/chatbot-knowledge-token-schema';
-import { useFormik } from 'formik';
-import { useCallback, useEffect, useId } from 'react';
-import { toast } from 'sonner';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalConfigKnowledgeProps = {
   onReload?: () => void;

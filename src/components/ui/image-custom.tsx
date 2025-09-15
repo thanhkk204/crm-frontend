@@ -1,15 +1,15 @@
 'use client';
 import type { ImageProps } from 'next/image';
 import type { FC } from 'react';
+import Image from 'next/image';
 import { imagePath } from '@/configs/image-path';
 import { useMediaFallback } from '@/hooks/client/use-media-fallback';
-import Image from 'next/image';
 
 export type ImageCustomProps = {
   isLocal?: boolean;
   fallbackSrc?: string;
-} & Omit<ImageProps, 'src'> &
-Partial<Pick<ImageProps, 'src'>>;
+} & Omit<ImageProps, 'src'>
+& Partial<Pick<ImageProps, 'src'>>;
 
 const ImageCustom: FC<ImageCustomProps> = ({
   alt,

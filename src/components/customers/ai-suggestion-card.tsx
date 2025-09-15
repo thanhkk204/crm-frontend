@@ -1,5 +1,4 @@
 'use client';
-import { cn } from '@/utils/cn';
 import {
   AlertTriangle,
   ArrowRight,
@@ -7,6 +6,7 @@ import {
   Eye,
   TrendingUp,
 } from 'lucide-react';
+import { cn } from '@/utils/cn';
 import { Badge } from '../shadcn-ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../shadcn-ui/card';
 

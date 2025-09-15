@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
-import { cn } from '@/utils/cn';
 import { isNonEmptyString } from '@sniptt/guards';
 import Link from 'next/link';
+import { cn } from '@/utils/cn';
 
 type RoundedLinkProps = {
   href: string;

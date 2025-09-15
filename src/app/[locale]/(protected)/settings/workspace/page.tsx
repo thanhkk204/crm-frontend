@@ -1,4 +1,5 @@
 'use client';
+import { useCallback } from 'react';
 import ImageUploadField from '@/components/custom-fields/image-upload-field';
 import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
 import ModalActionDelete from '@/components/modal/actions/modal-action-delete';
@@ -8,7 +9,6 @@ import { useAuth } from '@/contexts/auth-provider';
 import { useUpdateWorkspaceMutation } from '@/generated/graphql';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { useUploadWorkspace } from '@/services/client/workspace/use-upload-workspace';
-import { useCallback } from 'react';
 
 const PageWorkspace = () => {
   const { currentWorkspace } = useAuth();

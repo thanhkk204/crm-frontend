@@ -1,5 +1,7 @@
 'use client';
 import type { FC } from 'react';
+import { AlertTriangle, Info } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Dialog,
@@ -16,8 +18,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/shadcn-ui/select';
-import { AlertTriangle, Info } from 'lucide-react';
-import { useState } from 'react';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import { Label } from '../shadcn-ui/label';
 

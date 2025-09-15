@@ -1,7 +1,7 @@
 import type { TUseRecordIndexTableQueryPayload } from '@/hooks/object/use-record-index-table-query';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import { useRecordIndexTableQuery } from '@/hooks/object/use-record-index-table-query';
 import { useState } from 'react';
+import { useRecordIndexTableQuery } from '@/hooks/object/use-record-index-table-query';
 
 type IUseFindManyDefaultPayload = {} & TUseRecordIndexTableQueryPayload;
 

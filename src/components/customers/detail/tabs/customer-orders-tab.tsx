@@ -1,8 +1,8 @@
 'use client';
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
+import { CreditCard, Package } from 'lucide-react';
 import { useFindOneRecord } from '@/hooks/object-record/use-find-one-record';
 import { CoreObjectNameSingular } from '@/types/graphql';
-import { CreditCard, Package } from 'lucide-react';
 
 type CustomerOrdersTabProps = {
   customer: CustomerDisplayData;

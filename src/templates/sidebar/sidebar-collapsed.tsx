@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 'use client';
 import type { FC } from 'react';
 import type { SidebarAccordionProps } from './sidebar-accordion';

@@ -1,11 +1,11 @@
 'use client';
 
+import { useState } from 'react';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/shadcn-ui/popover';
-import { useState } from 'react';
 
 type FunnelStageData = {
   statusLabel: string;

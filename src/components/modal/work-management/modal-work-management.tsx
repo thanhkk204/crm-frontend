@@ -1,7 +1,11 @@
-import type { CreateTaskInput } from '@/generated/graphql';
-import type { IModalDefaultProps } from '@/types/default';
 import type { FC } from 'react';
 import type { ZodError } from 'zod';
+import type { CreateTaskInput } from '@/generated/graphql';
+import type { IModalDefaultProps } from '@/types/default';
+import { useFormik } from 'formik';
+import { useEffect, useId, useState } from 'react';
+import { toast } from 'sonner';
+import { z } from 'zod';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -27,10 +31,6 @@ import {
   useCreateTaskMutation,
 } from '@/generated/graphql';
 import { useUpdateOneTask } from '@/services/client/object/use-update-one-task';
-import { useFormik } from 'formik';
-import { useEffect, useId, useState } from 'react';
-import { toast } from 'sonner';
-import { z } from 'zod';
 
 type ModalWorkManagementProps = {
   reset?: () => void;

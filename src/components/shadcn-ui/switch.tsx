@@ -2,10 +2,10 @@
 
 import type { VariantProps } from 'class-variance-authority';
 
-import { cn } from '@/utils/cn';
 import * as SwitchPrimitives from '@radix-ui/react-switch';
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
+import { cn } from '@/utils/cn';
 
 const switchVariants = cva(
   'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 data-[state=unchecked]:bg-input',
@@ -25,8 +25,8 @@ const switchVariants = cva(
 
 export type SwitchProps = {} & React.ComponentPropsWithoutRef<
   typeof SwitchPrimitives.Root
-> &
-VariantProps<typeof switchVariants>;
+>
+& VariantProps<typeof switchVariants>;
 
 const Switch = ({
   ref,

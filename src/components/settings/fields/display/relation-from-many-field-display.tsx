@@ -1,7 +1,7 @@
 import type { IFieldDisplay } from '@/types/fields';
+import { useMemo } from 'react';
 import AvatarChip from '@/components/ui/avatar-chip';
 import { useRelationToOneFieldDisplay } from '@/hooks/fields/use-relation-to-one-field-display';
-import { useMemo } from 'react';
 
 export const RelationFromManyFieldDisplay = ({
   fieldDefinition,

@@ -1,10 +1,10 @@
 import type { SSOSectionProps } from '../types';
+import { ChevronRight, Link2 } from 'lucide-react';
+import React, { useCallback } from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Switch } from '@/components/shadcn-ui/switch';
-import { ChevronRight, Link2 } from 'lucide-react';
-import React, { useCallback } from 'react';
 
 export const SSOSection: React.FC<SSOSectionProps> = ({
   ssoActive,

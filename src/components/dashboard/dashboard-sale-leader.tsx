@@ -1,4 +1,3 @@
-/* eslint-disable react/no-array-index-key */
 import { Button } from '../shadcn-ui/button';
 import { Paper, PaperHeading, PaperItem } from '../ui/paper';
 import BoxDashboardChannel from './box-dashboard-channel';

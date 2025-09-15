@@ -1,8 +1,8 @@
 'use client';
 import type { FC } from 'react';
-import { usePagination } from '@/hooks/client/use-pagination';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Fragment } from 'react';
+import { usePagination } from '@/hooks/client/use-pagination';
 import {
   PaginationContent,
   PaginationEllipsis,
@@ -51,7 +51,7 @@ const Pagination: FC<PaginationProps> = ({
         {pagesToShow?.map((pageShow, index) => {
           const isDot = pageShow === dot;
           return (
-            // eslint-disable-next-line react/no-array-index-key
+
             <Fragment key={index}>
               {!isDot && (
                 <PaginationItem

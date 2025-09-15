@@ -1,10 +1,10 @@
 'use client';
 
 import type React from 'react';
+import { MessageCircle, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { cn } from '@/utils/cn';
-import { MessageCircle, Sparkles } from 'lucide-react';
 import ChatbotWrapper from './chatbot-wrapper';
 
 type ChatbotButtonProps = {

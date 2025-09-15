@@ -1,5 +1,5 @@
-import { getAggregateQueryName } from '@/hooks/object-record/get-aggregate-query-name';
 import { useApolloClient } from '@apollo/client';
+import { getAggregateQueryName } from '@/hooks/object-record/get-aggregate-query-name';
 
 export const useRefetchAggregateQueries = ({
   objectMetadataNamePlural,

@@ -1,9 +1,9 @@
 import type { CalendarChannelVisibility } from '@/generated/graphql';
 import type { CalendarChannel } from '@/types/graphql';
-import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
-import { CoreObjectNameSingular } from '@/types/graphql';
 import { useMutation } from '@apollo/client';
 import { useCallback } from 'react';
+import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
+import { CoreObjectNameSingular } from '@/types/graphql';
 
 export const useUpdateCalendarChannels = () => {
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({

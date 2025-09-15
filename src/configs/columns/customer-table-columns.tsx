@@ -1,19 +1,19 @@
 /* eslint-disable style/indent */
-import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import type { Column } from 'react-data-grid';
+import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
+import Link from 'next/link';
+import { BsEye, BsFillTelephoneFill } from 'react-icons/bs';
+
+// import { CustomerBehaviorType } from '@/generated/graphql';
+
+import { FiMail } from 'react-icons/fi';
 import ButtonCustom from '@/components/core-ui/button-custom';
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from '@/components/shadcn-ui/avatar';
-
-// import { CustomerBehaviorType } from '@/generated/graphql';
-
 import { Badge } from '@/components/shadcn-ui/badge';
-import Link from 'next/link';
-import { BsEye, BsFillTelephoneFill } from 'react-icons/bs';
-import { FiMail } from 'react-icons/fi';
 
 // Type for action handlers
 export type CustomerTableActions = {

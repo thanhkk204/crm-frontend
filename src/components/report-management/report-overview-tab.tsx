@@ -1,12 +1,8 @@
-/* eslint-disable react/no-array-index-key */
 /* eslint-disable react-dom/no-missing-button-type */
 /* eslint-disable react/no-nested-component-definitions */
 
 'use client';
 
-import { Card, CardContent } from '@/components/shadcn-ui/card';
-import { Skeleton } from '@/components/shadcn-ui/skeleton';
-import { useFetchOverviewReportLazyQuery } from '@/generated/graphql';
 import {
   AlertTriangle,
   BarChart3,
@@ -21,6 +17,9 @@ import {
 } from 'lucide-react';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
+import { Card, CardContent } from '@/components/shadcn-ui/card';
+import { Skeleton } from '@/components/shadcn-ui/skeleton';
+import { useFetchOverviewReportLazyQuery } from '@/generated/graphql';
 import { useOrderProvider } from '../order-management/components/order-provider';
 import RecentReports from './report-recent-reports';
 

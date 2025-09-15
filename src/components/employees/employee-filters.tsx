@@ -1,6 +1,8 @@
 'use client';
 
 import type { EmployeeListFilters } from '@/hooks/employees/use-employees-list';
+import { IconFilter, IconX } from '@tabler/icons-react';
+import { useState } from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import { Button } from '@/components/shadcn-ui/button';
@@ -13,8 +15,6 @@ import {
 } from '@/components/shadcn-ui/popover';
 import { EmployeeStatusEnum, EmploymentTypeEnum } from '@/generated/graphql';
 import { useDepartmentsForEmployee } from '@/hooks/employees/use-departments-for-employee';
-import { IconFilter, IconX } from '@tabler/icons-react';
-import { useState } from 'react';
 
 type EmployeeFiltersProps = {
   filters: EmployeeListFilters;

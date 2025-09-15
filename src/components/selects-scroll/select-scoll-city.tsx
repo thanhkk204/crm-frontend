@@ -1,6 +1,6 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { useFindManyProvincesQuery } from '@/generated/graphql';
 import { useMemo } from 'react';
+import { useFindManyProvincesQuery } from '@/generated/graphql';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollCity = <T extends boolean>({

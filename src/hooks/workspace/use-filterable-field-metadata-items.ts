@@ -1,10 +1,10 @@
 import type { CurrentWorkspace } from '@/types/graphql';
+import { useMemo } from 'react';
 import { useAuth } from '@/contexts/auth-provider';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { FeatureFlagKey } from '@/generated/graphql';
 import { getFilterFilterableFieldMetadataItems } from '@/helpers/filter/get-filter-filterable-field-metadata-items';
 import { checkIfFeatureFlagIsEnabledOnWorkspace } from '@/utils/workspace/check-if-feature-flag-is-enabled-on-workspace';
-import { useMemo } from 'react';
 
 export const useFilterableFieldMetadataItems = (
   objectMetadataItemId: string,

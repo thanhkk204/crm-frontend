@@ -1,6 +1,10 @@
+import type { FC } from 'react';
 import type { AiModel, AiModelCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import type { FC } from 'react';
+import { useFormik } from 'formik';
+import { useCallback, useEffect, useId } from 'react';
+import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import SelectScrollChatbotProvider from '@/components/selects-scroll/select-scroll-chatbot-provider';
 import {
@@ -16,10 +20,6 @@ import {
   useUpdateAiModelMutation,
 } from '@/generated/graphql';
 import { chatbotModelSchema } from '@/validations/chatbot-model-token-schema';
-import { useFormik } from 'formik';
-import { useCallback, useEffect, useId } from 'react';
-import { toast } from 'sonner';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalConfigProviderProps = {
   onReload?: () => void;

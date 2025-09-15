@@ -4,6 +4,8 @@ import type {
   EmployeeLevelEnum,
   EmployeePositionEnum,
 } from '@/generated/graphql';
+import { IconMail, IconPhone, IconSearch, IconUser } from '@tabler/icons-react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import {
@@ -21,8 +23,6 @@ import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import BadgeStatus from '@/components/ui/badge-status';
 import { EmployeeStatusEnum } from '@/generated/graphql';
 import { useEmployeesList } from '@/hooks/employees/use-employees-list';
-import { IconMail, IconPhone, IconSearch, IconUser } from '@tabler/icons-react';
-import { useMemo, useState } from 'react';
 
 type Employee = {
   id: string;

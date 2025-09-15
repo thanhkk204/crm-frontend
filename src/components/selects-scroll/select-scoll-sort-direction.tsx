@@ -1,7 +1,7 @@
 import type { SelectScrollBaseProps } from '@/types/default';
 import type { IOptionSelect } from '@/types/fields';
-import { RECORD_SORT_DIRECTIONS } from '@/types/fields';
 import { useMemo } from 'react';
+import { RECORD_SORT_DIRECTIONS } from '@/types/fields';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollSortDirection = <T extends boolean>({

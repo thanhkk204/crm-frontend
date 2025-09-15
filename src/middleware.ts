@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
-import arcjet from '@/libs/Arcjet';
 import { detectBot } from '@arcjet/next';
 import createMiddleware from 'next-intl/middleware';
+import arcjet from '@/libs/Arcjet';
 import { arrAuthPath } from './constants/public-path';
 import { getAccessTokenMiddleware } from './helpers/middleware';
 import { routing } from './libs/i18nNavigation';

@@ -1,11 +1,11 @@
 'use client';
 import type { FC } from 'react';
+import { ThumbsDown, ThumbsUp } from 'lucide-react';
+import { useMemo } from 'react';
 import { IconIllustrationStar } from '@/components/icons';
 import { Button } from '@/components/shadcn-ui/button';
 import { optionsAiSuggestions } from '@/configs/options/lead';
 import { cn } from '@/utils/cn';
-import { ThumbsDown, ThumbsUp } from 'lucide-react';
-import { useMemo } from 'react';
 import BadgeUrgent from '../core-ui/badge-urgent';
 import { Skeleton } from '../shadcn-ui/skeleton';
 import RenderLoopChildren from '../ui/render-loop-chilren';

@@ -1,9 +1,9 @@
 'use client';
-import type { IValueSidebarToggle } from '@/types/cookie';
 import type { FC, PropsWithChildren } from 'react';
+import type { IValueSidebarToggle } from '@/types/cookie';
+import { createContext, use, useCallback, useMemo, useState } from 'react';
 import { SIDEBAR_SIZE_COLLAPSED, SIDEBAR_SIZE_EXPANDED } from '@/constants/app';
 import { setCookieSidebarToggle } from '@/utils/cookie/sidebar-toggle';
-import { createContext, use, useCallback, useMemo, useState } from 'react';
 
 const SidebarToggle = createContext<IValueSidebarToggle>({
   handleToggle: () => {},

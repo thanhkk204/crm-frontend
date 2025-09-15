@@ -1,7 +1,7 @@
 import type { FieldEmailsValue } from '@/types/fieldDataTypes';
+import { useMemo } from 'react';
 import { RoundedLink } from '@/components/ui/rounded-link';
 import { isDefined } from '@/utils/isDefined';
-import { useMemo } from 'react';
 
 type EmailsDisplayProps = {
   value?: FieldEmailsValue;

@@ -3,15 +3,15 @@
 'use client';
 import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
 import type { TooltipsProps } from './tooltip';
-import { useCopy } from '@/hooks/client/use-copy';
 import { useTranslations } from 'next-intl';
+import { useCopy } from '@/hooks/client/use-copy';
 import Tooltip from './tooltip';
 
 type CopyBoxProps = {
   text: string;
-} & PropsWithChildren &
-HTMLAttributes<HTMLDivElement> &
-Pick<TooltipsProps, 'contentProps'>;
+} & PropsWithChildren
+& HTMLAttributes<HTMLDivElement>
+& Pick<TooltipsProps, 'contentProps'>;
 
 const CopyBox: FC<CopyBoxProps> = ({
   children,

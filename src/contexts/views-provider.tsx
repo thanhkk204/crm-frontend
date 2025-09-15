@@ -1,11 +1,11 @@
 'use client';
-import type { View } from '@/generated/graphql';
 import type { OperationVariables } from '@apollo/client';
 import type { FC, PropsWithChildren } from 'react';
+import type { View } from '@/generated/graphql';
+import { createContext, use, useCallback, useMemo } from 'react';
 import { findAllViewsOperationSignatureFactory } from '@/helpers/operation-signatures/find-all-views-operation-signature-factory';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import { createContext, use, useCallback, useMemo } from 'react';
 import { useAuth } from './auth-provider';
 import { useObjectItemsProvider } from './object-items-provider';
 

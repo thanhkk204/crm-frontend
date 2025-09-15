@@ -12,6 +12,7 @@ import {
   IconUserCheck,
 } from '@tabler/icons-react';
 import { useState } from 'react';
+import { RiShieldKeyholeLine } from 'react-icons/ri';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Popover,
@@ -29,6 +30,7 @@ type EmployeeActionsPopoverProps = {
   onChangeStatus?: (employee: any) => void;
   onUpdateOfficialDate?: (employee: any) => void;
   onAdjustSalary?: (employee: any) => void;
+  onGiveLogInPermisstion?: (employee: any) => void;
   // Loading states for individual operations
   isDeleting?: boolean;
   isUpdating?: boolean;
@@ -44,6 +46,7 @@ const EmployeeActionsPopover = ({
   onChangeStatus,
   onUpdateOfficialDate,
   onAdjustSalary,
+  onGiveLogInPermisstion,
   isDeleting = false,
   isUpdating = false,
 }: EmployeeActionsPopoverProps) => {
@@ -118,6 +121,15 @@ const EmployeeActionsPopover = ({
               Thao tác nhanh
             </p>
           </div>
+
+          <Button
+            variant="secondary"
+            onClick={() => handleAction(() => onGiveLogInPermisstion?.(employee))}
+            className="flex items-center w-full px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            <RiShieldKeyholeLine size={16} className="mr-3 text-gray-500" />
+            Cấp quyền đăng nhập
+          </Button>
 
           <Button
             variant="secondary"

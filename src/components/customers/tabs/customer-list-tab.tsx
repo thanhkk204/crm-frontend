@@ -1,6 +1,7 @@
 'use client';
 // Import types and constants
 import type { CustomerListTabProps } from './types/customer-list-types';
+import React, { useCallback, useMemo } from 'react';
 import CustomerDetailModal from '@/components/customers/customer-detail-modal';
 import { AdvancedFilters } from '@/components/customers/tabs';
 import { Card } from '@/components/shadcn-ui/card';
@@ -8,7 +9,6 @@ import { useFindManyProductQuery } from '@/generated/graphql';
 import { useCustomerData } from '@/hooks/customers/use-customer-data';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
-import React, { useCallback, useMemo } from 'react';
 // Import refactored components
 import { ActiveFiltersDisplay } from './components/active-filters-display';
 import { BasicFilters } from './components/basic-filters';

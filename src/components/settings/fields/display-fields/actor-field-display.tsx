@@ -1,5 +1,5 @@
-import type { IFieldDisplay } from '@/types/fields';
 import type { FC } from 'react';
+import type { IFieldDisplay } from '@/types/fields';
 import { useActorFieldDisplay } from '@/hooks/fields/use-actor-field-display';
 import { useIsFieldEmpty } from '@/hooks/fields/use-is-field-empty';
 import { isDefined } from '@/utils/isDefined';

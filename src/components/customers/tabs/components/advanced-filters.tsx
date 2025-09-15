@@ -1,9 +1,9 @@
 import type { AdvancedFiltersState } from '../types/customer-list-types';
+import React from 'react';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
-import React from 'react';
 
 type AdvancedFiltersProps = {
   show: boolean;

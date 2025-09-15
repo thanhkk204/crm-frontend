@@ -1,8 +1,8 @@
 'use client';
-import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import type { FC } from 'react';
-import { columnTableLeads } from '@/configs/columns/leads';
+import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
 import { useMemo } from 'react';
+import { columnTableLeads } from '@/configs/columns/leads';
 import ReactTableGridCustom from '../react-table-grid-custom';
 
 export type LeadsTableProps = {

@@ -1,12 +1,12 @@
 import type { FC } from 'react';
+import { IconArrowUpRight, IconBolt, IconPlus } from '@tabler/icons-react';
+import Image from 'next/image';
+import { Fragment, useMemo } from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import BadgeStatus from '@/components/ui/badge-status';
 import LinkLanguage from '@/components/ui/link-language';
 import { SelectorWrapper } from '@/components/ui/selector';
-import { IconArrowUpRight, IconBolt, IconPlus } from '@tabler/icons-react';
-import Image from 'next/image';
-import { Fragment, useMemo } from 'react';
 
 export type IntegrationBoxProps = {
   images?: string[] | string;
@@ -39,7 +39,7 @@ const IntegrationBox: FC<IntegrationBoxProps> = ({
         <div className="flex items-center gap-2 text-d6d6d6">
           {newImages?.map((image, idx) => {
             return (
-              // eslint-disable-next-line react/no-array-index-key
+
               <Fragment key={`${image}-${idx}`}>
                 {idx > 0 && <div>→</div>}
                 <Image src={image} alt="image" width={24} height={24} />

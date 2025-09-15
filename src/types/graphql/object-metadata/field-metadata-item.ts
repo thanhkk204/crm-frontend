@@ -41,5 +41,5 @@ export type FieldMetadataItem = Omit<
 export type FieldMetadataItemView = {
   viewFieldId?: string;
   isLabelIdentifier?: boolean;
-} & Pick<ViewField, 'viewId' | 'isVisible' | 'position' | 'size'> &
-FieldMetadataItem;
+} & Pick<ViewField, 'viewId' | 'isVisible' | 'position' | 'size'>
+& FieldMetadataItem;

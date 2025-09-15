@@ -4,12 +4,12 @@ import type { ObjectFilterViewsProps } from '@/components/filter/object/object-f
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlEdge } from '@/types/graphql/record/RecordGqlEdge';
+import { createElement } from 'react';
 import CellDisplayValue from '@/components/CellDisplayValue';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { computeRecordGqlOperationFilter } from '@/helpers/filter/compute-view-record-gql-operation-filter';
 import { turnSortsIntoOrderBy } from '@/helpers/filter/turn-sorts-into-order-by';
 import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records';
-import { createElement } from 'react';
 import { useFilterValueDependencies } from '../workspace/use-filter-value-dependencies';
 
 type UseObjectMetadataComponentProps = {

@@ -1,8 +1,10 @@
 'use client';
 
+import type { ObjectFilterViewsProps } from './object-filter-views';
 import type { View } from '@/generated/graphql';
 import type { ObjectMetadataItem } from '@/types/graphql';
-import type { ObjectFilterViewsProps } from './object-filter-views';
+import { IconChevronDown, IconPlus } from '@tabler/icons-react';
+import { useMemo, useState } from 'react';
 // Import Button
 import {
   DropdownMenu,
@@ -23,8 +25,6 @@ import ObjectOptionsDropdownViewProvider from '@/contexts/object-options-dropdow
 import { useViews } from '@/contexts/views-provider';
 import { useAvailableFieldMetadataItemsForSort } from '@/hooks/fields/use-available-field-metadata-items-for-sort';
 import { useFilterableFieldMetadataItems } from '@/hooks/workspace/use-filterable-field-metadata-items';
-import { IconChevronDown, IconPlus } from '@tabler/icons-react';
-import { useMemo, useState } from 'react';
 import FilterApplyRecordDropdown from '../filter-apply-record-dropdown';
 import FilterOptionsDropDown from '../filter-options-dropdown';
 import CreateViewForm from './create-view-form';

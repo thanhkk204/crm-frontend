@@ -23,14 +23,14 @@ import type {
   SelectFilter,
   StringFilter,
 } from '@/types/graphql';
+import { isNonEmptyString } from '@sniptt/guards';
+import { endOfDay, roundToNearestMinutes, startOfDay } from 'date-fns';
+import { z } from 'zod';
 import { RecordFilterGroupLogicalOperator } from '@/types/filter';
 import { ViewFilterOperand as RecordFilterOperand } from '@/types/views';
 import { isDefined } from '@/utils/isDefined';
 import { jsonRelationFilterValueSchema } from '@/validations/json-relation-filter-value-schema';
 import { simpleRelationFilterValueSchema } from '@/validations/simple-relation-filter-value-schema';
-import { isNonEmptyString } from '@sniptt/guards';
-import { endOfDay, roundToNearestMinutes, startOfDay } from 'date-fns';
-import { z } from 'zod';
 import { generateILikeFiltersForCompositeFields } from './generate-ilike-filters-for-composite-fields';
 import { getEmptyRecordGqlOperationFilter } from './get-empty-record-gql-operation-filter';
 import {

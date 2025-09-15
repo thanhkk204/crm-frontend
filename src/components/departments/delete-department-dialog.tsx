@@ -1,5 +1,6 @@
 'use client';
 
+import { IconAlertTriangle } from '@tabler/icons-react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   DialogBody,
@@ -9,7 +10,6 @@ import {
   DialogTitle,
   NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
-import { IconAlertTriangle } from '@tabler/icons-react';
 
 type DeleteDepartmentDialogProps = {
   open: boolean;

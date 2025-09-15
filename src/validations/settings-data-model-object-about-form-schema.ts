@@ -1,6 +1,6 @@
+import type { ZodType } from 'zod';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ReadonlyKeysArray } from '@/types/readonly-keys-array';
-import type { ZodType } from 'zod';
 import { z } from 'zod';
 import { camelCaseStringSchema } from './camel-case-string-schema';
 import { zodNonEmptyString } from './zod-non-empty-string';

@@ -1,6 +1,6 @@
-import { imagePath } from '@/configs/image-path';
 import Image from 'next/image';
 import React from 'react';
+import { imagePath } from '@/configs/image-path';
 
 type WhiteWaveProps = {
   className?: string;

@@ -1,7 +1,7 @@
 /* eslint-disable unicorn/throw-new-error */
 import type { PayloadApolloInit } from '@/types/apollo';
-import { GRAPHQL_ENDPOINT } from '@/constants/graphql';
 import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
+import { GRAPHQL_ENDPOINT } from '@/constants/graphql';
 import {
   ApolloHttpLinkInit,
   ApolloHttpSetContext,

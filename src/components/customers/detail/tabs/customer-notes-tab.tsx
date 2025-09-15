@@ -1,6 +1,10 @@
 'use client';
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
+import { useApolloClient } from '@apollo/client';
+import { Plus, Send } from 'lucide-react';
+import React from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/shadcn-ui/button';
 import { Textarea } from '@/components/shadcn-ui/textarea';
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
@@ -8,10 +12,6 @@ import { useFindManyRecords } from '@/hooks/object-record/use-find-many-records'
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { generateId } from '@/utils/record/generateId';
-import { useApolloClient } from '@apollo/client';
-import { Plus, Send } from 'lucide-react';
-import React from 'react';
-import { toast } from 'sonner';
 
 type CustomerNotesTabProps = {
   onAddNote?: () => void;
@@ -155,7 +155,7 @@ export default function CustomerNotesTab({
                     {/* Hiển thị ngày cập nhật cuối cùng của note đầu tiên */}
                     {(() => {
                       const firstNote
-                          = dataNoteList?.noteTargets?.edges?.[0]?.node?.note;
+                        = dataNoteList?.noteTargets?.edges?.[0]?.node?.note;
                       return firstNote?.updatedAt
                         ? `Cập nhật lần cuối: ${new Date(firstNote.updatedAt).toLocaleDateString('vi-VN', { year: 'numeric', month: '2-digit', day: '2-digit' })}`
                         : '';

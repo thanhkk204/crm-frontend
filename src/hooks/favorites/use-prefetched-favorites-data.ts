@@ -1,7 +1,7 @@
 import type { Favorite } from '@/types/favorites';
+import { useMemo } from 'react';
 import { useAuth } from '@/contexts/auth-provider';
 import { useFavorite } from '@/contexts/favorite-provider';
-import { useMemo } from 'react';
 
 type PrefetchedFavoritesData = {
   favorites: Favorite[];

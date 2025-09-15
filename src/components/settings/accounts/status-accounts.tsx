@@ -1,10 +1,10 @@
+import type { FC } from 'react';
 import type {
   CalendarChannel,
   CalendarChannelSyncStatus,
   MessageChannel,
   MessageChannelSyncStatus,
 } from '@/types/graphql';
-import type { FC } from 'react';
 import BadgeStatus from '@/components/ui/badge-status';
 import { objectStatucAccount } from '@/constants/status-account';
 import { computeSyncStatus } from '@/helpers/accounts/compute-sync-status';

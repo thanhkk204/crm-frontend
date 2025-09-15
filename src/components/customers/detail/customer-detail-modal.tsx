@@ -1,6 +1,7 @@
 'use client';
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
+import { useState } from 'react';
 import {
   DialogBody,
   DialogContent,
@@ -8,7 +9,6 @@ import {
   DialogTitle,
   NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
-import { useState } from 'react';
 import CustomerDetailTabs from './customer-detail-tabs';
 import CustomerHeader from './customer-header';
 import CustomerAiTab from './tabs/customer-ai-tab';

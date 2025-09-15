@@ -1,11 +1,11 @@
 'use client';
+import type { ChangeEventHandler, FC } from 'react';
 import type { TChangeFile, TCheckFileErrorType } from '@/types/fields';
 import type { IUseUploadField } from '@/types/hooks';
-import type { ChangeEventHandler, FC } from 'react';
-import { useUploadField } from '@/hooks/client/use-upload-field';
-import { renderImageCheckFileError } from '@/utils/clients/validate-file';
 import { Camera } from 'lucide-react';
 import { useCallback, useId, useMemo } from 'react';
+import { useUploadField } from '@/hooks/client/use-upload-field';
+import { renderImageCheckFileError } from '@/utils/clients/validate-file';
 import ImageCustom from '../ui/image-custom';
 
 type AvatarUploadFieldProps = {

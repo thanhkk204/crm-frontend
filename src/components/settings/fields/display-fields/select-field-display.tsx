@@ -1,5 +1,5 @@
-import type { IFieldDisplay } from '@/types/fields';
 import type { FC } from 'react';
+import type { IFieldDisplay } from '@/types/fields';
 import { isDefined } from '@/utils/isDefined';
 import { SelectDisplay } from '../display/select-display';
 

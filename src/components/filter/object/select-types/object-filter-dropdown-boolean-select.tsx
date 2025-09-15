@@ -1,8 +1,8 @@
+import { IconCheck } from '@tabler/icons-react';
 import { BooleanDisplay } from '@/components/settings/fields/display/boolean-display';
 import HoverItem from '@/components/ui/hover-item';
 import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-filter-provider';
 import { capitalize } from '@/utils/capitalize';
-import { IconCheck } from '@tabler/icons-react';
 
 const ObjectFilterDropdownBooleanSelect = () => {
   const { applyOneRecordFilter, handleSetApplyRecordFilter }

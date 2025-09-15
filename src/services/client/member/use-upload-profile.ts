@@ -1,7 +1,7 @@
 'use client';
+import { useCallback } from 'react';
 import { useUploadProfilePictureMutation } from '@/generated/graphql';
 import { useMutationMember } from '@/services/client/member/use-mutation-member';
-import { useCallback } from 'react';
 
 export const useUploadProfile = (id?: string) => {
   const [uploadPicture, { loading: isUploading }]

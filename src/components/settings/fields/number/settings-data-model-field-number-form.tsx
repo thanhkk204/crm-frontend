@@ -1,9 +1,9 @@
+import { IconDecimal, IconEye } from '@tabler/icons-react';
+import { z } from 'zod';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import SelectScrollDataModelNumber from '@/components/selects-scroll/select-scroll-data-model-number';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { numberFieldDefaultValueSchema } from '@/validations/number-field-default-value-schema';
-import { IconDecimal, IconEye } from '@tabler/icons-react';
-import { z } from 'zod';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
 // eslint-disable-next-line react-refresh/only-export-components

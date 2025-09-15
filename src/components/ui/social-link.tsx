@@ -1,5 +1,5 @@
-import { getDisplayValueByUrlType } from '@/utils/url/get-display-value-by-url-type';
 import * as React from 'react';
+import { getDisplayValueByUrlType } from '@/utils/url/get-display-value-by-url-type';
 import { RoundedLink } from './rounded-link';
 
 // eslint-disable-next-line react-refresh/only-export-components

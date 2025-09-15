@@ -1,6 +1,9 @@
-import type { Lead } from '@/generated/graphql';
 import type { CSSProperties, FC } from 'react';
 import type { LeadsTableProps } from '../leads-table';
+import type { Lead } from '@/generated/graphql';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { useMemo } from 'react';
 import { CurrencyDisplay } from '@/components/settings/fields/display/currency-display';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import TextDisplay from '@/components/settings/fields/display/text-display';
@@ -21,9 +24,6 @@ import {
 import { cn } from '@/utils/cn';
 import { formatDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
-import { useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { useMemo } from 'react';
 
 type KanbanSaleItemProps = {
   item?: Lead;

@@ -70,10 +70,10 @@ In the component where you want to display the board, import `KanbanBoard` and m
 'use client';
 
 import type { KanbanColumn, TaskCardData } from '@/types/your-types';
-import KanbanBoard from '@/components/kanban/kanban-board';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useState } from 'react';
+import KanbanBoard from '@/components/kanban/kanban-board';
 
 // Create a specific card component for your data type
 const TaskCard = ({ card }: { card: TaskCardData }) => {

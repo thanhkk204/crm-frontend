@@ -1,8 +1,8 @@
 'use client';
-import type { FieldMetadataItemOption } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
-import { cn } from '@/utils/cn';
+import type { FieldMetadataItemOption } from '@/types/graphql';
 import { useDroppable } from '@dnd-kit/core';
+import { cn } from '@/utils/cn';
 import TitleWithDescription from '../design/title-with-description';
 import { SelectDisplay } from '../settings/fields/display/select-display';
 import { Card, CardContent, CardTitle } from '../shadcn-ui/card';
