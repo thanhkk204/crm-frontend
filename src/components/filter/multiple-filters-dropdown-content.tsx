@@ -1,11 +1,11 @@
 'use client';
+import type { FieldMetadataItem } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
 import type { FilterButtonProps } from '../ui/filter-dropdown';
-import type { FieldMetadataItem } from '@/types/graphql';
-import { useCallback } from 'react';
 import { useApplyOneRecordFilterProvider } from '@/contexts/apply-one-record-filter-provider';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { cn } from '@/utils/cn';
+import { useCallback } from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,

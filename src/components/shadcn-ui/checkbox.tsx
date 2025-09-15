@@ -1,9 +1,9 @@
 'use client';
 
-import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
-import * as React from 'react';
-
 import { cn } from '@/utils/cn';
+import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
+
+import * as React from 'react';
 
 type CheckboxIconProps = {
   checked?: boolean;

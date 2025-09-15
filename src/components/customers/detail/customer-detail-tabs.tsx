@@ -1,7 +1,7 @@
 'use client';
 
-import { CreditCard, FileText, User } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
+import { CreditCard, FileText, User } from 'lucide-react';
 
 type TabItem = {
   id: string;

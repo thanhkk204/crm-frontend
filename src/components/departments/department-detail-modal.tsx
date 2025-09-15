@@ -1,6 +1,5 @@
 'use client';
 
-import { IconBuilding, IconUser, IconUsers } from '@tabler/icons-react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   DialogBody,
@@ -13,6 +12,7 @@ import {
 import { Label } from '@/components/shadcn-ui/label';
 import BadgeStatus from '@/components/ui/badge-status';
 import { DepartmentStatusEnum } from '@/generated/graphql';
+import { IconBuilding, IconUser, IconUsers } from '@tabler/icons-react';
 
 type DepartmentDetailModalProps = {
   open: boolean;

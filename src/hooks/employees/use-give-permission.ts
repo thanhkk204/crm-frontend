@@ -1,8 +1,8 @@
 import type { GivePermissionValues } from '@/components/employees/give-permission-dialog';
+import { GIVE_PERMISSION } from '@/services/graphql/employees/mutations/give-permisstion';
 import { useMutation } from '@apollo/client';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { GIVE_PERMISSION } from '@/services/graphql/employees/mutations/give-permisstion';
 
 export const useGivePermission = (onSuccess?: () => void) => {
   const [isPermisDialogOpen, setIsPermisDialogOpen] = useState(false);

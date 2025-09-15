@@ -1,10 +1,10 @@
 'use client';
 
 import type { SelectedItem } from '@/hooks/order/use-order-submission';
-import { X } from 'lucide-react';
-import { memo } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Label } from '@/components/shadcn-ui/label';
+import { X } from 'lucide-react';
+import { memo } from 'react';
 
 type SelectedProductsListProps = {
   items: SelectedItem[];

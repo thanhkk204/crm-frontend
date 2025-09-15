@@ -1,8 +1,8 @@
 'use client';
-import type { FC } from 'react';
 import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
-import { useCallback, useMemo } from 'react';
+import type { FC } from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
+import { useCallback, useMemo } from 'react';
 
 type ComboboxTableProps = {
   options: number[];

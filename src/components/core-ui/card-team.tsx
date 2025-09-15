@@ -1,10 +1,10 @@
 'use client';
 import type { Department, Employee } from '@/generated/graphql';
-import { IconDots, IconEdit, IconTrash } from '@tabler/icons-react';
 import BadgeStatus from '@/components/ui/badge-status';
 import { TeamStatusEnum } from '@/generated/graphql';
 import { cn } from '@/utils/cn';
 import { joinFullName } from '@/utils/functions';
+import { IconDots, IconEdit, IconTrash } from '@tabler/icons-react';
 import {
   DropdownMenu,
   DropdownMenuContent,

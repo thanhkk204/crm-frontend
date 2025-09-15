@@ -3,8 +3,8 @@ import type {
   EmployeeStatusEnum,
   EmploymentTypeEnum,
 } from '@/generated/graphql';
-import { useCallback, useEffect, useState } from 'react';
 import { useEmployeesListLazyQuery } from '@/generated/graphql';
+import { useCallback, useEffect, useState } from 'react';
 
 export type EmployeeListFilters = {
   search?: string;

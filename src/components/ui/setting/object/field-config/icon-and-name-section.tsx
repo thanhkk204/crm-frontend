@@ -2,7 +2,6 @@
 
 import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
-import { useState } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
@@ -14,6 +13,7 @@ import {
 import { Switch } from '@/components/shadcn-ui/switch';
 import { ICONS } from '@/types/fields/fields-type';
 import { generateFieldName } from '@/utils/validations/validation';
+import { useState } from 'react';
 
 type IconAndNameSectionProps = {
   config: FieldConfig;

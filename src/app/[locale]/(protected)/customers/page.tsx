@@ -1,7 +1,5 @@
 'use client';
 import type { ExcelColumn } from '@/utils/exportToExcel';
-import { useRef, useState } from 'react';
-import * as XLSX from 'xlsx';
 import { ActionButtons } from '@/components/customers/action-buttons';
 import { AISuggestionsSection } from '@/components/customers/sections/ai-suggestions-section';
 import { CustomerTierSection } from '@/components/customers/sections/customer-tier-section';
@@ -22,6 +20,8 @@ import { useCustomerAnalyticsReal } from '@/hooks/customers/use-customer-analyti
 import { useCustomerFilters } from '@/hooks/customers/use-customer-filters';
 import { useCustomerModals } from '@/hooks/customers/use-customer-modals';
 import { exportToExcel } from '@/utils/exportToExcel';
+import { useRef, useState } from 'react';
+import * as XLSX from 'xlsx';
 
 const CustomersPage = () => {
   const { customerModal, tierModal } = useCustomerModals();

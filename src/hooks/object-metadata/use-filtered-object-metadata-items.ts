@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
+import { useMemo } from 'react';
 
 export const useFilteredObjectMetadataItems = () => {
   const { objectItems } = useObjectItemsProvider();

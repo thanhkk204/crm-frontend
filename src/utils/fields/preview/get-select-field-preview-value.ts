@@ -1,10 +1,10 @@
 import type { FieldMetadataItem } from '@/types/graphql';
 import type { FieldSelectValue } from '@/types/record-fields/FieldMetadata';
-import { isNonEmptyString } from '@sniptt/guards';
 import { FieldMetadataType } from '@/generated/graphql';
 import { isDefined } from '@/utils/isDefined';
 import { stripSimpleQuotesFromString } from '@/utils/string/stripSimpleQuotesFromString';
 import { selectFieldDefaultValueSchema } from '@/validations/select-field-default-value-schema';
+import { isNonEmptyString } from '@sniptt/guards';
 
 export const getSelectFieldPreviewValue = ({
   fieldMetadataItem,

@@ -1,7 +1,7 @@
 'use client';
 import type { FC, ReactNode } from 'react';
-import { TrendingDown, TrendingUp } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { TrendingDown, TrendingUp } from 'lucide-react';
 import { Badge } from '../shadcn-ui/badge';
 
 type TrendingBoxProps = {

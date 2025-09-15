@@ -1,14 +1,4 @@
 import type { View } from '@/generated/graphql';
-import { useMutation } from '@apollo/client';
-import {
-  IconDotsVertical,
-  IconEdit,
-  IconHeart,
-  IconTrash,
-} from '@tabler/icons-react';
-import { useCallback } from 'react';
-import { toast } from 'sonner';
-import { v4 as uuidv4 } from 'uuid';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +11,16 @@ import { useWorkspaceFavorites } from '@/hooks/favorites/use-workspace-favorites
 import { useCreateOneRecordMutation } from '@/hooks/object-record/use-create-one-record-mutation';
 import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import {
+  IconDotsVertical,
+  IconEdit,
+  IconHeart,
+  IconTrash,
+} from '@tabler/icons-react';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
+import { v4 as uuidv4 } from 'uuid';
 
 type ViewOptionsProps = {
   view: View;

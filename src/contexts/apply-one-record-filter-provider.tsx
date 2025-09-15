@@ -1,5 +1,4 @@
 'use client';
-import type { FC, PropsWithChildren } from 'react';
 import type {
   ApplyRecordFilterValue,
   IApplyOneRecordFilter,
@@ -7,12 +6,13 @@ import type {
   PlayloadHandleClickObjFilter,
 } from '@/types/fields/apply-record-filter';
 import type { ViewFilterOperand } from '@/types/views';
-import { isUndefined } from '@sniptt/guards';
-import { createContext, use, useCallback, useMemo, useState } from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { RECORD_SORT_DIRECTIONS } from '@/types/fields';
 import { ApplyViewFilter } from '@/types/fields/apply-record-filter';
 import { randomUUID } from '@/utils/clients/functions';
 import { getRecordFilterOperands } from '@/utils/multiple-objects/get-record-filter-operands';
+import { isUndefined } from '@sniptt/guards';
+import { createContext, use, useCallback, useMemo, useState } from 'react';
 
 const ApplyOneRecordFilterContext = createContext<ApplyRecordFilterValue>({
   isViewShowFilter: () => false,

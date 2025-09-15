@@ -1,8 +1,8 @@
 'use client';
-import type { FC, PropsWithChildren } from 'react';
 import type { FieldMetadataItemOption } from '@/types/graphql';
-import { createContext, use, useMemo } from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { FieldMetadataType } from '@/generated/graphql';
+import { createContext, use, useMemo } from 'react';
 
 export type FieldObjectSettingProviderProps = PropsWithChildren & {
   isLabelIdentifier: boolean;

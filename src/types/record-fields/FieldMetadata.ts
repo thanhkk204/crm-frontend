@@ -2,8 +2,8 @@ import type { RelationType } from '@/generated/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import type { ZodHelperLiteral } from '@/types/record-fields/ZodHelperLiteral';
-import * as z from 'zod';
 import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';
+import * as z from 'zod';
 
 export const GRAY_SCALE = {
   gray100: '#000000',

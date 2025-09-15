@@ -1,12 +1,8 @@
 'use client';
 
-import type React from 'react';
-
 import type { ChatResponseType } from '@/generated/graphql';
-import { IconChevronDown } from '@tabler/icons-react';
-import { unionBy } from 'lodash-es';
-import { Bot, Send, Sparkles, X } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+
+import type React from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader } from '@/components/shadcn-ui/card';
@@ -17,6 +13,10 @@ import { useChatWithAgentMutation } from '@/generated/graphql';
 import { randomUUID } from '@/utils/clients/functions';
 import { getChatBotSessionId } from '@/utils/clients/session';
 import { cn } from '@/utils/cn';
+import { IconChevronDown } from '@tabler/icons-react';
+import { unionBy } from 'lodash-es';
+import { Bot, Send, Sparkles, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ChatbotActionAddLead from './actions/chatbot-action-add-lead';
 import ChatbotActionAddTask from './actions/chatbot-action-add-task';
 import ChatbotActionContractAi from './actions/chatbot-action-contract-ai';

@@ -1,5 +1,4 @@
 /* eslint-disable react-refresh/only-export-components */
-import { IconEdit, IconPlus } from '@tabler/icons-react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextDescription from '@/components/design/text-description';
@@ -7,6 +6,7 @@ import TitleWithDescription from '@/components/design/title-with-description';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import { Label } from '@/components/shadcn-ui/label';
+import { IconEdit, IconPlus } from '@tabler/icons-react';
 
 // types.ts
 export type GeneralAccessSetting = {

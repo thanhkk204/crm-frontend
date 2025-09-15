@@ -4,11 +4,11 @@ import type {
   IUseUploadField,
   IUseUploadFieldReturn,
 } from '@/types/hooks/use-upload-field';
-import { useCallback, useEffect, useRef } from 'react';
-import { toast } from 'sonner';
 import { videoSupportExtension } from '@/configs/validate-file';
 import { randomUUID } from '@/utils/clients/functions';
 import { checkValidateFiles, sliceFile } from '@/utils/clients/validate-file';
+import { useCallback, useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 
 export const useUploadField = ({
   fileList,

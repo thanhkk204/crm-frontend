@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { Lead } from '@/generated/graphql';
 import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
+import type { ReactNode } from 'react';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ActionDelete from '@/components/table-actions/action-delete';

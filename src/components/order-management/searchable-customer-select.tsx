@@ -1,10 +1,8 @@
 'use client';
 
-import type { FormikHelpers } from 'formik';
 import type { ButtonProps } from '@/components/shadcn-ui/button';
 import type { ObjectRecord } from '@/types/graphql';
-import { Check, ChevronDown, Loader2, User } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import type { FormikHelpers } from 'formik';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Command,
@@ -22,6 +20,8 @@ import {
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { useCustomerSearch } from '@/hooks/customer/use-customer-search';
 import { cn } from '@/utils/cn';
+import { Check, ChevronDown, Loader2, User } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 type SearchableCustomerSelectProps = {
   formik: {

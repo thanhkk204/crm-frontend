@@ -1,5 +1,5 @@
-import type { FC } from 'react';
 import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { isNonEmptyString } from '@sniptt/guards';
 import TextDisplay from '../display/text-display';
 

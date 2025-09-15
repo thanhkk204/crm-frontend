@@ -1,3 +1,4 @@
+import { useGetCustomerStatsTierQuery } from '@/generated/graphql';
 import {
   Activity,
   AlertTriangle,
@@ -11,7 +12,6 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useMemo } from 'react';
-import { useGetCustomerStatsTierQuery } from '@/generated/graphql';
 
 // Type for CustomerTierSection component
 type CustomerTierData = {

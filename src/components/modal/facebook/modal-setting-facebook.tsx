@@ -1,8 +1,5 @@
-import type { FC } from 'react';
 import type { IModalDefaultProps } from '@/types/default';
-// import { useGetFaceBookSettingQuery, useSetFaceBookSettingMutation } from '@/generated/graphql';
-import { useFormik } from 'formik';
-import { useId } from 'react';
+import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import {
   Dialog,
@@ -12,6 +9,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/shadcn-ui/dialog';
+// import { useGetFaceBookSettingQuery, useSetFaceBookSettingMutation } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { useId } from 'react';
 
 type ModalSettingFacebookProps = {} & IModalDefaultProps;
 

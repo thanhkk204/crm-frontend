@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import ButtonActionFilter from '@/components/button-actions/button-action-filter';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -6,6 +5,7 @@ import { InputFilter } from '@/components/custom-fields/text-field/input-filter'
 import { Button } from '@/components/shadcn-ui/button';
 import { Paper } from '@/components/ui/paper';
 import { imagePath } from '@/configs/image-path';
+import Image from 'next/image';
 
 const AppointmentTab = () => {
   return (

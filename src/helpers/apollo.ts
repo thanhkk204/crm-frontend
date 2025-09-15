@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/throw-new-error */
-import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
 import { GRAPHQL_ENDPOINT } from '@/constants/graphql';
+import { ApolloClient, ApolloLink, InMemoryCache } from '@apollo/client';
 import {
   ApolloHttpLinkInit,
   ApolloHttpSetContext,

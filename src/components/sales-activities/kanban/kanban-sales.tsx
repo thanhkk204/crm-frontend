@@ -7,6 +7,13 @@ import type {
 import type { FC } from 'react';
 import type { LeadsTableProps } from '../leads-table';
 import type { ITypeSales } from '../sales-activities-kanban';
+import { Portal } from '@/components/ui/portal';
+import { optionsStatusLead } from '@/configs/options/lead';
+import {
+  useKanbanPerformance,
+  useMemoryOptimization,
+  useOptimizedKanban,
+} from '@/hooks/client/use-optimized-kanban';
 import {
   defaultDropAnimationSideEffects,
   DndContext,
@@ -22,13 +29,6 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { useCallback, useEffect, useState } from 'react';
-import { Portal } from '@/components/ui/portal';
-import { optionsStatusLead } from '@/configs/options/lead';
-import {
-  useKanbanPerformance,
-  useMemoryOptimization,
-  useOptimizedKanban,
-} from '@/hooks/client/use-optimized-kanban';
 import KanbanSaleItem from './kanban-sale-item';
 import KanbanSalesWapper from './kanban-sales-wapper';
 

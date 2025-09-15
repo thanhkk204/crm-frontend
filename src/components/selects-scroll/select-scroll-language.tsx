@@ -1,8 +1,8 @@
 'use client';
 import type { SelectScrollBaseProps } from '@/types/default';
 import type { IOptionSelect } from '@/types/fields';
-import { useMemo } from 'react';
 import { locales } from '@/configs/locales';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 export const SelectScrollLanguage = <T extends boolean>({

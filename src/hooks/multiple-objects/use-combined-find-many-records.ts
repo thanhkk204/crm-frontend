@@ -2,10 +2,10 @@ import type {
   CombinedFindManyRecordsQueryResult,
   RecordGqlOperationSignature,
 } from '@/types/graphql';
-import { useQuery } from '@apollo/client';
 import { EMPTY_QUERY } from '@/constants/empty-query';
 import { getRecordsFromRecordConnection } from '@/utils/getRecordFromRecordConnection';
 import { generateCombinedFindManyRecordsQueryVariables } from '@/utils/multiple-objects/generate-combined-find-many-records-query-variables';
+import { useQuery } from '@apollo/client';
 import { useGenerateCombinedFindManyRecordsQuery } from './use-generate-combined-find-many-records-query';
 
 export const useCombinedFindManyRecords = ({

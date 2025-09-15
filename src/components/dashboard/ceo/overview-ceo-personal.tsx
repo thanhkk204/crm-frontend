@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Paper, PaperHeading, PaperItem } from '@/components/ui/paper';
 import {
@@ -8,6 +7,7 @@ import {
 import { dataFakeProduct } from '@/configs/fake-data';
 import { imagePath } from '@/configs/image-path';
 import { numberMoneyVND } from '@/utils/functions';
+import Image from 'next/image';
 import ChartLineBranch from '../chart-line-branch';
 
 const OverviewCEOPersonal = () => {

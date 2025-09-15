@@ -1,8 +1,8 @@
 'use client';
 
-import { IconRefresh, IconUsers } from '@tabler/icons-react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
+import { IconRefresh, IconUsers } from '@tabler/icons-react';
 
 type EmployeeListStatesProps = {
   loading?: boolean;

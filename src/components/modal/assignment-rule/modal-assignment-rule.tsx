@@ -1,11 +1,6 @@
-import type { FC } from 'react';
 import type { AssignmentConditionsInput, CreateAssignmentRuleInput, LeadAssignmentRuleDto } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import { useFormik } from 'formik';
-import { useEffect, useId } from 'react';
-import { toast } from 'sonner';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
+import type { FC } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -32,6 +27,11 @@ import {
 import { optionsLeadAssignmentType } from '@/configs/options/assignment-rule';
 import { useCreateAssignmentRuleMutation, useUpdateAssignmentRuleMutation } from '@/generated/graphql';
 import { diffObjects } from '@/utils/clients/functions';
+import { useFormik } from 'formik';
+import { useEffect, useId } from 'react';
+import { toast } from 'sonner';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalAssignmentRuleProps = {
   rule?: LeadAssignmentRuleDto;

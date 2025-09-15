@@ -3,9 +3,9 @@ import type {
   OnFindManyRecordsCompleted,
   RecordGqlOperationFindManyResult,
 } from '@/types/graphql';
-import { useCallback } from 'react';
 import { getRecordsFromRecordConnection } from '@/utils/getRecordFromRecordConnection';
 import { isDefined } from '@/utils/isDefined';
+import { useCallback } from 'react';
 
 export const useHandleFindManyRecordsCompleted = <T>({
   onCompleted,

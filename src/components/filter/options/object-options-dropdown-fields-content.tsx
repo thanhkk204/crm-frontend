@@ -1,4 +1,3 @@
-import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -16,6 +15,7 @@ import { useObjectOptionsDropdownViewContentProvider } from '@/contexts/object-o
 import { useObjectOptionsDropdownViewProvider } from '@/contexts/object-options-dropdown-view-provider';
 import { useUpdateViewField } from '@/services/client/metadata/use-update-view-field';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
+import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
 
 const ObjectOptionsDropdownFieldsContent = () => {
   const { visibleFields } = useObjectOptionsDropdownViewProvider();

@@ -1,9 +1,9 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { FieldMetadataItem } from '@/types/graphql/object-metadata/field-metadata-item';
 
-import React from 'react';
 import ChipGroup from '@/components/ui/ChipGroup';
 import { getDisplayValue } from '@/utils/displayValueHelpers';
+import React from 'react';
 import { useRecordFieldValue } from '../contexts/RecordDataContext';
 // Import the specific field value types from twenty-front FieldMetadata.ts
 // TODO: Consider creating equivalent types in your project if you don't want to depend directly on twenty-front types

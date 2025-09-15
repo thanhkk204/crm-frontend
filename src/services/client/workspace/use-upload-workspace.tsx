@@ -1,7 +1,7 @@
 'use client';
+import { useUploadWorkspaceLogoMutation } from '@/generated/graphql';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
-import { useUploadWorkspaceLogoMutation } from '@/generated/graphql';
 
 export const useUploadWorkspace = () => {
   const router = useRouter();

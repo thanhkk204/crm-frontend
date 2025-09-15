@@ -1,6 +1,4 @@
 'use client';
-import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
 import LeadActionPanel from '@/components/design/lead-action-panel';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { IconFavoritePulse, IconGoogleKeep } from '@/components/icons';
@@ -16,6 +14,8 @@ import {
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { ACTION_INSIGHTS } from '@/types/ai';
 import { formatReplaceKey, removeLanguagePathName } from '@/utils/join-url';
+import { useRouter } from 'next/navigation';
+import { useCallback } from 'react';
 
 const AiInsights = () => {
   const router = useRouter();

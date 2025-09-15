@@ -1,7 +1,7 @@
-import { IconTextWrap } from '@tabler/icons-react';
-import { z } from 'zod';
 import SelectScrollDataModelText from '@/components/selects-scroll/select-scroll-data-model-text';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
+import { IconTextWrap } from '@tabler/icons-react';
+import { z } from 'zod';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
 type SettingsDataModelFieldTextFormProps = {

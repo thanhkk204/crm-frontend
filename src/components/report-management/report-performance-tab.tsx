@@ -1,14 +1,5 @@
 'use client';
 
-import {
-  DollarSign,
-  Download,
-  ShoppingCart,
-  Target,
-  Users,
-} from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Card,
@@ -26,6 +17,15 @@ import {
 import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import { columnTablePerfomance } from '@/configs/columns/report';
 import { useFetchPerformanceReportLazyQuery } from '@/generated/graphql';
+import {
+  DollarSign,
+  Download,
+  ShoppingCart,
+  Target,
+  Users,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import ReactTableGridCustom from '../react-table-grid-custom';
 
 // Helper function to format currency

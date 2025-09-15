@@ -1,6 +1,5 @@
 'use client';
 
-import { MessageCircle } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Card,
@@ -16,6 +15,7 @@ import {
   SelectValue,
 } from '@/components/shadcn-ui/select';
 import BadgeStatus from '@/components/ui/badge-status';
+import { MessageCircle } from 'lucide-react';
 
 export default function InteractionReportTab() {
   return (

@@ -1,10 +1,10 @@
 'use client';
-import dynamic from 'next/dynamic';
 import ButtonActionConnectFacebook from '@/components/button-actions/button-action-connect-facebook';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { Paper } from '@/components/ui/paper';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
+import dynamic from 'next/dynamic';
 
 const ModalSettingFacebook = dynamic(
   () => import('@/components/modal/facebook/modal-setting-facebook'),

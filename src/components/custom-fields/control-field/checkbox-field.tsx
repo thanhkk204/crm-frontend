@@ -1,15 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
-import type { FC } from 'react';
 import type { CheckboxProps } from '@/components/shadcn-ui/checkbox';
 import type { FieldWapperControlOmit, IFormDefault } from '@/types/fields';
-import { get } from 'lodash-es';
-import { useCallback, useMemo } from 'react';
+import type { FC } from 'react';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import {
   checkboxValueSelected,
   renderDefaultValue,
 } from '@/utils/clients/control-form-selected';
+import { get } from 'lodash-es';
+import { useCallback, useMemo } from 'react';
 import WapperControl from '../wapper-control';
 
 export type CheckboxFieldProps = {

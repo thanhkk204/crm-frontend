@@ -1,13 +1,13 @@
+import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
+import type { CustomerFilters } from '@/hooks/customers/use-customer-filters';
 import type {
   ColumnVisibility,
   CustomerTableActionsProps,
 } from '../types/customer-list-types';
-import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
-import type { CustomerFilters } from '@/hooks/customers/use-customer-filters';
-import React, { useMemo } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { createCustomerTableColumns } from '@/configs/columns/customer-table-columns';
+import React, { useMemo } from 'react';
 
 type CustomerTableProps = {
   customers: CustomerDisplayData[];

@@ -2,9 +2,6 @@
 'use client';
 
 import type { Lead } from '@/generated/graphql';
-import React, { useCallback, useState } from 'react';
-import { FaArrowRight } from 'react-icons/fa';
-import { toast } from 'sonner';
 import { IconIllustrationStar, ReportIcon } from '@/components/icons';
 import { TabItem, Tabs } from '@/components/ui/tabs';
 import { optionsStatusLead } from '@/configs/options/lead';
@@ -18,6 +15,9 @@ import {
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { useScrollTable } from '@/hooks/client/use-scroll-table';
 import { cn } from '@/utils/cn';
+import React, { useCallback, useState } from 'react';
+import { FaArrowRight } from 'react-icons/fa';
+import { toast } from 'sonner';
 import ModalConfirmLeadConversion from '../modal/sales-activities/modal-confirm-lead-conversion';
 import ModalLead from '../modal/sales-activities/modal-lead';
 import ModalLeadDetail from '../modal/sales-activities/modal-lead-detail';

@@ -1,8 +1,8 @@
 'use client';
 import type { FC } from 'react';
-import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import HoverItem from './hover-item';
 
 type NavToggleProps = {

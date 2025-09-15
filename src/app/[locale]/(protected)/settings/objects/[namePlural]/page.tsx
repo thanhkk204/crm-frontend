@@ -1,5 +1,4 @@
 'use client';
-import { useParams } from 'next/navigation';
 import StatusObject from '@/components/settings/objects/status-object';
 import TabObjectFields from '@/components/settings/objects/tabs/tab-object-fields';
 import TabObjectSetting from '@/components/settings/objects/tabs/tab-object-settings';
@@ -11,6 +10,7 @@ import {
 } from '@/components/shadcn-ui/tabs';
 import HeadingForm from '@/components/ui/heading-form';
 import { useObjectMetadataComponent } from '@/hooks/object-metadata/use-object-metadata-component';
+import { useParams } from 'next/navigation';
 
 const ObjectNamePlural = () => {
   const { namePlural } = useParams<{ namePlural: string }>();

@@ -1,5 +1,5 @@
-import type { ApolloCache, StoreObject } from '@apollo/client';
 import type { RecordGqlRefEdge } from '@/types/cache';
+import type { ApolloCache, StoreObject } from '@apollo/client';
 import { capitalize } from '../capitalize';
 import { isDefined } from '../isDefined';
 import { isObjectRecordConnectionWithRefs } from './is-object-record-connection-with-refs';

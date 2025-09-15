@@ -1,10 +1,10 @@
 'use client';
-import type { CSSProperties, FC } from 'react';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
+import type { CSSProperties, FC } from 'react';
+import { cn } from '@/utils/cn';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMemo } from 'react';
-import { cn } from '@/utils/cn';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import TextDescription from '../design/text-description';
 import FieldDisplay from '../settings/fields/display/field-display';

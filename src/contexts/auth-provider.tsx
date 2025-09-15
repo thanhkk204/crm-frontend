@@ -1,6 +1,5 @@
 'use client';
 
-import type { PropsWithChildren } from 'react';
 import type {
   ICurrentUser,
   ICurrentUserWorkspace,
@@ -8,8 +7,9 @@ import type {
   IDeletedWorkspaceMember,
   IWorkspaceMember,
 } from '@/types/graphql/users/current-user';
-import { createContext, use, useMemo } from 'react';
+import type { PropsWithChildren } from 'react';
 import { WorkspaceActivationStatus } from '@/generated/graphql';
+import { createContext, use, useMemo } from 'react';
 
 type AuthContextType = {
   user?: ICurrentUser | null;

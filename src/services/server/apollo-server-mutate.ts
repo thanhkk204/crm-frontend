@@ -1,5 +1,5 @@
-import type { FetchResult, MaybeMasked } from '@apollo/client';
 import type { IApolloBaseMutate } from '@/types/apollo';
+import type { FetchResult, MaybeMasked } from '@apollo/client';
 import {
   GRAPHQL_ENDPOINT,
   GRAPHQL_METADATA_ENDPOINT,

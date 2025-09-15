@@ -1,5 +1,5 @@
-import type { OperationVariables } from '@apollo/client';
 import type { IHandleFilter } from '@/types/hooks/use-scroll-table';
+import type { OperationVariables } from '@apollo/client';
 
 const isValueArray = (operation: string) => {
   return ['in']?.includes(operation);

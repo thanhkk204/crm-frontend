@@ -1,13 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
-import type { FC, PropsWithChildren } from 'react';
 import type { View } from '@/generated/graphql';
 import type {
   FieldMetadataItem,
   FieldMetadataItemView,
   ObjectMetadataItem,
 } from '@/types/graphql';
-import { createContext, use, useMemo } from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { useViewFieldMetadata } from '@/hooks/views/use-view-field-metadata';
+import { createContext, use, useMemo } from 'react';
 
 const ObjectOptionsDropdownViewContext
   = createContext<ObjectOptionsDropdownViewProviderValue>({

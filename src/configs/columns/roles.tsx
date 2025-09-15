@@ -1,10 +1,10 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { Role } from '@/generated/graphql';
-import { IconLock } from '@tabler/icons-react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import AvatarPlaceholder from '@/components/ui/avatar-placeholder';
 import IconMapping from '@/components/ui/icon-mapping';
 import { joinFullName } from '@/utils/functions';
+import { IconLock } from '@tabler/icons-react';
 
 export const columnTableRoles: TColumnsTable<Role> = [
   {

@@ -1,14 +1,7 @@
 'use client';
 
-import type { FC } from 'react';
 import type { View } from '@/generated/graphql';
-import { useMutation } from '@apollo/client';
-import {
-  IconArrowLeft,
-  IconLayoutKanban,
-  IconTable,
-} from '@tabler/icons-react';
-import { useEffect, useState } from 'react';
+import type { FC } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Input } from '@/components/shadcn-ui/input';
 import { Label } from '@/components/shadcn-ui/label';
@@ -21,6 +14,13 @@ import {
 } from '@/components/shadcn-ui/select';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import {
+  IconArrowLeft,
+  IconLayoutKanban,
+  IconTable,
+} from '@tabler/icons-react';
+import { useEffect, useState } from 'react';
 
 type EditViewFormProps = {
   view: View;

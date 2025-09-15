@@ -1,6 +1,6 @@
 import type { FieldLinksValue } from '@/types/fieldDataTypes';
-import { z } from 'zod';
 import { absoluteUrlSchema } from '@/validations/absolute-url-schema';
+import { z } from 'zod';
 
 export const linksSchema = z.object({
   primaryLinkLabel: z.string(),

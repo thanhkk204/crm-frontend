@@ -2,10 +2,10 @@
 import type { WorkspaceMember } from '@/generated/graphql';
 import type { IFieldDisplay } from '@/types/fields';
 import type { FieldActorValue } from '@/utils/compute-optimistic-create-record-base-record-input';
-import { useMemo } from 'react';
 import { useAuth } from '@/contexts/auth-provider';
 import { joinFullName } from '@/utils/functions';
 import { isDefined } from '@/utils/isDefined';
+import { useMemo } from 'react';
 
 export type ActorFieldDisplayValue = {
   fieldValue: FieldActorValue;

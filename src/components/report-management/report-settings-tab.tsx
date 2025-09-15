@@ -1,8 +1,8 @@
 'use client';
 
-import { BarChart2, Download, Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardTitle } from '@/components/shadcn-ui/card';
+import { BarChart2, Download, Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 
 export default function SettingsReportTab() {
   const savedReports = [

@@ -1,10 +1,10 @@
 'use client';
 
+import PaymentReminderTab from '@/components/order-management/payment-reminder-tab';
+import { TabItem, Tabs } from '@/components/ui/tabs';
 import React, { useState } from 'react';
 import { FiActivity, FiCodesandbox, FiShoppingCart } from 'react-icons/fi';
 import { PiBellRingingThin } from 'react-icons/pi';
-import PaymentReminderTab from '@/components/order-management/payment-reminder-tab';
-import { TabItem, Tabs } from '@/components/ui/tabs';
 import OrderListTab from './order-list-tab';
 import OverviewTab from './overview-tab';
 import ProductTab from './product-tab';

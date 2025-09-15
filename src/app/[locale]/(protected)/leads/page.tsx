@@ -1,8 +1,5 @@
 'use client';
 import type { Lead } from '@/generated/graphql';
-import { IconPlus } from '@tabler/icons-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalProvinceManagement from '@/components/modal/province/modal-province-management';
 import ModalLead from '@/components/modal/sales-activities/modal-lead';
@@ -15,6 +12,9 @@ import {
   useFindManyLeadQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { IconPlus } from '@tabler/icons-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
 const PageLeads = () => {
   const [isProvinceModalOpen, setIsProvinceModalOpen] = useState(false);

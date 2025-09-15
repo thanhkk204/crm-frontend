@@ -1,4 +1,7 @@
 /* eslint-disable style/indent */
+import type { View } from '@/generated/graphql';
+import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
+import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
 import type {
   Active,
   DragEndEvent,
@@ -6,9 +9,10 @@ import type {
   DropAnimation,
 } from '@dnd-kit/core';
 import type { FC } from 'react';
-import type { View } from '@/generated/graphql';
-import type { IColumnSalesActivities } from '@/types/columns/sales-activities';
-import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
+import KanbanSalesActivities from '@/components/sales-activities/kanban-sales-activities';
+import KanbanSalesActivitiesWrapper from '@/components/sales-activities/kanban-sales-activities-wrapper';
+import { Portal } from '@/components/ui/portal';
+import updateOneRecord from '@/services/client/object/update-one-record';
 import {
   defaultDropAnimationSideEffects,
   DndContext,
@@ -25,10 +29,6 @@ import {
 } from '@dnd-kit/sortable';
 import { get } from 'lodash-es';
 import { useEffect, useMemo, useState } from 'react';
-import KanbanSalesActivities from '@/components/sales-activities/kanban-sales-activities';
-import KanbanSalesActivitiesWrapper from '@/components/sales-activities/kanban-sales-activities-wrapper';
-import { Portal } from '@/components/ui/portal';
-import updateOneRecord from '@/services/client/object/update-one-record';
 
 export type SalesActivitiesKanbanProps = {
   leads?: any[];

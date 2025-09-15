@@ -1,8 +1,8 @@
 import type { BaseMutationOptions } from '@apollo/client';
-import { useMutation } from '@apollo/client';
-import { useCallback } from 'react';
 import { useDeleteOneRecordMutation } from '@/hooks/object-record/use-delete-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import { useCallback } from 'react';
 
 export const useDeleteBlocklistAccounts = () => {
   const { deleteOneRecordMutation } = useDeleteOneRecordMutation({

@@ -1,6 +1,5 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
-import { gql } from '@apollo/client';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { EMPTY_MUTATION } from '@/hooks/object-record/empty-mutation';
 import { capitalize } from '@/utils/capitalize';
@@ -8,6 +7,7 @@ import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordG
 import { getUpdateOneRecordMutationResponseField } from '@/utils/get-update-one-record-mutation-response-field';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
+import { gql } from '@apollo/client';
 import { useObjectPermissions } from './use-object-permissions';
 
 export const useUpdateOneRecordMutation = ({

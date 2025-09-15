@@ -1,18 +1,5 @@
 'use client';
 
-import {
-  IconBuilding,
-  IconCalendar,
-  IconClock,
-  IconCurrencyDollar,
-  IconEdit,
-  IconFileText,
-  IconMail,
-  IconPhone,
-  IconTrendingUp,
-  IconUser,
-  IconUserCheck,
-} from '@tabler/icons-react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -31,6 +18,19 @@ import {
   EmployeeStatusEnum,
   EmploymentTypeEnum,
 } from '@/generated/graphql';
+import {
+  IconBuilding,
+  IconCalendar,
+  IconClock,
+  IconCurrencyDollar,
+  IconEdit,
+  IconFileText,
+  IconMail,
+  IconPhone,
+  IconTrendingUp,
+  IconUser,
+  IconUserCheck,
+} from '@tabler/icons-react';
 
 type EmployeeDetailsDialogProps = {
   open: boolean;

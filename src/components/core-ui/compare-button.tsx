@@ -1,8 +1,8 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { ButtonHTMLAttributes, FC, ReactNode } from 'react';
 import type { IconWapperProps } from '../design/icon-wapper';
-import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
 import IconWapper from '../design/icon-wapper';
 
 // eslint-disable-next-line react-refresh/only-export-components

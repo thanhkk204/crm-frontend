@@ -1,5 +1,5 @@
-import type { FC } from 'react';
 import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { formatNumber } from '@/utils/fields/number';
 import { isDefined } from '@/utils/isDefined';
 import { NumberDisplay } from '../display/number-display';

@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import ButtonActionFilter from '@/components/button-actions/button-action-filter';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -10,6 +9,7 @@ import { Paper } from '@/components/ui/paper';
 import { columnTableCustomersCare } from '@/configs/columns/customers';
 import { dataFakeCustomerCare } from '@/configs/fake-data';
 import { imagePath } from '@/configs/image-path';
+import Image from 'next/image';
 
 const GeneralTab = () => {
   return (

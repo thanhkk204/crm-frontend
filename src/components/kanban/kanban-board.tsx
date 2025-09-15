@@ -1,12 +1,12 @@
 'use client';
 
+import type { Id, KanbanColumn as KanbanColumnType } from '@/types/kanban';
 import type {
   Active,
   DragEndEvent,
   DragOverEvent,
   DragStartEvent,
 } from '@dnd-kit/core';
-import type { Id, KanbanColumn as KanbanColumnType } from '@/types/kanban';
 import {
   DndContext,
   DragOverlay,

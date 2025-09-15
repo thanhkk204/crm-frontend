@@ -1,11 +1,11 @@
 'use client';
 import type { LinkProps } from 'next/link';
 import type { FC, PropsWithChildren } from 'react';
+import { AppConfig } from '@/utils/app-config';
+import { joinPathParent } from '@/utils/join-url';
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { AppConfig } from '@/utils/app-config';
-import { joinPathParent } from '@/utils/join-url';
 
 type LinkLanguageProps = {
   isExternal?: boolean;

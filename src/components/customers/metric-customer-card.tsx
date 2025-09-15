@@ -1,6 +1,6 @@
 'use client';
-import { TrendingDown, TrendingUp } from 'lucide-react';
 import { cn } from '@/utils/cn';
+import { TrendingDown, TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader } from '../shadcn-ui/card';
 
 type MetricCustomerCardProps = {

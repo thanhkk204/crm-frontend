@@ -3,8 +3,6 @@
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
 import type { Tag } from '@/generated/graphql';
 
-import { IconBolt, IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
-import { useCallback } from 'react';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalLabel from '@/components/modal/label/modal-label';
@@ -19,6 +17,8 @@ import {
   useFindManyTagsQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { IconBolt, IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import { useCallback } from 'react';
 
 export const labelStats: StatisticsCardProps[] = [
   {

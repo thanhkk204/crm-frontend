@@ -1,5 +1,4 @@
 import type { FC } from 'react';
-import { IconCheck } from '@tabler/icons-react';
 import {
   Popover,
   PopoverContent,
@@ -10,6 +9,7 @@ import HoverItem from '@/components/ui/hover-item';
 import { SelectorWithIcon } from '@/components/ui/selector';
 import { MAIN_COLORS } from '@/types/record-fields/FieldMetadata';
 import { getBackgroundAndColor } from '@/utils/fields/get-background-color';
+import { IconCheck } from '@tabler/icons-react';
 
 type SettingsSelectColorProps = {
   color?: string;

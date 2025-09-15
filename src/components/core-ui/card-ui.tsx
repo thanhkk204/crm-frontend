@@ -1,7 +1,7 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { ElementType, HTMLAttributes, PropsWithChildren } from 'react';
-import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const cardUIVariants = cva('p-4', {

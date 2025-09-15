@@ -2,9 +2,9 @@ import type { SettingsDataModelFieldRelationFormValues } from '@/components/sett
 import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ValidationErrors } from '@/utils/validations/validation';
-import { useEffect } from 'react';
 import SettingsDataModelFieldRelationSettingsFormCard from '@/components/settings/fields/relation/settings-data-model-field-relation-settings-form-card';
 import { FieldMetadataType } from '@/generated/graphql';
+import { useEffect } from 'react';
 
 type RelationFieldConfigProps = {
   config: FieldConfig;

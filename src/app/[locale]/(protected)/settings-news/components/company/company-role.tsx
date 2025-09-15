@@ -1,8 +1,5 @@
 'use client';
 import type { Role } from '@/generated/graphql';
-import { IconPlus } from '@tabler/icons-react';
-import { useCallback } from 'react';
-import { toast } from 'sonner';
 import CardRole from '@/components/core-ui/card-role';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
@@ -15,6 +12,9 @@ import { columnsRolePermission } from '@/configs/columns/settings';
 import { useConfirmModal } from '@/contexts/confirm-modal-provider';
 import { useDeleteOneRoleMutation, useGetRolesQuery } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { IconPlus } from '@tabler/icons-react';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
 
 export type RolePermissionRow = {
   role: string;

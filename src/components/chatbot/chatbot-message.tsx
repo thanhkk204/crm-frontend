@@ -1,7 +1,7 @@
 import type { FC, PropsWithChildren } from 'react';
 import type { ChatbotWrapperMessageProps } from './chatbot-wrapper-message';
-import MarkdownPreview from '@uiw/react-markdown-preview';
 import { cn } from '@/utils/cn';
+import MarkdownPreview from '@uiw/react-markdown-preview';
 import ChatbotWrapperMessage from './chatbot-wrapper-message';
 
 type ChatbotMessageProps = {

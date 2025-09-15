@@ -1,5 +1,5 @@
-import type { FC, HTMLAttributes, JSX, ReactNode } from 'react';
 import type { IDefaultIcon } from '@/types/default';
+import type { FC, HTMLAttributes, JSX, ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
 type PaperPorps = HTMLAttributes<HTMLDivElement>;

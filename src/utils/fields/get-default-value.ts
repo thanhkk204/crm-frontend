@@ -1,6 +1,6 @@
-import type { FormikProps } from 'formik';
 import type { IDefaultFieldItem, IKeyField } from '@/types/fields';
 import type { FieldMetadataItem } from '@/types/graphql';
+import type { FormikProps } from 'formik';
 import { defaultFields } from '@/configs/default-fields';
 
 export const getInitDefaultValue = (fieldMetadataItem?: FieldMetadataItem) => {

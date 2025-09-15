@@ -4,8 +4,8 @@
 
 import type { CheckboxProps } from '@/components/shadcn-ui/checkbox';
 import type { FieldWapperControlOmit, IFormDefault } from '@/types/fields';
-import { useCallback, useEffect, useState } from 'react';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
+import { useCallback, useEffect, useState } from 'react';
 import WapperControl from '../wapper-control';
 
 export type CheckboxOption = {

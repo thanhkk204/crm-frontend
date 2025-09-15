@@ -1,5 +1,12 @@
 import type { FieldActorValue } from '@/utils/compute-optimistic-create-record-base-record-input';
 import {
+  IconEmail,
+  IconGoogleCalendar,
+  IconMicrosoft,
+} from '@/components/icons';
+import AvatarChip from '@/components/ui/avatar-chip';
+import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';
+import {
   IconApi,
   IconCalendar,
   IconCsv,
@@ -9,13 +16,6 @@ import {
   IconWebhook,
 } from '@tabler/icons-react';
 import { useMemo } from 'react';
-import {
-  IconEmail,
-  IconGoogleCalendar,
-  IconMicrosoft,
-} from '@/components/icons';
-import AvatarChip from '@/components/ui/avatar-chip';
-import { ConnectedAccountProvider } from '@/utils/compute-optimistic-create-record-base-record-input';
 
 type ActorDisplayProps = Partial<FieldActorValue> & {
   avatarUrl?: string | null;

@@ -1,6 +1,6 @@
+import type { AvatarType } from '@/types/default';
 import type { IconProps } from '@tabler/icons-react';
 import type { FC } from 'react';
-import type { AvatarType } from '@/types/default';
 import { cn } from '@/utils/cn';
 import Avatar from './avatar';
 import HoverItem from './hover-item';

@@ -1,7 +1,7 @@
 'use client';
 import type { SelectScrollBaseProps } from '@/types/default';
-import { useMemo } from 'react';
 import { useGetKnowledgeBasesQuery } from '@/generated/graphql';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 export const SelectScrollKnowledge = <T extends boolean>({

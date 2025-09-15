@@ -1,8 +1,6 @@
 /* eslint-disable style/indent */
 'use client';
 
-import { IconDownload, IconPlus } from '@tabler/icons-react';
-import { useState } from 'react';
 import TitleWithDescription from '@/components/design/title-with-description';
 import AddEmployeeDialogWrapper from '@/components/employees/add-employee-dialog-wrapper';
 import { DeleteEmployeeConfirmation } from '@/components/employees/delete-employee-confirmation';
@@ -18,6 +16,8 @@ import { useEmployeeDelete } from '@/hooks/employees/use-employee-delete';
 import { useEmployeeUpdate } from '@/hooks/employees/use-employee-update';
 import { useEmployeesList } from '@/hooks/employees/use-employees-list';
 import { useGivePermission } from '@/hooks/employees/use-give-permission';
+import { IconDownload, IconPlus } from '@tabler/icons-react';
+import { useState } from 'react';
 
 const EmployeeManagement = () => {
   // State for modals

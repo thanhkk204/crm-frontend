@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks-extra/no-unnecessary-use-prefix */
 'use client';
 
-import { toast } from 'sonner';
 import { use_DeleteOneDepartmentMutation } from '@/generated/graphql';
+import { toast } from 'sonner';
 
 export const useDeleteDepartment = (onSuccess?: () => void) => {
   const [deleteDepartmentMutation, { loading, error }]

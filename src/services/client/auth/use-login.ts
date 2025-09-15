@@ -1,13 +1,13 @@
 'use client';
 import type { MutationGetLoginTokenFromCredentialsArgs } from '@/generated/graphql';
-import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
 import { routerPath } from '@/configs/router-path';
 import {
   useGetAuthTokensFromLoginTokenMutation,
   useGetLoginTokenFromCredentialsMutation,
 } from '@/generated/graphql';
 import { setAuthToken } from '@/utils/cookie/auth';
+import { useRouter } from 'next/navigation';
+import { useCallback } from 'react';
 
 export const useLogin = () => {
   const router = useRouter();

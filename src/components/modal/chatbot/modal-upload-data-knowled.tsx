@@ -1,10 +1,7 @@
 'use client';
-import type { FC } from 'react';
 import type { UploadFileToKnowledgeBaseInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import { useFormik } from 'formik';
-import { useCallback, useId } from 'react';
-import { toast } from 'sonner';
+import type { FC } from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import InputUploadFileField from '@/components/custom-fields/upload/input-upload-file-field';
@@ -21,6 +18,9 @@ import {
   useUploadFileToKnowledgeBaseMutation,
   useUploadMultipleFilesToKnowledgeBaseMutation,
 } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { useCallback, useId } from 'react';
+import { toast } from 'sonner';
 
 type ModalUploadDataKnowledgeProps = IModalDefaultProps & {
   knowledId?: string;

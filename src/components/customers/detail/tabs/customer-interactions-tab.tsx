@@ -1,7 +1,7 @@
 'use client';
 
-import { History, Plus } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
+import { History, Plus } from 'lucide-react';
 
 type CustomerInteractionsTabProps = {
   onAddInteraction?: () => void;

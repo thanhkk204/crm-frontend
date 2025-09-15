@@ -1,10 +1,5 @@
 'use client';
 
-import { useMutation } from '@apollo/client';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import { FiArrowLeft, FiCopy, FiTrash2 } from 'react-icons/fi';
-import { toast } from 'sonner';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -20,6 +15,11 @@ import { useFindManyRecordsQuery } from '@/hooks/object-record/use-find-many-rec
 import { useFindOneRecord } from '@/hooks/object-record/use-find-one-record';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
+import { FiArrowLeft, FiCopy, FiTrash2 } from 'react-icons/fi';
+import { toast } from 'sonner';
 
 type ApiKeyDetailProps = {
   params: Promise<{ id: string; locale: string }>;

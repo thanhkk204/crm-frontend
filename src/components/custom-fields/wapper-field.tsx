@@ -1,10 +1,10 @@
 'use client';
+import type { IFormDefault } from '@/types/fields';
 import type { LabelProps } from '@radix-ui/react-label';
 import type { FC, PropsWithChildren } from 'react';
-import type { IFormDefault } from '@/types/fields';
-import { useTranslations } from 'next-intl';
 import { useInvalidField } from '@/hooks/client/use-invalid-field';
 import { cn } from '@/utils/cn';
+import { useTranslations } from 'next-intl';
 import { Label } from '../shadcn-ui/label';
 import ErrorMessageField from './error-messeage-field';
 

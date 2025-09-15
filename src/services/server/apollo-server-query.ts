@@ -1,5 +1,5 @@
-import type { ApolloQueryResult } from '@apollo/client';
 import type { IApolloBase } from '@/types/apollo';
+import type { ApolloQueryResult } from '@apollo/client';
 import {
   GRAPHQL_ENDPOINT,
   GRAPHQL_METADATA_ENDPOINT,

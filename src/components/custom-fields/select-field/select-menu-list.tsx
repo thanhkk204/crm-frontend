@@ -1,10 +1,8 @@
 'use client';
+import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
 import type { FormikHelpers } from 'formik';
 import type { Dispatch, SetStateAction } from 'react';
 import type { SelectOptionProps } from './select-option';
-import type { IGetValueSelect, IOptionSelect } from '@/types/fields';
-import { useTranslations } from 'next-intl';
-import { useCallback } from 'react';
 import {
   Command,
   CommandEmpty,
@@ -15,6 +13,8 @@ import {
 } from '@/components/shadcn-ui/command';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { cn } from '@/utils/cn';
+import { useTranslations } from 'next-intl';
+import { useCallback } from 'react';
 import SelectInputSearch from './select-input-search';
 import SelectOption from './select-option';
 

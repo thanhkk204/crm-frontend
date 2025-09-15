@@ -1,6 +1,6 @@
+import type { ObjectMetadataItem } from '@/types/graphql';
 import type { FC, PropsWithChildren } from 'react';
 import type { SettingsDataModelFieldSettingsFormCardProps } from './settings-data-model-field-settings-form-card';
-import type { ObjectMetadataItem } from '@/types/graphql';
 import IconMapping from '@/components/ui/icon-mapping';
 import { SelectorWithIcon, SelectorWrapper } from '@/components/ui/selector';
 import FieldObjectSettingProvider from '@/contexts/field-object-setting-provider';

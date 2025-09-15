@@ -2,11 +2,11 @@
 'use client';
 import type { VariantProps } from 'class-variance-authority';
 import type { FC } from 'react';
+import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
+import { cn } from '@/utils/cn';
 import { IconApps, icons } from '@tabler/icons-react';
 import { cva } from 'class-variance-authority';
 import { useCallback, useMemo, useState } from 'react';
-import { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
-import { cn } from '@/utils/cn';
 import InputDebouncedField from '../custom-fields/text-field/input-debounced-field';
 import { Popover, PopoverContent, PopoverTrigger } from '../shadcn-ui/popover';
 import { ScrollArea } from '../shadcn-ui/scroll-area';

@@ -1,10 +1,10 @@
 'use client';
 
-import type { Column } from 'react-data-grid';
 import type { PaymentReminder } from '@/types/payment-reminder';
+import type { Column } from 'react-data-grid';
+import { Button } from '@/components/shadcn-ui/button';
 import { useTranslations } from 'next-intl';
 import { FiCheck, FiEye, FiSend } from 'react-icons/fi';
-import { Button } from '@/components/shadcn-ui/button';
 
 export const GetPaymentReminderColumns = (
   type: 'overdue' | 'due_soon',

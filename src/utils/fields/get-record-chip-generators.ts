@@ -27,59 +27,59 @@ export const getRecordChipGenerators = (
     const generatorPerField = Object.fromEntries<
       (record: ObjectRecord) => RecordChipData
     >(
-      objectMetadataItem.fields
-        .filter(
-          fieldMetadataItem =>
-            labelIdentifierFieldMetadataItem?.id === fieldMetadataItem.id
-            || fieldMetadataItem.type === FieldMetadataType.RELATION
-            || isFieldIdentifierDisplay(
-              fieldMetadataItem,
-              isLabelIdentifierField({
+        objectMetadataItem.fields
+          .filter(
+            fieldMetadataItem =>
+              labelIdentifierFieldMetadataItem?.id === fieldMetadataItem.id
+              || fieldMetadataItem.type === FieldMetadataType.RELATION
+              || isFieldIdentifierDisplay(
                 fieldMetadataItem,
-                objectMetadataItem,
-              }),
-            ),
-        )
-        .map((fieldMetadataItem) => {
-          const isLabelIdentifier
+                isLabelIdentifierField({
+                  fieldMetadataItem,
+                  objectMetadataItem,
+                }),
+              ),
+          )
+          .map((fieldMetadataItem) => {
+            const isLabelIdentifier
             = labelIdentifierFieldMetadataItem?.id === fieldMetadataItem.id;
 
-          const currentObjectNameSingular = objectMetadataItem.nameSingular;
-          const fieldObjectNameSingular
+            const currentObjectNameSingular = objectMetadataItem.nameSingular;
+            const fieldObjectNameSingular
             = fieldMetadataItem.relation?.targetObjectMetadata.nameSingular
               ?? undefined;
 
-          const objectNameSingularToFind = isLabelIdentifier
-            ? currentObjectNameSingular
-            : fieldObjectNameSingular;
+            const objectNameSingularToFind = isLabelIdentifier
+              ? currentObjectNameSingular
+              : fieldObjectNameSingular;
 
-          const objectMetadataItemToUse = objectMetadataItems.find(
-            objectMetadataItem =>
-              objectMetadataItem.nameSingular === objectNameSingularToFind,
-          );
+            const objectMetadataItemToUse = objectMetadataItems.find(
+              objectMetadataItem =>
+                objectMetadataItem.nameSingular === objectNameSingularToFind,
+            );
 
-          if (
-            !isDefined(objectMetadataItemToUse)
-            || !isDefined(objectNameSingularToFind)
-          ) {
-            return ['', () => ({}) as any];
-          }
+            if (
+              !isDefined(objectMetadataItemToUse)
+              || !isDefined(objectNameSingularToFind)
+            ) {
+              return ['', () => ({}) as any];
+            }
 
-          const labelIdentifierFieldMetadataItemToUse
+            const labelIdentifierFieldMetadataItemToUse
             = getLabelIdentifierFieldMetadataItem(objectMetadataItemToUse);
 
-          const imageIdentifierFieldMetadataToUse
+            const imageIdentifierFieldMetadataToUse
             = objectMetadataItemToUse.fields.find(
               field =>
                 field.id
                 === objectMetadataItemToUse.imageIdentifierFieldMetadataId,
             );
 
-          const avatarType = getAvatarType(objectNameSingularToFind);
+            const avatarType = getAvatarType(objectNameSingularToFind);
 
-          return [
-            fieldMetadataItem.name,
-            (record: ObjectRecord) =>
+            return [
+              fieldMetadataItem.name,
+              (record: ObjectRecord) =>
               ({
                 recordId: record?.id,
                 name: getLabelIdentifierFieldValue(
@@ -96,9 +96,9 @@ export const getRecordChipGenerators = (
                 isLabelIdentifier,
                 objectNameSingular: objectNameSingularToFind,
               }) satisfies RecordChipData,
-          ];
-        }),
-    );
+            ];
+          }),
+        );
 
     chipGeneratorPerObjectPerField[objectMetadataItem.nameSingular]
       = generatorPerField;

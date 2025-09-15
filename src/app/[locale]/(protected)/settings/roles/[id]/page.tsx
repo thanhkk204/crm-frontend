@@ -1,12 +1,4 @@
 'use client';
-import {
-  IconLockOpen,
-  IconPlus,
-  IconSettings,
-  IconUserPin,
-  IconUserPlus,
-} from '@tabler/icons-react';
-import { use, useMemo, useState } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
@@ -25,6 +17,14 @@ import {
   columnTableRolesAssignment,
 } from '@/configs/columns/roles';
 import { useGetRolesQuery } from '@/generated/graphql';
+import {
+  IconLockOpen,
+  IconPlus,
+  IconSettings,
+  IconUserPin,
+  IconUserPlus,
+} from '@tabler/icons-react';
+import { use, useMemo, useState } from 'react';
 
 const permissions = [
   {

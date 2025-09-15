@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import type { StatusAccountsProps } from './status-accounts';
-import { IconDotsVertical, IconPlus } from '@tabler/icons-react';
 import HoverItem from '@/components/ui/hover-item';
 import { ProviderIcons } from '@/configs/provider';
+import { IconDotsVertical, IconPlus } from '@tabler/icons-react';
 import { StatusAccounts } from './status-accounts';
 
 type ProviderBoxProps = {

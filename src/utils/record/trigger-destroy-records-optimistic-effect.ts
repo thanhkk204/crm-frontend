@@ -1,6 +1,6 @@
-import type { ApolloCache, StoreObject } from '@apollo/client';
 import type { RecordGqlRefEdge } from '@/types/cache';
 import type { ObjectMetadataItem, RecordGqlNode } from '@/types/graphql';
+import type { ApolloCache, StoreObject } from '@apollo/client';
 import { isDefined } from '../isDefined';
 import { isObjectRecordConnectionWithRefs } from './is-object-record-connection-with-refs';
 import { triggerUpdateRelationsOptimisticEffect } from './trigger-update-relations-optimistic-effect';

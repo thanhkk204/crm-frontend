@@ -1,4 +1,3 @@
-import type { SettingsFieldTypeConfig } from './settings-non-composite-field-type-configs';
 import type {
   FieldAddressValue,
   FieldCurrencyValue,
@@ -10,6 +9,7 @@ import type {
 } from '@/types/fieldDataTypes';
 import type { CompositeFieldType } from '@/types/graphql';
 import type { FieldActorValue } from '@/utils/compute-optimistic-create-record-base-record-input';
+import type { SettingsFieldTypeConfig } from './settings-non-composite-field-type-configs';
 import {
   IconIllustrationCurrency,
   IconIllustrationLink,

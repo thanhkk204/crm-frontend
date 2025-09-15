@@ -1,9 +1,9 @@
 'use client';
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, PropsWithChildren, ReactNode } from 'react';
+import { cn } from '@/utils/cn';
 import { cva } from 'class-variance-authority';
 import { useTranslations } from 'next-intl';
-import { cn } from '@/utils/cn';
 import Tooltip from '../ui/tooltip';
 
 const actionVariants = cva(

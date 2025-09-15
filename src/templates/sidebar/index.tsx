@@ -1,8 +1,6 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import { usePathname } from 'next/navigation';
-import { Fragment, useMemo } from 'react';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import NavToggle from '@/components/ui/nav-toggle';
@@ -10,6 +8,8 @@ import configSidebar from '@/configs/sidebar-admin';
 import { useSidebarToggle } from '@/contexts/sidebar-toggle-provider';
 import { cn } from '@/utils/cn';
 import { findConfigSildeBar, renderListSidebar } from '@/utils/sidebar';
+import { usePathname } from 'next/navigation';
+import { Fragment, useMemo } from 'react';
 import SidebarAccordion from './sidebar-accordion';
 import SidebarCollapsed from './sidebar-collapsed';
 import SidebarItem from './sidebar-item';

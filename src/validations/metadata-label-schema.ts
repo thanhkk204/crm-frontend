@@ -1,7 +1,7 @@
-import { z } from 'zod';
 import { METADATA_LABEL_VALID_PATTERN } from '@/constants/metadata-label-valid-pattern';
 import { errors } from '@/types/error-messages';
 import { computeMetadataNameFromLabel } from '@/utils/multiple-objects/compute-metadata-name-from-label';
+import { z } from 'zod';
 
 export const metadataLabelSchema = (existingLabels?: string[]) => {
   return z

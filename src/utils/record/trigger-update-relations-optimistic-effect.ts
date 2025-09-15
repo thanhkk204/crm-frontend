@@ -1,13 +1,13 @@
-import type { ApolloCache } from '@apollo/client';
 import type {
   CoreObjectNameSingular,
   ObjectMetadataItem,
   RecordGqlConnection,
   RecordGqlNode,
 } from '@/types/graphql';
-import { isArray } from '@apollo/client/utilities';
+import type { ApolloCache } from '@apollo/client';
 import { CORE_OBJECT_NAMES_TO_DELETE_ON_TRIGGER_RELATION_DETACH } from '@/constants/core-object-names-to-delete-on-relation-detach';
 import { FieldMetadataType } from '@/generated/graphql';
+import { isArray } from '@apollo/client/utilities';
 import { isDeeplyEqual } from '../is-deep-ly-equal';
 import { isObjectRecordConnection } from '../is-object-record-connection';
 import { isDefined } from '../isDefined';

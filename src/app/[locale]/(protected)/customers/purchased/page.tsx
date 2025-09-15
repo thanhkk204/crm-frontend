@@ -1,9 +1,6 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
-import { useState } from 'react';
-import { PiUpload } from 'react-icons/pi';
-import { RiUserAddLine } from 'react-icons/ri';
 import ButtonActionFilter from '@/components/button-actions/button-action-filter';
 import ButtonActionShowHideColumns from '@/components/button-actions/button-action-show-hide-columns';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
@@ -19,6 +16,9 @@ import {
   columnsTableStopService,
 } from '@/configs/columns/customers';
 import { cn } from '@/utils/cn';
+import { useState } from 'react';
+import { PiUpload } from 'react-icons/pi';
+import { RiUserAddLine } from 'react-icons/ri';
 
 const tabList = [
   {

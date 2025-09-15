@@ -1,5 +1,5 @@
-import React from 'react';
 import TitleWithDescription from '@/components/design/title-with-description';
+import React from 'react';
 
 type CustomerTableHeaderProps = {
   totalCount: number;

@@ -1,10 +1,6 @@
 /* eslint-disable style/indent */
 'use client';
 
-import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
-import { get } from 'lodash-es';
-import { AlertTriangle, Sparkles } from 'lucide-react';
-import { useMemo, useState } from 'react';
 import CardUI from '@/components/core-ui/card-ui';
 import EmtyCard from '@/components/core-ui/emty-card';
 import TextWithIcon from '@/components/design/text-with-icon';
@@ -41,6 +37,10 @@ import { useInitModal } from '@/hooks/client/use-init-modal';
 import { cn } from '@/utils/cn';
 import { joinFullName, numberMoneyVND } from '@/utils/functions';
 import { formatReplaceKey } from '@/utils/join-url';
+import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
+import { get } from 'lodash-es';
+import { AlertTriangle, Sparkles } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import CalendarTimeline from './(components)/calendar-timeline';
 import RecentTask from './(components)/recent-task';
 import WorkList from './(components)/work-list';

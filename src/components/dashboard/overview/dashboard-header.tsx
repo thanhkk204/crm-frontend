@@ -1,13 +1,13 @@
 /* eslint-disable style/indent-binary-ops */
 /* eslint-disable style/indent */
 'use client';
-import { PiUsersLight } from 'react-icons/pi';
 import CircleFilled from '@/components/core-ui/circle-filled';
 import CompareButton from '@/components/core-ui/compare-button';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Card } from '@/components/shadcn-ui/card';
 import { cn } from '@/utils/cn';
+import { PiUsersLight } from 'react-icons/pi';
 
 type ScopeOption = {
   label: string;

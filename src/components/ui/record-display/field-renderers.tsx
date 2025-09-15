@@ -1,5 +1,4 @@
 import type { ChangeEvent } from 'react';
-import React from 'react';
 import CheckboxField from '@/components/custom-fields/control-field/checkbox-field';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '@/components/custom-fields/select-field';
@@ -7,6 +6,7 @@ import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import { Checkbox } from '@/components/shadcn-ui/checkbox';
 import ChipGroup from '@/components/ui/ChipGroup';
+import React from 'react';
 
 type FieldType = {
   name: string;

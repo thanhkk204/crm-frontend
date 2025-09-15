@@ -1,6 +1,6 @@
 import type { EmployeeFormValues } from '@/components/employees/add-employee-dialog';
-import { toast } from 'sonner';
 import { useUpdateEmployeeRecordMutation } from '@/generated/graphql';
+import { toast } from 'sonner';
 
 export const useEmployeeUpdate = (onSuccess?: () => void) => {
   const [updateEmployeeMutation, { loading, error }]

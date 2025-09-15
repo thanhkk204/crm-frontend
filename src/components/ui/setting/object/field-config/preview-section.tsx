@@ -1,9 +1,6 @@
 'use client';
 
 import type { FieldConfig } from '@/types/fields/fields-config';
-import { format, formatDistanceToNowStrict } from 'date-fns';
-import { FaStar } from 'react-icons/fa6';
-import { FiMail } from 'react-icons/fi';
 import DatePickerV2Field from '@/components/custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectScrollCountry } from '@/components/selects-scroll/select-scroll-country';
 import { Badge } from '@/components/shadcn-ui/badge';
@@ -24,6 +21,9 @@ import {
 } from '@/components/shadcn-ui/select';
 import { Switch } from '@/components/shadcn-ui/switch';
 import { Textarea } from '@/components/shadcn-ui/textarea';
+import { format, formatDistanceToNowStrict } from 'date-fns';
+import { FaStar } from 'react-icons/fa6';
+import { FiMail } from 'react-icons/fi';
 
 type PreviewSectionProps = {
   config: FieldConfig;

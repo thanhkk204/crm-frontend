@@ -1,12 +1,12 @@
 'use client';
 
 import type { PaymentReminder } from '@/types/payment-reminder';
-import { Check, Eye, Send } from 'lucide-react';
 import {
   calculateDaysOverdue,
   formatCurrency,
   getReminderBadgeColor,
 } from '@/utils/payment-reminder-utils';
+import { Check, Eye, Send } from 'lucide-react';
 
 type OverdueOrdersTableProps = {
   orders: PaymentReminder[];

@@ -1,7 +1,6 @@
 /* eslint-disable style/indent */
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
 import type { IColumnTask } from '@/types/columns/task';
-import { IconAlertSquareRounded } from '@tabler/icons-react';
 import BadgeUrgent from '@/components/core-ui/badge-urgent';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { Progress } from '@/components/shadcn-ui/progress';
@@ -14,6 +13,7 @@ import { getValueTask } from '@/utils/clients/get-value-task';
 import { cn } from '@/utils/cn';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
+import { IconAlertSquareRounded } from '@tabler/icons-react';
 import {
   optionsTaskPriority,
   optionsTaskStatus,

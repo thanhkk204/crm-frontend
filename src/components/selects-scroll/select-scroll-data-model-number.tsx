@@ -1,6 +1,6 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { useMemo } from 'react';
 import { NUMBER_DATA_MODEL_SELECT_OPTIONS } from '@/constants/number-data-model-select-options';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithIcon from '../custom-fields/select-field/render-with-icon';
 

@@ -1,6 +1,6 @@
-import { DollarSign, Eye, Pencil, User, Users } from 'lucide-react';
 // src/components/core-ui/card-department.tsx
 import BadgeStatus from '@/components/ui/badge-status';
+import { DollarSign, Eye, Pencil, User, Users } from 'lucide-react';
 
 export type DepartmentRow = {
   name: string;

@@ -1,8 +1,8 @@
 'use client';
 import type { SelectedItem } from '@/hooks/order/use-order-submission';
 import type { ObjectRecord } from '@/types/graphql';
-import { useCallback, useState } from 'react';
 import { OrderState, PaymentMethod } from '@/types/order';
+import { useCallback, useState } from 'react';
 
 export type OrderFormData = {
   customer: string;

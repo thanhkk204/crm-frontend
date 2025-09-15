@@ -1,10 +1,6 @@
 /* eslint-disable react/no-unstable-default-props */
 'use client';
 
-import { useFormik } from 'formik';
-import { useCallback, useEffect } from 'react';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { DatePickerField } from '@/components/custom-fields/date-picker-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -23,6 +19,10 @@ import {
   EmployeeStatusEnum,
   EmploymentTypeEnum,
 } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { useCallback, useEffect } from 'react';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { RadioField } from '../custom-fields/radio/add-permission-radio';
 import TextAreaField from '../custom-fields/text-field/textarea-field';
 import SelectScrollDepartment from '../selects-scroll/select-scroll-department';

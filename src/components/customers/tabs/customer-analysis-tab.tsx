@@ -1,6 +1,6 @@
 'use client';
-import { BarChart3, DollarSign, Users } from 'lucide-react';
 import { useGetCustomerAnalyticQuery } from '@/generated/graphql';
+import { BarChart3, DollarSign, Users } from 'lucide-react';
 import {
   AnalyticsCard,
   DistributionCard,

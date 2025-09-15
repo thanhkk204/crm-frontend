@@ -1,11 +1,7 @@
 'use client';
-import type { FC } from 'react';
 import type { BatchAssignmentInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import { useFormik } from 'formik';
-import { AlertTriangle, Info } from 'lucide-react';
-import { useId } from 'react';
-import { toast } from 'sonner';
+import type { FC } from 'react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   DialogBody,
@@ -16,6 +12,10 @@ import {
   NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
 import { useExecuteBatchAssignmentMutation, useGetAllAssignmentRulesQuery } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { AlertTriangle, Info } from 'lucide-react';
+import { useId } from 'react';
+import { toast } from 'sonner';
 import CheckboxField from '../custom-fields/control-field/checkbox-field';
 import { InputField } from '../custom-fields/text-field/input-field';
 import TitleWithDescription from '../design/title-with-description';

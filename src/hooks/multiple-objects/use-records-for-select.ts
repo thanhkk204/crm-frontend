@@ -1,9 +1,9 @@
 import type { SelectableItem } from '@/types/fields';
 import type { OrderBy } from '@/types/graphql';
-import { isNonEmptyString } from '@sniptt/guards';
 import { DEFAULT_SEARCH_REQUEST_LIMIT } from '@/constants/default-search-request-limit';
 import { makeAndFilterVariables } from '@/utils/fields/make-and-filter-variables';
 import { makeOrFilterVariables } from '@/utils/fields/make-or-filter-variables';
+import { isNonEmptyString } from '@sniptt/guards';
 import { getObjectFilterFields } from '../../utils/fields/get-object-filter-fields';
 import { useFindManyRecords } from '../object-record/use-find-many-records';
 import { useGetObjectOrderByField } from './use-get-object-order-by-field';

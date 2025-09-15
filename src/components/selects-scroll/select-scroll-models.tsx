@@ -1,7 +1,7 @@
 import type { SelectScrollBaseProps } from '@/types/default';
 import type { IOptionSelect } from '@/types/fields';
-import { useMemo } from 'react';
 import { useGetAiModelsQuery } from '@/generated/graphql';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollModels = <T extends boolean>({

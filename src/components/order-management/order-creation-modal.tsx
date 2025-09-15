@@ -2,11 +2,6 @@
 'use client';
 
 import type { OrderState, PaymentMethod } from '@/types/order';
-import { useFormik } from 'formik';
-import { Plus, Trash2, Zap } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import { Button } from '@/components/shadcn-ui/button';
@@ -21,11 +16,16 @@ import {
 import { Label } from '@/components/shadcn-ui/label';
 // Removed unused Select imports after migrating to SelectField
 import { Textarea } from '@/components/shadcn-ui/textarea';
-
 import { useOrderData } from '@/hooks/order/use-order-data';
 // import { useOrderForm } from '@/hooks/order/use-order-form';
 import { orderSubmission } from '@/hooks/order/use-order-submission';
 import { ORDER_STATE_LABELS, PAYMENT_METHOD_LABELS } from '@/types/order';
+import { useFormik } from 'formik';
+import { Plus, Trash2, Zap } from 'lucide-react';
+
+import { useCallback, useMemo, useState } from 'react';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { SearchableCustomerSelect } from './searchable-customer-select';
 import { SearchableProductSelect } from './searchable-product-select';
 

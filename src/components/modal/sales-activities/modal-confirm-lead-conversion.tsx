@@ -1,10 +1,8 @@
 'use client';
-import type { FC } from 'react';
 import type { Lead } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
 import type { IOptionSelect } from '@/types/fields';
-import { IconCheck } from '@tabler/icons-react';
-import { useState } from 'react';
+import type { FC } from 'react';
 import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -18,6 +16,8 @@ import {
 import AvatarPlaceholder from '@/components/ui/avatar-placeholder';
 import { useTransferLeadMutation } from '@/generated/graphql';
 import { numberMoneyVND } from '@/utils/functions';
+import { IconCheck } from '@tabler/icons-react';
+import { useState } from 'react';
 
 type ModalConfirmLeadConversionProps = {
   lead?: Lead;

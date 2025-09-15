@@ -1,6 +1,6 @@
 'use client';
-import { useMutation } from '@apollo/client';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
+import { useMutation } from '@apollo/client';
 
 const updateOneRecord = (nameSingular: string) => {
   // eslint-disable-next-line react-hooks/rules-of-hooks

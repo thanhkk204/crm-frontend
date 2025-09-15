@@ -1,12 +1,7 @@
 'use client';
-import type { FC } from 'react';
 import type { CreateProductReq, Product } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import { useFormik } from 'formik';
-import { useEffect, useId } from 'react';
-import { toast } from 'sonner';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
+import type { FC } from 'react';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import {
@@ -21,6 +16,11 @@ import {
   useCreateOneProductMutation,
   useUpdateProductMutation,
 } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { useEffect, useId } from 'react';
+import { toast } from 'sonner';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalProductsProps = IModalDefaultProps & {
   product?: Product;

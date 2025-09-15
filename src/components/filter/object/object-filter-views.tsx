@@ -1,12 +1,12 @@
-import type { Dispatch, FC, SetStateAction } from 'react';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
-import { IconPlus } from '@tabler/icons-react';
-import { Fragment, useCallback } from 'react';
+import type { Dispatch, FC, SetStateAction } from 'react';
 import {
   FilterDropdownButton,
   FilterViewButton,
 } from '@/components/ui/filter-dropdown';
 import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-field-label';
+import { IconPlus } from '@tabler/icons-react';
+import { Fragment, useCallback } from 'react';
 import FilterApplyRecordDropdown from '../filter-apply-record-dropdown';
 
 export type ObjectFilterViewsProps = {

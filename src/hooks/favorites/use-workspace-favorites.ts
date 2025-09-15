@@ -1,10 +1,10 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
-import { useMemo } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useViews } from '@/contexts/views-provider';
 import { FieldMetadataType } from '@/generated/graphql';
 import { CoreObjectNameSingular } from '@/types/graphql';
 import { sortFavorites } from '@/utils/sortFavorites';
+import { useMemo } from 'react';
 import { useFilteredObjectMetadataItems } from '../object-metadata/use-filtered-object-metadata-items';
 import { useGetObjectRecordIdentifierByNameSingular } from '../object-metadata/use-get-object-record-identifier-by-name-singular';
 import { usePrefetchedFavoritesData } from './use-prefetched-favorites-data';

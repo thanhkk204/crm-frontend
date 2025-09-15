@@ -1,6 +1,6 @@
 import type { FieldRatingValue } from '@/types/record-fields/FieldMetadata';
-import { z } from 'zod';
 import { RATING_VALUES } from '@/types/record-fields/FieldMetadata';
+import { z } from 'zod';
 
 const ratingSchema = z.string().pipe(z.enum(RATING_VALUES));
 

@@ -1,6 +1,5 @@
 'use client';
 
-import { DollarSign, Download, RefreshCw, Star, Users } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Card,
@@ -8,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/shadcn-ui/card';
+import { DollarSign, Download, RefreshCw, Star, Users } from 'lucide-react';
 
 export default function CustomerReportTab() {
   return (

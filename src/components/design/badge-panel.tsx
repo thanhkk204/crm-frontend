@@ -1,8 +1,8 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
 import type { IconMappingProps } from '../ui/icon-mapping';
-import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
 import IconMapping from '../ui/icon-mapping';
 
 const badgePanelVariants = cva(

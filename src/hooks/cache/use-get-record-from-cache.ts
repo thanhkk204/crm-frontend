@@ -3,11 +3,11 @@ import type {
   ObjectRecord,
   RecordGqlFields,
 } from '@/types/graphql';
-import { useApolloClient } from '@apollo/client';
-import { useCallback } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { getRecordFromCache } from '@/utils/cache/get-record-from-cache';
 import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordGqlFields';
+import { useApolloClient } from '@apollo/client';
+import { useCallback } from 'react';
 import { useObjectPermissions } from '../object-record/use-object-permissions';
 
 export const useGetRecordFromCache = ({

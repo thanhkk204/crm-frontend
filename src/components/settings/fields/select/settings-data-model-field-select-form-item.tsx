@@ -1,14 +1,7 @@
 'use client';
-import type { FC } from 'react';
 import type { FieldMetadataItemOption } from '@/types/graphql';
 import type { useInputDebouncedPayload } from '@/types/hooks';
-import {
-  IconCheck,
-  IconDotsVertical,
-  IconGripVertical,
-  IconTrash,
-  IconX,
-} from '@tabler/icons-react';
+import type { FC } from 'react';
 import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
 import {
   DropdownMenu,
@@ -19,6 +12,13 @@ import {
 import HoverItem from '@/components/ui/hover-item';
 import { cn } from '@/utils/cn';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
+import {
+  IconCheck,
+  IconDotsVertical,
+  IconGripVertical,
+  IconTrash,
+  IconX,
+} from '@tabler/icons-react';
 import SettingsSelectColor from './settings-select-color';
 
 type SettingsDataModelFieldSelectFormItemProps = {

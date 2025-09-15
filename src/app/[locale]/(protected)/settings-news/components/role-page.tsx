@@ -1,3 +1,10 @@
+import TextDescription from '@/components/design/text-description';
+import TitleWithDescription from '@/components/design/title-with-description';
+import ReactTableGridCustom from '@/components/react-table-grid-custom';
+import { Button } from '@/components/shadcn-ui/button';
+import { Card } from '@/components/shadcn-ui/card';
+import HoverItem from '@/components/ui/hover-item';
+import { columnsRolePermission } from '@/configs/columns/settings';
 import {
   IconDeviceDesktopAnalytics,
   IconDotsVertical,
@@ -6,13 +13,6 @@ import {
   IconUserCog,
   IconUsers,
 } from '@tabler/icons-react';
-import TextDescription from '@/components/design/text-description';
-import TitleWithDescription from '@/components/design/title-with-description';
-import ReactTableGridCustom from '@/components/react-table-grid-custom';
-import { Button } from '@/components/shadcn-ui/button';
-import { Card } from '@/components/shadcn-ui/card';
-import HoverItem from '@/components/ui/hover-item';
-import { columnsRolePermission } from '@/configs/columns/settings';
 
 export type RolePermissionRow = {
   role: string;

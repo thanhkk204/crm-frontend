@@ -1,7 +1,7 @@
 import type { FC, HTMLAttributes } from 'react';
 import type { AppearanceItemProps } from './appearance-item';
-import { IconCheck } from '@tabler/icons-react';
 import { cn } from '@/utils/cn';
+import { IconCheck } from '@tabler/icons-react';
 import AppearanceItem from './appearance-item';
 
 type AppearanceProps = {

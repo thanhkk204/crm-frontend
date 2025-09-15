@@ -7,12 +7,11 @@ import type {
   GetConfigVariablesGroupedQuery,
 } from '@/generated/graphql';
 
-import { MoreHorizontal } from 'lucide-react';
 import UserCard from '@/components/core-ui/user-card';
-
 import EmployeeActionsPopover from '@/components/employees/employee-actions-popover';
 
 import BadgeStatus from '@/components/ui/badge-status';
+
 import {
   EmployeeLevelEnum,
   EmployeePositionEnum,
@@ -20,6 +19,7 @@ import {
   EmploymentTypeEnum,
 } from '@/generated/graphql';
 import { sliceString } from '@/utils/clients/functions';
+import { MoreHorizontal } from 'lucide-react';
 
 export type TeamTableRow = NonNullable<
   NonNullable<FindManyTeamQuery['teams']>['edges']

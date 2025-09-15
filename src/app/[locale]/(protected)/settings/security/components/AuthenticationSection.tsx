@@ -1,7 +1,7 @@
-import { Link2, MoreHorizontal } from 'lucide-react';
-import React from 'react';
 import { Card, CardContent } from '@/components/shadcn-ui/card';
 import { Switch } from '@/components/shadcn-ui/switch';
+import { Link2, MoreHorizontal } from 'lucide-react';
+import React from 'react';
 
 export const AuthenticationSection = () => {
   return (

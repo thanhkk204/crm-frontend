@@ -1,10 +1,10 @@
 'use client';
+import { cn } from '@/utils/cn';
 import { FaCrown, FaStar } from 'react-icons/fa6';
 import { LuMoveUpRight } from 'react-icons/lu';
 import { SlBadge } from 'react-icons/sl';
 import { TbUsersPlus } from 'react-icons/tb';
 import { TfiReload } from 'react-icons/tfi';
-import { cn } from '@/utils/cn';
 
 type CustomerTierCardProps = {
   title: string;

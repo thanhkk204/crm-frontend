@@ -1,11 +1,11 @@
 'use client';
 /* eslint-disable react-hooks/exhaustive-deps */
+import type { useInputDebouncedPayload } from '@/types/hooks/use-input-debounced';
 import type { ChangeEvent, FC } from 'react';
 import type { InputFieldProps } from './input-field';
-import type { useInputDebouncedPayload } from '@/types/hooks/use-input-debounced';
+import { useInputDebounced } from '@/hooks/client/use-input-debounced';
 import { get } from 'lodash-es';
 import { useCallback, useMemo } from 'react';
-import { useInputDebounced } from '@/hooks/client/use-input-debounced';
 import WapperField from '../wapper-field';
 import { InputField } from './input-field';
 

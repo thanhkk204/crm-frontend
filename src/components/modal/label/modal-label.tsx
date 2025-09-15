@@ -1,17 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 
-import type { FC } from 'react';
 import type { Tag, TagCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import { useFormik } from 'formik';
-import { Plus, X } from 'lucide-react';
-
-import { useEffect, useId, useState } from 'react';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
+import type { FC } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { SelectField } from '@/components/custom-fields/select-field';
+
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import WapperField from '@/components/custom-fields/wapper-field';
 // Import custom fields
@@ -35,6 +30,11 @@ import {
   useCreateTagMutation,
 } from '@/generated/graphql';
 import { cn } from '@/utils/cn';
+import { useFormik } from 'formik';
+import { Plus, X } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalLabelProps = {
   tag?: Tag;

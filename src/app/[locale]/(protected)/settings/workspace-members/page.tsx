@@ -1,7 +1,4 @@
 'use client';
-import { IconCopy, IconSend } from '@tabler/icons-react';
-import { useFormik } from 'formik';
-import { useCallback, useMemo } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import InputGroup from '@/components/custom-fields/text-field/input-group';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
@@ -18,6 +15,9 @@ import {
   useResendWorkspaceInvitationMutation,
   useSendInvitationsMutation,
 } from '@/generated/graphql';
+import { IconCopy, IconSend } from '@tabler/icons-react';
+import { useFormik } from 'formik';
+import { useCallback, useMemo } from 'react';
 
 const WorkspaceMembers = () => {
   const { workspaceMembers } = useAuth();

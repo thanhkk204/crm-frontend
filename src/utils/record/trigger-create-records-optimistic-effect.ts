@@ -1,10 +1,10 @@
-import type { ApolloCache, StoreObject } from '@apollo/client';
 import type { ObjectPermission } from '@/generated/graphql';
 import type {
   CachedObjectRecordQueryVariables,
   RecordGqlRefEdge,
 } from '@/types/cache';
 import type { ObjectMetadataItem, RecordGqlNode } from '@/types/graphql';
+import type { ApolloCache, StoreObject } from '@apollo/client';
 import { isNonEmptyString } from '@sniptt/guards';
 import { getRecordFromCache } from '../cache/get-record-from-cache';
 import { encodeCursor } from '../encode-cursor';

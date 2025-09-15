@@ -1,8 +1,6 @@
 'use client';
-import type { FC } from 'react';
 import type { ObjectMetadataItem } from '@/types/graphql';
-import { usePathname, useRouter } from 'next/navigation';
-import { useMemo } from 'react';
+import type { FC } from 'react';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
@@ -12,6 +10,8 @@ import { dynamicPaths } from '@/configs/dynamic-paths';
 import { routerPath } from '@/configs/router-path';
 import { useFieldMetadataItem } from '@/hooks/object-metadata/use-field-metadata-item';
 import { formatReplaceKey } from '@/utils/join-url';
+import { usePathname, useRouter } from 'next/navigation';
+import { useMemo } from 'react';
 
 type TabObjectFieldsProps = {
   objectMetadataItem?: ObjectMetadataItem;

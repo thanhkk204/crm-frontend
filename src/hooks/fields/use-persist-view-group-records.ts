@@ -1,7 +1,7 @@
 import type { ViewGroup } from '@/generated/graphql';
-import { useCallback } from 'react';
 import { useDestroyManyRecords } from '@/services/client/metadata/use-destroy-many-records';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useCallback } from 'react';
 
 // type CreateViewGroupRecordsArgs = {
 //   viewGroupsToCreate: ViewGroup[];

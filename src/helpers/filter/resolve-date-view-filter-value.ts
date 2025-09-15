@@ -1,4 +1,5 @@
 import type { ViewFilter } from '@/generated/graphql';
+import { ViewFilterOperand } from '@/types/views';
 import {
   addDays,
   addMonths,
@@ -18,9 +19,8 @@ import {
   subWeeks,
   subYears,
 } from 'date-fns';
-import { z } from 'zod';
 
-import { ViewFilterOperand } from '@/types/views';
+import { z } from 'zod';
 
 const variableDateViewFilterValueDirectionSchema = z.enum([
   'NEXT',

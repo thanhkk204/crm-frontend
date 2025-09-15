@@ -1,13 +1,6 @@
 'use client';
 
 import type { SetWidgetAgentInput } from '@/generated/graphql';
-import { useFormik } from 'formik';
-import { Save } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { toast } from 'sonner';
-import { z } from 'zod';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { SelectField } from '@/components/custom-fields/select-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
@@ -17,6 +10,13 @@ import { Button } from '@/components/shadcn-ui/button';
 import { Card, CardContent, CardHeader } from '@/components/shadcn-ui/card';
 import { useGetWidgetAgentProvider } from '@/contexts/widget-agent-provider';
 import { useSetWidgetAgentMutation } from '@/generated/graphql';
+import { useFormik } from 'formik';
+import { Save } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { toast } from 'sonner';
+import { z } from 'zod';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 // Validation schema with Zod
 const chatbotConfigSchema = z.object({

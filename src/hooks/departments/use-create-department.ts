@@ -2,8 +2,8 @@
 'use client';
 
 import type { DepartmentFormValues } from './types';
-import { toast } from 'sonner';
 import { use_CreateOneDepartmentMutation } from '@/generated/graphql';
+import { toast } from 'sonner';
 
 export const useCreateDepartment = (onSuccess?: () => void) => {
   const [createDepartmentMutation, { loading, error }]

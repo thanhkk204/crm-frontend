@@ -1,12 +1,12 @@
 import type { CountryCode } from 'libphonenumber-js';
-import { IconMap } from '@tabler/icons-react';
-import { z } from 'zod';
 import { SelectScrollCountry } from '@/components/selects-scroll/select-scroll-country';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { phonesSchema as phonesFieldDefaultValueSchema } from '@/utils/fields/guards/is-field-phones-value';
 import { countryCodeToCallingCode } from '@/utils/fields/preview/get-phones-field-preview-value';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
 import { stripSimpleQuotesFromString } from '@/utils/string/stripSimpleQuotesFromString';
+import { IconMap } from '@tabler/icons-react';
+import { z } from 'zod';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
 type SettingsDataModelFieldPhonesFormProps = {

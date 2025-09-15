@@ -1,7 +1,7 @@
 'use client';
 import type { FC } from 'react';
-import { useTranslations } from 'next-intl';
 import { cn } from '@/utils/cn';
+import { useTranslations } from 'next-intl';
 
 type SidebarHeaderProps = {
   title: string;

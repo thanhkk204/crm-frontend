@@ -1,14 +1,14 @@
 import type { FieldConfig } from '@/types/fields/fields-config';
 import type { ValidationErrors } from '@/utils/validations/validation';
-import { useState } from 'react';
-import { toast } from 'sonner';
 import { mapFrontendToBackendRelationType } from '@/constants/relation-metadata-types';
-
 import { FieldMetadataType } from '@/generated/graphql';
 import {
   generateFieldName,
   validateFieldConfig,
 } from '@/utils/validations/validation';
+
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 export const useFieldConfiguration = (
   fieldType: string | null,

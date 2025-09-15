@@ -1,5 +1,5 @@
-import type { IConfigTableDefault } from './default';
 import type { LeadAssignmentRuleDto } from '@/generated/graphql';
+import type { IConfigTableDefault } from './default';
 
 export type TColumnTableAssignmentRule = {
 

@@ -1,8 +1,8 @@
-import { FaEye } from 'react-icons/fa6';
-import { FiSave } from 'react-icons/fi';
 import { ArrowLeftSidebar } from '@/components/icons';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
+import { FaEye } from 'react-icons/fa6';
+import { FiSave } from 'react-icons/fi';
 
 type FieldConfigHeaderProps = {
   fieldTypeName: string;

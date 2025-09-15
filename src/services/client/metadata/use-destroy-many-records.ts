@@ -1,5 +1,4 @@
 import type { ObjectMetadataItem, ObjectRecord } from '@/types/graphql';
-import { useApolloClient } from '@apollo/client';
 import { DEFAULT_MUTATION_BATCH_SIZE } from '@/constants/default-mutation-batch-size';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useGetRecordFromCache } from '@/hooks/cache/use-get-record-from-cache';
@@ -11,6 +10,7 @@ import { isDefined } from '@/utils/isDefined';
 import { triggerCreateRecordsOptimisticEffect } from '@/utils/record/trigger-create-records-optimistic-effect';
 import { triggerDestroyRecordsOptimisticEffect } from '@/utils/record/trigger-destroy-records-optimistic-effect';
 import { sleep } from '@/utils/sleep';
+import { useApolloClient } from '@apollo/client';
 import { useDestroyManyRecordsMutation } from './use-destroy-many-records-mutation';
 
 type useDestroyManyRecordProps = {

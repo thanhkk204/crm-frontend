@@ -1,12 +1,12 @@
 import type { FieldMetadataItemOption } from '@/types/graphql';
-import { IconPlus } from '@tabler/icons-react';
-import { useCallback } from 'react';
 import HoverItem from '@/components/ui/hover-item';
 import { SelectorWrapper } from '@/components/ui/selector';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { generateNewSelectOption } from '@/utils/fields/generate-new-select-option';
 import { isFieldMultiSelect } from '@/utils/fields/guards/is-field-multi-select';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
+import { IconPlus } from '@tabler/icons-react';
+import { useCallback } from 'react';
 import SettingsDataModelFieldSelectFormItem from './settings-data-model-field-select-form-item';
 
 const SettingsDataModelFieldSelectForm = () => {

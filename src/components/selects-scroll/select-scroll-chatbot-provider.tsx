@@ -1,7 +1,7 @@
 import type { SelectScrollBaseProps } from '@/types/default';
 import type { IOptionSelect } from '@/types/fields';
-import { useMemo } from 'react';
 import { useGetAiProvidersQuery } from '@/generated/graphql';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollChatbotProvider = <T extends boolean>({

@@ -1,10 +1,10 @@
 'use client';
 import type { SelectScrollBaseProps } from '@/types/default';
-import { formatInTimeZone } from 'date-fns-tz';
-import { useMemo } from 'react';
 import { TimeFormat } from '@/types/localization';
 import { detectTimeFormat } from '@/utils/date/detect-time-format';
 import { detectTimeZone } from '@/utils/date/detect-timezone';
+import { formatInTimeZone } from 'date-fns-tz';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 type SelectScrollTimeFormatProps<T extends boolean> = {

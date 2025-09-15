@@ -1,5 +1,5 @@
-import type { FC } from 'react';
 import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { ArrayDisplay } from '../display/array-display';
 
 export const ArrayFieldDisplay: FC<IFieldDisplay> = ({ fieldDefinition }) => {

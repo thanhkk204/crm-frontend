@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import type { ButtonProps } from 'react-day-picker';
-import { FaPlus } from 'react-icons/fa6';
 import { Button } from '@/components/shadcn-ui/button';
+import { FaPlus } from 'react-icons/fa6';
 
 type ButtonActionAddProps = {} & ButtonProps;
 

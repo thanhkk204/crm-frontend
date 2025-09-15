@@ -1,7 +1,7 @@
 import type { ApprovedDomainsSectionProps } from '../types';
+import { Button } from '@/components/shadcn-ui/button';
 import React, { useCallback, useMemo } from 'react';
 import { FaPlus } from 'react-icons/fa6';
-import { Button } from '@/components/shadcn-ui/button';
 import { DomainListItem } from './DomainListItem';
 
 export const ApprovedDomainsSection: React.FC<ApprovedDomainsSectionProps> = ({

@@ -1,7 +1,7 @@
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
-import { useMemo } from 'react';
 import { RelationType } from '@/generated-metadata/graphql';
 import { isObjectMetadataAvailableForRelation } from '@/helpers/object-metadata/is-object-metadata-available-for-relation';
+import { useMemo } from 'react';
 import { useFilteredObjectMetadataItems } from './use-filtered-object-metadata-items';
 import { useGetRelationMetadata } from './use-get-relation-metadata';
 

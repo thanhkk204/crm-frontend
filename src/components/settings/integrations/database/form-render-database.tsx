@@ -1,7 +1,7 @@
 import type { FC } from 'react';
+import { IntegrationDatabase } from '@/types/settings/Integration/integration-databases';
 import dynamic from 'next/dynamic';
 import { useMemo } from 'react';
-import { IntegrationDatabase } from '@/types/settings/Integration/integration-databases';
 
 type FormRenderDatabaseProps = {
   type?: string;

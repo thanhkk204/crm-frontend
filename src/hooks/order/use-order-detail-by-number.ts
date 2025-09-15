@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
 import {
   OrderPaymentMethodEnum,
   OrderStateEnum,
   useFindManyOrderQuery,
 } from '@/generated/graphql';
 import { OrderState, PaymentMethod } from '@/types/order';
+import { useMemo } from 'react';
 
 /**
  * Maps OrderStateEnum from GraphQL to local OrderState enum

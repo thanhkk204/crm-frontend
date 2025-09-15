@@ -1,21 +1,6 @@
 'use client';
 
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
-import { useMutation } from '@apollo/client';
-import {
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Edit,
-  Eye,
-  EyeOff,
-  Globe,
-} from 'lucide-react';
-import { useParams, useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { toast } from 'sonner';
 import WebhookForm from '@/components/settings/webhooks/webhook-form';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
@@ -31,6 +16,21 @@ import { routerPath } from '@/configs/router-path';
 import { useFindOneRecord } from '@/hooks/object-record/use-find-one-record';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Edit,
+  Eye,
+  EyeOff,
+  Globe,
+} from 'lucide-react';
+import { useParams, useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 type WebhookStatus = 'active' | 'inactive' | 'error';
 

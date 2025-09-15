@@ -1,11 +1,11 @@
-import type { z } from 'zod';
 import type { settingsDataModelFieldCurrencyFormSchema } from '@/validations/settings-data-model-field-currency-form-schema';
-import { IconCurrencyDollar } from '@tabler/icons-react';
+import type { z } from 'zod';
 import { SelectField } from '@/components/custom-fields/select-field';
 import RenderWithIcon from '@/components/custom-fields/select-field/render-with-icon';
 import { SETTINGS_FIELD_CURRENCY_CODES } from '@/constants/settings-field-currency-codes';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
 import { applySimpleQuotesToString } from '@/utils/string/applySimpleQuotesToString';
+import { IconCurrencyDollar } from '@tabler/icons-react';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
 export type SettingsDataModelFieldCurrencyFormValues = z.infer<

@@ -1,6 +1,6 @@
 import type { FieldCurrencyValue } from '@/types/fieldDataTypes';
-import { z } from 'zod';
 import { CurrencyCode } from '@/types/record-fields/CurrencyCode';
+import { z } from 'zod';
 
 const currencySchema = z.object({
   currencyCode: z.nativeEnum(CurrencyCode).nullable(),

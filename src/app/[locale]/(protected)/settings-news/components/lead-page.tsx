@@ -1,8 +1,5 @@
 'use client';
 import type { Lead } from '@/generated/graphql';
-import { IconPlus } from '@tabler/icons-react';
-import { useCallback, useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TitleWithDescription from '@/components/design/title-with-description';
 import ModalProvinceManagement from '@/components/modal/province/modal-province-management';
@@ -16,6 +13,9 @@ import {
   useFindManyLeadQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { IconPlus } from '@tabler/icons-react';
+import { useCallback, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
 const LeadPage = () => {
   const [isProvinceModalOpen, setIsProvinceModalOpen] = useState(false);

@@ -1,17 +1,6 @@
 'use client';
 
 import type { IModalDefaultProps } from '@/types/default';
-import { DialogTitle } from '@radix-ui/react-dialog';
-import {
-  Award,
-  CheckCircle,
-  Clock,
-  Crown,
-  Shield,
-  Star,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -26,6 +15,17 @@ import {
   DialogDescription,
   DialogHeader,
 } from '@/components/shadcn-ui/dialog';
+import { DialogTitle } from '@radix-ui/react-dialog';
+import {
+  Award,
+  CheckCircle,
+  Clock,
+  Crown,
+  Shield,
+  Star,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 
 type ModalCustomerTierProps = {} & IModalDefaultProps;
 

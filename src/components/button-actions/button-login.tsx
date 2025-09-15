@@ -1,8 +1,8 @@
 'use client';
 
 import type { ButtonHTMLAttributes } from 'react';
-import React from 'react';
 import { cn } from '@/utils/cn';
+import React from 'react';
 
 type LoginButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   text?: string;

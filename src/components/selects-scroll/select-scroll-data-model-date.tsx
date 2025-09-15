@@ -1,7 +1,7 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { useMemo } from 'react';
 import { FieldDateDisplayFormat } from '@/types/record-fields/FieldMetadata';
 import { getDisplayFormatLabel } from '@/utils/date/get-display-format-label';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 
 const SelectScrollDataModelDate = <T extends boolean>({

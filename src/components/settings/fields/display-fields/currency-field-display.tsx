@@ -1,5 +1,5 @@
-import type { FC } from 'react';
 import type { IFieldDisplay } from '@/types/fields';
+import type { FC } from 'react';
 import { CurrencyDisplay } from '../display/currency-display';
 
 export const CurrencyFieldDisplay: FC<IFieldDisplay> = ({

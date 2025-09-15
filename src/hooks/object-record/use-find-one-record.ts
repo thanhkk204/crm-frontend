@@ -5,13 +5,13 @@ import type {
   RecordGqlOperationGqlRecordFields,
 } from '@/types/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
-import { useQuery } from '@apollo/client';
-import { useMemo } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useFindOneRecordQuery } from '@/hooks/object-record/use-find-one-record-query';
 import { generateDepthOneRecordGqlFields } from '@/utils/generateDepthOneRecordGqlFields';
 import { getRecordFromRecordNode } from '@/utils/getRecordFromRecordNode';
 import { isDefined } from '@/utils/isDefined';
+import { useQuery } from '@apollo/client';
+import { useMemo } from 'react';
 
 export const useFindOneRecord = <T extends ObjectRecord = ObjectRecord>({
   objectNameSingular,

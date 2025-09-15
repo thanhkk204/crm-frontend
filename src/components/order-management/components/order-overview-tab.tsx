@@ -1,6 +1,7 @@
 'use client';
 
 import type { OrderState } from '@/types/order';
+import { ORDER_STATE_LABELS } from '@/types/order';
 import {
   Building2,
   Mail,
@@ -12,7 +13,6 @@ import {
   Upload,
   Zap,
 } from 'lucide-react';
-import { ORDER_STATE_LABELS } from '@/types/order';
 import { Button } from './ui/button';
 
 type OrderOverviewTabProps = {

@@ -3,10 +3,10 @@ import type {
   MessageChannel,
   MessageChannelContactAutoCreationPolicy,
 } from '@/types/graphql';
-import { useMutation } from '@apollo/client';
-import { useCallback } from 'react';
 import { useUpdateOneRecordMutation } from '@/hooks/object-record/use-update-one-record-mutation';
 import { CoreObjectNameSingular } from '@/types/graphql';
+import { useMutation } from '@apollo/client';
+import { useCallback } from 'react';
 
 export const useUpdateMessageChannels = () => {
   const { updateOneRecordMutation } = useUpdateOneRecordMutation({

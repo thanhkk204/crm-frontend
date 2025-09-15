@@ -1,7 +1,7 @@
-import type { RefObject } from 'react';
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
 import type { CustomerFilters } from '@/hooks/customers/use-customer-filters';
 import type { ExcelColumn } from '@/utils/exportToExcel';
+import type { RefObject } from 'react';
 
 export type CustomerListTabProps = {
   refreshTrigger?: number;

@@ -1,6 +1,4 @@
 import type { ViewGroupCreateInput } from '@/generated/graphql';
-import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
-import { useMemo } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import {
@@ -21,6 +19,8 @@ import { useUpdateViewGroup } from '@/services/client/metadata/use-update-view-g
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { cn } from '@/utils/cn';
 import { jointLabelOption } from '@/utils/functions';
+import { IconEyeOff, IconGripVertical } from '@tabler/icons-react';
+import { useMemo } from 'react';
 
 const ObjectOptionsDropdownRecordGroupsContent = () => {
   const { view, recordGroupFieldMetadata }

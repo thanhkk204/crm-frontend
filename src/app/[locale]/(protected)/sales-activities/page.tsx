@@ -1,7 +1,4 @@
 'use client';
-import { useMemo, useState } from 'react';
-import { MdAttachMoney } from 'react-icons/md';
-import { toast } from 'sonner';
 import {
   CustomersIcon,
   HelphoneIcon,
@@ -17,6 +14,9 @@ import { Skeleton } from '@/components/shadcn-ui/skeleton';
 import RenderLoopChildren from '@/components/ui/render-loop-chilren';
 import { useGetComprehensiveInsightsQuery, useGetLeadOverviewStatsQuery } from '@/generated/graphql';
 import { cn } from '@/utils/cn';
+import { useMemo, useState } from 'react';
+import { MdAttachMoney } from 'react-icons/md';
+import { toast } from 'sonner';
 
 const SalesActivities = () => {
   const [selectedCard, setSelectedCard] = useState<string | null>(null);

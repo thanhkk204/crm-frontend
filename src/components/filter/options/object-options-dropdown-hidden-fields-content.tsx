@@ -1,6 +1,3 @@
-import { IconEye } from '@tabler/icons-react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -21,6 +18,9 @@ import { useCreateViewField } from '@/services/client/metadata/use-create-view-f
 import { useUpdateViewField } from '@/services/client/metadata/use-update-view-field';
 import { CONTENT_TYPE_OPTIONS } from '@/types/filter/object-options-dropdown-view';
 import { formatReplaceKey } from '@/utils/join-url';
+import { IconEye } from '@tabler/icons-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const ObjectOptionsDropdownHiddenFieldsContent = () => {
   const router = useRouter();

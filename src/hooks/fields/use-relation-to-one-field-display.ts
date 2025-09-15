@@ -1,12 +1,12 @@
 import type { IFieldDisplay } from '@/types/fields';
 import type { ObjectRecord } from '@/types/graphql';
-import { isNonEmptyString } from '@sniptt/guards';
-import { useMemo } from 'react';
 import { FIELD_EDIT_BUTTON_WIDTH } from '@/constants/field-edit-button-width';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { generateDefaultRecordChipData } from '@/utils/fields/generate-default-record-chip-data';
 import { getRecordChipGenerators } from '@/utils/fields/get-record-chip-generators';
 import { isDefined } from '@/utils/isDefined';
+import { isNonEmptyString } from '@sniptt/guards';
+import { useMemo } from 'react';
 
 export const useRelationToOneFieldDisplay = ({
   fieldDefinition,

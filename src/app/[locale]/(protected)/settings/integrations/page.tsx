@@ -1,9 +1,9 @@
 'use client';
-import Link from 'next/link';
 import IntegrationBox from '@/components/settings/integrations/integration-box';
 import HeadingForm from '@/components/ui/heading-form';
 import { useSettingsIntegrationCategories } from '@/hooks/integrations/use-settings-integration-categories';
 import { cn } from '@/utils/cn';
+import Link from 'next/link';
 
 const IntegrationsPage = () => {
   const settingIntegrations = useSettingsIntegrationCategories();

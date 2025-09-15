@@ -1,7 +1,7 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
 import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
-import { z } from 'zod';
 import { FieldMetadataType } from '@/generated-metadata/graphql';
+import { z } from 'zod';
 
 export enum ConnectedAccountProvider {
   GOOGLE = 'google',

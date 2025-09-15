@@ -1,4 +1,10 @@
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
+import TitleWithDescription from '@/components/design/title-with-description';
+import { Badge } from '@/components/shadcn-ui/badge';
+import { Button } from '@/components/shadcn-ui/button';
+import { Card } from '@/components/shadcn-ui/card';
+import { Switch } from '@/components/shadcn-ui/switch';
+import StatisticsCard from '@/components/tasks/statistics-card';
 import {
   IconAlertTriangle,
   IconCheck,
@@ -7,12 +13,6 @@ import {
   IconRefresh,
   IconSettings,
 } from '@tabler/icons-react';
-import TitleWithDescription from '@/components/design/title-with-description';
-import { Badge } from '@/components/shadcn-ui/badge';
-import { Button } from '@/components/shadcn-ui/button';
-import { Card } from '@/components/shadcn-ui/card';
-import { Switch } from '@/components/shadcn-ui/switch';
-import StatisticsCard from '@/components/tasks/statistics-card';
 
 const integrations = [
   {

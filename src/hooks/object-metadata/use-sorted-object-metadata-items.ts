@@ -1,6 +1,6 @@
 import type { ObjectMetadataItem } from '@/types/graphql';
-import { useMemo } from 'react';
 import { ORDERED_STANDARD_OBJECTS } from '@/constants/object';
+import { useMemo } from 'react';
 
 export const useSortedObjectMetadataItems = (
   objectMetadataItems: ObjectMetadataItem[] = [],

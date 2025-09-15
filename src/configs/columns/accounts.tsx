@@ -1,8 +1,8 @@
 import type { TColumnsTable } from '@/components/react-table-grid-custom/types';
-import { IconX } from '@tabler/icons-react';
 import HoverItem from '@/components/ui/hover-item';
 import { cn } from '@/utils/cn';
 import { formatDate } from '@/utils/date/date';
+import { IconX } from '@tabler/icons-react';
 
 export const columnTableBlockListAccounts = ({
   handleDeleteBlockList,

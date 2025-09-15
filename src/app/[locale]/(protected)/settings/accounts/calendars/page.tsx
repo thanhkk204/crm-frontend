@@ -1,6 +1,4 @@
 'use client';
-import { IconUserPin } from '@tabler/icons-react';
-import { Fragment } from 'react';
 import SwitchField from '@/components/custom-fields/control-field/switch-field';
 import SelectorDefaultBox from '@/components/settings/default/selector-default-box';
 import HeadingForm from '@/components/ui/heading-form';
@@ -8,6 +6,8 @@ import { SelectorListWrapper } from '@/components/ui/selector';
 import { eventSettingsVisibilityOptions } from '@/configs/accounts';
 import { useFindManyCalendarsChannel } from '@/services/client/accounts/use-find-many-calendars-channel';
 import { useUpdateCalendarChannels } from '@/services/client/accounts/use-update-calendar-channels';
+import { IconUserPin } from '@tabler/icons-react';
+import { Fragment } from 'react';
 
 const Calendars = () => {
   const { data } = useFindManyCalendarsChannel();

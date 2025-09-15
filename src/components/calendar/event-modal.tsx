@@ -2,18 +2,18 @@
 'use client';
 import type { CalendarEvent, CalendarEventCreateInput } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
+import { optionCalendars } from '@/configs/options/calendar';
+import { useCreateCalendarEventMutation } from '@/generated/graphql';
+import { diffObjects } from '@/utils/clients/functions';
 import { IconCalendar } from '@tabler/icons-react';
+
 import { useFormik } from 'formik';
 import { omit } from 'lodash-es';
 import { useEffect, useId } from 'react';
-
 import { BsSave } from 'react-icons/bs';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
-import { optionCalendars } from '@/configs/options/calendar';
-import { useCreateCalendarEventMutation } from '@/generated/graphql';
-import { diffObjects } from '@/utils/clients/functions';
 import DatePickerV2Field from '../custom-fields/date-picker-field/date-picker-v2-field';
 import { SelectField } from '../custom-fields/select-field';
 import { InputField } from '../custom-fields/text-field/input-field';

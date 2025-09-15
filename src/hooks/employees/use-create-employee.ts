@@ -1,8 +1,8 @@
 import type { EmployeeFormValues } from '@/components/employees/add-employee-dialog';
+import { CREATE_EMPLOYEE_WITH_AUTH } from '@/services/graphql/employees/mutations/create-employee';
 import { useMutation } from '@apollo/client';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { CREATE_EMPLOYEE_WITH_AUTH } from '@/services/graphql/employees/mutations/create-employee';
 
 export const useCreateEmployee = (onSuccess?: () => void) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);

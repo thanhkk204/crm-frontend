@@ -1,9 +1,9 @@
 'use client';
 
-import { IconBuilding, IconCalendar, IconUser } from '@tabler/icons-react';
 import { Card } from '@/components/shadcn-ui/card';
 import BadgeStatus from '@/components/ui/badge-status';
 import { DepartmentStatusEnum } from '@/generated/graphql';
+import { IconBuilding, IconCalendar, IconUser } from '@tabler/icons-react';
 import DepartmentActionsPopover from './department-actions-popover';
 
 type EnhancedDepartmentCardProps = {

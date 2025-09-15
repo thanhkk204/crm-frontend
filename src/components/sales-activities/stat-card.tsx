@@ -2,8 +2,8 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 'use client';
 import type { FC, ReactNode } from 'react';
-import { BsGraphDownArrow, BsGraphUpArrow } from 'react-icons/bs';
 import { cn } from '@/utils/cn';
+import { BsGraphDownArrow, BsGraphUpArrow } from 'react-icons/bs';
 import CardIcon from './card-icon';
 
 type StatCardProps = {

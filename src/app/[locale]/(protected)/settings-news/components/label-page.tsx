@@ -1,16 +1,16 @@
 import type { StatisticsCardProps } from '@/components/tasks/statistics-card';
-import {
-  IconDownload,
-  IconEdit,
-  IconPlus,
-  IconTrash,
-} from '@tabler/icons-react';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TitleWithDescription from '@/components/design/title-with-description';
 import { Button } from '@/components/shadcn-ui/button';
 import { Card } from '@/components/shadcn-ui/card';
 import StatisticsCard from '@/components/tasks/statistics-card';
+import {
+  IconDownload,
+  IconEdit,
+  IconPlus,
+  IconTrash,
+} from '@tabler/icons-react';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const labelStats: StatisticsCardProps[] = [

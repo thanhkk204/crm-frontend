@@ -1,11 +1,11 @@
 'use client';
 
 import type { PaymentReminder } from '@/types/payment-reminder';
-import { Eye, Send } from 'lucide-react';
 import {
   calculateTimeRemaining,
   formatCurrency,
 } from '@/utils/payment-reminder-utils';
+import { Eye, Send } from 'lucide-react';
 
 type UpcomingOrdersTableProps = {
   orders: PaymentReminder[];

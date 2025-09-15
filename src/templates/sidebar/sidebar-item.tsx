@@ -1,12 +1,12 @@
 'use client';
-import type { FC } from 'react';
 import type { SidebarIconMapping } from '@/configs/sidebar-icon-mapping';
-import { useTranslations } from 'next-intl';
-import { useMemo } from 'react';
+import type { FC } from 'react';
 import HoverItem from '@/components/ui/hover-item';
 import IconMapping from '@/components/ui/icon-mapping';
 import LinkLanguage from '@/components/ui/link-language';
 import { cn } from '@/utils/cn';
+import { useTranslations } from 'next-intl';
+import { useMemo } from 'react';
 
 type SidebarItemProps = {
   title?: string;

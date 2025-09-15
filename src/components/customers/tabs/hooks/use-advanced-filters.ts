@@ -1,8 +1,8 @@
+import type { CustomerFilters } from '@/hooks/customers/use-customer-filters';
 import type {
   AdvancedFiltersState,
   FilterChip,
 } from '../types/customer-list-types';
-import type { CustomerFilters } from '@/hooks/customers/use-customer-filters';
 import { format as formatDate } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 

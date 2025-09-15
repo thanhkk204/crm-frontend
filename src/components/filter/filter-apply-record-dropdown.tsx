@@ -1,8 +1,8 @@
 'use client';
-import type { Dispatch, FC, SetStateAction } from 'react';
-import type { MultipleFiltersDropdownContentProps } from './multiple-filters-dropdown-content';
 import type { ApplyOneRecordFilterProviderProps } from '@/contexts/apply-one-record-filter-provider';
 import type { IApplyOneRecordFilter } from '@/types/fields/apply-record-filter';
+import type { Dispatch, FC, SetStateAction } from 'react';
+import type { MultipleFiltersDropdownContentProps } from './multiple-filters-dropdown-content';
 import ApplyOneRecordFilterProvider from '@/contexts/apply-one-record-filter-provider';
 import MultipleFiltersDropdownContent from './multiple-filters-dropdown-content';
 

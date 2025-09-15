@@ -1,9 +1,9 @@
 'use client';
 import type { ObjectMetadataItem } from '@/types/graphql';
-import { useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
 import { useViews } from '@/contexts/views-provider';
 import { getVisibleHiddenField } from '@/utils/fields/get-visible-hidden-field';
+import { useSearchParams } from 'next/navigation';
+import { useMemo } from 'react';
 import { useFilterableFieldMetadataItems } from '../workspace/use-filterable-field-metadata-items';
 
 export const useViewFieldMetadata = (

@@ -1,7 +1,4 @@
 import type { DomainListItemProps } from '../types';
-import { Mail } from 'lucide-react';
-import React, { useCallback } from 'react';
-import { FiMoreVertical, FiTrash2 } from 'react-icons/fi';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   DropdownMenu,
@@ -9,6 +6,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/shadcn-ui/dropdown-menu';
+import { Mail } from 'lucide-react';
+import React, { useCallback } from 'react';
+import { FiMoreVertical, FiTrash2 } from 'react-icons/fi';
 import { DomainStatus } from '../types';
 import { StatusBadge } from './StatusBadge';
 

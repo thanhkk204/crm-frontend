@@ -1,7 +1,6 @@
-import type { FC, ReactNode } from 'react';
 import type { IFieldDisplay } from '@/types/fields';
 import type { FieldMetadataItem } from '@/types/graphql';
-import { useMemo } from 'react';
+import type { FC, ReactNode } from 'react';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { isFieldActor } from '@/utils/fields/guards/is-field-actor';
 import { isFieldAddress } from '@/utils/fields/guards/is-field-address';
@@ -24,6 +23,7 @@ import { isFieldSelect } from '@/utils/fields/guards/is-field-select';
 import { isFieldText } from '@/utils/fields/guards/is-field-text';
 import { isFieldUuid } from '@/utils/fields/guards/is-field-uuid';
 import { isFieldIdentifierDisplay } from '@/utils/fields/is-field-identifier-display';
+import { useMemo } from 'react';
 import { ActorFieldDisplay } from '../display-fields/actor-field-display';
 import AddressFieldDisplay from '../display-fields/address-field-display';
 import { ArrayFieldDisplay } from '../display-fields/array-field-display';

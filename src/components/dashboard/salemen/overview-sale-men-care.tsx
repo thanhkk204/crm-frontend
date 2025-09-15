@@ -1,15 +1,15 @@
 /* eslint-disable jsx-a11y/interactive-supports-focus */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 
-import type { FC } from 'react';
 import type { ISetPage } from '@/types/dashboard';
-import { TiWarningOutline } from 'react-icons/ti';
+import type { FC } from 'react';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Paper, PaperHeading, PaperItem } from '@/components/ui/paper';
 import {
   columnTableDashboardLead,
   columnTableDashboardNotPaying,
 } from '@/configs/columns/dashboard';
+import { TiWarningOutline } from 'react-icons/ti';
 import BoxDashboardLead from '../box-dashboard-lead';
 import BoxDashboardProgressCare from '../box-dashboard-progress-care';
 

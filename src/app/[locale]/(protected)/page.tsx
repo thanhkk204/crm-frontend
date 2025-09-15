@@ -1,7 +1,6 @@
 'use client';
 
 import type { MetricCardProps } from '@/components/design/metric-card';
-import { useState } from 'react';
 import AiInsights from '@/components/dashboard/overview/ai-insights';
 import ConversionFunnel from '@/components/dashboard/overview/conversion-funnel';
 import DashboardHeader from '@/components/dashboard/overview/dashboard-header';
@@ -16,6 +15,7 @@ import {
   useDashboardQuery,
   useDashboardTopPerformersQuery,
 } from '@/generated/graphql';
+import { useState } from 'react';
 
 type MetricCardsItemsItem = {
   lastMonth?: number;

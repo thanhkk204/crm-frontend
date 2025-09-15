@@ -1,5 +1,5 @@
-import type { FC } from 'react';
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
+import type { FC } from 'react';
 import { FieldMetadataType } from '@/generated/graphql';
 import { isFieldAddress } from '@/utils/fields/guards/is-field-address';
 import { isFieldBoolean } from '@/utils/fields/guards/is-field-boolean';

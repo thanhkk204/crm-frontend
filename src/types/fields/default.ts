@@ -1,7 +1,7 @@
-import type { FormikProps, FormikValues } from 'formik';
 import type { WapperControlProps } from '@/components/custom-fields/wapper-control';
 import type { WapperFieldProps } from '@/components/custom-fields/wapper-field';
 import type { FieldObjectSettingProviderProps } from '@/contexts/field-object-setting-provider';
+import type { FormikProps, FormikValues } from 'formik';
 
 export type IFormDefault<Values extends FormikValues = FormikValues> = {
   formik?: FormikProps<Values>;

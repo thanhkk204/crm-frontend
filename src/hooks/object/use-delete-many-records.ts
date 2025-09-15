@@ -1,10 +1,10 @@
 import type { ObjectRecord } from '@/types/graphql';
-import { useApolloClient } from '@apollo/client';
 import { DEFAULT_MUTATION_BATCH_SIZE } from '@/constants/default-mutation-batch-size';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { getDeleteManyRecordsMutationResponseField } from '@/utils/graphql/get-delete-many-records-mutation-response-field';
 import { isDefined } from '@/utils/isDefined';
 import { sleep } from '@/utils/sleep';
+import { useApolloClient } from '@apollo/client';
 import { useRefetchAggregateQueries } from '../object-record/use-refetch-aggregate-queries';
 import { useDeleteManyRecordsMutation } from './use-delete-many-records-mutation';
 

@@ -1,4 +1,3 @@
-import type { WatchQueryFetchPolicy } from '@apollo/client';
 import type {
   ObjectMetadataItem,
   RecordGqlOperationFindManyResult,
@@ -8,10 +7,11 @@ import type { ObjectRecord } from '@/types/graphql/record/ObjectRecord';
 import type { OnFindManyRecordsCompleted } from '@/types/graphql/record/OnFindManyRecordsCompleted';
 import type { RecordGqlOperationGqlRecordFields } from '@/types/graphql/record/RecordGqlOperationGqlRecordFields';
 import type { RecordGqlOperationVariables } from '@/types/graphql/record/RecordGqlOperationVariables';
-import { useQuery } from '@apollo/client';
+import type { WatchQueryFetchPolicy } from '@apollo/client';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { useFindManyRecordsQuery } from '@/hooks/object-record/use-find-many-records-query';
 import { CoreObjectNameSingular } from '@/types/graphql/object-metadata/core-object-name-singular';
+import { useQuery } from '@apollo/client';
 import { useHandleFindManyRecordsCompleted } from './use-handle-find-many-records-completed';
 import { useHandleFindManyRecordsError } from './use-handle-find-many-records-error';
 

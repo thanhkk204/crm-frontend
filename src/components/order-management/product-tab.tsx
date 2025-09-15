@@ -1,12 +1,12 @@
 'use client';
 
-import { DollarSign, Download, Package, TrendingUp } from 'lucide-react';
-import React from 'react';
 import {
   useGetProductDashboardStatsQuery,
   useGetProductsPerformanceQuery,
   useGetProductVersionPerformanceQuery,
 } from '@/generated/graphql';
+import { DollarSign, Download, Package, TrendingUp } from 'lucide-react';
+import React from 'react';
 
 type ProductMetricCardProps = {
   title: string;

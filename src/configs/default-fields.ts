@@ -1,8 +1,8 @@
 import type { IDefaultFields } from '@/types/fields';
-import { v4 } from 'uuid';
 import { FieldMetadataType } from '@/generated/graphql';
 import { CurrencyCode } from '@/types/record-fields/CurrencyCode';
 import { computeOptionValueFromLabel } from '@/utils/multiple-objects/compute-option-value-from-label.utils';
+import { v4 } from 'uuid';
 
 export const defaultFields: IDefaultFields = {
   [FieldMetadataType.ADDRESS]: {

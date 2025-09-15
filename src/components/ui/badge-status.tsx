@@ -1,8 +1,8 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC } from 'react';
 import type { BadgeProps } from '../shadcn-ui/badge';
-import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
 import { Badge } from '../shadcn-ui/badge';
 
 const badgeStatusVariants = cva('flex items-center gap-1 !rounded-full', {

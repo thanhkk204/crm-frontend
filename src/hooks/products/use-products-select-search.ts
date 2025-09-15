@@ -1,6 +1,6 @@
+import { FIND_MANY_PRODUCTS } from '@/services/graphql/products/queries/find-many-product';
 import { useLazyQuery } from '@apollo/client';
 import { useEffect, useState } from 'react';
-import { FIND_MANY_PRODUCTS } from '@/services/graphql/products/queries/find-many-product';
 
 type ProductOption = {
   label: string;

@@ -1,5 +1,4 @@
 'use client';
-import { useCallback } from 'react';
 import ImageUploadField from '@/components/custom-fields/image-upload-field';
 import InputDebouncedField from '@/components/custom-fields/text-field/input-debounced-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -11,6 +10,7 @@ import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { useEmailPasswordResetLink } from '@/services/client/member/use-email-password-reset-link';
 import { useMutationMember } from '@/services/client/member/use-mutation-member';
 import { useUploadProfile } from '@/services/client/member/use-upload-profile';
+import { useCallback } from 'react';
 
 const PageProfile = () => {
   const { workspaceMember } = useAuth();

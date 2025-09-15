@@ -1,12 +1,12 @@
 import type { FC } from 'react';
-import { IconArrowUpRight, IconBolt, IconPlus } from '@tabler/icons-react';
-import Image from 'next/image';
-import { Fragment, useMemo } from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import BadgeStatus from '@/components/ui/badge-status';
 import LinkLanguage from '@/components/ui/link-language';
 import { SelectorWrapper } from '@/components/ui/selector';
+import { IconArrowUpRight, IconBolt, IconPlus } from '@tabler/icons-react';
+import Image from 'next/image';
+import { Fragment, useMemo } from 'react';
 
 export type IntegrationBoxProps = {
   images?: string[] | string;

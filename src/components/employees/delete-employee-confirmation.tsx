@@ -1,6 +1,5 @@
 'use client';
 
-import { AlertTriangle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -10,6 +9,7 @@ import {
   AlertDialogTitle,
 } from '@/components/shadcn-ui/alert-dialog';
 import { Button } from '@/components/shadcn-ui/button';
+import { AlertTriangle } from 'lucide-react';
 
 type DeleteEmployeeConfirmationProps = {
   isOpen: boolean;

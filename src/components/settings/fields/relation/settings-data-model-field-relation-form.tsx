@@ -1,6 +1,4 @@
 import type { FieldMetadataItem, ObjectMetadataItem } from '@/types/graphql';
-import { useEffect, useMemo, useState } from 'react';
-import { z } from 'zod';
 import { SelectField } from '@/components/custom-fields/select-field';
 import RenderWithIcon from '@/components/custom-fields/select-field/render-with-icon';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
@@ -14,6 +12,8 @@ import { RelationType } from '@/generated-metadata/graphql';
 import { isObjectMetadataAvailableForRelation } from '@/helpers/object-metadata/is-object-metadata-available-for-relation';
 import { useRelationSettingsFormInitialValues } from '@/hooks/object-metadata/use-relation-settings-form-initial-values';
 import { fieldMetadataItemSchema } from '@/validations/field-metadata-item-schema';
+import { useEffect, useMemo, useState } from 'react';
+import { z } from 'zod';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const settingsDataModelFieldRelationFormSchema = z.object({

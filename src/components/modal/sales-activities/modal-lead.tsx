@@ -1,18 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import type { FC } from 'react';
 import type { CreateOneLeadReq, Lead, LeadSource } from '@/generated/graphql';
 import type { IModalDefaultProps } from '@/types/default';
-import { useFormik } from 'formik';
-import { omit } from 'lodash-es';
-import { useEffect, useId } from 'react';
-import { toast } from 'sonner';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
-
+import type { FC } from 'react';
 import { SelectField } from '@/components/custom-fields/select-field';
 import { InputField } from '@/components/custom-fields/text-field/input-field';
 import TextAreaField from '@/components/custom-fields/text-field/textarea-field';
 import WapperField from '@/components/custom-fields/wapper-field';
 import SelectScrollCity from '@/components/selects-scroll/select-scoll-city';
+
 import SelectScrollPriorityLead from '@/components/selects-scroll/select-scoll-priority-lead';
 import SelectScrollSourceLead from '@/components/selects-scroll/select-scoll-source-lead';
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
@@ -38,6 +33,11 @@ import {
 } from '@/generated/graphql';
 import { diffObjects } from '@/utils/clients/functions';
 import { validateLeadSchema } from '@/validations/lead-schema';
+import { useFormik } from 'formik';
+import { omit } from 'lodash-es';
+import { useEffect, useId } from 'react';
+import { toast } from 'sonner';
+import { toFormikValidationSchema } from 'zod-formik-adapter';
 
 type ModalLeadProps = {
   lead?: Lead;

@@ -1,6 +1,5 @@
 'use client';
 
-import { AlertCircle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -10,6 +9,7 @@ import {
   AlertDialogTitle,
 } from '@/components/shadcn-ui/alert-dialog';
 import { Button } from '@/components/shadcn-ui/button';
+import { AlertCircle } from 'lucide-react';
 
 type DeleteConfirmationModalProps = {
   isOpen: boolean;

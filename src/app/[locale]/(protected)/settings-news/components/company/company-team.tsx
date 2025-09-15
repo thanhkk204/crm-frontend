@@ -1,8 +1,5 @@
 'use client';
 import type { Team } from '@/generated/graphql';
-import { IconPlus } from '@tabler/icons-react';
-import { useCallback } from 'react';
-import { toast } from 'sonner';
 import { CardTeam } from '@/components/core-ui/card-team';
 import EmtyCard from '@/components/core-ui/emty-card';
 import TitleWithDescription from '@/components/design/title-with-description';
@@ -15,6 +12,9 @@ import {
   useFindManyTeamQuery,
 } from '@/generated/graphql';
 import { useInitModal } from '@/hooks/client/use-init-modal';
+import { IconPlus } from '@tabler/icons-react';
+import { useCallback } from 'react';
+import { toast } from 'sonner';
 
 const CompanyTeam = () => {
   const { handleForm, isOpen, onClose, values } = useInitModal<

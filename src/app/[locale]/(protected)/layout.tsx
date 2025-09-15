@@ -1,9 +1,9 @@
 import type { PropsWithChildren } from 'react';
-import dynamic from 'next/dynamic';
 import { ChatbotWidget } from '@/components/chatbot/chatbot-widget';
 import { BaseTemplate } from '@/templates/base-template';
 import ProtectedTemplate from '@/templates/protected-template';
 import { getSidebarToggleServer } from '@/utils/server/cookie-sidebar';
+import dynamic from 'next/dynamic';
 
 const ConfirmModalProvider = dynamic(
   () => import('@/contexts/confirm-modal-provider'),

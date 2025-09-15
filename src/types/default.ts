@@ -1,6 +1,6 @@
+import type { SelectFieldProps } from '@/components/custom-fields/select-field';
 import type { PropsWithChildren, RefAttributes, SVGProps } from 'react';
 import type { IOptionSelect } from './fields';
-import type { SelectFieldProps } from '@/components/custom-fields/select-field';
 
 export type AvatarType = 'squared' | 'rounded' | 'icon';
 

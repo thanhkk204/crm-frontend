@@ -2,12 +2,12 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 'use client';
 import type { VariantProps } from 'class-variance-authority';
+import { cn } from '@/utils/cn';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
-import { cn } from '@/utils/cn';
 import { Portal } from '../ui/portal';
 import { Button } from './button';
 import { ScrollArea } from './scroll-area';

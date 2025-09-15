@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
 import { Label } from '@/components/shadcn-ui/label';
+import { useMemo } from 'react';
 
 type OrderSummaryProps = {
   subtotal: number;

@@ -1,7 +1,7 @@
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
-import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const circleFilledUIVariants = cva('rounded-full', {

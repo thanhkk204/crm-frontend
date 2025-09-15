@@ -1,10 +1,10 @@
 'use client';
 
-import { toast } from 'sonner';
 import {
   useAddEmployeeToDepartmentMutation,
   useDeleteEmployeeFromDepartmentMutation,
 } from '@/generated/graphql';
+import { toast } from 'sonner';
 
 export const useDepartmentEmployeeManagement = (onSuccess?: () => void) => {
   // Separate mutations for adding and removing employees

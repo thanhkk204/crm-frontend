@@ -1,9 +1,9 @@
-import gql from 'graphql-tag';
-import { capitalize } from 'lodash-es';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { getDeleteOneRecordMutationResponseField } from '@/utils/get-delete-one-record-mutation-response-field';
 import { isUndefinedOrNull } from '@/utils/isUndefinedOrNull';
 import { mapSoftDeleteFieldsToGraphQLQuery } from '@/utils/map-soft-delete-fields-to-graphql-query';
+import gql from 'graphql-tag';
+import { capitalize } from 'lodash-es';
 import { EMPTY_MUTATION } from './empty-mutation';
 
 export const useDeleteOneRecordMutation = ({

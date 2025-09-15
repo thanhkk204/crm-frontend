@@ -4,8 +4,8 @@ import type {
   ObjectMetadataItem,
   RecordGqlFields,
 } from '@/types/graphql';
-import { isUndefined } from '@sniptt/guards';
 import { FieldMetadataType, RelationType } from '@/generated/graphql';
+import { isUndefined } from '@sniptt/guards';
 import { getObjectPermissionsForObject } from './get-object-permissions-for-object';
 import { isDefined } from './isDefined';
 import { isNonCompositeField } from './isNonCompositeField';

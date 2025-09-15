@@ -1,10 +1,10 @@
 import type { HttpOptions } from '@apollo/client';
+import { IGNORE_TOKEN } from '@/constants/auth';
+import { getAccessToken } from '@/utils/cookie/auth';
 import { setContext } from '@apollo/client/link/context';
 import { onError } from '@apollo/client/link/error';
 import createUploadLink from 'apollo-upload-client/createUploadLink.mjs';
 import { toast } from 'sonner';
-import { IGNORE_TOKEN } from '@/constants/auth';
-import { getAccessToken } from '@/utils/cookie/auth';
 
 export const ApolloHttpLinkInit = (
   uri: string,

@@ -1,8 +1,8 @@
 'use client';
 
 import type { CustomerDisplayData } from '@/hooks/customers/use-customer-data';
-import { AlertTriangle, BarChart3, RefreshCw, Zap } from 'lucide-react';
 import { Button } from '@/components/shadcn-ui/button';
+import { AlertTriangle, BarChart3, RefreshCw, Zap } from 'lucide-react';
 
 type CustomerAiTabProps = {
   customer: CustomerDisplayData;

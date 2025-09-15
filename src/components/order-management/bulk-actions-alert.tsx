@@ -1,8 +1,8 @@
 'use client';
 
-import { FiAlertTriangle, FiCheck, FiDownload, FiSend } from 'react-icons/fi';
 import { Alert, AlertDescription } from '@/components/shadcn-ui/alert';
 import { Button } from '@/components/shadcn-ui/button';
+import { FiAlertTriangle, FiCheck, FiDownload, FiSend } from 'react-icons/fi';
 
 export default function BulkActionsAlert() {
   return (

@@ -1,11 +1,7 @@
 /* eslint-disable style/indent */
-import type { CSSProperties, FC } from 'react';
 import type { LeadsTableProps } from '@/components/sales-activities/leads-table';
 import type { Lead, Task } from '@/generated/graphql';
-import { useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { IconAlertSquareRounded } from '@tabler/icons-react';
-import { useMemo } from 'react';
+import type { CSSProperties, FC } from 'react';
 import TextDescription from '@/components/design/text-description';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import TextDisplay from '@/components/settings/fields/display/text-display';
@@ -22,6 +18,10 @@ import { getValueTask } from '@/utils/clients/get-value-task';
 import { cn } from '@/utils/cn';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { IconAlertSquareRounded } from '@tabler/icons-react';
+import { useMemo } from 'react';
 
 type KanbanSaleItemProps = {
   item?: Task;

@@ -1,10 +1,10 @@
-import { IconCheck } from '@tabler/icons-react';
-import { useMemo } from 'react';
-import { z } from 'zod';
 import { SelectField } from '@/components/custom-fields/select-field';
 import RenderWithIcon from '@/components/custom-fields/select-field/render-with-icon';
 import { BOOLEAN_DATA_MODEL_SELECT_OPTIONS } from '@/constants/boolean-data-model-select-options';
 import { useFormFieldsProvider } from '@/contexts/form-fields-provider';
+import { IconCheck } from '@tabler/icons-react';
+import { useMemo } from 'react';
+import { z } from 'zod';
 import SelectorDefaultBox from '../../default/selector-default-box';
 
 // eslint-disable-next-line react-refresh/only-export-components

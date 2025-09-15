@@ -3,8 +3,8 @@
 'use client';
 import type { FC, HTMLAttributes, PropsWithChildren } from 'react';
 import type { TooltipsProps } from './tooltip';
-import { useTranslations } from 'next-intl';
 import { useCopy } from '@/hooks/client/use-copy';
+import { useTranslations } from 'next-intl';
 import Tooltip from './tooltip';
 
 type CopyBoxProps = {

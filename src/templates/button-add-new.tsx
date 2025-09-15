@@ -1,8 +1,6 @@
 'use client';
 
 import type { Lead, Task } from '@/generated/graphql';
-import dynamic from 'next/dynamic';
-import { useMemo } from 'react';
 import IconWapper from '@/components/design/icon-wapper';
 import TextWithIcon from '@/components/design/text-with-icon';
 import TitleWithDescription from '@/components/design/title-with-description';
@@ -21,6 +19,8 @@ import { ScrollArea } from '@/components/shadcn-ui/scroll-area';
 import { useDisclosure } from '@/hooks/client/use-disclosure';
 import { useInitModal } from '@/hooks/client/use-init-modal';
 import { cn } from '@/utils/cn';
+import dynamic from 'next/dynamic';
+import { useMemo } from 'react';
 
 const ModalLead = dynamic(
   () => import('@/components/modal/sales-activities/modal-lead'),

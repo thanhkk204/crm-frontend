@@ -1,8 +1,8 @@
 /* eslint-disable style/indent-binary-ops */
 import type { VariantProps } from 'class-variance-authority';
 import type { FC, HTMLAttributes } from 'react';
-import { cva } from 'class-variance-authority';
 import { cn } from '@/utils/cn';
+import { cva } from 'class-variance-authority';
 
 const badgeUrgentVariants = cva(
   'group flex items-center rounded-full font-bold transition-colors border border-transparent text-xs',

@@ -1,6 +1,6 @@
-import type { Locale } from 'date-fns';
 import type { DateFormat } from '@/types/localization';
 import type { FieldDateMetadataSettings } from '@/types/record-fields/FieldMetadata';
+import type { Locale } from 'date-fns';
 import { FieldDateDisplayFormat } from '@/types/record-fields/FieldMetadata';
 import { formatDateISOStringToCustomUnicodeFormat } from '../date/format-date-iso-string-to-custom-unicode-format';
 import { formatDateISOStringToDate } from '../date/format-date-iso-string-to-date';

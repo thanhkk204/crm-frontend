@@ -1,12 +1,12 @@
 'use client';
+import { locales } from '@/configs/locales';
+import { cn } from '@/utils/cn';
+import { joinPathParent, removeLanguagePathName } from '@/utils/join-url';
 import { useLocale } from 'next-intl';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
-import { locales } from '@/configs/locales';
-import { cn } from '@/utils/cn';
-import { joinPathParent, removeLanguagePathName } from '@/utils/join-url';
 import {
   DropdownMenu,
   DropdownMenuContent,

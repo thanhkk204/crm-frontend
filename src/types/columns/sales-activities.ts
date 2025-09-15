@@ -1,9 +1,9 @@
+import type { Lead } from '@/generated/graphql';
 import type {
   IConfigTableDefault,
   IHandleFunc,
   ITableColumnFields,
 } from './default';
-import type { Lead } from '@/generated/graphql';
 
 export type IColumnSalesActivities = {
   handleFormDetail?: IHandleFunc<Lead | undefined>;

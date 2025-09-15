@@ -1,12 +1,12 @@
 import type { RecordGqlOperationSignature } from '@/types/graphql';
-import { gql } from '@apollo/client';
-import { isNonEmptyArray, isUndefined } from '@sniptt/guards';
 import { useObjectItemsProvider } from '@/contexts/object-items-provider';
 import { capitalize } from '@/utils/capitalize';
 import { getObjectPermissionsForObject } from '@/utils/get-object-permissions-for-object';
 import { generateDepthOneRecordGqlFields } from '@/utils/graphql/generate-depth-one-record-gql-fields';
 import { mapObjectMetadataToGraphQLQuery } from '@/utils/mapObjectMetadataToGraphQLQuery';
 import { getCombinedFindManyRecordsQueryFilteringPart } from '@/utils/multiple-objects/get-combined-find-many-records-query-filtering-part';
+import { gql } from '@apollo/client';
+import { isNonEmptyArray, isUndefined } from '@sniptt/guards';
 import { useObjectPermissions } from '../object-record/use-object-permissions';
 
 export const useGenerateCombinedFindManyRecordsQuery = ({

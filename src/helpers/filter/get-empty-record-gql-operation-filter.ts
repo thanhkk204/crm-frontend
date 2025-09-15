@@ -20,8 +20,8 @@ import type {
   SelectFilter,
   URLFilter,
 } from '@/types/graphql';
-import { isNonEmptyString } from '@sniptt/guards';
 import { ViewFilterOperand } from '@/types/views';
+import { isNonEmptyString } from '@sniptt/guards';
 import { generateILikeFiltersForCompositeFields } from './generate-ilike-filters-for-composite-fields';
 
 type GetEmptyRecordGqlOperationFilterParams = {

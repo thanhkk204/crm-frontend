@@ -3,8 +3,8 @@ import type { NextRequest } from 'next/server';
 import type { IncomingMessage } from 'node:http';
 import { ServerResponse } from 'node:http';
 import { Readable } from 'node:stream';
-import { createProxyMiddleware } from 'http-proxy-middleware';
 import { API_URL } from '@/constants/server';
+import { createProxyMiddleware } from 'http-proxy-middleware';
 
 export async function handleRequest(BASE_URL: string = API_URL) {
   return (req: NextRequest): Promise<void | Response> => {

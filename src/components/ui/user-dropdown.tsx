@@ -1,6 +1,7 @@
 'use client';
 import type { FC } from 'react';
 import type { UserProps } from './user';
+import { useLogout } from '@/services/client/auth/use-logout';
 import {
   IconBell,
   IconCrown,
@@ -10,7 +11,6 @@ import {
 } from '@tabler/icons-react';
 import { LogOut, User as UserIcon } from 'lucide-react';
 import { FiShield } from 'react-icons/fi';
-import { useLogout } from '@/services/client/auth/use-logout';
 import BadgeUrgent from '../core-ui/badge-urgent';
 import TitleWithDescription from '../design/title-with-description';
 import {

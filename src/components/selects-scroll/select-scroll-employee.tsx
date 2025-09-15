@@ -1,7 +1,7 @@
 import type { SelectScrollBaseProps } from '@/types/default';
-import { useMemo } from 'react';
 import { useEmployeesList } from '@/hooks/employees/use-employees-list';
 import { joinFullName } from '@/utils/functions';
+import { useMemo } from 'react';
 import { SelectField } from '../custom-fields/select-field';
 import RenderWithAvatar from '../custom-fields/select-field/render-with-avatar';
 

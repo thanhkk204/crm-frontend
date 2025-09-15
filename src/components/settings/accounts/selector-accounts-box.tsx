@@ -1,12 +1,12 @@
 import type { IconProps } from '@tabler/icons-react';
 import type { FC } from 'react';
-import { IconChevronRight } from '@tabler/icons-react';
 import {
   SelectorDescription,
   SelectorTitle,
   SelectorWrapper,
   SelectorWrapperIcon,
 } from '@/components/ui/selector';
+import { IconChevronRight } from '@tabler/icons-react';
 
 type SelectorAccountsBoxProps = {
   title?: string;

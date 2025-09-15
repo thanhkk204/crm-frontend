@@ -1,5 +1,5 @@
-import type { StoreValue } from '@apollo/client';
 import type { RecordGqlRefConnection } from '@/types/cache';
+import type { StoreValue } from '@apollo/client';
 import { z } from 'zod';
 import { capitalize } from '../capitalize';
 

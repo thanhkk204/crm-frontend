@@ -1,5 +1,4 @@
 'use client';
-import { HiOutlineBell } from 'react-icons/hi';
 import { Button } from '@/components/shadcn-ui/button';
 import {
   Popover,
@@ -11,6 +10,7 @@ import NavToggle from '@/components/ui/nav-toggle';
 import UserDropdown from '@/components/ui/user-dropdown';
 import { useAuth } from '@/contexts/auth-provider';
 import { joinFullName, joinImageApi } from '@/utils/functions';
+import { HiOutlineBell } from 'react-icons/hi';
 import ButtonAddNew from './button-add-new';
 
 const notifications = [

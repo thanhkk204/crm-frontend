@@ -1,7 +1,6 @@
-import type { FC, MouseEvent } from 'react';
 import type { ApplyRecordFilterValue } from '@/types/fields/apply-record-filter';
 import type { FieldMetadataItem } from '@/types/graphql';
-import { useCallback, useMemo } from 'react';
+import type { FC, MouseEvent } from 'react';
 import {
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -16,6 +15,7 @@ import { getCompositeSubFieldLabel } from '@/utils/fields/get-composite-sub-fiel
 import { getFilterableFieldTypeLabel } from '@/utils/fields/get-filterable-field-type-label';
 import { getSettingCompositeFieldTypeConfig } from '@/utils/fields/get-setting-composite-field-type-config';
 import { isDefined } from '@/utils/isDefined';
+import { useCallback, useMemo } from 'react';
 
 export type ObjectFilterDropdownFilterSelectCompositeFieldSubMenuProps = Pick<
   ApplyRecordFilterValue,

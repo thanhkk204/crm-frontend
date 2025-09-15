@@ -1,14 +1,4 @@
 import type { IModalDefaultProps } from '@/types/default';
-import {
-  Building2,
-  Calendar,
-  CheckCircle2,
-  Phone,
-  PlayCircle,
-  Tag,
-  User,
-} from 'lucide-react';
-import { useState } from 'react';
 import { Badge } from '@/components/shadcn-ui/badge';
 import { Button } from '@/components/shadcn-ui/button';
 import {
@@ -28,6 +18,16 @@ import {
   TabsTrigger,
 } from '@/components/shadcn-ui/tabs';
 import { Textarea } from '@/components/shadcn-ui/textarea';
+import {
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Phone,
+  PlayCircle,
+  Tag,
+  User,
+} from 'lucide-react';
+import { useState } from 'react';
 
 type ModalTaskDetailProps = {} & IModalDefaultProps;
 

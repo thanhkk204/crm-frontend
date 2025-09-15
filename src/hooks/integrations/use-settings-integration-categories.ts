@@ -1,6 +1,5 @@
 import type { IGetSettingsIntegrationAll } from '@/types/settings/Integration/get-settings-integration-all';
 import type { ISettingsIntegration } from '@/types/settings/Integration/settings-integration';
-import { useMemo } from 'react';
 import { SETTINGS_INTEGRATION_REQUEST_CATEGORY } from '@/constants/settings-integration-request';
 import { SETTINGS_INTEGRATION_WINDMILL_CATEGORY } from '@/constants/settings-integration-windmill';
 import { SETTINGS_INTEGRATION_ZAPIER_CATEGORY } from '@/constants/settings-integration-zapier';
@@ -8,6 +7,7 @@ import { FeatureFlagKey } from '@/generated/graphql';
 import { findMockRemoteDatabasesActive } from '@/helpers/find-mock-remote-databases';
 import { IntegrationDatabase } from '@/types/settings/Integration/integration-databases';
 import { getSettingsIntegrationAll } from '@/utils/integration/get-settings-integration-all';
+import { useMemo } from 'react';
 import { useIsFeatureEnabled } from '../workspace/use-is-feature-enabled';
 
 export const useSettingsIntegrationCategories = (): ISettingsIntegration[] => {

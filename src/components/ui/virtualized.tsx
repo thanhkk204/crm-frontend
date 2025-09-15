@@ -5,12 +5,12 @@ import type {
   VirtualizerOptions,
 } from '@tanstack/react-virtual';
 import type { FC, JSX } from 'react';
+import { useThrottledScroll } from '@/hooks/client/use-throttled-scroll';
+import { cn } from '@/lib/utils';
 import {
   useVirtualizer,
 } from '@tanstack/react-virtual';
 import { useCallback, useRef } from 'react';
-import { useThrottledScroll } from '@/hooks/client/use-throttled-scroll';
-import { cn } from '@/lib/utils';
 
 type VirtualizedProps = {
   count: number;
