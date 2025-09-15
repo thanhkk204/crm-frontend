@@ -18,7 +18,7 @@ const DemoAutoAssign = () => {
       </Button>
 
       <AutoAssignLeadsModal
-        isOpen={isModalOpen}
+        open={isModalOpen}
         onClose={() => setIsModalOpen(false)}
       />
     </div>

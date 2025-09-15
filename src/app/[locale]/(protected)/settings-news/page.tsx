@@ -3,10 +3,12 @@ import TitleWithDescription from '@/components/design/title-with-description';
 import {
   Tabs,
   TabsContent,
+
   TabsList,
   TabsTrigger,
 } from '@/components/shadcn-ui/tabs';
 import { useActiveTabProvider } from '@/contexts/active-tab-provider';
+import AssignmentRulePage from './components/assignment-rule-page';
 import ChatbotSetupPage from './components/chatbot-setup-page';
 import CompanyPage from './components/company-page';
 import HistoryPage from './components/history-page';
@@ -41,6 +43,7 @@ const SettingsNews = () => {
           {/* <TabsTrigger value="activity">Hoạt động</TabsTrigger> */}
           <TabsTrigger value="history">Lịch sử</TabsTrigger>
           <TabsTrigger value="chatbot-setup">Cấu hình chatbot</TabsTrigger>
+          <TabsTrigger value="assignment-rule">Quy tắc gán</TabsTrigger>
         </TabsList>
 
         <TabsContent value="company">
@@ -83,6 +86,10 @@ const SettingsNews = () => {
 
         <TabsContent value="chatbot-setup">
           <ChatbotSetupPage />
+        </TabsContent>
+
+        <TabsContent value="assignment-rule">
+          <AssignmentRulePage />
         </TabsContent>
       </Tabs>
     </TitleWithDescription>

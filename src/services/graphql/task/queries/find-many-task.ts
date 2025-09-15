@@ -54,6 +54,7 @@ export const GET_MANY_TASK = gql`
               lastName
             }
           }
+          progress
           employeeId
           employee {
             id

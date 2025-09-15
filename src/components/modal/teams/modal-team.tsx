@@ -11,12 +11,12 @@ import TextAreaField from '@/components/custom-fields/text-field/textarea-field'
 import SelectScrollDepartment from '@/components/selects-scroll/select-scroll-department';
 import SelectScrollEmployee from '@/components/selects-scroll/select-scroll-employee';
 import {
-  Dialog,
   DialogBody,
   DialogContent,
   DialogControl,
   DialogHeader,
   DialogTitle,
+  NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
 import {
   useCreateOneTeamMutation,
@@ -100,7 +100,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
   }, [team, open]);
 
   return (
-    <Dialog open={open} onOpenChange={isLoading ? undefined : handleClose}>
+    <NonModalDialog open={open} onOpenChange={isLoading ? undefined : handleClose}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -156,7 +156,7 @@ const ModalTeam: FC<ModalTeamProps> = ({ open, onClose, onReload, team }) => {
           isUpdateText={isUpdate}
         />
       </DialogContent>
-    </Dialog>
+    </NonModalDialog>
   );
 };
 

@@ -18,12 +18,12 @@ import SelectScrollSourceLead from '@/components/selects-scroll/select-scoll-sou
 import SelectScrollMembers from '@/components/selects-scroll/select-scroll-members';
 import SelectScrollProduct from '@/components/selects-scroll/select-scroll-product';
 import {
-  Dialog,
   DialogBody,
   DialogContent,
   DialogControl,
   DialogHeader,
   DialogTitle,
+  NonModalDialog,
 } from '@/components/shadcn-ui/dialog';
 import {
   optionsCompanySize,
@@ -155,7 +155,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
   }, [open, lead]);
 
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
+    <NonModalDialog open={open} onOpenChange={handleClose}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
@@ -380,7 +380,7 @@ const ModalLead: FC<ModalLeadProps> = ({ open, onClose, lead, reload }) => {
           isUpdateText={!!lead}
         />
       </DialogContent>
-    </Dialog>
+    </NonModalDialog>
   );
 };
 

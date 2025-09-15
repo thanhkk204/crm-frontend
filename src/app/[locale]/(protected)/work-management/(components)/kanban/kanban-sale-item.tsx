@@ -1,19 +1,24 @@
+/* eslint-disable style/indent */
 import type { CSSProperties, FC } from 'react';
 import type { LeadsTableProps } from '@/components/sales-activities/leads-table';
 import type { Lead, Task } from '@/generated/graphql';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { IconAlertSquareRounded } from '@tabler/icons-react';
+import { useMemo } from 'react';
+import TextDescription from '@/components/design/text-description';
 import { SelectDisplay } from '@/components/settings/fields/display/select-display';
 import TextDisplay from '@/components/settings/fields/display/text-display';
 import { Card, CardContent, CardFooter } from '@/components/shadcn-ui/card';
+import { Progress } from '@/components/shadcn-ui/progress';
 import ActionDelete from '@/components/table-actions/action-delete';
 import ActionEdit from '@/components/table-actions/action-edit';
 import ActionEye from '@/components/table-actions/action-eye';
 import ActionWapper from '@/components/table-actions/action-wapper';
 import AvatarChip from '@/components/ui/avatar-chip';
 import IconMapping from '@/components/ui/icon-mapping';
-import { optionsTaskPriority } from '@/configs/options/task';
+import { optionsTaskPriority, optionsTaskType } from '@/configs/options/task';
+import { getValueTask } from '@/utils/clients/get-value-task';
 import { cn } from '@/utils/cn';
 import { formatDate, isBeforeDate } from '@/utils/date/date';
 import { joinFullName } from '@/utils/functions';
@@ -45,9 +50,18 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({
     id: item?.id ?? '',
     data: { item, type: 'Item', containerId },
   });
-  const currentPriority = optionsTaskPriority?.find(
-    opt => opt?.value === item?.priority,
-  );
+
+  const { title } = getValueTask(item ?? {});
+  const currentPriority = useMemo(() => {
+    return optionsTaskPriority?.find(
+      opt => opt?.value === item?.priority,
+    );
+  }, [item?.priority]);
+  const currentType = useMemo(() => {
+    return optionsTaskType?.find(
+      opt => opt?.value === item?.type,
+    );
+  }, [item?.type]);
   const isDueAt = item?.dueAt ? isBeforeDate(item?.dueAt, new Date()) : false;
 
   const style: CSSProperties = {
@@ -104,17 +118,54 @@ const KanbanSaleItem: FC<KanbanSaleItemProps> = ({
               />
               {item?.assignee
                 ? (
-                    <AvatarChip
-                      name={joinFullName(item?.assignee)}
-                      placeholderColorSeed={item?.id}
-                      avatarUrl={item?.assignee?.avatarUrl ?? ''}
-                      limit={1}
-                    />
-                  )
+                  <AvatarChip
+                    name={joinFullName(item?.assignee)}
+                    placeholderColorSeed={item?.id}
+                    avatarUrl={item?.assignee?.avatarUrl ?? ''}
+                    limit={1}
+                  />
+                )
                 : (
-                    '-'
-                  )}
+                  '-'
+                )}
             </div>
+
+            <div className="flex items-center gap-2">
+              <IconMapping
+                className="text-gray-400 flex-shrink-0"
+                icon="IconCubeUnfolded"
+                size={16}
+              />
+              <SelectDisplay
+                color={currentType?.color}
+                label={currentType?.label ?? ''}
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <IconMapping
+                className="text-gray-400 flex-shrink-0"
+                icon="IconBrandFramer"
+                size={16}
+              />
+              <TextDisplay text={title || '-'} />
+            </div>
+          </div>
+
+          <div className="space-y-1 my-1">
+            <div className="flex items-center justify-between gap-1">
+              <TextDescription
+                className="text-xs"
+              >
+                Tiến độ
+              </TextDescription>
+              <TextDescription
+                className="text-xs"
+              >
+                0%
+              </TextDescription>
+            </div>
+            <Progress />
           </div>
 
           {isDueAt && (

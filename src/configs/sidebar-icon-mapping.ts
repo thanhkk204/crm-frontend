@@ -37,6 +37,7 @@ import {
   IconBrain,
   IconBrandDaysCounter,
   IconBrandFacebook,
+  IconBrandFramer,
   IconBrandGithub,
   IconBrandGoogle,
   IconBrandGraphql,
@@ -93,6 +94,8 @@ import {
   IconCreditCard,
   IconCsv,
   IconCube,
+  IconCubeUnfolded,
+
   IconCurrencyAfghani,
   IconCurrencyBahraini,
   IconCurrencyBaht,
@@ -725,4 +728,6 @@ export const SidebarIconMapping = {
   IconMessage2,
   IconMessages,
   IconMessageCircle,
+  IconCubeUnfolded,
+  IconBrandFramer,
 };
