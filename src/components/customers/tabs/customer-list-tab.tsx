@@ -37,6 +37,16 @@ export const CustomerListTab: React.FC<CustomerListTabProps> = ({
   const { customers, loading, error, totalCount, fetchCustomers }
     = useCustomerData(filters);
 
+  // const { result, handleScrollBottom, handleFilter, configSearch, refetch, loading } = useScrollTable({
+  //     callApi: useFindManyTasksQuery,
+  //     defaultLimit: 40,
+  //     initVariables: {
+  //       orderBy: {
+  //         createdAt: OrderByDirection.DescNullsFirst,
+  //       },
+  //     },
+  //   });
+
   // Custom hooks for different concerns
   const { visibleColumns, columnData, handleToggleColumn }
     = useColumnVisibility();

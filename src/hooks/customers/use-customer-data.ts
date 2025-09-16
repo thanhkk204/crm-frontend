@@ -225,7 +225,7 @@ export const useCustomerData = (filters: CustomerFilters) => {
       }
 
       // Pagination
-      graphqlFilter.first = filters.limit || 20;
+      graphqlFilter.first = filters.limit || 40;
 
       return graphqlFilter;
     },

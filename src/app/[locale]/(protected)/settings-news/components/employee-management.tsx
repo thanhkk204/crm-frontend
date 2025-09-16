@@ -2,23 +2,38 @@
 'use client';
 
 import { IconDownload, IconPlus } from '@tabler/icons-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { SelectField } from '@/components/custom-fields/select-field';
+import { InputFilter } from '@/components/custom-fields/text-field/input-filter';
 import TitleWithDescription from '@/components/design/title-with-description';
 import AddEmployeeDialogWrapper from '@/components/employees/add-employee-dialog-wrapper';
 import { DeleteEmployeeConfirmation } from '@/components/employees/delete-employee-confirmation';
 import EmployeeDetailsDialog from '@/components/employees/employee-details-dialog';
-import EmployeeFilters from '@/components/employees/employee-filters';
 import EmployeeListStates from '@/components/employees/employee-list-states';
 import GivePermissionDialog from '@/components/employees/give-permission-dialog';
 import ReactTableGridCustom from '@/components/react-table-grid-custom';
 import { Button } from '@/components/shadcn-ui/button';
 import { columnTableEmployee } from '@/configs/columns/settings';
+import { EmployeeEmploymentTypeEnum, EmployeeStatusEnum, use_GetAllDepartmentQuery, useFindManyEmployeeQuery } from '@/generated/graphql';
+import { useScrollTable } from '@/hooks/client/use-scroll-table';
 import { useCreateEmployee } from '@/hooks/employees/use-create-employee';
 import { useEmployeeDelete } from '@/hooks/employees/use-employee-delete';
 import { useEmployeeUpdate } from '@/hooks/employees/use-employee-update';
-import { useEmployeesList } from '@/hooks/employees/use-employees-list';
 import { useGivePermission } from '@/hooks/employees/use-give-permission';
 
+export const employeeStatusOptions = [
+    { label: 'Không hoạt động', value: EmployeeStatusEnum.INACTIVE, color: 'yellow' },
+    { label: 'Hoạt động', value: EmployeeStatusEnum.ACTIVE, color: 'blue' },
+    { label: 'Nghỉ phép', value: EmployeeStatusEnum.ON_LEAVE, color: 'purple' },
+    { label: 'Chấm dứt', value: EmployeeStatusEnum.TERMINATED, color: 'red' },
+  ];
+export const employmentType = [
+    { label: 'Toàn thời gian', value: EmployeeEmploymentTypeEnum.FULL_TIME, color: 'yellow' },
+    { label: 'Thời vụ', value: EmployeeEmploymentTypeEnum.PART_TIME, color: 'blue' },
+    { label: 'Tự do', value: EmployeeEmploymentTypeEnum.FREELANCE, color: 'purple' },
+    { label: 'Hợp đồng', value: EmployeeEmploymentTypeEnum.CONTRACT, color: 'red' },
+    { label: 'Thực tập', value: EmployeeEmploymentTypeEnum.INTERN, color: 'red' },
+  ];
 const EmployeeManagement = () => {
   // State for modals
   const [selectedEmployee, setSelectedEmployee] = useState<any>(null);
@@ -32,22 +47,22 @@ const EmployeeManagement = () => {
   const [detailsDialogOpen, setDetailsDialogOpen] = useState(false);
   const [employeeToView, setEmployeeToView] = useState<any>(null);
 
-  const {
-    employees,
-    total,
-    loading,
-    error,
-    page,
-    limit,
-    filters,
-    searchText,
-    setPage,
-    setSearchText,
-    handleFilterChange,
-    clearFilters,
-    refetch,
-  } = useEmployeesList();
-
+  const { result: fetchedEmployees, handleScrollBottom, handleFilter, configSearch, refetch, loading, error } = useScrollTable({
+      callApi: useFindManyEmployeeQuery,
+      defaultLimit: 40,
+      initVariables: {
+        orderBy: {
+          // createdAt: OrderByDirection.DescNullsFirst,
+        },
+      },
+    });
+  const employees = useMemo(() => {
+    return fetchedEmployees.map((item: any) => item.node) || [];
+  }, [fetchedEmployees]);
+  const { data: departments } = use_GetAllDepartmentQuery({
+      fetchPolicy: 'cache-and-network',
+      errorPolicy: 'all',
+    });
   // Use the create employee hook
   const {
     createEmployee,
@@ -155,6 +170,7 @@ const EmployeeManagement = () => {
     setSelectedEmployee(employee);
     setIsPermisDialogOpen(true);
   };
+
   return (
     <div className="space-y-5">
       <TitleWithDescription
@@ -190,15 +206,55 @@ const EmployeeManagement = () => {
           </Button>
         </div>
       </TitleWithDescription>
-
-      <EmployeeFilters
-        filters={filters}
-        searchText={searchText}
-        onSearchChange={setSearchText}
-        onFilterChange={handleFilterChange}
-        onClearFilters={clearFilters}
-        loading={loading}
-      />
+       <div className="flex items-center gap-3">
+        <InputFilter
+          className="bg-white"
+          placeholder="Tìm kiếm theo tên công việc"
+          onChangeValue={(value) => {
+            handleFilter({
+              key: 'name',
+              value,
+            });
+          }}
+        />
+       <SelectField
+         options={employeeStatusOptions}
+         selected={configSearch?.status}
+         onChangeSelected={(seleted) => {
+              handleFilter({
+                key: 'status',
+                value: seleted,
+              });
+            }}
+         placeholder="Tất cả trạng thái"
+       />
+       <SelectField
+         options={employmentType}
+         selected={configSearch?.employmentType}
+         onChangeSelected={(seleted) => {
+              handleFilter({
+                key: 'employmentType',
+                value: seleted,
+              });
+            }}
+         placeholder="Tất cả trạng thái"
+       />
+       <SelectField
+         options={
+          departments?._getAllDepartment?.map((depart) => {
+            return { label: depart.name, value: depart.id };
+          }) ?? []
+         }
+         selected={configSearch?.departmentId}
+         onChangeSelected={(seleted) => {
+              handleFilter({
+                key: 'departmentId',
+                value: seleted,
+              });
+            }}
+         placeholder="Tất cả trạng thái"
+       />
+       </div>
 
       {/* Show loading, error, or empty states */}
       {loading || error || (employees.length === 0 && !loading)
@@ -219,10 +275,11 @@ const EmployeeManagement = () => {
               onDelete: handleDeleteEmployee,
               onGivePermission: handleGivePermission,
             })}
-            total={total}
-            page={page}
-            limit={limit}
-            onChange={setPage}
+            // total={total}
+            // page={page}
+            // limit={limit}
+            // onChange={setPage}
+            onScroll={handleScrollBottom as any}
           />
         )}
 

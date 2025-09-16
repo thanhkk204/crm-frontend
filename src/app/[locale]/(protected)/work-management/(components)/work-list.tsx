@@ -40,7 +40,6 @@ const WorkList = () => {
       },
     },
   });
-
   const { isOpen, handleForm, onClose, values } = useInitModal<any>(undefined);
   const {
     isOpen: isOpenView,

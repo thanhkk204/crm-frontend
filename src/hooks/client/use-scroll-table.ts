@@ -56,13 +56,16 @@ export const useScrollTable = <TData = any, TVariables extends OperationVariable
     const currentFilter = omit(variables?.filter ?? {}, key, 'lastCursor', ...(omitFilter ?? []));
     refetch({
       ...variables,
-      filter: {
+      filter: operation ? {
         ...currentFilter,
         ...(builderFilter({
           key,
           operation,
           value,
         })),
+      } : {
+        ...currentFilter,
+        [key]: value,
       },
     } as any);
     handleResetTop();

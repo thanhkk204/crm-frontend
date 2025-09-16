@@ -33,3 +33,56 @@ export const GET_EMPLOYEES = gql`
     }
   }
 `;
+export const employeesConnection = gql`
+query FindManyEmployee($lastCursor: String, $filter: EmployeeCursorFilterInput, $orderBy: [EmployeeCursorOrderByInput!], $first: Int) {
+  employeesConnection(
+    filter: $filter
+    orderBy: $orderBy
+    first: $first
+    after: $lastCursor
+  ) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+      __typename
+    }
+    edges {
+      node {
+        id
+        employeeCode
+        email
+        phone
+        firstName
+        lastName
+        jobTitle
+        salary
+        hireDate
+        terminationDate
+        officialDate
+        status
+        employmentType
+        roleId
+        notes
+        createdAt
+        updatedAt
+        level
+        position
+        performance
+        workspaceMemberId
+        department {
+          id
+          name
+          status
+          description
+          employeeCount
+          __typename
+        }
+        __typename
+      }
+    }
+    totalCount
+    __typename
+  }
+}`;
