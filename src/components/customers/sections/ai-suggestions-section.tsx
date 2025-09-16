@@ -1,14 +1,12 @@
 'use client';
-import { AISuggestionCard } from '@/components/customers/ai-suggestion-card';
+
+import { IoMdClose } from 'react-icons/io';
 import TextWithIcon from '@/components/design/text-with-icon';
 import { Badge } from '@/components/shadcn-ui/badge';
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/shadcn-ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/shadcn-ui/card';
+import { pageIndexType } from '@/constants/ai-suggestion';
+import { useAiSuggestion } from '@/contexts/ai-suggestion-provider';
+import { AISuggestionCard } from '../ai-suggestion-card';
 
 type AISuggestion = {
   type: 'high' | 'medium' | 'low';
@@ -27,8 +25,24 @@ type AISuggestionsSectionProps = {
 export const AISuggestionsSection = ({
   aiSuggestions,
 }: AISuggestionsSectionProps) => {
+  const { isCustomerOpen, hide } = useAiSuggestion();
+
+  if (!isCustomerOpen) {
+    return null;
+  }
   return (
-    <div className="mb-6 sm:mb-8">
+    <div className="mb-6 sm:mb-8 relative">
+      {/* Nút ẩn */}
+      <div className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
+        <button
+          type="button"
+          onClick={() => hide(pageIndexType.customer)}
+          className="p-1.5 rounded-full bg-red-500 hover:bg-red-600 transition-colors text-white"
+          aria-label="Ẩn gợi ý AI"
+        >
+          <IoMdClose size={16} />
+        </button>
+      </div>
       <Card className="bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 border-blue-200 shadow-lg">
         <CardHeader className="pb-4">
           <CardTitle className="flex items-center gap-3">

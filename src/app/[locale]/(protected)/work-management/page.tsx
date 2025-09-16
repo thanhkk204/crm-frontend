@@ -5,6 +5,7 @@ import { IconDownload, IconFileDownload, IconPlus } from '@tabler/icons-react';
 import { get } from 'lodash-es';
 import { AlertTriangle, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { IoMdClose } from 'react-icons/io';
 import CardUI from '@/components/core-ui/card-ui';
 import EmtyCard from '@/components/core-ui/emty-card';
 import TextWithIcon from '@/components/design/text-with-icon';
@@ -28,7 +29,9 @@ import {
   optionsTaskType,
   optionTasks,
 } from '@/configs/options/task';
+import { pageIndexType } from '@/constants/ai-suggestion';
 import { useActiveTabProvider } from '@/contexts/active-tab-provider';
+import { useAiSuggestion } from '@/contexts/ai-suggestion-provider';
 import {
   OrderByDirection,
   useFindManyTasksQuery,
@@ -46,6 +49,7 @@ import RecentTask from './(components)/recent-task';
 import WorkList from './(components)/work-list';
 
 const WorkManagement = () => {
+  const { isWorkManagementOpen, hide } = useAiSuggestion();
   const { tab, handleTab } = useActiveTabProvider();
   const [selectedStatsFilter] = useState<string>('');
   const { isOpen, onClose, onOpen } = useDisclosure();
@@ -158,12 +162,27 @@ const WorkManagement = () => {
               </div>
 
               {/* AI Suggestions Row */}
-              <CardUI
-                gradientForm="purple"
-                gradientTo="blue"
-                border="blue"
-                className="p-6 border-purple-200"
-              >
+
+              {
+                isWorkManagementOpen && (
+                  <div className="relative">
+                 {/* Nút ẩn */}
+                      <div className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2">
+                        <button
+                          type="button"
+                          onClick={() => hide(pageIndexType.workManagement)}
+                          className="p-1.5 rounded-full bg-red-500 hover:bg-red-600 transition-colors text-white"
+                          aria-label="Ẩn gợi ý AI"
+                        >
+                          <IoMdClose size={16} />
+                        </button>
+                      </div>
+                        <CardUI
+                          gradientForm="purple"
+                          gradientTo="blue"
+                          border="blue"
+                          className="p-6 border-purple-200"
+                        >
                 <div className="flex items-center justify-between mb-4">
                   <TextWithIcon
                     color="purple"
@@ -265,7 +284,10 @@ const WorkManagement = () => {
                     </ul>
                   </CardUI>
                 </div>
-              </CardUI>
+                        </CardUI>
+                  </div>
+                )
+              }
 
               {/* Detailed Priority Insights */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

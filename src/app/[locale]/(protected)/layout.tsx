@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import dynamic from 'next/dynamic';
 import { ChatbotWidget } from '@/components/chatbot/chatbot-widget';
+import { AiSuggestionProvider } from '@/contexts/ai-suggestion-provider';
 import { BaseTemplate } from '@/templates/base-template';
 import ProtectedTemplate from '@/templates/protected-template';
 import { getSidebarToggleServer } from '@/utils/server/cookie-sidebar';
@@ -15,7 +16,9 @@ export default async function Layout({ children }: PropsWithChildren) {
     <ProtectedTemplate>
       <ConfirmModalProvider>
         <BaseTemplate sidebarInit={value}>
-          {children}
+          <AiSuggestionProvider>
+            {children}
+          </AiSuggestionProvider>
           <ChatbotWidget />
         </BaseTemplate>
       </ConfirmModalProvider>
